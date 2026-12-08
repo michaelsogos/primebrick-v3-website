@@ -56,7 +56,7 @@ describe.skipIf(!ENABLED)('investors production smoke (W5)', () => {
         email: 'investor@gmail.com',
         name: 'Prod Smoke',
         lang: 'en',
-        turnstile_token: 'irrelevant-biz-gate-fires-first',
+        turnstileToken: 'irrelevant-biz-gate-fires-first',
       }),
     });
     expect(res.status).toBe(400);
