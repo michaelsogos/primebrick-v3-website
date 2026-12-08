@@ -16,12 +16,20 @@
   .devin/rules/ listing and the AGENTS.md "Where to look" section.
   The missing doc is usually a doc you haven't read.
 
-## ⚠️ CRITICAL: NEVER COMMIT AUTOMATICALLY
+## ⚠️ COMMIT CADENCE — every change turn commits + pushes
 
-**AI agents MUST NEVER commit changes without explicit user instruction.**
+**A turn that modifies files ENDS with a commit, pushed immediately** — the
+user has authorized this cadence as a standing rule. Do not accumulate
+uncommitted work and do not wait for per-commit permission.
 
-- WAIT for the user to explicitly tell you to commit before running any `git commit` command
-- This applies to ALL situations - no exceptions
+- Before every commit run the relevant checks: `pnpm run check` / build AND
+  live verification of the changed path on the dev server (browser/HTTP) —
+  a green check alone is NEVER "verified".
+- The working plan in `primebrick-workspace/ai-plans/` is updated BEFORE
+  every commit — commit and plan never drift.
+- Commits carry the mandated model trailer (see [docs/gitflow.md](./docs/gitflow.md)).
+- This reverses the retired "NEVER commit automatically" doctrine — that
+  text is stale wherever still found.
 
 ## Repository overview
 
