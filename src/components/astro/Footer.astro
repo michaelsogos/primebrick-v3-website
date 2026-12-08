@@ -17,6 +17,8 @@ const isEn = langCode === 'en';
 const demoHref = isEn ? '/en/demo/' : `/${langCode}/demo/`;
 const useCasesHref = isEn ? '/en/use-cases/' : `/${langCode}/use-cases/`;
 const contactHref = isEn ? '/en/contact/' : `/${langCode}/contact/`;
+const thankyouHref = isEn ? '/en/thank-you/' : `/${langCode}/thank-you/`;
+const docsPath = 'https://docs.primebrick.dev';
 
 // Internal-link surface — keeps every indexable page reachable from every
 // page's footer (SEO: sitemap URLs must also be crawlable via links).
@@ -65,9 +67,12 @@ const personaLinks = [
         </ul>
       </div>
     </nav>
-    <div class="flex items-center justify-between border-t border-slate-800/50 pt-6 text-sm text-slate-500">
+    <div class="flex flex-col gap-4 border-t border-slate-800/50 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
       <span>&copy; 2026 {t.footer.copyright}</span>
-      <div class="flex items-center gap-4">
+      <div class="flex flex-wrap items-center gap-4">
+        <a href={docsPath} class="transition-colors hover:text-sky-400" target="_blank" rel="noopener">{t.nav.docs}</a>
+        <a href={thankyouHref} class="transition-colors hover:text-sky-400">{t.nav.thankyou}</a>
+        <a href="https://opensource.org/license/MIT" class="transition-colors hover:text-sky-400" target="_blank" rel="noopener">{t.nav.license}</a>
         <span class="text-xs text-slate-600">v{version}</span>
         <a
           href="https://github.com/michaelsogos/primebrick-v3-website"

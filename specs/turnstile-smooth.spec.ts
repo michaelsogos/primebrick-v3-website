@@ -7,18 +7,39 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 
 describe('W14 — smooth turnstile', () => {
-  const src = readFileSync('src/components/svelte/InvestorAccessForm.svelte', 'utf8');
+  const investorSrc = readFileSync('src/components/svelte/InvestorAccessForm.svelte', 'utf8');
+  const contactSrc = readFileSync('src/components/svelte/ContactForm.svelte', 'utf8');
 
-  it('renders with interaction-only appearance and dark theme', () => {
-    expect(src).toContain('interaction-only');
-    expect(src).toContain("'dark'");
+  it('investors renders interaction-only, dark, and non-auto-executing', () => {
+    expect(investorSrc).toContain("appearance: 'interaction-only'");
+    expect(investorSrc).toContain("theme: 'dark'");
+    expect(investorSrc).toContain("execution: 'execute'");
   });
 
-  it('submit orchestrates programmatic execute when no token yet', () => {
-    expect(src).toMatch(/turnstile\.execute|\.execute\(/);
+  it('contact renders interaction-only, dark, and non-auto-executing', () => {
+    expect(contactSrc).toContain("appearance: 'interaction-only'");
+    expect(contactSrc).toContain("theme: 'dark'");
+    expect(contactSrc).toContain("execution: 'execute'");
   });
 
-  it('the widget container is centered in the card', () => {
-    expect(src).toMatch(/justify-center|mx-auto/);
+  it('investors submit orchestrates programmatic execute when no token yet', () => {
+    expect(investorSrc).toMatch(/turnstile\.execute|\.execute\(/);
+  });
+
+  it('contact submit orchestrates programmatic execute when no token yet', () => {
+    expect(contactSrc).toMatch(/turnstile\.execute|\.execute\(/);
+  });
+
+  it('the investors widget container is centered in the card', () => {
+    expect(investorSrc).toMatch(/justify-center|mx-auto/);
+  });
+
+  it('the contact widget container is centered in the card', () => {
+    expect(contactSrc).toMatch(/justify-center|mx-auto/);
+  });
+
+  it('challenge infrastructure failures surface honest errors instead of impossible instructions', () => {
+    expect(investorSrc).toContain('errorMsg = labels.statusErrorGeneric;');
+    expect(contactSrc).toContain('failPendingTurnstile(labels.error)');
   });
 });

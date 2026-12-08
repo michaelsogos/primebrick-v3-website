@@ -8,32 +8,50 @@ import { describe, it, expect } from 'vitest';
 const envBase = process.env.BASE_URL;
 const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
 
-async function navHtml(): Promise<string> {
-  const res = await fetch(`${BASE}/en/`);
+async function navHtml(lang = 'en'): Promise<string> {
+  const res = await fetch(`${BASE}/${lang}/`);
   expect(res.status).toBe(200);
   return res.text();
 }
 
+async function siteNavHtml(lang = 'en'): Promise<string> {
+  const html = await navHtml(lang);
+  const navMatch = html.match(/<nav[\s\S]*?<\/nav>/i);
+  expect(navMatch).toBeTruthy();
+  return navMatch![0];
+}
+
 describe('W10 — nav reorganization', () => {
-  it('Investors is a primary nav link pointing at the investors page', async () => {
-    const html = await navHtml();
-    expect(html).toMatch(/<a[^>]*href="\/en\/investors\/"[^>]*>/i);
+  it('Investors is a primary nav link in all six languages', async () => {
+    const labels: Record<string, string> = {
+      en: 'Investors',
+      it: 'Investitori',
+      de: 'Investoren',
+      es: 'Inversores',
+      pt: 'Investidores',
+      fr: 'Investisseurs',
+    };
+    for (const [lang, label] of Object.entries(labels)) {
+      const nav = await siteNavHtml(lang);
+      expect(nav).toMatch(new RegExp(`<a[^>]*href="/${lang}/investors/"[^>]*>`, 'i'));
+      expect(nav).toContain(label);
+    }
   });
 
   it('thank-you and license are NOT nav links anymore', async () => {
-    const html = await navHtml();
-    const navMatch = html.match(/<nav[\s\S]*?<\/nav>/i);
-    expect(navMatch).toBeTruthy();
-    const nav = navMatch![0];
+    const nav = await siteNavHtml();
     expect(nav).not.toContain('/en/thank-you/');
     expect(nav.toLowerCase()).not.toContain('mit license');
   });
 
-  it('the footer carries thank-you and license', async () => {
+  it('the footer carries thank-you, license, and docs', async () => {
     const html = await navHtml();
     const footerMatch = html.match(/<footer[\s\S]*?<\/footer>/i);
     expect(footerMatch).toBeTruthy();
-    expect(footerMatch![0]).toContain('/en/thank-you/');
+    const footer = footerMatch![0];
+    expect(footer).toContain('/en/thank-you/');
+    expect(footer).toContain('https://opensource.org/license/MIT');
+    expect(footer).toContain('https://docs.primebrick.dev');
   });
 
   it('the Investors nav entry carries the canonical sky→indigo accent', async () => {
