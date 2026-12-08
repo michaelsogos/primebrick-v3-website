@@ -6,6 +6,12 @@
     "binding": "ASSETS",
     "directory": "./dist/client"
   },
+  "r2_buckets": [
+    {
+      "binding": "INVESTOR_DOCS",
+      "bucket_name": "primebrick-investor-docs"
+    }
+  ],
   "observability": {
     "enabled": true
   }
