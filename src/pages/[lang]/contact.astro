@@ -1,5 +1,6 @@
 ---
 import { translations, LANGUAGES, type LangCode } from '../../i18n/translations';
+import { resolveTurnstileSitekey } from '../../lib/turnstile';
 import Head from '../../components/astro/Head.astro';
 import TopBanner from '../../components/astro/TopBanner.astro';
 import Nav from '../../components/astro/Nav.astro';
@@ -28,7 +29,7 @@ const contactHref = isEn ? '/en/contact/' : `/${langCode}/contact/`;
 const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
 const homeHref = isEn ? '/en/' : `/${langCode}/`;
 const thankyouHref = isEn ? '/en/thank-you/' : `/${langCode}/thank-you/`;
-const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? '';
+const turnstileSitekey = resolveTurnstileSitekey(import.meta.env.PUBLIC_TURNSTILE_SITEKEY);
 ---
 
 <!doctype html>
