@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@visulima/disposable-email-domains':
+        specifier: 2.0.42
+        version: 2.0.42
+      '@visulima/free-email-domains':
+        specifier: 2.0.0
+        version: 2.0.0
       simple-icons:
         specifier: 16.26.0
         version: 16.26.0
@@ -1218,6 +1224,14 @@ packages:
 
   '@ungap/structured-clone@1.3.3':
     resolution: {integrity: sha512-60YRaenCQcVjYEKOcG824+DRGGIQ3VKErcBoAEDJZz5bKIs2ZG+X/H9Nk+Q6EVkwJk5QNApxbrc5QtBSwtrXAg==}
+
+  '@visulima/disposable-email-domains@2.0.42':
+    resolution: {integrity: sha512-SUeaYONL2iQuOTIEhU0qsmivch2QRb/cE2wYKi8aJPsBPS2rsi1iDL2YpaEHPav36kAODGeEFKRI0e/zJczt1Q==}
+    engines: {node: ^22.14.0 || >=24.10.0}
+
+  '@visulima/free-email-domains@2.0.0':
+    resolution: {integrity: sha512-km0G95VB0EzOT2dtfbi+LP1nZWqEjW46OABOofp5SYgmpVYY2+NYTUtPZm2ovrgbLhOnmlUGxw7qXj5gZpnaBw==}
+    engines: {node: ^22.14.0 || >=24.10.0}
 
   '@vitest/mocker@5.1.2':
     resolution: {integrity: sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ==}
@@ -3617,6 +3631,10 @@ snapshots:
     optional: true
 
   '@ungap/structured-clone@1.3.3': {}
+
+  '@visulima/disposable-email-domains@2.0.42': {}
+
+  '@visulima/free-email-domains@2.0.0': {}
 
   '@vitest/mocker@5.1.2(vite@8.1.4(@types/node@24.13.3)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.0))':
     dependencies:

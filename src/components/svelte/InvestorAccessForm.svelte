@@ -8,6 +8,7 @@
 
   interface Props {
     sitekey: string;
+    lang: string;
     labels: {
       emailLabel: string;
       emailPlaceholder: string;
@@ -22,7 +23,7 @@
     };
   }
 
-  let { sitekey, labels }: Props = $props();
+  let { sitekey, lang, labels }: Props = $props();
 
   let email = $state('');
   let name = $state('');
@@ -112,6 +113,7 @@
         body: JSON.stringify({
           email: addr,
           name: name.trim() || undefined,
+          lang,
           turnstileToken,
         }),
       });

@@ -31,6 +31,8 @@
     "wrangler": "4.110.0"
   },
   "dependencies": {
+    "@visulima/disposable-email-domains": "2.0.42",
+    "@visulima/free-email-domains": "2.0.0",
     "simple-icons": "16.26.0"
   }
 }
