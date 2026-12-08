@@ -11,6 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test": "vitest run",
     "build:full": "pnpm install && astro build && node scripts/check-orphans.mjs",
     "deploy": "astro build && wrangler deploy"
   },
@@ -26,9 +27,12 @@
     "tailwindcss": "4.3.2",
     "thesvg": "3.2.5",
     "typescript": "7.0.2",
+    "vitest": "5.1.2",
     "wrangler": "4.110.0"
   },
   "dependencies": {
+    "@visulima/disposable-email-domains": "2.0.42",
+    "@visulima/free-email-domains": "2.0.0",
     "simple-icons": "16.26.0"
   }
 }
