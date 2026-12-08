@@ -17,6 +17,7 @@ const isEn = langCode === 'en';
 const demoHref = isEn ? '/en/demo/' : `/${langCode}/demo/`;
 const useCasesHref = isEn ? '/en/use-cases/' : `/${langCode}/use-cases/`;
 const contactHref = isEn ? '/en/contact/' : `/${langCode}/contact/`;
+const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
 const thankyouHref = isEn ? '/en/thank-you/' : `/${langCode}/thank-you/`;
 const docsPath = 'https://docs.primebrick.dev';
 
@@ -42,7 +43,7 @@ const personaLinks = [
 
 <footer class="relative z-10 border-t border-slate-800/50 px-6 py-8">
   <div class="mx-auto max-w-7xl">
-    <nav class="mb-8 grid grid-cols-2 gap-8 sm:grid-cols-3" aria-label="Footer">
+    <nav class="mb-8 grid grid-cols-2 gap-8 sm:grid-cols-4" aria-label="Footer">
       <div>
         <h3 class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{t.nav.virtualTour}</h3>
         <ul class="space-y-2 text-sm text-slate-500">
@@ -55,33 +56,51 @@ const personaLinks = [
       <div>
         <h3 class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{t.nav.useCases}</h3>
         <ul class="space-y-2 text-sm text-slate-500">
+          <li><a href={useCasesHref} class="transition-colors hover:text-sky-400">{t.footer.allUseCases}</a></li>
           {personaLinks.map((l) => (
             <li><a href={l.href} class="transition-colors hover:text-sky-400">{l.label}</a></li>
           ))}
         </ul>
       </div>
       <div>
-        <h3 class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{t.nav.contact}</h3>
+        <h3 class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{t.footer.company}</h3>
         <ul class="space-y-2 text-sm text-slate-500">
+          <li><a href={investorsHref} class="transition-colors hover:text-sky-400">{t.nav.investors}</a></li>
           <li><a href={contactHref} class="transition-colors hover:text-sky-400">{t.nav.contact}</a></li>
+          <li><a href={thankyouHref} class="transition-colors hover:text-sky-400">{t.nav.thankyou}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{t.footer.resources}</h3>
+        <ul class="space-y-2 text-sm text-slate-500">
+          <li><a href={docsPath} class="transition-colors hover:text-sky-400" target="_blank" rel="noopener">{t.nav.docs}</a></li>
+          <li>
+            <a
+              href="https://github.com/michaelsogos/primebrick-v3-website"
+              class="inline-flex items-center gap-1.5 transition-colors hover:text-sky-400"
+              target="_blank"
+              rel="noopener"
+            >
+              <GitHubIcon class="h-3.5 w-3.5" />
+              GitHub®
+            </a>
+          </li>
+          <li><a href="https://opensource.org/license/MIT" class="transition-colors hover:text-sky-400" target="_blank" rel="noopener">{t.nav.license}</a></li>
         </ul>
       </div>
     </nav>
     <div class="flex flex-col gap-4 border-t border-slate-800/50 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
       <span>&copy; 2026 {t.footer.copyright}</span>
       <div class="flex flex-wrap items-center gap-4">
-        <a href={docsPath} class="transition-colors hover:text-sky-400" target="_blank" rel="noopener">{t.nav.docs}</a>
-        <a href={thankyouHref} class="transition-colors hover:text-sky-400">{t.nav.thankyou}</a>
-        <a href="https://opensource.org/license/MIT" class="transition-colors hover:text-sky-400" target="_blank" rel="noopener">{t.nav.license}</a>
         <span class="text-xs text-slate-600">v{version}</span>
         <a
           href="https://github.com/michaelsogos/primebrick-v3-website"
           class="inline-flex items-center gap-1.5 hover:text-sky-400 transition-colors"
           target="_blank"
           rel="noopener"
+          aria-label="GitHub®"
         >
           <GitHubIcon class="h-4 w-4" />
-          GitHub®
         </a>
       </div>
     </div>

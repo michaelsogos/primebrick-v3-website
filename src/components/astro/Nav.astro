@@ -31,7 +31,7 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
     <div class="flex items-center gap-6 text-sm">
       <a
         href={homeHref}
-        class={activePage === 'home' ? 'text-sky-400 transition-colors' : 'text-slate-300 hover:text-sky-400 transition-colors'}
+        class="text-slate-300 hover:text-sky-400 transition-colors"
         aria-current={activePage === 'home' ? 'page' : undefined}
       >{t.nav.home}</a>
       <VirtualTourMegaMenu client:load currentLang={langCode} activeDemo={activeDemo} />
@@ -54,7 +54,13 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
       >{t.nav.contact}</a>
     </div>
     <div class="flex items-center gap-4 border-l border-slate-800/70 pl-5 text-sm">
-      <a href={docsPath} class="text-slate-300 hover:text-sky-400 transition-colors" target="_blank" rel="noopener">{t.nav.docs}</a>
+      <a href={docsPath} class="group inline-flex items-center gap-1.5 text-slate-300 hover:text-sky-400 transition-colors" target="_blank" rel="noopener">
+        <svg class="h-4 w-4 text-slate-400 transition-colors group-hover:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+        {t.nav.docs}
+      </a>
       <GitHubDropdown client:load />
       <LanguageSwitcher client:load currentLang={langCode} />
     </div>

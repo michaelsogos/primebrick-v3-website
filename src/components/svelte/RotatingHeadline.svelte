@@ -27,7 +27,7 @@
         currentIndex = (currentIndex + 1) % phrases.length;
         visible = true;
       }, 400);
-    }, 5000);
+    }, 3000);
     return () => clearInterval(interval);
   });
 </script>

@@ -259,7 +259,7 @@ export const translations = {
       ctaGithub: 'Start on GitHub®',
       ctaDocs: 'Read the architecture',
     },
-    footer: { copyright: 'Primebrick. MIT License.' },
+    footer: { copyright: 'Primebrick. MIT License.', company: 'Company', resources: 'Resources', allUseCases: 'All Use Cases' },
     banner: { text: "We're raising our seed round — investors, talk to us" },
     investors: {
       metaTitle: 'Investors — PrimeBrick',
@@ -682,7 +682,7 @@ export const translations = {
       ctaGithub: 'Inizia su GitHub®',
       ctaDocs: 'Leggi l\'architettura',
     },
-    footer: { copyright: 'Primebrick. Licenza MIT.' },
+    footer: { copyright: 'Primebrick. Licenza MIT.', company: 'Azienda', resources: 'Risorse', allUseCases: 'Tutti i Casi d\'Uso' },
     banner: { text: 'Stiamo raccogliendo il nostro seed round — investitori, parliamone' },
     investors: {
       metaTitle: 'Investitori — PrimeBrick',
@@ -1105,7 +1105,7 @@ export const translations = {
       ctaGithub: 'Auf GitHub® starten',
       ctaDocs: 'Architektur lesen',
     },
-    footer: { copyright: 'Primebrick. MIT-Lizenz.' },
+    footer: { copyright: 'Primebrick. MIT-Lizenz.', company: 'Unternehmen', resources: 'Ressourcen', allUseCases: 'Alle Anwendungsfälle' },
     banner: { text: 'Wir sammeln unsere Seed-Runde — Investoren, sprechen Sie mit uns' },
     investors: {
       metaTitle: 'Investoren — PrimeBrick',
@@ -1528,7 +1528,7 @@ export const translations = {
       ctaGithub: 'Empezar en GitHub®',
       ctaDocs: 'Leer la arquitectura',
     },
-    footer: { copyright: 'Primebrick. Licencia MIT.' },
+    footer: { copyright: 'Primebrick. Licencia MIT.', company: 'Empresa', resources: 'Recursos', allUseCases: 'Todos los Casos de Uso' },
     banner: { text: 'Estamos levantando nuestra ronda seed — inversores, hablemos' },
     investors: {
       metaTitle: 'Inversores — PrimeBrick',
@@ -1951,7 +1951,7 @@ export const translations = {
       ctaGithub: 'Começar no GitHub®',
       ctaDocs: 'Ler a arquitetura',
     },
-    footer: { copyright: 'Primebrick. Licença MIT.' },
+    footer: { copyright: 'Primebrick. Licença MIT.', company: 'Empresa', resources: 'Recursos', allUseCases: 'Todos os Casos de Uso' },
     banner: { text: 'Estamos levantando nossa ronda seed — investidores, fale conosco' },
     investors: {
       metaTitle: 'Investidores — PrimeBrick',
@@ -2374,7 +2374,7 @@ export const translations = {
       ctaGithub: 'Commencer sur GitHub®',
       ctaDocs: 'Lire l\'architecture',
     },
-    footer: { copyright: 'Primebrick. Licence MIT.' },
+    footer: { copyright: 'Primebrick. Licence MIT.', company: 'Entreprise', resources: 'Ressources', allUseCases: 'Tous les Cas d\'Usage' },
     banner: { text: 'Nous levons notre seed round — investisseurs, parlons-en' },
     investors: {
       metaTitle: 'Investisseurs — PrimeBrick',

@@ -61,3 +61,60 @@ describe('W10 — nav reorganization', () => {
     expect(src).toMatch(/#818cf8|indigo-400|to-indigo/);
   });
 });
+
+// W10 review refinement (2026-12-08 user visual review):
+// - Home in the top nav must NOT be highlighted — it was never requested;
+//   standard text treatment even on the homepage itself
+// - the Docs utility link carries its icon again (inline svg inside the anchor)
+// - the footer is a real sitemap: Investors + use-cases hub + Company/Resources
+//   columns join the surface
+describe('W10 review refinement — nav home/docs', () => {
+  it('the Home nav link is standard text even on the homepage (no active highlight)', async () => {
+    const nav = await siteNavHtml('en');
+    const homeLink = nav.match(/<a([^>]*?)href="\/en\/"([^>]*?)>\s*Home\s*<\/a>/i);
+    expect(homeLink).toBeTruthy();
+    const tag = homeLink![0];
+    const classAttr = tag.match(/class="([^"]*)"/i);
+    expect(classAttr).toBeTruthy();
+    const tokens = classAttr![1].split(/\s+/);
+    expect(tokens).toContain('text-slate-300');
+    expect(tokens).not.toContain('text-sky-400');
+  });
+
+  it('the Docs nav utility link carries an inline icon', async () => {
+    const nav = await siteNavHtml('en');
+    const docsLink = nav.match(/<a[^>]*href="https:\/\/docs\.primebrick\.dev"[^>]*>[\s\S]*?<\/a>/i);
+    expect(docsLink).toBeTruthy();
+    expect(docsLink![0]).toContain('<svg');
+  });
+});
+
+describe('W10 review refinement — footer sitemap', () => {
+  it('the footer links Investors in all six languages', async () => {
+    for (const lang of ['en', 'it', 'de', 'es', 'pt', 'fr']) {
+      const html = await navHtml(lang);
+      const footerMatch = html.match(/<footer[\s\S]*?<\/footer>/i);
+      expect(footerMatch).toBeTruthy();
+      expect(footerMatch![0]).toMatch(new RegExp(`href="/${lang}/investors/"`));
+    }
+  });
+
+  it('the footer links the use-cases hub, not only the personas', async () => {
+    const html = await navHtml('en');
+    const footer = html.match(/<footer[\s\S]*?<\/footer>/i)![0];
+    expect(footer).toMatch(/href="\/en\/use-cases\/"/);
+  });
+
+  it('the footer sitemap carries Company and Resources columns (en + it spot check)', async () => {
+    const expectations: Record<string, { company: string; resources: string }> = {
+      en: { company: 'Company', resources: 'Resources' },
+      it: { company: 'Azienda', resources: 'Risorse' },
+    };
+    for (const [lang, labels] of Object.entries(expectations)) {
+      const html = await navHtml(lang);
+      const footer = html.match(/<footer[\s\S]*?<\/footer>/i)![0];
+      expect(footer).toContain(labels.company);
+      expect(footer).toContain(labels.resources);
+    }
+  });
+});

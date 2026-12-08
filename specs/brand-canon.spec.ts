@@ -1,5 +1,5 @@
 // W11+W12 spec — end-user contract:
-// 1. the hero rotating headline cycles every 5000ms (was 7000 — user directive)
+// 1. the hero rotating headline cycles every 3000ms (was 7000→5000→3000 — user directives)
 // 2. brand assets are byte-identical to the product canon (fe-v3/static) —
 //    logos and favicons must BE the same files, no drifted copies
 // 3. gradient identity is the product canon sky/indigo (0ea5e9/2485e8/3966e7/
@@ -14,9 +14,10 @@ const FE = 'D:/git/primebrick/primebrick-fe-v3/static';
 const PUB = 'public';
 
 describe('W11 — rotating headline cadence', () => {
-  it('cycles every 5000ms', () => {
-    expect(read('src/components/svelte/RotatingHeadline.svelte')).toContain('}, 5000)');
+  it('cycles every 3000ms', () => {
+    expect(read('src/components/svelte/RotatingHeadline.svelte')).toContain('}, 3000)');
     expect(read('src/components/svelte/RotatingHeadline.svelte')).not.toContain('}, 7000)');
+    expect(read('src/components/svelte/RotatingHeadline.svelte')).not.toContain('}, 5000)');
   });
 });
 
