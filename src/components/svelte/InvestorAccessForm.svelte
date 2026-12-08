@@ -20,6 +20,7 @@
       statusSuccess: string;
       statusErrorBizEmail: string;
       statusErrorGeneric: string;
+      statusErrorConfig: string;
     };
   }
 
@@ -100,7 +101,10 @@
       return;
     }
     if (!turnstileToken) {
-      errorMsg = labels.statusErrorGeneric;
+      // Two very different causes: the widget never rendered (empty sitekey
+      // or unreachable challenge — retrying cannot help) vs the challenge is
+      // still in flight (retrying can). The message must say which.
+      errorMsg = sitekey ? labels.statusErrorGeneric : labels.statusErrorConfig;
       status = 'error';
       return;
     }
