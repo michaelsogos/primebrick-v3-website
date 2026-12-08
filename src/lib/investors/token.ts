@@ -12,6 +12,7 @@ export interface AccessTokenPayload {
   e: string;
   x: number;
   v: 1;
+  l?: string;
 }
 
 function b64urlEncode(bytes: Uint8Array): string {
@@ -54,15 +55,16 @@ export async function signAccessToken(
   secret: string,
   ttlSeconds: number,
   nowSeconds?: number,
+  lang?: string,
 ): Promise<string> {
   const now = nowSeconds ?? Math.floor(Date.now() / 1000);
-  const payload: AccessTokenPayload = { e: email, x: now + ttlSeconds, v: 1 };
+  const payload: AccessTokenPayload = { e: email, x: now + ttlSeconds, v: 1, ...(lang ? { l: lang } : {}) };
   const payloadB64 = b64urlEncode(new TextEncoder().encode(JSON.stringify(payload)));
   const sig = await hmacSha256(secret, payloadB64);
   return `${payloadB64}.${b64urlEncode(sig)}`;
 }
 
-export type VerifyResult = { valid: true; email: string } | { valid: false };
+export type VerifyResult = { valid: true; email: string; lang?: string } | { valid: false };
 
 export async function verifyAccessToken(
   token: string,
@@ -88,7 +90,7 @@ export async function verifyAccessToken(
     const now = nowSeconds ?? Math.floor(Date.now() / 1000);
     if (now >= payload.x) return { valid: false };
 
-    return { valid: true, email: payload.e };
+    return { valid: true, email: payload.e, ...(typeof payload.l === 'string' ? { lang: payload.l } : {}) };
   } catch {
     return { valid: false };
   }

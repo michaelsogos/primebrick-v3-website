@@ -1,0 +1,109 @@
+---
+import { translations, LANGUAGES, type LangCode } from '../../../i18n/translations';
+import Head from '../../../components/astro/Head.astro';
+import TopBanner from '../../../components/astro/TopBanner.astro';
+import Nav from '../../../components/astro/Nav.astro';
+import Footer from '../../../components/astro/Footer.astro';
+import { verifyAccessToken } from '../../../lib/investors/token';
+import { INVESTOR_CATALOG, BUNDLE_KEY } from '../../../lib/investors/catalog';
+import '../../../styles/global.css';
+
+// SSR page — the confidential gate. No cookie, no valid grant → bounce back
+// to the access page. Never prerendered: the gate decision is per-request.
+export const prerender = false;
+
+const { lang } = Astro.params;
+const langCode = (lang ?? 'en') as LangCode;
+if (!LANGUAGES.some((l) => l.code === langCode)) {
+  return Astro.redirect('/en/investors/');
+}
+const t = translations[langCode] ?? translations.en;
+const lib = t.investors.library;
+
+let granted = false;
+try {
+  const { env } = await import('cloudflare:workers');
+  const hmacSecret = env.INVESTORS_HMAC_SECRET as string | undefined;
+  const cookie = Astro.cookies.get('pb_inv')?.value ?? '';
+  if (hmacSecret && cookie) {
+    const result = await verifyAccessToken(cookie, hmacSecret);
+    granted = result.valid;
+  }
+} catch {
+  granted = false;
+}
+
+if (!granted) {
+  return Astro.redirect(`/${langCode}/investors/`);
+}
+
+const isEn = langCode === 'en';
+const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
+---
+
+<!doctype html>
+<html lang={langCode}>
+  <head>
+    <Head
+      lang={langCode}
+      title={lib.metaTitle}
+      description={lib.subtitle}
+      pagePath="investors/library"
+    />
+    <meta name="robots" content="noindex, nofollow" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-sky-500/10 blur-[120px]"></div>
+      <div class="absolute top-1/3 -right-40 h-[400px] w-[400px] rounded-full bg-indigo-500/10 blur-[100px]"></div>
+    </div>
+
+    <TopBanner text={t.banner.text} href={investorsHref} />
+
+    <Nav currentLang={langCode} activePage="investors" />
+
+    <section class="relative z-10 px-6 pt-20 pb-24">
+      <div class="mx-auto max-w-3xl">
+        <h1 class="text-center text-3xl font-bold tracking-tight sm:text-4xl">
+          <span class="bg-gradient-to-r from-sky-400 via-indigo-400 to-cyan-400 bg-clip-text text-transparent">{lib.heading}</span>
+        </h1>
+        <p class="mx-auto mt-4 max-w-xl text-center text-slate-400">{lib.subtitle}</p>
+
+        <div class="mt-8 text-center">
+          <a
+            href={`/api/investors/download/${BUNDLE_KEY}`}
+            class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-sky-600 to-indigo-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:from-sky-500 hover:to-indigo-500"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            {lib.downloadAll}
+          </a>
+        </div>
+
+        <ul class="mt-10 space-y-3">
+          {INVESTOR_CATALOG.map((doc) => (
+            <li class="flex items-center justify-between gap-4 rounded-xl border border-slate-800 bg-slate-900/50 px-5 py-4 backdrop-blur-sm">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="rounded bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-rose-400">{lib.pdfLabel}</span>
+                  <h2 class="truncate font-semibold text-slate-200">{doc.title}</h2>
+                </div>
+                <p class="mt-1 text-sm text-slate-500">{lib.docs[doc.descKey as keyof typeof lib.docs]}</p>
+              </div>
+              <a
+                href={`/api/investors/download/${doc.key}`}
+                class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/60 px-4 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-sky-500/50 hover:text-sky-300"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                {lib.download}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <p class="mx-auto mt-10 max-w-xl text-center text-xs text-slate-600">{lib.note}</p>
+      </div>
+    </section>
+
+    <Footer currentLang={langCode} />
+  </body>
+</html>

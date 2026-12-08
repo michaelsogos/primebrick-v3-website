@@ -33,6 +33,21 @@ describe('access token — sign/verify round trip', () => {
   });
 });
 
+describe('access token — language ride-along (W3)', () => {
+  test('a token signed with a language verifies and returns it', async () => {
+    const token = await signAccessToken(EMAIL, SECRET, 3600, NOW, 'it');
+    const result = await verifyAccessToken(token, SECRET, NOW + 10);
+    expect(result).toEqual({ valid: true, email: EMAIL, lang: 'it' });
+  });
+
+  test('a token signed without language verifies with lang undefined', async () => {
+    const token = await signAccessToken(EMAIL, SECRET, 3600, NOW);
+    const result = await verifyAccessToken(token, SECRET, NOW + 10);
+    expect(result.valid).toBe(true);
+    if (result.valid) expect(result.lang).toBeUndefined();
+  });
+});
+
 describe('access token — rejection cases (unforgeable, expiring)', () => {
   test('expired token is invalid', async () => {
     const token = await signAccessToken(EMAIL, SECRET, 3600, NOW);

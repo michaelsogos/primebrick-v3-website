@@ -124,7 +124,7 @@ export async function POST({ request }: { request: Request }): Promise<Response>
 
     // 5. Stateless token + absolute magic link (origin-derived: localhost
     // in dev, www.primebrick.dev in production — zero config)
-    const token = await signAccessToken(cleanEmail, hmacSecret, TOKEN_TTL_SECONDS);
+    const token = await signAccessToken(cleanEmail, hmacSecret, TOKEN_TTL_SECONDS, undefined, mailLang);
     const origin = new URL(request.url).origin;
     const magicLink = `${origin}/api/investors/verify?token=${token}`;
 
