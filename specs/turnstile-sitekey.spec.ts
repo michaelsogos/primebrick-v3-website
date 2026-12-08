@@ -15,7 +15,7 @@ import { describe, it, expect } from 'vitest';
 const envBase = process.env.BASE_URL;
 const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
 
-const SITEKEY_SHAPE = /0x4[0-9a-zA-Z]{10,}/;
+const SITEKEY_SHAPE = /0x4[0-9a-zA-Z_-]{10,}/;
 
 describe('turnstile sitekey injection (W6)', () => {
   it('investors page inlines a production-shape turnstile sitekey', async () => {

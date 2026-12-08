@@ -6,7 +6,7 @@
 // build-time env var that manual builds could silently miss.
 // The env var still wins when present, so CI/test overrides keep working.
 
-export const TURNSTILE_SITEKEY = ''; // PENDING: real production key — user pastes it from CF dashboard → Turnstile; empty until then (spec stays honestly RED)
+export const TURNSTILE_SITEKEY = '0x4AAAAAAD1-l7wk8fZbU7P6';
 
 export function resolveTurnstileSitekey(envValue: string | undefined): string {
   return envValue && envValue.trim().length > 0 ? envValue : TURNSTILE_SITEKEY;
