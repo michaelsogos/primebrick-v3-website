@@ -117,4 +117,22 @@ describe('W10 review refinement — footer sitemap', () => {
       expect(footer).toContain(labels.resources);
     }
   });
+
+  it('the Resources column links carry inline icons (docs, github, license)', async () => {
+    const html = await navHtml('en');
+    const footer = html.match(/<footer[\s\S]*?<\/footer>/i)![0];
+    for (const href of ['https://docs.primebrick.dev', 'github.com/michaelsogos', 'opensource.org/license/MIT']) {
+      const link = footer.match(new RegExp(`<a[^>]*href="[^"]*${href.replace(/[/.]/g, '\\$&')}[^"]*"[^>]*>[\\s\\S]*?<\\/a>`, 'i'));
+      expect(link, `missing footer link for ${href}`).toBeTruthy();
+      expect(link![0], `footer link ${href} has no inline icon`).toContain('<svg');
+    }
+  });
+
+  it('the Thank You footer link carries the heart icon', async () => {
+    const html = await navHtml('en');
+    const footer = html.match(/<footer[\s\S]*?<\/footer>/i)![0];
+    const link = footer.match(/<a[^>]*href="\/en\/thank-you\/"[^>]*>[\s\S]*?<\/a>/i);
+    expect(link).toBeTruthy();
+    expect(link![0]).toContain('<svg');
+  });
 });

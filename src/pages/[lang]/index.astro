@@ -65,7 +65,7 @@ const thankyouHref = isEn ? '/en/thank-you/' : `/${langCode}/thank-you/`;
         </div>
         <h1 class="text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
           <span class="bg-gradient-to-b from-white to-slate-400 bg-clip-text text-transparent">
-            <RotatingHeadline client:load prefix={t.hero.headlinePrefix} phrases={t.hero.rotatingPhrases} />
+            <RotatingHeadline client:load segments={t.hero.headlineSegments} phrases={t.hero.rotatingPhrases} />
           </span>
         </h1>
         <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-400 sm:text-xl">

@@ -19,7 +19,11 @@ export const translations = {
     nav: { home: 'Home', features: 'Features', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'MIT License', contact: 'Contact', thankyou: 'Thank You', virtualTour: 'Virtual Tour', useCases: 'Use Cases', investors: 'Investors' },
     hero: {
       badge: 'MIT Licensed • Open Source • Multi-Cloud',
-      headlinePrefix: 'The opinionated backoffice framework for',
+      headlineSegments: [
+        { text: 'The opinionated backoffice ' },
+        { strike: 'framework', replacement: 'platform' },
+        { text: ' for' },
+      ],
       headline: 'The opinionated backoffice framework for serious teams',
       subheadline: 'Primebrick v3 is an open-source framework that defines infrastructure, architecture, and coding rules according to best practices. MIT license: use it in commercial projects, no strings attached.',
       ctaGithub: 'See on GitHub®',
@@ -442,7 +446,12 @@ export const translations = {
     nav: { home: 'Home', features: 'Funzionalità', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'Licenza MIT', contact: 'Contatti', thankyou: 'Grazie', virtualTour: 'Tour Virtuale', useCases: 'Casi d\'Uso', investors: 'Investitori' },
     hero: {
       badge: 'Licenza MIT • Open Source • Multi-Cloud',
-      headlinePrefix: 'Il framework backoffice opinionato per',
+      headlineSegments: [
+        { strike: 'Il framework', replacement: 'La piattaforma' },
+        { text: ' backoffice ' },
+        { strike: 'opinionato', replacement: 'opinionata' },
+        { text: ' per' },
+      ],
       headline: 'Il framework backoffice opinionato per team seri',
       subheadline: 'Primebrick v3 è un framework open-source che definisce infrastruttura, architettura e regole di codifica secondo le best practice. Licenza MIT: usalo in progetti commerciali, senza vincoli.',
       ctaGithub: 'Vedi su GitHub®',
@@ -865,7 +874,12 @@ export const translations = {
     nav: { home: 'Startseite', features: 'Funktionen', docs: 'Doku', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'MIT-Lizenz', contact: 'Kontakt', thankyou: 'Danke', virtualTour: 'Virtuelle Tour', useCases: 'Anwendungsfälle', investors: 'Investoren' },
     hero: {
       badge: 'MIT-Lizenziert • Open Source • Multi-Cloud',
-      headlinePrefix: 'Das Opinionated Backoffice-Framework für',
+      headlineSegments: [
+        { strike: 'Das', replacement: 'Die' },
+        { text: ' Opinionated Backoffice-' },
+        { strike: 'Framework', replacement: 'Plattform' },
+        { text: ' für' },
+      ],
       headline: 'Das Opinionated Backoffice-Framework für ernsthafte Teams',
       subheadline: 'Primebrick v3 ist ein Open-Source-Framework, das Infrastruktur, Architektur und Codierungsregeln nach Best Practices definiert. MIT-Lizenz: kommerzielle Nutzung ohne Einschränkungen.',
       ctaGithub: 'Auf GitHub® ansehen',
@@ -1288,7 +1302,10 @@ export const translations = {
     nav: { home: 'Inicio', features: 'Características', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'Licencia MIT', contact: 'Contacto', thankyou: 'Gracias', virtualTour: 'Tour Virtual', useCases: 'Casos de Uso', investors: 'Inversores' },
     hero: {
       badge: 'Licencia MIT • Open Source • Multi-Cloud',
-      headlinePrefix: 'El framework backoffice opinionated para',
+      headlineSegments: [
+        { strike: 'El framework', replacement: 'La plataforma' },
+        { text: ' backoffice opinionated para' },
+      ],
       headline: 'El framework backoffice opinionated para equipos serios',
       subheadline: 'Primebrick v3 es un framework open-source que define infraestructura, arquitectura y reglas de codificación según las mejores prácticas. Licencia MIT: úsalo en proyectos comerciales sin ataduras.',
       ctaGithub: 'Ver en GitHub®',
@@ -1711,7 +1728,10 @@ export const translations = {
     nav: { home: 'Início', features: 'Funcionalidades', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'Licença MIT', contact: 'Contato', thankyou: 'Obrigado', virtualTour: 'Tour Virtual', useCases: 'Casos de Uso', investors: 'Investidores' },
     hero: {
       badge: 'Licença MIT • Open Source • Multi-Cloud',
-      headlinePrefix: 'O framework backoffice opinionated para',
+      headlineSegments: [
+        { strike: 'O framework', replacement: 'A plataforma' },
+        { text: ' backoffice opinionated para' },
+      ],
       headline: 'O framework backoffice opinionated para equipas sérias',
       subheadline: 'Primebrick v3 é um framework open-source que define infraestrutura, arquitetura e regras de codificação segundo as melhores práticas. Licença MIT: use em projetos comerciais, sem amarras.',
       ctaGithub: 'Ver no GitHub®',
@@ -2134,7 +2154,10 @@ export const translations = {
     nav: { home: 'Accueil', features: 'Fonctionnalités', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'Licence MIT', contact: 'Contact', thankyou: 'Merci', virtualTour: 'Tour Virtuel', useCases: 'Cas d\'Usage', investors: 'Investisseurs' },
     hero: {
       badge: 'Licence MIT • Open Source • Multi-Cloud',
-      headlinePrefix: 'Le framework backoffice opinionated pour',
+      headlineSegments: [
+        { strike: 'Le framework', replacement: 'La plateforme' },
+        { text: ' backoffice opinionated pour' },
+      ],
       headline: 'Le framework backoffice opinionated pour les équipes sérieuses',
       subheadline: 'Primebrick v3 est un framework open-source qui définit l\'infrastructure, l\'architecture et les règles de codage selon les meilleures pratiques. Licence MIT : utilisation commerciale sans contraintes.',
       ctaGithub: 'Voir sur GitHub®',

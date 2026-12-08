@@ -28,27 +28,15 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
 const thankyouHref = isEn ? '/en/thank-you/' : `/${langCode}/thank-you/`;
 const useCasesHref = isEn ? '/en/use-cases/' : `/${langCode}/use-cases/`;
 
+// Order is semantic (user directive): descending decision power — vision,
+// budget, architecture, team leadership, implementation, operations.
 const personas = [
   {
-    key: 'developer',
-    accent: 'sky',
-    tagline: 'Ship code, not ceremony.',
-    description: 'Scaffold entities, generate CRUD, ship features. The framework handles auth, RBAC, caching and audit — you write business logic.',
-    icon: '<path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>',
-  },
-  {
-    key: 'tech-leader',
-    accent: 'indigo',
-    tagline: 'Conventions, not meetings.',
-    description: 'Onboard new developers in hours, not weeks. Standards are enforced by the framework, not by code review comments.',
-    icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
-  },
-  {
-    key: 'solution-architect',
-    accent: 'violet',
-    tagline: 'Architecture that survives.',
-    description: 'A layered, modular architecture that scales from a single container to multi-region enterprise without rewrites.',
-    icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    key: 'visionary-entrepreneur',
+    accent: 'amber',
+    tagline: 'Turn ideas into infrastructure.',
+    description: 'AI-native backoffice, multi-tenant SaaS readiness, and an architecture that grows with your ambition — without license fees eating your runway.',
+    icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
   },
   {
     key: 'cto',
@@ -58,11 +46,25 @@ const personas = [
     icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
   },
   {
-    key: 'visionary-entrepreneur',
-    accent: 'amber',
-    tagline: 'Turn ideas into infrastructure.',
-    description: 'AI-native backoffice, multi-tenant SaaS readiness, and an architecture that grows with your ambition — without license fees eating your runway.',
-    icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+    key: 'solution-architect',
+    accent: 'violet',
+    tagline: 'Architecture that survives.',
+    description: 'A layered, modular architecture that scales from a single container to multi-region enterprise without rewrites.',
+    icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  },
+  {
+    key: 'tech-leader',
+    accent: 'indigo',
+    tagline: 'Conventions, not meetings.',
+    description: 'Onboard new developers in hours, not weeks. Standards are enforced by the framework, not by code review comments.',
+    icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  },
+  {
+    key: 'developer',
+    accent: 'sky',
+    tagline: 'Ship code, not ceremony.',
+    description: 'Scaffold entities, generate CRUD, ship features. The framework handles auth, RBAC, caching and audit — you write business logic.',
+    icon: '<path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>',
   },
   {
     key: 'soc-team',
@@ -98,7 +100,7 @@ const accentMap: Record<string, { text: string; bg: string; border: string; grad
     <Head
       lang={langCode}
       title={`PrimeBrick — Use Cases`}
-      description={"Primebrick use cases by persona — Developer, Tech Leader, Solution Architect, CTO, Visionary Entrepreneur, SOC Team."}
+      description={"Primebrick use cases by persona — Visionary Entrepreneur, CTO, Solution Architect, Tech Leader, Developer, SOC Team."}
       pagePath="use-cases"
     />
   </head>
@@ -123,7 +125,7 @@ const accentMap: Record<string, { text: string; bg: string; border: string; grad
             Use Cases
           </div>
           <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">Who builds with Primebrick?</h1>
-          <p class="mt-4 max-w-2xl text-lg text-slate-400">Six personas, one framework. Whether you're writing the code, leading the team, designing the architecture, owning the budget, chasing the vision, or watching the logs — Primebrick meets you where you are.</p>
+          <p class="mt-4 max-w-2xl text-lg text-slate-400">Six personas, one framework. Whether you're chasing the vision, owning the budget, designing the architecture, leading the team, writing the code, or watching the logs — Primebrick meets you where you are.</p>
         </div>
       </section>
 
@@ -182,7 +184,7 @@ const accentMap: Record<string, { text: string; bg: string; border: string; grad
           <h2 class="text-2xl font-bold text-white sm:text-3xl">Ready to see your persona?</h2>
           <p class="mt-3 text-slate-400">Pick the role that matches yours and dive into the details — benefits, workflows, comparisons and FAQs.</p>
           <div class="mt-6 flex flex-wrap justify-center gap-3">
-            <a href={`${useCasesHref}developer/`} class="rounded-xl bg-gradient-to-r from-sky-500 to-cyan-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition-all hover:scale-105">Start with Developer</a>
+            <a href={`${useCasesHref}visionary-entrepreneur/`} class="rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-amber-500/20 transition-all hover:scale-105">Start with Visionary Entrepreneur</a>
             <a href={contactHref} class="rounded-xl border border-slate-700 bg-slate-900/50 px-5 py-2.5 text-sm font-semibold text-slate-200 transition-all hover:border-sky-500 hover:text-sky-400">Get in touch</a>
           </div>
         </div>

@@ -36,24 +36,14 @@
   const t = $derived(translations[langCode] ?? translations.en);
 
   // 6 persona entries: key, href suffix, color, icon SVG inner content, tagline
+  // Order is semantic (user directive): descending decision power — vision,
+  // budget, architecture, team leadership, implementation, operations.
   const personas = $derived([
     {
-      key: 'developer',
-      color: 'sky',
-      icon: '<path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>',
-      tagline: 'Ship code, not ceremony.',
-    },
-    {
-      key: 'tech-leader',
-      color: 'indigo',
-      icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
-      tagline: 'Conventions, not meetings.',
-    },
-    {
-      key: 'solution-architect',
-      color: 'violet',
-      icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
-      tagline: 'Architecture that survives.',
+      key: 'visionary-entrepreneur',
+      color: 'amber',
+      icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+      tagline: 'Turn ideas into infrastructure.',
     },
     {
       key: 'cto',
@@ -62,10 +52,22 @@
       tagline: 'Speed without lock-in.',
     },
     {
-      key: 'visionary-entrepreneur',
-      color: 'amber',
-      icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
-      tagline: 'Turn ideas into infrastructure.',
+      key: 'solution-architect',
+      color: 'violet',
+      icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+      tagline: 'Architecture that survives.',
+    },
+    {
+      key: 'tech-leader',
+      color: 'indigo',
+      icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+      tagline: 'Conventions, not meetings.',
+    },
+    {
+      key: 'developer',
+      color: 'sky',
+      icon: '<path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>',
+      tagline: 'Ship code, not ceremony.',
     },
     {
       key: 'soc-team',
