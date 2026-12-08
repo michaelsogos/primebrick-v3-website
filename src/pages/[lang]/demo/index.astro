@@ -23,6 +23,7 @@ const isEn = langCode === 'en';
 const docsPath = 'https://docs.primebrick.dev';
 const homeHref = isEn ? '/en/' : `/${langCode}/`;
 const contactHref = isEn ? '/en/contact/' : `/${langCode}/contact/`;
+const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
 const thankyouHref = isEn ? '/en/thank-you/' : `/${langCode}/thank-you/`;
 const demoHref = isEn ? '/en/demo/' : `/${langCode}/demo/`;
 const shellHref = `${demoHref}shell/`;
@@ -50,7 +51,7 @@ const versionsHref = `${demoHref}versions/`;
     </div>
 
     <!-- Top banner (sticky, non-dismissible) -->
-    <TopBanner text={t.banner.text} href={contactHref} />
+    <TopBanner text={t.banner.text} href={investorsHref} />
 
     <Nav currentLang={langCode} activeDemo="hub" />
 

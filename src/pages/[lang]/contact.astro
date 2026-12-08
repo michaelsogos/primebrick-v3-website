@@ -25,6 +25,7 @@ const t = translations[langCode] ?? translations.en;
 const isEn = langCode === 'en';
 const docsPath = 'https://docs.primebrick.dev';
 const contactHref = isEn ? '/en/contact/' : `/${langCode}/contact/`;
+const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
 const homeHref = isEn ? '/en/' : `/${langCode}/`;
 const thankyouHref = isEn ? '/en/thank-you/' : `/${langCode}/thank-you/`;
 const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? '';
@@ -49,7 +50,7 @@ const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? '';
     </div>
 
     <!-- Top banner (sticky, non-dismissible) -->
-    <TopBanner text={t.banner.text} href={contactHref} />
+    <TopBanner text={t.banner.text} href={investorsHref} />
 
     <Nav currentLang={langCode} activePage="contact" />
 
