@@ -34,8 +34,8 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
         class="text-slate-300 hover:text-sky-400 transition-colors"
         aria-current={activePage === 'home' ? 'page' : undefined}
       >{t.nav.home}</a>
-      <VirtualTourMegaMenu client:load currentLang={langCode} activeDemo={activeDemo} />
       <UseCasesMegaMenu client:load currentLang={langCode} activePersona={activePersona} />
+      <VirtualTourMegaMenu client:load currentLang={langCode} activeDemo={activeDemo} />
       <a
         href={investorsHref}
         class="group inline-flex items-center gap-1.5 font-semibold transition-transform hover:scale-[1.02]"

@@ -21,9 +21,7 @@ export const translations = {
       badge: 'MIT Licensed • Open Source • Multi-Cloud',
       headlineSegments: [
         { text: 'The opinionated ' },
-        { accentText: 'backoffice' },
-        { text: ' ' },
-        { strike: 'framework', replacement: 'platform' },
+        { accentText: 'backoffice platform' },
         { text: ' for' },
       ],
       headline: 'The definitive backoffice platform',
@@ -470,12 +468,9 @@ export const translations = {
     hero: {
       badge: 'Licenza MIT • Open Source • Multi-Cloud',
       headlineSegments: [
-        { strike: 'Il framework', replacement: 'La piattaforma' },
-        { text: ' ' },
-        { accentText: 'backoffice' },
-        { text: ' ' },
-        { strike: 'opinionato', replacement: 'opinionata' },
-        { text: ' per' },
+        { text: 'La ' },
+        { accentText: 'piattaforma backoffice' },
+        { text: ' opinionata per' },
       ],
       headline: 'La piattaforma backoffice definitiva',
       subheadline: 'Primebrick v3 è una piattaforma open-source che definisce infrastruttura, architettura e regole di codifica secondo le best practice. Licenza MIT: usalo in progetti commerciali, senza vincoli.',
@@ -921,11 +916,8 @@ export const translations = {
     hero: {
       badge: 'MIT-Lizenziert • Open Source • Multi-Cloud',
       headlineSegments: [
-        { strike: 'Das', replacement: 'Die' },
-        { text: ' Opinionated ' },
-        { accentText: 'Backoffice' },
-        { text: '-' },
-        { strike: 'Framework', replacement: 'Plattform' },
+        { text: 'Die opinionated ' },
+        { accentText: 'Backoffice-Plattform' },
         { text: ' für' },
       ],
       headline: 'Die definitive Backoffice-Plattform',
@@ -1372,9 +1364,8 @@ export const translations = {
     hero: {
       badge: 'Licencia MIT • Open Source • Multi-Cloud',
       headlineSegments: [
-        { strike: 'El framework', replacement: 'La plataforma' },
-        { text: ' ' },
-        { accentText: 'backoffice' },
+        { text: 'La ' },
+        { accentText: 'plataforma backoffice' },
         { text: ' opinionated para' },
       ],
       headline: 'La plataforma backoffice definitiva',
@@ -1821,9 +1812,8 @@ export const translations = {
     hero: {
       badge: 'Licença MIT • Open Source • Multi-Cloud',
       headlineSegments: [
-        { strike: 'O framework', replacement: 'A plataforma' },
-        { text: ' ' },
-        { accentText: 'backoffice' },
+        { text: 'A ' },
+        { accentText: 'plataforma backoffice' },
         { text: ' opinionated para' },
       ],
       headline: 'A plataforma backoffice definitiva',
@@ -2270,9 +2260,8 @@ export const translations = {
     hero: {
       badge: 'Licence MIT • Open Source • Multi-Cloud',
       headlineSegments: [
-        { strike: 'Le framework', replacement: 'La plateforme' },
-        { text: ' ' },
-        { accentText: 'backoffice' },
+        { text: 'La ' },
+        { accentText: 'plateforme backoffice' },
         { text: ' opinionated pour' },
       ],
       headline: 'La plateforme backoffice définitive',
