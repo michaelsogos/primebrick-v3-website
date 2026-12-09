@@ -1,5 +1,6 @@
 <script lang="ts">
   import { translations, type LangCode } from '../../i18n/translations';
+  import { getPersonasCopy, getMenuCopy, type PersonaKey } from '../../i18n/use-cases';
 
   let {
     currentLang = 'en',
@@ -35,57 +36,45 @@
   const useCasesHref = $derived(isEn ? '/en/use-cases/' : `/${langCode}/use-cases/`);
   const t = $derived(translations[langCode] ?? translations.en);
 
-  // 6 persona entries: key, href suffix, color, icon SVG inner content, tagline
+  const pc = $derived(getPersonasCopy(langCode));
+  const mc = $derived(getMenuCopy(langCode));
+
+  // 6 persona entries: key, href suffix, color, icon SVG inner content.
+  // Presentation data only — copy lives in src/i18n/use-cases/personas.ts.
   // Order is semantic (user directive): descending decision power — vision,
   // budget, architecture, team leadership, implementation, operations.
-  const personas = $derived([
+  const personas: Array<{ key: PersonaKey; color: string; icon: string }> = [
     {
       key: 'visionary-entrepreneur',
       color: 'amber',
       icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
-      tagline: 'Turn ideas into infrastructure.',
     },
     {
       key: 'cto',
       color: 'emerald',
       icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-      tagline: 'Speed without lock-in.',
     },
     {
       key: 'solution-architect',
       color: 'violet',
       icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
-      tagline: 'Architecture that survives.',
     },
     {
       key: 'tech-leader',
       color: 'indigo',
       icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
-      tagline: 'Conventions, not meetings.',
     },
     {
       key: 'developer',
       color: 'sky',
       icon: '<path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>',
-      tagline: 'Ship code, not ceremony.',
     },
     {
       key: 'soc-team',
       color: 'rose',
       icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/>',
-      tagline: 'Evidence, not promises.',
     },
-  ]);
-
-  // Persona display names (same in all languages — they're role titles)
-  const personaNames: Record<string, string> = {
-    developer: 'Developer',
-    'tech-leader': 'Tech Leader',
-    'solution-architect': 'Solution Architect',
-    cto: 'CTO',
-    'visionary-entrepreneur': 'Visionary Entrepreneur',
-    'soc-team': 'SOC Team',
-  };
+  ];
 
   function personaHref(key: string): string {
     return `${useCasesHref}${key}/`;
@@ -126,7 +115,7 @@
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
         </svg>
-        All Use Cases
+        {mc.allUseCases}
       </a>
       <div class="uc-grid">
         {#each personas as p}
@@ -142,8 +131,8 @@
               </svg>
             </div>
             <div class="uc-card-body">
-              <div class="uc-card-title">{personaNames[p.key]}</div>
-              <div class="uc-card-desc">{p.tagline}</div>
+              <div class="uc-card-title">{pc[p.key].name}</div>
+              <div class="uc-card-desc">{pc[p.key].tagline}</div>
             </div>
           </a>
         {/each}

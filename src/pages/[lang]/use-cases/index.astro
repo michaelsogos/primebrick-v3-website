@@ -1,5 +1,6 @@
 ---
 import { translations, LANGUAGES, type LangCode } from '../../../i18n/translations';
+import { getPersonasCopy, getHubCopy, type PersonaKey } from '../../../i18n/use-cases';
 import Head from '../../../components/astro/Head.astro';
 import TopBanner from '../../../components/astro/TopBanner.astro';
 import Nav from '../../../components/astro/Nav.astro';
@@ -28,61 +29,44 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
 const thankyouHref = isEn ? '/en/thank-you/' : `/${langCode}/thank-you/`;
 const useCasesHref = isEn ? '/en/use-cases/' : `/${langCode}/use-cases/`;
 
+const pc = getPersonasCopy(langCode);
+const hub = getHubCopy(langCode);
+
 // Order is semantic (user directive): descending decision power — vision,
 // budget, architecture, team leadership, implementation, operations.
-const personas = [
+// Presentation data only — copy lives in src/i18n/use-cases/personas.ts.
+const personas: Array<{ key: PersonaKey; accent: string; icon: string }> = [
   {
     key: 'visionary-entrepreneur',
     accent: 'amber',
-    tagline: 'Turn ideas into infrastructure.',
-    description: 'AI-native backoffice, multi-tenant SaaS readiness, and an architecture that grows with your ambition — without license fees eating your runway.',
     icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
   },
   {
     key: 'cto',
     accent: 'emerald',
-    tagline: 'Speed without lock-in.',
-    description: 'MIT-licensed, inspectable, deployable anywhere. Ship faster, pass audits, scale from MVP to enterprise — no platform team required.',
     icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
   },
   {
     key: 'solution-architect',
     accent: 'violet',
-    tagline: 'Architecture that survives.',
-    description: 'A layered, modular architecture that scales from a single container to multi-region enterprise without rewrites.',
     icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   },
   {
     key: 'tech-leader',
     accent: 'indigo',
-    tagline: 'Conventions, not meetings.',
-    description: 'Onboard new developers in hours, not weeks. Standards are enforced by the framework, not by code review comments.',
     icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   },
   {
     key: 'developer',
     accent: 'sky',
-    tagline: 'Ship code, not ceremony.',
-    description: 'Scaffold entities, generate CRUD, ship features. The framework handles auth, RBAC, caching and audit — you write business logic.',
     icon: '<path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>',
   },
   {
     key: 'soc-team',
     accent: 'rose',
-    tagline: 'Evidence, not promises.',
-    description: 'Tamper-evident audit logs, field-level access reviews, real-time security signals, and downloadable compliance evidence with file:line references.',
     icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/>',
   },
 ];
-
-const personaNames: Record<string, string> = {
-  developer: 'Developer',
-  'tech-leader': 'Tech Leader',
-  'solution-architect': 'Solution Architect',
-  cto: 'CTO',
-  'visionary-entrepreneur': 'Visionary Entrepreneur',
-  'soc-team': 'SOC Team',
-};
 
 const accentMap: Record<string, { text: string; bg: string; border: string; gradient: string }> = {
   sky: { text: 'text-sky-400', bg: 'bg-sky-500/10', border: 'border-sky-500/30', gradient: 'from-sky-500 to-cyan-600' },
@@ -99,8 +83,8 @@ const accentMap: Record<string, { text: string; bg: string; border: string; grad
   <head>
     <Head
       lang={langCode}
-      title={`PrimeBrick — Use Cases`}
-      description={"Primebrick use cases by persona — Visionary Entrepreneur, CTO, Solution Architect, Tech Leader, Developer, SOC Team."}
+      title={hub.metaTitle}
+      description={hub.metaDescription}
       pagePath="use-cases"
     />
   </head>
@@ -122,10 +106,10 @@ const accentMap: Record<string, { text: string; bg: string; border: string; grad
         <div class="mx-auto max-w-5xl">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1.5 text-xs font-medium text-sky-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            Use Cases
+            {hub.badge}
           </div>
-          <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">Who builds with Primebrick?</h1>
-          <p class="mt-4 max-w-2xl text-lg text-slate-400">Six personas, one framework. Whether you're chasing the vision, owning the budget, designing the architecture, leading the team, writing the code, or watching the logs — Primebrick meets you where you are.</p>
+          <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{hub.heroTitle}</h1>
+          <p class="mt-4 max-w-2xl text-lg text-slate-400">{hub.heroSubtitle}</p>
         </div>
       </section>
 
@@ -140,11 +124,11 @@ const accentMap: Record<string, { text: string; bg: string; border: string; grad
                   <div class={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl ${a.bg} ${a.text}`}>
                     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={p.icon} />
                   </div>
-                  <h2 class="text-lg font-semibold text-white">{personaNames[p.key]}</h2>
-                  <p class={`mt-1 text-sm font-medium ${a.text}`}>{p.tagline}</p>
-                  <p class="mt-3 text-sm text-slate-400">{p.description}</p>
+                  <h2 class="text-lg font-semibold text-white">{pc[p.key].name}</h2>
+                  <p class={`mt-1 text-sm font-medium ${a.text}`}>{pc[p.key].tagline}</p>
+                  <p class="mt-3 text-sm text-slate-400">{pc[p.key].description}</p>
                   <div class={`mt-4 inline-flex items-center gap-1 text-xs font-semibold ${a.text} group-hover:gap-2 transition-all`}>
-                    Explore
+                    {hub.explore}
                     <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </div>
                 </a>
@@ -157,22 +141,22 @@ const accentMap: Record<string, { text: string; bg: string; border: string; grad
       <!-- How it works strip -->
       <section class="px-6 py-16 border-t border-slate-800/30">
         <div class="mx-auto max-w-5xl">
-          <h2 class="text-2xl font-bold text-white sm:text-3xl">How it works</h2>
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">{hub.howItWorksTitle}</h2>
           <div class="mt-8 grid gap-4 sm:grid-cols-3">
             <div class="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm">
               <div class="text-xs font-mono text-sky-400 mb-2">01</div>
-              <h3 class="text-sm font-semibold text-white">Scaffold</h3>
-              <p class="mt-2 text-sm text-slate-400">Generate your app with one command. Auth, RBAC, multi-tenancy, observability and compliance scanning are already wired in.</p>
+              <h3 class="text-sm font-semibold text-white">{hub.steps[0].title}</h3>
+              <p class="mt-2 text-sm text-slate-400">{hub.steps[0].body}</p>
             </div>
             <div class="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm">
               <div class="text-xs font-mono text-indigo-400 mb-2">02</div>
-              <h3 class="text-sm font-semibold text-white">Build</h3>
-              <p class="mt-2 text-sm text-slate-400">Define entities with decorators. The framework generates CRUD, API routes, admin UI, tests and migrations. You write business logic.</p>
+              <h3 class="text-sm font-semibold text-white">{hub.steps[1].title}</h3>
+              <p class="mt-2 text-sm text-slate-400">{hub.steps[1].body}</p>
             </div>
             <div class="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm">
               <div class="text-xs font-mono text-emerald-400 mb-2">03</div>
-              <h3 class="text-sm font-semibold text-white">Ship</h3>
-              <p class="mt-2 text-sm text-slate-400">Deploy to Docker, Kubernetes, AWS, Azure Container Apps, GCP Cloud Run, or Alibaba Cloud ACK. The compliance scanner generates audit-ready PDFs on every build.</p>
+              <h3 class="text-sm font-semibold text-white">{hub.steps[2].title}</h3>
+              <p class="mt-2 text-sm text-slate-400">{hub.steps[2].body}</p>
             </div>
           </div>
         </div>
@@ -181,11 +165,11 @@ const accentMap: Record<string, { text: string; bg: string; border: string; grad
       <!-- CTA -->
       <section class="px-6 py-20 border-t border-slate-800/30">
         <div class="mx-auto max-w-3xl text-center">
-          <h2 class="text-2xl font-bold text-white sm:text-3xl">Ready to see your persona?</h2>
-          <p class="mt-3 text-slate-400">Pick the role that matches yours and dive into the details — benefits, workflows, comparisons and FAQs.</p>
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">{hub.ctaTitle}</h2>
+          <p class="mt-3 text-slate-400">{hub.ctaBody}</p>
           <div class="mt-6 flex flex-wrap justify-center gap-3">
-            <a href={`${useCasesHref}visionary-entrepreneur/`} class="rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-amber-500/20 transition-all hover:scale-105">Start with Visionary Entrepreneur</a>
-            <a href={contactHref} class="rounded-xl border border-slate-700 bg-slate-900/50 px-5 py-2.5 text-sm font-semibold text-slate-200 transition-all hover:border-sky-500 hover:text-sky-400">Get in touch</a>
+            <a href={`${useCasesHref}visionary-entrepreneur/`} class="rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-amber-500/20 transition-all hover:scale-105">{hub.ctaPrimary}</a>
+            <a href={contactHref} class="rounded-xl border border-slate-700 bg-slate-900/50 px-5 py-2.5 text-sm font-semibold text-slate-200 transition-all hover:border-sky-500 hover:text-sky-400">{hub.ctaContact}</a>
           </div>
         </div>
       </section>
