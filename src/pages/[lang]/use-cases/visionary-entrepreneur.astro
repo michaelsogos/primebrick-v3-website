@@ -149,12 +149,12 @@ const prevPersonaHref = `${useCasesHref}soc-team/`;
             <div class="rounded-2xl border border-rose-500/30 bg-rose-500/5 p-6">
               <div class="text-sm font-semibold text-rose-400">With a proprietary SaaS stack</div>
               <div class="mt-4 space-y-2 text-sm text-slate-400">
-                <div class="flex justify-between"><span>Admin panel SaaS (10 seats)</span><span class="text-rose-400">$100–$1,000/mo</span></div>
-                <div class="flex justify-between"><span>Auth provider</span><span class="text-rose-400">$500/mo</span></div>
-                <div class="flex justify-between"><span>OpenAI API (AI features)</span><span class="text-rose-400">$2,000/mo</span></div>
-                <div class="flex justify-between"><span>Platform engineer (1 FTE)</span><span class="text-rose-400">$100k–$200k/yr (US) · €50k–€100k (EU)</span></div>
-                <div class="flex justify-between"><span>Infrastructure forecast</span><span class="text-rose-400">$50–$300/mo <span class="text-slate-500">(on top)</span></span></div>
-                <div class="flex justify-between"><span>Time to market</span><span class="text-rose-400">8–12 weeks</span></div>
+                <div class="flex justify-between"><span>Admin panel SaaS (10 seats)</span><span class="text-rose-400">$100–$1,000/mo<sup class="ml-0.5 text-[10px] text-slate-500">1</sup></span></div>
+                <div class="flex justify-between"><span>Auth provider</span><span class="text-rose-400">$500/mo<sup class="ml-0.5 text-[10px] text-slate-500">2</sup></span></div>
+                <div class="flex justify-between"><span>OpenAI API (AI features)</span><span class="text-rose-400">$2,000/mo<sup class="ml-0.5 text-[10px] text-slate-500">3</sup></span></div>
+                <div class="flex justify-between"><span>Platform engineer (1 FTE)</span><span class="text-rose-400">$100k–$200k/yr (US) · €50k–€100k (EU)<sup class="ml-0.5 text-[10px] text-slate-500">4</sup></span></div>
+                <div class="flex justify-between"><span>Infrastructure forecast</span><span class="text-rose-400">$50–$300/mo<sup class="ml-0.5 text-[10px] text-slate-500">5</sup> <span class="text-slate-500">(on top)</span></span></div>
+                <div class="flex justify-between"><span>Time to market</span><span class="text-rose-400">8–12 weeks <span class="text-slate-500">(our estimate)</span></span></div>
                 <div class="border-t border-slate-800/50 pt-2 flex justify-between font-semibold"><span>Year-1 cost</span><span class="text-rose-400">~$131k–$242k</span></div>
               </div>
             </div>
@@ -165,13 +165,21 @@ const prevPersonaHref = `${useCasesHref}soc-team/`;
                 <div class="flex justify-between"><span>Auth (OIDC, passkeys, MFA)</span><span class="text-emerald-400">$0 — built in</span></div>
                 <div class="flex justify-between"><span>AI (private LLM container)</span><span class="text-emerald-400">$0 — self-hosted</span></div>
                 <div class="flex justify-between"><span>Platform engineer</span><span class="text-emerald-400">$0 — not needed</span></div>
-                <div class="flex justify-between"><span>Infrastructure forecast</span><span class="text-emerald-400">$50–$300/mo <span class="text-slate-500">(only cost)</span></span></div>
+                <div class="flex justify-between"><span>Infrastructure forecast</span><span class="text-emerald-400">$50–$300/mo<sup class="ml-0.5 text-[10px] text-slate-500">5</sup> <span class="text-slate-500">(only cost)</span></span></div>
                 <div class="flex justify-between"><span>Time to market</span><span class="text-emerald-400">2–5 days</span></div>
                 <div class="border-t border-slate-800/50 pt-2 flex justify-between font-semibold"><span>Year-1 cost</span><span class="text-emerald-400">$600–$3,600/yr</span></div>
               </div>
             </div>
           </div>
           <p class="mt-4 text-center text-sm text-slate-400">With Primebrick your only cost is infrastructure — the servers you choose to run on. No software licenses, no per-seat fees, no platform engineer. That's ~$131k–$242k of runway redirected from SaaS bills to hiring your first product engineer.</p>
+
+          <div class="mx-auto mt-6 max-w-3xl border-t border-slate-800/50 pt-4 text-left text-xs leading-relaxed text-slate-500">
+            <p><sup class="mr-1">1</sup><a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" href="https://retool.com/pricing" target="_blank" rel="noopener">Leading admin-panel SaaS vendors' public pricing pages</a>, accessed 2026-12 — 10-seat deployments typically land in the $150–$650/mo range depending on tier and user mix.</p>
+            <p class="mt-1"><sup class="mr-1">2</sup><a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" href="https://auth0.com/pricing" target="_blank" rel="noopener">Leading identity-provider public pricing pages</a>, accessed 2026-12 — production-grade B2B plans run $150–$800/mo depending on MAU and features.</p>
+            <p class="mt-1"><sup class="mr-1">3</sup><a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI API pricing</a> — the $2,000/mo figure is a startup-scale usage assumption for AI-heavy features, not a list price; metered per token.</p>
+            <p class="mt-1"><sup class="mr-1">4</sup><a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" href="https://www.glassdoor.com/Salaries/platform-engineer-salary-SRCH_KO0,17.htm" target="_blank" rel="noopener">Glassdoor: Platform Engineer salaries, US</a> (median total pay $178k) · <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" href="https://www.glassdoor.com/Salaries/germany-platform-engineer-salary-SRCH_IL.0,7_IN96_KO8,25.htm" target="_blank" rel="noopener">Germany</a> (median €75k), accessed 2026-12.</p>
+            <p class="mt-1"><sup class="mr-1">5</sup><a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" href="https://www.hetzner.com/cloud" target="_blank" rel="noopener">Hetzner Cloud list prices</a>, accessed 2026-12 — representative independent-cloud pricing for the class of infrastructure a Primebrick deployment runs on.</p>
+          </div>
         </div>
       </section>
 
