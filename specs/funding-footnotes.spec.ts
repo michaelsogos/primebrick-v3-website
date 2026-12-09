@@ -203,10 +203,31 @@ describe('year-1 totals are mathematically consistent with the rows (recalculati
   });
 });
 
-describe('FAQ answers are readable — size and brightness (user report)', () => {
-  const faqBlock = (page.match(/Sources &amp; methodology[\s\S]*$/) || [''])[0];
-  it('answers use text-sm and a bright slate', () => {
-    expect(faqBlock).toMatch(/text-sm leading-relaxed text-slate-300/);
-    expect(faqBlock).not.toMatch(/text-xs leading-relaxed text-slate-500/);
+describe('sources accordion matches the page FAQ anatomy exactly (user directive)', () => {
+  const faqIdx = page.indexOf('Sources &amp; methodology');
+  const faqEnd = faqIdx === -1 ? -1 : page.indexOf('</section>', faqIdx);
+  const faqBlock = faqIdx === -1 ? '' : page.slice(faqIdx, faqEnd);
+  it('containers: p-5, backdrop-blur, border /50', () => {
+    const det = faqBlock.match(/<details class="([^"]+)"/g) || [];
+    expect(det.length).toBeGreaterThanOrEqual(5);
+    for (const d of det) {
+      expect(d).toContain('p-5');
+      expect(d).toContain('backdrop-blur-sm');
+      expect(d).toContain('border-slate-800/50');
+    }
+  });
+  it('summaries: font-semibold white with float-right chevron svg', () => {
+    const sums = faqBlock.match(/<summary class="([^"]+)"/g) || [];
+    for (const sm of sums) {
+      expect(sm).toContain('font-semibold');
+      expect(sm).toContain('text-white');
+    }
+    expect(faqBlock).toMatch(/float-right text-slate-500 group-open:rotate-180/);
+    expect(faqBlock).not.toContain('▸');
+  });
+  it('answers: mt-3 text-sm text-slate-400 like the site FAQ', () => {
+    expect(faqBlock).toMatch(/mt-3 text-sm text-slate-400/);
+    expect(faqBlock).not.toMatch(/text-xs/);
+    expect(faqBlock).not.toMatch(/pl-5 text-sm leading-relaxed/);
   });
 });
