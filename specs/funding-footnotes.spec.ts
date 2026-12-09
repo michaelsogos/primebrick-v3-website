@@ -158,3 +158,47 @@ describe('footnotes-as-FAQ — sources become answers to skeptical questions (us
     expect(page).toMatch(/aws\.amazon\.com/);
   });
 });
+
+describe('year-1 totals are mathematically consistent with the rows (recalculation contract)', () => {
+  // parse the monthly figures out of the red card rows and recompute —
+  // the displayed totals must match the recomputation within rounding.
+  const money = (re: RegExp): [number, number] | null => {
+    const m = page.match(re);
+    if (!m) return null;
+    return [Number(m[1].replace(/,/g, '')), Number((m[2] ?? m[1]).replace(/,/g, ''))];
+  };
+  it('red card: year-1 total equals (seats+auth+ai+infra)×12 + salary', () => {
+    const seats = money(/Admin panel SaaS[\s\S]{0,200}\$(\d+)–\$(\d+,?\d*)\/mo/);
+    const auth = money(/Auth provider[\s\S]{0,200}\$(\d+,?\d*)\/mo/);
+    const ai = money(/AI API[\s\S]{0,200}\$(\d+,?\d*)\/mo/);
+    const infra = money(/Infrastructure forecast[\s\S]{0,400}\$(\d+)–\$(\d+)\/mo/);
+    expect(seats && auth && ai && infra, 'could not parse red rows').toBeTruthy();
+    const [sL, sH] = seats!, [aL] = auth!, [aiL] = ai!, [iL, iH] = infra!;
+    const monthlyLow = sL + aL + aiL + iL;
+    const monthlyHigh = sH + aL + aiL + iH;
+    const salaryLow = 100_000, salaryHigh = 200_000;
+    const totalLow = monthlyLow * 12 + salaryLow;
+    const totalHigh = monthlyHigh * 12 + salaryHigh;
+    const displayed = page.match(/Year-1 cost<\/span><span class="text-rose-400">~\$(\d+)k–\$(\d+)k<\/span>/);
+    expect(displayed, 'no displayed red total').toBeTruthy();
+    const [dispLow, dispHigh] = [Number(displayed![1]) * 1000, Number(displayed![2]) * 1000];
+    // totals are rounded to the nearest $1k — tolerance ±1k
+    expect(Math.abs(dispLow - totalLow), `low: displayed ${dispLow} vs recomputed ${totalLow}`).toBeLessThanOrEqual(1000);
+    expect(Math.abs(dispHigh - totalHigh), `high: displayed ${dispHigh} vs recomputed ${totalHigh}`).toBeLessThanOrEqual(1000);
+  });
+  it('green card: year-1 total equals infra×12 exactly', () => {
+    const infra = money(/Infrastructure forecast[\s\S]{0,400}\$(\d+)–\$(\d+)\/mo/);
+    expect(infra).toBeTruthy();
+    const [iL, iH] = infra!;
+    const displayed = page.match(/Year-1 cost<\/span><span class="text-emerald-400">\$(\d+,?\d*)–\$(\d+,?\d*)\/yr<\/span>/);
+    expect(displayed, 'no displayed green total').toBeTruthy();
+    expect(Number(displayed![1].replace(/,/g, ''))).toBe(iL * 12);
+    expect(Number(displayed![2].replace(/,/g, ''))).toBe(iH * 12);
+  });
+  it('the seats row range matches the neutral source cited in the FAQ ($50–$650)', () => {
+    const seats = money(/Admin panel SaaS[\s\S]{0,200}\$(\d+)–\$(\d+,?\d*)\/mo/);
+    expect(seats).toBeTruthy();
+    expect(seats![0]).toBe(50);
+    expect(seats![1]).toBe(650);
+  });
+});
