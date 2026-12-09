@@ -134,3 +134,27 @@ describe('infra costs are SEPARATE and both necessary (user correction 2)', () =
     expect(lower).toMatch(/machine[^.]{0,120}\$30|\$30[–-]60/);
   });
 });
+
+describe('footnotes-as-FAQ — sources become answers to skeptical questions (user directive)', () => {
+  it('the source block is a details/summary accordion with ≥4 items', () => {
+    const details = page.match(/<details[\s>]/g) || [];
+    expect(details.length).toBeGreaterThanOrEqual(4);
+    const summaries = page.match(/<summary[\s>]/g) || [];
+    expect(summaries.length).toBeGreaterThanOrEqual(4);
+  });
+  it('each entry is a real question the skeptic would ask', () => {
+    const lower = page.toLowerCase();
+    expect(lower).toMatch(/where do .{0,60}(cost|figures?|numbers?|pricing).{0,20}\?/);
+    expect(lower).toMatch(/(what|how much|where).{0,80}infrastructure.{0,40}\?/);
+  });
+  it('numbered superscript refs are gone from rows — no orphans', () => {
+    expect(page).not.toMatch(/<sup class="ml-0\.5 text-\[10px\] text-slate-500">\d<\/sup>/);
+  });
+  it('the neutral source links survive inside the answers', () => {
+    expect(page).toMatch(/dbvis\.com/);
+    expect(page).toMatch(/guptadeepak\.com/);
+    expect(page).toMatch(/artificialanalysis\.ai/);
+    expect(page).toMatch(/glassdoor\.com/);
+    expect(page).toMatch(/aws\.amazon\.com/);
+  });
+});
