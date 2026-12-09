@@ -103,3 +103,14 @@ describe('AI API row — provider-neutral framing (user directive)', () => {
     expect(lower).toMatch(/end-user|end user|processes/);
   });
 });
+
+describe('infra composition honesty — the machine IS the floor (user correction)', () => {
+  it('footnote states the machine cost floor explicitly — nothing runs for free', () => {
+    const lower = page.toLowerCase();
+    // the composition must name the machine/host as the cost floor,
+    // not present self-hosted components as near-zero marginal
+    expect(lower).toMatch(/machine|host|vps|instance/);
+    expect(lower).toMatch(/\$30[–-]?\$?60|\$30|740|hours?/);
+    expect(lower).not.toMatch(/starts around \$10[–-]50/);
+  });
+});
