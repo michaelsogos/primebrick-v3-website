@@ -18,12 +18,16 @@ export interface VisionaryEntrepreneurPageCopy {
   };
   funding: {
     title: string;
+    itemHeader: string;
     proprietaryTitle: string;
     primebrickTitle: string;
-    proprietaryRows: Array<{ label: string; labelNote?: string; value: string; valueNote?: string }>;
-    primebrickRows: Array<{ label: string; labelNote?: string; value: string; valueNote?: string }>;
-    proprietaryTotal: { label: string; value: string };
-    primebrickTotal: { label: string; value: string };
+    rows: Array<{
+      label: string;
+      labelNote?: string;
+      proprietary: { value: string; valueNote?: string };
+      primebrick: { value: string; valueNote?: string };
+    }>;
+    total: { label: string; proprietaryValue: string; primebrickValue: string };
     closingNote: string;
     sourcesTitle: string;
     sources: Array<{ q: string; a: string }>;
@@ -128,40 +132,44 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
     },
     funding: {
       title: 'The funding math',
+      itemHeader: 'Item',
       proprietaryTitle: 'With a proprietary SaaS stack',
       primebrickTitle: 'With Primebrick',
-      proprietaryRows: [
-        { label: 'Admin panel SaaS (10 seats)', value: '$50–$650/mo' },
-        { label: 'Auth provider', value: '$500/mo' },
+      rows: [
+        {
+          label: 'Admin panel SaaS (10 seats)',
+          proprietary: { value: '$50–$650/mo' },
+          primebrick: { value: '$0', valueNote: 'MIT license' },
+        },
+        {
+          label: 'Auth',
+          proprietary: { value: '$500/mo' },
+          primebrick: { value: '$0 — built in', valueNote: 'OIDC, passkeys, MFA' },
+        },
         {
           label: 'AI API — any OpenAI-compatible provider',
           labelNote: 'end-user features & processes, usage-based',
-          value: '$2,000/mo',
+          proprietary: { value: '$2,000/mo' },
+          primebrick: { value: '$0 — self-hosted', valueNote: 'private LLM container' },
         },
-        { label: 'Platform engineer (1 FTE)', value: '$100k–$200k/yr (US) · €50k–€100k (EU)' },
+        {
+          label: 'Platform engineer (1 FTE)',
+          proprietary: { value: '$100k–$200k/yr (US) · €50k–€100k (EU)' },
+          primebrick: { value: '$0 — not needed' },
+        },
         {
           label: 'Infrastructure forecast',
           labelNote: 'container engine · PostgreSQL · Redis · private networking',
-          value: '$100–$500/mo',
-          valueNote: '(fixed cost — either way)',
+          proprietary: { value: '$100–$500/mo', valueNote: '(fixed cost — either way)' },
+          primebrick: { value: '$100–$500/mo', valueNote: '(the only fixed cost)' },
         },
-        { label: 'Time to market', value: '8–12 weeks', valueNote: '(our estimate)' },
-      ],
-      primebrickRows: [
-        { label: 'License fee', value: '$0' },
-        { label: 'Auth (OIDC, passkeys, MFA)', value: '$0 — built in' },
-        { label: 'AI (private LLM container)', value: '$0 — self-hosted' },
-        { label: 'Platform engineer', value: '$0 — not needed' },
         {
-          label: 'Infrastructure forecast',
-          labelNote: 'container engine · PostgreSQL · Redis · private networking',
-          value: '$100–$500/mo',
-          valueNote: '(the only fixed cost)',
+          label: 'Time to market',
+          proprietary: { value: '8–12 weeks', valueNote: '(our estimate)' },
+          primebrick: { value: '2–5 days' },
         },
-        { label: 'Time to market', value: '2–5 days' },
       ],
-      proprietaryTotal: { label: 'Year-1 cost', value: '~$132k–$244k' },
-      primebrickTotal: { label: 'Year-1 cost', value: '$1,200–$6,000/yr' },
+      total: { label: 'Year-1 cost', proprietaryValue: '~$132k–$244k', primebrickValue: '$1,200–$6,000/yr' },
       closingNote:
         "With Primebrick your only cost is infrastructure — the servers you choose to run on. No software licenses, no per-seat fees, no platform engineer. That's ~$132k–$244k of runway redirected from SaaS bills to hiring your first product engineer.",
       sourcesTitle: 'Sources & methodology',
@@ -326,40 +334,44 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
     },
     funding: {
       title: 'La matematica del funding',
+      itemHeader: 'Voce',
       proprietaryTitle: 'Con uno stack SaaS proprietario',
       primebrickTitle: 'Con Primebrick',
-      proprietaryRows: [
-        { label: 'Admin panel SaaS (10 utenti)', value: '$50–$650/mese' },
-        { label: 'Provider di auth', value: '$500/mese' },
+      rows: [
+        {
+          label: 'Admin panel SaaS (10 utenti)',
+          proprietary: { value: '$50–$650/mese' },
+          primebrick: { value: '$0', valueNote: 'Licenza MIT' },
+        },
+        {
+          label: 'Auth',
+          proprietary: { value: '$500/mese' },
+          primebrick: { value: '$0 — integrata', valueNote: 'OIDC, passkeys, MFA' },
+        },
         {
           label: 'API AI — qualsiasi provider OpenAI-compatible',
           labelNote: "funzionalità e processi per l'utente finale, a consumo",
-          value: '$2,000/mese',
+          proprietary: { value: '$2,000/mese' },
+          primebrick: { value: '$0 — self-hosted', valueNote: 'LLM container privato' },
         },
-        { label: 'Platform engineer (1 FTE)', value: '$100k–$200k/anno (US) · €50k–€100k (EU)' },
+        {
+          label: 'Platform engineer (1 FTE)',
+          proprietary: { value: '$100k–$200k/anno (US) · €50k–€100k (EU)' },
+          primebrick: { value: '$0 — non necessario' },
+        },
         {
           label: 'Previsione infrastruttura',
           labelNote: 'container engine · PostgreSQL · Redis · rete privata',
-          value: '$100–$500/mese',
-          valueNote: '(costo fisso — in ogni caso)',
+          proprietary: { value: '$100–$500/mese', valueNote: '(costo fisso — in ogni caso)' },
+          primebrick: { value: '$100–$500/mese', valueNote: "(l'unico costo fisso)" },
         },
-        { label: 'Time to market', value: '8–12 settimane', valueNote: '(nostra stima)' },
-      ],
-      primebrickRows: [
-        { label: 'Costo di licenza', value: '$0' },
-        { label: 'Auth (OIDC, passkeys, MFA)', value: '$0 — integrata' },
-        { label: 'AI (LLM container privato)', value: '$0 — self-hosted' },
-        { label: 'Platform engineer', value: '$0 — non necessario' },
         {
-          label: 'Previsione infrastruttura',
-          labelNote: 'container engine · PostgreSQL · Redis · rete privata',
-          value: '$100–$500/mese',
-          valueNote: "(l'unico costo fisso)",
+          label: 'Time to market',
+          proprietary: { value: '8–12 settimane', valueNote: '(nostra stima)' },
+          primebrick: { value: '2–5 giorni' },
         },
-        { label: 'Time to market', value: '2–5 giorni' },
       ],
-      proprietaryTotal: { label: 'Costo del primo anno', value: '~$132k–$244k' },
-      primebrickTotal: { label: 'Costo del primo anno', value: '$1,200–$6,000/anno' },
+      total: { label: 'Costo del primo anno', proprietaryValue: '~$132k–$244k', primebrickValue: '$1,200–$6,000/anno' },
       closingNote:
         "Con Primebrick il tuo unico costo è l'infrastruttura — i server su cui scegli di girare. Nessuna licenza software, nessun costo per utente, nessun platform engineer. Sono ~$132k–$244k di runway reindirizzati dalle bollette SaaS all'assunzione del tuo primo product engineer.",
       sourcesTitle: 'Fonti e metodologia',
