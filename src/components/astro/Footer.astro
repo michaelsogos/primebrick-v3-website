@@ -1,5 +1,6 @@
 ---
 import { translations, type LangCode } from '../../i18n/translations';
+import { getPersonasCopy } from '../../i18n/use-cases';
 import GitHubIcon from '../GitHubIcon.astro';
 import pkg from '../../../package.json';
 
@@ -30,16 +31,19 @@ const demoLinks = [
   { href: `${demoHref}versions/`, label: t.demo.card.versions.title },
 ];
 
-// Persona display names are role titles — language-invariant by design.
+// Persona names come from the shared use-cases copy — job titles stay
+// English in every language, while Visionary Entrepreneur is localized
+// (it is a persona archetype, not a job title in use).
 // Order is semantic (user directive): descending decision power — vision,
 // budget, architecture, team leadership, implementation, operations.
+const footerPersonas = getPersonasCopy(langCode);
 const personaLinks = [
-  { href: `${useCasesHref}visionary-entrepreneur/`, label: 'Visionary Entrepreneur' },
-  { href: `${useCasesHref}cto/`, label: 'CTO' },
-  { href: `${useCasesHref}solution-architect/`, label: 'Solution Architect' },
-  { href: `${useCasesHref}tech-leader/`, label: 'Tech Leader' },
-  { href: `${useCasesHref}developer/`, label: 'Developer' },
-  { href: `${useCasesHref}soc-team/`, label: 'SOC Team' },
+  { href: `${useCasesHref}visionary-entrepreneur/`, label: footerPersonas['visionary-entrepreneur'].name },
+  { href: `${useCasesHref}cto/`, label: footerPersonas['cto'].name },
+  { href: `${useCasesHref}solution-architect/`, label: footerPersonas['solution-architect'].name },
+  { href: `${useCasesHref}tech-leader/`, label: footerPersonas['tech-leader'].name },
+  { href: `${useCasesHref}developer/`, label: footerPersonas['developer'].name },
+  { href: `${useCasesHref}soc-team/`, label: footerPersonas['soc-team'].name },
 ];
 ---
 

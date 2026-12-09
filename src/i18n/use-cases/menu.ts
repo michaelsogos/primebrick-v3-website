@@ -7,4 +7,16 @@ export const menuCopy: LangCopy<MenuCopy> = {
   it: {
     allUseCases: "Tutti i Casi d'Uso",
   },
+  de: {
+    allUseCases: 'Alle Anwendungsfälle',
+  },
+  es: {
+    allUseCases: 'Todos los casos de uso',
+  },
+  pt: {
+    allUseCases: 'Todos os casos de uso',
+  },
+  fr: {
+    allUseCases: "Tous les cas d'usage",
+  },
 };

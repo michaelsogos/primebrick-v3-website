@@ -85,13 +85,27 @@ describe('IT positive change — hub speaks Italian to Italian visitors', () => 
   });
 });
 
-describe('fallback contract — languages without a wave yet keep English copy', () => {
-  test('/de/use-cases/ still renders the English copy unchanged', async () => {
-    const { status, html } = await getHtml('/de/use-cases/');
-    expect(status).toBe(200);
-    const text = extractVisibleText(html).join('\n');
-    expect(text).toContain('Who builds with Primebrick?');
-    expect(text).toContain('Turn ideas into infrastructure.');
+describe('fallback contract — pickLang falls back to English for entries without a wave yet', () => {
+  // R3-T5 completed all six site languages (de/es/pt/fr waves landed), so the
+  // fallback no longer applies to any served locale. The mechanism is still the
+  // contract for any future language wave — test it at unit level, not through
+  // a served locale that no longer falls back.
+  test('pickLang returns the en entry when the requested language entry is absent', async () => {
+    const { pickLang } = await import('../src/i18n/use-cases/index');
+    const copy = { en: { v: 'english' }, it: { v: 'italiano' } };
+    expect(pickLang(copy as never, 'de')).toEqual({ v: 'english' });
+    expect(pickLang(copy as never, 'it')).toEqual({ v: 'italiano' });
+    expect(pickLang(copy as never, 'en')).toEqual({ v: 'english' });
+  });
+  test('every served language has a real entry in all shared use-cases modules', async () => {
+    const { personasCopy } = await import('../src/i18n/use-cases/personas');
+    const { hubCopy } = await import('../src/i18n/use-cases/hub');
+    const { menuCopy } = await import('../src/i18n/use-cases/menu');
+    for (const lang of ['en', 'it', 'de', 'es', 'pt', 'fr']) {
+      expect((personasCopy as Record<string, unknown>)[lang], `personas ${lang}`).toBeTruthy();
+      expect((hubCopy as Record<string, unknown>)[lang], `hub ${lang}`).toBeTruthy();
+      expect((menuCopy as Record<string, unknown>)[lang], `menu ${lang}`).toBeTruthy();
+    }
   });
 });
 
