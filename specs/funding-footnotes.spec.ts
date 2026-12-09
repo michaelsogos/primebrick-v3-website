@@ -78,3 +78,17 @@ describe('R1 refinement — neutral sources + infra redesign (user directives)',
     expect(lower).toMatch(/per-seat|per seat/);
   });
 });
+
+describe('hint layout — parentheticals render UNDER the value, never right (user directive)', () => {
+  it.each(['(fixed cost — either way)', '(the only fixed cost)', '(our estimate)'])(
+    'hint "%s" is on its own line below the value',
+    (hint) => {
+      const idx = page.indexOf(hint);
+      expect(idx).toBeGreaterThan(-1);
+      // the hint must be preceded by a line break within a few characters —
+      // inline-right placement (a bare space) is the rejected layout
+      const before = page.slice(Math.max(0, idx - 120), idx);
+      expect(before).toMatch(/<br\s*\/?>\s*(<span[^>]*>\s*)?$/);
+    },
+  );
+});
