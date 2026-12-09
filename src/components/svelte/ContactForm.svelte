@@ -33,6 +33,9 @@
   let turnstileToken = $state<string | null>(null);
   let turnstileWidgetId: string | null = null;
 
+  type SubmissionPayload = { name: string; email: string; message: string };
+  let pendingSubmission: SubmissionPayload | null = null;
+
   let status = $state<'idle' | 'sending' | 'success' | 'error'>('idle');
   let errorMsg = $state('');
   let fieldErrors = $state<Record<string, string>>({});
@@ -50,6 +53,21 @@
     return Object.keys(errs).length === 0;
   }
 
+  function resetTurnstile() {
+    turnstileToken = null;
+    if (turnstileWidgetId && (window as any).turnstile) {
+      (window as any).turnstile.reset(turnstileWidgetId);
+    }
+  }
+
+  function failPendingTurnstile(message: string) {
+    turnstileToken = null;
+    if (!pendingSubmission) return;
+    pendingSubmission = null;
+    errorMsg = message;
+    status = 'error';
+  }
+
   // Cloudflare Turnstile: explicit render so we control the widget lifecycle.
   // The Turnstile script is loaded once via a <script> tag in the template.
   function renderTurnstile() {
@@ -59,9 +77,20 @@
     if (!container || turnstileWidgetId) return;
     turnstileWidgetId = w.render(container, {
       sitekey,
-      callback: (token: string) => { turnstileToken = token; },
-      'expired-callback': () => { turnstileToken = null; },
-      'error-callback': () => { turnstileToken = null; },
+      callback: (token: string) => {
+        turnstileToken = token;
+        const payload = pendingSubmission;
+        pendingSubmission = null;
+        if (payload) void submitContact(payload);
+      },
+      'expired-callback': () => { failPendingTurnstile(labels.turnstileExpired); },
+      'error-callback': () => {
+        failPendingTurnstile(labels.error);
+        return true;
+      },
+      'timeout-callback': () => { failPendingTurnstile(labels.error); },
+      appearance: 'interaction-only',
+      execution: 'execute',
       theme: 'dark',
     });
   }
@@ -95,6 +124,41 @@
     return () => { cancelled = true; };
   });
 
+  async function submitContact(payload: SubmissionPayload) {
+    status = 'sending';
+    const token = turnstileToken;
+    if (!token) {
+      errorMsg = labels.error;
+      status = 'error';
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: payload.name,
+          email: payload.email,
+          message: payload.message,
+          turnstileToken: token,
+        }),
+      });
+      if (res.ok) {
+        status = 'success';
+        name = ''; email = ''; message = '';
+      } else {
+        const data = await res.json().catch(() => ({}));
+        errorMsg = data?.error || labels.error;
+        status = 'error';
+      }
+    } catch {
+      errorMsg = labels.error;
+      status = 'error';
+    }
+    resetTurnstile();
+  }
+
   async function handleSubmit(e: SubmitEvent) {
     e.preventDefault();
     if (status === 'sending') return;
@@ -102,45 +166,28 @@
     errorMsg = '';
 
     if (!validate()) return;
+
+    const payload: SubmissionPayload = { name: name.trim(), email: email.trim(), message: message.trim() };
     if (!turnstileToken) {
-      errorMsg = labels.turnstileNotSolved;
-      status = 'error';
+      const w = (window as any).turnstile;
+      if (!turnstileWidgetId || !w) {
+        errorMsg = labels.error;
+        status = 'error';
+        return;
+      }
+      pendingSubmission = payload;
+      status = 'sending';
+      try {
+        w.execute('#cf-turnstile');
+      } catch {
+        pendingSubmission = null;
+        errorMsg = labels.error;
+        status = 'error';
+      }
       return;
     }
 
-    status = 'sending';
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          message: message.trim(),
-          turnstileToken,
-        }),
-      });
-      if (res.ok) {
-        status = 'success';
-        name = ''; email = ''; message = '';
-        turnstileToken = null;
-        if (turnstileWidgetId && (window as any).turnstile) {
-          (window as any).turnstile.reset(turnstileWidgetId);
-        }
-      } else {
-        const data = await res.json().catch(() => ({}));
-        errorMsg = data?.error || labels.error;
-        status = 'error';
-        // Turnstile token is single-use; reset for next attempt.
-        if (turnstileWidgetId && (window as any).turnstile) {
-          (window as any).turnstile.reset(turnstileWidgetId);
-          turnstileToken = null;
-        }
-      }
-    } catch {
-      errorMsg = labels.error;
-      status = 'error';
-    }
+    await submitContact(payload);
   }
 </script>
 

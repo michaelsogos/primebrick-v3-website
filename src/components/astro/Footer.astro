@@ -17,6 +17,9 @@ const isEn = langCode === 'en';
 const demoHref = isEn ? '/en/demo/' : `/${langCode}/demo/`;
 const useCasesHref = isEn ? '/en/use-cases/' : `/${langCode}/use-cases/`;
 const contactHref = isEn ? '/en/contact/' : `/${langCode}/contact/`;
+const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
+const thankyouHref = isEn ? '/en/thank-you/' : `/${langCode}/thank-you/`;
+const docsPath = 'https://docs.primebrick.dev';
 
 // Internal-link surface — keeps every indexable page reachable from every
 // page's footer (SEO: sitemap URLs must also be crawlable via links).
@@ -28,19 +31,21 @@ const demoLinks = [
 ];
 
 // Persona display names are role titles — language-invariant by design.
+// Order is semantic (user directive): descending decision power — vision,
+// budget, architecture, team leadership, implementation, operations.
 const personaLinks = [
-  { href: `${useCasesHref}developer/`, label: 'Developer' },
-  { href: `${useCasesHref}tech-leader/`, label: 'Tech Leader' },
-  { href: `${useCasesHref}solution-architect/`, label: 'Solution Architect' },
-  { href: `${useCasesHref}cto/`, label: 'CTO' },
   { href: `${useCasesHref}visionary-entrepreneur/`, label: 'Visionary Entrepreneur' },
+  { href: `${useCasesHref}cto/`, label: 'CTO' },
+  { href: `${useCasesHref}solution-architect/`, label: 'Solution Architect' },
+  { href: `${useCasesHref}tech-leader/`, label: 'Tech Leader' },
+  { href: `${useCasesHref}developer/`, label: 'Developer' },
   { href: `${useCasesHref}soc-team/`, label: 'SOC Team' },
 ];
 ---
 
 <footer class="relative z-10 border-t border-slate-800/50 px-6 py-8">
   <div class="mx-auto max-w-7xl">
-    <nav class="mb-8 grid grid-cols-2 gap-8 sm:grid-cols-3" aria-label="Footer">
+    <nav class="mb-8 grid grid-cols-2 gap-8 sm:grid-cols-4" aria-label="Footer">
       <div>
         <h3 class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{t.nav.virtualTour}</h3>
         <ul class="space-y-2 text-sm text-slate-500">
@@ -53,30 +58,93 @@ const personaLinks = [
       <div>
         <h3 class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{t.nav.useCases}</h3>
         <ul class="space-y-2 text-sm text-slate-500">
+          <li><a href={useCasesHref} class="transition-colors hover:text-sky-400">{t.footer.allUseCases}</a></li>
           {personaLinks.map((l) => (
             <li><a href={l.href} class="transition-colors hover:text-sky-400">{l.label}</a></li>
           ))}
         </ul>
       </div>
       <div>
-        <h3 class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{t.nav.contact}</h3>
+        <h3 class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{t.footer.company}</h3>
         <ul class="space-y-2 text-sm text-slate-500">
-          <li><a href={contactHref} class="transition-colors hover:text-sky-400">{t.nav.contact}</a></li>
+          <li>
+            <a href={investorsHref} class="inline-flex items-center gap-1.5 transition-colors hover:text-sky-400">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 7L13.5 15.5L8.5 10.5L2 17" />
+                <path d="M16 7H22V13" />
+              </svg>
+              {t.nav.investors}
+            </a>
+          </li>
+          <li>
+            <a href={contactHref} class="inline-flex items-center gap-1.5 transition-colors hover:text-sky-400">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              {t.nav.contact}
+            </a>
+          </li>
+          <li>
+            <a href={thankyouHref} class="inline-flex items-center gap-1.5 transition-colors hover:text-sky-400">
+              <svg class="h-3.5 w-3.5 text-rose-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z" />
+              </svg>
+              {t.nav.thankyou}
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{t.footer.resources}</h3>
+        <ul class="space-y-2 text-sm text-slate-500">
+          <li>
+            <a href={docsPath} class="inline-flex items-center gap-1.5 transition-colors hover:text-sky-400" target="_blank" rel="noopener">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+              {t.nav.docs}
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/michaelsogos/primebrick-v3-website"
+              class="inline-flex items-center gap-1.5 transition-colors hover:text-sky-400"
+              target="_blank"
+              rel="noopener"
+            >
+              <GitHubIcon class="h-3.5 w-3.5" />
+              GitHub®
+            </a>
+          </li>
+          <li>
+            <a href="https://opensource.org/license/MIT" class="inline-flex items-center gap-1.5 transition-colors hover:text-sky-400" target="_blank" rel="noopener">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                <path d="M7 21h10" />
+                <path d="M12 3v18" />
+                <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+              </svg>
+              {t.nav.license}
+            </a>
+          </li>
         </ul>
       </div>
     </nav>
-    <div class="flex items-center justify-between border-t border-slate-800/50 pt-6 text-sm text-slate-500">
+    <div class="flex flex-col gap-4 border-t border-slate-800/50 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
       <span>&copy; 2026 {t.footer.copyright}</span>
-      <div class="flex items-center gap-4">
+      <div class="flex flex-wrap items-center gap-4">
         <span class="text-xs text-slate-600">v{version}</span>
         <a
           href="https://github.com/michaelsogos/primebrick-v3-website"
           class="inline-flex items-center gap-1.5 hover:text-sky-400 transition-colors"
           target="_blank"
           rel="noopener"
+          aria-label="GitHub®"
         >
           <GitHubIcon class="h-4 w-4" />
-          GitHub®
         </a>
       </div>
     </div>

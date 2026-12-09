@@ -31,6 +31,9 @@
   let turnstileToken = $state<string | null>(null);
   let turnstileWidgetId: string | null = null;
 
+  type SubmissionPayload = { email: string; name?: string };
+  let pendingSubmission: SubmissionPayload | null = null;
+
   let status = $state<'idle' | 'sending' | 'success' | 'error'>('idle');
   let errorMsg = $state('');
 
@@ -45,6 +48,21 @@
     return obviousFreeProviders.includes(domain);
   }
 
+  function resetTurnstile() {
+    turnstileToken = null;
+    if (turnstileWidgetId && (window as any).turnstile) {
+      (window as any).turnstile.reset(turnstileWidgetId);
+    }
+  }
+
+  function failPendingTurnstile() {
+    turnstileToken = null;
+    if (!pendingSubmission) return;
+    pendingSubmission = null;
+    errorMsg = labels.statusErrorGeneric;
+    status = 'error';
+  }
+
   function renderTurnstile() {
     if (!sitekey) return; // dev without PUBLIC_TURNSTILE_SITEKEY — never render with an empty key
     const w = (window as any).turnstile;
@@ -53,9 +71,20 @@
     if (!container || turnstileWidgetId) return;
     turnstileWidgetId = w.render(container, {
       sitekey,
-      callback: (token: string) => { turnstileToken = token; },
-      'expired-callback': () => { turnstileToken = null; },
-      'error-callback': () => { turnstileToken = null; },
+      callback: (token: string) => {
+        turnstileToken = token;
+        const payload = pendingSubmission;
+        pendingSubmission = null;
+        if (payload) void submitAccessRequest(payload);
+      },
+      'expired-callback': () => { failPendingTurnstile(); },
+      'error-callback': () => {
+        failPendingTurnstile();
+        return true;
+      },
+      'timeout-callback': () => { failPendingTurnstile(); },
+      appearance: 'interaction-only',
+      execution: 'execute',
       theme: 'dark',
     });
   }
@@ -88,37 +117,24 @@
     return () => { cancelled = true; };
   });
 
-  async function handleSubmit(e: SubmitEvent) {
-    e.preventDefault();
-    if (status === 'sending') return;
-    status = 'idle';
-    errorMsg = '';
-
-    const addr = email.trim();
-    if (!emailRe.test(addr) || isObviouslyFree(addr)) {
-      errorMsg = labels.statusErrorBizEmail;
-      status = 'error';
-      return;
-    }
-    if (!turnstileToken) {
-      // Two very different causes: the widget never rendered (empty sitekey
-      // or unreachable challenge — retrying cannot help) vs the challenge is
-      // still in flight (retrying can). The message must say which.
-      errorMsg = sitekey ? labels.statusErrorGeneric : labels.statusErrorConfig;
-      status = 'error';
-      return;
-    }
-
+  async function submitAccessRequest(payload: SubmissionPayload) {
     status = 'sending';
+    const token = turnstileToken;
+    if (!token) {
+      errorMsg = labels.statusErrorGeneric;
+      status = 'error';
+      return;
+    }
+
     try {
       const res = await fetch('/api/investors/access-request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          email: addr,
-          name: name.trim() || undefined,
+          email: payload.email,
+          name: payload.name,
           lang,
-          turnstileToken,
+          turnstileToken: token,
         }),
       });
       if (res.ok) {
@@ -132,6 +148,48 @@
       errorMsg = labels.statusErrorGeneric;
       status = 'error';
     }
+    if (status !== 'success') resetTurnstile();
+  }
+
+  async function handleSubmit(e: SubmitEvent) {
+    e.preventDefault();
+    if (status === 'sending') return;
+    status = 'idle';
+    errorMsg = '';
+
+    const addr = email.trim();
+    if (!emailRe.test(addr) || isObviouslyFree(addr)) {
+      errorMsg = labels.statusErrorBizEmail;
+      status = 'error';
+      return;
+    }
+
+    const payload: SubmissionPayload = { email: addr, name: name.trim() || undefined };
+    if (!turnstileToken) {
+      const w = (window as any).turnstile;
+      if (!sitekey) {
+        errorMsg = labels.statusErrorConfig;
+        status = 'error';
+        return;
+      }
+      if (!turnstileWidgetId || !w) {
+        errorMsg = labels.statusErrorGeneric;
+        status = 'error';
+        return;
+      }
+      pendingSubmission = payload;
+      status = 'sending';
+      try {
+        w.execute('#cf-turnstile-investors');
+      } catch {
+        pendingSubmission = null;
+        errorMsg = labels.statusErrorGeneric;
+        status = 'error';
+      }
+      return;
+    }
+
+    await submitAccessRequest(payload);
   }
 </script>
 
@@ -160,7 +218,9 @@
     />
   </div>
 
-  <div id="cf-turnstile-investors" class="min-h-[65px]"></div>
+  <div class="flex justify-center">
+    <div id="cf-turnstile-investors"></div>
+  </div>
 
   {#if status === 'success'}
     <div class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300" role="status">
