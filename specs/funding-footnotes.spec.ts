@@ -202,3 +202,11 @@ describe('year-1 totals are mathematically consistent with the rows (recalculati
     expect(seats![1]).toBe(650);
   });
 });
+
+describe('FAQ answers are readable — size and brightness (user report)', () => {
+  const faqBlock = (page.match(/Sources &amp; methodology[\s\S]*$/) || [''])[0];
+  it('answers use text-sm and a bright slate', () => {
+    expect(faqBlock).toMatch(/text-sm leading-relaxed text-slate-300/);
+    expect(faqBlock).not.toMatch(/text-xs leading-relaxed text-slate-500/);
+  });
+});
