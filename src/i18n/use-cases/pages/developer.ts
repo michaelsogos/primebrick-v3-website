@@ -179,4 +179,153 @@ export const developerCopy: LangCopy<DeveloperPageCopy> = {
       body: 'Read the docs or get in touch — we\'ll show you how to scaffold your first entity in minutes.',
     },
   },
+  it: {
+    metaTitle: "PrimeBrick — Casi d'Uso: Developer",
+    metaDescription:
+      'Primebrick per Developer: rilascia codice, non cerimonie. Definisci entity, genera CRUD, scrivi business logic — il framework gestisce il resto.',
+    personaBadge: 'Profilo 01 / 06',
+    heroTagline: 'Rilascia codice, non cerimonie.',
+    heroIntro:
+      "La business logic la scrivi tu. Auth, RBAC, caching, audit log, multi-tenancy e admin UI li gestisce il framework. Definisci un'entity, genera il CRUD, rilascia una feature — tutto prima di pranzo. L'infrastruttura noiosa è già pronta; a te resta la parte interessante.",
+    codeSample: {
+      windowTitle: 'customer.entity.ts — SDK Primebrick',
+      generateComment: '// Un comando genera CRUD, rotte API, admin UI, test e migrazioni:',
+      commandComment: '// $ pnpm primebrick generate-crud Customer',
+    },
+    changes: [
+      {
+        title: 'Scaffold in minuti, non in sprint',
+        icon: '<path d="M13 10V3L4 14h7v7l9-11h-7z"/>',
+        body: "Definisci un'entity con i decorator. Lancia un comando. Ti ritrovi CRUD, rotte API, admin UI, test e migrazioni — tutto generato, tutto type-safe, tutto con la CI verde. Niente boilerplate, niente copia-incolla dal progetto precedente, niente \"i test li sistemo dopo\".",
+      },
+      {
+        title: 'Auth, RBAC e audit integrati',
+        icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+        body: `OIDC, passkeys, MFA, controllo degli accessi basato sui ruoli e audit log tamper-evident sono inclusi nel framework. Annota un campo con <code class="rounded bg-slate-800 px-1 text-sky-300">@RBAC</code> e l'accesso viene applicato ovunque — API, UI, export. Niente middleware di auth scritto a mano, niente "ci siamo ricordati di controllare i permessi?"`,
+      },
+      {
+        title: 'Type-safe in tutto lo stack',
+        icon: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+        body: `Le entity, le rotte API, i DTO e l'admin UI nascono dallo stesso schema. Cambi il tipo di un campo e il compilatore ti dice esattamente dove si rompe — prima che lo scoprano i tuoi utenti. Niente sorprese a runtime, niente "in dev funzionava, ma in produzione i dati sono diversi".`,
+      },
+      {
+        title: 'Open source, ispezionabile, forkabile',
+        icon: '<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
+        body: 'Licenza MIT. Leggi il codice, capisci come funziona davvero, correggilo se serve. Niente framework black-box, niente "fidati, funziona". Se un decorator non fa quello che ti aspetti, puoi leggere il codice che lo implementa — e cambiarlo.',
+      },
+      {
+        title: "Sviluppo assistito dall'AI",
+        icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+        body: "Descrivi una feature in linguaggio naturale. La GUI agentica scrive entity, service, route e test — seguendo le convenzioni del tuo progetto. Tu approvi il piano, l'agente scrive il codice, la CI gira, tu rilasci. È come fare pair programming con un'AI che conosce davvero il tuo codebase.",
+      },
+      {
+        title: 'Niente licenze per utente, niente lock-in',
+        icon: '<path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>',
+        body: 'Licenza MIT: usi il framework, crei un fork, lo modifichi e rilasci un prodotto commerciale costruito sopra. Niente costi per utente, niente costi per richiesta, niente "contatta il team commerciale per il pricing enterprise". La tua build è tua.',
+      },
+      {
+        title: 'Deploy ovunque',
+        icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
+        body: 'Docker, Kubernetes, AWS (ECS/EKS), Azure Container Apps, GCP Cloud Run, Alibaba Cloud ACK o un singolo VPS. Lo stesso codebase gira ovunque. Niente adattatori specifici per un vendor, niente lock-in. Ti sposti quando vuoi, resti dove vuoi.',
+      },
+      {
+        title: 'Onboarding in ore, non settimane',
+        icon: '<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
+        body: "Le convenzioni sono applicate dal framework, non da una wiki da 50 pagine. Un nuovo developer legge l'entity, vede i decorator e capisce regole di accesso, audit trail e strategia di caching — tutto in un solo file. Niente archeologia, niente \"chiedi a Bob, l'ha scritto lui nel 2019\".",
+      },
+    ],
+    dayInLife: {
+      title: 'Una giornata tipo',
+      steps: [
+        {
+          time: '09:00',
+          title: 'Scaffold',
+          body: "Definisci un'entity Customer con i decorator. Esegui generate-crud. 14 file creati.",
+        },
+        {
+          time: '10:30',
+          title: 'Personalizza',
+          body: 'Aggiungi una regola di validazione personalizzata e un campo calcolato. Type-safe, verificato dal compilatore.',
+        },
+        {
+          time: '11:00',
+          title: 'Test',
+          body: '12 test generati passano. Aggiungi 3 test sui casi limite per la regola di validazione. Tutto verde.',
+        },
+        {
+          time: '11:30',
+          title: 'Rilascia',
+          body: 'Fai push. La CI parte e lo scanner di compliance gira. PR mergiata prima di pranzo.',
+        },
+      ],
+    },
+    comparison: {
+      title: 'Prima e con Primebrick',
+      beforeLabel: 'Prima (fai da te)',
+      withPrimebrickLabel: 'Con Primebrick',
+      rows: [
+        {
+          before: 'Scrivi middleware di auth, controlli RBAC, logger di audit',
+          withPrimebrick: 'Annota con @RBAC, @Auditable — fatto',
+        },
+        {
+          before: "Costruisci a mano l'interfaccia CRUD per ogni entity",
+          withPrimebrick: 'Generata dallo schema, type-safe, consistente',
+        },
+        {
+          before: 'Scrivi migrazioni, dati seed, fixture di test',
+          withPrimebrick: 'Tutto generato, versionato, riproducibile',
+        },
+        {
+          before: "Spera che l'invalidazione della cache sia corretta",
+          withPrimebrick: 'Decorator @Cached, invalidazione gestita dal framework',
+        },
+      ],
+    },
+    capabilities: [
+      'decorator @Entity',
+      'CLI generate-crud',
+      '@RBAC',
+      '@Auditable',
+      '@Cached',
+      'SDK type-safe',
+      'OpenAPI generata automaticamente',
+      'Agentic GUI',
+      'Passkeys / MFA',
+      'Docker / K8s',
+      'Licenza MIT',
+      'OpenTelemetry',
+    ],
+    quote: {
+      text: 'Ho smesso di scrivere boilerplate e ho iniziato a scrivere feature. La prima volta che ho eseguito generate-crud e ho visto comparire 14 file con i test verdi, ho pensato a un errore. Non lo era.',
+      attribution: '— Senior Developer, startup SaaS',
+    },
+    faqTitle: 'FAQ Developer',
+    faq: [
+      {
+        q: 'Il codice generato è leggibile e modificabile?',
+        a: 'Sì. Il codice generato segue le stesse convenzioni del codice scritto a mano nel progetto. Puoi leggerlo, modificarlo ed eliminare ciò che non ti serve. Il generatore è un punto di partenza, non una black box. Se rigeneri dopo aver cambiato lo schema, lo strumento rispetta le tue personalizzazioni nelle regioni protette.',
+      },
+      {
+        q: 'Posso usare il mio provider di auth?',
+        a: "Sì. L'auth integrata usa OIDC e supporta passkeys/MFA. Se hai già un Identity Provider (Keycloak, Auth0, Azure AD), puoi configurarlo come issuer OIDC. Il decorator @RBAC funziona indipendentemente da dove arrivano i ruoli.",
+      },
+      {
+        q: 'Quali database sono supportati?',
+        a: 'PostgreSQL è il database di riferimento, con supporto pgvector per le funzionalità AI. Il DAL è astratto, quindi si possono supportare altri database — ma è Postgres a darti tutte le funzionalità, inclusi JSONB, full-text search e vector embeddings.',
+      },
+      {
+        q: "Come fa l'Agentic GUI a conoscere le convenzioni del mio progetto?",
+        a: "L'agente legge le entity, i service e le route esistenti per imparare i pattern. Legge anche le regole di convenzione del framework. Quando genera codice, segue gli stessi pattern nei decorator, la stessa struttura dei file e le stesse convenzioni di naming del resto del progetto. Tu approvi il piano prima che scriva qualsiasi cosa.",
+      },
+      {
+        q: 'Posso contribuire al framework?',
+        a: 'Sì — è open source con licenza MIT. Le PR sono benvenute. Il repository ha linee guida per contribuire, ADR per le decisioni architetturali e un sistema pubblico di issue tracking. Se preferisci, puoi anche fare un fork e mantenere la tua versione.',
+      },
+    ],
+    bottomCta: {
+      title: 'Pronto a rilasciare codice, non cerimonie?',
+      body: 'Leggi la documentazione o contattaci — ti mostriamo come generare la tua prima entity in pochi minuti.',
+    },
+  },
 };

@@ -20,4 +20,12 @@ export const personaPageCommonCopy: LangCopy<PersonaPageCommonCopy> = {
     whatChangesTitle: 'What changes for you',
     capabilitiesTitle: "Capabilities you'll use",
   },
+  it: {
+    getInTouch: 'Contattaci',
+    readDocs: 'Leggi la documentazione',
+    previousPersona: 'Profilo precedente',
+    nextPersona: 'Profilo successivo',
+    whatChangesTitle: 'Cosa cambia per te',
+    capabilitiesTitle: 'Le funzionalità che userai',
+  },
 };

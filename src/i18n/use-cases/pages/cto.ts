@@ -225,4 +225,197 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       body: 'Let\'s talk about how Primebrick fits your timeline, your budget, and your audit calendar.',
     },
   },
+  it: {
+    metaTitle: "PrimeBrick — Casi d'Uso: CTO",
+    metaDescription:
+      "Primebrick per CTO: velocità senza lock-in. Licenza MIT, codice verificabile, deploy ovunque. Rilascia più in fretta, supera gli audit, scala dal MVP all'enterprise.",
+    personaBadge: 'Profilo 04 / 06',
+    heroTagline: 'Velocità senza lock-in.',
+    heroIntro:
+      "Sei tu a rispondere di velocità, costi e rischio. Primebrick ha licenza MIT, è ispezionabile, puoi fare deploy ovunque e include già le funzionalità di sicurezza e compliance che gli auditor ti chiederanno — senza bisogno di un platform team che le costruisca e le mantenga. Hai la velocità di una startup con la postura di sicurezza di un'enterprise.",
+    executive: {
+      comment: '// Panoramica executive',
+      metrics: [
+        { label: 'Tempo al primo deploy', value: '2 giorni', note: 'contro una media di settore di 6 settimane' },
+        { label: 'Costo di licenza', value: '$0', note: 'MIT, zero royalty' },
+        { label: 'Copertura compliance', value: 'ISO + NIS2', note: 'scansione automatica' },
+        { label: 'Vendor lock-in', value: 'Zero', note: 'self-hosted' },
+      ],
+    },
+    changes: [
+      {
+        title: 'Rilascia più in fretta senza un platform team',
+        icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+        body: 'Auth, RBAC, multi-tenancy, osservabilità e scansione di compliance sono già integrate. Il tuo product team rilascia funzionalità dal giorno uno, non infrastruttura. Non devi assumere un platform team dedicato prima di poter rilasciare il prodotto.',
+      },
+      {
+        title: 'Riduci il rischio dei vendor',
+        icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+        body: 'Open source con licenza MIT. Codice pubblico, decisioni documentate e nessun costo per utente o per richiesta. Puoi ispezionare, modificare e ospitarlo in autonomia. Se il progetto sparisse domani, avresti comunque il codice e il diritto di usarlo.',
+      },
+      {
+        title: 'Supera gli audit con report generati',
+        icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+        body: "I report su sicurezza, accessibilità e postura di compliance sono generati da dati di scansione reali, non da fogli di calcolo di autovalutazione. Consegna il PDF all'auditor e indica le evidenze file:line. I report ISO 27001, NIS2, OWASP e il VPAT di accessibilità si aggiornano a ogni build.",
+      },
+      {
+        title: "Scala dal MVP all'enterprise",
+        icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
+        body: 'Parti da un singolo container su un laptop. Passa a un setup multi-istanza, multi-region o on-prem senza cambiare il codice applicativo. Lo stesso codebase gira a ogni stadio di crescita della tua azienda. Non ti troverai mai a riscrivere tutto perché "il framework non scala più".',
+      },
+      {
+        title: 'Dati e IP restano tuoi',
+        icon: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+        body: 'Self-hosted sulla tua infrastruttura. Nessun vendor ha accesso ai tuoi dati, ai tuoi log o alle informazioni dei clienti. La tua proprietà intellettuale resta tua — la licenza MIT permette esplicitamente uso commerciale, modifica e ridistribuzione.',
+      },
+      {
+        title: 'Assumi per il potenziale, non per la conoscenza del framework interno',
+        icon: '<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
+        body: "L'onboarding in ore, non settimane, significa poter assumere per conoscenza del business e maturità ingegneristica, non perché qualcuno ha memorizzato il nostro framework interno. Allarghi il bacino di talenti invece di restringerlo.",
+      },
+      {
+        title: 'Prevedibilità del budget',
+        icon: '<path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8"/>',
+        body: "Nessun costo per utente, nessun costo per richiesta, nessuna sorpresa sui prezzi. La licenza MIT significa che il tuo costo è solo l'infrastruttura su cui scegli di farlo girare. Quando passi da 10 a 10,000 utenti, il costo di licenza resta zero.",
+      },
+      {
+        title: "Con l'open source, la community risolve",
+        icon: '<path d="M17 8l4 4m0 0l-4 4m4-4H3"/>',
+        body: 'Codice pubblico, issue pubbliche, ADR pubblici. Le vulnerabilità di sicurezza vengono individuate e corrette in pubblico, non nascoste dietro lo SLA di un ticket di supporto del vendor. Raccogli i frutti del lavoro di ogni team che ha usato Primebrick prima di te.',
+      },
+    ],
+    roi: {
+      title: 'Il ROI nel dettaglio',
+      headers: { item: 'Voce', before: 'Prima (fai da te o proprietario)', primebrick: 'Con Primebrick' },
+      rows: [
+        {
+          item: 'Platform team (2 FTE)',
+          before: '$200k–$400k / anno (US)<br>€100k–€200k / anno (EU)',
+          primebrick: '$0 — non necessario',
+        },
+        {
+          item: 'Costi di licenza',
+          before: '$10–$100 / utente / mese<br>(10–100 utenti = $1k–$10k / mese)',
+          primebrick: '$0 — licenza MIT',
+        },
+        { item: 'Sviluppo auth + RBAC', before: '2–4 sprint', primebrick: '0 — già nel framework' },
+        { item: 'Preparazione compliance', before: '4–8 settimane di consulenza', primebrick: '0 — generata automaticamente' },
+        { item: 'Time to market', before: '8–16 settimane', primebrick: '2–5 giorni' },
+        {
+          item: 'Risparmio del primo anno',
+          before: '~$212k–$520k + 3 mesi di ritardo',
+          primebrick: '~$212k–$520k risparmiati, con rilascio in pochi giorni',
+        },
+      ],
+    },
+    riskMatrix: {
+      title: 'Matrice del rischio',
+      cards: [
+        {
+          title: 'Rischio di vendor lock-in',
+          before: 'Prima: un SaaS proprietario può alzare i prezzi, deprecare funzionalità o chiudere.',
+          primebrick: 'Con Primebrick: licenza MIT, il codice è tuo, self-hosted. Zero lock-in.',
+        },
+        {
+          title: 'Rischio compliance',
+          before: 'Prima: fogli di calcolo di autovalutazione, giri di consulenza, sorprese in audit.',
+          primebrick: 'Con Primebrick: scansione automatica di ISO 27001, NIS2 e OWASP con evidenze file:line.',
+        },
+        {
+          title: 'Rischio di scalabilità',
+          before: 'Prima: riscrivi quando superi il framework o il piano del vendor.',
+          primebrick: 'Con Primebrick: stesso codice dal laptop a K8s fino al deploy multi-region. Cambio di config, non riscrittura.',
+        },
+        {
+          title: 'Rischio talenti',
+          before: 'Prima: assumere persone che conoscono il tuo framework interno restringe il bacino.',
+          primebrick: 'Con Primebrick: convenzioni documentate, onboarding in ore, bacino di talenti più ampio.',
+        },
+        {
+          title: 'Rischio sulla sovranità dei dati',
+          before: 'Prima: il vendor archivia i tuoi dati nella sua region, senza controllo da parte tua.',
+          primebrick: 'Con Primebrick: self-hosted, i dati restano nella tua region, nessun accesso da parte del vendor.',
+        },
+        {
+          title: 'Rischio roadmap',
+          before: 'Prima: la tua roadmap dipende dalla roadmap del vendor e dalle sue priorità.',
+          primebrick: 'Con Primebrick: la roadmap è tua. Il framework è una fondazione, non una dipendenza.',
+        },
+      ],
+    },
+    auditorFlow: {
+      title: "Dal codice all'auditor",
+      steps: [
+        {
+          label: 'Passo 1',
+          title: 'Build',
+          body: 'Lo sviluppatore esegue il commit del codice. La CI esegue lint, controllo dei tipi, test e scanner di compliance.',
+          icon: '<path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>',
+        },
+        {
+          label: 'Passo 2',
+          title: 'Scansione',
+          body: 'Lo scanner mappa i controlli ISO 27001, NIS2 e OWASP sulle evidenze file:line nel codice sorgente.',
+          icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+        },
+        {
+          label: 'Passo 3',
+          title: 'Report',
+          body: 'Viene generato un PDF con testo del controllo, evidenze, stato e timestamp della scansione. Riproducibile.',
+          icon: '<path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
+        },
+        {
+          label: 'Passo 4',
+          title: 'Audit',
+          body: "Inoltri il PDF. L'auditor verifica le evidenze al riferimento file:line. Nessun giro infinito di fogli di calcolo.",
+          icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+        },
+      ],
+    },
+    capabilities: [
+      'Licenza MIT',
+      'Multi-tenancy',
+      'Scanner di compliance',
+      'Accessibilità VPAT',
+      'Passkeys / MFA',
+      'Self-hosted',
+      'Deploy multi-cloud',
+      'OpenTelemetry',
+      'ADR',
+      'Template Terraform',
+      'Docker / K8s',
+      'pgvector',
+    ],
+    quote: {
+      text: 'Abbiamo smesso di stanziare budget per un platform team e abbiamo iniziato a stanziarlo per il prodotto. I report di compliance da soli ci hanno risparmiato un quarto del tempo dei consulenti. La licenza MIT significa che non dovrò mai spiegare al board cosa succede se alzano i prezzi.',
+      attribution: '— CTO, SaaS Series B',
+    },
+    faqTitle: 'FAQ CTO',
+    faq: [
+      {
+        q: 'Che effetto ha la licenza MIT sulla nostra proprietà intellettuale?',
+        a: 'La licenza MIT si applica al framework Primebrick, non al codice che scrivi sopra. Il codice del tuo prodotto, le tue entity, la tua business logic: la proprietà intellettuale è tutta tua, sotto la licenza che scegli. La licenza MIT dice semplicemente che puoi usare, modificare e distribuire Primebrick liberamente, anche in prodotti commerciali.',
+      },
+      {
+        q: 'E se il progetto Primebrick sparisse?',
+        a: 'Hai comunque il codice. La licenza MIT è irrevocabile — una volta pubblicato sotto MIT, resta MIT. Se i maintainer smettessero di lavorarci, puoi farne un fork, mantenerlo in autonomia o assumere qualcuno che lo mantenga. Il codice che Primebrick ha generato per la tua app continua a funzionare.',
+      },
+      {
+        q: "Come gestite la compliance sull'accessibilità?",
+        a: "Primebrick include un VPAT e l'admin UI è costruita secondo lo standard WCAG 2.1 AA. Lo scanner di compliance rileva i problemi di accessibilità più comuni nei componenti generati. Ricevi il VPAT in PDF, pronto da consegnare a procurement o legal.",
+      },
+      {
+        q: 'Possiamo avere un contratto di supporto o il supporto è solo community?',
+        a: "Il framework è supportato dalla community tramite le issue su GitHub. Supporto commerciale, formazione e aiuto all'implementazione sono disponibili — contattaci per i dettagli. Il codice stesso è completamente aperto e ispezionabile, quindi il tuo team può diagnosticare e correggere i problemi in autonomia.",
+      },
+      {
+        q: "Che differenza c'è rispetto all'acquisto di un admin panel SaaS proprietario?",
+        a: "Un admin panel SaaS proprietario è più veloce da avviare ma più lento da personalizzare, e comporta prezzi per utente ($10–$100 / mese / utente), problemi di data residency e vendor lock-in. A 100 utenti sono $12k–$120k / anno solo di licenze. Primebrick richiede un giorno di setup invece di un'ora, ma dopo quel giorno il codice è tuo, lo ospiti dove vuoi, paghi $0 di costi di licenza e puoi personalizzare qualsiasi cosa.",
+      },
+    ],
+    bottomCta: {
+      title: 'Pronto a ridurre i rischi della tua roadmap?',
+      body: 'Parliamo di come Primebrick può adattarsi alla tua timeline, al tuo budget e al tuo calendario degli audit.',
+    },
+  },
 };

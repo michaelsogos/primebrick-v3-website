@@ -218,4 +218,190 @@ export const techLeaderCopy: LangCopy<TechLeaderPageCopy> = {
       body: 'Read the docs or get in touch — we\'ll show you how to onboard a developer in hours.',
     },
   },
+  it: {
+    metaTitle: "PrimeBrick — Casi d'Uso: Tech Leader",
+    metaDescription:
+      'Primebrick per Tech Leader: convenzioni applicate dal framework, onboarding in ore, standard senza riunioni.',
+    personaBadge: 'Profilo 02 / 06',
+    heroTagline: 'Convenzioni, non riunioni.',
+    heroIntro:
+      "Sei tu il garante di standard, onboarding e qualità del codice. Primebrick applica le convenzioni nel framework — i decorator per auth, RBAC, caching e audit sono lo standard. Un nuovo developer legge una sola entity e capisce l'intero pattern. Niente wiki da 50 pagine, niente «chiedi a Bob come funziona».",
+    dashboard: {
+      comment: '// Dashboard degli standard del team',
+      items: [
+        { label: 'Tempo di onboarding', value: '2 ore', note: 'alla prima PR' },
+        { label: 'Standard applicati', value: '100%', note: 'dal framework' },
+        { label: 'Focus delle code review', value: 'Business logic', note: 'non boilerplate' },
+        { label: 'Moduli / brick', value: '12+', note: 'auto-registranti' },
+      ],
+    },
+    changes: [
+      {
+        title: 'Il framework applica gli standard',
+        icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+        body: "Auth, RBAC, caching, audit, multi-tenancy — tutti gestiti dai decorator. Il framework non ti lascia dimenticare un controllo sui permessi né saltare un audit log. Gli standard sono codice, non commenti. Durante la code review non chiedi «hai aggiunto @RBAC?» — lo fa già il compilatore.",
+      },
+      {
+        title: 'Onboarding in ore, non settimane',
+        icon: '<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
+        body: "Un nuovo developer legge una entity e capisce auth, RBAC, caching, audit e il contratto delle API — tutto nello stesso posto. La pagina delle convenzioni documenta il resto. La prima PR arriva il giorno uno, non alla seconda settimana. Il tempo dell'onboarding lo investi nella conoscenza del dominio di business, non in «come funziona il nostro framework».",
+      },
+      {
+        title: 'Codice coerente in tutto il team',
+        icon: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+        body: "CRUD generato, struttura dei file coerente, entity type-safe. Ogni developer produce codice con lo stesso aspetto. Le code review si concentrano sulla business logic, non su «perché hai strutturato questo in modo diverso?». Il framework è la style guide.",
+      },
+      {
+        title: "Con l'open source il team corregge tutto",
+        icon: '<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
+        body: "Licenza MIT, codice pubblico, ADR pubblici. Quando qualcosa non funziona, il tuo team legge il sorgente e lo corregge — oppure apre una PR. Niente SLA legati ai ticket di supporto, niente «lo metteremo in roadmap». Il tuo team ha lo stesso accesso dei maintainer.",
+      },
+      {
+        title: "Lo sviluppo assistito dall'AI segue le tue convenzioni",
+        icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+        body: "La GUI agentica legge il codice esistente e genera nuove entity, servizi e route che seguono gli stessi pattern. Niente «l'AI l'ha scritto in modo diverso da noi». L'output dell'agente è coerente con lo stile del team perché ha imparato dal codice del team.",
+      },
+      {
+        title: 'Compliance senza overhead',
+        icon: '<path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
+        body: "I report ISO 27001, NIS2 e OWASP sono generati dai dati di scansione a ogni build. Non mantieni fogli di calcolo, non pianifichi consulenze ricorrenti. La postura di compliance è un artefatto della build, non un progetto. Il tuo team si concentra sulle funzionalità, non sulla preparazione dell'audit.",
+      },
+      {
+        title: 'Scala il team senza moltiplicare le riunioni',
+        icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
+        body: "Le convenzioni sono nel codice. L'onboarding è self-service grazie alla documentazione e alle entity. I nuovi membri del team sono produttivi senza una settimana di pair-programming. Passi da 5 a 15 developer senza moltiplicare le riunioni di coordinamento.",
+      },
+      {
+        title: 'Nessuna licenza per utente da mettere a budget',
+        icon: '<path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8"/>',
+        body: 'Licenza MIT. Aggiungi developer senza aggiungere costi di licenza. Il tuo budget va in stipendi e infrastruttura, non in abbonamenti SaaS per utente. Il costo del framework resta zero con 3 developer come con 30.',
+      },
+    ],
+    onboarding: {
+      title: 'Onboarding di un nuovo developer',
+      steps: [
+        {
+          label: 'Giorno 1 · Ora 1',
+          title: 'Leggi le convenzioni',
+          body: 'Leggi la pagina delle convenzioni. Capisci decorator, struttura dei file e naming.',
+        },
+        {
+          label: 'Giorno 1 · Ora 2',
+          title: "Genera un'entity",
+          body: 'Definisci una entity di test, esegui generate-crud, esplora i file generati.',
+        },
+        {
+          label: 'Giorno 1 · Ora 4',
+          title: 'Apri una PR',
+          body: 'Aggiungi un campo a una entity esistente, aggiorna i test e fai push: quando la CI passa, apri la PR.',
+        },
+        {
+          label: 'Giorno 5',
+          title: 'Rilascia una funzionalità',
+          body: 'Costruisci una funzionalità completa end-to-end: entity, service, route, UI, test, deploy.',
+        },
+      ],
+    },
+    standards: {
+      title: 'Matrice degli standard',
+      columns: { standard: 'Standard', before: 'Prima (fai-da-te)', withPrimebrick: 'Con Primebrick' },
+      rows: [
+        {
+          standard: 'Auth & RBAC',
+          before: 'Middleware scritti a mano, incoerenti',
+          withPrimebrick: 'Decorator @RBAC, applicato ovunque',
+        },
+        {
+          standard: 'Audit logging',
+          before: 'Manuale, spesso dimenticato',
+          withPrimebrick: '@Auditable, tamper-evident, automatico',
+        },
+        {
+          standard: 'Caching',
+          before: 'Ad hoc, bug di invalidazione',
+          withPrimebrick: '@Cached, invalidazione gestita dal framework',
+        },
+        {
+          standard: 'Contratto delle API',
+          before: 'Documentazione manuale che si disallinea dal codice',
+          withPrimebrick: 'OpenAPI generato automaticamente dallo schema',
+        },
+        {
+          standard: 'CRUD UI',
+          before: 'Costruita una entity alla volta, incoerente',
+          withPrimebrick: 'Generata, coerente, type-safe',
+        },
+      ],
+    },
+    migration: {
+      title: 'Migrazione dal sistema legacy',
+      phases: [
+        {
+          label: 'Fase 1',
+          title: 'Fai coesistere i due stack',
+          body: 'Fai girare Primebrick accanto allo stack legacy. Le nuove funzionalità in Primebrick, quelle vecchie restano intatte.',
+        },
+        {
+          label: 'Fase 2',
+          title: 'Migra le entity',
+          body: 'Sposta le entity una alla volta. La GUI agentica può generare la struttura iniziale partendo dagli schemi di database esistenti.',
+        },
+        {
+          label: 'Fase 3',
+          title: 'Dismetti lo stack legacy',
+          body: 'Quando tutte le entity sono migrate, dismetti lo stack legacy. Nessuna riscrittura big-bang.',
+        },
+        {
+          label: 'Fase 4',
+          title: 'Ottimizza',
+          body: 'Ora che sei su Primebrick, sfrutta caching, multi-tenancy e scansione di compliance.',
+        },
+      ],
+    },
+    capabilities: [
+      '@RBAC applicato',
+      '@Auditable',
+      'Documentazione delle convenzioni',
+      'CLI generate-crud',
+      'OpenAPI generato automaticamente',
+      'Agentic GUI',
+      'Scanner per la compliance',
+      'OpenTelemetry',
+      'ADR pubblici',
+      'Licenza MIT',
+      'Multi-tenancy',
+      'Passkeys / MFA',
+    ],
+    quote: {
+      text: "Le code review sono diventate più brevi. Abbiamo smesso di revisionare il boilerplate e abbiamo iniziato a revisionare la business logic. Il nuovo developer ha aperto una PR il giorno uno — non ci credevo finché non ho visto la CI passare.",
+      attribution: '— Engineering Manager, SaaS di medie dimensioni',
+    },
+    faqTitle: 'FAQ Tech Leader',
+    faq: [
+      {
+        q: 'Come aggiungiamo convenzioni specifiche del team oltre a quelle del framework?',
+        a: 'I decorator del framework sono la base. Puoi aggiungere regole ESLint, decorator personalizzati e controlli CI per i pattern specifici del team. Anche la GUI agentica rispetta le tue convenzioni quando genera codice. Gli standard del team si innestano su quelli del framework.',
+      },
+      {
+        q: 'Possiamo migrare in modo incrementale da un codebase esistente?',
+        a: 'Sì. Il percorso di migrazione è progettato per la coesistenza: fai girare Primebrick accanto allo stack legacy, sposta le entity una alla volta e dismetti il vecchio codice quando sei pronto. Nessuna riscrittura big-bang, nessun blocco delle nuove funzionalità durante la migrazione.',
+      },
+      {
+        q: 'Come gestisce la GUI agentica le convenzioni del team?',
+        a: "Prima di generare nuovo codice, l'agente legge il codebase esistente per impararne i pattern. Segue l'uso dei decorator, la struttura dei file e le convenzioni di naming. Approvi ogni piano prima che venga scritto il codice, quindi puoi respingere tutto ciò che non rispetta i tuoi standard.",
+      },
+      {
+        q: 'Qual è la curva di apprendimento per un developer che non conosce il framework?',
+        a: 'Chi conosce TypeScript e i decorator lo impara in ore. La pagina delle convenzioni e le entity sono la documentazione — leggi una entity e capisci il pattern. Niente corsi di formazione da una settimana, niente programmi di certificazione. Il framework è progettato per essere leggibile, non magico.',
+      },
+      {
+        q: 'Come gestiamo gli aggiornamenti del framework?',
+        a: "L'SDK è pubblicato su npm con semantic versioning. In caso di breaking change, sono incluse guide di migrazione e codemod quando possibile. Dato che il framework è open source, puoi anche bloccare una versione e aggiornare secondo i tuoi tempi. Gli ADR documentano ogni decisione architetturale e la motivazione che la sostiene.",
+      },
+    ],
+    bottomCta: {
+      title: 'Pronto ad applicare gli standard senza riunioni?',
+      body: "Leggi la documentazione o contattaci — ti mostriamo come completare l'onboarding di un developer in poche ore.",
+    },
+  },
 };
