@@ -1,5 +1,5 @@
 <script lang="ts">
-  type HeadlineSegment = { text?: string; strike?: string; replacement?: string };
+  type HeadlineSegment = { text?: string; strike?: string; replacement?: string; accentText?: string };
   let { segments, phrases }: { segments: HeadlineSegment[]; phrases: string[] } = $props();
 
   let currentIndex = $state(0);
@@ -34,7 +34,7 @@
 </script>
 
 <span class="rotating-headline">
-  <span class="prefix">{#each segments as seg}{#if seg.text}{seg.text}{/if}{#if seg.strike}<del class="line-through decoration-2 opacity-60" aria-hidden="true">{seg.strike}</del>{' '}<ins class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent no-underline">{seg.replacement}</ins>{/if}{/each}</span>
+  <span class="prefix">{#each segments as seg}{#if seg.text}{seg.text}{/if}{#if seg.accentText}<span class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">{seg.accentText}</span>{/if}{#if seg.strike}<del class="line-through decoration-2 opacity-60" aria-hidden="true">{seg.strike}</del>{' '}<ins class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent no-underline">{seg.replacement}</ins>{/if}{/each}</span>
   <span
     class="phrase"
     class:visible
@@ -43,7 +43,7 @@
 </span>
 
 <noscript>
-  <span class="prefix">{#each segments as seg}{#if seg.text}{seg.text}{/if}{#if seg.replacement}{seg.replacement}{/if}{/each}</span>
+  <span class="prefix">{#each segments as seg}{#if seg.text}{seg.text}{/if}{#if seg.accentText}{seg.accentText}{/if}{#if seg.replacement}{seg.replacement}{/if}{/each}</span>
   <span class="phrase">{phrases[0]}</span>
 </noscript>
 

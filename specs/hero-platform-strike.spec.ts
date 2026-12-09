@@ -84,4 +84,39 @@ describe('hero strike+platform device — variant B, all six languages', () => {
       expect(tag).toMatch(/indigo-4|#818cf8/);
     }
   });
+
+  // user directive 2026-12-09: "backoffice" carries the same accent as
+  // "platform" — the corrected reading highlights "backoffice platform"
+  // as one unit.
+  it('backoffice is rendered inside a sky→indigo accent element in every language', async () => {
+    for (const lang of Object.keys(expectations)) {
+      const hero = heroRegion(await homeHtml(lang));
+      const accentSpans = [
+        ...hero.matchAll(/<span[^>]*class="[^"]*(?:sky-400|#38bdf8)[^"]*(?:indigo-400|#818cf8)[^"]*"[^>]*>([\s\S]*?)<\/span>/gi),
+      ].map((m) => m[1].replace(/<[^>]+>/g, '').trim().toLowerCase());
+      expect(
+        accentSpans.some((t) => t.includes('backoffice')),
+        `${lang}: no sky→indigo accent span contains "backoffice" — got ${JSON.stringify(accentSpans)}`,
+      ).toBe(true);
+    }
+  });
+});
+
+describe('hero meta title — definitive platform positioning (user directive)', () => {
+  const titles: Record<string, string> = {
+    en: 'PrimeBrick — The definitive backoffice platform',
+    it: 'PrimeBrick — La piattaforma backoffice definitiva',
+    de: 'PrimeBrick — Die definitive Backoffice-Plattform',
+    es: 'PrimeBrick — La plataforma backoffice definitiva',
+    pt: 'PrimeBrick — A plataforma backoffice definitiva',
+    fr: 'PrimeBrick — La plateforme backoffice définitive',
+  };
+  for (const [lang, expected] of Object.entries(titles)) {
+    it(`${lang}: <title> is "${expected}"`, async () => {
+      const html = await homeHtml(lang);
+      const title = html.match(/<title>([\s\S]*?)<\/title>/i);
+      expect(title).toBeTruthy();
+      expect(title![1].trim()).toBe(expected);
+    });
+  }
 });
