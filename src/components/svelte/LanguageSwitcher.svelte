@@ -1,5 +1,6 @@
 <script lang="ts">
   import { LANGUAGES } from '../../i18n/translations';
+  import { buildLangPath } from '../../i18n/lang-path';
 
   let { currentLang = 'en' }: { currentLang?: string } = $props();
 
@@ -18,8 +19,7 @@
   }
 
   function getLangPath(code: string) {
-    if (code === 'en') return '/';
-    return `/${code}/`;
+    return buildLangPath(window.location.pathname + window.location.search + window.location.hash, code);
   }
 </script>
 
