@@ -20,7 +20,8 @@ describe('funding math footnotes — R1 preview contract', () => {
     // non-competitors are linked directly.
     expect(page).toMatch(/https?:\/\/(www\.)?artificialanalysis\.ai\//);
     expect(page).toMatch(/https?:\/\/(www\.)?glassdoor\.com\//);
-    expect(page).toMatch(/https?:\/\/(www\.)?hetzner\.com\//);
+    expect(page).toMatch(/https?:\/\/aws\.amazon\.com\/rds\/postgresql\/pricing/);
+    expect(page).toMatch(/https?:\/\/(www\.)?digitalocean\.com\/pricing\/managed-databases/);
   });
 
   it('never names competitor vendors in visible text — neutral citations instead', () => {
@@ -112,5 +113,18 @@ describe('infra composition honesty — the machine IS the floor (user correctio
     expect(lower).toMatch(/machine|host|vps|instance/);
     expect(lower).toMatch(/\$30[–-]?\$?60|\$30|740|hours?/);
     expect(lower).not.toMatch(/starts around \$10[–-]50/);
+  });
+});
+
+describe('infra costs are SEPARATE and both necessary (user correction 2)', () => {
+  it('card range floor reflects machine+PG separation — $100–$400', () => {
+    expect(page).toMatch(/\$100–\$400\/mo/);
+    expect(page).not.toMatch(/\$30–\$400\/mo/);
+  });
+  it('footnote composes the separated costs explicitly', () => {
+    const lower = page.toLowerCase();
+    expect(lower).toMatch(/separate/);
+    expect(lower).toMatch(/postgresql[^.]{0,120}\$50|\$50[^.]{0,120}postgresql/);
+    expect(lower).toMatch(/machine[^.]{0,120}\$30|\$30[–-]60/);
   });
 });
