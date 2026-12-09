@@ -14,14 +14,16 @@ const page = readFileSync(
 );
 
 describe('funding math footnotes — R1 preview contract', () => {
-  it('links authoritative sources for the four citable numbers', () => {
-    expect(page).toMatch(/https?:\/\/(www\.)?retool\.com\/pricing/);
-    expect(page).toMatch(/https?:\/\/(www\.)?auth0\.com\/pricing/);
+  it('links authoritative sources for the citable numbers', () => {
+    // competitor-sensitive data cites neutral aggregators only (contract
+    // refined 2026-12-09: never link competitor sites — not even in hrefs);
+    // non-competitors are linked directly.
     expect(page).toMatch(/https?:\/\/(developers\.openai\.com|openai\.com)\/[^"'\s]*pricing/);
     expect(page).toMatch(/https?:\/\/(www\.)?glassdoor\.com\//);
+    expect(page).toMatch(/https?:\/\/(www\.)?hetzner\.com\//);
   });
 
-  it('never names competitor vendors in visible text — anonymized citation', () => {
+  it('never names competitor vendors in visible text — neutral citations instead', () => {
     // strip tags and link hrefs, then scan what the reader actually sees
     const visible = page
       .replace(/href="[^"]*"/g, '')
@@ -29,8 +31,9 @@ describe('funding math footnotes — R1 preview contract', () => {
       .toLowerCase();
     expect(visible).not.toMatch(/\bretool\b/);
     expect(visible).not.toMatch(/\bauth0\b/);
-    // the anonymized phrasing must be present instead
-    expect(visible).toMatch(/pricing pages/);
+    expect(visible).not.toMatch(/\boutsystems\b/);
+    // the neutral-comparison framing must be present instead
+    expect(visible).toMatch(/neutral platform comparisons|independent ciam directory/);
     expect(visible).toMatch(/accessed|as of/);
   });
 
@@ -42,5 +45,36 @@ describe('funding math footnotes — R1 preview contract', () => {
   it('time-to-market figures are marked as estimates', () => {
     const lower = page.toLowerCase();
     expect(lower).toMatch(/time to market[\s\S]{0,200}(estimate|our estimate)/);
+  });
+});
+
+describe('R1 refinement — neutral sources + infra redesign (user directives)', () => {
+  it('ZERO competitor domains anywhere in source — hrefs included', () => {
+    const raw = page.toLowerCase();
+    expect(raw).not.toMatch(/retool\.com/);
+    expect(raw).not.toMatch(/auth0\.com/);
+    expect(raw).not.toMatch(/outsystems\.com/);
+  });
+
+  it('neutral super-partes aggregators are the citation targets', () => {
+    expect(page).toMatch(/https?:\/\/(www\.)?dbvis\.com\//);
+    expect(page).toMatch(/https?:\/\/(www\.)?guptadeepak\.com\//);
+  });
+
+  it('infra label carries the decisive-components hint', () => {
+    const lower = page.toLowerCase();
+    expect(lower).toMatch(/infrastructure forecast[\s\S]{0,400}postgresql/);
+    expect(lower).toMatch(/infrastructure forecast[\s\S]{0,400}redis/);
+  });
+
+  it('"(on top)" is gone — fixed-cost semantics instead', () => {
+    expect(page).not.toMatch(/\(on top\)/);
+    expect(page.toLowerCase()).toMatch(/fixed cost/);
+  });
+
+  it('the hidden per-seat infrastructure rebase is explained', () => {
+    const lower = page.toLowerCase();
+    expect(lower).toMatch(/rebase|embedded|embeds|hidden/);
+    expect(lower).toMatch(/per-seat|per seat/);
   });
 });
