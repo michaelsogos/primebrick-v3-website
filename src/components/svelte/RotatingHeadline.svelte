@@ -6,15 +6,11 @@
   let visible = $state(true);
 
   const gradientPalettes = [
-    { from: '#38bdf8', to: '#818cf8' },  // sky-400 → indigo-400
-    { from: '#38bdf8', to: '#818cf8' },  // cyan-400 → violet-400
-    { from: '#34d399', to: '#38bdf8' },  // emerald-400 → sky-400
     { from: '#fbbf24', to: '#fb7185' },  // amber-400 → rose-400
-    { from: '#818cf8', to: '#f472b6' },  // violet-400 → pink-400
-    { from: '#38bdf8', to: '#34d399' },  // sky-400 → emerald-400
-    { from: '#fb7185', to: '#818cf8' },  // rose-400 → violet-400
-    { from: '#38bdf8', to: '#38bdf8' },  // cyan-400 → sky-400
     { from: '#f472b6', to: '#fb923c' },  // pink-400 → orange-400
+    { from: '#34d399', to: '#2dd4bf' },  // emerald-400 → teal-400
+    { from: '#2dd4bf', to: '#a3e635' },  // teal-400 → lime-400
+    { from: '#fb923c', to: '#f87171' },  // orange-400 → red-400
   ];
 
   let currentGradient = $derived(
