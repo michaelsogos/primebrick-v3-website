@@ -285,6 +285,27 @@ export const translations = {
         legacyBody: 'Enterprises run on systems nobody dares to touch. The knowledge of why they work leaves with the people who wrote them — and every rewrite starts again from zero.',
         punchline: 'The industry treats software knowledge as a byproduct. We treat it as the product.',
       },
+      sources: {
+        title: 'Sources & methodology',
+        items: [
+          {
+            question: 'Is €20k a realistic MVP budget?',
+            answer: `It is a market-grounded baseline, not a universal quote. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://clutch.co/directory/mobile-application-developers/pricing">Clutch’s 2026 app-development pricing guide</a> — a neutral marketplace using reviewed project data — puts most projects in the $10k–$49,999 band. A lean validation MVP can sit in the lower half of that range; complex products cost more.`,
+          },
+          {
+            question: 'Why do successful MVPs so often need a rebuild?',
+            answer: `Because speed is often bought with technical debt. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://research.chalmers.se/en/publication/507561">Besker et al., IEEE ICSME 2018</a> show that startups intentionally accumulate debt to reach the market; a <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://link.springer.com/10.1007/978-3-030-91452-3_18">growth-phase startup study</a> links that debt to later technology pivoting. This is a risk pattern, not a law: good architecture can avoid it.`,
+          },
+          {
+            question: 'Where does the €100k rebuild figure come from?',
+            answer: `It is the high-side scenario of rebuilding the real product, not the MVP again. Clutch’s data puts the average app project at $90,780 — already near a €100k budget. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://ora.ox.ac.uk/objects/uuid:a6ea9269-366c-4c7a-8b05-782f5fa3b0d2">Flyvbjerg et al.’s 5,392-project study</a> found mean IT cost overruns of 1.8× with a fat tail. €20k + €100k = €120k is therefore an evidence-grounded stress case, not a statistical average.`,
+          },
+          {
+            question: 'Why call it a tax rather than a one-off cost?',
+            answer: `Because the same debt keeps consuming engineering capacity before the rebuild even starts. Stripe’s <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://stripe.com/files/reports/the-developer-coefficient.pdf">Developer Coefficient</a> reports 13.5 hours/week on technical debt plus 3.8 on bad code in a 41.1-hour week — about 42%. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://www.sonarsource.com/resources/developer-survey-report-2026/">Sonar’s 2026 survey</a> still finds roughly 23–25% of developer time going to toil, including technical debt and legacy debugging.`,
+          },
+        ],
+      },
       answer: {
         title: 'The answer — a platform where knowledge compounds',
         body: 'PrimeBrick is an open-source, MIT-licensed platform where business capabilities are built as Bricks: atomic, reusable, versionable software assets. Auth, RBAC, audit and AI are built in — and there is no lock-in: everything is code you own.',
@@ -714,6 +735,27 @@ export const translations = {
         legacyTitle: 'La Legacy Tax',
         legacyBody: 'Le aziende girano su sistemi che nessuno osa toccare. La conoscenza del perché funzionano se ne va con chi li ha scritti — e ogni riscrittura riparte da zero.',
         punchline: "L'industria tratta la conoscenza del software come un sottoprodotto. Noi la trattiamo come il prodotto.",
+      },
+      sources: {
+        title: 'Fonti e metodologia',
+        items: [
+          {
+            question: '€20k sono un budget realistico per un MVP?',
+            answer: `È una baseline di mercato, non un preventivo universale. La <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://clutch.co/directory/mobile-application-developers/pricing">guida 2026 ai prezzi di sviluppo app di Clutch</a> — marketplace neutrale basato su progetti recensiti — colloca la maggior parte dei progetti nella fascia $10k–$49.999. Un MVP di validazione snello può stare nella metà bassa; i prodotti complessi costano di più.`,
+          },
+          {
+            question: 'Perché gli MVP di successo devono spesso essere ricostruiti?',
+            answer: `Perché la velocità è spesso comprata con debito tecnico. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://research.chalmers.se/en/publication/507561">Besker et al., IEEE ICSME 2018</a> mostrano che le startup accumulano intenzionalmente debito per arrivare sul mercato; uno <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://link.springer.com/10.1007/978-3-030-91452-3_18">studio sulle startup in fase di crescita</a> collega quel debito a successivi pivot tecnologici. È un pattern di rischio, non una legge: una buona architettura può evitarlo.`,
+          },
+          {
+            question: 'Da dove viene la cifra di €100k per la ricostruzione?',
+            answer: `È lo scenario alto della ricostruzione del prodotto reale, non di un secondo MVP. I dati Clutch indicano un costo medio per progetto app di $90.780 — già vicino a un budget da €100k. Lo <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://ora.ox.ac.uk/objects/uuid:a6ea9269-366c-4c7a-8b05-782f5fa3b0d2">studio Flyvbjerg et al. su 5.392 progetti</a> ha trovato sforamenti medi di costo IT pari a 1,8× con una coda pesante. €20k + €100k = €120k è quindi uno stress case fondato su evidenze, non una media statistica.`,
+          },
+          {
+            question: 'Perché chiamarla tassa e non costo una tantum?',
+            answer: `Perché lo stesso debito continua a consumare capacità ingegneristica prima ancora della ricostruzione. Il <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://stripe.com/files/reports/the-developer-coefficient.pdf">Developer Coefficient</a> di Stripe riporta 13,5 ore/settimana sul debito tecnico più 3,8 sul bad code in una settimana da 41,1 ore — circa il 42%. Il <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://www.sonarsource.com/resources/developer-survey-report-2026/">survey 2026 di Sonar</a> trova ancora circa il 23–25% del tempo sviluppatore in toil, inclusi debito tecnico e debugging legacy.`,
+          },
+        ],
       },
       answer: {
         title: 'La risposta — una piattaforma dove la conoscenza si accumula',
@@ -1145,6 +1187,27 @@ export const translations = {
         legacyBody: 'Unternehmen laufen auf Systemen, die niemand anzufassen wagt. Das Wissen, warum sie funktionieren, geht mit denen, die sie geschrieben haben — und jede Neuentwicklung beginnt wieder bei null.',
         punchline: 'Die Branche behandelt Software-Wissen als Nebenprodukt. Wir behandeln es als das Produkt.',
       },
+      sources: {
+        title: 'Quellen & Methodik',
+        items: [
+          {
+            question: 'Sind 20k€ ein realistisches MVP-Budget?',
+            answer: `Es ist eine marktgestützte Baseline, kein universelles Angebot. Der <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://clutch.co/directory/mobile-application-developers/pricing">Clutch-Preisguide 2026 für App-Entwicklung</a> — ein neutrales Marktplatz-Verzeichnis mit Daten aus verifizierten Projekten — ordnet die meisten Projekte in der Bandbreite von $10k–$49.999 ein. Ein schlankes Validierungs-MVP kann in der unteren Hälfte liegen; komplexe Produkte kosten mehr.`,
+          },
+          {
+            question: 'Warum müssen erfolgreiche MVPs so oft neu gebaut werden?',
+            answer: `Weil Geschwindigkeit oft mit technischen Schulden erkauft wird. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://research.chalmers.se/en/publication/507561">Besker et al., IEEE ICSME 2018</a> zeigen, dass Startups absichtlich Schulden aufbauen, um den Markt zu erreichen; eine <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://link.springer.com/10.1007/978-3-030-91452-3_18">Studie von Startups in der Wachstumsphase</a> verbindet diese Schulden mit späterem technologischem Pivoting. Das ist ein Risikomuster, kein Gesetz: gute Architektur kann es vermeiden.`,
+          },
+          {
+            question: 'Woher kommt die Zahl von 100k€ für den Neuaufbau?',
+            answer: `Sie ist das High-End-Szenario für den Bau des echten Produkts, nicht eines zweiten MVP. Clutch beziffert die durchschnittlichen Projektkosten einer App auf $90.780 — bereits nahe einem Budget von 100k€. Die <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://ora.ox.ac.uk/objects/uuid:a6ea9269-366c-4c7a-8b05-782f5fa3b0d2">Flyvbjerg-Studie mit 5.392 Projekten</a> fand mittlere IT-Kostenüberschreitungen von 1,8× mit einem Fat Tail. 20k€ + 100k€ = 120k€ ist daher ein evidenzgestützter Stressfall, kein statistischer Durchschnitt.`,
+          },
+          {
+            question: 'Warum nennen wir es eine Steuer und nicht einen einmaligen Aufwand?',
+            answer: `Weil dieselben Schulden schon vor dem Neuaufbau Engineering-Kapazität verbrauchen. Stripes <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://stripe.com/files/reports/the-developer-coefficient.pdf">Developer Coefficient</a> berichtet 13,5 Stunden/Woche für technische Schulden plus 3,8 für schlechten Code in einer 41,1-Stunden-Woche — etwa 42%. Die <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://www.sonarsource.com/resources/developer-survey-report-2026/">Sonar-Umfrage 2026</a> findet weiterhin rund 23–25% der Entwicklerzeit für Toil, einschließlich technischer Schulden und Legacy-Debugging.`,
+          },
+        ],
+      },
       answer: {
         title: 'Die Antwort — eine Plattform, auf der Wissen wächst',
         body: 'PrimeBrick ist eine Open-Source-Plattform (MIT), auf der Geschäftsfähigkeiten als Bricks gebaut werden: atomare, wiederverwendbare, versionierbare Software-Assets. Auth, RBAC, Audit und AI sind eingebaut — und kein Lock-in: Alles ist Code, den Sie besitzen.',
@@ -1572,6 +1635,27 @@ export const translations = {
         legacyTitle: 'La Legacy Tax',
         legacyBody: 'Las empresas funcionan sobre sistemas que nadie se atreve a tocar. El conocimiento de por qué funcionan se va con quienes los escribieron — y cada reescritura empieza de cero.',
         punchline: 'La industria trata el conocimiento de software como un subproducto. Nosotros lo tratamos como el producto.',
+      },
+      sources: {
+        title: 'Fuentes y metodología',
+        items: [
+          {
+            question: '¿Son 20k€ un presupuesto realista para un MVP?',
+            answer: `Es una referencia de mercado, no un presupuesto universal. La <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://clutch.co/directory/mobile-application-developers/pricing">guía 2026 de precios de desarrollo de apps de Clutch</a> — un marketplace neutral basado en proyectos verificados — sitúa la mayoría de los proyectos entre $10k y $49.999. Un MVP de validación ligero puede quedarse en la mitad inferior; los productos complejos cuestan más.`,
+          },
+          {
+            question: '¿Por qué los MVP exitosos necesitan tan a menudo una reconstrucción?',
+            answer: `Porque la velocidad suele comprarse con deuda técnica. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://research.chalmers.se/en/publication/507561">Besker et al., IEEE ICSME 2018</a> muestran que las startups acumulan deuda intencionadamente para llegar al mercado; un <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://link.springer.com/10.1007/978-3-030-91452-3_18">estudio de startups en fase de crecimiento</a> relaciona esa deuda con pivotes tecnológicos posteriores. Es un patrón de riesgo, no una ley: una buena arquitectura puede evitarlo.`,
+          },
+          {
+            question: '¿De dónde sale la cifra de 100k€ para reconstruir?',
+            answer: `Es el escenario alto de reconstruir el producto real, no un segundo MVP. Los datos de Clutch sitúan el proyecto medio de app en $90.780 — ya cerca de un presupuesto de 100k€. El <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://ora.ox.ac.uk/objects/uuid:a6ea9269-366c-4c7a-8b05-782f5fa3b0d2">estudio de Flyvbjerg et al. sobre 5.392 proyectos</a> encontró sobrecostes medios de TI de 1,8× con una cola pesada. 20k€ + 100k€ = 120k€ es, por tanto, un caso de estrés basado en evidencia, no una media estadística.`,
+          },
+          {
+            question: '¿Por qué llamarla impuesto y no coste puntual?',
+            answer: `Porque la misma deuda sigue consumiendo capacidad de ingeniería antes incluso de la reconstrucción. El <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://stripe.com/files/reports/the-developer-coefficient.pdf">Developer Coefficient</a> de Stripe reporta 13,5 horas/semana en deuda técnica más 3,8 en código defectuoso dentro de una semana de 41,1 horas — alrededor del 42%. La <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://www.sonarsource.com/resources/developer-survey-report-2026/">encuesta Sonar 2026</a> sigue encontrando aproximadamente un 23–25% del tiempo de desarrollo dedicado a toil, incluidos deuda técnica y depuración legacy.`,
+          },
+        ],
       },
       answer: {
         title: 'La respuesta — una plataforma donde el conocimiento se acumula',
@@ -2001,6 +2085,27 @@ export const translations = {
         legacyBody: 'Empresas rodam sobre sistemas que ninguém ousa tocar. O conhecimento de por que funcionam vai embora com quem os escreveu — e toda reescrita começa do zero.',
         punchline: 'A indústria trata o conhecimento de software como subproduto. Nós o tratamos como o produto.',
       },
+      sources: {
+        title: 'Fontes e metodologia',
+        items: [
+          {
+            question: '20k€ são um orçamento realista para um MVP?',
+            answer: `É uma referência de mercado, não um orçamento universal. O <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://clutch.co/directory/mobile-application-developers/pricing">guia 2026 de preços de desenvolvimento de apps da Clutch</a> — um marketplace neutro baseado em projetos verificados — coloca a maioria dos projetos na faixa de $10k–$49.999. Um MVP enxuto de validação pode ficar na metade inferior; produtos complexos custam mais.`,
+          },
+          {
+            question: 'Por que MVPs bem-sucedidos precisam tão frequentemente de reconstrução?',
+            answer: `Porque velocidade é frequentemente comprada com dívida técnica. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://research.chalmers.se/en/publication/507561">Besker et al., IEEE ICSME 2018</a> mostram que startups acumulam dívida intencionalmente para chegar ao mercado; um <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://link.springer.com/10.1007/978-3-030-91452-3_18">estudo de startups em fase de crescimento</a> liga essa dívida a pivôs tecnológicos posteriores. É um padrão de risco, não uma lei: boa arquitetura pode evitá-lo.`,
+          },
+          {
+            question: 'De onde vem o valor de 100k€ para reconstruir?',
+            answer: `É o cenário alto de reconstruir o produto real, não um segundo MVP. Os dados da Clutch colocam o projeto médio de app em $90.780 — já perto de um orçamento de 100k€. O <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://ora.ox.ac.uk/objects/uuid:a6ea9269-366c-4c7a-8b05-782f5fa3b0d2">estudo de Flyvbjerg et al. com 5.392 projetos</a> encontrou estouros médios de custo de TI de 1,8× com cauda pesada. 20k€ + 100k€ = 120k€ é, portanto, um caso de estresse baseado em evidência, não uma média estatística.`,
+          },
+          {
+            question: 'Por que chamá-la de imposto e não de custo pontual?',
+            answer: `Porque a mesma dívida continua consumindo capacidade de engenharia antes mesmo da reconstrução. O <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://stripe.com/files/reports/the-developer-coefficient.pdf">Developer Coefficient</a> da Stripe reporta 13,5 horas/semana em dívida técnica mais 3,8 em código ruim dentro de uma semana de 41,1 horas — cerca de 42%. A <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://www.sonarsource.com/resources/developer-survey-report-2026/">pesquisa Sonar 2026</a> ainda encontra aproximadamente 23–25% do tempo de desenvolvimento em toil, incluindo dívida técnica e depuração legacy.`,
+          },
+        ],
+      },
       answer: {
         title: 'A resposta — uma plataforma onde o conhecimento se acumula',
         body: 'PrimeBrick é uma plataforma open-source com licença MIT onde capacidades de negócio são construídas como Bricks: ativos de software atômicos, reutilizáveis e versionáveis. Auth, RBAC, auditoria e IA embutidos — e sem lock-in: tudo é código que pertence a você.',
@@ -2428,6 +2533,27 @@ export const translations = {
         legacyTitle: 'La Legacy Tax',
         legacyBody: 'Les entreprises tournent sur des systèmes que personne n\'ose toucher. La connaissance de pourquoi ils fonctionnent part avec ceux qui les ont écrits — et chaque réécriture repart de zéro.',
         punchline: 'L\'industrie traite la connaissance logicielle comme un sous-produit. Nous la traitons comme le produit.',
+      },
+      sources: {
+        title: 'Sources et méthodologie',
+        items: [
+          {
+            question: '20k€ sont-ils un budget MVP réaliste ?',
+            answer: `C’est une référence de marché, pas un devis universel. Le <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://clutch.co/directory/mobile-application-developers/pricing">guide 2026 des prix du développement d’applications de Clutch</a> — une place de marché neutre fondée sur des projets vérifiés — situe la plupart des projets dans la fourchette $10k–$49 999. Un MVP de validation lean peut se placer dans la moitié basse ; les produits complexes coûtent plus cher.`,
+          },
+          {
+            question: 'Pourquoi les MVP qui réussissent doivent-ils si souvent être reconstruits ?',
+            answer: `Parce que la vitesse est souvent achetée avec de la dette technique. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://research.chalmers.se/en/publication/507561">Besker et al., IEEE ICSME 2018</a> montrent que les startups accumulent intentionnellement de la dette pour atteindre le marché ; une <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://link.springer.com/10.1007/978-3-030-91452-3_18">étude de startups en phase de croissance</a> relie cette dette à des pivots technologiques ultérieurs. C’est un schéma de risque, pas une loi : une bonne architecture peut l’éviter.`,
+          },
+          {
+            question: 'D’où vient le chiffre de 100k€ pour la reconstruction ?',
+            answer: `C’est le scénario haut de reconstruction du produit réel, pas d’un second MVP. Les données Clutch placent le projet applicatif moyen à $90 780 — déjà proche d’un budget de 100k€. L’<a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://ora.ox.ac.uk/objects/uuid:a6ea9269-366c-4c7a-8b05-782f5fa3b0d2">étude Flyvbjerg et al. sur 5 392 projets</a> a mesuré des dépassements moyens de coût informatique de 1,8× avec une queue épaisse. 20k€ + 100k€ = 120k€ est donc un cas de stress fondé sur des preuves, pas une moyenne statistique.`,
+          },
+          {
+            question: 'Pourquoi parler de taxe plutôt que de coût ponctuel ?',
+            answer: `Parce que la même dette continue de consommer de la capacité d’ingénierie avant même la reconstruction. Le <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://stripe.com/files/reports/the-developer-coefficient.pdf">Developer Coefficient</a> de Stripe rapporte 13,5 heures/semaine consacrées à la dette technique plus 3,8 au mauvais code dans une semaine de 41,1 heures — environ 42%. L’<a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://www.sonarsource.com/resources/developer-survey-report-2026/">enquête Sonar 2026</a> trouve encore environ 23–25% du temps développeur dans le toil, y compris dette technique et débogage legacy.`,
+          },
+        ],
       },
       answer: {
         title: 'La réponse — une plateforme où la connaissance se cumule',
