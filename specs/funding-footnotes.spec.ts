@@ -18,7 +18,7 @@ describe('funding math footnotes — R1 preview contract', () => {
     // competitor-sensitive data cites neutral aggregators only (contract
     // refined 2026-12-09: never link competitor sites — not even in hrefs);
     // non-competitors are linked directly.
-    expect(page).toMatch(/https?:\/\/(developers\.openai\.com|openai\.com)\/[^"'\s]*pricing/);
+    expect(page).toMatch(/https?:\/\/(www\.)?artificialanalysis\.ai\//);
     expect(page).toMatch(/https?:\/\/(www\.)?glassdoor\.com\//);
     expect(page).toMatch(/https?:\/\/(www\.)?hetzner\.com\//);
   });
@@ -91,4 +91,15 @@ describe('hint layout — parentheticals render UNDER the value, never right (us
       expect(before).toMatch(/<br\s*\/?>\s*(<span[^>]*>\s*)?$/);
     },
   );
+});
+
+describe('AI API row — provider-neutral framing (user directive)', () => {
+  it('the row label is provider-neutral, not OpenAI-specific', () => {
+    expect(page).toMatch(/<span>AI API — any OpenAI-compatible provider/i);
+    expect(page).not.toMatch(/<span>OpenAI API \(AI features\)/);
+  });
+  it('framing targets end-user processes/features, not development', () => {
+    const lower = page.toLowerCase();
+    expect(lower).toMatch(/end-user|end user|processes/);
+  });
 });
