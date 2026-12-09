@@ -28,7 +28,7 @@
 <div class="relative" role="presentation" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.stopPropagation()}>
   <button
     onclick={toggle}
-    class="flex items-center gap-1.5 text-sm text-slate-300 hover:text-sky-400 transition-colors"
+    class="flex items-center gap-1.5 rounded-md border border-transparent px-2.5 py-1 -mx-2.5 -my-1 text-sm text-slate-300 hover:border-sky-500/40 hover:bg-sky-500/10 transition-colors"
     aria-label="Select language"
   >
     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

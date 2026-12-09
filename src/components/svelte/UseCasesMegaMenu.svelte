@@ -153,15 +153,17 @@
     font-size: 0.875rem;
     color: #cbd5e1;
     background: none;
-    border: none;
+    border: 1px solid transparent;
     cursor: pointer;
-    padding: 0.25rem 0.5rem;
+    padding: 0.25rem 0.625rem;
+    margin: -0.25rem -0.625rem;
     border-radius: 0.375rem;
-    transition: color 0.2s;
+    transition: border-color 0.2s, background-color 0.2s;
   }
 
   .uc-trigger:hover {
-    color: #38bdf8;
+    border-color: rgb(56 189 248 / 0.4);
+    background-color: rgb(56 189 248 / 0.1);
   }
 
   .uc-active {

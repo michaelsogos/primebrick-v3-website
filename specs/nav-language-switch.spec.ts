@@ -41,9 +41,45 @@ describe('nav hover buttons — pixel-perfect by construction (user directive)',
     expect(homeLink, 'home link not found').toBeTruthy();
     const cls = homeLink![1];
     expect(cls).toContain('border-transparent');
-    expect(cls).toContain('hover:border-slate-700');
-    expect(cls).toContain('hover:bg-slate-800');
+    expect(cls).toContain('hover:border-sky-500/40');
+    expect(cls).toContain('hover:bg-sky-500/10');
+    expect(cls).not.toContain('hover:text-sky-400');
     expect(cls).toMatch(/-mx-[\d.]+/);
     expect(cls).toMatch(/-my-[\d.]+/);
+  });
+
+  it('hover button recipe covers ALL top-nav items (user directive 2 refinement)', async () => {
+    const res = await fetch('http://localhost:4321/en/');
+    const html = await res.text();
+    const nav = html.match(/<nav id="site-nav"[\s\S]*?<\/nav>/i)![0];
+    // mega menu triggers render SSR — they must exist in the nav
+    expect(nav).toContain('uc-trigger');
+    expect(nav).toContain('vt-trigger');
+    // the trigger components carry the pixel-perfect construction in their
+    // scoped CSS — in dev the CSS is injected client-side, so the enforceable
+    // contract here is the source-of-truth recipe; the end-user rendering is
+    // asserted in the browser proof (prova del 9).
+    const { readFileSync } = await import('node:fs');
+    for (const [file, prefix] of [
+      ['src/components/svelte/UseCasesMegaMenu.svelte', 'uc'],
+      ['src/components/svelte/VirtualTourMegaMenu.svelte', 'vt'],
+    ] as const) {
+      const src = readFileSync(file, 'utf8');
+      const triggerBlock = src.match(new RegExp(`\\.${prefix}-trigger \\{([\\s\\S]*?)\\}`));
+      expect(triggerBlock, `${file}: trigger block missing`).toBeTruthy();
+      expect(triggerBlock![1]).toContain('border: 1px solid transparent');
+      expect(triggerBlock![1]).toContain('margin: -0.25rem -0.625rem');
+      const hoverBlock = src.match(new RegExp(`\\.${prefix}-trigger:hover \\{([\\s\\S]*?)\\}`));
+      expect(hoverBlock, `${file}: hover block missing`).toBeTruthy();
+      expect(hoverBlock![1]).toContain('rgb(56 189 248 / 0.4)');
+      expect(hoverBlock![1]).toContain('rgb(56 189 248 / 0.1)');
+      expect(hoverBlock![1]).not.toContain('color: #38bdf8');
+    }
+    // language switcher trigger carries the same Tailwind construction
+    const ls = readFileSync('src/components/svelte/LanguageSwitcher.svelte', 'utf8');
+    expect(ls).toContain('border-transparent');
+    expect(ls).toContain('hover:border-sky-500/40');
+    expect(ls).toContain('hover:bg-sky-500/10');
+    expect(ls).not.toContain('hover:text-sky-400 transition-colors');
   });
 });

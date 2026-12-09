@@ -31,7 +31,7 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
     <div class="flex items-center gap-6 text-sm">
       <a
         href={homeHref}
-        class="rounded-md border border-transparent px-2.5 py-1 -mx-2.5 -my-1 text-slate-300 hover:text-sky-400 hover:border-slate-700 hover:bg-slate-800/60 transition-colors"
+        class="rounded-md border border-transparent px-2.5 py-1 -mx-2.5 -my-1 text-slate-300 hover:border-sky-500/40 hover:bg-sky-500/10 transition-colors"
         aria-current={activePage === 'home' ? 'page' : undefined}
       >{t.nav.home}</a>
       <UseCasesMegaMenu client:load currentLang={langCode} activePersona={activePersona} />
@@ -49,7 +49,7 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
       </a>
       <a
         href={contactHref}
-        class={activePage === 'contact' ? 'rounded-md border border-transparent px-2.5 py-1 -mx-2.5 -my-1 text-sky-400 hover:border-slate-700 hover:bg-slate-800/60 transition-colors' : 'rounded-md border border-transparent px-2.5 py-1 -mx-2.5 -my-1 text-slate-300 hover:text-sky-400 hover:border-slate-700 hover:bg-slate-800/60 transition-colors'}
+        class={activePage === 'contact' ? 'rounded-md border border-transparent px-2.5 py-1 -mx-2.5 -my-1 text-sky-400 hover:border-slate-700 hover:bg-slate-800/60 transition-colors' : 'rounded-md border border-transparent px-2.5 py-1 -mx-2.5 -my-1 text-slate-300 hover:border-sky-500/40 hover:bg-sky-500/10 transition-colors'}
         aria-current={activePage === 'contact' ? 'page' : undefined}
       >{t.nav.contact}</a>
     </div>
