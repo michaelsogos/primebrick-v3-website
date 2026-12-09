@@ -117,9 +117,15 @@ describe('infra composition honesty — the machine IS the floor (user correctio
 });
 
 describe('infra costs are SEPARATE and both necessary (user correction 2)', () => {
-  it('card range floor reflects machine+PG separation — $100–$400', () => {
-    expect(page).toMatch(/\$100–\$400\/mo/);
+  it('card range spans bottom-scraping to well-structured startup — $100–$500', () => {
+    expect(page).toMatch(/\$100–\$500\/mo/);
     expect(page).not.toMatch(/\$30–\$400\/mo/);
+    expect(page).not.toMatch(/\$100–\$400\/mo/);
+  });
+  it('range framing speaks to the entrepreneur — startup scale, not enterprise HA', () => {
+    const lower = page.toLowerCase();
+    expect(lower).toMatch(/startup|bottom|leanest/);
+    expect(lower).not.toMatch(/enterprise-grade/);
   });
   it('footnote composes the separated costs explicitly', () => {
     const lower = page.toLowerCase();
