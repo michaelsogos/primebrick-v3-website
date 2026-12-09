@@ -4,7 +4,7 @@ import { personasCopy } from './personas';
 import { hubCopy } from './hub';
 import { menuCopy } from './menu';
 
-function pickLang<T>(copy: LangCopy<T>, lang: LangCode): T {
+export function pickLang<T>(copy: LangCopy<T>, lang: LangCode): T {
   return (copy as Partial<Record<LangCode, T>>)[lang] ?? copy.en;
 }
 

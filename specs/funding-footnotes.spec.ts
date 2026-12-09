@@ -4,14 +4,26 @@
 // anonymized ("leading vendors' public pricing pages, accessed yyyy-mm")
 // while the link carries the source. Non-competitors (OpenAI, Glassdoor,
 // Hetzner) may be named. OpenAI cost is framed as a usage assumption.
-import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { describe, it, expect, beforeAll } from 'vitest';
 
-const page = readFileSync(
-  join(__dirname, '../src/pages/[lang]/use-cases/visionary-entrepreneur.astro'),
-  'utf8',
-);
+// Asserted against the LIVE rendered page (end-user contract), not the
+// .astro source — the copy was extracted into i18n modules in R3-T2, so
+// source-grepping would test file layout, not what the user sees.
+// Requires the dev server on http://localhost:4321 (override with BASE_URL).
+const envBase = process.env.BASE_URL ?? '';
+const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+
+let page = '';
+let faqBlock = '';
+
+beforeAll(async () => {
+  const res = await fetch(`${BASE}/en/use-cases/visionary-entrepreneur/`);
+  if (!res.ok) throw new Error(`fetch failed: ${res.status}`);
+  page = await res.text();
+  const faqIdx = page.indexOf('Sources &amp; methodology');
+  const faqEnd = faqIdx === -1 ? -1 : page.indexOf('</section>', faqIdx);
+  faqBlock = faqIdx === -1 ? '' : page.slice(faqIdx, faqEnd);
+}, 20000);
 
 describe('funding math footnotes — R1 preview contract', () => {
   it('links authoritative sources for the citable numbers', () => {
@@ -204,9 +216,6 @@ describe('year-1 totals are mathematically consistent with the rows (recalculati
 });
 
 describe('sources accordion matches the page FAQ anatomy exactly (user directive)', () => {
-  const faqIdx = page.indexOf('Sources &amp; methodology');
-  const faqEnd = faqIdx === -1 ? -1 : page.indexOf('</section>', faqIdx);
-  const faqBlock = faqIdx === -1 ? '' : page.slice(faqIdx, faqEnd);
   it('containers: p-5, backdrop-blur, border /50', () => {
     const det = faqBlock.match(/<details class="([^"]+)"/g) || [];
     expect(det.length).toBeGreaterThanOrEqual(5);
