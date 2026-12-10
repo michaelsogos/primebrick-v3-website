@@ -83,3 +83,62 @@ describe('nav hover buttons — pixel-perfect by construction (user directive)',
     expect(ls).not.toContain('hover:text-sky-400 transition-colors');
   });
 });
+
+describe('nav hover buttons — investors/docs/github completion (R3-T7c, user KO)', () => {
+  const navMarkup = async () => {
+    const res = await fetch('http://localhost:4321/en/investors/');
+    const html = await res.text();
+    const nav = html.match(/<nav id="site-nav"[\s\S]*?<\/nav>/i);
+    expect(nav, 'site nav missing').toBeTruthy();
+    return nav![0];
+  };
+
+  it('investors link: pixel-perfect button, NO scale transform, NO group-hover escalation', async () => {
+    const nav = await navMarkup();
+    const inv = nav.match(/<a[^>]*href="\/en\/investors\/"[^>]*class="([^"]+)"[\s\S]*?<\/a>/);
+    expect(inv, 'investors link not found').toBeTruthy();
+    const cls = inv![1];
+    expect(cls).toContain('border-transparent');
+    expect(cls).toContain('hover:border-sky-500/40');
+    expect(cls).toContain('hover:bg-sky-500/10');
+    expect(cls).toMatch(/-mx-[\d.]+/);
+    expect(cls).toMatch(/-my-[\d.]+/);
+    expect(cls).not.toContain('hover:scale'); // scale moves the text — banned
+    // the inner svg/span must not carry group-hover color escalation either
+    expect(inv![0]).not.toContain('group-hover:');
+  });
+
+  it('docs link: pixel-perfect button, NO font-color escalation anywhere', async () => {
+    const nav = await navMarkup();
+    const docs = nav.match(/<a[^>]*href="https:\/\/docs\.primebrick\.dev"[^>]*class="([^"]+)"[\s\S]*?<\/a>/);
+    expect(docs, 'docs link not found').toBeTruthy();
+    const cls = docs![1];
+    expect(cls).toContain('border-transparent');
+    expect(cls).toContain('hover:border-sky-500/40');
+    expect(cls).toContain('hover:bg-sky-500/10');
+    expect(cls).toMatch(/-mx-[\d.]+/);
+    expect(cls).not.toContain('hover:text-');
+    expect(docs![0]).not.toContain('group-hover:');
+  });
+
+  it('contact active state uses the SAME sky recipe (latent inconsistency fix)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const src = readFileSync('src/components/astro/Nav.astro', 'utf8');
+    expect(src).not.toContain('hover:border-slate-700');
+    expect(src).not.toContain('hover:bg-slate-800/60');
+  });
+
+  it('github dropdown trigger: pixel-perfect construction in scoped CSS, no color-only hover', async () => {
+    const { readFileSync } = await import('node:fs');
+    const src = readFileSync('src/components/svelte/GitHubDropdown.svelte', 'utf8');
+    const btn = src.match(/\.gh-dropdown-btn \{([\s\S]*?)\}/);
+    expect(btn, 'gh button block missing').toBeTruthy();
+    expect(btn![1]).toContain('border: 1px solid transparent');
+    expect(btn![1]).toContain('margin: -0.25rem -0.625rem');
+    const hover = src.match(/\.gh-dropdown-btn:hover \{([\s\S]*?)\}/);
+    expect(hover, 'gh hover block missing').toBeTruthy();
+    expect(hover![1]).toContain('rgb(56 189 248 / 0.4)');
+    expect(hover![1]).toContain('rgb(56 189 248 / 0.1)');
+    expect(hover![1]).not.toMatch(/color:\s*var\(--gh-accent/);
+  });
+});
