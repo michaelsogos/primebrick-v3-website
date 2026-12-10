@@ -300,17 +300,13 @@ const thesisSection = `<section class="relative z-10 px-6 pb-4 pt-24">
 // ZERO scroll-capture (no sticky, no hijacking: the scroll never stops, ratified 2026-12-10)
 const storySection = `<section class="relative z-10 px-6 py-16" data-story>
   <div class="mx-auto max-w-6xl">
-    {pv.frames.map((f, i) => (
-      <div data-story-frame class="mt-24 grid items-center gap-10 first:mt-4 md:grid-cols-2">
-        <div class={i % 2 === 1 ? 'md:order-2' : ''}>
-          <div class={'inline-block rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider ' + f.chip}>{f.kicker}</div>
-          <h3 class="mt-4 text-2xl font-bold text-white sm:text-3xl">{f.title}</h3>
-          <p class="mt-3 text-lg leading-relaxed text-slate-400">{f.text}</p>
-        </div>
-        <div class={i % 2 === 1 ? 'md:order-1' : ''}>
-          <div data-parallax class={'overflow-hidden rounded-2xl border shadow-2xl will-change-transform ' + f.frame}>
-            <img src={f.img} alt={f.title} class="block h-auto w-full" loading="lazy" />
-          </div>
+    {pv.frames.map((f) => (
+      <div data-story-frame class="mt-16 text-center first:mt-2">
+        <div class={'inline-block rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider ' + f.chip}>{f.kicker}</div>
+        <h3 class="mx-auto mt-4 max-w-3xl text-3xl font-bold text-white sm:text-4xl">{f.title}</h3>
+        <p class="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-slate-400">{f.text}</p>
+        <div data-parallax class={'mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border shadow-2xl will-change-transform ' + f.frame}>
+          <img src={f.img} alt={f.title} class="block h-auto w-full" loading="lazy" />
         </div>
       </div>
     ))}
