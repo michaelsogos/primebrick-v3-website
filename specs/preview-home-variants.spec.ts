@@ -112,3 +112,52 @@ describe('variant B — distilled value props and honest GDPR story', () => {
     expect(joined).toMatch(/congelat/i);
   });
 });
+
+describe('iteration 2 — variants C/D: tech-out, AI-native pervasive narrative', () => {
+  for (const variant of ['home-c', 'home-d']) {
+    for (const lang of ['en', 'it']) {
+      test(`/${lang}/preview/${variant}/ renders 200 with noindex`, async () => {
+        const { status, html, fragments } = await fragmentsOf(`/${lang}/preview/${variant}/`);
+        expect(status).toBe(200);
+        expect(html).toContain('noindex');
+        expect(fragments.length).toBeGreaterThan(60);
+      });
+    }
+  }
+
+  test('C/D carry the AI-native pervasive section and drop the dev-tech surfaces', async () => {
+    for (const variant of ['home-c', 'home-d']) {
+      const { fragments } = await fragmentsOf(`/en/preview/${variant}/`);
+      const joined = fragments.join(' ');
+      expect(joined, `${variant}: aiNative missing`).toContain('AI is not a feature');
+      expect(joined, `${variant}: terminal must be gone`).not.toContain('primebrick generate');
+      expect(joined, `${variant}: agentic dev section must be gone (probe must not match nav chrome)`).not.toContain('Two ways to build. Both are first-class.');
+    }
+  });
+
+  test('C keeps moderate product depth — enterprise/design-free present', async () => {
+    const { fragments } = await fragmentsOf('/en/preview/home-c/');
+    const joined = fragments.join(' ');
+    expect(joined).toContain('Optimized for enterprise and high traffic.');
+    expect(joined).toContain('Design-Free');
+  });
+
+  test('D is the slim founder-scan — postgres/redis/design-free depth gone', async () => {
+    const { fragments } = await fragmentsOf('/en/preview/home-d/');
+    const joined = fragments.join(' ');
+    expect(joined).not.toContain('Optimized for enterprise and high traffic.');
+    expect(joined).not.toContain('Design-Free');
+    expect(joined).toContain('AI is not a feature');
+  });
+
+  test('vp tagline updated everywhere — sharp anti-roadmap framing', async () => {
+    const { fragments } = await fragmentsOf('/en/preview/home-b/');
+    expect(fragments.join(' ')).toContain('low priority');
+    expect(fragments.join(' ')).not.toContain('marketing abstractions');
+  });
+
+  test('IT carries the AI-native section in Italian', async () => {
+    const { fragments } = await fragmentsOf('/it/preview/home-c/');
+    expect(fragments.join(' ')).toContain('modello operativo');
+  });
+});

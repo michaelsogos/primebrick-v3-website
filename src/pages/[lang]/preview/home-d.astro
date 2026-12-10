@@ -1,0 +1,571 @@
+---
+import { translations, LANGUAGES, type LangCode } from '../../../i18n/translations';
+import Head from '../../../components/astro/Head.astro';
+import CloudLogos from '../../../components/CloudLogos.astro';
+import GitHubIcon from '../../../components/GitHubIcon.astro';
+import RotatingHeadline from '../../../components/svelte/RotatingHeadline.svelte';
+import SchemaToProduction from '../../../components/svelte/SchemaToProduction.svelte';
+import GitHubCTAButton from '../../../components/svelte/GitHubCTAButton.svelte';
+import TopBanner from '../../../components/astro/TopBanner.astro';
+import Nav from '../../../components/astro/Nav.astro';
+import Footer from '../../../components/astro/Footer.astro';
+import pkg from '../../../../package.json';
+import '../../../styles/global.css';
+
+const version = pkg.version;
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return LANGUAGES.filter((l) => l.code === 'en' || l.code === 'it').map((lang) => ({
+    params: { lang: lang.code === 'en' ? 'en' : lang.code },
+  }));
+}
+
+const { lang } = Astro.params;
+const langCode = (lang ?? 'en') as LangCode;
+const t = translations[langCode] ?? translations.en;
+const isEn = langCode === 'en';
+const docsPath = 'https://docs.primebrick.dev';
+const homeHref = isEn ? '/en/' : `/${langCode}/`;
+const contactHref = isEn ? '/en/contact/' : `/${langCode}/contact/`;
+const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
+const thankyouHref = isEn ? '/en/thank-you/' : `/${langCode}/thank-you/`;
+
+const PREVIEW_COPY = {
+  en: {
+    vp: {
+      badge: 'Why it compounds',
+      title: 'The details that pay off every day',
+      text: 'Architectural decisions you benefit from every day you operate — not promises you’ll get around to someday (low priority).',
+      cards: [
+        { title: 'Portable identity — UUID v7', text: 'Every record carries a time-ordered UUIDv7. Export it, move it, promote it across environments — identity never depends on one database\u2019s internal sequence. Your data is yours, structurally.' },
+        { title: 'Navigation is derived, never wired', text: 'Declare a reference once in metadata. Every table cell drills through to the record sheet; every record links back to its filtered lists. Zero hand-wired links, in every module you will ever build.' },
+        { title: 'One metadata contract', text: 'Declare a field once. It exists correctly in the database schema, the API, the forms, the lists, the filters and the translations — enforced by the toolchain, not by conventions.' },
+      ],
+    },
+    aiNative: {
+      badge: 'AI-native, end to end',
+      title: 'AI is not a feature. It’s the operating model.',
+      text: 'In PrimeBrick, AI works on both sides of the glass: your users query live business data in plain language, your builders ship through agents that follow the same architecture — and everything stays governed, audited, permissioned.',
+      cards: [
+        { title: 'For your users', text: 'Every app ships with a governed AI chat over live business data — answers filtered by the same row-level permissions as the UI. No exports, no shadow BI, no copy-paste into external tools.' },
+        { title: 'For your builders', text: 'AI agents build features inside the platform’s own contracts — closed and lint-enforced, so generated code is correct by construction and reviews like a colleague’s work.' },
+        { title: 'For your operations', text: 'Agents act through the same governed APIs your users do — every action audited and attributed to a principal. AI you can actually answer for, in front of a customer or an auditor.' },
+      ],
+    },
+    gdpr: {
+      badge: 'GDPR — Privacy-positive engineering',
+      title: 'Erasure-ready. Audit-proof. By construction.',
+      text: 'Most platforms treat privacy as policy documents. PrimeBrick builds it into the data architecture — the hard part is not deleting data, it is staying accountable and compliant while doing it.',
+      cards: [
+        { title: 'Frozen attribution', text: 'Every business record carries its author\u2019s name frozen at write time. The audit trail never depends on a profile surviving — attribution is part of the record, not a lookup.' },
+        { title: 'Erasure without amnesia', text: 'Personal data is architecturally separable from operational attribution: erasing a person never degrades the audit trail, and keeping the audit trail never requires keeping the person. The erasure lifecycle is designed in from day one — not bolted on.' },
+        { title: 'Retention that enforces itself', text: 'Audit history is automatically partitioned and dropped after 12 months by the database itself — shipped today, not on the roadmap. Retention is infrastructure, not a policy promise.' },
+        { title: 'Lawful by design', text: 'Operational attribution is the byproduct of a work tool, not employee surveillance — the distinction courts actually draw (CJEU C-484/24). PrimeBrick records authorship of business records, never activity timelines.' },
+      ],
+    },
+  },
+  it: {
+    vp: {
+      badge: 'Perché conviene',
+      title: 'I dettagli che ripagano ogni giorno',
+      text: 'Decisioni architetturali da cui benefici ogni giorno di operatività — non promesse che un giorno (a bassa priorità) affronterai.',
+      cards: [
+        { title: 'Identità portabile — UUID v7', text: 'Ogni record porta un UUIDv7 time-ordered. Esportalo, spostalo, promuovilo tra ambienti — l\u2019identità non dipende mai dalla sequenza interna di un database. I tuoi dati sono tuoi, strutturalmente.' },
+        { title: 'Navigazione derivata, mai cablata', text: 'Dichiari un riferimento una volta nei metadati. Ogni cella di tabella apre la scheda del record; ogni record linka le sue liste filtrate. Zero link cablati a mano, in ogni modulo che costruirai.' },
+        { title: 'Un solo contratto di metadati', text: 'Dichiari un campo una volta. Esiste correttamente nello schema del database, nelle API, nei form, nelle liste, nei filtri e nelle traduzioni — imposto dalla toolchain, non da convenzioni.' },
+      ],
+    },
+    aiNative: {
+      badge: 'AI nativa, end to end',
+      title: 'L’AI non è una feature. È il modello operativo.',
+      text: 'In PrimeBrick l’AI lavora su entrambi i lati del vetro: i tuoi utenti interrogano i dati di business live in linguaggio naturale, i tuoi builder rilasciano tramite agenti che seguono la stessa architettura — e tutto resta governato, auditato, autorizzato.',
+      cards: [
+        { title: 'Per i tuoi utenti', text: 'Ogni app include una chat AI governata sui dati di business live — risposte filtrate dalle stesse permission row-level della UI. Niente export, niente shadow BI, niente copia-incolla in strumenti esterni.' },
+        { title: 'Per i tuoi builder', text: 'Gli agenti AI costruiscono feature dentro i contratti della piattaforma — chiusi e lint-enforced, così il codice generato è corretto per costruzione e si revisiona come quello di un collega.' },
+        { title: 'Per le tue operations', text: 'Gli agenti agiscono tramite le stesse API governate dei tuoi utenti — ogni azione auditata e attribuita a un principal. Un’AI di cui puoi davvero rispondere, davanti a un cliente o a un auditor.' },
+      ],
+    },
+    gdpr: {
+      badge: 'GDPR — Ingegneria privacy-positive',
+      title: 'Cancellazione vera. Audit intatto. Per costruzione.',
+      text: 'Molte piattaforme trattano la privacy come documenti di policy. PrimeBrick la costruisce nell\u2019architettura dei dati — la parte difficile non è cancellare, è restare accountable e compliant mentre lo fai.',
+      cards: [
+        { title: 'Attribuzione congelata', text: 'Ogni record di business porta il nome del suo autore congelato al momento della scrittura. L\u2019audit trail non dipende mai dalla sopravvivenza di un profilo — l\u2019attribuzione è parte del record, non una lookup.' },
+        { title: 'Cancellazione senza amnesia', text: 'I dati personali sono architetturalmente separabili dall\u2019attribuzione operativa: cancellare una persona non degrada mai l\u2019audit trail, e conservare l\u2019audit trail non richiede mai di conservare la persona. Il ciclo di vita della cancellazione è progettato fin dal primo giorno — non aggiunto dopo.' },
+        { title: 'Retention che si auto-impone', text: 'Lo storico audit è partizionato automaticamente ed eliminato dopo 12 mesi dal database stesso — già in produzione, non in roadmap. La retention è infrastruttura, non una promessa di policy.' },
+        { title: 'Lecito per design', text: 'L\u2019attribuzione operativa è il sottoprodotto di uno strumento di lavoro, non sorveglianza dei dipendenti — la distinzione che le corti tracciano davvero (CGUE C-484/24). PrimeBrick registra la paternità dei record di business, mai timeline di attività.' },
+      ],
+    },
+  },
+};
+
+
+const pv = PREVIEW_COPY[langCode] ?? PREVIEW_COPY.en;
+
+---
+
+<!doctype html>
+<html lang={langCode}>
+  <head>
+    <meta name="robots" content="noindex, nofollow" />
+    <Head
+      lang={langCode}
+      title={`PrimeBrick — ${t.hero.headline}`}
+      description={t.hero.subheadline.slice(0, 160)}
+      pagePath=""
+    />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <!-- Ambient gradient background -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-sky-500/10 blur-[120px]"></div>
+      <div class="absolute top-1/3 -right-40 h-[400px] w-[400px] rounded-full bg-indigo-500/10 blur-[100px]"></div>
+      <div class="absolute bottom-0 -left-40 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[100px]"></div>
+    </div>
+
+    <!-- Top banner (sticky, non-dismissible) -->
+    <TopBanner text={t.banner.text} href={investorsHref} />
+
+    <Nav currentLang={langCode} activePage="home" />
+
+    <!-- Hero -->
+    
+    <div class="fixed bottom-4 right-4 z-50 rounded-lg border-2 border-fuchsia-500 bg-fuchsia-950/95 px-4 py-2 text-xs font-bold uppercase tracking-wider text-fuchsia-300 shadow-xl shadow-fuchsia-500/20">Preview variant D — scaffolding, not production</div>
+<section class="relative z-10 px-6 pt-24 pb-20">
+      <div class="mx-auto max-w-4xl text-center">
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-700/50 bg-slate-900/50 px-4 py-1.5 text-xs font-medium text-slate-400 backdrop-blur-sm">
+          <span class="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+          {t.hero.badge}
+        </div>
+        <h1 class="text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+          <span class="bg-gradient-to-b from-white to-slate-400 bg-clip-text text-transparent">
+            <RotatingHeadline client:load segments={t.hero.headlineSegments} phrases={t.hero.rotatingPhrases} />
+          </span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-400 sm:text-xl">
+          {t.hero.subheadline}
+        </p>
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <GitHubCTAButton client:load />
+          <a
+            href={docsPath}
+            class="rounded-xl border border-slate-700 bg-slate-900/50 px-7 py-3.5 text-sm font-semibold text-slate-200 backdrop-blur-sm transition-all hover:border-sky-500 hover:text-sky-400 hover:scale-105"
+            target="_blank"
+            rel="noopener"
+          >
+            {t.hero.ctaArchitecture}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- KPI Stats -->
+    <section class="relative z-10 px-6 py-8">
+      <div class="mx-auto max-w-4xl grid grid-cols-3 gap-6 text-center">
+        <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-sky-500/30 hover:bg-slate-900/50">
+          <svg class="mx-auto mb-3 h-8 w-8 text-sky-400 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="9" /><path d="M7 8c2 2 8 2 10 0M7 16c2-2 8-2 10 0" /></svg>
+          <div class="text-2xl font-bold bg-gradient-to-r from-sky-400 to-cyan-400 bg-clip-text text-transparent sm:text-3xl">{t.stats.license}</div>
+        </div>
+        <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-indigo-500/30 hover:bg-slate-900/50">
+          <svg class="mx-auto mb-3 h-8 w-8 text-indigo-400 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" /><path d="M12 12v4M10 14h4" /></svg>
+          <div class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent sm:text-3xl">{t.stats.deploy}</div>
+        </div>
+        <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-cyan-500/30 hover:bg-slate-900/50">
+          <svg class="mx-auto mb-3 h-8 w-8 text-cyan-400 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+          <div class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-sky-400 bg-clip-text text-transparent sm:text-3xl">{t.stats.lockin}</div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- For Devs + For CTOs -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto grid max-w-5xl gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-8 backdrop-blur-sm">
+          <h2 class="text-2xl font-bold bg-gradient-to-r from-sky-400 to-cyan-400 bg-clip-text text-transparent">{t.forDevs.title}</h2>
+          <p class="mt-4 text-slate-400">{t.forDevs.text}</p>
+          <ul class="mt-6 space-y-3 text-slate-300">
+            {t.forDevs.bullets.map((bullet) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-500/20 text-xs text-sky-400">&#10003;</span>
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-8 backdrop-blur-sm">
+          <h2 class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">{t.forCtos.title}</h2>
+          <p class="mt-4 text-slate-400">{t.forCtos.text}</p>
+          <ul class="mt-6 space-y-3 text-slate-300">
+            {t.forCtos.bullets.map((bullet) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 text-xs text-indigo-400">&#10003;</span>
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10 px-4 py-1.5 text-xs font-medium text-fuchsia-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+            {pv.vp.badge}
+          </div>
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">{pv.vp.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{pv.vp.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-3">
+          {pv.vp.cards.map((card) => (
+            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-fuchsia-500/30 hover:bg-slate-900/50">
+              <h3 class="text-lg font-semibold text-white">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-400">{card.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-4 py-1.5 text-xs font-medium text-violet-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1m0-12.8l-2.1 2.1M7.7 16.3l-2.1 2.1" /><circle cx="12" cy="12" r="3.5" />
+            </svg>
+            {pv.aiNative.badge}
+          </div>
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">{pv.aiNative.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{pv.aiNative.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-3">
+          {pv.aiNative.cards.map((card) => (
+            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-violet-500/30 hover:bg-slate-900/50">
+              <h3 class="text-lg font-semibold text-white">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-400">{card.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="relative z-10 px-6 py-16">
+      <div class="mx-auto max-w-5xl text-center">
+        <div class="sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">{t.multicloud.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-slate-400">{t.multicloud.text}</p>
+        </div>
+        <div class="mt-10">
+          <CloudLogos />
+        </div>
+        <div class="mt-8 grid gap-4 sm:grid-cols-3 max-w-3xl mx-auto">
+          {t.multicloud.labels.map((label) => (
+            <div class="rounded-xl border border-slate-800/50 bg-slate-900/30 p-4 backdrop-blur-sm">
+              <div class="text-sm font-semibold text-sky-400">{label.title}</div>
+              <div class="mt-1 text-xs text-slate-400">{label.text}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Bricks (Bento grid) -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">{t.bricks.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{t.bricks.text}</p>
+        </div>
+        <div class="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          {t.bricks.cards.map((brick) => (
+            <div class="group relative rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-sky-500/30 hover:bg-slate-900/50 hover:scale-[1.02]">
+              <code class="text-xs font-mono text-sky-400/70">{brick.label}</code>
+              <h3 class="mt-2 text-lg font-semibold text-white">{brick.title}</h3>
+              <p class="mt-2 text-sm text-slate-400">{brick.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Modularity Section -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1.5 text-xs font-medium text-sky-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            {t.modularity.badge}
+          </div>
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">{t.modularity.title}</h2>
+          <p class="mx-auto mt-4 max-w-3xl text-lg text-slate-400">{t.modularity.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {t.modularity.pillars.map((pillar, i) => (
+            <div class="group relative rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-sky-500/30 hover:bg-slate-900/50">
+              <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/20 to-cyan-500/20 text-sky-400">
+                {i === 0 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                )}
+                {i === 1 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" /><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" /></svg>
+                )}
+                {i === 2 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>
+                )}
+                {i === 3 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" /></svg>
+                )}
+              </div>
+              <h3 class="text-base font-semibold text-white">{pillar.title}</h3>
+              <p class="mt-2 text-sm text-slate-400">{pillar.text}</p>
+            </div>
+          ))}
+        </div>
+        <div class="mt-10 text-center">
+          <a
+            href={`${docsPath}/getting-started/config-modules`}
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/50 px-6 py-3 text-sm font-semibold text-slate-200 backdrop-blur-sm transition-all hover:border-sky-500 hover:text-sky-400 hover:scale-105"
+            target="_blank"
+            rel="noopener"
+          >
+            {t.modularity.cta}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    
+
+    {/* ─── Collaboration: real-time co-editing with field-level merge ─── */}
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-4 py-1.5 text-xs font-medium text-violet-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            {t.collaboration.badge}
+          </div>
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">{t.collaboration.title}</h2>
+          <p class="mx-auto mt-4 max-w-3xl text-lg text-slate-400">{t.collaboration.text}</p>
+        </div>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {t.collaboration.cards.map((card, i) => (
+            <div class="group relative rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-violet-500/30 hover:bg-slate-900/50">
+              <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/20 to-indigo-500/20 text-violet-400">
+                {i === 0 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>}
+                {i === 1 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M21 8V5a2 2 0 0 0-2-2h-3" /><path d="M3 16v3a2 2 0 0 0 2 2h3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" /><path d="M12 8v8" /><path d="M8 12h8" /></svg>}
+                {i === 2 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>}
+                {i === 3 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>}
+              </div>
+              <h3 class="text-base font-semibold text-white">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-400">{card.text}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <div class="inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/5 px-4 py-2 text-xs text-violet-300">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>
+            {t.collaboration.techNote}
+          </div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-4 py-2 text-xs text-emerald-300">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4L12 14.01l-3-3" /></svg>
+            {t.collaboration.autoEnabled}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Enforced Security Section -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-medium text-amber-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            {t.security.badge}
+          </div>
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">{t.security.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{t.security.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          {t.security.cards.map((card) => (
+            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-amber-500/30 hover:bg-slate-900/50">
+              <h3 class="text-lg font-semibold text-white">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-400">{card.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Security Posture Section -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-medium text-red-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            {t.securityPosture.badge}
+          </div>
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">{t.securityPosture.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{t.securityPosture.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          {t.securityPosture.cards.map((card) => (
+            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-red-500/30 hover:bg-slate-900/50">
+              <h3 class="text-lg font-semibold text-white">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-400">{card.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Security Compliance Section (ISO 27001 / NIS2) -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1.5 text-xs font-medium text-sky-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 12l2 2 4-4" /><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z" />
+            </svg>
+            {t.securityCompliance.badge}
+          </div>
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">{t.securityCompliance.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{t.securityCompliance.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          {t.securityCompliance.cards.map((card) => (
+            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-sky-500/30 hover:bg-slate-900/50">
+              <h3 class="text-lg font-semibold text-white">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-400">{card.text}</p>
+            </div>
+          ))}
+        </div>
+        <div class="mt-10 text-center">
+          <a
+            href={t.securityCompliance.cta.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-6 py-3 text-sm font-semibold text-sky-300 transition-all hover:border-sky-400/50 hover:bg-sky-500/20"
+          >
+            {t.securityCompliance.cta.label}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 17L17 7M17 7H7M17 7V17" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            {pv.gdpr.badge}
+          </div>
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">{pv.gdpr.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{pv.gdpr.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          {pv.gdpr.cards.map((card) => (
+            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-emerald-500/30 hover:bg-slate-900/50">
+              <h3 class="text-lg font-semibold text-white">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-400">{card.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Open Source -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-3xl text-center">
+        <div class="sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">{t.openSource.title}</h2>
+          <p class="mt-4 text-lg text-slate-400">{t.openSource.text}</p>
+        </div>
+        <div class="mt-8 flex items-center justify-center gap-4 text-sm">
+          <a
+            href="https://github.com/michaelsogos/primebrick-v3-website"
+            class="inline-flex items-center gap-1.5 text-sky-400 hover:text-sky-300 transition-colors"
+            target="_blank"
+            rel="noopener"
+          >
+            <GitHubIcon class="h-4 w-4" />
+            {t.openSource.githubLink} &rarr;
+          </a>
+          <span class="text-slate-600">|</span>
+          <a
+            href="https://opensource.org/license/MIT"
+            class="text-sky-400 hover:text-sky-300 transition-colors"
+            target="_blank"
+            rel="noopener"
+          >
+            {t.openSource.licenseLink} &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Final CTA -->
+    <section class="relative z-10 px-6 py-32">
+      <div class="mx-auto max-w-3xl text-center">
+        <div class="relative rounded-3xl border border-slate-800/50 bg-gradient-to-b from-slate-900/50 to-slate-950/50 p-12 backdrop-blur-sm">
+          <div class="absolute inset-0 -z-10 rounded-3xl bg-gradient-to-r from-sky-500/5 to-indigo-500/5 blur-2xl"></div>
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">{t.finalCta.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{t.finalCta.text}</p>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <GitHubCTAButton client:load />
+            <a
+              href={docsPath}
+              class="rounded-xl border border-slate-700 bg-slate-900/50 px-7 py-3.5 text-sm font-semibold text-slate-200 backdrop-blur-sm transition-all hover:border-sky-500 hover:text-sky-400 hover:scale-105"
+              target="_blank"
+              rel="noopener"
+            >
+              {t.finalCta.ctaDocs}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <Footer currentLang={langCode} />
+  </body>
+</html>

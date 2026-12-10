@@ -97,11 +97,21 @@ const PREVIEW_COPY = {
     vp: {
       badge: 'Why it compounds',
       title: 'The details that pay off every day',
-      text: 'Architectural decisions you benefit from every day you operate — not marketing abstractions.',
+      text: 'Architectural decisions you benefit from every day you operate — not promises you\u2019ll get around to someday (low priority).',
       cards: [
         { title: 'Portable identity — UUID v7', text: 'Every record carries a time-ordered UUIDv7. Export it, move it, promote it across environments — identity never depends on one database\\u2019s internal sequence. Your data is yours, structurally.' },
         { title: 'Navigation is derived, never wired', text: 'Declare a reference once in metadata. Every table cell drills through to the record sheet; every record links back to its filtered lists. Zero hand-wired links, in every module you will ever build.' },
         { title: 'One metadata contract', text: 'Declare a field once. It exists correctly in the database schema, the API, the forms, the lists, the filters and the translations — enforced by the toolchain, not by conventions.' },
+      ],
+    },
+    aiNative: {
+      badge: 'AI-native, end to end',
+      title: 'AI is not a feature. It\u2019s the operating model.',
+      text: 'In PrimeBrick, AI works on both sides of the glass: your users query live business data in plain language, your builders ship through agents that follow the same architecture — and everything stays governed, audited, permissioned.',
+      cards: [
+        { title: 'For your users', text: 'Every app ships with a governed AI chat over live business data — answers filtered by the same row-level permissions as the UI. No exports, no shadow BI, no copy-paste into external tools.' },
+        { title: 'For your builders', text: 'AI agents build features inside the platform\u2019s own contracts — closed and lint-enforced, so generated code is correct by construction and reviews like a colleague\u2019s work.' },
+        { title: 'For your operations', text: 'Agents act through the same governed APIs your users do — every action audited and attributed to a principal. AI you can actually answer for, in front of a customer or an auditor.' },
       ],
     },
     gdpr: {
@@ -120,11 +130,21 @@ const PREVIEW_COPY = {
     vp: {
       badge: 'Perché conviene',
       title: 'I dettagli che ripagano ogni giorno',
-      text: 'Decisioni architetturali da cui benefici ogni giorno di operatività — non astrazioni da marketing.',
+      text: 'Decisioni architetturali da cui benefici ogni giorno di operatività — non promesse che un giorno (a bassa priorità) affronterai.',
       cards: [
         { title: 'Identità portabile — UUID v7', text: 'Ogni record porta un UUIDv7 time-ordered. Esportalo, spostalo, promuovilo tra ambienti — l\\u2019identità non dipende mai dalla sequenza interna di un database. I tuoi dati sono tuoi, strutturalmente.' },
         { title: 'Navigazione derivata, mai cablata', text: 'Dichiari un riferimento una volta nei metadati. Ogni cella di tabella apre la scheda del record; ogni record linka le sue liste filtrate. Zero link cablati a mano, in ogni modulo che costruirai.' },
         { title: 'Un solo contratto di metadati', text: 'Dichiari un campo una volta. Esiste correttamente nello schema del database, nelle API, nei form, nelle liste, nei filtri e nelle traduzioni — imposto dalla toolchain, non da convenzioni.' },
+      ],
+    },
+    aiNative: {
+      badge: 'AI nativa, end to end',
+      title: 'L\u2019AI non \u00e8 una feature. \u00c8 il modello operativo.',
+      text: 'In PrimeBrick l\u2019AI lavora su entrambi i lati del vetro: i tuoi utenti interrogano i dati di business live in linguaggio naturale, i tuoi builder rilasciano tramite agenti che seguono la stessa architettura — e tutto resta governato, auditato, autorizzato.',
+      cards: [
+        { title: 'Per i tuoi utenti', text: 'Ogni app include una chat AI governata sui dati di business live — risposte filtrate dalle stesse permission row-level della UI. Niente export, niente shadow BI, niente copia-incolla in strumenti esterni.' },
+        { title: 'Per i tuoi builder', text: 'Gli agenti AI costruiscono feature dentro i contratti della piattaforma — chiusi e lint-enforced, cos\u00ec il codice generato \u00e8 corretto per costruzione e si revisiona come quello di un collega.' },
+        { title: 'Per le tue operations', text: 'Gli agenti agiscono tramite le stesse API governate dei tuoi utenti — ogni azione auditata e attribuita a un principal. Un\u2019AI di cui puoi davvero rispondere, davanti a un cliente o a un auditor.' },
       ],
     },
     gdpr: {
@@ -189,6 +209,29 @@ const gdprSection = `<section class="relative z-10 px-6 py-24">
       </div>
     </section>`;
 
+const aiNativeSection = `<section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-4 py-1.5 text-xs font-medium text-violet-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1m0-12.8l-2.1 2.1M7.7 16.3l-2.1 2.1" /><circle cx="12" cy="12" r="3.5" />
+            </svg>
+            {pv.aiNative.badge}
+          </div>
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">{pv.aiNative.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{pv.aiNative.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-3">
+          {pv.aiNative.cards.map((card) => (
+            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-violet-500/30 hover:bg-slate-900/50">
+              <h3 class="text-lg font-semibold text-white">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-400">{card.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>`;
+
 // ─── order definitions ───────────────────────────────────────────────────────
 // variant A: benefits first, proof demo right after, depth later, heavy diagrams late
 const orderA = [
@@ -201,6 +244,18 @@ const orderB = [
   S.hero, S.badges, S.benefits, 'vp', 'terminal', S.multicloud, S.agentic, S.aiChat, S.designFree, S.rules, S.bricks,
   S.modularity, S.postgres, S.realtime, S.enterprise, S.enforcedSecurity, S.posture, S.compliance,
   'gdpr', S.accessibility, S.architecture, S.infrastructure, S.rag, S.openSource, S.finalCta,
+];
+// variant C (iter 2): tech-out — terminal/agentic/infra/rag/architecture dropped (moved to
+// dev persona+docs); AI-native pervasive section carries the AI story for end-users+builders
+const orderC = [
+  S.hero, S.badges, S.benefits, 'vp', 'aiNative', S.aiChat, S.multicloud, S.designFree, S.rules, S.bricks,
+  S.modularity, S.postgres, S.realtime, S.enterprise, S.enforcedSecurity, S.posture, S.compliance,
+  'gdpr', S.accessibility, S.openSource, S.finalCta,
+];
+// variant D (iter 2): slim founder-scan — C minus the remaining tech-depth sections
+const orderD = [
+  S.hero, S.badges, S.benefits, 'vp', 'aiNative', S.multicloud, S.bricks, S.modularity, S.realtime,
+  S.enforcedSecurity, S.posture, S.compliance, 'gdpr', S.openSource, S.finalCta,
 ];
 
 const badge = (label) =>
@@ -226,6 +281,7 @@ function buildPage(variantLabel, order, { injectCopy = false } = {}) {
   const out = order.map((idx) => {
     if (idx === 'vp') return vpSection;
     if (idx === 'gdpr') return gdprSection;
+    if (idx === 'aiNative') return aiNativeSection;
     if (typeof idx === 'string') return standalone.get(idx);
     return blocks.get(idx);
   });
@@ -236,4 +292,6 @@ function buildPage(variantLabel, order, { injectCopy = false } = {}) {
 mkdirSync(dirname('src/pages/[lang]/preview/home-a.astro'), { recursive: true });
 writeFileSync('src/pages/[lang]/preview/home-a.astro', buildPage('variant A', orderA));
 writeFileSync('src/pages/[lang]/preview/home-b.astro', buildPage('variant B', orderB, { injectCopy: true }));
-console.log('generated: preview home-a + home-b');
+writeFileSync('src/pages/[lang]/preview/home-c.astro', buildPage('variant C', orderC, { injectCopy: true }));
+writeFileSync('src/pages/[lang]/preview/home-d.astro', buildPage('variant D', orderD, { injectCopy: true }));
+console.log('generated: preview home-a/b/c/d');

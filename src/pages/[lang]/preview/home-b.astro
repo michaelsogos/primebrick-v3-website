@@ -37,11 +37,21 @@ const PREVIEW_COPY = {
     vp: {
       badge: 'Why it compounds',
       title: 'The details that pay off every day',
-      text: 'Architectural decisions you benefit from every day you operate — not marketing abstractions.',
+      text: 'Architectural decisions you benefit from every day you operate — not promises you’ll get around to someday (low priority).',
       cards: [
         { title: 'Portable identity — UUID v7', text: 'Every record carries a time-ordered UUIDv7. Export it, move it, promote it across environments — identity never depends on one database\u2019s internal sequence. Your data is yours, structurally.' },
         { title: 'Navigation is derived, never wired', text: 'Declare a reference once in metadata. Every table cell drills through to the record sheet; every record links back to its filtered lists. Zero hand-wired links, in every module you will ever build.' },
         { title: 'One metadata contract', text: 'Declare a field once. It exists correctly in the database schema, the API, the forms, the lists, the filters and the translations — enforced by the toolchain, not by conventions.' },
+      ],
+    },
+    aiNative: {
+      badge: 'AI-native, end to end',
+      title: 'AI is not a feature. It’s the operating model.',
+      text: 'In PrimeBrick, AI works on both sides of the glass: your users query live business data in plain language, your builders ship through agents that follow the same architecture — and everything stays governed, audited, permissioned.',
+      cards: [
+        { title: 'For your users', text: 'Every app ships with a governed AI chat over live business data — answers filtered by the same row-level permissions as the UI. No exports, no shadow BI, no copy-paste into external tools.' },
+        { title: 'For your builders', text: 'AI agents build features inside the platform’s own contracts — closed and lint-enforced, so generated code is correct by construction and reviews like a colleague’s work.' },
+        { title: 'For your operations', text: 'Agents act through the same governed APIs your users do — every action audited and attributed to a principal. AI you can actually answer for, in front of a customer or an auditor.' },
       ],
     },
     gdpr: {
@@ -60,11 +70,21 @@ const PREVIEW_COPY = {
     vp: {
       badge: 'Perché conviene',
       title: 'I dettagli che ripagano ogni giorno',
-      text: 'Decisioni architetturali da cui benefici ogni giorno di operatività — non astrazioni da marketing.',
+      text: 'Decisioni architetturali da cui benefici ogni giorno di operatività — non promesse che un giorno (a bassa priorità) affronterai.',
       cards: [
         { title: 'Identità portabile — UUID v7', text: 'Ogni record porta un UUIDv7 time-ordered. Esportalo, spostalo, promuovilo tra ambienti — l\u2019identità non dipende mai dalla sequenza interna di un database. I tuoi dati sono tuoi, strutturalmente.' },
         { title: 'Navigazione derivata, mai cablata', text: 'Dichiari un riferimento una volta nei metadati. Ogni cella di tabella apre la scheda del record; ogni record linka le sue liste filtrate. Zero link cablati a mano, in ogni modulo che costruirai.' },
         { title: 'Un solo contratto di metadati', text: 'Dichiari un campo una volta. Esiste correttamente nello schema del database, nelle API, nei form, nelle liste, nei filtri e nelle traduzioni — imposto dalla toolchain, non da convenzioni.' },
+      ],
+    },
+    aiNative: {
+      badge: 'AI nativa, end to end',
+      title: 'L’AI non è una feature. È il modello operativo.',
+      text: 'In PrimeBrick l’AI lavora su entrambi i lati del vetro: i tuoi utenti interrogano i dati di business live in linguaggio naturale, i tuoi builder rilasciano tramite agenti che seguono la stessa architettura — e tutto resta governato, auditato, autorizzato.',
+      cards: [
+        { title: 'Per i tuoi utenti', text: 'Ogni app include una chat AI governata sui dati di business live — risposte filtrate dalle stesse permission row-level della UI. Niente export, niente shadow BI, niente copia-incolla in strumenti esterni.' },
+        { title: 'Per i tuoi builder', text: 'Gli agenti AI costruiscono feature dentro i contratti della piattaforma — chiusi e lint-enforced, così il codice generato è corretto per costruzione e si revisiona come quello di un collega.' },
+        { title: 'Per le tue operations', text: 'Gli agenti agiscono tramite le stesse API governate dei tuoi utenti — ogni azione auditata e attribuita a un principal. Un’AI di cui puoi davvero rispondere, davanti a un cliente o a un auditor.' },
       ],
     },
     gdpr: {
