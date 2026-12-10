@@ -306,7 +306,7 @@ const storySection = `<section class="relative z-10 px-6 py-16" data-story>
         <h3 class="mx-auto mt-4 max-w-3xl text-3xl font-bold text-white sm:text-4xl">{f.title}</h3>
         <p class="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-slate-400">{f.text}</p>
         <div data-parallax class={'mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border shadow-2xl will-change-transform ' + f.frame}>
-          <img src={f.img} alt={f.title} class="block h-auto w-full" loading="lazy" />
+          <img data-parallax-img src={f.img} alt={f.title} class="block h-auto w-full will-change-transform" loading="lazy" />
         </div>
       </div>
     ))}
@@ -324,7 +324,16 @@ const storySection = `<section class="relative z-10 px-6 py-16" data-story>
           var r = el.getBoundingClientRect();
           if (r.bottom < -100 || r.top > vh + 100) return;
           var delta = (r.top + r.height / 2 - vh / 2) / vh;
-          el.style.transform = 'translateY(' + (delta * -30).toFixed(1) + 'px)';
+          // iter-7: drift up to ±80px across the traversal (was ±30 — invisible),
+          // strong in the visible zone, clamped to the ratified max; plus a
+          // counter-moving internal pan on the image itself (scale keeps full
+          // coverage at max pan). Continuous motion only — scroll never captured.
+          var drift = delta * -135;
+          if (drift > 80) drift = 80;
+          if (drift < -80) drift = -80;
+          el.style.transform = 'translateY(' + drift.toFixed(1) + 'px)';
+          var img = el.querySelector('[data-parallax-img]');
+          if (img) img.style.transform = 'translateY(' + (delta * 40).toFixed(1) + 'px) scale(1.15)';
         });
       }
       function onScroll() {
