@@ -178,13 +178,12 @@ const vpSection = `<section class="relative z-10 px-6 py-24">
             </svg>
             {pv.vp.badge}
           </div>
-          <h2 class="bg-gradient-to-r from-fuchsia-400 via-sky-400 to-cyan-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{pv.vp.title}</h2>
+          <h2 class="bg-gradient-to-r from-sky-400 via-fuchsia-400 to-sky-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{pv.vp.title}</h2>
           <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{pv.vp.text}</p>
         </div>
         <div class="mt-12 grid gap-6 sm:grid-cols-3">
-          {pv.vp.cards.map((card, i) => (
-            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:bg-slate-900/60">
-              <div class={'mb-3 inline-flex h-8 w-8 items-center justify-center rounded-lg border text-sm font-bold ' + card.chip}>{i + 1}</div>
+          {pv.vp.cards.map((card) => (
+            <div class={'group rounded-2xl border bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:bg-slate-900/60 ' + card.chip.split(' ')[0]}>
               <h3 class="text-lg font-semibold text-white">{card.title}</h3>
               <p class="mt-2 text-sm text-slate-400">{card.text}</p>
             </div>
@@ -202,7 +201,7 @@ const gdprSection = `<section class="relative z-10 px-6 py-24">
             </svg>
             {pv.gdpr.badge}
           </div>
-          <h2 class="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{pv.gdpr.title}</h2>
+          <h2 class="bg-gradient-to-r from-emerald-400 via-cyan-400 to-emerald-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{pv.gdpr.title}</h2>
           <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{pv.gdpr.text}</p>
         </div>
         <div class="mt-12 grid gap-6 sm:grid-cols-2">
@@ -226,7 +225,7 @@ const aiNativeSection = `<section class="relative z-10 px-6 py-24">
             </svg>
             {pv.aiNative.badge}
           </div>
-          <h2 class="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{pv.aiNative.title}</h2>
+          <h2 class="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-violet-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{pv.aiNative.title}</h2>
           <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{pv.aiNative.text}</p>
         </div>
         <div class="mt-12 grid gap-6 sm:grid-cols-3">

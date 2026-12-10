@@ -194,3 +194,17 @@ describe('iteration 3 — variant D enriched: legal grounding + more props + col
     expect(joined).toContain('UUID v7');
   });
 });
+
+describe('iteration 4a — no phase effect, centered symmetric gradients', () => {
+  test('vp cards carry NO numbered step chips', async () => {
+    const { html } = await fragmentsOf('/en/preview/home-d/');
+    const vpSlice = html.slice(html.indexOf('pay off every day'), html.indexOf('pay off every day') + 9000);
+    expect(vpSlice).not.toMatch(/>\s*1\s*<\/div>/);
+  });
+
+  test('section titles use symmetric gradients — same color at both ends', async () => {
+    const { html } = await fragmentsOf('/en/preview/home-d/');
+    expect(html).not.toMatch(/bg-gradient-to-r from-fuchsia-400 via-sky-400 to-cyan-400/);
+    expect(html).toContain('via-fuchsia-400 to-sky-400');
+  });
+});
