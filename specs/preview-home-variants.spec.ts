@@ -239,14 +239,11 @@ describe('iteration 5 — thesis statement + visual storytelling frames', () => 
     }
   });
 
-  test('every frame screenshot exists and serves 200', async () => {
+  test('every frame claim links to a live demo route inside the virtual tour', async () => {
     const { html } = await fragmentsOf('/en/preview/home-d/');
-    const srcs = [...html.matchAll(/\/preview\/story\/[a-z-]+\.png/g)].map((m) => m[0]);
-    expect(new Set(srcs).size, 'expected 5 distinct story screenshots').toBe(5);
-    for (const src of new Set(srcs)) {
-      const res = await fetch(`${BASE}${src}`);
-      expect(res.status, `${src} not serving`).toBe(200);
-    }
+    const links = [...html.matchAll(/href="\/en\/demo\/[a-z-]*\/?"/g)].map((m) => m[0]);
+    expect(new Set(links).size, 'expected demo links on the story claims').toBeGreaterThanOrEqual(4);
+    expect(html, 'story screenshots survived the iter-8 pivot').not.toMatch(/\/preview\/story\/[a-z-]+\.png/);
   });
 
   test('frames sit between thesis and benefits — storytelling precedes the proofs', async () => {
@@ -258,13 +255,14 @@ describe('iteration 5 — thesis statement + visual storytelling frames', () => 
     expect(firstFrame).toBeLessThan(benefitsAt);
   });
 
-  test('scroll continuity contract — parallax hooks present, zero scroll-capture', async () => {
+  test('zero scroll effects — no parallax hooks, no scroll scripts, no capture of any kind', async () => {
     const { html } = await fragmentsOf('/en/preview/home-d/');
-    expect(html, 'parallax hook missing').toContain('data-parallax');
+    expect(html, 'parallax hook survived the iter-8 pivot').not.toContain('data-parallax');
     const storyStart = html.indexOf('data-story');
     const storyEnd = html.indexOf(BENEFITS_DEV);
     const storySlice = html.slice(storyStart, storyEnd);
     expect(storySlice, 'sticky positioning is scroll-capture — banned by user').not.toMatch(/sticky/);
+    expect(storySlice, 'scroll-effect script survived the iter-8 pivot').not.toMatch(/requestAnimationFrame/);
   });
 
   test('IT carries thesis and all five frame claims', async () => {

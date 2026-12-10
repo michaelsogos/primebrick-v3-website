@@ -296,54 +296,27 @@ const thesisSection = `<section class="relative z-10 px-6 pb-4 pt-24">
   </div>
 </section>`;
 
-// iter-5: visual storytelling — real product-UI frames, continuous parallax drift,
-// ZERO scroll-capture (no sticky, no hijacking: the scroll never stops, ratified 2026-12-10)
+// iter-8 pivot (user mandate 2026-12-11): screenshots + parallax REMOVED — they
+// cropped exactly where the evidence lived and never proved the claims. The
+// space is filled with compact claim cards linking to the LIVE interactive
+// demos — the honest product proof that already exists (the virtual tour).
+// Zero images, zero scroll effects, zero scripts.
 const storySection = `<section class="relative z-10 px-6 py-16" data-story>
-  <div class="mx-auto max-w-6xl">
-    {pv.frames.map((f) => (
-      <div data-story-frame class="mt-16 text-center first:mt-2">
-        <div class={'inline-block rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider ' + f.chip}>{f.kicker}</div>
-        <h3 class="mx-auto mt-4 max-w-3xl text-3xl font-bold text-white sm:text-4xl">{f.title}</h3>
-        <p class="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-slate-400">{f.text}</p>
-        <div data-parallax class={'mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border shadow-2xl will-change-transform ' + f.frame}>
-          <img data-parallax-img src={f.img} alt={f.title} class="block h-auto w-full will-change-transform" loading="lazy" />
+  <div class="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {pv.frames.map((f) => {
+      const theme = f.img.split('/').pop().replace('.png', '');
+      return (
+        <div data-story-frame={theme} class={'rounded-2xl border p-6 backdrop-blur-sm transition hover:bg-white/5 ' + f.frame}>
+          <div class={'inline-block rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider ' + f.chip}>{f.kicker}</div>
+          <h3 class="mt-3 text-xl font-bold text-white">{f.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">{f.text}</p>
+          <a href={'/' + langCode + ({ shell: '/demo/shell/', table: '/demo/entity-list-table/', ai: '/demo/', versions: '/demo/versions/', exports: '/demo/exports/' })[theme]} class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-sky-400 hover:text-sky-300">
+            {langCode === 'it' ? 'Vedilo dal vivo nel tour' : 'See it live in the tour'} <span aria-hidden="true">→</span>
+          </a>
         </div>
-      </div>
-    ))}
+      );
+    })}
   </div>
-  <script is:inline>
-    (function () {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var els = document.querySelectorAll('[data-parallax]');
-      if (!els.length) return;
-      var ticking = false;
-      function update() {
-        ticking = false;
-        var vh = window.innerHeight;
-        els.forEach(function (el) {
-          var r = el.getBoundingClientRect();
-          if (r.bottom < -100 || r.top > vh + 100) return;
-          var delta = (r.top + r.height / 2 - vh / 2) / vh;
-          // iter-7: drift up to ±80px across the traversal (was ±30 — invisible),
-          // strong in the visible zone, clamped to the ratified max; plus a
-          // counter-moving internal pan on the image itself (scale keeps full
-          // coverage at max pan). Continuous motion only — scroll never captured.
-          var drift = delta * -135;
-          if (drift > 80) drift = 80;
-          if (drift < -80) drift = -80;
-          el.style.transform = 'translateY(' + drift.toFixed(1) + 'px)';
-          var img = el.querySelector('[data-parallax-img]');
-          if (img) img.style.transform = 'translateY(' + (delta * 40).toFixed(1) + 'px) scale(1.15)';
-        });
-      }
-      function onScroll() {
-        if (!ticking) { ticking = true; requestAnimationFrame(update); }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      update();
-    })();
-  </script>
 </section>`;
 
 const badge = (label) =>
