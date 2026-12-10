@@ -208,3 +208,76 @@ describe('iteration 4a — no phase effect, centered symmetric gradients', () =>
     expect(html).toContain('via-fuchsia-400 to-sky-400');
   });
 });
+
+describe('iteration 5 — thesis statement + visual storytelling frames', () => {
+  test('thesis line sits after hero and before benefits', async () => {
+    const { fragments } = await fragmentsOf('/en/preview/home-d/');
+    const thesisAt = fragments.findIndex((f) => f.includes('You build only your business'));
+    const benefitsAt = fragments.findIndex((f) => f.includes(BENEFITS_DEV));
+    expect(thesisAt, 'thesis missing').toBeGreaterThan(-1);
+    expect(benefitsAt, 'benefits missing').toBeGreaterThan(-1);
+    expect(thesisAt).toBeLessThan(benefitsAt);
+  });
+
+  test('exactly 5 storytelling frames in theme order: shell → table → ai → versions → exports', async () => {
+    const { html } = await fragmentsOf('/en/preview/home-d/');
+    const frameCount = (html.match(/data-story-frame/g) ?? []).length;
+    expect(frameCount, 'frame count').toBe(5);
+    const order = [
+      'The shell assembles itself around your bricks',
+      'Your data, workable from day one',
+      'AI inside the product, not beside it',
+      'Every action leaves evidence',
+      'Your data leaves when you say so',
+    ];
+    let prev = -1;
+    for (const claim of order) {
+      const at = html.indexOf(claim);
+      expect(at, `missing frame claim: ${claim}`).toBeGreaterThan(-1);
+      expect(at, `frame out of order: ${claim}`).toBeGreaterThan(prev);
+      prev = at;
+    }
+  });
+
+  test('every frame screenshot exists and serves 200', async () => {
+    const { html } = await fragmentsOf('/en/preview/home-d/');
+    const srcs = [...html.matchAll(/\/preview\/story\/[a-z-]+\.png/g)].map((m) => m[0]);
+    expect(new Set(srcs).size, 'expected 5 distinct story screenshots').toBe(5);
+    for (const src of new Set(srcs)) {
+      const res = await fetch(`${BASE}${src}`);
+      expect(res.status, `${src} not serving`).toBe(200);
+    }
+  });
+
+  test('frames sit between thesis and benefits — storytelling precedes the proofs', async () => {
+    const { html } = await fragmentsOf('/en/preview/home-d/');
+    const thesisAt = html.indexOf('You build only your business');
+    const firstFrame = html.indexOf('data-story-frame');
+    const benefitsAt = html.indexOf(BENEFITS_DEV);
+    expect(firstFrame).toBeGreaterThan(thesisAt);
+    expect(firstFrame).toBeLessThan(benefitsAt);
+  });
+
+  test('scroll continuity contract — parallax hooks present, zero scroll-capture', async () => {
+    const { html } = await fragmentsOf('/en/preview/home-d/');
+    expect(html, 'parallax hook missing').toContain('data-parallax');
+    const storyStart = html.indexOf('data-story');
+    const storyEnd = html.indexOf(BENEFITS_DEV);
+    const storySlice = html.slice(storyStart, storyEnd);
+    expect(storySlice, 'sticky positioning is scroll-capture — banned by user').not.toMatch(/sticky/);
+  });
+
+  test('IT carries thesis and all five frame claims', async () => {
+    const { html } = await fragmentsOf('/it/preview/home-d/');
+    expect(html).toContain('Tu costruisci solo il tuo business');
+    for (const claim of [
+      'La shell si assembla attorno ai tuoi brick',
+      'I tuoi dati, lavorabili dal primo giorno',
+      'L’AI dentro il prodotto, non accanto',
+      'Ogni azione lascia evidenza',
+      'I tuoi dati escono quando lo decidi tu',
+    ]) {
+      expect(html, `missing IT claim: ${claim}`).toContain(claim);
+    }
+  });
+});
