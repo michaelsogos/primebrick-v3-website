@@ -39,9 +39,12 @@ const PREVIEW_COPY = {
       title: 'The details that pay off every day',
       text: 'Architectural decisions you benefit from every day you operate — not promises you’ll get around to someday (low priority).',
       cards: [
-        { title: 'Portable identity — UUID v7', text: 'Every record carries a time-ordered UUIDv7. Export it, move it, promote it across environments — identity never depends on one database\u2019s internal sequence. Your data is yours, structurally.' },
-        { title: 'Navigation is derived, never wired', text: 'Declare a reference once in metadata. Every table cell drills through to the record sheet; every record links back to its filtered lists. Zero hand-wired links, in every module you will ever build.' },
-        { title: 'One metadata contract', text: 'Declare a field once. It exists correctly in the database schema, the API, the forms, the lists, the filters and the translations — enforced by the toolchain, not by conventions.' },
+        { chip: 'border-sky-500/40 bg-sky-500/10 text-sky-400', title: 'Portable identity — UUID v7', text: 'Every record carries a time-ordered UUIDv7. Export it, move it, promote it across environments — identity never depends on one database’s internal sequence.' },
+        { chip: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-400', title: 'Navigation is derived, never wired', text: 'Declare a reference once in metadata. Every cell drills through to the record; every record links back to its filtered lists — zero hand-wired links.' },
+        { chip: 'border-violet-500/40 bg-violet-500/10 text-violet-400', title: 'One metadata contract', text: 'Declare a field once — it exists correctly in schema, API, forms, lists, filters and translations. Enforced by the toolchain, not by conventions.' },
+        { chip: 'border-amber-500/40 bg-amber-500/10 text-amber-400', title: 'Closed contracts, lint-enforced', text: 'Extension points are closed contracts enforced at lint time — what violates the architecture does not compile, does not ship, does not silently rot.' },
+        { chip: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400', title: 'Timezones per record', text: 'Every datetime carries the timezone of its business context — a deadline in Tokyo and one in New York read correctly for whoever looks, wherever the server runs.' },
+        { chip: 'border-rose-500/40 bg-rose-500/10 text-rose-400', title: 'Six languages, managed in-product', text: 'UI and business-data translations edited where your users already work — localization is daily operations, not a release train.' },
       ],
     },
     aiNative: {
@@ -49,20 +52,20 @@ const PREVIEW_COPY = {
       title: 'AI is not a feature. It’s the operating model.',
       text: 'In PrimeBrick, AI works on both sides of the glass: your users query live business data in plain language, your builders ship through agents that follow the same architecture — and everything stays governed, audited, permissioned.',
       cards: [
-        { title: 'For your users', text: 'Every app ships with a governed AI chat over live business data — answers filtered by the same row-level permissions as the UI. No exports, no shadow BI, no copy-paste into external tools.' },
-        { title: 'For your builders', text: 'AI agents build features inside the platform’s own contracts — closed and lint-enforced, so generated code is correct by construction and reviews like a colleague’s work.' },
-        { title: 'For your operations', text: 'Agents act through the same governed APIs your users do — every action audited and attributed to a principal. AI you can actually answer for, in front of a customer or an auditor.' },
+        { chip: 'border-violet-500/40 bg-violet-500/10 text-violet-400', title: 'For your users', text: 'Every app ships with a governed AI chat over live business data — answers filtered by the same row-level permissions as the UI. No exports, no shadow BI, no copy-paste into external tools.' },
+        { chip: 'border-fuchsia-500/40 bg-fuchsia-500/10 text-fuchsia-400', title: 'For your builders', text: 'AI agents build features inside the platform’s own contracts — closed and lint-enforced, so generated code is correct by construction and reviews like a colleague’s work.' },
+        { chip: 'border-purple-500/40 bg-purple-500/10 text-purple-400', title: 'For your operations', text: 'Agents act through the same governed APIs your users do — every action audited and attributed to a principal. AI you can actually answer for, in front of a customer or an auditor.' },
       ],
     },
     gdpr: {
       badge: 'GDPR — Privacy-positive engineering',
       title: 'Erasure-ready. Audit-proof. By construction.',
-      text: 'Most platforms treat privacy as policy documents. PrimeBrick builds it into the data architecture — the hard part is not deleting data, it is staying accountable and compliant while doing it.',
+      text: 'Most platforms treat privacy as policy documents. PrimeBrick builds it into the data architecture — the hard part is not deleting data, it is staying accountable and compliant while doing it. Every card below cites the legal ground it stands on.',
       cards: [
-        { title: 'Frozen attribution', text: 'Every business record carries its author\u2019s name frozen at write time. The audit trail never depends on a profile surviving — attribution is part of the record, not a lookup.' },
-        { title: 'Erasure without amnesia', text: 'Personal data is architecturally separable from operational attribution: erasing a person never degrades the audit trail, and keeping the audit trail never requires keeping the person. The erasure lifecycle is designed in from day one — not bolted on.' },
-        { title: 'Retention that enforces itself', text: 'Audit history is automatically partitioned and dropped after 12 months by the database itself — shipped today, not on the roadmap. Retention is infrastructure, not a policy promise.' },
-        { title: 'Lawful by design', text: 'Operational attribution is the byproduct of a work tool, not employee surveillance — the distinction courts actually draw (CJEU C-484/24). PrimeBrick records authorship of business records, never activity timelines.' },
+        { chip: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400', title: 'Frozen attribution', cite: 'Art. 17(3) GDPR · art. 2220 c.c.', text: 'Every business record carries its author’s name frozen at write time. The audit trail never depends on a profile surviving — attribution is part of the record, not a lookup.' },
+        { chip: 'border-teal-500/40 bg-teal-500/10 text-teal-400', title: 'Erasure without amnesia', cite: 'Art. 17 GDPR · Art. 5(1)(c) data minimization', text: 'Personal data is architecturally separable from operational attribution: erasing a person never degrades the audit trail, and keeping the audit trail never requires keeping the person.' },
+        { chip: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-400', title: 'Retention that enforces itself', cite: 'Art. 5(1)(e) GDPR storage limitation', text: 'Audit history is automatically partitioned and dropped after 12 months by the database itself — shipped today, not on the roadmap. Retention is infrastructure, not a policy promise.' },
+        { chip: 'border-green-500/40 bg-green-500/10 text-green-400', title: 'Lawful by design', cite: 'CJEU C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'Operational attribution is the byproduct of a work tool, not employee surveillance — the distinction courts actually draw. PrimeBrick records authorship of business records, never activity timelines.' },
       ],
     },
   },
@@ -72,9 +75,12 @@ const PREVIEW_COPY = {
       title: 'I dettagli che ripagano ogni giorno',
       text: 'Decisioni architetturali da cui benefici ogni giorno di operatività — non promesse che un giorno (a bassa priorità) affronterai.',
       cards: [
-        { title: 'Identità portabile — UUID v7', text: 'Ogni record porta un UUIDv7 time-ordered. Esportalo, spostalo, promuovilo tra ambienti — l\u2019identità non dipende mai dalla sequenza interna di un database. I tuoi dati sono tuoi, strutturalmente.' },
-        { title: 'Navigazione derivata, mai cablata', text: 'Dichiari un riferimento una volta nei metadati. Ogni cella di tabella apre la scheda del record; ogni record linka le sue liste filtrate. Zero link cablati a mano, in ogni modulo che costruirai.' },
-        { title: 'Un solo contratto di metadati', text: 'Dichiari un campo una volta. Esiste correttamente nello schema del database, nelle API, nei form, nelle liste, nei filtri e nelle traduzioni — imposto dalla toolchain, non da convenzioni.' },
+        { chip: 'border-sky-500/40 bg-sky-500/10 text-sky-400', title: 'Identità portabile — UUID v7', text: 'Ogni record porta un UUIDv7 time-ordered. Esportalo, spostalo, promuovilo tra ambienti — l’identità non dipende mai dalla sequenza interna di un database.' },
+        { chip: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-400', title: 'Navigazione derivata, mai cablata', text: 'Dichiari un riferimento una volta nei metadati. Ogni cella apre il record; ogni record linka le sue liste filtrate — zero link cablati a mano.' },
+        { chip: 'border-violet-500/40 bg-violet-500/10 text-violet-400', title: 'Un solo contratto di metadati', text: 'Dichiari un campo una volta — esiste correttamente in schema, API, form, liste, filtri e traduzioni. Imposto dalla toolchain, non da convenzioni.' },
+        { chip: 'border-amber-500/40 bg-amber-500/10 text-amber-400', title: 'Contratti chiusi, lint-enforced', text: 'I punti di estensione sono contratti chiusi imposti a lint time — ciò che viola l’architettura non compila, non parte, non marcisce in silenzio.' },
+        { chip: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400', title: 'Fusi orari per record', text: 'Ogni datetime porta il fuso del suo contesto di business — una scadenza a Tokyo e una a New York si leggono corrette per chiunque, ovunque giri il server.' },
+        { chip: 'border-rose-500/40 bg-rose-500/10 text-rose-400', title: 'Sei lingue, gestite nel prodotto', text: 'Traduzioni di UI e dati di business modificate dove i tuoi utenti già lavorano — la localizzazione è operatività quotidiana, non un treno di release.' },
       ],
     },
     aiNative: {
@@ -82,20 +88,20 @@ const PREVIEW_COPY = {
       title: 'L’AI non è una feature. È il modello operativo.',
       text: 'In PrimeBrick l’AI lavora su entrambi i lati del vetro: i tuoi utenti interrogano i dati di business live in linguaggio naturale, i tuoi builder rilasciano tramite agenti che seguono la stessa architettura — e tutto resta governato, auditato, autorizzato.',
       cards: [
-        { title: 'Per i tuoi utenti', text: 'Ogni app include una chat AI governata sui dati di business live — risposte filtrate dalle stesse permission row-level della UI. Niente export, niente shadow BI, niente copia-incolla in strumenti esterni.' },
-        { title: 'Per i tuoi builder', text: 'Gli agenti AI costruiscono feature dentro i contratti della piattaforma — chiusi e lint-enforced, così il codice generato è corretto per costruzione e si revisiona come quello di un collega.' },
-        { title: 'Per le tue operations', text: 'Gli agenti agiscono tramite le stesse API governate dei tuoi utenti — ogni azione auditata e attribuita a un principal. Un’AI di cui puoi davvero rispondere, davanti a un cliente o a un auditor.' },
+        { chip: 'border-violet-500/40 bg-violet-500/10 text-violet-400', title: 'Per i tuoi utenti', text: 'Ogni app include una chat AI governata sui dati di business live — risposte filtrate dalle stesse permission row-level della UI. Niente export, niente shadow BI, niente copia-incolla in strumenti esterni.' },
+        { chip: 'border-fuchsia-500/40 bg-fuchsia-500/10 text-fuchsia-400', title: 'Per i tuoi builder', text: 'Gli agenti AI costruiscono feature dentro i contratti della piattaforma — chiusi e lint-enforced, così il codice generato è corretto per costruzione e si revisiona come quello di un collega.' },
+        { chip: 'border-purple-500/40 bg-purple-500/10 text-purple-400', title: 'Per le tue operations', text: 'Gli agenti agiscono tramite le stesse API governate dei tuoi utenti — ogni azione auditata e attribuita a un principal. Un’AI di cui puoi davvero rispondere, davanti a un cliente o a un auditor.' },
       ],
     },
     gdpr: {
       badge: 'GDPR — Ingegneria privacy-positive',
       title: 'Cancellazione vera. Audit intatto. Per costruzione.',
-      text: 'Molte piattaforme trattano la privacy come documenti di policy. PrimeBrick la costruisce nell\u2019architettura dei dati — la parte difficile non è cancellare, è restare accountable e compliant mentre lo fai.',
+      text: 'Molte piattaforme trattano la privacy come documenti di policy. PrimeBrick la costruisce nell’architettura dei dati — la parte difficile non è cancellare, è restare accountable e compliant mentre lo fai. Ogni card cita il fondamento legale su cui poggia.',
       cards: [
-        { title: 'Attribuzione congelata', text: 'Ogni record di business porta il nome del suo autore congelato al momento della scrittura. L\u2019audit trail non dipende mai dalla sopravvivenza di un profilo — l\u2019attribuzione è parte del record, non una lookup.' },
-        { title: 'Cancellazione senza amnesia', text: 'I dati personali sono architetturalmente separabili dall\u2019attribuzione operativa: cancellare una persona non degrada mai l\u2019audit trail, e conservare l\u2019audit trail non richiede mai di conservare la persona. Il ciclo di vita della cancellazione è progettato fin dal primo giorno — non aggiunto dopo.' },
-        { title: 'Retention che si auto-impone', text: 'Lo storico audit è partizionato automaticamente ed eliminato dopo 12 mesi dal database stesso — già in produzione, non in roadmap. La retention è infrastruttura, non una promessa di policy.' },
-        { title: 'Lecito per design', text: 'L\u2019attribuzione operativa è il sottoprodotto di uno strumento di lavoro, non sorveglianza dei dipendenti — la distinzione che le corti tracciano davvero (CGUE C-484/24). PrimeBrick registra la paternità dei record di business, mai timeline di attività.' },
+        { chip: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400', title: 'Attribuzione congelata', cite: 'Art. 17(3) GDPR · art. 2220 c.c.', text: 'Ogni record di business porta il nome del suo autore congelato al momento della scrittura. L’audit trail non dipende mai dalla sopravvivenza di un profilo — l’attribuzione è parte del record, non una lookup.' },
+        { chip: 'border-teal-500/40 bg-teal-500/10 text-teal-400', title: 'Cancellazione senza amnesia', cite: 'Art. 17 GDPR · Art. 5(1)(c) minimizzazione', text: 'I dati personali sono architetturalmente separabili dall’attribuzione operativa: cancellare una persona non degrada mai l’audit trail, e conservare l’audit trail non richiede mai di conservare la persona.' },
+        { chip: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-400', title: 'Retention che si auto-impone', cite: 'Art. 5(1)(e) GDPR limitazione della conservazione', text: 'Lo storico audit è partizionato automaticamente ed eliminato dopo 12 mesi dal database stesso — già in produzione, non in roadmap. La retention è infrastruttura, non una promessa di policy.' },
+        { chip: 'border-green-500/40 bg-green-500/10 text-green-400', title: 'Lecito per design', cite: 'CGUE C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'L’attribuzione operativa è il sottoprodotto di uno strumento di lavoro, non sorveglianza dei dipendenti — la distinzione che le corti tracciano davvero. PrimeBrick registra la paternità dei record di business, mai timeline di attività.' },
       ],
     },
   },
@@ -222,12 +228,13 @@ const pv = PREVIEW_COPY[langCode] ?? PREVIEW_COPY.en;
             </svg>
             {pv.vp.badge}
           </div>
-          <h2 class="text-3xl font-bold text-white sm:text-4xl">{pv.vp.title}</h2>
+          <h2 class="bg-gradient-to-r from-fuchsia-400 via-sky-400 to-cyan-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{pv.vp.title}</h2>
           <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{pv.vp.text}</p>
         </div>
         <div class="mt-12 grid gap-6 sm:grid-cols-3">
-          {pv.vp.cards.map((card) => (
-            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-fuchsia-500/30 hover:bg-slate-900/50">
+          {pv.vp.cards.map((card, i) => (
+            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:bg-slate-900/60">
+              <div class={'mb-3 inline-flex h-8 w-8 items-center justify-center rounded-lg border text-sm font-bold ' + card.chip}>{i + 1}</div>
               <h3 class="text-lg font-semibold text-white">{card.title}</h3>
               <p class="mt-2 text-sm text-slate-400">{card.text}</p>
             </div>
@@ -245,12 +252,13 @@ const pv = PREVIEW_COPY[langCode] ?? PREVIEW_COPY.en;
             </svg>
             {pv.aiNative.badge}
           </div>
-          <h2 class="text-3xl font-bold text-white sm:text-4xl">{pv.aiNative.title}</h2>
+          <h2 class="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{pv.aiNative.title}</h2>
           <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{pv.aiNative.text}</p>
         </div>
         <div class="mt-12 grid gap-6 sm:grid-cols-3">
           {pv.aiNative.cards.map((card) => (
-            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-violet-500/30 hover:bg-slate-900/50">
+            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:bg-slate-900/60">
+              <div class={'mb-3 inline-flex h-1.5 w-10 rounded-full ' + card.chip.split(' ')[1]}></div>
               <h3 class="text-lg font-semibold text-white">{card.title}</h3>
               <p class="mt-2 text-sm text-slate-400">{card.text}</p>
             </div>
@@ -698,12 +706,13 @@ const pv = PREVIEW_COPY[langCode] ?? PREVIEW_COPY.en;
             </svg>
             {pv.gdpr.badge}
           </div>
-          <h2 class="text-3xl font-bold text-white sm:text-4xl">{pv.gdpr.title}</h2>
+          <h2 class="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{pv.gdpr.title}</h2>
           <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{pv.gdpr.text}</p>
         </div>
         <div class="mt-12 grid gap-6 sm:grid-cols-2">
           {pv.gdpr.cards.map((card) => (
-            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-emerald-500/30 hover:bg-slate-900/50">
+            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:bg-slate-900/60">
+              <div class={'mb-3 inline-flex items-center rounded-md border px-2.5 py-1 text-[11px] font-semibold tracking-wide ' + card.chip}>{card.cite}</div>
               <h3 class="text-lg font-semibold text-white">{card.title}</h3>
               <p class="mt-2 text-sm text-slate-400">{card.text}</p>
             </div>

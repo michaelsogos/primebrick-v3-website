@@ -161,3 +161,36 @@ describe('iteration 2 — variants C/D: tech-out, AI-native pervasive narrative'
     expect(fragments.join(' ')).toContain('modello operativo');
   });
 });
+
+describe('iteration 3 — variant D enriched: legal grounding + more props + color', () => {
+  test('vp section carries 6 ratified value props', async () => {
+    const { fragments } = await fragmentsOf('/en/preview/home-d/');
+    const joined = fragments.join(' ');
+    for (const probe of ['UUID v7', 'derived, never wired', 'metadata contract', 'lint-enforced', 'timezone', 'in-product']) {
+      expect(joined, `missing prop ${probe}`).toContain(probe);
+    }
+  });
+
+  test('every GDPR card is defended by its legal article citations', async () => {
+    const { fragments } = await fragmentsOf('/en/preview/home-d/');
+    const joined = fragments.join(' ');
+    for (const cite of ['Art. 17', 'art. 2220', 'Art. 5(1)', 'C-484/24']) {
+      expect(joined, `missing legal citation ${cite}`).toContain(cite);
+    }
+  });
+
+  test('injected sections use varied accent colors like the rest of the page', async () => {
+    const { html } = await fragmentsOf('/en/preview/home-d/');
+    // the vp/aiNative/gdpr blocks must carry at least 3 distinct accent colors across cards
+    const accents = ['sky-400', 'emerald-400', 'amber-400', 'violet-400', 'rose-400', 'cyan-400'];
+    const found = accents.filter((a) => html.includes(a));
+    expect(found.length, 'accent variety').toBeGreaterThanOrEqual(3);
+  });
+
+  test('IT carries citations and props too', async () => {
+    const { fragments } = await fragmentsOf('/it/preview/home-d/');
+    const joined = fragments.join(' ');
+    expect(joined).toContain('art. 2220');
+    expect(joined).toContain('UUID v7');
+  });
+});
