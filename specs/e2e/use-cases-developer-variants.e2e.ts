@@ -103,3 +103,57 @@ test('ALL variants carry the invented-quote-free contract — no persona testimo
     expect(body).not.toMatch(/Senior developer, SaaS startup/);
   }
 });
+
+/** V2 iteration (user-ratified 2026-12-11): spine A wins, but the HOW layer
+ *  was missing — the mechanism, not just the what. Pins exact mechanism-level
+ *  truths verified in the census (receipts in the plan): entity-events
+ *  envelope+JetStream, triggers-as-data, uuidv7 PG-side, audit delta jsonb,
+ *  agent wiring chain. Field security must NOT appear — D6: publish only
+ *  after implementation proof. */
+test('dev-a v2 — the HOW layer: agent wiring chain present with real mechanism steps', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText('wired');
+  await expect(body).toContainText('OAuth 2.1');
+  // the agent is its own client — never a shared human login
+  await expect(body).toContainText('own identity');
+});
+
+test('dev-a v2 — the HOW layer: events chain present with real mechanism truths', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  // entity-events is real: write path emits, reactions are data not code
+  await expect(body).toContainText('JetStream');
+  await expect(body).toContainText(/reactions are data/i);
+});
+
+test('dev-a v2 — the details-that-compound strip carries verified technical truths', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  // uuidv7() PG-side generation (entity-service.ts:425)
+  await expect(body).toContainText('uuidv7');
+  // audit delta jsonb field-level old/new (audit-log-entity.ts:26)
+  await expect(body).toContainText('old/new');
+  // branded date strings anti timezone-shift (iso-datetime.ts:1-12)
+  await expect(body).toContainText('timezone');
+  // retention partitions enforced by the database (soc-team wave verified)
+  await expect(body).toContainText('partition');
+});
+
+test('dev-a v2 — field security stays OUT until implementation proof (D6 ratified)', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const body = await page.locator('body').innerText();
+  // D6: the claim publishes only after the FLE implementation is proven.
+  // Writing it now would be the tenth fabrication — the one made knowingly.
+  expect(body).not.toMatch(/field.security|crypto-shredding|envelope encryption/i);
+});
+
+test('dev-a v2 — B and C content merged: assistant RAG + deploy + license survive', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const body = await page.locator('body');
+  // B content: the in-product assistant citation story
+  await expect(body).toContainText('citations');
+  // C content: honest docker deploy + MIT no-per-seat
+  await expect(body).toContainText('Docker');
+  await expect(body).toContainText('per-seat');
+});

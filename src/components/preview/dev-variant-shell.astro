@@ -34,6 +34,15 @@ interface DevVariantCopy {
   faqTitle: string;
   faq: Array<{ q: string; a: string }>;
   bottomCta: { title: string; body: string };
+  /** Optional HOW layer (v2) — mechanism-level proof sections. Variants
+   *  without it simply don't render the section. */
+  wired?: {
+    title: string;
+    agentChain: { title: string; steps: Array<{ title: string; body: string }> };
+    eventChain: { title: string; steps: Array<{ title: string; body: string }> };
+    detailsTitle: string;
+    details: Array<{ title: string; body: string }>;
+  };
 }
 
 interface Props {
@@ -127,6 +136,41 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
           </div>
         </div>
       </section>
+
+      {page.wired && (
+        <section class="px-6 py-16 border-t border-slate-800/30">
+          <div class="mx-auto max-w-5xl">
+            <h2 class="text-2xl font-bold text-white sm:text-3xl">{page.wired.title}</h2>
+            <div class="mt-10 grid gap-6 lg:grid-cols-2">
+              {[page.wired.agentChain, page.wired.eventChain].map((chain) => (
+                <div class="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm">
+                  <h3 class="text-lg font-semibold text-sky-400">{chain.title}</h3>
+                  <ol class="mt-5 space-y-4">
+                    {chain.steps.map((step, i) => (
+                      <li class="flex gap-3">
+                        <span class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-sky-500/40 bg-sky-500/10 text-xs font-mono text-sky-300">{i + 1}</span>
+                        <div>
+                          <div class="text-sm font-semibold text-white">{step.title}</div>
+                          <div class="mt-0.5 text-xs leading-relaxed text-slate-400" set:html={step.body} />
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+            <h3 class="mt-12 text-lg font-semibold text-white">{page.wired.detailsTitle}</h3>
+            <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {page.wired.details.map((detail) => (
+                <div class="rounded-xl border border-slate-800/50 bg-slate-900/30 p-4 backdrop-blur-sm">
+                  <div class="text-sm font-semibold text-sky-300">{detail.title}</div>
+                  <div class="mt-1 text-xs leading-relaxed text-slate-400" set:html={detail.body} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section class="px-6 py-16 border-t border-slate-800/30">
         <div class="mx-auto max-w-5xl">
