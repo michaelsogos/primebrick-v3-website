@@ -2,13 +2,17 @@
 /**
  * MFA step-up proof mashup — pilot for census feature #1.
  *
- * COME: the real wiring verbatim, in the entity-class chrome window.
- * EFFETTO: NOT a screenshot — a stereotyped recreation of the FE design
- * language (BorderedDialog destructive + OTP dialog, per
- * fe-v3 dialog-bordered.mdx + MfaStepUpDialog.svelte), composed as a
- * marketing mashup: the delete confirmation with the OTP challenge
- * layered on top, inside a box that simulates the app surface.
- * Honestly labeled as a recreation.
+ * Layout (user direction 2026-12-11): gradient persona title (home
+ * vocabulary, sky→cyan developer gradient) full-width on top; below, the
+ * trafiletto on the left spanning the height, and on the right the two
+ * boxes stacked — COME (the verbatim wiring in the entity-class chrome)
+ * on top, EFFETTO (the stereotyped recreation) below, wider than tall.
+ *
+ * EFFETTO is NOT a screenshot: a stereotyped recreation of the FE design
+ * language (BorderedDialog destructive + OTP dialog, per fe-v3
+ * dialog-bordered.mdx + MfaStepUpDialog.svelte). Dialogs straight, delete
+ * on the left, OTP overlapping it on the right-lower side — over the
+ * Delete button area. No simulated-app background. Honestly labeled.
  */
 interface Props {
   lang: string;
@@ -18,12 +22,22 @@ const it = lang === 'it';
 
 const copy = it
   ? {
+      title: 'Step-up MFA sulle azioni distruttive',
+      lead: 'Prova fresca prima del punto di non ritorno.',
+      para1a: 'Un token di sessione prova chi ha fatto login un\u2019ora fa. Non prova chi è alla tastiera',
+      now: 'adesso',
+      para1b:
+        '. Le route distruttive — cancellare un\u2019organizzazione, fare purge dei role mapping, bulk-delete di configurazioni — sono protette da un middleware che esige un',
+      token: 'action authorization token monouso',
+      para1c: ', emesso tramite una verifica OTP fresca pochi secondi prima della chiamata. Nessun token,',
+      para1d:
+        '. Il frontend intercetta il 403 e solleva il dialog di challenge da solo — l\u2019operazione riprende in modo trasparente quando la prova arriva.',
       comeTitle: 'il COME — il gate, verbatim',
       comeCaption:
         'Wiring reale: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — stesso gate su config_entries e role-mappings. Il middleware valida e consuma un token monouso: assente, scaduto o rigenerato → 403.',
       effettoTitle: "l'EFFETTO — ricreato, non screenshottato",
       effettoCaption:
-        'Ricreazione stereotipata nella design language della FE — non uno screenshot: la destructive bordered dialog della conferma e la dialog OTP che le sta sopra, composte per far vedere il meccanismo. I componenti reali sono <code class="rounded bg-slate-800 px-1">BorderedDialog</code> + <code class="rounded bg-slate-800 px-1">OtpInput</code>.',
+        'Ricreazione stereotipata nella design language della FE — non uno screenshot: la destructive bordered dialog della conferma e la dialog OTP che la copre proprio dove sta il pulsante Elimina. I componenti reali sono <code class="rounded bg-slate-800 px-1">BorderedDialog</code> + <code class="rounded bg-slate-800 px-1">OtpInput</code>.',
       deleteTitle: 'Eliminare l\u2019organizzazione?',
       deleteBody: 'Questa azione non può essere annullata. L\u2019organizzazione e i suoi dati verranno rimossi.',
       cancel: 'Annulla',
@@ -33,12 +47,22 @@ const copy = it
       verify: 'Verifica',
     }
   : {
+      title: 'Step-up MFA on destructive actions',
+      lead: 'Fresh proof before the point of no return.',
+      para1a: 'A session token proves who logged in an hour ago. It does not prove who is at the keyboard',
+      now: 'right now',
+      para1b:
+        '. Destructive routes — deleting an organization, purging role mappings, bulk-deleting configurations — are guarded by a middleware that demands a',
+      token: 'single-use action authorization token',
+      para1c: ', minted through a fresh OTP verification seconds before the call. No token,',
+      para1d:
+        '. The frontend intercepts the 403 and raises the challenge dialog itself — the operation resumes transparently once proof arrives.',
       comeTitle: 'the HOW — the gate, verbatim',
       comeCaption:
         'Real wiring: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — same gate on config_entries and role-mappings. The middleware validates and consumes a single-use token: missing, expired or replayed → 403.',
       effettoTitle: 'the EFFECT — recreated, not screenshotted',
       effettoCaption:
-        'A stereotyped recreation in the FE design language — not a screenshot: the destructive bordered confirmation dialog with the OTP dialog layered on top, composed to show the mechanism. The real components are <code class="rounded bg-slate-800 px-1">BorderedDialog</code> + <code class="rounded bg-slate-800 px-1">OtpInput</code>.',
+        'A stereotyped recreation in the FE design language — not a screenshot: the destructive bordered confirmation dialog with the OTP dialog covering it right where the Delete button sits. The real components are <code class="rounded bg-slate-800 px-1">BorderedDialog</code> + <code class="rounded bg-slate-800 px-1">OtpInput</code>.',
       deleteTitle: 'Delete the organization?',
       deleteBody: 'This action cannot be undone. The organization and its data will be removed.',
       cancel: 'Cancel',
@@ -49,18 +73,37 @@ const copy = it
     };
 ---
 
-<div class="grid items-start gap-8 lg:grid-cols-2">
-  <!-- COME — the real wiring, in the entity-class chrome window -->
-  <div>
-    <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">{copy.comeTitle}</div>
-    <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
-      <div class="flex items-center gap-2 border-b border-slate-800/50 px-4 py-2">
-        <div class="flex gap-1.5">
-          <span class="h-2.5 w-2.5 rounded-full bg-red-500/70"></span><span class="h-2.5 w-2.5 rounded-full bg-yellow-500/70"></span><span class="h-2.5 w-2.5 rounded-full bg-green-500/70"></span>
-        </div>
-        <span class="ml-2 font-mono text-xs text-slate-500">organizations.router.ts — destructive routes</span>
-      </div>
-      <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-slate-300"><span class="text-slate-500">// every destructive route carries the gate —</span>
+<section class="mt-14">
+  <!-- gradient persona title — home vocabulary (sky-to-cyan developer gradient) -->
+  <h2
+    data-proof-title
+    class="bg-gradient-to-r from-sky-400 to-cyan-400 bg-clip-text text-2xl font-bold text-transparent sm:text-3xl"
+  >
+    {copy.title}
+  </h2>
+
+  <div class="proof-grid mt-8 grid items-stretch gap-10">
+    <!-- trafiletto — spans the height of the two stacked boxes -->
+    <div class="flex flex-col justify-center">
+      <p class="proof-lead">{copy.lead}</p>
+      <p class="proof-para">
+        {copy.para1a}{' '}<em class="proof-now">{copy.now}</em>{copy.para1b}{' '}<strong class="proof-token">{copy.token}</strong>{copy.para1c}{' '}<code class="proof-chip">HTTP 403</code>{copy.para1d}
+      </p>
+    </div>
+
+    <!-- right column — COME on top, EFFETTO below -->
+    <div class="flex flex-col gap-8">
+      <!-- COME — the real wiring, in the entity-class chrome window -->
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">{copy.comeTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
+          <div class="flex items-center gap-2 border-b border-slate-800/50 px-4 py-2">
+            <div class="flex gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-red-500/70"></span><span class="h-2.5 w-2.5 rounded-full bg-yellow-500/70"></span><span class="h-2.5 w-2.5 rounded-full bg-green-500/70"></span>
+            </div>
+            <span class="ml-2 font-mono text-xs text-slate-500">organizations.router.ts — destructive routes</span>
+          </div>
+          <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-slate-300"><span class="text-slate-500">// every destructive route carries the gate —</span>
 <span class="text-slate-500">// no token, no execution. Verified in source.</span>
 
 <span class="text-violet-400">delete</span>: [
@@ -72,66 +115,259 @@ const copy = it
 <span class="text-slate-500">// via fresh OTP. missing / expired / replayed →</span>
 <span class="text-slate-500">// 403 mfa_step_up_required — and the FE raises</span>
 <span class="text-slate-500">// the challenge dialog itself.</span></pre>
-      <div class="border-t border-slate-800/50 px-3 py-2 text-[10px] leading-relaxed text-slate-500" set:html={copy.comeCaption} />
-    </div>
-  </div>
-
-  <!-- EFFETTO — stereotyped recreation of the FE design language -->
-  <div>
-    <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">{copy.effettoTitle}</div>
-    <div
-      data-proof-recreation="mfa-stepup"
-      class="relative mt-3 overflow-hidden rounded-2xl border border-slate-700/50 shadow-2xl"
-      style="min-height: 430px; background: linear-gradient(135deg, #f1f5f9, #e2e8f0);"
-    >
-      <!-- simulated app surface chrome -->
-      <div class="flex items-center gap-2 border-b border-slate-300/60 bg-white/60 px-3 py-2">
-        <span class="h-2 w-2 rounded-sm bg-indigo-500"></span>
-        <span class="h-1.5 w-16 rounded-full bg-slate-300"></span>
-        <span class="ml-auto h-1.5 w-10 rounded-full bg-slate-300"></span>
-      </div>
-      <!-- dimmed app backdrop -->
-      <div class="absolute inset-0 top-8 bg-slate-900/20 backdrop-blur-[1px]"></div>
-
-      <!-- delete confirmation dialog — destructive bordered, behind -->
-      <div style="position:absolute; left:14px; top:150px; width:250px; transform:rotate(-1.5deg); border-radius:12px; background:#fff; box-shadow:0 10px 30px rgba(15,23,42,.25); overflow:hidden;">
-        <div style="height:6px; border-radius:12px 12px 0 0; background:linear-gradient(90deg,#ef4444,#f87171,#ef4444);"></div>
-        <div class="p-4">
-          <div class="text-sm font-semibold text-slate-900" style="color:#0f172a">{copy.deleteTitle}</div>
-          <div class="mt-1 text-[11px] leading-relaxed text-slate-500" style="color:#64748b">{copy.deleteBody}</div>
-          <div class="mt-4 flex justify-end gap-2">
-            <span style="border-radius:6px; border:1px solid #e2e8f0; background:#fff; padding:6px 12px; font-size:11px; font-weight:500; color:#475569;">{copy.cancel}</span>
-            <span style="border-radius:6px; background:#dc2626; padding:6px 12px; font-size:11px; font-weight:500; color:#fff;">{copy.delete}</span>
-          </div>
+          <div class="border-t border-slate-800/50 px-3 py-2 text-[10px] leading-relaxed text-slate-500" set:html={copy.comeCaption} />
         </div>
       </div>
 
-      <!-- OTP dialog — layered on top, the gate made visible -->
-      <div style="position:absolute; right:14px; top:24px; width:280px; transform:rotate(1deg); border-radius:12px; background:#fff; box-shadow:0 20px 50px rgba(15,23,42,.35); overflow:hidden; z-index:2;">
-        <div style="height:6px; border-radius:12px 12px 0 0; background:linear-gradient(90deg,#6366f1,#0ea5e9,#6366f1);"></div>
-        <div class="p-4">
-          <div class="flex items-center gap-2">
-            <span style="display:flex; height:28px; width:28px; align-items:center; justify-content:center; border-radius:8px; background:#e0e7ff;">
-              <svg class="h-4 w-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            </span>
-            <div class="text-sm font-semibold text-slate-900" style="color:#0f172a">{copy.otpTitle}</div>
+      <!-- EFFETTO — stereotyped recreation, no fake-app background, wider than tall -->
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">{copy.effettoTitle}</div>
+        <div class="effetto-frame mt-3">
+        <div
+          data-proof-recreation="mfa-stepup"
+          class="recreation-stage"
+        >
+          <!-- delete confirmation dialog — destructive bordered, straight, on the left -->
+          <div data-delete-dialog class="dlg dlg-delete">
+            <div class="strip strip-destructive"></div>
+            <div class="dlg-body">
+              <div class="dlg-title">{copy.deleteTitle}</div>
+              <div class="dlg-text">{copy.deleteBody}</div>
+              <div class="dlg-actions">
+                <span class="btn btn-ghost">{copy.cancel}</span>
+                <span class="btn btn-destructive">{copy.delete}</span>
+              </div>
+            </div>
           </div>
-          <div class="mt-1.5 text-[11px] leading-relaxed text-slate-500" style="color:#64748b">{copy.otpBody}</div>
-          <div class="mt-3 flex items-center justify-center gap-1.5">
-            <span data-otp-cell style="display:flex; height:36px; width:32px; align-items:center; justify-content:center; border-radius:6px; border:1px solid #cbd5e1; background:#fff; font-size:14px; font-weight:600; color:#1e293b;">4</span>
-            <span data-otp-cell style="display:flex; height:36px; width:32px; align-items:center; justify-content:center; border-radius:6px; border:1px solid #cbd5e1; background:#fff; font-size:14px; font-weight:600; color:#1e293b;">9</span>
-            <span data-otp-cell style="display:flex; height:36px; width:32px; align-items:center; justify-content:center; border-radius:6px; border:1px solid #cbd5e1; background:#fff; font-size:14px; font-weight:600; color:#1e293b;">2</span>
-            <span class="mx-0.5 text-slate-400">–</span>
-            <span data-otp-cell style="display:flex; height:36px; width:32px; align-items:center; justify-content:center; border-radius:6px; border:2px solid #6366f1; background:#fff; box-shadow:0 0 0 3px rgba(99,102,241,.15);"></span>
-            <span data-otp-cell style="display:flex; height:36px; width:32px; align-items:center; justify-content:center; border-radius:6px; border:1px solid #e2e8f0; background:#f8fafc;"></span>
-            <span data-otp-cell style="display:flex; height:36px; width:32px; align-items:center; justify-content:center; border-radius:6px; border:1px solid #e2e8f0; background:#f8fafc;"></span>
-          </div>
-          <div class="mt-4">
-            <span style="display:block; width:100%; border-radius:6px; background:linear-gradient(90deg,#6366f1,#2563eb); padding:8px 12px; text-align:center; font-size:11px; font-weight:600; color:#fff;">{copy.verify}</span>
+
+          <!-- OTP dialog — overlaid right+lower, covering the Delete button area -->
+          <div data-otp-dialog class="dlg dlg-otp">
+            <div class="strip strip-verify"></div>
+            <div class="dlg-body">
+              <div class="otp-head">
+                <span class="otp-shield">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                </span>
+                <div class="dlg-title">{copy.otpTitle}</div>
+              </div>
+              <div class="dlg-text">{copy.otpBody}</div>
+              <div class="otp-cells">
+                <span data-otp-cell class="cell cell-filled">4</span>
+                <span data-otp-cell class="cell cell-filled">9</span>
+                <span data-otp-cell class="cell cell-filled">2</span>
+                <span class="otp-dash">–</span>
+                <span data-otp-cell class="cell cell-active"></span>
+                <span data-otp-cell class="cell cell-empty"></span>
+                <span data-otp-cell class="cell cell-empty"></span>
+              </div>
+              <div class="otp-verify-row">
+                <span class="btn btn-verify">{copy.verify}</span>
+              </div>
+            </div>
           </div>
         </div>
+        </div>
+        <div class="mt-2 text-[10px] leading-relaxed text-slate-500" set:html={copy.effettoCaption} />
       </div>
     </div>
-    <div class="mt-2 text-[10px] leading-relaxed text-slate-500" set:html={copy.effettoCaption} />
   </div>
-</div>
+</section>
+
+<style>
+  /* Layout-critical CSS lives here, not in Tailwind arbitrary values —
+     guaranteed rendering regardless of the utility-scan state. */
+  .proof-grid {
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 1024px) {
+    .proof-grid {
+      grid-template-columns: 5fr 6fr;
+    }
+  }
+  .proof-lead {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #fff;
+    margin: 0;
+  }
+  @media (min-width: 640px) {
+    .proof-lead {
+      font-size: 1.375rem;
+    }
+  }
+  .proof-para {
+    margin-top: 1.25rem;
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+  }
+  .proof-now {
+    font-style: italic;
+    font-weight: 500;
+    color: #7dd3fc;
+  }
+  .proof-token {
+    font-weight: 600;
+    color: #fff;
+  }
+  .proof-chip {
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    padding: 2px 7px;
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+    color: #f87171;
+    white-space: nowrap;
+  }
+
+  /* The recreation composition scales fluidly with its container width:
+     every measure is in cqi (1% of container inline size), so the mashup
+     keeps its proportions at any viewport — wider than tall by design. */
+  /* container-type lives on the OUTER frame — cqi units resolve against an
+     ancestor container, never against the element that declares containment */
+  .effetto-frame {
+    container-type: inline-size;
+    width: 100%;
+  }
+  .recreation-stage {
+    position: relative;
+    width: 100%;
+    height: 50cqi;
+    font-size: 2.45cqi;
+  }
+  .dlg {
+    position: absolute;
+    border-radius: 0.9em;
+    background: #fff;
+    overflow: hidden;
+    color: #0f172a;
+  }
+  .dlg-delete {
+    left: 1cqi;
+    top: 4cqi;
+    width: 50cqi;
+    box-shadow: 0 1.2em 3em rgba(2, 6, 23, 0.55);
+  }
+  .dlg-otp {
+    left: 37cqi;
+    top: 15cqi;
+    width: 56cqi;
+    z-index: 2;
+    box-shadow:
+      0 1.6em 4em rgba(2, 6, 23, 0.65),
+      0 0 0 1px rgba(99, 102, 241, 0.25);
+  }
+  .strip {
+    height: 0.45em;
+  }
+  .strip-destructive {
+    background: linear-gradient(90deg, #ef4444, #f87171, #ef4444);
+  }
+  .strip-verify {
+    background: linear-gradient(90deg, #6366f1, #0ea5e9, #6366f1);
+  }
+  .dlg-body {
+    padding: 1.1em 1.2em 1.2em;
+  }
+  .dlg-title {
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .dlg-text {
+    margin-top: 0.35em;
+    font-size: 0.78em;
+    line-height: 1.55;
+    color: #64748b;
+  }
+  .dlg-actions {
+    margin-top: 1em;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5em;
+  }
+  .btn {
+    border-radius: 0.45em;
+    padding: 0.5em 0.95em;
+    font-size: 0.78em;
+    font-weight: 500;
+  }
+  .btn-ghost {
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #475569;
+  }
+  .btn-destructive {
+    background: #dc2626;
+    color: #fff;
+  }
+  .otp-head {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+  }
+  .otp-shield {
+    display: flex;
+    height: 2em;
+    width: 2em;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.55em;
+    background: #e0e7ff;
+    color: #4f46e5;
+    flex-shrink: 0;
+  }
+  .otp-shield svg {
+    height: 1.15em;
+    width: 1.15em;
+  }
+  .otp-cells {
+    margin-top: 0.9em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+  }
+  .cell {
+    display: flex;
+    height: 2.4em;
+    width: 2em;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.45em;
+    font-size: 1em;
+    font-weight: 600;
+  }
+  .cell-filled {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+  }
+  .cell-active {
+    border: 2px solid #6366f1;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  }
+  .cell-empty {
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .otp-dash {
+    color: #94a3b8;
+    font-size: 0.9em;
+  }
+  .otp-verify-row {
+    margin-top: 1em;
+  }
+  .btn-verify {
+    display: block;
+    width: 100%;
+    background: linear-gradient(90deg, #6366f1, #2563eb);
+    color: #fff;
+    text-align: center;
+    font-weight: 600;
+    box-sizing: border-box;
+  }
+</style>

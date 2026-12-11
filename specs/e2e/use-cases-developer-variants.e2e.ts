@@ -290,3 +290,69 @@ test('dev-c — IT locale carries the same pilot', async ({ page }) => {
   const recreation = page.locator('[data-proof-recreation="mfa-stepup"]');
   expect(await recreation.count()).toBe(1);
 });
+
+/** DEV-C layout restructure (user 2026-12-11): gradient persona title;
+ *  trafiletto left spanning height; right column COME box then EFFETTO box
+ *  stacked (wider than tall); dialogs NOT tilted; delete left, OTP overlaying
+ *  it on the right-lower side — over the Delete button area; no fake-app bg. */
+test('dev-c — proof section opens with a gradient persona title (home vocabulary)', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const title = page.locator('[data-proof-title]');
+  expect(await title.count()).toBe(1);
+  const cls = await title.getAttribute('class');
+  expect(cls).toContain('bg-clip-text');
+  expect(cls).toContain('text-transparent');
+  expect(cls).toMatch(/from-sky-400/);
+  await expect(title).toContainText(/step-up mfa/i);
+});
+
+test('dev-c — trafiletto carries the user copy verbatim: fresh proof before the point of no return', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText(/point of no return/i);
+  await expect(body).toContainText(/at the keyboard/i);
+  await expect(body).toContainText(/single-use action authorization token/i);
+  await expect(body).toContainText(/403/);
+  await expect(body).toContainText(/resumes transparently/i);
+  await page.goto(`${BASE}/it/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const bodyIt = page.locator('body');
+  await expect(bodyIt).toContainText(/punto di non ritorno/i);
+  await expect(bodyIt).toContainText(/alla tastiera/i);
+  await expect(bodyIt).toContainText(/monouso/i);
+});
+
+test('dev-c — dialogs are straight: no rotation anywhere in the recreation', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const recreation = page.locator('[data-proof-recreation="mfa-stepup"]');
+  const html = await recreation.innerHTML();
+  expect(html).not.toContain('rotate(');
+  expect(html).not.toContain('rotate-');
+});
+
+test('dev-c — OTP dialog overlays the delete dialog, shifted right and lower, over the Delete button', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const del = page.locator('[data-delete-dialog]');
+  const otp = page.locator('[data-otp-dialog]');
+  expect(await del.count()).toBe(1);
+  expect(await otp.count()).toBe(1);
+  const delBox = await del.boundingBox();
+  const otpBox = await otp.boundingBox();
+  expect(delBox).toBeTruthy();
+  expect(otpBox).toBeTruthy();
+  if (!delBox || !otpBox) return;
+  // overlap: the rectangles must intersect — the OTP sits ON the delete dialog
+  const overlapX = Math.min(delBox.x + delBox.width, otpBox.x + otpBox.width) - Math.max(delBox.x, otpBox.x);
+  const overlapY = Math.min(delBox.y + delBox.height, otpBox.y + otpBox.height) - Math.max(delBox.y, otpBox.y);
+  expect(overlapX).toBeGreaterThan(30);
+  expect(overlapY).toBeGreaterThan(30);
+  // shifted right and lower — the gate lands where the Delete button is
+  expect(otpBox.x + otpBox.width / 2).toBeGreaterThan(delBox.x + delBox.width / 2);
+  expect(otpBox.y + otpBox.height / 2).toBeGreaterThan(delBox.y + delBox.height / 2);
+});
+
+test('dev-c — effect box has no simulated-app background: recreation floats on the page', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const recreation = page.locator('[data-proof-recreation="mfa-stepup"]');
+  const bg = await recreation.evaluate((el) => getComputedStyle(el).backgroundImage);
+  expect(bg).toBe('none');
+});
