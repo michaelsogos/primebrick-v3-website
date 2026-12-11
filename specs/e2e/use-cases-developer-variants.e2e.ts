@@ -244,3 +244,49 @@ test('dev-b v4 — frames honestly labeled as real captures, never illustrations
   const body = page.locator('body');
   await expect(body).toContainText(/captured from the live product|real product, live/i);
 });
+
+/** DEV-C pilot (user 2026-12-11): ONE feature only — census #1 MFA step-up.
+ *  Screens are NOT screenshots: the COME is the entity-class chrome window
+ *  (real wiring verbatim); the EFFETTO is a stereotyped recreation of the
+ *  FE design language — destructive bordered delete dialog with the OTP
+ *  dialog layered on top — honestly labeled as recreation. */
+test('dev-c — starts from dev-a spine: zero-generation tagline and HOW layer present', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText(/everything else derives/i);
+  await expect(body).toContainText(/how it.s wired/i);
+});
+
+test('dev-c — COME proof: step-up middleware wiring in chrome window, verbatim and verifiable', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText('requireMfaStepUp');
+  await expect(body).toContainText(/organizations\.router\.ts/);
+});
+
+test('dev-c — EFFETTO proof: recreated delete dialog + OTP dialog layered, NOT a screenshot', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  // recreated in DOM — stereotyped FE design language, no <img> screenshot for the effect
+  const recreation = page.locator('[data-proof-recreation="mfa-stepup"]');
+  expect(await recreation.count()).toBe(1);
+  // the delete confirmation dialog (destructive) AND the OTP dialog on top
+  await expect(recreation).toContainText(/delete/i);
+  await expect(recreation).toContainText(/authenticator|verification|code/i);
+  // the OTP boxes recreation — six digit cells
+  const otpCells = recreation.locator('[data-otp-cell]');
+  expect(await otpCells.count()).toBe(6);
+  // no screenshot images inside the recreation — it is DOM, by design
+  expect(await recreation.locator('img').count()).toBe(0);
+});
+
+test('dev-c — honest labeling: recreation declared as recreation, wiring declared as verbatim', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText(/recreat|stylized|not a screenshot/i);
+});
+
+test('dev-c — IT locale carries the same pilot', async ({ page }) => {
+  await page.goto(`${BASE}/it/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const recreation = page.locator('[data-proof-recreation="mfa-stepup"]');
+  expect(await recreation.count()).toBe(1);
+});

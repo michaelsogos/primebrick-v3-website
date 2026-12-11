@@ -147,6 +147,8 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
         </div>
       </section>
 
+      <slot />
+
       {page.artifacts && (
         <section class="px-6 pb-16">
           <div class="mx-auto max-w-5xl">

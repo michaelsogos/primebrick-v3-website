@@ -1,0 +1,137 @@
+---
+/**
+ * MFA step-up proof mashup — pilot for census feature #1.
+ *
+ * COME: the real wiring verbatim, in the entity-class chrome window.
+ * EFFETTO: NOT a screenshot — a stereotyped recreation of the FE design
+ * language (BorderedDialog destructive + OTP dialog, per
+ * fe-v3 dialog-bordered.mdx + MfaStepUpDialog.svelte), composed as a
+ * marketing mashup: the delete confirmation with the OTP challenge
+ * layered on top, inside a box that simulates the app surface.
+ * Honestly labeled as a recreation.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      comeTitle: 'il COME — il gate, verbatim',
+      comeCaption:
+        'Wiring reale: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — stesso gate su config_entries e role-mappings. Il middleware valida e consuma un token monouso: assente, scaduto o rigenerato → 403.',
+      effettoTitle: "l'EFFETTO — ricreato, non screenshottato",
+      effettoCaption:
+        'Ricreazione stereotipata nella design language della FE — non uno screenshot: la destructive bordered dialog della conferma e la dialog OTP che le sta sopra, composte per far vedere il meccanismo. I componenti reali sono <code class="rounded bg-slate-800 px-1">BorderedDialog</code> + <code class="rounded bg-slate-800 px-1">OtpInput</code>.',
+      deleteTitle: 'Eliminare l\u2019organizzazione?',
+      deleteBody: 'Questa azione non può essere annullata. L\u2019organizzazione e i suoi dati verranno rimossi.',
+      cancel: 'Annulla',
+      delete: 'Elimina',
+      otpTitle: 'Verifica richiesta',
+      otpBody: 'Inserisci il codice a 6 cifre dalla tua app authenticator per autorizzare questa azione.',
+      verify: 'Verifica',
+    }
+  : {
+      comeTitle: 'the HOW — the gate, verbatim',
+      comeCaption:
+        'Real wiring: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — same gate on config_entries and role-mappings. The middleware validates and consumes a single-use token: missing, expired or replayed → 403.',
+      effettoTitle: 'the EFFECT — recreated, not screenshotted',
+      effettoCaption:
+        'A stereotyped recreation in the FE design language — not a screenshot: the destructive bordered confirmation dialog with the OTP dialog layered on top, composed to show the mechanism. The real components are <code class="rounded bg-slate-800 px-1">BorderedDialog</code> + <code class="rounded bg-slate-800 px-1">OtpInput</code>.',
+      deleteTitle: 'Delete the organization?',
+      deleteBody: 'This action cannot be undone. The organization and its data will be removed.',
+      cancel: 'Cancel',
+      delete: 'Delete',
+      otpTitle: 'Verification required',
+      otpBody: 'Enter the 6-digit code from your authenticator app to authorize this action.',
+      verify: 'Verify',
+    };
+---
+
+<div class="grid items-start gap-8 lg:grid-cols-2">
+  <!-- COME — the real wiring, in the entity-class chrome window -->
+  <div>
+    <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">{copy.comeTitle}</div>
+    <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
+      <div class="flex items-center gap-2 border-b border-slate-800/50 px-4 py-2">
+        <div class="flex gap-1.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-red-500/70"></span><span class="h-2.5 w-2.5 rounded-full bg-yellow-500/70"></span><span class="h-2.5 w-2.5 rounded-full bg-green-500/70"></span>
+        </div>
+        <span class="ml-2 font-mono text-xs text-slate-500">organizations.router.ts — destructive routes</span>
+      </div>
+      <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-slate-300"><span class="text-slate-500">// every destructive route carries the gate —</span>
+<span class="text-slate-500">// no token, no execution. Verified in source.</span>
+
+<span class="text-violet-400">delete</span>: [
+  <span class="text-sky-400">requireMfaStepUp</span>(<span class="text-emerald-400">"delete"</span>, <span class="text-emerald-400">"organization"</span>),
+],
+
+<span class="text-slate-500">// the middleware validates + CONSUMES a single-use</span>
+<span class="text-slate-500">// action authorization token, minted seconds before</span>
+<span class="text-slate-500">// via fresh OTP. missing / expired / replayed →</span>
+<span class="text-slate-500">// 403 mfa_step_up_required — and the FE raises</span>
+<span class="text-slate-500">// the challenge dialog itself.</span></pre>
+      <div class="border-t border-slate-800/50 px-3 py-2 text-[10px] leading-relaxed text-slate-500" set:html={copy.comeCaption} />
+    </div>
+  </div>
+
+  <!-- EFFETTO — stereotyped recreation of the FE design language -->
+  <div>
+    <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">{copy.effettoTitle}</div>
+    <div
+      data-proof-recreation="mfa-stepup"
+      class="relative mt-3 overflow-hidden rounded-2xl border border-slate-700/50 shadow-2xl"
+      style="min-height: 430px; background: linear-gradient(135deg, #f1f5f9, #e2e8f0);"
+    >
+      <!-- simulated app surface chrome -->
+      <div class="flex items-center gap-2 border-b border-slate-300/60 bg-white/60 px-3 py-2">
+        <span class="h-2 w-2 rounded-sm bg-indigo-500"></span>
+        <span class="h-1.5 w-16 rounded-full bg-slate-300"></span>
+        <span class="ml-auto h-1.5 w-10 rounded-full bg-slate-300"></span>
+      </div>
+      <!-- dimmed app backdrop -->
+      <div class="absolute inset-0 top-8 bg-slate-900/20 backdrop-blur-[1px]"></div>
+
+      <!-- delete confirmation dialog — destructive bordered, behind -->
+      <div style="position:absolute; left:14px; top:150px; width:250px; transform:rotate(-1.5deg); border-radius:12px; background:#fff; box-shadow:0 10px 30px rgba(15,23,42,.25); overflow:hidden;">
+        <div style="height:6px; border-radius:12px 12px 0 0; background:linear-gradient(90deg,#ef4444,#f87171,#ef4444);"></div>
+        <div class="p-4">
+          <div class="text-sm font-semibold text-slate-900" style="color:#0f172a">{copy.deleteTitle}</div>
+          <div class="mt-1 text-[11px] leading-relaxed text-slate-500" style="color:#64748b">{copy.deleteBody}</div>
+          <div class="mt-4 flex justify-end gap-2">
+            <span style="border-radius:6px; border:1px solid #e2e8f0; background:#fff; padding:6px 12px; font-size:11px; font-weight:500; color:#475569;">{copy.cancel}</span>
+            <span style="border-radius:6px; background:#dc2626; padding:6px 12px; font-size:11px; font-weight:500; color:#fff;">{copy.delete}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- OTP dialog — layered on top, the gate made visible -->
+      <div style="position:absolute; right:14px; top:24px; width:280px; transform:rotate(1deg); border-radius:12px; background:#fff; box-shadow:0 20px 50px rgba(15,23,42,.35); overflow:hidden; z-index:2;">
+        <div style="height:6px; border-radius:12px 12px 0 0; background:linear-gradient(90deg,#6366f1,#0ea5e9,#6366f1);"></div>
+        <div class="p-4">
+          <div class="flex items-center gap-2">
+            <span style="display:flex; height:28px; width:28px; align-items:center; justify-content:center; border-radius:8px; background:#e0e7ff;">
+              <svg class="h-4 w-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <div class="text-sm font-semibold text-slate-900" style="color:#0f172a">{copy.otpTitle}</div>
+          </div>
+          <div class="mt-1.5 text-[11px] leading-relaxed text-slate-500" style="color:#64748b">{copy.otpBody}</div>
+          <div class="mt-3 flex items-center justify-center gap-1.5">
+            <span data-otp-cell style="display:flex; height:36px; width:32px; align-items:center; justify-content:center; border-radius:6px; border:1px solid #cbd5e1; background:#fff; font-size:14px; font-weight:600; color:#1e293b;">4</span>
+            <span data-otp-cell style="display:flex; height:36px; width:32px; align-items:center; justify-content:center; border-radius:6px; border:1px solid #cbd5e1; background:#fff; font-size:14px; font-weight:600; color:#1e293b;">9</span>
+            <span data-otp-cell style="display:flex; height:36px; width:32px; align-items:center; justify-content:center; border-radius:6px; border:1px solid #cbd5e1; background:#fff; font-size:14px; font-weight:600; color:#1e293b;">2</span>
+            <span class="mx-0.5 text-slate-400">–</span>
+            <span data-otp-cell style="display:flex; height:36px; width:32px; align-items:center; justify-content:center; border-radius:6px; border:2px solid #6366f1; background:#fff; box-shadow:0 0 0 3px rgba(99,102,241,.15);"></span>
+            <span data-otp-cell style="display:flex; height:36px; width:32px; align-items:center; justify-content:center; border-radius:6px; border:1px solid #e2e8f0; background:#f8fafc;"></span>
+            <span data-otp-cell style="display:flex; height:36px; width:32px; align-items:center; justify-content:center; border-radius:6px; border:1px solid #e2e8f0; background:#f8fafc;"></span>
+          </div>
+          <div class="mt-4">
+            <span style="display:block; width:100%; border-radius:6px; background:linear-gradient(90deg,#6366f1,#2563eb); padding:8px 12px; text-align:center; font-size:11px; font-weight:600; color:#fff;">{copy.verify}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-2 text-[10px] leading-relaxed text-slate-500" set:html={copy.effettoCaption} />
+  </div>
+</div>
