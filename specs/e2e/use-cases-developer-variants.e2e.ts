@@ -164,35 +164,35 @@ test('dev-a v2 — B and C content merged: assistant RAG + deploy + license surv
  *  from the LIVE system (openapi.json on :3001 — entity-derived routes
  *  including /audit, MCP OAuth 2.1 endpoints with dynamic registration),
  *  plus the schema-2 event envelope contract and hands-on live demo links. */
-test('dev-a v3 — the derived API surface is SHOWN with real captured routes, not told', async ({ page }) => {
-  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+test('dev-b v3 — the derived API surface is SHOWN with real captured routes, not told', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-b/`, { waitUntil: 'networkidle' });
   const body = page.locator('body');
   await expect(body).toContainText('/api/v1/entities/user_profile/meta');
   await expect(body).toContainText('/api/v1/entities/user_profile/{uuid}/audit');
 });
 
-test('dev-a v3 — the MCP OAuth 2.1 door is SHOWN with real captured endpoints', async ({ page }) => {
-  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+test('dev-b v3 — the MCP OAuth 2.1 door is SHOWN with real captured endpoints', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-b/`, { waitUntil: 'networkidle' });
   const body = page.locator('body');
   await expect(body).toContainText('/mcp/oauth/register');
   await expect(body).toContainText('/mcp/oauth/token');
 });
 
-test('dev-a v3 — the event envelope contract is SHOWN as a real schema-2 shape', async ({ page }) => {
-  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+test('dev-b v3 — the event envelope contract is SHOWN as a real schema-2 shape', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-b/`, { waitUntil: 'networkidle' });
   const body = page.locator('body');
   await expect(body).toContainText('"schema": 2');
   await expect(body).toContainText('"action"');
 });
 
-test('dev-a v3 — hands-on live demos are offered: touch the product, not just read', async ({ page }) => {
-  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+test('dev-b v3 — hands-on live demos are offered: touch the product, not just read', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-b/`, { waitUntil: 'networkidle' });
   const demoLinks = page.locator('a[href*="/demo/"]');
   expect(await demoLinks.count()).toBeGreaterThanOrEqual(2);
 });
 
-test('dev-a v3 — artifacts are honestly framed as live captures, never mockups-in-disguise', async ({ page }) => {
-  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+test('dev-b v3 — artifacts are honestly framed as live captures, never mockups-in-disguise', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-b/`, { waitUntil: 'networkidle' });
   const body = page.locator('body');
   await expect(body).toContainText(/running system|captured live/i);
 });
@@ -203,8 +203,8 @@ test('dev-a v3 — artifacts are honestly framed as live captures, never mockups
  *  artifact) with real captured UI frames from the live product. Images
  *  are static captures of the REAL frontend (fe-v3 marketing-capture
  *  suite) — never illustrations. */
-test('dev-a v4 — proof wall present with real captured UI frames loading', async ({ page }) => {
-  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+test('dev-b v4 — proof wall present with real captured UI frames loading', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-b/`, { waitUntil: 'networkidle' });
   const proofImgs = page.locator('img[src*="/dev-proof/"]');
   expect(await proofImgs.count()).toBeGreaterThanOrEqual(3);
   // every proof image must actually load — a broken frame is a broken promise
@@ -214,8 +214,8 @@ test('dev-a v4 — proof wall present with real captured UI frames loading', asy
   }
 });
 
-test('dev-a v4 — MFA step-up mashup: mechanism AND effect paired', async ({ page }) => {
-  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+test('dev-b v4 — MFA step-up mashup: mechanism AND effect paired', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-b/`, { waitUntil: 'networkidle' });
   const body = page.locator('body');
   // the mechanism: single-use action authorization token, 403 gate
   await expect(body).toContainText(/step-up|action authorization/i);
@@ -224,23 +224,23 @@ test('dev-a v4 — MFA step-up mashup: mechanism AND effect paired', async ({ pa
   expect(await otpFrame.count()).toBeGreaterThanOrEqual(1);
 });
 
-test('dev-a v4 — operations-that-protect-themselves: failure budget + rotating secrets + degraded boot present', async ({ page }) => {
-  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+test('dev-b v4 — operations-that-protect-themselves: failure budget + rotating secrets + degraded boot present', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-b/`, { waitUntil: 'networkidle' });
   const body = page.locator('body');
   await expect(body).toContainText(/failure budget|consecutive failures/i);
   await expect(body).toContainText(/rotat/i);
   await expect(body).toContainText(/degraded/i);
 });
 
-test('dev-a v4 — collaboration truth: presence is field-level, merge is real', async ({ page }) => {
-  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+test('dev-b v4 — collaboration truth: presence is field-level, merge is real', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-b/`, { waitUntil: 'networkidle' });
   const body = page.locator('body');
   await expect(body).toContainText(/presence/i);
   await expect(body).toContainText(/conflict/i);
 });
 
-test('dev-a v4 — frames honestly labeled as real captures, never illustrations', async ({ page }) => {
-  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+test('dev-b v4 — frames honestly labeled as real captures, never illustrations', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-b/`, { waitUntil: 'networkidle' });
   const body = page.locator('body');
   await expect(body).toContainText(/captured from the live product|real product, live/i);
 });

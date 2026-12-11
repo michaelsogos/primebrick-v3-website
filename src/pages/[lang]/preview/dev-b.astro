@@ -1,9 +1,9 @@
 ---
 /**
- * PREVIEW dev-b — spine "agents first-class": the MCP server over OAuth 2.1
- * leads — AI agents operate the running platform as governed clients, and the
- * metadata-driven runtime is the enabler underneath. Truth-consolidated
- * rewrite of the developer persona (census: ai-plans/feature-website-content-review.md).
+ * PREVIEW dev-a v2 — spine "zero-generation" + HOW layer (user-ratified
+ * 2026-12-11: spine A wins, merge B/C content, add the mechanism level).
+ * Truth-consolidated rewrite of the developer persona — every mechanism
+ * cited here was verified in the census (ai-plans/feature-website-content-review.md).
  */
 import { LANGUAGES, type LangCode } from '../../../i18n/translations';
 import DevVariantShell from '../../../components/preview/dev-variant-shell.astro';
@@ -20,76 +20,277 @@ const { lang } = Astro.params;
 const langCode = (lang ?? 'en') as LangCode;
 
 const ICONS = {
-  cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>',
-  doc: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/>',
   bolt: '<path d="M13 10V3L4 14h7v7l9-11h-7z"/>',
-  chat: '<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',
+  layers: '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   check: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  doc: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/>',
+  cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>',
   code: '<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
+  zap: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+  deploy: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
 };
 
 const COPY = {
   en: {
     metaTitle: 'PrimeBrick — Developer (preview B)',
-    metaDescription: 'The platform your AI agent can actually operate — MCP server over OAuth 2.1, governed tools, same permissions as your users.',
-    personaBadge: 'Preview B / agents first-class',
-    heroTagline: 'The platform your AI agent can actually operate.',
+    metaDescription: 'Write one class. Everything else derives — CRUD API, OpenAPI, admin UI, audit. No generation step, nothing to regenerate.',
+    personaBadge: 'Preview B / proof wall',
+    heroTagline: 'Write one class. Everything else derives.',
     heroIntro:
-      'Most platforms hand an agent nothing but a REST manual. Primebrick exposes the running system itself: an MCP server over OAuth 2.1 with governed tools for entity queries, aggregates, bulk operations and the service registry — inside the same permission system as your human users. And because everything derives from declared metadata, the machine-readable contract is the product.',
+      'No scaffolding command, no generated code, nothing to regenerate. You declare an entity once — the CRUD API, the OpenAPI spec, the admin UI and the audit trail derive from it at runtime. Your job is the business logic only your product needs.',
     codeSample: {
-      windowTitle: 'why agents can operate it — everything is declared',
-      comment1: '// Everything derives from declared metadata — which is exactly why an agent',
-      comment2: '// can operate the platform: it reads the same contract the runtime uses.',
+      windowTitle: 'customer.entity.ts — the whole story',
+      comment1: '// No generation step. Restart the service — the CRUD API, the OpenAPI spec,',
+      comment2: '// the admin UI and the audit trail now exist. You never wrote them.',
     },
     changes: [
       {
-        title: 'AI agents are first-class clients',
-        icon: ICONS.cpu,
-        body: 'The MCP server exposes entity queries, aggregates, bulk operations and the service registry as governed tools over OAuth 2.1. Your agent authenticates, receives exactly the permissions its role allows, and operates the platform — no brittle UI automation, no scraping, no shared human credentials.',
-      },
-      {
-        title: 'The machine-readable contract is the product',
-        icon: ICONS.doc,
-        body: 'Columns, constraints, permissions, actions: everything is declared metadata. An agent does not need a manual — it reads the same metadata the runtime uses, through tools that describe themselves. The contract cannot drift, because there is only one copy of it.',
-      },
-      {
-        title: 'Write one class — the rest derives',
+        title: 'Nothing to generate, nothing to regenerate',
         icon: ICONS.bolt,
-        body: 'No scaffolding command, no generated code. Declare the entity once and the CRUD endpoints, the OpenAPI spec, the admin UI and the audit trail derive at runtime. The agent sees new entities the moment you restart — because there was never anything to regenerate.',
+        body: 'There is no scaffolding command because there is nothing to scaffold. Declare the entity once; the CRUD endpoints, the OpenAPI spec, the admin UI and the audit trail derive from its metadata at runtime. No drift between schema and code, no stale generated files, no "remember to re-run the generator" — because there isn\u2019t one.',
       },
       {
-        title: 'The in-product assistant works the same way',
-        icon: ICONS.chat,
-        body: 'The Smart assistant your users see in the UI answers with citations from your own documentation and acts through the same MCP tools — every mutation behind an explicit confirmation. One integration surface for agents inside and outside the product.',
+        title: 'AI agents, wired for real',
+        icon: ICONS.cpu,
+        body: 'Not a REST manual and good luck: an MCP server over OAuth 2.1. The agent authenticates with its own client identity, discovers tools that describe themselves — entity queries, aggregates, bulk operations, service registry — and every call passes the same permission check as a user request. Mutations write through the same entity layer as the UI: same validation, same insert-only audit, attributed to the agent.',
+      },
+      {
+        title: 'Every write is an event',
+        icon: ICONS.zap,
+        body: 'The DAL write path itself publishes a schema-versioned envelope to JetStream on every create, update, delete, restore, purge — wired once at boot, zero per-entity code. Reactions are data, not consumer code: a trigger row declares its event subject, a declarative payload map shapes the input, and event-only triggers dispatch immediately on match. No listener code, anywhere.',
+      },
+      {
+        title: 'Behaviors compose in the class signature',
+        icon: ICONS.layers,
+        body: 'Audit and soft-delete are mixins you read in one line: <code class="rounded bg-slate-800 px-1 text-sky-300">Deletable(Auditable(EntityBase))</code>. A newcomer opens one file and understands what the entity does — no archaeology through middleware chains, no "ask Bob, he wrote that in 2019."',
+      },
+      {
+        title: 'Caching that tells you the truth',
+        icon: ICONS.clock,
+        body: '<code class="rounded bg-slate-800 px-1 text-sky-300">@Cached(300_000)</code> — the TTL is milliseconds, explicit, and omitting it means "immutable data only". Invalidation is framework-managed on writes; if Redis is down the repository answers directly, best-effort by design. Documented behavior, not a hidden fallback.',
       },
       {
         title: 'Type-safe end to end',
         icon: ICONS.check,
-        body: 'Column types are declared, lint-enforced, and carried to the wire as snake_case end to end — no DTO renames, no runtime surprises. Change a column type and the compiler finds every consumer, before your users do.',
-      },
-      {
-        title: 'Everything an agent does is audited',
-        icon: ICONS.shield,
-        body: 'Passkeys, MFA and OIDC ship with the platform; permissions are a closed grammar enforced at the entity layer for humans and agents alike. The audit trail is insert-only by construction — what an agent did is history no code path can rewrite.',
+        body: 'Column types are declared, lint-enforced, and carried to the wire as snake_case end to end — no DTO renames. Even calendar dates are branded strings pg→entity→JSON→FE, because a date has no timezone and a <code class="rounded bg-slate-800 px-1 text-sky-300">Date</code> object would silently shift the day. Change a column type and the compiler finds every consumer, before your users do.',
       },
       {
         title: 'OpenAPI that cannot drift',
         icon: ICONS.doc,
-        body: 'One declaration — <code class="rounded bg-slate-800 px-1 text-sky-300">makeServiceRoutes</code> — produces both the routers and <code class="rounded bg-slate-800 px-1 text-sky-300">/api/v1/openapi.json</code>. For clients that speak REST instead of MCP, the spec is a projection of the routes, never a hand-maintained file.',
+        body: 'One declaration — <code class="rounded bg-slate-800 px-1 text-sky-300">makeServiceRoutes</code> — produces both the routers and <code class="rounded bg-slate-800 px-1 text-sky-300">/api/v1/openapi.json</code>. The spec is a projection of the routes, not a file you maintain. It cannot lie about what the API does.',
       },
       {
-        title: 'Open source, inspectable, forkable',
+        title: 'Auth, permissions and audit are built in',
+        icon: ICONS.shield,
+        body: 'Passkeys, MFA and OIDC ship with the platform. Permissions are a closed grammar enforced at the entity layer — API and UI alike. The audit trail is insert-only by construction: no code path in the entity layer can rewrite history, and the database itself enforces retention.',
+      },
+      {
+        title: 'Open source, MIT, no per-seat anything',
         icon: ICONS.code,
-        body: 'MIT-licensed and public. The MCP tools, the permission grammar, the audit design — every claim on this page maps to source you can read, with compliance evidence linked to file and line.',
+        body: 'MIT-licensed and public. Use it, fork it, ship a commercial product with it — no per-seat fees, no per-request fees, no "contact sales for enterprise pricing". Every claim on this page maps to source you can read, with compliance evidence linked to file and line.',
+      },
+      {
+        title: 'Deploy anywhere Docker runs',
+        icon: ICONS.deploy,
+        body: 'The services ship as container images; the development stack itself runs in Docker Compose. Same images, same behavior, your infrastructure — no vendor-specific adapters, no lock-in. Move when you want, stay where you want.',
       },
     ],
+    wired: {
+      title: 'How it\u2019s wired — the mechanism, not the marketing',
+      agentChain: {
+        title: 'How your agent is wired in',
+        steps: [
+          { title: 'Connect', body: 'The agent points at the MCP endpoint — a plain HTTP surface. No SDK required, no reverse-engineering the admin UI.' },
+          { title: 'Authenticate', body: 'OAuth 2.1 client credentials: the agent is its own client with its own identity — never a shared human login, never a god-mode API key.' },
+          { title: 'Discover', body: 'Tools describe themselves: list the entities available per module, query with filters, sorting and aggregates, bulk operations, inspect the service registry. The vocabulary is the platform\u2019s real operation surface — not a parallel API built for show.' },
+          { title: 'Operate inside permissions', body: 'Every call passes the same closed-grammar permission check as a user request. The agent\u2019s role decides what exists for it — everything else simply isn\u2019t there.' },
+          { title: 'Leave a trail', body: 'Mutations write through the same entity layer as the UI: same validation, same insert-only audit — attributed to the agent\u2019s own identity, not to whichever human lent the credentials.' },
+        ],
+      },
+      eventChain: {
+        title: 'How events flow',
+        steps: [
+          { title: 'Write', body: 'Any entity write in the DAL — create, update, delete, restore, purge, duplicate, and their bulk forms.' },
+          { title: 'Emit', body: 'The write path itself publishes a schema-versioned envelope to JetStream — wired once at boot, zero per-entity code, impossible to forget.' },
+          { title: 'Match', body: 'Reactions are data, not consumer code: a trigger row declares which event subject it cares about. Adding a reaction is inserting a row, not deploying a service.' },
+          { title: 'Map', body: 'A declarative payload map reshapes the event into the target callable\u2019s input — constants, paths, injected values, fallbacks. No glue code.' },
+          { title: 'Dispatch', body: 'Event-only triggers fire immediately on match; scheduled ones combine with calendar specs. There is no listener code anywhere in consumers — the platform is the bus.' },
+        ],
+      },
+      detailsTitle: 'The details that compound',
+      details: [
+        { title: 'uuidv7 keys', body: 'Primary keys generated in Postgres by <code class="rounded bg-slate-800 px-1 text-sky-300">uuidv7()</code> — time-ordered by construction, so indexes stay compact and inserts stay sequential.' },
+        { title: 'Field-level audit delta', body: 'Every audit row carries the old/new diff per field as jsonb. Not "something changed" — exactly what, from what, to what, by whom, when.' },
+        { title: 'Frozen attribution', body: 'The author\u2019s display name is frozen at write time. If the person is later erased for privacy, the operational attribution survives — evidence and privacy, by design.' },
+        { title: 'Timezone-proof dates', body: 'Calendar dates are branded strings end-to-end. A contract date is a calendar day, not a moment — it cannot silently shift because a server sits in the wrong timezone.' },
+        { title: 'Retention the database enforces', body: 'Audit history lives in monthly partitions the database itself maintains — retention is a structural property, not a cron job you hope runs.' },
+        { title: 'Traces end-to-end', body: 'OpenTelemetry spans across HTTP, NATS and the data layer — one trace id follows a request through every service it touches.' },
+      ],
+    },
+    artifacts: {
+      title: 'This is not a promise — it\u2019s the running system',
+      intro: 'The fragments below are not illustrations. The routes and endpoints are captured verbatim from the live OpenAPI spec of a running Primebrick service — this is what one entity class already is, before you write a single route.',
+      windows: [
+        {
+          title: 'openapi.json — routes you never wrote',
+          lines: [
+            'GET  /api/v1/entities/user_profile/meta',
+            'GET  /api/v1/entities/user_profile/list',
+            'GET  /api/v1/entities/user_profile/{uuid}',
+            'GET  /api/v1/entities/user_profile/{uuid}/audit',
+          ],
+          caption: 'Captured live from the running system. Note the last one: even the audit trail is a derived endpoint — history is part of the surface, not an afterthought.',
+        },
+        {
+          title: 'same spec — the agent\u2019s door',
+          lines: [
+            'POST /mcp',
+            'GET  /.well-known/oauth-protected-resource/mcp',
+            'POST /mcp/oauth/register',
+            'POST /mcp/oauth/token',
+          ],
+          caption: 'OAuth 2.1 with dynamic client registration: the agent registers itself as its own client. No admin console, no copy-pasted keys.',
+        },
+        {
+          title: 'the envelope every write emits',
+          lines: [
+            '{',
+            '  "schema": 2,',
+            '  "service": "api",',
+            '  "action": "update",',
+            '  "entity": "user_profile",',
+            '  "uuid": "01955f3e-…",',
+            '  "version": 4,',
+            '  "emitted_at": "…T09:15:02Z"',
+            '}',
+          ],
+          caption: 'The contract shape defined in the write path — schema-versioned, attributed, emitted on every write. Your reactions consume this; you never wrote a publisher.',
+        },
+      ],
+      demosTitle: 'Don\u2019t take our word — touch it:',
+      demos: [
+        { label: 'The admin UI you never wrote', href: '/en/demo/entity-list-table/' },
+        { label: 'Version history, live', href: '/en/demo/versions/' },
+        { label: 'The shell, running', href: '/en/demo/shell/' },
+      ],
+    },
+    proofWall: {
+      title: 'The proof wall — mechanism on the left, effect on the right',
+      intro: 'Every frame below is captured from the live product — the real frontend, driven through real flows. No mockups, no illustrations, no designer\u2019s approximation. What you see is what runs.',
+      blocks: [
+        {
+          title: 'MFA enrollment, in the product your users will actually use',
+          body: 'TOTP enrollment is a first-class flow, not a plugin you integrate: QR scan, manual-entry secret, backup codes that are shown once and never again. Passkeys and MFA are part of the platform\u2019s auth surface — the developer never wires any of it.',
+          image: {
+            src: '/dev-proof/05-mfa-enroll-qr.png',
+            alt: 'The real MFA enrollment dialog in the Primebrick shell — QR code, manual secret, backup codes',
+            caption: 'Captured from the live product — the real enrollment dialog over the real credentials page.',
+          },
+          code: {
+            windowTitle: 'what the developer writes to get MFA — nothing',
+            lines: [
+              '// There is no integration code.',
+              '// Enrollment, challenge, backup codes and factor management',
+              '// ship with the platform. Your entities inherit the surface',
+              '// because auth is platform infrastructure, not a library',
+              '// you bolt on.',
+            ],
+            caption: 'The strongest code is the code you never write.',
+          },
+        },
+        {
+          title: 'Step-up MFA on destructive actions — fresh proof before the point of no return',
+          body: 'A session token proves who signed in an hour ago. It does not prove who is at the keyboard <em>now</em>. Destructive routes — deleting an organization, purging role mappings, bulk-deleting configuration — are gated by a middleware that demands a <strong>single-use action authorization token</strong>, minted through a fresh OTP verification seconds before the call. No token, HTTP 403. The frontend catches the 403 and raises the challenge dialog itself — the operation resumes transparently once the proof lands.',
+          image: {
+            src: '/dev-proof/09-mfa-challenge-login.png',
+            alt: 'The real OTP challenge dialog, captured at login',
+            caption: 'The real OTP challenge, captured live at login — the same challenge the step-up dialog raises in-app before a destructive action executes.',
+          },
+          reverse: true,
+          code: {
+            windowTitle: 'be-v3 · organizations.router.ts — the gate, verbatim',
+            lines: [
+              'delete: [',
+              '  requireMfaStepUp("delete", "organization"),',
+              '],',
+              '',
+              '// token missing / expired / already used →',
+              '// 403 mfa_step_up_required — single-use,',
+              '// consumed on success. Replay is a 403 too.',
+            ],
+            caption: 'Real wiring, verifiable: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — same gate on config_entries delete/bulk-delete and role-mappings purge.',
+          },
+        },
+        {
+          title: 'The derived admin UI — with the audit trail visible in the frame',
+          body: 'This is the configurations surface no developer wrote. Look closer at what the frame proves: every row carries its <strong>version badge</strong> — the optimistic-locking contract made visible — and a <strong>frozen attribution line</strong>: who changed what, when, attributed even to system actors and migrations. The UI is derived; the accountability is structural.',
+          image: {
+            src: '/dev-proof/03-configurations-list.png',
+            alt: 'The real configurations page in the Primebrick shell — version badges and attribution lines visible on every row',
+            caption: 'Captured from the live product. The v1/v3 badges are the optimistic-locking version; "Last updated … by" is frozen attribution — both visible, neither written by hand.',
+          },
+        },
+        {
+          title: 'License compliance, continuous — not a spreadsheet before the audit',
+          body: 'Every service self-declares its license posture at boot: own license, dependency count, obligations, violations. The versions panel renders the verdict per module — compliant, compliant-with-obligations, or honestly empty when a service publishes nothing. Supply-chain hygiene becomes a runtime property you can inspect, not a quarterly archaeology project.',
+          image: {
+            src: '/dev-proof/licensing-panel.png',
+            alt: 'The versions panel showing per-module license compliance state',
+            caption: 'Captured from the live product — AI module "Compliant with obligations", emailsender "Compliant", modules without a declaration honestly shown as "No licensing data".',
+          },
+          reverse: true,
+        },
+        {
+          title: 'Operations that protect themselves',
+          body: 'The platform assumes things break and designs the containment in. Three mechanisms, each verifiable in source: triggers that fail chronically are suspended by the system itself with a classified cause; service-to-service secrets rotate on a timer no one has to remember; a service whose schema is incomplete boots degraded — domain traffic 503s while admin routes stay open for remediation.',
+          code: {
+            windowTitle: 'three self-protecting mechanisms, verbatim from the dev-guide',
+            lines: [
+              '# job failure budget — us-v3/docs/dev-guide/job-failure-budget.mdx',
+              '5 consecutive terminal failures → trigger suspended by',
+              'system:failure-budget · classes: transient | job_fault |',
+              'platform_crypto | identity_config — users cannot forge it.',
+              '',
+              '# rotating secrets — be-v3/docs/dev-guide/secrets-engine.mdx',
+              'slot { current, previous } · rotation every 60 min ·',
+              'grace window 5 min · a leaked secret dies within the hour.',
+              '',
+              '# degraded boot — sdk/docs/dev-guide/migration-degraded-drill.mdx',
+              'unsigned or review-parked patch → boot DEGRADED, domain 503,',
+              'admin approve route open · heartbeat auto-recovery ~30 s.',
+            ],
+            caption: 'Each line is a documented, tested mechanism — the doc paths are the receipts.',
+          },
+        },
+        {
+          title: 'Collaboration without a merge nightmare',
+          body: 'Presence is field-level: you see who is editing which field, with the draft they are typing, keyed per browser tab — not per account. Saves publish entity-changed over SSE in milliseconds; non-overlapping edits merge field-by-field using the audit delta, and when two people edit the same field, optimistic locking decides with a stable 409 — the conflict UI is the resolution surface, not a corrupted row.',
+          reverse: true,
+          code: {
+            windowTitle: 'the concurrency contract — dal-pg optimistic-lock',
+            lines: [
+              '-- every write carries its version, checked atomically:',
+              'UPDATE customers SET …, version = version + 1',
+              'WHERE uuid = $1 AND version = 3;',
+              '-- zero rows → 409 ERR01 — stable code the FE uses',
+              '-- to open the conflict-resolution surface.',
+              '',
+              '# presence keys: user_uuid:session_id — one entry per tab,',
+              '# so you see yourself editing in two tabs. No WebSockets:',
+              '# the entire transport is plain HTTP + SSE.',
+            ],
+            caption: 'Verified: dal-v3/docs/dev-guide/optimistic-lock.mdx, be-v3/docs/dev-guide/collaboration.mdx, sdk/docs/dev-guide/presence.mdx.',
+          },
+        },
+      ],
+    },
     dayInLife: {
       title: 'A day in the life',
       steps: [
         { time: '09:00', title: 'Write the entity', body: 'One file: columns, constraints, behaviors in the signature. Done.' },
-        { time: '09:15', title: 'Point your agent at it', body: 'The MCP tools already know it — entity discovery picks it up at boot.' },
+        { time: '09:15', title: 'Restart', body: 'CRUD API, OpenAPI spec and admin UI already exist. You never wrote them.' },
         { time: '10:00', title: 'Write the logic only you can write', body: 'The custom validation, the business action, the migration patch — signed and applied.' },
         { time: '11:30', title: 'Test against real Postgres', body: 'The data layer tests run on a live database, not mocks. Push before lunch.' },
       ],
@@ -99,39 +300,39 @@ const COPY = {
       beforeLabel: 'Before (DIY)',
       withPrimebrickLabel: 'With Primebrick',
       rows: [
-        { before: 'Give the agent a REST manual and hope it guesses right', withPrimebrick: 'MCP tools that describe themselves, over OAuth 2.1' },
-        { before: 'Share human credentials with your agent', withPrimebrick: 'Agent-specific client, role-scoped permissions, full audit' },
         { before: 'Write CRUD endpoints, admin UI and OpenAPI by hand', withPrimebrick: 'They derive at runtime from one entity class' },
-        { before: 'Audit trail bolted on as an afterthought', withPrimebrick: 'Auditable in the class signature — insert-only by construction' },
+        { before: 'Wire cache invalidation by hand and hope it is correct', withPrimebrick: '@Cached(300_000) — invalidation managed by the framework' },
+        { before: 'Give your AI agent a REST manual and shared credentials', withPrimebrick: 'MCP tools over OAuth 2.1 — own identity, role-scoped, audited' },
+        { before: 'Build an event bus, then wire listeners in every service', withPrimebrick: 'Writes emit by construction — reactions are rows, not code' },
       ],
     },
     capabilities: [
-      'MCP server · OAuth 2.1',
-      'Entity query / aggregate tools',
-      'Bulk operations',
-      'Service registry tools',
       '@Entity / @Column / @Key',
       'Auditable / Deletable mixins',
       '@Cached(300_000)',
+      'makeServiceRoutes',
       'OpenAPI auto-gen',
+      'MCP server · OAuth 2.1',
+      'Entity events · JetStream',
       'Passkeys / MFA',
       'Closed-grammar permissions',
+      'pgvector',
       'MIT license',
       'Docker',
     ],
     faqTitle: 'Developer FAQ',
     faq: [
       {
-        q: 'What can an agent actually do?',
-        a: 'Discover the entities available per module, query them with filters, sorting and aggregates, perform bulk operations, and inspect the service registry — each as a governed MCP tool with its own permission. The vocabulary is the platform\u2019s real operation surface, not a parallel API built for show.',
+        q: 'Is there really no code generation?',
+        a: 'Really none — and that is the point. Generated code is a snapshot that drifts from the schema the moment you edit it. Derived behavior cannot drift, because it is computed from the live metadata on every boot. The file you write is the only copy of the truth.',
       },
       {
-        q: 'How is this not a security hole?',
-        a: 'Agents authenticate over OAuth 2.1 as their own clients, permissions come from the same closed grammar that governs human users, and every mutation lands in the insert-only audit trail. An agent can do less than a careless human, not more.',
+        q: 'How does the in-product assistant work?',
+        a: 'It answers with citations from your own documentation — similarity search over the docs corpus in pgvector — and acts through the same MCP tools an external agent would use, with every mutation behind an explicit confirmation dialog. One integration surface, inside and out.',
       },
       {
-        q: 'Why can agents operate the platform at all?',
-        a: 'Because nothing about the system is implicit. Entities, columns, permissions and actions are declared metadata — the runtime reads it, the UI reads it, and so can an agent. There is no tribal knowledge to reverse-engineer.',
+        q: 'Can I use my own identity provider?',
+        a: 'Yes. Authentication is standard OIDC with a configurable issuer, and passkeys/MFA are built in. Permissions are evaluated by the platform regardless of where the roles come from.',
       },
       {
         q: 'What databases are supported?',
@@ -143,69 +344,268 @@ const COPY = {
       },
     ],
     bottomCta: {
-      title: 'Ready to give your agent a real platform?',
-      body: 'Read the docs or get in touch — we will show you the MCP surface live.',
+      title: 'Ready to write the class?',
+      body: 'Read the docs or get in touch — we will walk your first entity with you.',
     },
   },
   it: {
     metaTitle: 'PrimeBrick — Developer (anteprima B)',
-    metaDescription: 'La piattaforma che il tuo agent AI può operare davvero — server MCP su OAuth 2.1, tool governed, stessi permessi degli utenti.',
-    personaBadge: 'Anteprima B / agents first-class',
-    heroTagline: 'La piattaforma che il tuo agent AI può operare davvero.',
+    metaDescription: 'Scrivi una classe. Tutto il resto deriva — CRUD API, OpenAPI, admin UI, audit. Nessuna generazione, niente da rigenerare.',
+    personaBadge: 'Anteprima B / proof wall',
+    heroTagline: 'Scrivi una classe. Tutto il resto deriva.',
     heroIntro:
-      'La maggior parte delle piattaforme dà a un agent solo un manuale REST. Primebrick espone il sistema vivo: un server MCP su OAuth 2.1 con tool governed per query sulle entità, aggregazioni, operazioni bulk e service registry — dentro lo stesso sistema di permessi dei tuoi utenti umani. E siccome tutto deriva da metadati dichiarati, il contratto machine-readable è il prodotto.',
+      'Nessun comando di scaffolding, nessun codice generato, niente da rigenerare. Dichiari un\u2019entità una volta — CRUD API, specifica OpenAPI, admin UI e audit trail derivano da essa a runtime. Il tuo lavoro è la business logic che solo il tuo prodotto richiede.',
     codeSample: {
-      windowTitle: 'perché gli agent possono operarlo — tutto è dichiarato',
-      comment1: '// Tutto deriva da metadati dichiarati — ed è esattamente per questo che un agent',
-      comment2: '// può operare la piattaforma: legge lo stesso contratto che usa il runtime.',
+      windowTitle: 'customer.entity.ts — tutta la storia',
+      comment1: '// Nessun passo di generazione. Riavvia il servizio — la CRUD API, la specifica OpenAPI,',
+      comment2: '// la admin UI e l\u2019audit trail ora esistono. Non li hai mai scritti.',
     },
     changes: [
       {
-        title: 'Gli agent AI sono client di prima classe',
-        icon: ICONS.cpu,
-        body: 'Il server MCP espone query sulle entità, aggregazioni, operazioni bulk e il service registry come tool governed su OAuth 2.1. Il tuo agent si autentica, riceve esattamente i permessi che il suo ruolo concede, e opera la piattaforma — niente automazione fragile della UI, niente scraping, niente credenziali umane condivise.',
-      },
-      {
-        title: 'Il contratto machine-readable è il prodotto',
-        icon: ICONS.doc,
-        body: 'Colonne, vincoli, permessi, azioni: tutto è metadata dichiarato. Un agent non ha bisogno di un manuale — legge gli stessi metadati che usa il runtime, attraverso tool che descrivono sé stessi. Il contratto non può andare in drift, perché ne esiste una sola copia.',
-      },
-      {
-        title: 'Scrivi una classe — il resto deriva',
+        title: 'Niente da generare, niente da rigenerare',
         icon: ICONS.bolt,
-        body: 'Nessun comando di scaffolding, nessun codice generato. Dichiari l\u2019entità una volta e CRUD endpoint, specifica OpenAPI, admin UI e audit trail derivano a runtime. L\u2019agent vede le nuove entità al riavvio — perché non c\u2019è mai stato niente da rigenerare.',
+        body: 'Non esiste un comando di scaffolding perché non c\u2019è niente da scaffoldare. Dichiari l\u2019entità una volta; gli endpoint CRUD, la specifica OpenAPI, la admin UI e l\u2019audit trail derivano dai suoi metadati a runtime. Niente drift tra schema e codice, niente file generati che invecchiano, niente "ricordati di rilanciare il generatore" — perché non esiste.',
       },
       {
-        title: 'L\u2019assistente in-prodotto funziona allo stesso modo',
-        icon: ICONS.chat,
-        body: 'Lo Smart assistant che i tuoi utenti vedono nella UI risponde con citazioni dalla tua stessa documentazione e agisce tramite gli stessi tool MCP — ogni mutazione dietro una conferma esplicita. Una sola superficie di integrazione per gli agent dentro e fuori il prodotto.',
+        title: 'Agent AI, cablati per davvero',
+        icon: ICONS.cpu,
+        body: 'Non un manuale REST e buona fortuna: un server MCP su OAuth 2.1. L\u2019agent si autentica con la propria identità client, scopre tool che descrivono sé stessi — query sulle entità, aggregazioni, operazioni bulk, service registry — e ogni chiamata passa lo stesso controllo permessi di una richiesta utente. Le mutazioni scrivono attraverso lo stesso entity layer della UI: stessa validazione, stesso audit insert-only, attribuito all\u2019agent.',
+      },
+      {
+        title: 'Ogni scrittura è un evento',
+        icon: ICONS.zap,
+        body: 'Il write path del DAL stesso pubblica un envelope schema-versionato su JetStream a ogni create, update, delete, restore, purge — cablato una volta al boot, zero codice per-entity. Le reazioni sono dati, non codice consumer: una riga trigger dichiara il suo event subject, una payload map dichiarativa modella l\u2019input, e i trigger event-only dispatcano immediatamente al match. Nessun listener, da nessuna parte.',
+      },
+      {
+        title: 'I comportamenti compongono nella firma della classe',
+        icon: ICONS.layers,
+        body: 'Audit e soft-delete sono mixin che leggi in una riga: <code class="rounded bg-slate-800 px-1 text-sky-300">Deletable(Auditable(EntityBase))</code>. Chi è nuovo apre un file e capisce cosa fa l\u2019entità — niente archeologia tra catene di middleware.',
+      },
+      {
+        title: 'Una cache che dice la verità',
+        icon: ICONS.clock,
+        body: '<code class="rounded bg-slate-800 px-1 text-sky-300">@Cached(300_000)</code> — il TTL è in millisecondi, esplicito, e ometterlo significa "solo dati immutabili". L\u2019invalidazione è gestita dal framework sulle scritture; se Redis è giù il repository risponde direttamente, best-effort per design. Comportamento documentato, non un fallback nascosto.',
       },
       {
         title: 'Type-safe in tutto lo stack',
         icon: ICONS.check,
-        body: 'I tipi delle colonne sono dichiarati, enforced dal lint e portati sul wire come snake_case end-to-end — niente rinomine DTO, niente sorprese a runtime. Cambi il tipo di una colonna e il compilatore trova ogni consumatore, prima dei tuoi utenti.',
-      },
-      {
-        title: 'Tutto ciò che un agent fa è auditato',
-        icon: ICONS.shield,
-        body: 'Passkey, MFA e OIDC arrivano con la piattaforma; i permessi sono una grammatica chiusa enforced a livello entity per umani e agent allo stesso modo. L\u2019audit trail è insert-only per costruzione — ciò che un agent ha fatto è storia che nessun code path può riscrivere.',
+        body: 'I tipi delle colonne sono dichiarati, enforced dal lint e portati sul wire come snake_case end-to-end — niente rinomine DTO. Persino le date calendario sono branded string pg→entity→JSON→FE, perché una data non ha timezone e un oggetto <code class="rounded bg-slate-800 px-1 text-sky-300">Date</code> sposterebbe silenziosamente il giorno. Cambi il tipo di una colonna e il compilatore trova ogni consumatore, prima dei tuoi utenti.',
       },
       {
         title: 'OpenAPI che non può andare in drift',
         icon: ICONS.doc,
-        body: 'Una dichiarazione — <code class="rounded bg-slate-800 px-1 text-sky-300">makeServiceRoutes</code> — produce sia i router che <code class="rounded bg-slate-800 px-1 text-sky-300">/api/v1/openapi.json</code>. Per i client che parlano REST invece di MCP, la spec è una proiezione delle route, mai un file mantenuto a mano.',
+        body: 'Una dichiarazione — <code class="rounded bg-slate-800 px-1 text-sky-300">makeServiceRoutes</code> — produce sia i router che <code class="rounded bg-slate-800 px-1 text-sky-300">/api/v1/openapi.json</code>. La spec è una proiezione delle route, non un file che mantieni. Non può mentire su cosa fa l\u2019API.',
       },
       {
-        title: 'Open source, ispezionabile, forkabile',
+        title: 'Auth, permessi e audit integrati',
+        icon: ICONS.shield,
+        body: 'Passkey, MFA e OIDC arrivano con la piattaforma. I permessi sono una grammatica chiusa enforced a livello entity — API e UI allo stesso modo. L\u2019audit trail è insert-only per costruzione: nessun code path nel layer entity può riscrivere la storia, e la retention la enforce il database stesso.',
+      },
+      {
+        title: 'Open source, MIT, niente per-seat',
         icon: ICONS.code,
-        body: 'Licenza MIT e repository pubblici. I tool MCP, la grammatica dei permessi, il design dell\u2019audit — ogni claim di questa pagina mappa a sorgente che puoi leggere, con evidenza di compliance collegata a file e riga.',
+        body: 'Licenza MIT e repository pubblici. Usalo, forkalo, shippa un prodotto commerciale — niente fee per seat, niente fee per richiesta, niente "contatta sales per il pricing enterprise". Ogni claim di questa pagina mappa a sorgente che puoi leggere, con evidenza di compliance collegata a file e riga.',
+      },
+      {
+        title: 'Deploy ovunque giri Docker',
+        icon: ICONS.deploy,
+        body: 'I servizi arrivano come immagini container; lo stack di sviluppo stesso gira in Docker Compose. Stesse immagini, stesso comportamento, la tua infrastruttura — niente adapter vendor-specifici, niente lock-in. Muoviti quando vuoi, resta dove vuoi.',
       },
     ],
+    wired: {
+      title: 'Come è cablato — il meccanismo, non il marketing',
+      agentChain: {
+        title: 'Come il tuo agent entra nel sistema',
+        steps: [
+          { title: 'Connessione', body: 'L\u2019agent punta all\u2019endpoint MCP — una superficie HTTP semplice. Nessun SDK richiesto, niente reverse-engineering della admin UI.' },
+          { title: 'Autenticazione', body: 'Credenziali client OAuth 2.1: l\u2019agent è un client proprio con la propria identità — mai un login umano condiviso, mai una API key god-mode.' },
+          { title: 'Discovery', body: 'I tool descrivono sé stessi: elencare le entità disponibili per modulo, query con filtri, ordinamenti e aggregazioni, operazioni bulk, ispezione del service registry. Il vocabolario è la superficie operativa reale della piattaforma — non un\u2019API parallela costruita per vetrina.' },
+          { title: 'Opera dentro i permessi', body: 'Ogni chiamata passa lo stesso controllo a grammatica chiusa di una richiesta utente. Il ruolo dell\u2019agent decide cosa esiste per lui — tutto il resto semplicemente non c\u2019è.' },
+          { title: 'Lascia una traccia', body: 'Le mutazioni scrivono attraverso lo stesso entity layer della UI: stessa validazione, stesso audit insert-only — attribuito all\u2019identità dell\u2019agent, non a qualsiasi umano gli abbia prestato le credenziali.' },
+        ],
+      },
+      eventChain: {
+        title: 'Come fluiscono gli eventi',
+        steps: [
+          { title: 'Scrittura', body: 'Qualsiasi scrittura entity nel DAL — create, update, delete, restore, purge, duplicate, e le loro forme bulk.' },
+          { title: 'Emissione', body: 'Il write path stesso pubblica un envelope schema-versionato su JetStream — cablato una volta al boot, zero codice per-entity, impossibile da dimenticare.' },
+          { title: 'Match', body: 'Le reazioni sono dati, non codice consumer: una riga trigger dichiara a quale event subject è interessata. Aggiungere una reazione è inserire una riga, non deployare un servizio.' },
+          { title: 'Mapping', body: 'Una payload map dichiarativa rimodella l\u2019evento nell\u2019input del callable target — costanti, path, valori injected, fallback. Zero glue code.' },
+          { title: 'Dispatch', body: 'I trigger event-only scattano immediatamente al match; quelli schedulati si combinano con specifiche a calendario. Non c\u2019è codice listener in nessun consumer — la piattaforma è il bus.' },
+        ],
+      },
+      detailsTitle: 'I dettagli che pagano ogni giorno',
+      details: [
+        { title: 'Chiavi uuidv7', body: 'Primary key generate in Postgres da <code class="rounded bg-slate-800 px-1 text-sky-300">uuidv7()</code> — time-ordered per costruzione: gli indici restano compatti e gli insert sequenziali.' },
+        { title: 'Delta audit field-level', body: 'Ogni riga audit porta il diff old/new per campo come jsonb. Non "qualcosa è cambiato" — esattamente cosa, da cosa, a cosa, da chi, quando.' },
+        { title: 'Attribuzione congelata', body: 'Il display name dell\u2019autore è congelato al momento della scrittura. Se la persona viene poi cancellata per privacy, l\u2019attribuzione operativa sopravvive — evidenza e privacy, per design.' },
+        { title: 'Date a prova di timezone', body: 'Le date calendario sono branded string end-to-end. Una data contrattuale è un giorno di calendario, non un istante — non può spostarsi silenziosamente perché un server sta nella timezone sbagliata.' },
+        { title: 'Retention enforced dal database', body: 'La storia audit vive in partizioni mensili che il database stesso mantiene — la retention è una proprietà strutturale, non un cron job che speri giri.' },
+        { title: 'Trace end-to-end', body: 'Span OpenTelemetry attraverso HTTP, NATS e il data layer — un solo trace id segue una richiesta attraverso ogni servizio che tocca.' },
+      ],
+    },
+    artifacts: {
+      title: 'Non è una promessa — è il sistema in esecuzione',
+      intro: 'I frammenti qui sotto non sono illustrazioni. Le route e gli endpoint sono catturati verbatim dalla spec OpenAPI viva di un servizio Primebrick in esecuzione — questo è ciò che una classe entity già è, prima che tu scriva una sola route.',
+      windows: [
+        {
+          title: 'openapi.json — route che non hai mai scritto',
+          lines: [
+            'GET  /api/v1/entities/user_profile/meta',
+            'GET  /api/v1/entities/user_profile/list',
+            'GET  /api/v1/entities/user_profile/{uuid}',
+            'GET  /api/v1/entities/user_profile/{uuid}/audit',
+          ],
+          caption: 'Catturato live dal sistema in esecuzione. Nota l\u2019ultima: persino l\u2019audit trail è un endpoint derivato — la storia è parte della superficie, non un ripensamento.',
+        },
+        {
+          title: 'stessa spec — la porta dell\u2019agent',
+          lines: [
+            'POST /mcp',
+            'GET  /.well-known/oauth-protected-resource/mcp',
+            'POST /mcp/oauth/register',
+            'POST /mcp/oauth/token',
+          ],
+          caption: 'OAuth 2.1 con dynamic client registration: l\u2019agent si registra da solo come client proprio. Nessuna console admin, nessuna chiave copiata.',
+        },
+        {
+          title: 'l\u2019envelope che ogni scrittura emette',
+          lines: [
+            '{',
+            '  "schema": 2,',
+            '  "service": "api",',
+            '  "action": "update",',
+            '  "entity": "user_profile",',
+            '  "uuid": "01955f3e-…",',
+            '  "version": 4,',
+            '  "emitted_at": "…T09:15:02Z"',
+            '}',
+          ],
+          caption: 'La shape del contratto definita nel write path — schema-versionata, attribuita, emessa a ogni scrittura. Le tue reazioni la consumano; tu non hai mai scritto un publisher.',
+        },
+      ],
+      demosTitle: 'Non crederci sulla parola — toccalo:',
+      demos: [
+        { label: 'La admin UI che non hai mai scritto', href: '/it/demo/entity-list-table/' },
+        { label: 'La storia versioni, live', href: '/it/demo/versions/' },
+        { label: 'La shell, in esecuzione', href: '/it/demo/shell/' },
+      ],
+    },
+    proofWall: {
+      title: 'Il muro delle prove — il meccanismo a sinistra, l\u2019effetto a destra',
+      intro: 'Ogni frame qui sotto è catturato dal prodotto live — il frontend reale, guidato attraverso flussi reali. Niente mockup, niente illustrazioni, nessuna approssimazione da designer. Quello che vedi è quello che gira.',
+      blocks: [
+        {
+          title: 'L\u2019enrollment MFA, nel prodotto che i tuoi utenti useranno davvero',
+          body: 'L\u2019enrollment TOTP è un flusso first-class, non un plugin da integrare: scansione QR, secret a inserimento manuale, backup code mostrati una sola volta e mai più. Passkey e MFA sono parte della superficie auth della piattaforma — lo sviluppatore non cabla niente di tutto questo.',
+          image: {
+            src: '/dev-proof/05-mfa-enroll-qr.png',
+            alt: 'Il dialog di enrollment MFA reale nella shell Primebrick — QR code, secret manuale, backup codes',
+            caption: 'Catturato dal prodotto live — il dialog di enrollment reale sopra la pagina credenziali reale.',
+          },
+          code: {
+            windowTitle: 'cosa scrive lo sviluppatore per avere MFA — niente',
+            lines: [
+              '// Non esiste codice di integrazione.',
+              '// Enrollment, challenge, backup codes e gestione fattori',
+              '// arrivano con la piattaforma. Le tue entity ereditano',
+              '// la superficie perché l\u2019auth è infrastruttura di',
+              '// piattaforma, non una libreria da imbullonare.',
+            ],
+            caption: 'Il codice più forte è quello che non scrivi mai.',
+          },
+        },
+        {
+          title: 'Step-up MFA sulle azioni distruttive — prova fresca prima del punto di non ritorno',
+          body: 'Un token di sessione prova chi ha fatto login un\u2019ora fa. Non prova chi è alla tastiera <em>adesso</em>. Le route distruttive — cancellare un\u2019organizzazione, fare purge dei role mapping, bulk-delete di configurazioni — sono protette da un middleware che esige un <strong>action authorization token monouso</strong>, emesso tramite una verifica OTP fresca pochi secondi prima della chiamata. Nessun token, HTTP 403. Il frontend intercetta il 403 e solleva il dialog di challenge da solo — l\u2019operazione riprende in modo trasparente quando la prova arriva.',
+          image: {
+            src: '/dev-proof/09-mfa-challenge-login.png',
+            alt: 'Il dialog di challenge OTP reale, catturato al login',
+            caption: 'La challenge OTP reale, catturata live al login — la stessa challenge che il dialog di step-up solleva in-app prima che un\u2019azione distruttiva sia eseguita.',
+          },
+          reverse: true,
+          code: {
+            windowTitle: 'be-v3 · organizations.router.ts — il gate, verbatim',
+            lines: [
+              'delete: [',
+              '  requireMfaStepUp("delete", "organization"),',
+              '],',
+              '',
+              '// token assente / scaduto / già usato →',
+              '// 403 mfa_step_up_required — monouso,',
+              '// consumato al successo. Anche il replay è un 403.',
+            ],
+            caption: 'Wiring reale, verificabile: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — stesso gate su config_entries delete/bulk-delete e role-mappings purge.',
+          },
+        },
+        {
+          title: 'La admin UI derivata — con l\u2019audit trail visibile nel frame',
+          body: 'Questa è la superficie configurations che nessuno sviluppatore ha scritto. Guarda cosa prova il frame: ogni riga porta il suo <strong>badge di versione</strong> — il contratto di optimistic locking reso visibile — e una <strong>riga di attribuzione congelata</strong>: chi ha cambiato cosa, quando, attribuito persino ad attori di sistema e migrazioni. La UI è derivata; l\u2019accountability è strutturale.',
+          image: {
+            src: '/dev-proof/03-configurations-list.png',
+            alt: 'La pagina configurations reale nella shell Primebrick — badge di versione e righe di attribuzione visibili su ogni riga',
+            caption: 'Catturato dal prodotto live. I badge v1/v3 sono la versione di optimistic locking; "Last updated … by" è l\u2019attribuzione congelata — entrambi visibili, nessuno scritto a mano.',
+          },
+        },
+        {
+          title: 'License compliance continua — non un foglio di calcolo prima dell\u2019audit',
+          body: 'Ogni servizio auto-dichiara la propria postura di licenza al boot: licenza propria, conteggio dipendenze, obblighi, violazioni. Il versions panel rende il verdetto per modulo — compliant, compliant-with-obligations, o onestamente vuoto quando un servizio non pubblica nulla. L\u2019igiene della supply-chain diventa una proprietà runtime ispezionabile, non un progetto archeologico trimestrale.',
+          image: {
+            src: '/dev-proof/licensing-panel.png',
+            alt: 'Il versions panel con lo stato di license compliance per modulo',
+            caption: 'Catturato dal prodotto live — il modulo AI "Compliant with obligations", emailsender "Compliant", i moduli senza dichiarazione mostrati onestamente come "No licensing data".',
+          },
+          reverse: true,
+        },
+        {
+          title: 'Operazioni che si proteggono da sole',
+          body: 'La piattaforma assume che le cose si rompano e progetta il contenimento dentro. Tre meccanismi, ciascuno verificabile in source: i trigger che falliscono cronicamente vengono sospesi dal sistema stesso con causa classificata; i secret service-to-service ruotano su un timer che nessuno deve ricordare; un servizio il cui schema è incompleto fa boot in modo degraded — il traffico di dominio risponde 503 mentre le route admin restano aperte per la remediation.',
+          code: {
+            windowTitle: 'tre meccanismi auto-protettivi, verbatim dalla dev-guide',
+            lines: [
+              '# job failure budget — us-v3/docs/dev-guide/job-failure-budget.mdx',
+              '5 fallimenti terminali consecutivi → trigger sospeso da',
+              'system:failure-budget · classi: transient | job_fault |',
+              'platform_crypto | identity_config — gli utenti non possono forgiarlo.',
+              '',
+              '# rotating secrets — be-v3/docs/dev-guide/secrets-engine.mdx',
+              'slot { current, previous } · rotazione ogni 60 min ·',
+              'grace window 5 min · un secret leaked muore entro l\u2019ora.',
+              '',
+              '# degraded boot — sdk/docs/dev-guide/migration-degraded-drill.mdx',
+              'patch non firmata o parcheggiata in review → boot DEGRADED,',
+              'dominio 503, admin approve aperta · auto-recovery ~30 s.',
+            ],
+            caption: 'Ogni riga è un meccanismo documentato e testato — i path della doc sono le ricevute.',
+          },
+        },
+        {
+          title: 'Collaborazione senza l\u2019incubo del merge',
+          body: 'La presence è field-level: vedi chi sta editando quale campo, con la bozza che sta digitando, per tab del browser — non per account. I salvataggi pubblicano entity-changed via SSE in millisecondi; gli edit non sovrapposti fanno merge campo per campo usando il delta audit, e quando due persone editano lo stesso campo, l\u2019optimistic locking decide con un 409 stabile — la conflict UI è la superficie di risoluzione, non una riga corrotta.',
+          reverse: true,
+          code: {
+            windowTitle: 'il contratto di concorrenza — optimistic-lock dal-pg',
+            lines: [
+              '-- ogni scrittura porta la sua versione, verificata atomicamente:',
+              'UPDATE customers SET …, version = version + 1',
+              'WHERE uuid = $1 AND version = 3;',
+              '-- zero righe → 409 ERR01 — codice stabile che la FE usa',
+              '-- per aprire la superficie di risoluzione conflitti.',
+              '',
+              '# chiavi presence: user_uuid:session_id — una entry per tab,',
+              '# così vedi te stesso editare in due tab. Niente WebSocket:',
+              '# l\u2019intero trasporto è plain HTTP + SSE.',
+            ],
+            caption: 'Verificato: dal-v3/docs/dev-guide/optimistic-lock.mdx, be-v3/docs/dev-guide/collaboration.mdx, sdk/docs/dev-guide/presence.mdx.',
+          },
+        },
+      ],
+    },
     dayInLife: {
       title: 'Una giornata tipo',
       steps: [
         { time: '09:00', title: 'Scrivi l\u2019entità', body: 'Un file: colonne, vincoli, comportamenti nella firma. Fatto.' },
-        { time: '09:15', title: 'Punta il tuo agent su di essa', body: 'I tool MCP la conoscono già — la discovery delle entità la raccoglie al boot.' },
+        { time: '09:15', title: 'Riavvia', body: 'CRUD API, spec OpenAPI e admin UI esistono già. Non le hai mai scritte.' },
         { time: '10:00', title: 'Scrivi la logica che solo tu puoi scrivere', body: 'La validazione custom, l\u2019azione di business, la migration patch — firmata e applicata.' },
         { time: '11:30', title: 'Testa su Postgres reale', body: 'I test del data layer girano su un database vivo, non su mock. Push prima di pranzo.' },
       ],
@@ -215,39 +615,39 @@ const COPY = {
       beforeLabel: 'Prima (fai-da-te)',
       withPrimebrickLabel: 'Con Primebrick',
       rows: [
-        { before: 'Dare all\u2019agent un manuale REST sperando indovini', withPrimebrick: 'Tool MCP che descrivono sé stessi, su OAuth 2.1' },
-        { before: 'Condividere credenziali umane col tuo agent', withPrimebrick: 'Client dedicato per l\u2019agent, permessi per ruolo, audit completo' },
         { before: 'Scrivere endpoint CRUD, admin UI e OpenAPI a mano', withPrimebrick: 'Derivano a runtime da una classe entity' },
-        { before: 'Audit trail aggiunto dopo, se avanza tempo', withPrimebrick: 'Auditable nella firma della classe — insert-only per costruzione' },
+        { before: 'Cablare l\u2019invalidazione cache a mano sperando sia giusta', withPrimebrick: '@Cached(300_000) — invalidazione gestita dal framework' },
+        { before: 'Dare al tuo agent un manuale REST e credenziali condivise', withPrimebrick: 'Tool MCP su OAuth 2.1 — identità propria, scoped, auditato' },
+        { before: 'Costruire un event bus e cablare listener in ogni servizio', withPrimebrick: 'Le scritture emettono per costruzione — le reazioni sono righe' },
       ],
     },
     capabilities: [
-      'Server MCP · OAuth 2.1',
-      'Tool query / aggregazioni',
-      'Operazioni bulk',
-      'Tool service registry',
       '@Entity / @Column / @Key',
       'Mixin Auditable / Deletable',
       '@Cached(300_000)',
+      'makeServiceRoutes',
       'OpenAPI auto-gen',
+      'Server MCP · OAuth 2.1',
+      'Entity events · JetStream',
       'Passkey / MFA',
       'Permessi a grammatica chiusa',
+      'pgvector',
       'Licenza MIT',
       'Docker',
     ],
     faqTitle: 'FAQ Developer',
     faq: [
       {
-        q: 'Cosa può fare davvero un agent?',
-        a: 'Scoprire le entità disponibili per modulo, interrogarle con filtri, ordinamenti e aggregazioni, eseguire operazioni bulk e ispezionare il service registry — ciascuna come tool MCP governed con il proprio permesso. Il vocabolario è la superficie operativa reale della piattaforma, non un\u2019API parallela costruita per vetrina.',
+        q: 'Davvero non c\u2019è generazione di codice?',
+        a: 'Davvero nessuna — ed è il punto. Il codice generato è una fotografia che va in drift dallo schema appena lo modifichi. Il comportamento derivato non può andare in drift, perché è computato dai metadati vivi a ogni boot. Il file che scrivi è l\u2019unica copia della verità.',
       },
       {
-        q: 'Perché non è un buco di sicurezza?',
-        a: 'Gli agent si autenticano su OAuth 2.1 come client propri, i permessi arrivano dalla stessa grammatica chiusa che governa gli utenti umani, e ogni mutazione finisce nell\u2019audit trail insert-only. Un agent può fare meno di un umano distratto, non di più.',
+        q: 'Come funziona l\u2019assistente in-prodotto?',
+        a: 'Risponde con citazioni dalla tua stessa documentazione — similarity search sul corpus docs in pgvector — e agisce attraverso gli stessi tool MCP che userebbe un agent esterno, con ogni mutazione dietro una conferma esplicita. Una sola superficie di integrazione, dentro e fuori.',
       },
       {
-        q: 'Perché gli agent possono operare la piattaforma?',
-        a: 'Perché niente nel sistema è implicito. Entità, colonne, permessi e azioni sono metadati dichiarati — il runtime li legge, la UI li legge, e così può farlo un agent. Non c\u2019è conoscenza tribale da reverse-engineerare.',
+        q: 'Posso usare il mio identity provider?',
+        a: 'Sì. L\u2019autenticazione è OIDC standard con issuer configurabile, e passkey/MFA sono integrate. I permessi sono valutati dalla piattaforma indipendentemente da dove arrivano i ruoli.',
       },
       {
         q: 'Quali database sono supportati?',
@@ -259,8 +659,8 @@ const COPY = {
       },
     ],
     bottomCta: {
-      title: 'Pronto a dare al tuo agent una piattaforma vera?',
-      body: 'Leggi la docs o contattaci — ti mostriamo la superficie MCP dal vivo.',
+      title: 'Pronto a scrivere la classe?',
+      body: 'Leggi la docs o contattaci — percorriamo insieme la tua prima entità.',
     },
   },
 };
