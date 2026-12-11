@@ -1,0 +1,105 @@
+/**
+ * WAVE 2 developer — END-USER contract for the three preview variants.
+ * User mandate 2026-12-11: "fammi diverse prove su pagine separate e ti dico"
+ * — three truth-consolidated rewrites of the developer persona page, each on
+ * its own preview route, so the user picks the narrative spine by looking at
+ * real rendered pages. The audit (plan: feature-website-content-review.md,
+ * census WAVE 2 developer) condemned the current page's central mechanism as
+ * fabricated: `generate-crud` does not exist, `@RBAC` does not exist,
+ * multi-tenancy does not exist, the agentic-GUI-codegen story does not exist,
+ * and the hero code sample itself shows a fabricated API (@Field, @RBAC,
+ * object-arg @Cached). Every variant must carry ZERO of those markers and
+ * show the REAL API and the REAL workflow. Requires dev server on :4321.
+ */
+import { test, expect } from '@playwright/test';
+
+const BASE = process.env.BASE_URL ?? 'http://localhost:4321';
+const LOCALES = ['en', 'it'] as const;
+const VARIANTS = ['dev-a', 'dev-b', 'dev-c'] as const;
+
+/** Fabrication stems — language-crossing. If any of these renders on ANY
+ *  variant page, an invented mechanism is still being sold. */
+const FABRICATION_PATTERNS: Array<{ re: RegExp; label: string }> = [
+  { re: /generate-crud/i, label: 'generate-crud CLI (does not exist)' },
+  { re: /@RBAC/i, label: '@RBAC decorator (does not exist in the codebase)' },
+  { re: /@Field\(/i, label: '@Field decorator (fabricated API — real is @Column)' },
+  { re: /multi-tenancy|multitenancy|multi-tenant/i, label: 'multi-tenancy (documented as future-proofing only)' },
+  { re: /tamper-evident|tamper evident/i, label: 'tamper-evident audit (overclaim — immutable by construction, not cryptographic)' },
+  { re: /protected regions/i, label: 'protected regions in regeneration (no generator exists)' },
+  { re: /14 files|14 file/i, label: '"14 files created" (fabricated specificity)' },
+  { re: /12 scaffolded/i, label: '"12 scaffolded tests" (fabricated specificity)' },
+  { re: /alibaba/i, label: 'Alibaba Cloud ACK (no docs evidence)' },
+  // ECS/EKS are uppercase acronyms — case-sensitive word-boundary matching, or
+  // "weeks" false-positives on /eks/i (probe lesson 2026-12-11).
+  { re: /\bECS\b|\bEKS\b|\bCloud Run\b|\bContainer Apps\b/, label: 'cloud deploy target list (no docs evidence)' },
+];
+
+test('ALL variants × locales render 200 with ZERO fabricated mechanisms', async ({ page }) => {
+  for (const variant of VARIANTS) {
+    for (const lang of LOCALES) {
+      const res = await page.goto(`${BASE}/${lang}/preview/${variant}/`, { waitUntil: 'networkidle' });
+      expect(res?.status(), `${variant} ${lang} route must render`).toBe(200);
+      const body = await page.locator('body').innerText();
+      for (const { re, label } of FABRICATION_PATTERNS) {
+        expect(re.test(body), `fabrication on /${lang}/preview/${variant}/: ${label}`).toBe(false);
+      }
+    }
+  }
+});
+
+test('ALL variants show the REAL entity API — never the fabricated one', async ({ page }) => {
+  for (const variant of VARIANTS) {
+    await page.goto(`${BASE}/en/preview/${variant}/`, { waitUntil: 'networkidle' });
+    const html = await page.locator('body').innerHTML();
+    // the real decorator vocabulary (verified: emailsender/email_template_entity.ts)
+    expect(html).toContain('@Column');
+    expect(html).toContain('EntityBase');
+    expect(html).toContain('@Entity');
+  }
+});
+
+test('variant A spine — zero-generation: write one class, everything derives at runtime', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText('Write one class');
+  await expect(body).toContainText('Nothing to generate');
+  // behaviors compose in the class signature — the real mixin story
+  await expect(body).toContainText('Deletable(Auditable(EntityBase))');
+});
+
+test('variant B spine — AI agents are first-class clients via MCP OAuth 2.1', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-b/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText('first-class');
+  await expect(body).toContainText('OAuth 2.1');
+  await expect(body).toContainText('MCP');
+});
+
+test('variant C spine — surgical control: original tagline survives, fabrications swapped', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText('Ship code, not ceremony');
+  // the truthful zero-generation reality must be present even in the control
+  await expect(body).toContainText('derive');
+});
+
+test('ALL variants tell the REAL developer workflow — no generation step anywhere', async ({ page }) => {
+  for (const variant of VARIANTS) {
+    await page.goto(`${BASE}/en/preview/${variant}/`, { waitUntil: 'networkidle' });
+    const body = await page.locator('body').innerText();
+    // the honest core: you write one entity class and the rest derives
+    expect(body).toMatch(/deriv/i);
+    // the real cache story appears somewhere (TTL in milliseconds, honest semantics)
+    expect(body).toMatch(/@Cached\(300_000\)/);
+  }
+});
+
+test('ALL variants carry the invented-quote-free contract — no persona testimonial fabrication', async ({ page }) => {
+  for (const variant of VARIANTS) {
+    await page.goto(`${BASE}/en/preview/${variant}/`, { waitUntil: 'networkidle' });
+    const body = await page.locator('body').innerText();
+    // the variants demonstrate the page WITHOUT the invented quote —
+    // the transversal decision is still open, so no new invented attribution may appear
+    expect(body).not.toMatch(/Senior developer, SaaS startup/);
+  }
+});

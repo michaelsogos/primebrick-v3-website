@@ -1,0 +1,271 @@
+---
+/**
+ * PREVIEW dev-a — spine "zero-generation": write ONE entity class, everything
+ * else derives at runtime. Truth-consolidated rewrite of the developer persona
+ * (audit: ai-plans/feature-website-content-review.md, census WAVE 2 developer).
+ * User picks the winning spine visually — then ×6 canonical rewrite follows.
+ */
+import { LANGUAGES, type LangCode } from '../../../i18n/translations';
+import DevVariantShell from '../../../components/preview/dev-variant-shell.astro';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return LANGUAGES.filter((l) => l.code === 'en' || l.code === 'it').map((lang) => ({
+    params: { lang: lang.code === 'en' ? 'en' : lang.code },
+  }));
+}
+
+const { lang } = Astro.params;
+const langCode = (lang ?? 'en') as LangCode;
+
+const ICONS = {
+  bolt: '<path d="M13 10V3L4 14h7v7l9-11h-7z"/>',
+  layers: '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  check: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  doc: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/>',
+  cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>',
+  code: '<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
+};
+
+const COPY = {
+  en: {
+    metaTitle: 'PrimeBrick — Developer (preview A)',
+    metaDescription: 'Write one class. Everything else derives — CRUD API, OpenAPI, admin UI, audit. No generation step, nothing to regenerate.',
+    personaBadge: 'Preview A / zero-generation',
+    heroTagline: 'Write one class. Everything else derives.',
+    heroIntro:
+      'No scaffolding command, no generated code, nothing to regenerate. You declare an entity once — the CRUD API, the OpenAPI spec, the admin UI and the audit trail derive from it at runtime. Your job is the business logic only your product needs.',
+    codeSample: {
+      windowTitle: 'customer.entity.ts — the whole story',
+      comment1: '// No generation step. Restart the service — the CRUD API, the OpenAPI spec,',
+      comment2: '// the admin UI and the audit trail now exist. You never wrote them.',
+    },
+    changes: [
+      {
+        title: 'Nothing to generate, nothing to regenerate',
+        icon: ICONS.bolt,
+        body: 'There is no scaffolding command because there is nothing to scaffold. Declare the entity once; the CRUD endpoints, the OpenAPI spec, the admin UI and the audit trail derive from its metadata at runtime. No drift between schema and code, no stale generated files, no "remember to re-run the generator" — because there isn\u2019t one.',
+      },
+      {
+        title: 'Behaviors compose in the class signature',
+        icon: ICONS.layers,
+        body: 'Audit and soft-delete are mixins you read in one line: <code class="rounded bg-slate-800 px-1 text-sky-300">Deletable(Auditable(EntityBase))</code>. A newcomer opens one file and understands what the entity does — no archaeology through middleware chains, no "ask Bob, he wrote that in 2019."',
+      },
+      {
+        title: 'Caching that tells you the truth',
+        icon: ICONS.clock,
+        body: '<code class="rounded bg-slate-800 px-1 text-sky-300">@Cached(300_000)</code> — the TTL is milliseconds, explicit, and omitting it means "immutable data only". Invalidation is framework-managed on writes; if Redis is down the repository answers directly, best-effort by design. Documented behavior, not a hidden fallback.',
+      },
+      {
+        title: 'Type-safe end to end',
+        icon: ICONS.check,
+        body: 'Column types are declared, lint-enforced, and carried to the wire as snake_case end to end — no DTO renames, no runtime surprises. Change a column type and the compiler finds every consumer, before your users do.',
+      },
+      {
+        title: 'OpenAPI that cannot drift',
+        icon: ICONS.doc,
+        body: 'One declaration — <code class="rounded bg-slate-800 px-1 text-sky-300">makeServiceRoutes</code> — produces both the routers and <code class="rounded bg-slate-800 px-1 text-sky-300">/api/v1/openapi.json</code>. The spec is a projection of the routes, not a file you maintain. It cannot lie about what the API does.',
+      },
+      {
+        title: 'Auth, permissions and audit are built in',
+        icon: ICONS.shield,
+        body: 'Passkeys, MFA and OIDC ship with the platform. Permissions are a closed grammar enforced at the entity layer — API and UI alike. The audit trail is insert-only by construction: no code path in the entity layer can rewrite history, and the database itself enforces retention.',
+      },
+      {
+        title: 'AI agents are first-class clients',
+        icon: ICONS.cpu,
+        body: 'The MCP server exposes entity queries, aggregates, bulk operations and the service registry as governed tools over OAuth 2.1. Your agent operates the platform through the same permission system as your users — no scraping, no reverse-engineering the admin UI.',
+      },
+      {
+        title: 'Open source, inspectable, forkable',
+        icon: ICONS.code,
+        body: 'MIT-licensed and public. Every claim on this page maps to source you can read — the entities, the decorators, the cache wrapper, the compliance scanner with file-and-line evidence. No black box, no "trust us, it works."',
+      },
+    ],
+    dayInLife: {
+      title: 'A day in the life',
+      steps: [
+        { time: '09:00', title: 'Write the entity', body: 'One file: columns, constraints, behaviors in the signature. Done.' },
+        { time: '09:15', title: 'Restart', body: 'CRUD API, OpenAPI spec and admin UI already exist. You never wrote them.' },
+        { time: '10:00', title: 'Write the logic only you can write', body: 'The custom validation, the business action, the migration patch — signed and applied.' },
+        { time: '11:30', title: 'Test against real Postgres', body: 'The data layer tests run on a live database, not mocks. Push before lunch.' },
+      ],
+    },
+    comparison: {
+      title: 'Before vs. with Primebrick',
+      beforeLabel: 'Before (DIY)',
+      withPrimebrickLabel: 'With Primebrick',
+      rows: [
+        { before: 'Write CRUD endpoints, admin UI and OpenAPI by hand', withPrimebrick: 'They derive at runtime from one entity class' },
+        { before: 'Wire cache invalidation by hand and hope it is correct', withPrimebrick: '@Cached(300_000) — invalidation managed by the framework' },
+        { before: 'Hand-roll auth middleware and permission checks', withPrimebrick: 'Closed-grammar permissions enforced at the entity layer' },
+        { before: 'Audit trail bolted on as an afterthought', withPrimebrick: 'Auditable in the class signature — insert-only by construction' },
+      ],
+    },
+    capabilities: [
+      '@Entity / @Column / @Key',
+      'Auditable / Deletable mixins',
+      '@Cached',
+      'makeServiceRoutes',
+      'OpenAPI auto-gen',
+      'MCP server · OAuth 2.1',
+      'Passkeys / MFA',
+      'Closed-grammar permissions',
+      'pgvector',
+      'Full-text search',
+      'MIT license',
+      'Docker',
+    ],
+    faqTitle: 'Developer FAQ',
+    faq: [
+      {
+        q: 'Is there really no code generation?',
+        a: 'Really none — and that is the point. Generated code is a snapshot that drifts from the schema the moment you edit it. Derived behavior cannot drift, because it is computed from the live metadata on every boot. The file you write is the only copy of the truth.',
+      },
+      {
+        q: 'Can I use my own identity provider?',
+        a: 'Yes. Authentication is standard OIDC with a configurable issuer, and passkeys/MFA are built in. Permissions are evaluated by the platform regardless of where the roles come from.',
+      },
+      {
+        q: 'What databases are supported?',
+        a: 'PostgreSQL is the primary target, with pgvector for AI workloads. The data layer is abstracted — but Postgres is what gives you the full feature set, including JSONB and full-text search.',
+      },
+      {
+        q: 'How do AI agents integrate?',
+        a: 'Through the MCP server: OAuth 2.1 authentication, governed tools for entity queries, aggregates, bulk operations and the service registry. Agents authenticate as first-class clients and stay inside the same permission system as human users.',
+      },
+      {
+        q: 'Can I read or fork the framework?',
+        a: 'Yes — MIT-licensed and public. Every behavior described here is implemented in repositories you can read, and the compliance scanner links its evidence to file and line.',
+      },
+    ],
+    bottomCta: {
+      title: 'Ready to write the class?',
+      body: 'Read the docs or get in touch — we will walk your first entity with you.',
+    },
+  },
+  it: {
+    metaTitle: 'PrimeBrick — Developer (anteprima A)',
+    metaDescription: 'Scrivi una classe. Tutto il resto deriva — CRUD API, OpenAPI, admin UI, audit. Nessuna generazione, niente da rigenerare.',
+    personaBadge: 'Anteprima A / zero-generation',
+    heroTagline: 'Scrivi una classe. Tutto il resto deriva.',
+    heroIntro:
+      'Nessun comando di scaffolding, nessun codice generato, niente da rigenerare. Dichiari un\u2019entità una volta — CRUD API, specifica OpenAPI, admin UI e audit trail derivano da essa a runtime. Il tuo lavoro è la business logic che solo il tuo prodotto richiede.',
+    codeSample: {
+      windowTitle: 'customer.entity.ts — tutta la storia',
+      comment1: '// Nessun passo di generazione. Riavvia il servizio — la CRUD API, la specifica OpenAPI,',
+      comment2: '// la admin UI e l\u2019audit trail ora esistono. Non li hai mai scritti.',
+    },
+    changes: [
+      {
+        title: 'Niente da generare, niente da rigenerare',
+        icon: ICONS.bolt,
+        body: 'Non esiste un comando di scaffolding perché non c\u2019è niente da scaffoldare. Dichiari l\u2019entità una volta; gli endpoint CRUD, la specifica OpenAPI, la admin UI e l\u2019audit trail derivano dai suoi metadati a runtime. Niente drift tra schema e codice, niente file generati che invecchiano, niente "ricordati di rilanciare il generatore" — perché non esiste.',
+      },
+      {
+        title: 'I comportamenti compongono nella firma della classe',
+        icon: ICONS.layers,
+        body: 'Audit e soft-delete sono mixin che leggi in una riga: <code class="rounded bg-slate-800 px-1 text-sky-300">Deletable(Auditable(EntityBase))</code>. Chi è nuovo apre un file e capisce cosa fa l\u2019entità — niente archeologia tra catene di middleware.',
+      },
+      {
+        title: 'Una cache che dice la verità',
+        icon: ICONS.clock,
+        body: '<code class="rounded bg-slate-800 px-1 text-sky-300">@Cached(300_000)</code> — il TTL è in millisecondi, esplicito, e ometterlo significa "solo dati immutabili". L\u2019invalidazione è gestita dal framework sulle scritture; se Redis è giù il repository risponde direttamente, best-effort per design. Comportamento documentato, non un fallback nascosto.',
+      },
+      {
+        title: 'Type-safe in tutto lo stack',
+        icon: ICONS.check,
+        body: 'I tipi delle colonne sono dichiarati, enforced dal lint e portati sul wire come snake_case end-to-end — niente rinomine DTO, niente sorprese a runtime. Cambi il tipo di una colonna e il compilatore trova ogni consumatore, prima dei tuoi utenti.',
+      },
+      {
+        title: 'OpenAPI che non può andare in drift',
+        icon: ICONS.doc,
+        body: 'Una dichiarazione — <code class="rounded bg-slate-800 px-1 text-sky-300">makeServiceRoutes</code> — produce sia i router che <code class="rounded bg-slate-800 px-1 text-sky-300">/api/v1/openapi.json</code>. La spec è una proiezione delle route, non un file che mantieni. Non può mentire su cosa fa l\u2019API.',
+      },
+      {
+        title: 'Auth, permessi e audit integrati',
+        icon: ICONS.shield,
+        body: 'Passkey, MFA e OIDC arrivano con la piattaforma. I permessi sono una grammatica chiusa enforced a livello entity — API e UI allo stesso modo. L\u2019audit trail è insert-only per costruzione: nessun code path nel layer entity può riscrivere la storia, e la retention la enforce il database stesso.',
+      },
+      {
+        title: 'Gli agent AI sono client di prima classe',
+        icon: ICONS.cpu,
+        body: 'Il server MCP espone query sulle entità, aggregazioni, operazioni bulk e il service registry come tool governed su OAuth 2.1. Il tuo agent opera la piattaforma dentro lo stesso sistema di permessi degli utenti — niente scraping, niente reverse-engineering della UI.',
+      },
+      {
+        title: 'Open source, ispezionabile, forkabile',
+        icon: ICONS.code,
+        body: 'Licenza MIT e repository pubblici. Ogni claim di questa pagina mappa a sorgente che puoi leggere — le entità, i decorator, il wrapper cache, lo scanner di compliance con evidenza file-e-riga. Niente scatole nere.',
+      },
+    ],
+    dayInLife: {
+      title: 'Una giornata tipo',
+      steps: [
+        { time: '09:00', title: 'Scrivi l\u2019entità', body: 'Un file: colonne, vincoli, comportamenti nella firma. Fatto.' },
+        { time: '09:15', title: 'Riavvia', body: 'CRUD API, spec OpenAPI e admin UI esistono già. Non le hai mai scritte.' },
+        { time: '10:00', title: 'Scrivi la logica che solo tu puoi scrivere', body: 'La validazione custom, l\u2019azione di business, la migration patch — firmata e applicata.' },
+        { time: '11:30', title: 'Testa su Postgres reale', body: 'I test del data layer girano su un database vivo, non su mock. Push prima di pranzo.' },
+      ],
+    },
+    comparison: {
+      title: 'Prima vs. con Primebrick',
+      beforeLabel: 'Prima (fai-da-te)',
+      withPrimebrickLabel: 'Con Primebrick',
+      rows: [
+        { before: 'Scrivere endpoint CRUD, admin UI e OpenAPI a mano', withPrimebrick: 'Derivano a runtime da una classe entity' },
+        { before: 'Cablare l\u2019invalidazione cache a mano sperando sia giusta', withPrimebrick: '@Cached(300_000) — invalidazione gestita dal framework' },
+        { before: 'Scrivere middleware auth e controlli permessi a mano', withPrimebrick: 'Permessi a grammatica chiusa enforced a livello entity' },
+        { before: 'Audit trail aggiunto dopo, se avanza tempo', withPrimebrick: 'Auditable nella firma della classe — insert-only per costruzione' },
+      ],
+    },
+    capabilities: [
+      '@Entity / @Column / @Key',
+      'Mixin Auditable / Deletable',
+      '@Cached',
+      'makeServiceRoutes',
+      'OpenAPI auto-gen',
+      'Server MCP · OAuth 2.1',
+      'Passkey / MFA',
+      'Permessi a grammatica chiusa',
+      'pgvector',
+      'Ricerca full-text',
+      'Licenza MIT',
+      'Docker',
+    ],
+    faqTitle: 'FAQ Developer',
+    faq: [
+      {
+        q: 'Davvero non c\u2019è generazione di codice?',
+        a: 'Davvero nessuna — ed è il punto. Il codice generato è una fotografia che va in drift dallo schema appena lo modifichi. Il comportamento derivato non può andare in drift, perché è computato dai metadati vivi a ogni boot. Il file che scrivi è l\u2019unica copia della verità.',
+      },
+      {
+        q: 'Posso usare il mio identity provider?',
+        a: 'Sì. L\u2019autenticazione è OIDC standard con issuer configurabile, e passkey/MFA sono integrate. I permessi sono valutati dalla piattaforma indipendentemente da dove arrivano i ruoli.',
+      },
+      {
+        q: 'Quali database sono supportati?',
+        a: 'PostgreSQL è il target primario, con pgvector per i workload AI. Il data layer è astratto — ma Postgres è quello che ti dà il feature set completo, inclusi JSONB e ricerca full-text.',
+      },
+      {
+        q: 'Come si integrano gli agent AI?',
+        a: 'Tramite il server MCP: autenticazione OAuth 2.1, tool governed per query sulle entità, aggregazioni, operazioni bulk e service registry. Gli agent si autenticano come client di prima classe e restano dentro lo stesso sistema di permessi degli utenti umani.',
+      },
+      {
+        q: 'Posso leggere o forkare il framework?',
+        a: 'Sì — licenza MIT e repository pubblici. Ogni comportamento descritto qui è implementato in repository che puoi leggere, e lo scanner di compliance collega la sua evidenza a file e riga.',
+      },
+    ],
+    bottomCta: {
+      title: 'Pronto a scrivere la classe?',
+      body: 'Leggi la docs o contattaci — percorriamo insieme la tua prima entità.',
+    },
+  },
+};
+
+const copy = COPY[langCode === 'it' ? 'it' : 'en'];
+---
+
+<DevVariantShell lang={langCode} copy={copy} />

@@ -1,0 +1,271 @@
+---
+/**
+ * PREVIEW dev-b — spine "agents first-class": the MCP server over OAuth 2.1
+ * leads — AI agents operate the running platform as governed clients, and the
+ * metadata-driven runtime is the enabler underneath. Truth-consolidated
+ * rewrite of the developer persona (census: ai-plans/feature-website-content-review.md).
+ */
+import { LANGUAGES, type LangCode } from '../../../i18n/translations';
+import DevVariantShell from '../../../components/preview/dev-variant-shell.astro';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return LANGUAGES.filter((l) => l.code === 'en' || l.code === 'it').map((lang) => ({
+    params: { lang: lang.code === 'en' ? 'en' : lang.code },
+  }));
+}
+
+const { lang } = Astro.params;
+const langCode = (lang ?? 'en') as LangCode;
+
+const ICONS = {
+  cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>',
+  doc: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/>',
+  bolt: '<path d="M13 10V3L4 14h7v7l9-11h-7z"/>',
+  chat: '<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',
+  check: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  code: '<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
+};
+
+const COPY = {
+  en: {
+    metaTitle: 'PrimeBrick — Developer (preview B)',
+    metaDescription: 'The platform your AI agent can actually operate — MCP server over OAuth 2.1, governed tools, same permissions as your users.',
+    personaBadge: 'Preview B / agents first-class',
+    heroTagline: 'The platform your AI agent can actually operate.',
+    heroIntro:
+      'Most platforms hand an agent nothing but a REST manual. Primebrick exposes the running system itself: an MCP server over OAuth 2.1 with governed tools for entity queries, aggregates, bulk operations and the service registry — inside the same permission system as your human users. And because everything derives from declared metadata, the machine-readable contract is the product.',
+    codeSample: {
+      windowTitle: 'why agents can operate it — everything is declared',
+      comment1: '// Everything derives from declared metadata — which is exactly why an agent',
+      comment2: '// can operate the platform: it reads the same contract the runtime uses.',
+    },
+    changes: [
+      {
+        title: 'AI agents are first-class clients',
+        icon: ICONS.cpu,
+        body: 'The MCP server exposes entity queries, aggregates, bulk operations and the service registry as governed tools over OAuth 2.1. Your agent authenticates, receives exactly the permissions its role allows, and operates the platform — no brittle UI automation, no scraping, no shared human credentials.',
+      },
+      {
+        title: 'The machine-readable contract is the product',
+        icon: ICONS.doc,
+        body: 'Columns, constraints, permissions, actions: everything is declared metadata. An agent does not need a manual — it reads the same metadata the runtime uses, through tools that describe themselves. The contract cannot drift, because there is only one copy of it.',
+      },
+      {
+        title: 'Write one class — the rest derives',
+        icon: ICONS.bolt,
+        body: 'No scaffolding command, no generated code. Declare the entity once and the CRUD endpoints, the OpenAPI spec, the admin UI and the audit trail derive at runtime. The agent sees new entities the moment you restart — because there was never anything to regenerate.',
+      },
+      {
+        title: 'The in-product assistant works the same way',
+        icon: ICONS.chat,
+        body: 'The Smart assistant your users see in the UI answers with citations from your own documentation and acts through the same MCP tools — every mutation behind an explicit confirmation. One integration surface for agents inside and outside the product.',
+      },
+      {
+        title: 'Type-safe end to end',
+        icon: ICONS.check,
+        body: 'Column types are declared, lint-enforced, and carried to the wire as snake_case end to end — no DTO renames, no runtime surprises. Change a column type and the compiler finds every consumer, before your users do.',
+      },
+      {
+        title: 'Everything an agent does is audited',
+        icon: ICONS.shield,
+        body: 'Passkeys, MFA and OIDC ship with the platform; permissions are a closed grammar enforced at the entity layer for humans and agents alike. The audit trail is insert-only by construction — what an agent did is history no code path can rewrite.',
+      },
+      {
+        title: 'OpenAPI that cannot drift',
+        icon: ICONS.doc,
+        body: 'One declaration — <code class="rounded bg-slate-800 px-1 text-sky-300">makeServiceRoutes</code> — produces both the routers and <code class="rounded bg-slate-800 px-1 text-sky-300">/api/v1/openapi.json</code>. For clients that speak REST instead of MCP, the spec is a projection of the routes, never a hand-maintained file.',
+      },
+      {
+        title: 'Open source, inspectable, forkable',
+        icon: ICONS.code,
+        body: 'MIT-licensed and public. The MCP tools, the permission grammar, the audit design — every claim on this page maps to source you can read, with compliance evidence linked to file and line.',
+      },
+    ],
+    dayInLife: {
+      title: 'A day in the life',
+      steps: [
+        { time: '09:00', title: 'Write the entity', body: 'One file: columns, constraints, behaviors in the signature. Done.' },
+        { time: '09:15', title: 'Point your agent at it', body: 'The MCP tools already know it — entity discovery picks it up at boot.' },
+        { time: '10:00', title: 'Write the logic only you can write', body: 'The custom validation, the business action, the migration patch — signed and applied.' },
+        { time: '11:30', title: 'Test against real Postgres', body: 'The data layer tests run on a live database, not mocks. Push before lunch.' },
+      ],
+    },
+    comparison: {
+      title: 'Before vs. with Primebrick',
+      beforeLabel: 'Before (DIY)',
+      withPrimebrickLabel: 'With Primebrick',
+      rows: [
+        { before: 'Give the agent a REST manual and hope it guesses right', withPrimebrick: 'MCP tools that describe themselves, over OAuth 2.1' },
+        { before: 'Share human credentials with your agent', withPrimebrick: 'Agent-specific client, role-scoped permissions, full audit' },
+        { before: 'Write CRUD endpoints, admin UI and OpenAPI by hand', withPrimebrick: 'They derive at runtime from one entity class' },
+        { before: 'Audit trail bolted on as an afterthought', withPrimebrick: 'Auditable in the class signature — insert-only by construction' },
+      ],
+    },
+    capabilities: [
+      'MCP server · OAuth 2.1',
+      'Entity query / aggregate tools',
+      'Bulk operations',
+      'Service registry tools',
+      '@Entity / @Column / @Key',
+      'Auditable / Deletable mixins',
+      '@Cached(300_000)',
+      'OpenAPI auto-gen',
+      'Passkeys / MFA',
+      'Closed-grammar permissions',
+      'MIT license',
+      'Docker',
+    ],
+    faqTitle: 'Developer FAQ',
+    faq: [
+      {
+        q: 'What can an agent actually do?',
+        a: 'Discover the entities available per module, query them with filters, sorting and aggregates, perform bulk operations, and inspect the service registry — each as a governed MCP tool with its own permission. The vocabulary is the platform\u2019s real operation surface, not a parallel API built for show.',
+      },
+      {
+        q: 'How is this not a security hole?',
+        a: 'Agents authenticate over OAuth 2.1 as their own clients, permissions come from the same closed grammar that governs human users, and every mutation lands in the insert-only audit trail. An agent can do less than a careless human, not more.',
+      },
+      {
+        q: 'Why can agents operate the platform at all?',
+        a: 'Because nothing about the system is implicit. Entities, columns, permissions and actions are declared metadata — the runtime reads it, the UI reads it, and so can an agent. There is no tribal knowledge to reverse-engineer.',
+      },
+      {
+        q: 'What databases are supported?',
+        a: 'PostgreSQL is the primary target, with pgvector for AI workloads. The data layer is abstracted — but Postgres is what gives you the full feature set, including JSONB and full-text search.',
+      },
+      {
+        q: 'Can I read or fork the framework?',
+        a: 'Yes — MIT-licensed and public. Every behavior described here is implemented in repositories you can read, and the compliance scanner links its evidence to file and line.',
+      },
+    ],
+    bottomCta: {
+      title: 'Ready to give your agent a real platform?',
+      body: 'Read the docs or get in touch — we will show you the MCP surface live.',
+    },
+  },
+  it: {
+    metaTitle: 'PrimeBrick — Developer (anteprima B)',
+    metaDescription: 'La piattaforma che il tuo agent AI può operare davvero — server MCP su OAuth 2.1, tool governed, stessi permessi degli utenti.',
+    personaBadge: 'Anteprima B / agents first-class',
+    heroTagline: 'La piattaforma che il tuo agent AI può operare davvero.',
+    heroIntro:
+      'La maggior parte delle piattaforme dà a un agent solo un manuale REST. Primebrick espone il sistema vivo: un server MCP su OAuth 2.1 con tool governed per query sulle entità, aggregazioni, operazioni bulk e service registry — dentro lo stesso sistema di permessi dei tuoi utenti umani. E siccome tutto deriva da metadati dichiarati, il contratto machine-readable è il prodotto.',
+    codeSample: {
+      windowTitle: 'perché gli agent possono operarlo — tutto è dichiarato',
+      comment1: '// Tutto deriva da metadati dichiarati — ed è esattamente per questo che un agent',
+      comment2: '// può operare la piattaforma: legge lo stesso contratto che usa il runtime.',
+    },
+    changes: [
+      {
+        title: 'Gli agent AI sono client di prima classe',
+        icon: ICONS.cpu,
+        body: 'Il server MCP espone query sulle entità, aggregazioni, operazioni bulk e il service registry come tool governed su OAuth 2.1. Il tuo agent si autentica, riceve esattamente i permessi che il suo ruolo concede, e opera la piattaforma — niente automazione fragile della UI, niente scraping, niente credenziali umane condivise.',
+      },
+      {
+        title: 'Il contratto machine-readable è il prodotto',
+        icon: ICONS.doc,
+        body: 'Colonne, vincoli, permessi, azioni: tutto è metadata dichiarato. Un agent non ha bisogno di un manuale — legge gli stessi metadati che usa il runtime, attraverso tool che descrivono sé stessi. Il contratto non può andare in drift, perché ne esiste una sola copia.',
+      },
+      {
+        title: 'Scrivi una classe — il resto deriva',
+        icon: ICONS.bolt,
+        body: 'Nessun comando di scaffolding, nessun codice generato. Dichiari l\u2019entità una volta e CRUD endpoint, specifica OpenAPI, admin UI e audit trail derivano a runtime. L\u2019agent vede le nuove entità al riavvio — perché non c\u2019è mai stato niente da rigenerare.',
+      },
+      {
+        title: 'L\u2019assistente in-prodotto funziona allo stesso modo',
+        icon: ICONS.chat,
+        body: 'Lo Smart assistant che i tuoi utenti vedono nella UI risponde con citazioni dalla tua stessa documentazione e agisce tramite gli stessi tool MCP — ogni mutazione dietro una conferma esplicita. Una sola superficie di integrazione per gli agent dentro e fuori il prodotto.',
+      },
+      {
+        title: 'Type-safe in tutto lo stack',
+        icon: ICONS.check,
+        body: 'I tipi delle colonne sono dichiarati, enforced dal lint e portati sul wire come snake_case end-to-end — niente rinomine DTO, niente sorprese a runtime. Cambi il tipo di una colonna e il compilatore trova ogni consumatore, prima dei tuoi utenti.',
+      },
+      {
+        title: 'Tutto ciò che un agent fa è auditato',
+        icon: ICONS.shield,
+        body: 'Passkey, MFA e OIDC arrivano con la piattaforma; i permessi sono una grammatica chiusa enforced a livello entity per umani e agent allo stesso modo. L\u2019audit trail è insert-only per costruzione — ciò che un agent ha fatto è storia che nessun code path può riscrivere.',
+      },
+      {
+        title: 'OpenAPI che non può andare in drift',
+        icon: ICONS.doc,
+        body: 'Una dichiarazione — <code class="rounded bg-slate-800 px-1 text-sky-300">makeServiceRoutes</code> — produce sia i router che <code class="rounded bg-slate-800 px-1 text-sky-300">/api/v1/openapi.json</code>. Per i client che parlano REST invece di MCP, la spec è una proiezione delle route, mai un file mantenuto a mano.',
+      },
+      {
+        title: 'Open source, ispezionabile, forkabile',
+        icon: ICONS.code,
+        body: 'Licenza MIT e repository pubblici. I tool MCP, la grammatica dei permessi, il design dell\u2019audit — ogni claim di questa pagina mappa a sorgente che puoi leggere, con evidenza di compliance collegata a file e riga.',
+      },
+    ],
+    dayInLife: {
+      title: 'Una giornata tipo',
+      steps: [
+        { time: '09:00', title: 'Scrivi l\u2019entità', body: 'Un file: colonne, vincoli, comportamenti nella firma. Fatto.' },
+        { time: '09:15', title: 'Punta il tuo agent su di essa', body: 'I tool MCP la conoscono già — la discovery delle entità la raccoglie al boot.' },
+        { time: '10:00', title: 'Scrivi la logica che solo tu puoi scrivere', body: 'La validazione custom, l\u2019azione di business, la migration patch — firmata e applicata.' },
+        { time: '11:30', title: 'Testa su Postgres reale', body: 'I test del data layer girano su un database vivo, non su mock. Push prima di pranzo.' },
+      ],
+    },
+    comparison: {
+      title: 'Prima vs. con Primebrick',
+      beforeLabel: 'Prima (fai-da-te)',
+      withPrimebrickLabel: 'Con Primebrick',
+      rows: [
+        { before: 'Dare all\u2019agent un manuale REST sperando indovini', withPrimebrick: 'Tool MCP che descrivono sé stessi, su OAuth 2.1' },
+        { before: 'Condividere credenziali umane col tuo agent', withPrimebrick: 'Client dedicato per l\u2019agent, permessi per ruolo, audit completo' },
+        { before: 'Scrivere endpoint CRUD, admin UI e OpenAPI a mano', withPrimebrick: 'Derivano a runtime da una classe entity' },
+        { before: 'Audit trail aggiunto dopo, se avanza tempo', withPrimebrick: 'Auditable nella firma della classe — insert-only per costruzione' },
+      ],
+    },
+    capabilities: [
+      'Server MCP · OAuth 2.1',
+      'Tool query / aggregazioni',
+      'Operazioni bulk',
+      'Tool service registry',
+      '@Entity / @Column / @Key',
+      'Mixin Auditable / Deletable',
+      '@Cached(300_000)',
+      'OpenAPI auto-gen',
+      'Passkey / MFA',
+      'Permessi a grammatica chiusa',
+      'Licenza MIT',
+      'Docker',
+    ],
+    faqTitle: 'FAQ Developer',
+    faq: [
+      {
+        q: 'Cosa può fare davvero un agent?',
+        a: 'Scoprire le entità disponibili per modulo, interrogarle con filtri, ordinamenti e aggregazioni, eseguire operazioni bulk e ispezionare il service registry — ciascuna come tool MCP governed con il proprio permesso. Il vocabolario è la superficie operativa reale della piattaforma, non un\u2019API parallela costruita per vetrina.',
+      },
+      {
+        q: 'Perché non è un buco di sicurezza?',
+        a: 'Gli agent si autenticano su OAuth 2.1 come client propri, i permessi arrivano dalla stessa grammatica chiusa che governa gli utenti umani, e ogni mutazione finisce nell\u2019audit trail insert-only. Un agent può fare meno di un umano distratto, non di più.',
+      },
+      {
+        q: 'Perché gli agent possono operare la piattaforma?',
+        a: 'Perché niente nel sistema è implicito. Entità, colonne, permessi e azioni sono metadati dichiarati — il runtime li legge, la UI li legge, e così può farlo un agent. Non c\u2019è conoscenza tribale da reverse-engineerare.',
+      },
+      {
+        q: 'Quali database sono supportati?',
+        a: 'PostgreSQL è il target primario, con pgvector per i workload AI. Il data layer è astratto — ma Postgres è quello che ti dà il feature set completo, inclusi JSONB e ricerca full-text.',
+      },
+      {
+        q: 'Posso leggere o forkare il framework?',
+        a: 'Sì — licenza MIT e repository pubblici. Ogni comportamento descritto qui è implementato in repository che puoi leggere, e lo scanner di compliance collega la sua evidenza a file e riga.',
+      },
+    ],
+    bottomCta: {
+      title: 'Pronto a dare al tuo agent una piattaforma vera?',
+      body: 'Leggi la docs o contattaci — ti mostriamo la superficie MCP dal vivo.',
+    },
+  },
+};
+
+const copy = COPY[langCode === 'it' ? 'it' : 'en'];
+---
+
+<DevVariantShell lang={langCode} copy={copy} />
