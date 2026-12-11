@@ -157,3 +157,42 @@ test('dev-a v2 — B and C content merged: assistant RAG + deploy + license surv
   await expect(body).toContainText('Docker');
   await expect(body).toContainText('per-seat');
 });
+
+/** V3 iteration (user 2026-12-11): "developers haven't SEEN anything, they
+ *  only read — you can't TELL the wow". The power must be SHOWN with real
+ *  artifacts, not narrated. The artifacts are verbatim fragments captured
+ *  from the LIVE system (openapi.json on :3001 — entity-derived routes
+ *  including /audit, MCP OAuth 2.1 endpoints with dynamic registration),
+ *  plus the schema-2 event envelope contract and hands-on live demo links. */
+test('dev-a v3 — the derived API surface is SHOWN with real captured routes, not told', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText('/api/v1/entities/user_profile/meta');
+  await expect(body).toContainText('/api/v1/entities/user_profile/{uuid}/audit');
+});
+
+test('dev-a v3 — the MCP OAuth 2.1 door is SHOWN with real captured endpoints', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText('/mcp/oauth/register');
+  await expect(body).toContainText('/mcp/oauth/token');
+});
+
+test('dev-a v3 — the event envelope contract is SHOWN as a real schema-2 shape', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText('"schema": 2');
+  await expect(body).toContainText('"action"');
+});
+
+test('dev-a v3 — hands-on live demos are offered: touch the product, not just read', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const demoLinks = page.locator('a[href*="/demo/"]');
+  expect(await demoLinks.count()).toBeGreaterThanOrEqual(2);
+});
+
+test('dev-a v3 — artifacts are honestly framed as live captures, never mockups-in-disguise', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText(/running system|captured live/i);
+});

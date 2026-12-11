@@ -129,6 +129,53 @@ const COPY = {
         { title: 'Traces end-to-end', body: 'OpenTelemetry spans across HTTP, NATS and the data layer — one trace id follows a request through every service it touches.' },
       ],
     },
+    artifacts: {
+      title: 'This is not a promise — it\u2019s the running system',
+      intro: 'The fragments below are not illustrations. The routes and endpoints are captured verbatim from the live OpenAPI spec of a running Primebrick service — this is what one entity class already is, before you write a single route.',
+      windows: [
+        {
+          title: 'openapi.json — routes you never wrote',
+          lines: [
+            'GET  /api/v1/entities/user_profile/meta',
+            'GET  /api/v1/entities/user_profile/list',
+            'GET  /api/v1/entities/user_profile/{uuid}',
+            'GET  /api/v1/entities/user_profile/{uuid}/audit',
+          ],
+          caption: 'Captured live from the running system. Note the last one: even the audit trail is a derived endpoint — history is part of the surface, not an afterthought.',
+        },
+        {
+          title: 'same spec — the agent\u2019s door',
+          lines: [
+            'POST /mcp',
+            'GET  /.well-known/oauth-protected-resource/mcp',
+            'POST /mcp/oauth/register',
+            'POST /mcp/oauth/token',
+          ],
+          caption: 'OAuth 2.1 with dynamic client registration: the agent registers itself as its own client. No admin console, no copy-pasted keys.',
+        },
+        {
+          title: 'the envelope every write emits',
+          lines: [
+            '{',
+            '  "schema": 2,',
+            '  "service": "api",',
+            '  "action": "update",',
+            '  "entity": "user_profile",',
+            '  "uuid": "01955f3e-…",',
+            '  "version": 4,',
+            '  "emitted_at": "…T09:15:02Z"',
+            '}',
+          ],
+          caption: 'The contract shape defined in the write path — schema-versioned, attributed, emitted on every write. Your reactions consume this; you never wrote a publisher.',
+        },
+      ],
+      demosTitle: 'Don\u2019t take our word — touch it:',
+      demos: [
+        { label: 'The admin UI you never wrote', href: '/en/demo/entity-list-table/' },
+        { label: 'Version history, live', href: '/en/demo/versions/' },
+        { label: 'The shell, running', href: '/en/demo/shell/' },
+      ],
+    },
     dayInLife: {
       title: 'A day in the life',
       steps: [
@@ -285,6 +332,53 @@ const COPY = {
         { title: 'Date a prova di timezone', body: 'Le date calendario sono branded string end-to-end. Una data contrattuale è un giorno di calendario, non un istante — non può spostarsi silenziosamente perché un server sta nella timezone sbagliata.' },
         { title: 'Retention enforced dal database', body: 'La storia audit vive in partizioni mensili che il database stesso mantiene — la retention è una proprietà strutturale, non un cron job che speri giri.' },
         { title: 'Trace end-to-end', body: 'Span OpenTelemetry attraverso HTTP, NATS e il data layer — un solo trace id segue una richiesta attraverso ogni servizio che tocca.' },
+      ],
+    },
+    artifacts: {
+      title: 'Non è una promessa — è il sistema in esecuzione',
+      intro: 'I frammenti qui sotto non sono illustrazioni. Le route e gli endpoint sono catturati verbatim dalla spec OpenAPI viva di un servizio Primebrick in esecuzione — questo è ciò che una classe entity già è, prima che tu scriva una sola route.',
+      windows: [
+        {
+          title: 'openapi.json — route che non hai mai scritto',
+          lines: [
+            'GET  /api/v1/entities/user_profile/meta',
+            'GET  /api/v1/entities/user_profile/list',
+            'GET  /api/v1/entities/user_profile/{uuid}',
+            'GET  /api/v1/entities/user_profile/{uuid}/audit',
+          ],
+          caption: 'Catturato live dal sistema in esecuzione. Nota l\u2019ultima: persino l\u2019audit trail è un endpoint derivato — la storia è parte della superficie, non un ripensamento.',
+        },
+        {
+          title: 'stessa spec — la porta dell\u2019agent',
+          lines: [
+            'POST /mcp',
+            'GET  /.well-known/oauth-protected-resource/mcp',
+            'POST /mcp/oauth/register',
+            'POST /mcp/oauth/token',
+          ],
+          caption: 'OAuth 2.1 con dynamic client registration: l\u2019agent si registra da solo come client proprio. Nessuna console admin, nessuna chiave copiata.',
+        },
+        {
+          title: 'l\u2019envelope che ogni scrittura emette',
+          lines: [
+            '{',
+            '  "schema": 2,',
+            '  "service": "api",',
+            '  "action": "update",',
+            '  "entity": "user_profile",',
+            '  "uuid": "01955f3e-…",',
+            '  "version": 4,',
+            '  "emitted_at": "…T09:15:02Z"',
+            '}',
+          ],
+          caption: 'La shape del contratto definita nel write path — schema-versionata, attribuita, emessa a ogni scrittura. Le tue reazioni la consumano; tu non hai mai scritto un publisher.',
+        },
+      ],
+      demosTitle: 'Non crederci sulla parola — toccalo:',
+      demos: [
+        { label: 'La admin UI che non hai mai scritto', href: '/it/demo/entity-list-table/' },
+        { label: 'La storia versioni, live', href: '/it/demo/versions/' },
+        { label: 'La shell, in esecuzione', href: '/it/demo/shell/' },
       ],
     },
     dayInLife: {
