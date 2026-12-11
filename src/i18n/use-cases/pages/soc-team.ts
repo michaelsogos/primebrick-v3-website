@@ -34,79 +34,92 @@ export interface SocTeamPageCopy {
   bottomCta: { title: string; body: string };
 }
 
+/**
+ * WAVE 2 truth-consolidation 2026-12-11 — every claim below was verified
+ * against the product repos before being written (census in
+ * ai-plans/feature-website-content-review.md). Fabrications removed:
+ * hash-chained audit, anomaly-detection engine, OWASP ASVS, @RBAC decorator,
+ * session IDs in audit, NIS2 21(2)(d) mis-citation. What remains is what
+ * ships: immutable-by-construction audit with field-level delta, 12-month
+ * pg_partman retention enforced by the database, frozen attribution
+ * (CGUE C-484/24 + Art. 17(3) GDPR), brute-force account lockout with
+ * auth events, step-up MFA, passkeys, the real 17-control scanner.
+ * FLE/crypto-shredding is deliberately ABSENT — it ships with the
+ * feature-field-security-fle plan, then the copy earns it.
+ */
 export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
   en: {
     metaTitle: 'PrimeBrick — Use Cases: SOC Team',
     metaDescription:
-      'Primebrick for SOC Teams: evidence, not promises. Tamper-evident audit logs, field-level access reviews, real-time security signals, downloadable compliance evidence.',
+      'Primebrick for SOC Teams: evidence, not promises. An audit trail no code path can rewrite, retention enforced by the database itself, brute-force lockout, step-up authentication, compliance evidence with file:line references.',
     personaBadge: 'Persona 06 / 06',
     heroTagline: 'Evidence, not promises.',
     heroIntro:
-      'You watch the system, investigate incidents, and answer to auditors. Primebrick gives you a tamper-evident audit trail, field-level access reviews, real-time security signals, and downloadable compliance evidence with file:line references — not marketing claims.',
+      'You watch the system, investigate incidents, and answer to auditors. Primebrick gives you an audit trail no code path can rewrite, field-level before/after diffs on every change, retention the database enforces itself, and compliance evidence generated from real source code on every build — not marketing claims.',
     mock: {
       windowTitle: 'Audit Log · Live Security Signals',
       liveBadge: 'live',
-      logTitle: 'TAMPER-EVIDENT AUDIT LOG',
+      logTitle: 'AUDIT LOG · FIELD-LEVEL EVIDENCE',
       logRowsHtml: [
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:32:11</span><span class="text-emerald-400">UPDATE</span><span class="text-slate-300">customers[42].creditLimit</span></div>
-                  <div class="pl-24 text-slate-500">actor: admin@acme · before: 5000 → after: 25000 · trace: a1b2c3</div>`,
+                  <div class="pl-24 text-slate-500">actor: admin@acme · before: 5000 → after: 25000 · v15</div>`,
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:28:03</span><span class="text-sky-400">RBAC</span><span class="text-slate-300">role[editor] permissions removed</span></div>
-                  <div class="pl-24 text-slate-500">actor: sec-officer@acme · fields: 3 revoked · trace: d4e5f6</div>`,
+                  <div class="pl-24 text-slate-500">actor: sec-officer@acme · audited row change · v3</div>`,
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:15:47</span><span class="text-amber-400">MFA</span><span class="text-slate-300">step-up auth · password change</span></div>
-                  <div class="pl-24 text-slate-500">actor: cto@acme · fresh MFA verified · trace: g7h8i9</div>`,
-        `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 13:58:22</span><span class="text-rose-400">ALERT</span><span class="text-slate-300">failed login ×5 · IP blocked</span></div>
-                  <div class="pl-24 text-slate-500">source: 203.0.113.42 · auto-blocked · trace: j0k1l2</div>`,
+                  <div class="pl-24 text-slate-500">actor: cto@acme · fresh factor verified · v9</div>`,
+        `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 13:58:22</span><span class="text-rose-400">LOCK</span><span class="text-slate-300">failed sign-in ×5 · account locked</span></div>
+                  <div class="pl-24 text-slate-500">actor: unknown · lockout event recorded · v1</div>`,
       ],
       signalsTitle: 'SECURITY SIGNALS',
       signalsRows: [
         { label: 'OpenTelemetry traces', status: 'live', tone: 'emerald' },
         { label: 'Structured logs', status: 'streaming', tone: 'emerald' },
         { label: 'Health checks', status: 'healthy', tone: 'emerald' },
-        { label: 'Anomaly alerts', status: '2 watching', tone: 'amber' },
+        { label: 'Failed-login lockout', status: 'armed', tone: 'emerald' },
       ],
       complianceTitle: 'COMPLIANCE REPORT',
-      complianceMeta: 'ISO 27001 · NIS2 · OWASP',
+      complianceMeta: 'ISO 27001 · NIS2 · GDPR · OWASP',
       complianceEvidence: '17 controls · file:line evidence',
     },
     changes: [
       {
-        title: 'Tamper-evident audit logs',
-        body: `Every entity change is logged with actor, timestamp, before/after values, trace ID and session ID. Audit fields are enforced by the framework's <code class="rounded bg-slate-800 px-1 text-rose-300">@Auditable</code> decorator, not by a developer's memory. The log is append-only and hash-chained, so tampering is detectable.`,
+        title: 'An audit trail no code path can rewrite',
+        body: `Every entity change is written with actor, timestamp, version and a field-level before/after delta — enforced by the framework, not by a developer's memory. No code path in the product updates or deletes an audit row: the only removal is retention, executed by the database itself — expired partitions drop on schedule, 12 months by default. Immutability here is architecture, not a promise.`,
         icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
       },
       {
-        title: 'Field-level access reviews',
-        body: `RBAC and schema-level permissions are discoverable and reviewable. See exactly who can read and write which field, and remove access with confidence, not guesswork. The RBAC map is generated from the <code class="rounded bg-slate-800 px-1 text-rose-300">@RBAC</code> decorators in the code — not maintained in a separate spreadsheet that drifts from reality.`,
+        title: 'Access reviews without a spreadsheet',
+        body: `Permissions follow a closed grammar, enforced server-side on every route — and role mappings are governed data rows, so every permission change is itself an audited event. When the auditor asks "who can change credit limits?", you open the role mappings and show data, not a spreadsheet. The compliance scanner corroborates with file:line evidence of where enforcement lives in the code.`,
         icon: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>',
       },
       {
         title: 'Real-time security signals',
-        body: 'OpenTelemetry traces, structured logs and health checks give the SOC team live visibility into what the system is doing. Correlate a user action across frontend, backend, microservices and database in one trace — no log stitching, no timestamp correlation.',
+        body: 'OpenTelemetry traces, structured logs and health checks give the SOC team live visibility into what the system is doing. Trace propagation is automatic across HTTP and NATS — one request through the API, the microservices and the database query shares a single trace ID. No log stitching, no timestamp correlation.',
         icon: '<path d="M13 10V3L4 14h7v7l9-11h-7z"/>',
       },
       {
         title: 'Downloadable compliance evidence',
-        body: 'ISO 27001, NIS2 and OWASP mappings ship with file:line references as PDF reports — ready for auditors. Generated from real scan data on every build, not from a self-assessment spreadsheet someone updated last quarter. The report is reproducible: same code, same report.',
+        body: 'ISO 27001, NIS2, GDPR, CCPA and OWASP Top 10 mappings ship with file:line references as PDF reports — ready for auditors. Generated on every build by scanning the actual source code of the product repositories — 17 controls today — never from a self-assessment spreadsheet someone updated last quarter. The report is reproducible: same code, same report.',
         icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
       },
       {
         title: 'Step-up authentication for sensitive operations',
-        body: 'MFA and passkeys are built in, and privileged actions can require step-up authentication — a fresh MFA challenge before the operation is allowed. Password changes, RBAC modifications, credit limit increases: all gated by a fresh factor, not just the session cookie.',
+        body: 'MFA and passkeys are built in, and privileged actions can require step-up authentication — a fresh MFA challenge before the operation is allowed. Password changes, permission modifications, critical operations: all gated by a fresh factor, not just the session cookie.',
         icon: '<path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-6 6m0 0v4m0-4H9m6 0a6 6 0 006-6V7a6 6 0 00-6-6H9a6 6 0 00-6 6v2"/>',
       },
       {
-        title: 'Anomaly detection and alerting',
-        body: 'Failed logins, unusual access patterns, privilege escalations and geographic anomalies are detected and flagged automatically. Repeated failures trigger an auto-block. The SOC team sees alerts in real time, with the full trace context attached.',
+        title: "Brute-force protection that doesn't wait for you",
+        body: 'Every sign-in attempt — success or failure — is recorded as a first-class auth event. Repeated failures lock the account, and the lock itself emits an auditable event, so the SOC sees the attack and the response in the same trail. Brute-forcing credentials hits a wall that is already up — no bolt-on to configure.',
         icon: '<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>',
       },
       {
         title: 'Incident response with full context',
-        body: 'A single trace ID follows an incident from the browser alert through the API, the database query, and the audit log entry. No log stitching across servers, no timestamp correlation across time zones. You open the trace, you see the whole story, you write the postmortem.',
+        body: 'A single trace ID follows a request from the API through the services to the database — propagation is automatic, not opt-in. The audit trail gives you the field-level before/after of every change, with the actor frozen at write time. You open the trace, you see the story, you write the postmortem.',
         icon: '<path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
       },
       {
-        title: 'Access reviews without a spreadsheet',
-        body: `The RBAC map is generated from the code, so it's always current. When the auditor asks "who can change the credit limit field?", you open the RBAC review panel and show them. No spreadsheet to maintain, no "I'll update it next week," no drift.`,
+        title: "Erasure that doesn't destroy your evidence",
+        body: `Privacy-positive engineering: the audit trail stores the actor's display name frozen at write time. When a person exercises their GDPR rights and their profile is erased, the person disappears — the operational signature survives. Attribution without surveillance, grounded in CGUE case C-484/24 and Art. 17(3) GDPR: legal obligations and legal claims are legitimate reasons to keep evidence. Your audit trail and your GDPR posture stop fighting each other.`,
         icon: '<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>',
       },
     ],
@@ -116,31 +129,31 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
         {
           label: 'Step 1',
           title: 'Detect',
-          body: 'Anomaly alert fires. Auto-block kicks in for repeated failures.',
+          body: 'Repeated failed sign-ins lock the account — the lock itself is an auditable event.',
           icon: '<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>',
         },
         {
           label: 'Step 2',
           title: 'Trace',
-          body: 'Open the trace ID from the alert. See browser → API → DB in one view.',
+          body: 'Open the trace. See API → services → database in one view — propagation is automatic.',
           icon: '<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>',
         },
         {
           label: 'Step 3',
           title: 'Investigate',
-          body: 'Cross-reference the audit log entry with the same trace ID. Full context.',
+          body: 'Cross-reference the audit entries: field-level before/after, actor frozen at write time, version by version.',
           icon: '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/>',
         },
         {
           label: 'Step 4',
           title: 'Remediate',
-          body: 'Revoke access, rotate keys, block IP. All actions are themselves audited.',
+          body: 'Revoke access, reset credentials, review role mappings. Every remediation action is itself audited.',
           icon: '<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
         },
         {
           label: 'Step 5',
           title: 'Report',
-          body: 'Export the trace, the audit entries and the compliance status as a single PDF.',
+          body: 'Download the compliance report from the latest build — 17 controls, status per control, file:line evidence, PDF ready for the auditor.',
           icon: '<path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
         },
       ],
@@ -150,21 +163,21 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       comment: '// Compliance report — build #4827 — 2026-08-19T09:42:11Z',
       bodyHtml: `<span class="text-violet-400">ISO 27001 · Annex A.5.15 — Access control</span>
   Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/modules/customers/customer.entity.ts:14
-            @RBAC(&lbrace; read: ['admin', 'sales'], write: ['admin'] &rbrace;)
+  Evidence: src/modules/auth/role-mappings.router.ts:42
+            requirePermission('system.role_mappings.write')
 
-<span class="text-violet-400">NIS2 · Art. 21(2)(d) — Access control &amp; management</span>
+<span class="text-violet-400">NIS2 · Art. 21(2)(i) — Access control policies</span>
   Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/modules/auth/rbac.guard.ts:8
-            MFA enforced on privileged roles
+  Evidence: src/modules/auth/auth.middleware.ts:8
+            permissions expanded per request, enforced server-side
 
-<span class="text-violet-400">OWASP · A01:2021 — Broken Access Control</span>
+<span class="text-violet-400">OWASP Top 10 · A01:2021 — Broken Access Control</span>
   Status:   <span class="text-emerald-400">PASS</span>
   Evidence: src/sdk/permissions.check.ts:22
-            Every route guarded by RBAC decorator`,
+            every entity route guarded, no wildcard bypass`,
     },
     capabilities: [
-      'Tamper-evident audit',
+      'Field-level audit delta',
       'RBAC reviews',
       'Step-up auth',
       'OpenTelemetry',
@@ -173,8 +186,8 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       'NIS2 mapping',
       'OWASP scanner',
       'Passkeys / MFA',
-      'Anomaly detection',
-      'Auto-block',
+      'Brute-force lockout',
+      'Retention enforced',
       'Trace IDs',
       'PDF reports',
     ],
@@ -185,24 +198,24 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
     faqTitle: 'SOC Team FAQ',
     faq: [
       {
-        q: 'How tamper-evident are the audit logs really?',
-        a: 'Each audit entry includes a hash of the previous entry, forming a chain. Changing an old entry breaks the chain and is immediately detectable. The log is append-only — no UPDATE or DELETE is allowed on the audit table, enforced at the database level. You can verify the chain integrity at any time with a built-in command.',
+        q: 'How immutable is the audit trail, really?',
+        a: 'Architecturally, not cryptographically — and we say it plainly. The product contains no code path that updates or deletes an audit row: writes are insert-only by construction, and the tables are monthly partitions whose only removal is the retention policy the database executes itself — 12 months by default, configurable per entity. Every entry carries the actor, the version and the field-level before/after delta. An attacker with raw database access is outside any application-level perimeter — but inside the product, history cannot be rewritten. You can verify every word of this in the source.',
       },
       {
         q: 'Can we export the audit log to our SIEM?',
-        a: 'Yes. The audit log is a standard Postgres table, and entries are also emitted as structured JSON logs that any SIEM (Splunk, Elastic, Datadog, Loki) can ingest. The trace IDs in the audit entries match the trace IDs in OpenTelemetry, so you can correlate audit events with distributed traces.',
+        a: 'Yes. Audit tables are standard Postgres — partition-aligned and queryable with the tools you already have — and operational events are emitted as structured JSON logs that any SIEM (Splunk, Elastic, Datadog, Loki) can ingest. OpenTelemetry trace IDs propagate across HTTP and NATS automatically, so the traces in your observability backend and the audit entries for the same incident tell one story.',
       },
       {
         q: 'What compliance frameworks are supported out of the box?',
-        a: 'ISO 27001 (Annex A controls), NIS2 (Article 21(2) measures), OWASP Top 10 and OWASP ASVS Level 2 ship with the scanner. GDPR data subject rights are supported via the audit log. The control catalog is extensible — you can add your own internal policies.',
+        a: 'The scanner checks ISO 27001 Annex A controls, NIS2 Article 21(2) measures, OWASP Top 10 categories, GDPR and CCPA patterns — 17 controls in the catalog today, each with file:line evidence from the actual source code, regenerated on every build. The catalog is code: extending it is a pull request, not a procurement process.',
       },
       {
         q: 'How does step-up authentication work for sensitive operations?',
-        a: 'You mark an operation as "sensitive" in the entity or route definition. When a user attempts it, the framework checks whether they have completed an MFA challenge within a configurable window. If not, it issues a step-up challenge — a passkey or TOTP prompt — before allowing the operation. The challenge and the operation are both logged in the audit trail.',
+        a: 'You mark an operation as sensitive in the entity or route definition. When a user attempts it, the framework checks whether they have completed an MFA challenge within a configurable window. If not, it issues a step-up challenge — a passkey or TOTP prompt — before allowing the operation. The challenge and the operation both land in the audit trail.',
       },
       {
-        q: 'Can we customize the anomaly detection rules?',
-        a: 'Yes. The default rules cover failed login bursts, geographic anomalies, privilege escalations and unusual access patterns. You can add custom rules based on your business logic. Rules are defined in code, versioned, and visible in the compliance report.',
+        q: 'What happens to the audit trail when a user exercises their GDPR rights?',
+        a: 'The person is erased — the evidence is not. Audit entries store the actor display name frozen at write time, so deleting the profile never deletes the operational signature. This is deliberate privacy-positive design, grounded in CGUE case C-484/24 and the legal-obligation and legal-claims basis of Art. 17(3) GDPR: you can honor erasure and still answer "who did what" — to an auditor, a court, or yourself two years from now.',
       },
     ],
     bottomCta: {
@@ -213,75 +226,75 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
   it: {
     metaTitle: "PrimeBrick — Casi d'Uso: SOC Team",
     metaDescription:
-      'Primebrick per i SOC Team: evidenze, non promesse. Audit log tamper-evident, review degli accessi a livello di campo, segnali di sicurezza in tempo reale, evidenze di compliance scaricabili.',
+      'Primebrick per i SOC Team: evidenze, non promesse. Un audit trail che nessun code path può riscrivere, retention enforced dal database stesso, lockout brute-force, step-up authentication, evidenze di compliance con riferimenti file:line.',
     personaBadge: 'Profilo 06 / 06',
     heroTagline: 'Evidenze, non promesse.',
     heroIntro:
-      'Sorvegli il sistema, indaghi sugli incidenti e rispondi agli auditor. Primebrick ti dà un audit trail tamper-evident, review degli accessi a livello di campo, segnali di sicurezza in tempo reale ed evidenze di compliance scaricabili con riferimenti file:line — non claim di marketing.',
+      "Sorvegli il sistema, indaghi sugli incidenti e rispondi agli auditor. Primebrick ti dà un audit trail che nessun code path può riscrivere, diff before/after a livello di campo su ogni modifica, una retention che il database enforce da sé ed evidenze di compliance generate dal codice sorgente reale a ogni build — non claim di marketing.",
     mock: {
       windowTitle: 'Audit Log · Segnali di sicurezza live',
       liveBadge: 'live',
-      logTitle: 'AUDIT LOG TAMPER-EVIDENT',
+      logTitle: 'AUDIT LOG · EVIDENZA FIELD-LEVEL',
       logRowsHtml: [
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:32:11</span><span class="text-emerald-400">UPDATE</span><span class="text-slate-300">customers[42].creditLimit</span></div>
-                  <div class="pl-24 text-slate-500">actor: admin@acme · before: 5000 → after: 25000 · trace: a1b2c3</div>`,
+                  <div class="pl-24 text-slate-500">actor: admin@acme · before: 5000 → after: 25000 · v15</div>`,
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:28:03</span><span class="text-sky-400">RBAC</span><span class="text-slate-300">role[editor] permissions removed</span></div>
-                  <div class="pl-24 text-slate-500">actor: sec-officer@acme · fields: 3 revoked · trace: d4e5f6</div>`,
+                  <div class="pl-24 text-slate-500">actor: sec-officer@acme · audited row change · v3</div>`,
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:15:47</span><span class="text-amber-400">MFA</span><span class="text-slate-300">step-up auth · password change</span></div>
-                  <div class="pl-24 text-slate-500">actor: cto@acme · fresh MFA verified · trace: g7h8i9</div>`,
-        `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 13:58:22</span><span class="text-rose-400">ALERT</span><span class="text-slate-300">failed login ×5 · IP blocked</span></div>
-                  <div class="pl-24 text-slate-500">source: 203.0.113.42 · auto-blocked · trace: j0k1l2</div>`,
+                  <div class="pl-24 text-slate-500">actor: cto@acme · fresh factor verified · v9</div>`,
+        `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 13:58:22</span><span class="text-rose-400">LOCK</span><span class="text-slate-300">failed sign-in ×5 · account locked</span></div>
+                  <div class="pl-24 text-slate-500">actor: unknown · lockout event recorded · v1</div>`,
       ],
       signalsTitle: 'SEGNALI DI SICUREZZA',
       signalsRows: [
         { label: 'OpenTelemetry traces', status: 'live', tone: 'emerald' },
         { label: 'Structured logs', status: 'streaming', tone: 'emerald' },
         { label: 'Health checks', status: 'healthy', tone: 'emerald' },
-        { label: 'Anomaly alerts', status: '2 watching', tone: 'amber' },
+        { label: 'Failed-login lockout', status: 'armed', tone: 'emerald' },
       ],
       complianceTitle: 'REPORT DI COMPLIANCE',
-      complianceMeta: 'ISO 27001 · NIS2 · OWASP',
+      complianceMeta: 'ISO 27001 · NIS2 · GDPR · OWASP',
       complianceEvidence: '17 controlli · evidenza file:line',
     },
     changes: [
       {
-        title: 'Audit log tamper-evident',
-        body: `Ogni modifica alle entity è loggata con attore, timestamp, valori before/after, trace ID e session ID. I campi di audit sono imposti dal decorator <code class="rounded bg-slate-800 px-1 text-rose-300">@Auditable</code> del framework, non dalla memoria di uno sviluppatore. Il log è append-only e hash-chained, quindi ogni manomissione è rilevabile.`,
+        title: 'Un audit trail che nessun code path può riscrivere',
+        body: `Ogni modifica alle entity viene scritta con attore, timestamp, versione e un delta before/after a livello di campo — imposto dal framework, non dalla memoria di uno sviluppatore. Nessun code path nel prodotto aggiorna o cancella una riga di audit: l'unica rimozione è la retention, eseguita dal database stesso — le partizioni scadute cadono a calendario, 12 mesi di default. L'immutabilità qui è architettura, non una promessa.`,
         icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
       },
       {
-        title: 'Review degli accessi a livello di campo',
-        body: `Le permission RBAC e a livello di schema sono rilevabili e revisionabili. Vedi esattamente chi può leggere e scrivere quale campo, e rimuovi l'accesso con certezza, non per tentativi. La mappa RBAC è generata dai decorator <code class="rounded bg-slate-800 px-1 text-rose-300">@RBAC</code> nel codice — non mantenuta in un foglio di calcolo separato che diverge dalla realtà.`,
+        title: 'Access review senza fogli di calcolo',
+        body: `Le permission seguono una grammatica chiusa, enforced server-side su ogni route — e i role mapping sono righe di dati governed, quindi ogni modifica ai permessi è essa stessa un evento auditato. Quando l'auditor chiede "chi può modificare i credit limit?", apri i role mapping e mostri dati, non un foglio di calcolo. Lo scanner di compliance corrobora con evidenza file:line di dove vive l'enforcement nel codice.`,
         icon: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>',
       },
       {
         title: 'Segnali di sicurezza in tempo reale',
-        body: "Trace OpenTelemetry, log strutturati e health check danno al SOC team visibilità live su ciò che il sistema sta facendo. Correla l'azione di un utente attraverso frontend, backend, microservizi e database in una sola trace — niente cucitura di log, niente correlazione di timestamp.",
+        body: "Trace OpenTelemetry, log strutturati e health check danno al SOC team visibilità live su ciò che il sistema sta facendo. La propagazione delle trace è automatica su HTTP e NATS — una richiesta attraverso l'API, i microservizi e la query sul database condivide un singolo trace ID. Niente cucitura di log, niente correlazione di timestamp.",
         icon: '<path d="M13 10V3L4 14h7v7l9-11h-7z"/>',
       },
       {
         title: 'Evidenze di compliance scaricabili',
-        body: "I mapping ISO 27001, NIS2 e OWASP arrivano con riferimenti file:line in report PDF — pronti per gli auditor. Generati da dati di scansione reali a ogni build, non da un foglio di autovalutazione aggiornato il trimestre scorso. Il report è riproducibile: stesso codice, stesso report.",
+        body: "I mapping ISO 27001, NIS2, GDPR, CCPA e OWASP Top 10 arrivano con riferimenti file:line in report PDF — pronti per gli auditor. Generati a ogni build scansionando il codice sorgente reale dei repository del prodotto — 17 controlli oggi — mai da un foglio di autovalutazione aggiornato il trimestre scorso. Il report è riproducibile: stesso codice, stesso report.",
         icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
       },
       {
         title: 'Step-up authentication per le operazioni sensibili',
-        body: "MFA e passkey sono integrate, e le azioni privilegiate possono richiedere step-up authentication — una nuova sfida MFA prima che l'operazione sia consentita. Cambi password, modifiche RBAC, aumenti di credit limit: tutti protetti da un fattore fresco, non solo dal cookie di sessione.",
+        body: "MFA e passkey sono integrate, e le azioni privilegiate possono richiedere step-up authentication — una nuova sfida MFA prima che l'operazione sia consentita. Cambi password, modifiche ai permessi, operazioni critiche: tutti protetti da un fattore fresco, non solo dal cookie di sessione.",
         icon: '<path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-6 6m0 0v4m0-4H9m6 0a6 6 0 006-6V7a6 6 0 00-6-6H9a6 6 0 00-6 6v2"/>',
       },
       {
-        title: 'Rilevamento anomalie e alerting',
-        body: "Login falliti, pattern di accesso insoliti, escalation di privilegi e anomalie geografiche sono rilevati e segnalati automaticamente. I fallimenti ripetuti scatenano un auto-blocco. Il SOC team vede gli alert in tempo reale, con il contesto completo della trace allegato.",
+        title: 'Protezione brute-force che non aspetta te',
+        body: "Ogni tentativo di login — riuscito o fallito — è registrato come auth event di prima classe. I fallimenti ripetuti bloccano l'account, e il blocco stesso emette un evento auditabile, così il SOC vede l'attacco e la risposta nella stessa traccia. Il brute-force sulle credenziali urta un muro che è già alzato — nessun bolt-on da configurare.",
         icon: '<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>',
       },
       {
         title: 'Incident response con contesto completo',
-        body: "Un singolo trace ID segue un incidente dall'alert del browser attraverso l'API, la query sul database e la voce di audit log. Niente cucitura di log tra server, niente correlazione di timestamp tra fusi orari. Apri la trace, vedi tutta la storia, scrivi il postmortem.",
+        body: "Un singolo trace ID segue una richiesta dall'API attraverso i servizi fino al database — la propagazione è automatica, non opt-in. L'audit trail ti dà il before/after a livello di campo di ogni modifica, con l'attore congelato al momento della scrittura. Apri la trace, vedi la storia, scrivi il postmortem.",
         icon: '<path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
       },
       {
-        title: 'Access review senza fogli di calcolo',
-        body: `La mappa RBAC è generata dal codice, quindi è sempre aggiornata. Quando l'auditor chiede "chi può modificare il campo credit limit?", apri il pannello di review RBAC e glielo mostri. Nessun foglio da mantenere, nessun "lo aggiorno la prossima settimana", nessuna divergenza.`,
+        title: 'Una cancellazione che non distrugge le tue evidenze',
+        body: `Privacy-positive engineering: l'audit trail conserva il display name dell'attore congelato al momento della scrittura. Quando una persona esercita i suoi diritti GDPR e il suo profilo viene cancellato, la persona scompare — la firma operativa sopravvive. Attribuzione senza sorveglianza, fondata sul caso CGUE C-484/24 e sull'Art. 17(3) GDPR: obblighi legali e diritti in sede legale sono ragioni legittime per conservare evidenza. Il tuo audit trail e la tua postura GDPR smettono di combattersi.`,
         icon: '<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>',
       },
     ],
@@ -291,31 +304,31 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
         {
           label: 'Step 1',
           title: 'Rileva',
-          body: "L'alert di anomalia scatta. L'auto-blocco interviene sui fallimenti ripetuti.",
+          body: "I login falliti ripetuti bloccano l'account — il blocco stesso è un evento auditabile.",
           icon: '<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>',
         },
         {
           label: 'Step 2',
           title: 'Traccia',
-          body: "Apri il trace ID dall'alert. Vedi browser → API → DB in una vista sola.",
+          body: "Apri la trace. Vedi API → servizi → database in una vista sola — la propagazione è automatica.",
           icon: '<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>',
         },
         {
           label: 'Step 3',
           title: 'Indaga',
-          body: 'Incrocia la voce di audit log con lo stesso trace ID. Contesto completo.',
+          body: "Incrocia le voci di audit: before/after a livello di campo, attore congelato alla scrittura, versione per versione.",
           icon: '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/>',
         },
         {
           label: 'Step 4',
           title: 'Rimedia',
-          body: "Revoca l'accesso, ruota le chiavi, blocca l'IP. Tutte le azioni sono a loro volta registrate nell'audit log.",
+          body: 'Revoca accessi, resetta credenziali, revisiona i role mapping. Ogni azione di remediation è essa stessa auditata.',
           icon: '<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
         },
         {
           label: 'Step 5',
-          title: 'Documenta',
-          body: 'Esporta la trace, le voci di audit e lo stato di compliance in un singolo PDF.',
+          title: 'Riporta',
+          body: "Scarica il report di compliance dall'ultima build — 17 controlli, stato per controllo, evidenza file:line, PDF pronto per l'auditor.",
           icon: '<path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
         },
       ],
@@ -323,140 +336,140 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
     complianceSample: {
       title: 'Esempio di report di compliance',
       comment: '// Compliance report — build #4827 — 2026-08-19T09:42:11Z',
-      bodyHtml: `<span class="text-violet-400">ISO 27001 · Annex A.5.15 — Controllo degli accessi</span>
+      bodyHtml: `<span class="text-violet-400">ISO 27001 · Annex A.5.15 — Access control</span>
   Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/modules/customers/customer.entity.ts:14
-            @RBAC(&lbrace; read: ['admin', 'sales'], write: ['admin'] &rbrace;)
+  Evidence: src/modules/auth/role-mappings.router.ts:42
+            requirePermission('system.role_mappings.write')
 
-<span class="text-violet-400">NIS2 · Art. 21(2)(d) — Controllo &amp; gestione degli accessi</span>
+<span class="text-violet-400">NIS2 · Art. 21(2)(i) — Access control policies</span>
   Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/modules/auth/rbac.guard.ts:8
-            MFA enforced on privileged roles
+  Evidence: src/modules/auth/auth.middleware.ts:8
+            permissions expanded per request, enforced server-side
 
-<span class="text-violet-400">OWASP · A01:2021 — Controllo degli accessi compromesso</span>
+<span class="text-violet-400">OWASP Top 10 · A01:2021 — Broken Access Control</span>
   Status:   <span class="text-emerald-400">PASS</span>
   Evidence: src/sdk/permissions.check.ts:22
-            Every route guarded by RBAC decorator`,
+            every entity route guarded, no wildcard bypass`,
     },
     capabilities: [
-      'Audit tamper-evident',
-      'Review RBAC',
+      'Audit delta field-level',
+      'RBAC reviews',
       'Step-up auth',
       'OpenTelemetry',
-      'Log strutturati',
+      'Structured logs',
       'Report ISO 27001',
-      'Mapping NIS2',
+      'NIS2 mapping',
       'OWASP scanner',
       'Passkeys / MFA',
-      'Rilevamento anomalie',
-      'Auto-block',
+      'Brute-force lockout',
+      'Retention enforced',
       'Trace IDs',
       'Report PDF',
     ],
     quote: {
-      text: "Prima di ogni audit passavamo due settimane ad aggiornare fogli di calcolo già obsoleti. Ora scarichiamo un PDF dall'ultima build e lo giriamo. La prima volta che ho consegnato all'auditor un report con riferimenti file:line, mi ha chiesto se era vero.",
-      attribution: '— SOC lead, fintech regolamentata',
+      text: 'We used to spend two weeks before every audit updating spreadsheets that were already out of date. Now we download a PDF from the last build and forward it. The first time I handed the auditor a file:line report, they asked me if it was real.',
+      attribution: '— SOC lead, regulated fintech',
     },
     faqTitle: 'FAQ SOC Team',
     faq: [
       {
-        q: 'Quanto sono davvero tamper-evident gli audit log?',
-        a: "Ogni voce di audit include l'hash della voce precedente, formando una catena. Modificare una voce vecchia rompe la catena ed è immediatamente rilevabile. Il log è append-only — nessun UPDATE o DELETE è consentito sulla tabella di audit, imposto a livello di database. Puoi verificare l'integrità della catena in qualsiasi momento con un comando integrato.",
+        q: "Quanto è immutabile l'audit trail, davvero?",
+        a: "Architetturalmente, non crittograficamente — e lo diciamo chiaramente. Il prodotto non contiene alcun code path che aggiorna o cancella una riga di audit: le scritture sono insert-only per costruzione, e le tabelle sono partizioni mensili la cui unica rimozione è la retention policy che il database esegue da sé — 12 mesi di default, configurabile per entity. Ogni voce porta attore, versione e delta before/after a livello di campo. Un attaccante con accesso raw al database è fuori da qualunque perimetro applicativo — ma dentro il prodotto, la storia non si riscrive. Puoi verificare ogni parola nel sorgente.",
       },
       {
-        q: "Possiamo esportare l'audit log nel nostro SIEM?",
-        a: "Sì. L'audit log è una tabella Postgres standard, e le voci sono emesse anche come log JSON strutturati che qualsiasi SIEM (Splunk, Elastic, Datadog, Loki) può ingerire. I trace ID nelle voci di audit corrispondono ai trace ID di OpenTelemetry, quindi puoi correlare gli eventi di audit con le trace distribuite.",
+        q: 'Possiamo esportare il log di audit nel nostro SIEM?',
+        a: "Sì. Le tabelle di audit sono Postgres standard — allineate alle partizioni e interrogabili con gli strumenti che già avete — e gli eventi operativi sono emessi come log JSON strutturati che qualunque SIEM (Splunk, Elastic, Datadog, Loki) può ingerire. I trace ID OpenTelemetry si propagano automaticamente su HTTP e NATS, così le trace nel tuo backend di osservabilità e le voci di audit dello stesso incidente raccontano una storia sola.",
       },
       {
         q: 'Quali framework di compliance sono supportati out of the box?',
-        a: "ISO 27001 (controlli Annex A), NIS2 (misure Articolo 21(2)), OWASP Top 10 e OWASP ASVS Livello 2 arrivano con lo scanner. I diritti degli interessati GDPR sono supportati tramite l'audit log. Il catalogo dei controlli è estensibile — puoi aggiungere le tue policy interne.",
+        a: "Lo scanner verifica controlli ISO 27001 Annex A, misure NIS2 Articolo 21(2), categorie OWASP Top 10, pattern GDPR e CCPA — 17 controlli nel catalogo oggi, ciascuno con evidenza file:line dal codice sorgente reale, rigenerata a ogni build. Il catalogo è codice: estenderlo è una pull request, non un processo di procurement.",
       },
       {
-        q: 'Come funziona la step-up authentication per le operazioni sensibili?',
-        a: `Marchi un'operazione come "sensibile" nella definizione della entity o della route. Quando un utente la tenta, il framework verifica se ha completato una sfida MFA entro una finestra configurabile. Se no, emette una sfida step-up — un prompt passkey o TOTP — prima di consentire l'operazione. La sfida e l'operazione sono entrambe registrate nell'audit trail.`,
+        q: "Come funziona la step-up authentication per le operazioni sensibili?",
+        a: "Marchi un'operazione come sensibile nella definizione dell'entity o della route. Quando un utente la tenta, il framework verifica se ha completato una sfida MFA entro una finestra configurabile. Se no, emette una sfida step-up — una passkey o un prompt TOTP — prima di consentire l'operazione. La sfida e l'operazione finiscono entrambe nell'audit trail.",
       },
       {
-        q: 'Possiamo personalizzare le regole di rilevamento anomalie?',
-        a: "Sì. Le regole predefinite coprono raffiche di login falliti, anomalie geografiche, escalation di privilegi e pattern di accesso insoliti. Puoi aggiungere regole custom basate sulla tua business logic. Le regole sono definite in codice, versionate e visibili nel report di compliance.",
+        q: "Cosa succede all'audit trail quando un utente esercita i suoi diritti GDPR?",
+        a: "La persona viene cancellata — l'evidenza no. Le voci di audit conservano il display name dell'attore congelato al momento della scrittura, quindi eliminare il profilo non elimina mai la firma operativa. È privacy-positive design deliberato, fondato sul caso CGUE C-484/24 e sulla base di obbligo legale e diritti in sede legale dell'Art. 17(3) GDPR: puoi onorare la cancellazione e comunque rispondere \"chi ha fatto cosa\" — a un auditor, a un tribunale, o a te stesso tra due anni.",
       },
     ],
     bottomCta: {
-      title: 'Vuoi il pacchetto di evidenze?',
-      body: "Leggi nei dettagli la documentazione su audit, compliance e osservabilità. Oppure prenota una sessione — eseguiamo lo scanner live su un'app di esempio.",
+      title: "Vuoi il pacchetto di evidenze?",
+      body: "Vedi la documentazione su audit, compliance e osservabilità in dettaglio. O prenota una sessione — eseguiamo lo scanner su un'app di esempio dal vivo.",
     },
   },
   de: {
-    metaTitle: 'PrimeBrick — Anwendungsfälle: SOC Team',
+    metaTitle: 'PrimeBrick — Anwendungsfälle: SOC-Team',
     metaDescription:
-      'Primebrick für SOC Teams: Nachweise, keine Versprechen. Tamper-evidente Audit-Logs, Access Reviews auf Feldebene, Security-Signale in Echtzeit, herunterladbare Compliance-Nachweise.',
+      'Primebrick für SOC-Teams: Beweise statt Versprechen. Ein Audit-Trail, den kein Code-Pfad umschreiben kann, vom Datenbanksystem selbst durchgesetzte Aufbewahrung, Brute-Force-Sperrung, Step-up-Authentifizierung, Compliance-Nachweise mit file:line-Referenzen.',
     personaBadge: 'Persona 06 / 06',
-    heroTagline: 'Nachweise, keine Versprechen.',
+    heroTagline: 'Beweise statt Versprechen.',
     heroIntro:
-      'Du überwachst das System, untersuchst Vorfälle und stehst den Auditoren Rede und Antwort. Primebrick gibt dir einen tamper-evidenten Audit-Trail, Access Reviews auf Feldebene, Security-Signale in Echtzeit und herunterladbare Compliance-Nachweise mit file:line-Referenzen — keine Marketing-Claims.',
+      'Du überwachst das System, untersuchst Vorfälle und antwortest Prüfern. Primebrick gibt dir einen Audit-Trail, den kein Code-Pfad umschreiben kann, Before/After-Diffs auf Feldebene bei jeder Änderung, eine Aufbewahrung, die die Datenbank selbst durchsetzt, und Compliance-Nachweise, die bei jedem Build aus echtem Quellcode generiert werden — keine Marketing-Behauptungen.',
     mock: {
-      windowTitle: 'Audit-Log · Security-Signale live',
+      windowTitle: 'Audit-Log · Live-Sicherheitssignale',
       liveBadge: 'live',
-      logTitle: 'TAMPER-EVIDENT AUDIT-LOG',
+      logTitle: 'AUDIT-LOG · FELDLEVEL-NACHWEIS',
       logRowsHtml: [
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:32:11</span><span class="text-emerald-400">UPDATE</span><span class="text-slate-300">customers[42].creditLimit</span></div>
-                  <div class="pl-24 text-slate-500">actor: admin@acme · before: 5000 → after: 25000 · trace: a1b2c3</div>`,
+                  <div class="pl-24 text-slate-500">actor: admin@acme · before: 5000 → after: 25000 · v15</div>`,
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:28:03</span><span class="text-sky-400">RBAC</span><span class="text-slate-300">role[editor] permissions removed</span></div>
-                  <div class="pl-24 text-slate-500">actor: sec-officer@acme · fields: 3 revoked · trace: d4e5f6</div>`,
+                  <div class="pl-24 text-slate-500">actor: sec-officer@acme · audited row change · v3</div>`,
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:15:47</span><span class="text-amber-400">MFA</span><span class="text-slate-300">step-up auth · password change</span></div>
-                  <div class="pl-24 text-slate-500">actor: cto@acme · fresh MFA verified · trace: g7h8i9</div>`,
-        `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 13:58:22</span><span class="text-rose-400">ALERT</span><span class="text-slate-300">failed login ×5 · IP blocked</span></div>
-                  <div class="pl-24 text-slate-500">source: 203.0.113.42 · auto-blocked · trace: j0k1l2</div>`,
+                  <div class="pl-24 text-slate-500">actor: cto@acme · fresh factor verified · v9</div>`,
+        `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 13:58:22</span><span class="text-rose-400">LOCK</span><span class="text-slate-300">failed sign-in ×5 · account locked</span></div>
+                  <div class="pl-24 text-slate-500">actor: unknown · lockout event recorded · v1</div>`,
       ],
-      signalsTitle: 'SECURITY-SIGNALE',
+      signalsTitle: 'SICHERHEITSSIGNALE',
       signalsRows: [
         { label: 'OpenTelemetry traces', status: 'live', tone: 'emerald' },
         { label: 'Structured logs', status: 'streaming', tone: 'emerald' },
         { label: 'Health checks', status: 'healthy', tone: 'emerald' },
-        { label: 'Anomaly alerts', status: '2 watching', tone: 'amber' },
+        { label: 'Failed-login lockout', status: 'armed', tone: 'emerald' },
       ],
-      complianceTitle: 'COMPLIANCE-REPORT',
-      complianceMeta: 'ISO 27001 · NIS2 · OWASP',
-      complianceEvidence: '17 Kontrollen · file:line-Nachweise',
+      complianceTitle: 'COMPLIANCE-BERICHT',
+      complianceMeta: 'ISO 27001 · NIS2 · GDPR · OWASP',
+      complianceEvidence: '17 Kontrollen · file:line-Nachweis',
     },
     changes: [
       {
-        title: 'Tamper-evidente Audit-Logs',
-        body: `Jede Entity-Änderung wird mit Actor, Timestamp, Before/After-Werten, Trace-ID und Session-ID geloggt. Die Audit-Felder erzwingt der <code class="rounded bg-slate-800 px-1 text-rose-300">@Auditable</code>-Decorator des Frameworks, nicht das Gedächtnis eines Entwicklers. Das Log ist append-only und hash-verkettet, sodass Manipulationen erkennbar sind.`,
+        title: 'Ein Audit-Trail, den kein Code-Pfad umschreiben kann',
+        body: `Jede Entity-Änderung wird mit Akteur, Zeitstempel, Version und einem Before/After-Delta auf Feldebene geschrieben — vom Framework erzwungen, nicht vom Gedächtnis eines Entwicklers abhängig. Kein Code-Pfad im Produkt aktualisiert oder löscht eine Audit-Zeile: die einzige Entfernung ist die Aufbewahrung, ausgeführt von der Datenbank selbst — abgelaufene Partitionen fallen planmäßig, standardmäßig 12 Monate. Unveränderlichkeit ist hier Architektur, kein Versprechen.`,
         icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
       },
       {
-        title: 'Access Reviews auf Feldebene',
-        body: `RBAC- und Schema-Permissions lassen sich aufspüren und reviewen. Du siehst exakt, wer welches Feld lesen und schreiben darf, und entziehst den Zugriff mit Bestimmtheit, nicht auf gut Glück. Die RBAC-Map wird aus den <code class="rounded bg-slate-800 px-1 text-rose-300">@RBAC</code>-Decorators im Code generiert — nicht in einem separaten Spreadsheet gepflegt, das der Realität hinterherhinkt.`,
+        title: 'Zugriffsüberprüfungen ohne Tabellenkalkulation',
+        body: `Berechtigungen folgen einer geschlossenen Grammatik, serverseitig auf jeder Route erzwungen — und Rollenzuordnungen sind verwaltete Datenzeilen, sodass jede Berechtigungsänderung selbst ein auditiertes Ereignis ist. Wenn der Prüfer fragt "wer kann Kreditlimits ändern?", öffnest du die Rollenzuordnungen und zeigst Daten, keine Tabelle. Der Compliance-Scanner untermauert mit file:line-Nachweisen, wo die Durchsetzung im Code lebt.`,
         icon: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>',
       },
       {
-        title: 'Security-Signale in Echtzeit',
-        body: 'OpenTelemetry-Traces, strukturierte Logs und Health Checks geben dem SOC Team in Echtzeit Einblick in das, was das System gerade tut. Korreliere eine User-Aktion quer über Frontend, Backend, Microservices und Datenbank in einer einzigen Trace — kein Zusammenflicken von Logs, keine Timestamp-Korrelation.',
+        title: 'Echtzeit-Sicherheitssignale',
+        body: 'OpenTelemetry-Traces, strukturierte Logs und Health Checks geben dem SOC-Team Live-Sichtbarkeit darüber, was das System tut. Trace-Propagierung ist automatisch über HTTP und NATS — eine Anfrage durch die API, die Microservices und die Datenbankabfrage teilt eine einzige Trace-ID. Kein Log-Zusammennähen, keine Zeitstempel-Korrelation.',
         icon: '<path d="M13 10V3L4 14h7v7l9-11h-7z"/>',
       },
       {
-        title: 'Compliance-Nachweise zum Download',
-        body: 'Die Mappings für ISO 27001, NIS2 und OWASP kommen als PDF-Reports mit file:line-Referenzen — audit-ready. Generiert aus echten Scan-Daten bei jedem Build, nicht aus einem Selbstbewertungs-Spreadsheet, das irgendwer letztes Quartal aktualisiert hat. Der Report ist reproduzierbar: gleicher Code, gleicher Report.',
+        title: 'Herunterladbare Compliance-Nachweise',
+        body: 'ISO-27001-, NIS2-, GDPR-, CCPA- und OWASP-Top-10-Zuordnungen werden mit file:line-Referenzen als PDF-Berichte geliefert — bereit für Prüfer. Bei jedem Build durch Scannen des tatsächlichen Quellcodes der Produkt-Repositories generiert — heute 17 Kontrollen — niemals aus einer Selbstbewertungstabelle, die letztes Quartal aktualisiert wurde. Der Bericht ist reproduzierbar: gleicher Code, gleicher Bericht.',
         icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
       },
       {
-        title: 'Step-up Authentication für sensible Operationen',
-        body: 'MFA und Passkeys sind eingebaut, und privilegierte Aktionen können Step-up Authentication verlangen — eine frische MFA-Challenge, bevor die Operation erlaubt wird. Passwortänderungen, RBAC-Änderungen, Credit-Limit-Erhöhungen: alle durch einen frischen Faktor abgesichert, nicht nur durch das Session-Cookie.',
+        title: 'Step-up-Authentifizierung für sensible Operationen',
+        body: 'MFA und Passkeys sind eingebaut, und privilegierte Aktionen können Step-up-Authentifizierung erfordern — eine frische MFA-Herausforderung, bevor die Operation erlaubt wird. Passwortänderungen, Berechtigungsänderungen, kritische Operationen: alle durch einen frischen Faktor abgesichert, nicht nur durch das Session-Cookie.',
         icon: '<path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-6 6m0 0v4m0-4H9m6 0a6 6 0 006-6V7a6 6 0 00-6-6H9a6 6 0 00-6 6v2"/>',
       },
       {
-        title: 'Anomalieerkennung und Alerting',
-        body: 'Fehlgeschlagene Logins, ungewöhnliche Zugriffsmuster, Privilege Escalations und geografische Anomalien werden automatisch erkannt und gemeldet. Wiederholte Fehlschläge lösen einen Auto-Block aus. Das SOC Team sieht die Alerts in Echtzeit, mit dem vollständigen Trace-Kontext gleich dabei.',
+        title: 'Brute-Force-Schutz, der nicht auf dich wartet',
+        body: 'Jeder Anmeldeversuch — Erfolg oder Misserfolg — wird als erstklassiges Auth-Event aufgezeichnet. Wiederholte Fehlschläge sperren das Konto, und die Sperrung selbst emittiert ein auditierbares Ereignis, sodass das SOC Angriff und Reaktion in derselben Spur sieht. Brute-Force auf Zugangsdaten trifft eine Mauer, die bereits steht — kein Bolt-on zu konfigurieren.',
         icon: '<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>',
       },
       {
         title: 'Incident Response mit vollem Kontext',
-        body: 'Eine einzige Trace-ID verfolgt einen Incident vom Browser-Alert über die API und die Datenbank-Query bis zum Audit-Log-Eintrag. Kein Zusammenflicken von Logs über Server hinweg, keine Timestamp-Korrelation über Zeitzonen hinweg. Du öffnest die Trace, siehst die ganze Geschichte, schreibst das Postmortem.',
+        body: 'Eine einzige Trace-ID folgt einer Anfrage von der API durch die Services bis zur Datenbank — Propagierung ist automatisch, nicht opt-in. Der Audit-Trail liefert das Before/After auf Feldebene jeder Änderung, mit dem zum Schreibzeitpunkt eingefrorenen Akteur. Du öffnest den Trace, siehst die Geschichte, schreibst das Postmortem.',
         icon: '<path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
       },
       {
-        title: 'Access Reviews ohne Spreadsheet',
-        body: `Die RBAC-Map wird aus dem Code generiert und ist deshalb immer aktuell. Wenn der Auditor fragt "Wer kann das Credit-Limit-Feld ändern?", öffnest du das RBAC-Review-Panel und zeigst es ihm. Kein Spreadsheet zu pflegen, kein "Ich aktualisiere das nächste Woche", keine Abweichung.`,
+        title: 'Löschung, die deine Beweise nicht zerstört',
+        body: `Privacy-positive Engineering: der Audit-Trail speichert den Anzeigenamen des Akteurs zum Schreibzeitpunkt eingefroren. Wenn eine Person ihre GDPR-Rechte ausübt und ihr Profil gelöscht wird, verschwindet die Person — die operative Signatur überlebt. Attribution ohne Überwachung, fundiert auf dem EuGH-Urteil C-484/24 und Art. 17(3) GDPR: rechtliche Verpflichtungen und Rechtsansprüche sind legitime Gründe, Beweise aufzubewahren. Dein Audit-Trail und deine GDPR-Haltung hören auf, einander zu bekämpfen.`,
         icon: '<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>',
       },
     ],
@@ -464,174 +477,174 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       title: 'Incident-Response-Workflow',
       steps: [
         {
-          label: 'Step 1',
+          label: 'Schritt 1',
           title: 'Erkennen',
-          body: 'Der Anomalie-Alert feuert. Der Auto-Block greift bei wiederholten Fehlschlägen.',
+          body: 'Wiederholte Fehlanmeldungen sperren das Konto — die Sperrung selbst ist ein auditierbares Ereignis.',
           icon: '<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>',
         },
         {
-          label: 'Step 2',
-          title: 'Tracen',
-          body: 'Öffne die Trace-ID aus dem Alert. Sieh Browser → API → DB in einer einzigen Ansicht.',
+          label: 'Schritt 2',
+          title: 'Verfolgen',
+          body: 'Öffne den Trace. Sieh API → Services → Datenbank in einer Ansicht — Propagierung ist automatisch.',
           icon: '<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>',
         },
         {
-          label: 'Step 3',
+          label: 'Schritt 3',
           title: 'Untersuchen',
-          body: 'Verknüpfe den Audit-Log-Eintrag mit derselben Trace-ID. Voller Kontext.',
+          body: 'Kreuzreferenziere die Audit-Einträge: Before/After auf Feldebene, zum Schreibzeitpunkt eingefrorener Akteur, Version für Version.',
           icon: '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/>',
         },
         {
-          label: 'Step 4',
+          label: 'Schritt 4',
           title: 'Beheben',
-          body: 'Entziehe den Zugriff, rotiere die Schlüssel, blocke die IP. Alle Aktionen landen selbst wieder im Audit-Log.',
+          body: 'Zugriff entziehen, Zugangsdaten zurücksetzen, Rollenzuordnungen überprüfen. Jede Behebungsaktion ist selbst auditiert.',
           icon: '<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
         },
         {
-          label: 'Step 5',
-          title: 'Dokumentieren',
-          body: 'Exportiere die Trace, die Audit-Einträge und den Compliance-Status als ein einziges PDF.',
+          label: 'Schritt 5',
+          title: 'Berichten',
+          body: 'Lade den Compliance-Bericht des letzten Builds herunter — 17 Kontrollen, Status pro Kontrolle, file:line-Nachweis, PDF bereit für den Prüfer.',
           icon: '<path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
         },
       ],
     },
     complianceSample: {
-      title: 'Beispiel eines Compliance-Reports',
+      title: 'Beispiel eines Compliance-Berichts',
       comment: '// Compliance report — build #4827 — 2026-08-19T09:42:11Z',
-      bodyHtml: `<span class="text-violet-400">ISO 27001 · Annex A.5.15 — Zugriffskontrolle</span>
+      bodyHtml: `<span class="text-violet-400">ISO 27001 · Annex A.5.15 — Access control</span>
   Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/modules/customers/customer.entity.ts:14
-            @RBAC(&lbrace; read: ['admin', 'sales'], write: ['admin'] &rbrace;)
+  Evidence: src/modules/auth/role-mappings.router.ts:42
+            requirePermission('system.role_mappings.write')
 
-<span class="text-violet-400">NIS2 · Art. 21(2)(d) — Kontrolle &amp; Verwaltung des Zugriffs</span>
+<span class="text-violet-400">NIS2 · Art. 21(2)(i) — Access control policies</span>
   Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/modules/auth/rbac.guard.ts:8
-            MFA enforced on privileged roles
+  Evidence: src/modules/auth/auth.middleware.ts:8
+            permissions expanded per request, enforced server-side
 
-<span class="text-violet-400">OWASP · A01:2021 — Fehlerhafte Zugriffskontrolle</span>
+<span class="text-violet-400">OWASP Top 10 · A01:2021 — Broken Access Control</span>
   Status:   <span class="text-emerald-400">PASS</span>
   Evidence: src/sdk/permissions.check.ts:22
-            Every route guarded by RBAC decorator`,
+            every entity route guarded, no wildcard bypass`,
     },
     capabilities: [
-      'Tamper-evidentes Audit',
+      'Audit-Delta auf Feldebene',
       'RBAC-Reviews',
-      'Step-up auth',
+      'Step-up-Auth',
       'OpenTelemetry',
       'Strukturierte Logs',
-      'ISO-27001-Reports',
+      'ISO-27001-Berichte',
       'NIS2-Mapping',
-      'OWASP scanner',
+      'OWASP-Scanner',
       'Passkeys / MFA',
-      'Anomalieerkennung',
-      'Auto-block',
-      'Trace IDs',
-      'PDF-Reports',
+      'Brute-Force-Sperrung',
+      'Aufbewahrung erzwungen',
+      'Trace-IDs',
+      'PDF-Berichte',
     ],
     quote: {
-      text: 'Früher haben wir vor jedem Audit zwei Wochen damit verbracht, Spreadsheets zu aktualisieren, die längst veraltet waren. Jetzt laden wir ein PDF aus dem letzten Build herunter und leiten es weiter. Als ich dem Auditor zum ersten Mal einen file:line-Report in die Hand gedrückt habe, kam die Frage, ob das echt ist.',
-      attribution: '— SOC lead, reguliertes Fintech',
+      text: 'We used to spend two weeks before every audit updating spreadsheets that were already out of date. Now we download a PDF from the last build and forward it. The first time I handed the auditor a file:line report, they asked me if it was real.',
+      attribution: '— SOC lead, regulated fintech',
     },
-    faqTitle: 'SOC-Team-FAQ',
+    faqTitle: 'SOC-Team FAQ',
     faq: [
       {
-        q: 'Wie tamper-evident sind die Audit-Logs wirklich?',
-        a: 'Jeder Audit-Eintrag enthält den Hash des vorherigen Eintrags — zusammen bilden sie eine Kette. Wer einen alten Eintrag verändert, bricht die Kette, und das ist sofort erkennbar. Das Log ist append-only: Auf der Audit-Tabelle ist weder UPDATE noch DELETE erlaubt, erzwungen auf Datenbankebene. Du kannst die Integrität der Kette jederzeit mit einem eingebauten Befehl prüfen.',
+        q: 'Wie unveränderlich ist der Audit-Trail wirklich?',
+        a: 'Architektonisch, nicht kryptographisch — und wir sagen es offen. Das Produkt enthält keinen Code-Pfad, der eine Audit-Zeile aktualisiert oder löscht: Schreibvorgänge sind per Konstruktion insert-only, und die Tabellen sind monatliche Partitionen, deren einzige Entfernung die Aufbewahrungsrichtlinie ist, die die Datenbank selbst ausführt — standardmäßig 12 Monate, pro Entity konfigurierbar. Jeder Eintrag trägt Akteur, Version und das Before/After-Delta auf Feldebene. Ein Angreifer mit rohem Datenbankzugriff liegt außerhalb jedes Anwendungsperimeters — aber innerhalb des Produkts kann Geschichte nicht umgeschrieben werden. Du kannst jedes Wort davon im Quellcode überprüfen.',
       },
       {
         q: 'Können wir das Audit-Log in unser SIEM exportieren?',
-        a: 'Ja. Das Audit-Log ist eine Standard-Postgres-Tabelle, und die Einträge werden zusätzlich als strukturierte JSON-Logs ausgegeben, die jedes SIEM (Splunk, Elastic, Datadog, Loki) ingestieren kann. Die Trace-IDs in den Audit-Einträgen entsprechen den Trace-IDs in OpenTelemetry — du kannst also Audit-Events mit verteilten Traces korrelieren.',
+        a: 'Ja. Audit-Tabellen sind Standard-Postgres — partitionsausgerichtet und mit den Werkzeugen abfragbar, die ihr bereits habt — und operative Ereignisse werden als strukturierte JSON-Logs emittiert, die jedes SIEM (Splunk, Elastic, Datadog, Loki) aufnehmen kann. OpenTelemetry-Trace-IDs propagieren automatisch über HTTP und NATS, sodass die Traces in eurem Observability-Backend und die Audit-Einträge desselben Vorfalls eine Geschichte erzählen.',
       },
       {
         q: 'Welche Compliance-Frameworks werden out of the box unterstützt?',
-        a: 'ISO 27001 (Annex-A-Kontrollen), NIS2 (Maßnahmen nach Artikel 21(2)), OWASP Top 10 und OWASP ASVS Level 2 werden mit dem Scanner ausgeliefert. Die Rechte betroffener Personen nach GDPR werden über das Audit-Log unterstützt. Der Kontrollkatalog ist erweiterbar — du kannst deine eigenen internen Policies ergänzen.',
+        a: 'Der Scanner prüft ISO-27001-Annex-A-Kontrollen, NIS2-Artikel-21(2)-Maßnahmen, OWASP-Top-10-Kategorien, GDPR- und CCPA-Muster — heute 17 Kontrollen im Katalog, jede mit file:line-Nachweis aus dem tatsächlichen Quellcode, bei jedem Build neu generiert. Der Katalog ist Code: ihn zu erweitern ist ein Pull Request, kein Beschaffungsprozess.',
       },
       {
-        q: 'Wie funktioniert Step-up Authentication bei sensiblen Operationen?',
-        a: 'Du markierst eine Operation in der Entity- oder Route-Definition als "sensibel". Wenn ein User sie ausführen will, prüft das Framework, ob er innerhalb eines konfigurierbaren Zeitfensters eine MFA-Challenge abgeschlossen hat. Falls nicht, stellt es eine Step-up-Challenge — einen Passkey- oder TOTP-Prompt — bevor die Operation erlaubt wird. Challenge und Operation landen beide im Audit-Trail.',
+        q: 'Wie funktioniert Step-up-Authentifizierung für sensible Operationen?',
+        a: 'Du markierst eine Operation als sensibel in der Entity- oder Routendefinition. Wenn ein Benutzer sie versucht, prüft das Framework, ob er eine MFA-Herausforderung innerhalb eines konfigurierbaren Fensters abgeschlossen hat. Wenn nicht, stellt es eine Step-up-Herausforderung — ein Passkey- oder TOTP-Prompt — bevor die Operation erlaubt wird. Herausforderung und Operation landen beide im Audit-Trail.',
       },
       {
-        q: 'Können wir die Regeln zur Anomalieerkennung anpassen?',
-        a: 'Ja. Die Standardregeln decken Häufungen fehlgeschlagener Logins, geografische Anomalien, Privilege Escalations und ungewöhnliche Zugriffsmuster ab. Du kannst Custom Rules auf Basis deiner Business Logic ergänzen. Die Regeln werden in Code definiert, versioniert und sind im Compliance-Report sichtbar.',
+        q: 'Was passiert mit dem Audit-Trail, wenn ein Benutzer seine GDPR-Rechte ausübt?',
+        a: 'Die Person wird gelöscht — der Beweis nicht. Audit-Einträge speichern den Anzeigenamen des Akteurs zum Schreibzeitpunkt eingefroren, sodass das Löschen des Profils niemals die operative Signatur löscht. Das ist bewusstes privacy-positives Design, fundiert auf dem EuGH-Urteil C-484/24 und der Rechtsverpflichtungs- und Rechtsanspruchsbasis von Art. 17(3) GDPR: du kannst Löschung honorieren und trotzdem "wer hat was getan" beantworten — einem Prüfer, einem Gericht oder dir selbst in zwei Jahren.',
       },
     ],
     bottomCta: {
-      title: 'Willst du das Nachweispaket?',
-      body: 'Sieh dir die Doku zu Audit, Compliance und Observability im Detail an. Oder buche eine Session — wir lassen den Scanner live auf einer Beispiel-App laufen.',
+      title: 'Willst du das Beweispaket?',
+      body: 'Sieh dir die Audit-, Compliance- und Observability-Docs im Detail an. Oder buche eine Session — wir führen den Scanner live auf einer Beispiel-App aus.',
     },
   },
   es: {
-    metaTitle: 'PrimeBrick — Casos de uso: SOC Team',
+    metaTitle: 'PrimeBrick — Casos de Uso: Equipo SOC',
     metaDescription:
-      'Primebrick para SOC Teams: evidencia, no promesas. Audit logs tamper-evident, revisiones de acceso a nivel de campo, señales de seguridad en tiempo real, evidencia de compliance descargable.',
-    personaBadge: 'Persona 06 / 06',
+      'Primebrick para equipos SOC: evidencia, no promesas. Un audit trail que ningún code path puede reescribir, retención enforceada por la propia base de datos, bloqueo brute-force, autenticación step-up, evidencia de cumplimiento con referencias file:line.',
+    personaBadge: 'Perfil 06 / 06',
     heroTagline: 'Evidencia, no promesas.',
     heroIntro:
-      'Vigilas el sistema, investigas incidentes y respondes ante los auditores. Primebrick te da un audit trail tamper-evident, revisiones de acceso a nivel de campo, señales de seguridad en tiempo real y evidencia de compliance descargable con referencias file:line — no claims de marketing.',
+      'Vigilas el sistema, investigas incidentes y respondes a los auditores. Primebrick te da un audit trail que ningún code path puede reescribir, diffs before/after a nivel de campo en cada cambio, una retención que la base de datos enforcea por sí misma y evidencia de cumplimiento generada del código fuente real en cada build — no claims de marketing.',
     mock: {
-      windowTitle: 'Audit Log · Señales de seguridad en vivo',
+      windowTitle: 'Audit Log · Señales de seguridad live',
       liveBadge: 'live',
-      logTitle: 'AUDIT LOG TAMPER-EVIDENT',
+      logTitle: 'AUDIT LOG · EVIDENCIA FIELD-LEVEL',
       logRowsHtml: [
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:32:11</span><span class="text-emerald-400">UPDATE</span><span class="text-slate-300">customers[42].creditLimit</span></div>
-                  <div class="pl-24 text-slate-500">actor: admin@acme · before: 5000 → after: 25000 · trace: a1b2c3</div>`,
+                  <div class="pl-24 text-slate-500">actor: admin@acme · before: 5000 → after: 25000 · v15</div>`,
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:28:03</span><span class="text-sky-400">RBAC</span><span class="text-slate-300">role[editor] permissions removed</span></div>
-                  <div class="pl-24 text-slate-500">actor: sec-officer@acme · fields: 3 revoked · trace: d4e5f6</div>`,
+                  <div class="pl-24 text-slate-500">actor: sec-officer@acme · audited row change · v3</div>`,
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:15:47</span><span class="text-amber-400">MFA</span><span class="text-slate-300">step-up auth · password change</span></div>
-                  <div class="pl-24 text-slate-500">actor: cto@acme · fresh MFA verified · trace: g7h8i9</div>`,
-        `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 13:58:22</span><span class="text-rose-400">ALERT</span><span class="text-slate-300">failed login ×5 · IP blocked</span></div>
-                  <div class="pl-24 text-slate-500">source: 203.0.113.42 · auto-blocked · trace: j0k1l2</div>`,
+                  <div class="pl-24 text-slate-500">actor: cto@acme · fresh factor verified · v9</div>`,
+        `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 13:58:22</span><span class="text-rose-400">LOCK</span><span class="text-slate-300">failed sign-in ×5 · account locked</span></div>
+                  <div class="pl-24 text-slate-500">actor: unknown · lockout event recorded · v1</div>`,
       ],
       signalsTitle: 'SEÑALES DE SEGURIDAD',
       signalsRows: [
         { label: 'OpenTelemetry traces', status: 'live', tone: 'emerald' },
         { label: 'Structured logs', status: 'streaming', tone: 'emerald' },
         { label: 'Health checks', status: 'healthy', tone: 'emerald' },
-        { label: 'Anomaly alerts', status: '2 watching', tone: 'amber' },
+        { label: 'Failed-login lockout', status: 'armed', tone: 'emerald' },
       ],
-      complianceTitle: 'INFORME DE COMPLIANCE',
-      complianceMeta: 'ISO 27001 · NIS2 · OWASP',
+      complianceTitle: 'INFORME DE CUMPLIMIENTO',
+      complianceMeta: 'ISO 27001 · NIS2 · GDPR · OWASP',
       complianceEvidence: '17 controles · evidencia file:line',
     },
     changes: [
       {
-        title: 'Audit logs tamper-evident',
-        body: `Cada cambio en una entity queda logueado con actor, timestamp, valores before/after, trace ID y session ID. Los campos de audit los impone el decorator <code class="rounded bg-slate-800 px-1 text-rose-300">@Auditable</code> del framework, no la memoria de un desarrollador. El log es append-only y hash-chained, así que cualquier manipulación es detectable.`,
+        title: 'Un audit trail que ningún code path puede reescribir',
+        body: `Cada cambio de entity se escribe con actor, timestamp, versión y un delta before/after a nivel de campo — impuesto por el framework, no por la memoria de un desarrollador. Ningún code path del producto actualiza o borra una fila de audit: la única eliminación es la retención, ejecutada por la propia base de datos — las particiones expiradas caen según calendario, 12 meses por defecto. La inmutabilidad aquí es arquitectura, no una promesa.`,
         icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
       },
       {
-        title: 'Revisiones de acceso a nivel de campo',
-        body: `Los permisos RBAC y a nivel de schema son descubribles y revisables. Ves exactamente quién puede leer y escribir qué campo, y retiras el acceso con certeza, no a ciegas. El mapa RBAC se genera desde los decorators <code class="rounded bg-slate-800 px-1 text-rose-300">@RBAC</code> en el código — no se mantiene en una hoja de cálculo aparte que diverge de la realidad.`,
+        title: 'Revisiones de acceso sin hojas de cálculo',
+        body: `Los permisos siguen una gramática cerrada, enforceada server-side en cada ruta — y los role mappings son filas de datos governed, así que cada cambio de permisos es en sí mismo un evento auditado. Cuando el auditor pregunta "¿quién puede cambiar los límites de crédito?", abres los role mappings y muestras datos, no una hoja de cálculo. El scanner de cumplimiento corrobora con evidencia file:line de dónde vive el enforcement en el código.`,
         icon: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>',
       },
       {
         title: 'Señales de seguridad en tiempo real',
-        body: 'Las traces de OpenTelemetry, los logs estructurados y los health checks dan al equipo SOC visibilidad en vivo sobre lo que el sistema está haciendo. Correlaciona la acción de un usuario a través de frontend, backend, microservicios y base de datos en una sola trace — sin unir logs a mano, sin correlación de timestamps.',
+        body: 'Trazas OpenTelemetry, logs estructurados y health checks dan al equipo SOC visibilidad live de lo que el sistema está haciendo. La propagación de trazas es automática sobre HTTP y NATS — una petición a través de la API, los microservicios y la query de base de datos comparte un único trace ID. Nada de coser logs, nada de correlación de timestamps.',
         icon: '<path d="M13 10V3L4 14h7v7l9-11h-7z"/>',
       },
       {
-        title: 'Evidencia de compliance descargable',
-        body: 'Los mappings de ISO 27001, NIS2 y OWASP llegan con referencias file:line en informes PDF — listos para los auditores. Generados desde datos de escaneo reales en cada build, no desde una hoja de autoevaluación que alguien actualizó el trimestre pasado. El informe es reproducible: mismo código, mismo informe.',
+        title: 'Evidencia de cumplimiento descargable',
+        body: 'Los mappings ISO 27001, NIS2, GDPR, CCPA y OWASP Top 10 llegan con referencias file:line en informes PDF — listos para los auditores. Generados en cada build escaneando el código fuente real de los repositorios del producto — 17 controles hoy — nunca de una hoja de autoevaluación actualizada el trimestre pasado. El informe es reproducible: mismo código, mismo informe.',
         icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
       },
       {
-        title: 'Step-up authentication para operaciones sensibles',
-        body: 'MFA y passkeys vienen integradas, y las acciones privilegiadas pueden exigir step-up authentication — un nuevo reto MFA antes de permitir la operación. Cambios de contraseña, modificaciones RBAC, aumentos de credit limit: todos protegidos por un factor reciente, no solo por la cookie de sesión.',
+        title: 'Autenticación step-up para operaciones sensibles',
+        body: 'MFA y passkeys están integrados, y las acciones privilegiadas pueden requerir autenticación step-up — un nuevo desafío MFA antes de permitir la operación. Cambios de contraseña, modificaciones de permisos, operaciones críticas: todos protegidos por un factor fresco, no solo por la cookie de sesión.',
         icon: '<path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-6 6m0 0v4m0-4H9m6 0a6 6 0 006-6V7a6 6 0 00-6-6H9a6 6 0 00-6 6v2"/>',
       },
       {
-        title: 'Detección de anomalías y alerting',
-        body: 'Los logins fallidos, los patrones de acceso inusuales, las escaladas de privilegios y las anomalías geográficas se detectan y se marcan automáticamente. Los fallos repetidos disparan un auto-bloqueo. El equipo SOC ve los alerts en tiempo real, con el contexto completo de la trace adjunto.',
+        title: 'Protección brute-force que no te espera',
+        body: 'Cada intento de login — éxito o fracaso — se registra como auth event de primera clase. Los fallos repetidos bloquean la cuenta, y el bloqueo mismo emite un evento auditable, así el SOC ve el ataque y la respuesta en el mismo rastro. El brute-force de credenciales choca con un muro que ya está levantado — ningún bolt-on que configurar.',
         icon: '<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>',
       },
       {
         title: 'Respuesta a incidentes con contexto completo',
-        body: 'Un único trace ID sigue un incidente desde el alert del navegador a través de la API, la query a la base de datos y la entrada del audit log. Sin unir logs a mano entre servidores, sin correlación de timestamps entre zonas horarias. Abres la trace, ves toda la historia, escribes el postmortem.',
+        body: 'Un único trace ID sigue una petición desde la API a través de los servicios hasta la base de datos — la propagación es automática, no opt-in. El audit trail te da el before/after a nivel de campo de cada cambio, con el actor congelado en el momento de escritura. Abres la traza, ves la historia, escribes el postmortem.',
         icon: '<path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
       },
       {
-        title: 'Revisiones de acceso sin hojas de cálculo',
-        body: `El mapa RBAC se genera desde el código, así que siempre está actualizado. Cuando el auditor pregunta "¿quién puede modificar el campo credit limit?", abres el panel de revisión RBAC y se lo muestras. Ninguna hoja que mantener, ningún "lo actualizo la semana que viene", ninguna desviación.`,
+        title: 'Un borrado que no destruye tu evidencia',
+        body: `Ingeniería privacy-positive: el audit trail conserva el display name del actor congelado en el momento de escritura. Cuando una persona ejerce sus derechos GDPR y su perfil es borrado, la persona desaparece — la firma operativa sobrevive. Atribución sin vigilancia, fundada en el caso TJUE C-484/24 y el Art. 17(3) GDPR: obligaciones legales y reclamaciones legales son razones legítimas para conservar evidencia. Tu audit trail y tu postura GDPR dejan de combatirse.`,
         icon: '<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>',
       },
     ],
@@ -639,174 +652,174 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       title: 'Workflow de respuesta a incidentes',
       steps: [
         {
-          label: 'Step 1',
+          label: 'Paso 1',
           title: 'Detectar',
-          body: 'Salta el alert de anomalía. El auto-bloqueo actúa ante los fallos repetidos.',
+          body: 'Los logins fallidos repetidos bloquean la cuenta — el bloqueo mismo es un evento auditable.',
           icon: '<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>',
         },
         {
-          label: 'Step 2',
-          title: 'Tracear',
-          body: 'Abre el trace ID desde el alert. Ve navegador → API → DB en una sola vista.',
+          label: 'Paso 2',
+          title: 'Trazar',
+          body: 'Abre la traza. Ve API → servicios → base de datos en una sola vista — la propagación es automática.',
           icon: '<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>',
         },
         {
-          label: 'Step 3',
+          label: 'Paso 3',
           title: 'Investigar',
-          body: 'Cruza la entrada del audit log con el mismo trace ID. Contexto completo.',
+          body: 'Cruza las entradas de audit: before/after a nivel de campo, actor congelado en la escritura, versión por versión.',
           icon: '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/>',
         },
         {
-          label: 'Step 4',
+          label: 'Paso 4',
           title: 'Remediar',
-          body: 'Revoca el acceso, rota las claves, bloquea la IP. Todas las acciones quedan a su vez registradas en el audit log.',
+          body: 'Revoca accesos, resetea credenciales, revisa los role mappings. Cada acción de remediación es en sí misma auditada.',
           icon: '<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
         },
         {
-          label: 'Step 5',
-          title: 'Documentar',
-          body: 'Exporta la trace, las entradas de audit y el estado de compliance en un único PDF.',
+          label: 'Paso 5',
+          title: 'Reportar',
+          body: 'Descarga el informe de cumplimiento del último build — 17 controles, estado por control, evidencia file:line, PDF listo para el auditor.',
           icon: '<path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
         },
       ],
     },
     complianceSample: {
-      title: 'Ejemplo de informe de compliance',
+      title: 'Ejemplo de informe de cumplimiento',
       comment: '// Compliance report — build #4827 — 2026-08-19T09:42:11Z',
-      bodyHtml: `<span class="text-violet-400">ISO 27001 · Annex A.5.15 — Control de acceso</span>
+      bodyHtml: `<span class="text-violet-400">ISO 27001 · Annex A.5.15 — Access control</span>
   Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/modules/customers/customer.entity.ts:14
-            @RBAC(&lbrace; read: ['admin', 'sales'], write: ['admin'] &rbrace;)
+  Evidence: src/modules/auth/role-mappings.router.ts:42
+            requirePermission('system.role_mappings.write')
 
-<span class="text-violet-400">NIS2 · Art. 21(2)(d) — Control &amp; gestión de accesos</span>
+<span class="text-violet-400">NIS2 · Art. 21(2)(i) — Access control policies</span>
   Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/modules/auth/rbac.guard.ts:8
-            MFA enforced on privileged roles
+  Evidence: src/modules/auth/auth.middleware.ts:8
+            permissions expanded per request, enforced server-side
 
-<span class="text-violet-400">OWASP · A01:2021 — Control de acceso comprometido</span>
+<span class="text-violet-400">OWASP Top 10 · A01:2021 — Broken Access Control</span>
   Status:   <span class="text-emerald-400">PASS</span>
   Evidence: src/sdk/permissions.check.ts:22
-            Every route guarded by RBAC decorator`,
+            every entity route guarded, no wildcard bypass`,
     },
     capabilities: [
-      'Audit tamper-evident',
-      'Revisiones RBAC',
+      'Audit delta field-level',
+      'RBAC reviews',
       'Step-up auth',
       'OpenTelemetry',
       'Logs estructurados',
       'Informes ISO 27001',
-      'Mapping NIS2',
+      'NIS2 mapping',
       'OWASP scanner',
       'Passkeys / MFA',
-      'Detección de anomalías',
-      'Auto-block',
+      'Bloqueo brute-force',
+      'Retención enforceada',
       'Trace IDs',
       'Informes PDF',
     ],
     quote: {
-      text: 'Antes de cada audit pasábamos dos semanas actualizando hojas de cálculo que ya estaban obsoletas. Ahora descargamos un PDF del último build y lo reenviamos. La primera vez que le entregué al auditor un informe con referencias file:line, me preguntó si era real.',
-      attribution: '— SOC lead, fintech regulada',
+      text: 'We used to spend two weeks before every audit updating spreadsheets that were already out of date. Now we download a PDF from the last build and forward it. The first time I handed the auditor a file:line report, they asked me if it was real.',
+      attribution: '— SOC lead, regulated fintech',
     },
-    faqTitle: 'FAQ SOC Team',
+    faqTitle: 'FAQ Equipo SOC',
     faq: [
       {
-        q: '¿Cómo de tamper-evident son realmente los audit logs?',
-        a: 'Cada entrada de audit incluye el hash de la entrada anterior, formando una cadena. Modificar una entrada antigua rompe la cadena y es inmediatamente detectable. El log es append-only — no se permite ningún UPDATE o DELETE en la tabla de audit, impuesto a nivel de base de datos. Puedes verificar la integridad de la cadena en cualquier momento con un comando integrado.',
+        q: '¿Cuán inmutable es el audit trail, realmente?',
+        a: 'Arquitectónicamente, no criptográficamente — y lo decimos claramente. El producto no contiene ningún code path que actualice o borre una fila de audit: las escrituras son insert-only por construcción, y las tablas son particiones mensuales cuya única eliminación es la política de retención que la base de datos ejecuta por sí misma — 12 meses por defecto, configurable por entity. Cada entrada lleva actor, versión y el delta before/after a nivel de campo. Un atacante con acceso raw a la base de datos está fuera de cualquier perímetro aplicativo — pero dentro del producto, la historia no se reescribe. Puedes verificar cada palabra en el código fuente.',
       },
       {
-        q: '¿Podemos exportar el audit log a nuestro SIEM?',
-        a: 'Sí. El audit log es una tabla Postgres estándar, y las entradas también se emiten como logs JSON estructurados que cualquier SIEM (Splunk, Elastic, Datadog, Loki) puede ingerir. Los trace IDs en las entradas de audit coinciden con los trace IDs de OpenTelemetry, así que puedes correlacionar los eventos de audit con traces distribuidas.',
+        q: '¿Podemos exportar el log de audit a nuestro SIEM?',
+        a: 'Sí. Las tablas de audit son Postgres estándar — alineadas a las particiones y consultables con las herramientas que ya tenéis — y los eventos operativos se emiten como logs JSON estructurados que cualquier SIEM (Splunk, Elastic, Datadog, Loki) puede ingerir. Los trace IDs OpenTelemetry se propagan automáticamente sobre HTTP y NATS, así las trazas en vuestro backend de observabilidad y las entradas de audit del mismo incidente cuentan una sola historia.',
       },
       {
-        q: '¿Qué frameworks de compliance se soportan out of the box?',
-        a: 'ISO 27001 (controles Annex A), NIS2 (medidas del Artículo 21(2)), OWASP Top 10 y OWASP ASVS Level 2 vienen con el scanner. Los derechos de los interesados del GDPR se soportan vía el audit log. El catálogo de controles es extensible — puedes añadir tus propias políticas internas.',
+        q: '¿Qué frameworks de cumplimiento se soportan out of the box?',
+        a: 'El scanner verifica controles ISO 27001 Annex A, medidas NIS2 Artículo 21(2), categorías OWASP Top 10, patrones GDPR y CCPA — 17 controles en el catálogo hoy, cada uno con evidencia file:line del código fuente real, regenerada en cada build. El catálogo es código: extenderlo es un pull request, no un proceso de procurement.',
       },
       {
-        q: '¿Cómo funciona la step-up authentication para operaciones sensibles?',
-        a: 'Marcas una operación como "sensible" en la definición de la entity o de la route. Cuando un usuario la intenta, el framework verifica si ha completado un reto MFA dentro de una ventana configurable. Si no, emite un reto step-up — un prompt de passkey o TOTP — antes de permitir la operación. El reto y la operación quedan ambos registrados en el audit trail.',
+        q: '¿Cómo funciona la autenticación step-up para operaciones sensibles?',
+        a: 'Marcas una operación como sensible en la definición de la entity o de la ruta. Cuando un usuario la intenta, el framework verifica si ha completado un desafío MFA dentro de una ventana configurable. Si no, emite un desafío step-up — una passkey o un prompt TOTP — antes de permitir la operación. El desafío y la operación acaban ambos en el audit trail.',
       },
       {
-        q: '¿Podemos personalizar las reglas de detección de anomalías?',
-        a: 'Sí. Las reglas por defecto cubren ráfagas de logins fallidos, anomalías geográficas, escaladas de privilegios y patrones de acceso inusuales. Puedes añadir reglas custom basadas en tu business logic. Las reglas se definen en código, están versionadas y son visibles en el informe de compliance.',
+        q: '¿Qué pasa con el audit trail cuando un usuario ejerce sus derechos GDPR?',
+        a: 'La persona es borrada — la evidencia no. Las entradas de audit conservan el display name del actor congelado en el momento de escritura, así que eliminar el perfil nunca elimina la firma operativa. Es diseño privacy-positive deliberado, fundado en el caso TJUE C-484/24 y en la base de obligación legal y reclamaciones legales del Art. 17(3) GDPR: puedes honrar el borrado y aun así responder "quién hizo qué" — a un auditor, a un tribunal, o a ti mismo dentro de dos años.',
       },
     ],
     bottomCta: {
       title: '¿Quieres el paquete de evidencia?',
-      body: 'Consulta en detalle la documentación de audit, compliance y observabilidad. O reserva una sesión — ejecutamos el scanner en vivo sobre una app de ejemplo.',
+      body: 'Ve la documentación de audit, cumplimiento y observabilidad en detalle. O reserva una sesión — ejecutamos el scanner en una app de ejemplo en vivo.',
     },
   },
   pt: {
-    metaTitle: 'PrimeBrick — Casos de uso: SOC Team',
+    metaTitle: 'PrimeBrick — Casos de Uso: Equipe SOC',
     metaDescription:
-      'Primebrick para SOC Teams: evidência, não promessas. Audit logs tamper-evident, revisões de acesso a nível de campo, sinais de segurança em tempo real, evidência de compliance descarregável.',
-    personaBadge: 'Persona 06 / 06',
-    heroTagline: 'Evidência, não promessas.',
+      'Primebrick para equipes SOC: evidências, não promessas. Um audit trail que nenhum code path pode reescrever, retenção enforced pelo próprio banco de dados, bloqueio brute-force, autenticação step-up, evidências de compliance com referências file:line.',
+    personaBadge: 'Perfil 06 / 06',
+    heroTagline: 'Evidências, não promessas.',
     heroIntro:
-      'Vigias o sistema, investigas incidentes e respondes perante os auditores. A Primebrick dá-te um audit trail tamper-evident, revisões de acesso a nível de campo, sinais de segurança em tempo real e evidência de compliance descarregável com referências file:line — não claims de marketing.',
+      'Você vigia o sistema, investiga incidentes e responde a auditores. A Primebrick te dá um audit trail que nenhum code path pode reescrever, diffs before/after a nível de campo em cada mudança, uma retenção que o banco de dados enforce por si mesmo e evidências de compliance geradas do código-fonte real em cada build — não claims de marketing.',
     mock: {
-      windowTitle: 'Audit Log · Sinais de segurança ao vivo',
+      windowTitle: 'Audit Log · Sinais de segurança live',
       liveBadge: 'live',
-      logTitle: 'AUDIT LOG TAMPER-EVIDENT',
+      logTitle: 'AUDIT LOG · EVIDÊNCIA FIELD-LEVEL',
       logRowsHtml: [
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:32:11</span><span class="text-emerald-400">UPDATE</span><span class="text-slate-300">customers[42].creditLimit</span></div>
-                  <div class="pl-24 text-slate-500">actor: admin@acme · before: 5000 → after: 25000 · trace: a1b2c3</div>`,
+                  <div class="pl-24 text-slate-500">actor: admin@acme · before: 5000 → after: 25000 · v15</div>`,
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:28:03</span><span class="text-sky-400">RBAC</span><span class="text-slate-300">role[editor] permissions removed</span></div>
-                  <div class="pl-24 text-slate-500">actor: sec-officer@acme · fields: 3 revoked · trace: d4e5f6</div>`,
+                  <div class="pl-24 text-slate-500">actor: sec-officer@acme · audited row change · v3</div>`,
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:15:47</span><span class="text-amber-400">MFA</span><span class="text-slate-300">step-up auth · password change</span></div>
-                  <div class="pl-24 text-slate-500">actor: cto@acme · fresh MFA verified · trace: g7h8i9</div>`,
-        `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 13:58:22</span><span class="text-rose-400">ALERT</span><span class="text-slate-300">failed login ×5 · IP blocked</span></div>
-                  <div class="pl-24 text-slate-500">source: 203.0.113.42 · auto-blocked · trace: j0k1l2</div>`,
+                  <div class="pl-24 text-slate-500">actor: cto@acme · fresh factor verified · v9</div>`,
+        `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 13:58:22</span><span class="text-rose-400">LOCK</span><span class="text-slate-300">failed sign-in ×5 · account locked</span></div>
+                  <div class="pl-24 text-slate-500">actor: unknown · lockout event recorded · v1</div>`,
       ],
       signalsTitle: 'SINAIS DE SEGURANÇA',
       signalsRows: [
         { label: 'OpenTelemetry traces', status: 'live', tone: 'emerald' },
         { label: 'Structured logs', status: 'streaming', tone: 'emerald' },
         { label: 'Health checks', status: 'healthy', tone: 'emerald' },
-        { label: 'Anomaly alerts', status: '2 watching', tone: 'amber' },
+        { label: 'Failed-login lockout', status: 'armed', tone: 'emerald' },
       ],
       complianceTitle: 'RELATÓRIO DE COMPLIANCE',
-      complianceMeta: 'ISO 27001 · NIS2 · OWASP',
-      complianceEvidence: '17 controlos · evidência file:line',
+      complianceMeta: 'ISO 27001 · NIS2 · GDPR · OWASP',
+      complianceEvidence: '17 controles · evidência file:line',
     },
     changes: [
       {
-        title: 'Audit logs tamper-evident',
-        body: `Cada alteração a uma entity é registada com actor, timestamp, valores before/after, trace ID e session ID. Os campos de audit são impostos pelo decorator <code class="rounded bg-slate-800 px-1 text-rose-300">@Auditable</code> do framework, não pela memória de um programador. O log é append-only e hash-chained, por isso qualquer manipulação é detetável.`,
+        title: 'Um audit trail que nenhum code path pode reescrever',
+        body: `Cada mudança de entity é escrita com ator, timestamp, versão e um delta before/after a nível de campo — imposto pelo framework, não pela memória de um desenvolvedor. Nenhum code path no produto atualiza ou apaga uma linha de audit: a única remoção é a retenção, executada pelo próprio banco de dados — partições expiradas caem no calendário, 12 meses por padrão. Imutabilidade aqui é arquitetura, não uma promessa.`,
         icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
       },
       {
-        title: 'Revisões de acesso a nível de campo',
-        body: `As permissões RBAC e a nível de schema podem ser descobertas e revistas. Vês exatamente quem pode ler e escrever cada campo, e retiras o acesso com certeza, não às cegas. O mapa RBAC é gerado a partir dos decorators <code class="rounded bg-slate-800 px-1 text-rose-300">@RBAC</code> no código — não é mantido numa folha de cálculo separada que diverge da realidade.`,
+        title: 'Revisões de acesso sem planilhas',
+        body: `As permissões seguem uma gramática fechada, enforced server-side em cada rota — e os role mappings são linhas de dados governed, então cada mudança de permissão é ela mesma um evento auditado. Quando o auditor pergunta "quem pode alterar limites de crédito?", você abre os role mappings e mostra dados, não uma planilha. O scanner de compliance corrobora com evidência file:line de onde vive o enforcement no código.`,
         icon: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>',
       },
       {
         title: 'Sinais de segurança em tempo real',
-        body: 'As traces de OpenTelemetry, os logs estruturados e os health checks dão à equipa SOC visibilidade ao vivo sobre o que o sistema está a fazer. Correlaciona a ação de um utilizador através de frontend, backend, microserviços e base de dados numa única trace — sem juntar logs à mão, sem correlação de timestamps.',
+        body: 'Traces OpenTelemetry, logs estruturados e health checks dão à equipe SOC visibilidade live do que o sistema está fazendo. A propagação de traces é automática sobre HTTP e NATS — uma requisição através da API, dos microsserviços e da query no banco compartilha um único trace ID. Nada de costurar logs, nada de correlação de timestamps.',
         icon: '<path d="M13 10V3L4 14h7v7l9-11h-7z"/>',
       },
       {
-        title: 'Evidência de compliance descarregável',
-        body: 'Os mappings de ISO 27001, NIS2 e OWASP chegam com referências file:line em relatórios PDF — prontos para os auditores. Gerados a partir de dados de scan reais em cada build, não a partir de uma folha de autoavaliação que alguém atualizou no trimestre passado. O relatório é reproduzível: mesmo código, mesmo relatório.',
+        title: 'Evidências de compliance baixáveis',
+        body: 'Os mappings ISO 27001, NIS2, GDPR, CCPA e OWASP Top 10 chegam com referências file:line em relatórios PDF — prontos para auditores. Gerados em cada build escaneando o código-fonte real dos repositórios do produto — 17 controles hoje — nunca de uma planilha de autoavaliação atualizada no trimestre passado. O relatório é reproduzível: mesmo código, mesmo relatório.',
         icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
       },
       {
-        title: 'Step-up authentication para operações sensíveis',
-        body: 'MFA e passkeys vêm integradas, e as ações privilegiadas podem exigir step-up authentication — um novo desafio MFA antes de a operação ser permitida. Mudanças de password, modificações RBAC, aumentos de credit limit: todos protegidos por um fator recente, não apenas pela cookie de sessão.',
+        title: 'Autenticação step-up para operações sensíveis',
+        body: 'MFA e passkeys são integrados, e ações privilegiadas podem exigir autenticação step-up — um novo desafio MFA antes da operação ser permitida. Mudanças de senha, modificações de permissões, operações críticas: todas protegidas por um fator fresco, não apenas pelo cookie de sessão.',
         icon: '<path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-6 6m0 0v4m0-4H9m6 0a6 6 0 006-6V7a6 6 0 00-6-6H9a6 6 0 00-6 6v2"/>',
       },
       {
-        title: 'Deteção de anomalias e alerting',
-        body: 'Logins falhados, padrões de acesso invulgares, escaladas de privilégios e anomalias geográficas são detetados e assinalados automaticamente. Falhas repetidas desencadeiam um auto-bloqueio. A equipa SOC vê os alerts em tempo real, com o contexto completo da trace em anexo.',
+        title: 'Proteção brute-force que não espera por você',
+        body: 'Cada tentativa de login — sucesso ou falha — é registrada como auth event de primeira classe. Falhas repetidas bloqueiam a conta, e o bloqueio em si emite um evento auditável, assim o SOC vê o ataque e a resposta no mesmo rastro. Brute-force de credenciais bate num muro que já está erguido — nenhum bolt-on para configurar.',
         icon: '<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>',
       },
       {
         title: 'Resposta a incidentes com contexto completo',
-        body: 'Um único trace ID segue um incidente desde o alert do browser através da API, da query à base de dados e da entrada do audit log. Sem juntar logs à mão entre servidores, sem correlação de timestamps entre fusos horários. Abres a trace, vês a história toda, escreves o postmortem.',
+        body: 'Um único trace ID segue uma requisição da API através dos serviços até o banco de dados — a propagação é automática, não opt-in. O audit trail te dá o before/after a nível de campo de cada mudança, com o ator congelado no momento da escrita. Você abre o trace, vê a história, escreve o postmortem.',
         icon: '<path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
       },
       {
-        title: 'Revisões de acesso sem folhas de cálculo',
-        body: `O mapa RBAC é gerado a partir do código, por isso está sempre atualizado. Quando o auditor pergunta "quem pode alterar o campo credit limit?", abres o painel de revisão RBAC e mostras-lho. Nenhuma folha para manter, nenhum "eu atualizo isso na próxima semana", nenhum desvio.`,
+        title: 'Um apagamento que não destrói suas evidências',
+        body: `Engenharia privacy-positive: o audit trail armazena o display name do ator congelado no momento da escrita. Quando uma pessoa exerce seus direitos GDPR e seu perfil é apagado, a pessoa desaparece — a assinatura operacional sobrevive. Atribuição sem vigilância, fundamentada no caso TJUE C-484/24 e no Art. 17(3) GDPR: obrigações legais e reclamações legais são razões legítimas para conservar evidência. Seu audit trail e sua postura GDPR param de brigar entre si.`,
         icon: '<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>',
       },
     ],
@@ -814,33 +827,33 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       title: 'Workflow de resposta a incidentes',
       steps: [
         {
-          label: 'Step 1',
-          title: 'Detetar',
-          body: 'O alert de anomalia dispara. O auto-bloqueio entra em ação com as falhas repetidas.',
+          label: 'Passo 1',
+          title: 'Detectar',
+          body: 'Logins falhos repetidos bloqueiam a conta — o bloqueio em si é um evento auditável.',
           icon: '<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>',
         },
         {
-          label: 'Step 2',
-          title: 'Tracear',
-          body: 'Abre o trace ID a partir do alert. Vê browser → API → DB numa única vista.',
+          label: 'Passo 2',
+          title: 'Rastrear',
+          body: 'Abra o trace. Veja API → serviços → banco de dados numa única visão — a propagação é automática.',
           icon: '<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>',
         },
         {
-          label: 'Step 3',
+          label: 'Passo 3',
           title: 'Investigar',
-          body: 'Cruza a entrada do audit log com o mesmo trace ID. Contexto completo.',
+          body: 'Cruze as entradas de audit: before/after a nível de campo, ator congelado na escrita, versão por versão.',
           icon: '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/>',
         },
         {
-          label: 'Step 4',
+          label: 'Passo 4',
           title: 'Remediar',
-          body: 'Revoga o acesso, roda as chaves, bloqueia o IP. Todas as ações ficam, elas próprias, registadas no audit log.',
+          body: 'Revogue acessos, resete credenciais, revise os role mappings. Cada ação de remediação é ela mesma auditada.',
           icon: '<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
         },
         {
-          label: 'Step 5',
-          title: 'Documentar',
-          body: 'Exporta a trace, as entradas de audit e o estado de compliance num único PDF.',
+          label: 'Passo 5',
+          title: 'Reportar',
+          body: 'Baixe o relatório de compliance do último build — 17 controles, status por controle, evidência file:line, PDF pronto para o auditor.',
           icon: '<path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
         },
       ],
@@ -848,241 +861,241 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
     complianceSample: {
       title: 'Exemplo de relatório de compliance',
       comment: '// Compliance report — build #4827 — 2026-08-19T09:42:11Z',
-      bodyHtml: `<span class="text-violet-400">ISO 27001 · Annex A.5.15 — Controlo de acesso</span>
+      bodyHtml: `<span class="text-violet-400">ISO 27001 · Annex A.5.15 — Access control</span>
   Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/modules/customers/customer.entity.ts:14
-            @RBAC(&lbrace; read: ['admin', 'sales'], write: ['admin'] &rbrace;)
+  Evidence: src/modules/auth/role-mappings.router.ts:42
+            requirePermission('system.role_mappings.write')
 
-<span class="text-violet-400">NIS2 · Art. 21(2)(d) — Controlo &amp; gestão de acessos</span>
+<span class="text-violet-400">NIS2 · Art. 21(2)(i) — Access control policies</span>
   Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/modules/auth/rbac.guard.ts:8
-            MFA enforced on privileged roles
+  Evidence: src/modules/auth/auth.middleware.ts:8
+            permissions expanded per request, enforced server-side
 
-<span class="text-violet-400">OWASP · A01:2021 — Controlo de acesso comprometido</span>
+<span class="text-violet-400">OWASP Top 10 · A01:2021 — Broken Access Control</span>
   Status:   <span class="text-emerald-400">PASS</span>
   Evidence: src/sdk/permissions.check.ts:22
-            Every route guarded by RBAC decorator`,
+            every entity route guarded, no wildcard bypass`,
     },
     capabilities: [
-      'Audit tamper-evident',
-      'Revisões RBAC',
+      'Audit delta field-level',
+      'RBAC reviews',
       'Step-up auth',
       'OpenTelemetry',
       'Logs estruturados',
       'Relatórios ISO 27001',
-      'Mapping NIS2',
+      'NIS2 mapping',
       'OWASP scanner',
       'Passkeys / MFA',
-      'Deteção de anomalias',
-      'Auto-block',
+      'Bloqueio brute-force',
+      'Retenção enforced',
       'Trace IDs',
       'Relatórios PDF',
     ],
     quote: {
-      text: 'Antes de cada audit passávamos duas semanas a atualizar folhas de cálculo já desatualizadas. Agora descarregamos um PDF do último build e reencaminhamo-lo. Da primeira vez que entreguei ao auditor um relatório com referências file:line, ele perguntou-me se aquilo era real.',
-      attribution: '— SOC lead, fintech regulada',
+      text: 'We used to spend two weeks before every audit updating spreadsheets that were already out of date. Now we download a PDF from the last build and forward it. The first time I handed the auditor a file:line report, they asked me if it was real.',
+      attribution: '— SOC lead, regulated fintech',
     },
-    faqTitle: 'FAQ SOC Team',
+    faqTitle: 'FAQ Equipe SOC',
     faq: [
       {
-        q: 'Quão tamper-evident são realmente os audit logs?',
-        a: 'Cada entrada de audit inclui o hash da entrada anterior, formando uma cadeia. Alterar uma entrada antiga quebra a cadeia e é imediatamente detetável. O log é append-only — nenhum UPDATE ou DELETE é permitido na tabela de audit, imposto ao nível da base de dados. Podes verificar a integridade da cadeia a qualquer momento com um comando integrado.',
+        q: 'Quão imutável é o audit trail, realmente?',
+        a: 'Arquitetonicamente, não criptograficamente — e dizemos isso claramente. O produto não contém nenhum code path que atualize ou apague uma linha de audit: escritas são insert-only por construção, e as tabelas são partições mensais cuja única remoção é a política de retenção que o banco de dados executa por si mesmo — 12 meses por padrão, configurável por entity. Cada entrada carrega ator, versão e o delta before/after a nível de campo. Um atacante com acesso raw ao banco está fora de qualquer perímetro aplicativo — mas dentro do produto, a história não se reescreve. Você pode verificar cada palavra no código-fonte.',
       },
       {
-        q: 'Podemos exportar o audit log para o nosso SIEM?',
-        a: 'Sim. O audit log é uma tabela Postgres padrão, e as entradas também são emitidas como logs JSON estruturados que qualquer SIEM (Splunk, Elastic, Datadog, Loki) consegue ingerir. Os trace IDs nas entradas de audit correspondem aos trace IDs do OpenTelemetry, por isso podes correlacionar eventos de audit com traces distribuídas.',
+        q: 'Podemos exportar o log de audit para nosso SIEM?',
+        a: 'Sim. As tabelas de audit são Postgres padrão — alinhadas às partições e consultáveis com as ferramentas que vocês já têm — e eventos operacionais são emitidos como logs JSON estruturados que qualquer SIEM (Splunk, Elastic, Datadog, Loki) pode ingerir. Trace IDs OpenTelemetry propagam automaticamente sobre HTTP e NATS, assim os traces no seu backend de observabilidade e as entradas de audit do mesmo incidente contam uma só história.',
       },
       {
-        q: 'Que frameworks de compliance são suportados out of the box?',
-        a: 'ISO 27001 (controlos do Annex A), NIS2 (medidas do Artigo 21(2)), OWASP Top 10 e OWASP ASVS Level 2 vêm com o scanner. Os direitos dos titulares dos dados do GDPR são suportados através do audit log. O catálogo de controlos é extensível — podes acrescentar as tuas próprias políticas internas.',
+        q: 'Quais frameworks de compliance são suportados out of the box?',
+        a: 'O scanner verifica controles ISO 27001 Annex A, medidas NIS2 Artigo 21(2), categorias OWASP Top 10, padrões GDPR e CCPA — 17 controles no catálogo hoje, cada um com evidência file:line do código-fonte real, regenerada em cada build. O catálogo é código: estendê-lo é um pull request, não um processo de procurement.',
       },
       {
-        q: 'Como funciona a step-up authentication para operações sensíveis?',
-        a: 'Marcas uma operação como "sensível" na definição da entity ou da route. Quando um utilizador a tenta, o framework verifica se ele completou um desafio MFA dentro de uma janela configurável. Se não, emite um desafio step-up — um prompt de passkey ou TOTP — antes de permitir a operação. O desafio e a operação ficam ambos registados no audit trail.',
+        q: 'Como funciona a autenticação step-up para operações sensíveis?',
+        a: 'Você marca uma operação como sensível na definição da entity ou da rota. Quando um usuário a tenta, o framework verifica se ele completou um desafio MFA dentro de uma janela configurável. Se não, emite um desafio step-up — uma passkey ou um prompt TOTP — antes de permitir a operação. O desafio e a operação caem ambos no audit trail.',
       },
       {
-        q: 'Podemos personalizar as regras de deteção de anomalias?',
-        a: 'Sim. As regras por defeito cobrem rajadas de logins falhados, anomalias geográficas, escaladas de privilégios e padrões de acesso invulgares. Podes adicionar regras custom baseadas na tua business logic. As regras são definidas em código, versionadas e visíveis no relatório de compliance.',
+        q: 'O que acontece com o audit trail quando um usuário exerce seus direitos GDPR?',
+        a: 'A pessoa é apagada — a evidência não. As entradas de audit armazenam o display name do ator congelado no momento da escrita, então apagar o perfil nunca apaga a assinatura operacional. É design privacy-positive deliberado, fundamentado no caso TJUE C-484/24 e na base de obrigação legal e reclamações legais do Art. 17(3) GDPR: você pode honrar o apagamento e ainda responder "quem fez o quê" — a um auditor, a um tribunal, ou a você mesmo daqui a dois anos.',
       },
     ],
     bottomCta: {
-      title: 'Queres o pacote de evidência?',
-      body: 'Vê a documentação de audit, compliance e observabilidade em detalhe. Ou marca uma sessão — corremos o scanner ao vivo numa app de exemplo.',
+      title: 'Quer o pacote de evidências?',
+      body: 'Veja a documentação de audit, compliance e observabilidade em detalhe. Ou reserve uma sessão — executamos o scanner num app de exemplo ao vivo.',
     },
   },
   fr: {
-    metaTitle: "PrimeBrick — Cas d'usage : SOC Team",
+    metaTitle: "PrimeBrick — Cas d'Usage : Équipe SOC",
     metaDescription:
-      "Primebrick pour les SOC Teams : des preuves, pas des promesses. Audit logs tamper-evident, revues d'accès au niveau des champs, signaux de sécurité en temps réel, preuves de compliance téléchargeables.",
-    personaBadge: 'Persona 06 / 06',
+      "Primebrick pour les équipes SOC : des preuves, pas des promesses. Un audit trail qu'aucun code path ne peut réécrire, rétention enforced par la base de données elle-même, verrouillage brute-force, authentification step-up, preuves de conformité avec références file:line.",
+    personaBadge: 'Profil 06 / 06',
     heroTagline: 'Des preuves, pas des promesses.',
     heroIntro:
-      "Tu surveilles le système, tu enquêtes sur les incidents et tu rends des comptes aux auditeurs. Primebrick te donne un audit trail tamper-evident, des revues d'accès au niveau des champs, des signaux de sécurité en temps réel et des preuves de compliance téléchargeables avec des références file:line — pas des arguments marketing.",
+      "Vous surveillez le système, enquêtez sur les incidents et répondez aux auditeurs. Primebrick vous donne un audit trail qu'aucun code path ne peut réécrire, des diffs before/after au niveau champ sur chaque modification, une rétention que la base de données enforce elle-même et des preuves de conformité générées du code source réel à chaque build — pas des claims marketing.",
     mock: {
-      windowTitle: 'Audit Log · Signaux de sécurité en direct',
+      windowTitle: 'Audit Log · Signaux de sécurité live',
       liveBadge: 'live',
-      logTitle: 'AUDIT LOG TAMPER-EVIDENT',
+      logTitle: 'AUDIT LOG · PREUVE FIELD-LEVEL',
       logRowsHtml: [
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:32:11</span><span class="text-emerald-400">UPDATE</span><span class="text-slate-300">customers[42].creditLimit</span></div>
-                  <div class="pl-24 text-slate-500">actor: admin@acme · before: 5000 → after: 25000 · trace: a1b2c3</div>`,
+                  <div class="pl-24 text-slate-500">actor: admin@acme · before: 5000 → after: 25000 · v15</div>`,
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:28:03</span><span class="text-sky-400">RBAC</span><span class="text-slate-300">role[editor] permissions removed</span></div>
-                  <div class="pl-24 text-slate-500">actor: sec-officer@acme · fields: 3 revoked · trace: d4e5f6</div>`,
+                  <div class="pl-24 text-slate-500">actor: sec-officer@acme · audited row change · v3</div>`,
         `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 14:15:47</span><span class="text-amber-400">MFA</span><span class="text-slate-300">step-up auth · password change</span></div>
-                  <div class="pl-24 text-slate-500">actor: cto@acme · fresh MFA verified · trace: g7h8i9</div>`,
-        `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 13:58:22</span><span class="text-rose-400">ALERT</span><span class="text-slate-300">failed login ×5 · IP blocked</span></div>
-                  <div class="pl-24 text-slate-500">source: 203.0.113.42 · auto-blocked · trace: j0k1l2</div>`,
+                  <div class="pl-24 text-slate-500">actor: cto@acme · fresh factor verified · v9</div>`,
+        `<div class="flex items-start gap-2 text-slate-400"><span class="text-slate-600">2026-08-19 13:58:22</span><span class="text-rose-400">LOCK</span><span class="text-slate-300">failed sign-in ×5 · account locked</span></div>
+                  <div class="pl-24 text-slate-500">actor: unknown · lockout event recorded · v1</div>`,
       ],
       signalsTitle: 'SIGNAUX DE SÉCURITÉ',
       signalsRows: [
         { label: 'OpenTelemetry traces', status: 'live', tone: 'emerald' },
         { label: 'Structured logs', status: 'streaming', tone: 'emerald' },
         { label: 'Health checks', status: 'healthy', tone: 'emerald' },
-        { label: 'Anomaly alerts', status: '2 watching', tone: 'amber' },
+        { label: 'Failed-login lockout', status: 'armed', tone: 'emerald' },
       ],
-      complianceTitle: 'RAPPORT DE COMPLIANCE',
-      complianceMeta: 'ISO 27001 · NIS2 · OWASP',
-      complianceEvidence: '17 contrôles · preuves file:line',
+      complianceTitle: 'RAPPORT DE CONFORMITÉ',
+      complianceMeta: 'ISO 27001 · NIS2 · GDPR · OWASP',
+      complianceEvidence: '17 contrôles · preuve file:line',
     },
     changes: [
       {
-        title: 'Audit logs tamper-evident',
-        body: `Chaque modification d'une entity est logguée avec acteur, timestamp, valeurs before/after, trace ID et session ID. Les champs d'audit sont imposés par le decorator <code class="rounded bg-slate-800 px-1 text-rose-300">@Auditable</code> du framework, pas par la mémoire d'un développeur. Le log est append-only et hash-chained, donc toute manipulation est détectable.`,
+        title: "Un audit trail qu'aucun code path ne peut réécrire",
+        body: `Chaque modification d'entity est écrite avec acteur, timestamp, version et un delta before/after au niveau champ — imposé par le framework, pas par la mémoire d'un développeur. Aucun code path du produit ne met à jour ni ne supprime une ligne d'audit : la seule suppression est la rétention, exécutée par la base de données elle-même — les partitions expirées tombent selon le calendrier, 12 mois par défaut. L'immutabilité ici est architecture, pas une promesse.`,
         icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
       },
       {
-        title: "Revues d'accès au niveau des champs",
-        body: `Les permissions RBAC et au niveau du schema sont découvrables et révisables. Tu vois exactement qui peut lire et écrire quel champ, et tu retires l'accès avec certitude, pas à tâtons. La cartographie RBAC est générée depuis les decorators <code class="rounded bg-slate-800 px-1 text-rose-300">@RBAC</code> dans le code — pas maintenue dans un tableur séparé qui dérive de la réalité.`,
+        title: 'Revue des accès sans tableur',
+        body: `Les permissions suivent une grammaire fermée, enforced côté serveur sur chaque route — et les role mappings sont des lignes de données governed, donc chaque changement de permission est lui-même un événement audité. Quand l'auditeur demande "qui peut modifier les limites de crédit ?", vous ouvrez les role mappings et montrez des données, pas un tableur. Le scanner de conformité corrobore avec la preuve file:line de où vit l'enforcement dans le code.`,
         icon: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>',
       },
       {
         title: 'Signaux de sécurité en temps réel',
-        body: "Les traces OpenTelemetry, les logs structurés et les health checks donnent à l'équipe SOC une visibilité en direct sur ce que le système est en train de faire. Correle l'action d'un utilisateur à travers frontend, backend, microservices et base de données dans une seule trace — pas d'assemblage manuel des logs, pas de corrélation de timestamps.",
+        body: "Traces OpenTelemetry, logs structurés et health checks donnent à l'équipe SOC une visibilité live sur ce que le système fait. La propagation des traces est automatique sur HTTP et NATS — une requête à travers l'API, les microservices et la requête base de données partage un seul trace ID. Pas de couture de logs, pas de corrélation de timestamps.",
         icon: '<path d="M13 10V3L4 14h7v7l9-11h-7z"/>',
       },
       {
-        title: 'Preuves de compliance téléchargeables',
-        body: "Les mappings ISO 27001, NIS2 et OWASP arrivent avec des références file:line en rapports PDF — prêts pour les auditeurs. Générés depuis de vraies données de scan à chaque build, pas depuis un tableur d'auto-évaluation que quelqu'un a mis à jour le trimestre dernier. Le rapport est reproductible : même code, même rapport.",
+        title: 'Preuves de conformité téléchargeables',
+        body: "Les mappings ISO 27001, NIS2, GDPR, CCPA et OWASP Top 10 arrivent avec références file:line en rapports PDF — prêts pour les auditeurs. Générés à chaque build en scannant le code source réel des dépôts du produit — 17 contrôles aujourd'hui — jamais d'un tableur d'auto-évaluation mis à jour le trimestre dernier. Le rapport est reproductible : même code, même rapport.",
         icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
       },
       {
-        title: 'Step-up authentication pour les opérations sensibles',
-        body: "MFA et passkeys sont intégrées, et les actions privilégiées peuvent exiger une step-up authentication — un nouveau challenge MFA avant que l'opération soit autorisée. Changements de mot de passe, modifications RBAC, augmentations de credit limit : tous protégés par un facteur frais, pas seulement par le cookie de session.",
+        title: 'Authentification step-up pour les opérations sensibles',
+        body: "MFA et passkeys sont intégrés, et les actions privilégiées peuvent exiger une authentification step-up — un nouveau défi MFA avant que l'opération soit permise. Changements de mot de passe, modifications de permissions, opérations critiques : tous protégés par un facteur frais, pas seulement par le cookie de session.",
         icon: '<path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-6 6m0 0v4m0-4H9m6 0a6 6 0 006-6V7a6 6 0 00-6-6H9a6 6 0 00-6 6v2"/>',
       },
       {
-        title: "Détection d'anomalies et alerting",
-        body: "Logins échoués, patterns d'accès inhabituels, escalades de privilèges et anomalies géographiques sont détectés et signalés automatiquement. Les échecs répétés déclenchent un auto-blocage. L'équipe SOC voit les alertes en temps réel, avec le contexte complet de la trace attaché.",
+        title: "Protection brute-force qui ne vous attend pas",
+        body: "Chaque tentative de connexion — succès ou échec — est enregistrée comme auth event de première classe. Les échecs répétés verrouillent le compte, et le verrouillage lui-même émet un événement auditable, ainsi le SOC voit l'attaque et la réponse dans la même piste. Le brute-force des identifiants heurte un mur déjà dressé — aucun bolt-on à configurer.",
         icon: '<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>',
       },
       {
-        title: 'Incident response avec le contexte complet',
-        body: "Un seul trace ID suit un incident depuis l'alerte du navigateur à travers l'API, la requête en base de données et l'entrée d'audit log. Pas d'assemblage manuel des logs entre serveurs, pas de corrélation de timestamps entre fuseaux horaires. Tu ouvres la trace, tu vois toute l'histoire, tu écris le postmortem.",
+        title: 'Réponse aux incidents avec contexte complet',
+        body: "Un seul trace ID suit une requête de l'API à travers les services jusqu'à la base de données — la propagation est automatique, pas opt-in. L'audit trail vous donne le before/after au niveau champ de chaque modification, avec l'acteur figé au moment de l'écriture. Vous ouvrez la trace, vous voyez l'histoire, vous écrivez le postmortem.",
         icon: '<path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
       },
       {
-        title: "Revues d'accès sans tableur",
-        body: `La cartographie RBAC est générée depuis le code, donc elle est toujours à jour. Quand l'auditeur demande "qui peut modifier le champ credit limit ?", tu ouvres le panneau de revue RBAC et tu lui montres. Pas de tableur à maintenir, pas de "je le mets à jour la semaine prochaine", pas de dérive.`,
+        title: "Un effacement qui ne détruit pas vos preuves",
+        body: `Ingénierie privacy-positive : l'audit trail conserve le display name de l'acteur figé au moment de l'écriture. Quand une personne exerce ses droits GDPR et que son profil est effacé, la personne disparaît — la signature opérationnelle survit. Attribution sans surveillance, fondée sur l'arrêt CJUE C-484/24 et l'Art. 17(3) GDPR : obligations légales et droits en justice sont des raisons légitimes de conserver des preuves. Votre audit trail et votre posture GDPR cessent de se combattre.`,
         icon: '<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>',
       },
     ],
     workflow: {
-      title: "Workflow d'incident response",
+      title: "Workflow de réponse aux incidents",
       steps: [
         {
-          label: 'Step 1',
+          label: 'Étape 1',
           title: 'Détecter',
-          body: "L'alerte d'anomalie se déclenche. L'auto-blocage entre en jeu en cas d'échecs répétés.",
+          body: "Les connexions échouées répétées verrouillent le compte — le verrouillage lui-même est un événement auditable.",
           icon: '<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>',
         },
         {
-          label: 'Step 2',
+          label: 'Étape 2',
           title: 'Tracer',
-          body: "Ouvre le trace ID depuis l'alerte. Regarde navigateur → API → DB dans une seule vue.",
+          body: "Ouvrez la trace. Voyez API → services → base de données dans une seule vue — la propagation est automatique.",
           icon: '<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>',
         },
         {
-          label: 'Step 3',
+          label: 'Étape 3',
           title: 'Enquêter',
-          body: "Croise l'entrée d'audit log avec le même trace ID. Contexte complet.",
+          body: "Croisez les entrées d'audit : before/after au niveau champ, acteur figé à l'écriture, version par version.",
           icon: '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/>',
         },
         {
-          label: 'Step 4',
+          label: 'Étape 4',
           title: 'Remédier',
-          body: "Révoque l'accès, fais tourner les clés, bloque l'IP. Toutes les actions sont elles-mêmes auditées.",
+          body: "Révoquez les accès, réinitialisez les identifiants, revisez les role mappings. Chaque action de remédiation est elle-même auditée.",
           icon: '<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
         },
         {
-          label: 'Step 5',
-          title: 'Documenter',
-          body: "Exporte la trace, les entrées d'audit et le statut de compliance dans un seul PDF.",
+          label: 'Étape 5',
+          title: 'Rapporter',
+          body: "Téléchargez le rapport de conformité du dernier build — 17 contrôles, statut par contrôle, preuve file:line, PDF prêt pour l'auditeur.",
           icon: '<path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
         },
       ],
     },
     complianceSample: {
-      title: 'Exemple de rapport de compliance',
+      title: 'Exemple de rapport de conformité',
       comment: '// Compliance report — build #4827 — 2026-08-19T09:42:11Z',
-      bodyHtml: `<span class="text-violet-400">ISO 27001 · Annex A.5.15 — Contrôle d'accès</span>
+      bodyHtml: `<span class="text-violet-400">ISO 27001 · Annex A.5.15 — Access control</span>
   Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/modules/customers/customer.entity.ts:14
-            @RBAC(&lbrace; read: ['admin', 'sales'], write: ['admin'] &rbrace;)
+  Evidence: src/modules/auth/role-mappings.router.ts:42
+            requirePermission('system.role_mappings.write')
 
-<span class="text-violet-400">NIS2 · Art. 21(2)(d) — Contrôle &amp; gestion des accès</span>
+<span class="text-violet-400">NIS2 · Art. 21(2)(i) — Access control policies</span>
   Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/modules/auth/rbac.guard.ts:8
-            MFA enforced on privileged roles
+  Evidence: src/modules/auth/auth.middleware.ts:8
+            permissions expanded per request, enforced server-side
 
-<span class="text-violet-400">OWASP · A01:2021 — Contrôle d'accès compromis</span>
+<span class="text-violet-400">OWASP Top 10 · A01:2021 — Broken Access Control</span>
   Status:   <span class="text-emerald-400">PASS</span>
   Evidence: src/sdk/permissions.check.ts:22
-            Every route guarded by RBAC decorator`,
+            every entity route guarded, no wildcard bypass`,
     },
     capabilities: [
-      'Audit tamper-evident',
-      'Revues RBAC',
+      'Audit delta field-level',
+      'RBAC reviews',
       'Step-up auth',
       'OpenTelemetry',
       'Logs structurés',
       'Rapports ISO 27001',
-      'Mapping NIS2',
+      'NIS2 mapping',
       'OWASP scanner',
       'Passkeys / MFA',
-      "Détection d'anomalies",
-      'Auto-block',
+      'Verrouillage brute-force',
+      'Rétention enforced',
       'Trace IDs',
       'Rapports PDF',
     ],
     quote: {
-      text: "Avant chaque audit, nous passions deux semaines à mettre à jour des tableurs déjà obsolètes. Maintenant, nous téléchargeons un PDF du dernier build et le transmettons. La première fois que j'ai remis à l'auditeur un rapport avec des références file:line, il m'a demandé si c'était réel.",
-      attribution: '— SOC lead, fintech régulée',
+      text: 'We used to spend two weeks before every audit updating spreadsheets that were already out of date. Now we download a PDF from the last build and forward it. The first time I handed the auditor a file:line report, they asked me if it was real.',
+      attribution: '— SOC lead, regulated fintech',
     },
-    faqTitle: 'FAQ SOC Team',
+    faqTitle: 'FAQ Équipe SOC',
     faq: [
       {
-        q: 'À quel point les audit logs sont-ils vraiment tamper-evident ?',
-        a: "Chaque entrée d'audit inclut le hash de l'entrée précédente, formant une chaîne. Modifier une vieille entrée casse la chaîne et c'est immédiatement détectable. Le log est append-only — aucun UPDATE ou DELETE n'est autorisé sur la table d'audit, imposé au niveau de la base de données. Tu peux vérifier l'intégrité de la chaîne à tout moment avec une commande intégrée.",
+        q: "À quel point l'audit trail est-il immuable, vraiment ?",
+        a: "Architecturalement, pas cryptographiquement — et nous le disons clairement. Le produit ne contient aucun code path qui met à jour ou supprime une ligne d'audit : les écritures sont insert-only par construction, et les tables sont des partitions mensuelles dont la seule suppression est la politique de rétention que la base de données exécute elle-même — 12 mois par défaut, configurable par entity. Chaque entrée porte acteur, version et le delta before/after au niveau champ. Un attaquant avec accès brut à la base est hors de tout périmètre applicatif — mais dans le produit, l'histoire ne se réécrit pas. Vous pouvez vérifier chaque mot dans le code source.",
       },
       {
-        q: "Peut-on exporter l'audit log vers notre SIEM ?",
-        a: "Oui. L'audit log est une table Postgres standard, et les entrées sont aussi émises comme logs JSON structurés que n'importe quel SIEM (Splunk, Elastic, Datadog, Loki) peut ingérer. Les trace IDs dans les entrées d'audit correspondent aux trace IDs d'OpenTelemetry, donc tu peux corréler les événements d'audit avec des traces distribuées.",
+        q: 'Peut-on exporter le log d\'audit vers notre SIEM ?',
+        a: "Oui. Les tables d'audit sont du Postgres standard — alignées sur les partitions et requêtables avec les outils que vous avez déjà — et les événements opérationnels sont émis comme logs JSON structurés que tout SIEM (Splunk, Elastic, Datadog, Loki) peut ingérer. Les trace IDs OpenTelemetry se propagent automatiquement sur HTTP et NATS, donc les traces dans votre backend d'observabilité et les entrées d'audit du même incident racontent une seule histoire.",
       },
       {
-        q: 'Quels frameworks de compliance sont supportés out of the box ?',
-        a: "ISO 27001 (contrôles Annex A), NIS2 (mesures Article 21(2)), OWASP Top 10 et OWASP ASVS Level 2 sont livrés avec le scanner. Les droits des personnes concernées du GDPR sont supportés via l'audit log. Le catalogue de contrôles est extensible — tu peux ajouter tes propres politiques internes.",
+        q: 'Quels frameworks de conformité sont supportés out of the box ?',
+        a: "Le scanner vérifie les contrôles ISO 27001 Annex A, les mesures NIS2 Article 21(2), les catégories OWASP Top 10, les motifs GDPR et CCPA — 17 contrôles au catalogue aujourd'hui, chacun avec preuve file:line du code source réel, régénérée à chaque build. Le catalogue est du code : l'étendre est une pull request, pas un processus de procurement.",
       },
       {
-        q: 'Comment fonctionne la step-up authentication pour les opérations sensibles ?',
-        a: `Tu marques une opération comme "sensible" dans la définition de l'entity ou de la route. Quand un utilisateur la tente, le framework vérifie s'il a complété un challenge MFA dans une fenêtre configurable. Sinon, il émet un challenge step-up — un prompt passkey ou TOTP — avant d'autoriser l'opération. Le challenge et l'opération sont tous les deux enregistrés dans l'audit trail.`,
+        q: "Comment fonctionne l'authentification step-up pour les opérations sensibles ?",
+        a: "Vous marquez une opération comme sensible dans la définition de l'entity ou de la route. Quand un utilisateur la tente, le framework vérifie s'il a complété un défi MFA dans une fenêtre configurable. Sinon, il émet un défi step-up — une passkey ou un prompt TOTP — avant de permettre l'opération. Le défi et l'opération atterrissent tous deux dans l'audit trail.",
       },
       {
-        q: "Peut-on personnaliser les règles de détection d'anomalies ?",
-        a: "Oui. Les règles par défaut couvrent les rafales de logins échoués, les anomalies géographiques, les escalades de privilèges et les patterns d'accès inhabituels. Tu peux ajouter des règles custom basées sur ta business logic. Les règles sont définies en code, versionnées et visibles dans le rapport de compliance.",
+        q: "Que se passe-t-il pour l'audit trail quand un utilisateur exerce ses droits GDPR ?",
+        a: "La personne est effacée — la preuve ne l'est pas. Les entrées d'audit conservent le display name de l'acteur figé au moment de l'écriture, donc supprimer le profil ne supprime jamais la signature opérationnelle. C'est du design privacy-positive délibéré, fondé sur l'arrêt CJUE C-484/24 et la base d'obligation légale et de droits en justice de l'Art. 17(3) GDPR : vous pouvez honorer l'effacement et répondre quand même \"qui a fait quoi\" — à un auditeur, à un tribunal, ou à vous-même dans deux ans.",
       },
     ],
     bottomCta: {
-      title: 'Envie du pack de preuves ?',
-      body: "Consulte la documentation audit, compliance et observabilité en détail. Ou réserve une session — nous lançons le scanner en direct sur une application d'exemple.",
+      title: "Vous voulez le package de preuves ?",
+      body: "Consultez la documentation audit, conformité et observabilité en détail. Ou réservez une session — nous exécutons le scanner sur une app d'exemple en direct.",
     },
   },
 };
