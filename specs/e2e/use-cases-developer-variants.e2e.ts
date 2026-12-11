@@ -196,3 +196,51 @@ test('dev-a v3 — artifacts are honestly framed as live captures, never mockups
   const body = page.locator('body');
   await expect(body).toContainText(/running system|captured live/i);
 });
+
+/** V4 iteration (user 2026-12-11): "census delle figate — code screen +
+ *  FE effect screen in mashup marketing, preso dalla nostra FE". The proof
+ *  wall: per-feature mashup blocks pairing the real mechanism (code/doc
+ *  artifact) with real captured UI frames from the live product. Images
+ *  are static captures of the REAL frontend (fe-v3 marketing-capture
+ *  suite) — never illustrations. */
+test('dev-a v4 — proof wall present with real captured UI frames loading', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const proofImgs = page.locator('img[src*="/dev-proof/"]');
+  expect(await proofImgs.count()).toBeGreaterThanOrEqual(3);
+  // every proof image must actually load — a broken frame is a broken promise
+  for (const img of await proofImgs.all()) {
+    const width = await img.evaluate((el) => (el as HTMLImageElement).naturalWidth);
+    expect(width).toBeGreaterThan(100);
+  }
+});
+
+test('dev-a v4 — MFA step-up mashup: mechanism AND effect paired', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  // the mechanism: single-use action authorization token, 403 gate
+  await expect(body).toContainText(/step-up|action authorization/i);
+  // the effect: the real captured OTP dialog frame
+  const otpFrame = page.locator('img[src*="stepup"], img[src*="mfa"]').first();
+  expect(await otpFrame.count()).toBeGreaterThanOrEqual(1);
+});
+
+test('dev-a v4 — operations-that-protect-themselves: failure budget + rotating secrets + degraded boot present', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText(/failure budget|consecutive failures/i);
+  await expect(body).toContainText(/rotat/i);
+  await expect(body).toContainText(/degraded/i);
+});
+
+test('dev-a v4 — collaboration truth: presence is field-level, merge is real', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText(/presence/i);
+  await expect(body).toContainText(/conflict/i);
+});
+
+test('dev-a v4 — frames honestly labeled as real captures, never illustrations', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText(/captured from the live product|real product, live/i);
+});
