@@ -391,3 +391,37 @@ test('dev-c — verified facts fill the space: enrollment, TTL, scope, recovery 
   await expect(bodyIt).toContainText(/5 minuti/);
   await expect(bodyIt).toContainText(/recovery code/i);
 });
+
+/** DEV-C declutter + width parity (user 2026-12-12): the wiring caption adds
+ *  nothing (file:line lives in the chrome title); the code example carries ZERO
+ *  invented comments — the real verbatim wiring is self-explanatory; the proof
+ *  section width must match every other section on the page. */
+test('dev-c — proof section width matches the other sections exactly', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const title = page.locator('[data-proof-title]');
+  const titleBox = await title.boundingBox();
+  // reference: the "What changes for you" heading of a sibling section
+  const sibling = page.locator('h2', { hasText: /what changes for you/i }).first();
+  const sibBox = await sibling.boundingBox();
+  expect(titleBox).toBeTruthy();
+  expect(sibBox).toBeTruthy();
+  if (!titleBox || !sibBox) return;
+  // same left edge and same width — the section grid aligns across the page
+  expect(Math.abs(titleBox.x - sibBox.x)).toBeLessThan(3);
+  expect(Math.abs(titleBox.width - sibBox.width)).toBeLessThan(3);
+});
+
+test('dev-c — COME window: real verbatim wiring, zero invented comments, no caption', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  // caption killed — file:line lives in the chrome, gate scope lives in the trafiletto
+  await expect(body).not.toContainText(/same gate on config_entries/i);
+  await expect(body).not.toContainText(/stesso gate su config_entries/i);
+  // the REAL declarative wiring — hooks.actionMiddlewares, verbatim from source
+  await expect(body).toContainText('actionMiddlewares');
+  await expect(body).toContainText('requireMfaStepUp("delete", "organization")');
+  // zero invented comments in the code window — the real code explains itself
+  const pre = page.locator('[data-proof-recreation]') .locator('xpath=preceding::pre[1]');
+  const preText = await pre.textContent();
+  expect((preText?.match(/\/\//g) ?? []).length).toBe(0);
+});

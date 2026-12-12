@@ -101,8 +101,9 @@ const copy = it
     };
 ---
 
-<section class="mt-14">
-  <!-- gradient persona title — home vocabulary (sky-to-cyan developer gradient) -->
+<section class="px-6 pb-16">
+  <div class="mx-auto max-w-5xl">
+  <!-- gradient persona title — visible sky-to-indigo hue shift, site vocabulary -->
   <h2
     data-proof-title
     class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-2xl font-bold text-transparent sm:text-3xl"
@@ -136,21 +137,13 @@ const copy = it
             <div class="flex gap-1.5">
               <span class="h-2.5 w-2.5 rounded-full bg-red-500/70"></span><span class="h-2.5 w-2.5 rounded-full bg-yellow-500/70"></span><span class="h-2.5 w-2.5 rounded-full bg-green-500/70"></span>
             </div>
-            <span class="ml-2 font-mono text-xs text-slate-500">organizations.router.ts — destructive routes</span>
+            <span class="ml-2 font-mono text-xs text-slate-500">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</span>
           </div>
-          <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-slate-300"><span class="text-slate-500">// every destructive route carries the gate —</span>
-<span class="text-slate-500">// no token, no execution. Verified in source.</span>
-
-<span class="text-violet-400">delete</span>: [
-  <span class="text-sky-400">requireMfaStepUp</span>(<span class="text-emerald-400">"delete"</span>, <span class="text-emerald-400">"organization"</span>),
-],
-
-<span class="text-slate-500">// the middleware validates + CONSUMES a single-use</span>
-<span class="text-slate-500">// action authorization token, minted seconds before</span>
-<span class="text-slate-500">// via fresh OTP. missing / expired / replayed →</span>
-<span class="text-slate-500">// 403 mfa_step_up_required — and the FE raises</span>
-<span class="text-slate-500">// the challenge dialog itself.</span></pre>
-          <div class="border-t border-slate-800/50 px-3 py-2 text-[10px] leading-relaxed text-slate-500" set:html={copy.comeCaption} />
+          <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-slate-300"><span class="text-violet-400">hooks</span>: &lbrace;
+  <span class="text-violet-400">actionMiddlewares</span>: &lbrace;
+    <span class="text-violet-400">delete</span>: [<span class="text-sky-400">requireMfaStepUp</span>(<span class="text-emerald-400">"delete"</span>, <span class="text-emerald-400">"organization"</span>)],
+  &rbrace;,
+&rbrace;,</pre>
         </div>
       </div>
 
@@ -203,6 +196,7 @@ const copy = it
         </div>
       </div>
     </div>
+  </div>
   </div>
 </section>
 
