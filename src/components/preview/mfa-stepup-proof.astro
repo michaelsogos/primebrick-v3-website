@@ -36,8 +36,6 @@ const copy = it
       comeCaption:
         'Wiring reale: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — stesso gate su config_entries e role-mappings. Il middleware valida e consuma un token monouso: assente, scaduto o rigenerato → 403.',
       effettoTitle: "l'EFFETTO — ricreato, non screenshottato",
-      effettoCaption:
-        'Ricreazione stereotipata nella design language della FE — non uno screenshot: la destructive bordered dialog della conferma e la dialog OTP che la copre proprio dove sta il pulsante Elimina. I componenti reali sono <code class="rounded bg-slate-800 px-1">BorderedDialog</code> + <code class="rounded bg-slate-800 px-1">OtpInput</code>.',
       deleteTitle: 'Eliminare l\u2019organizzazione?',
       deleteBody: 'Questa azione non può essere annullata. L\u2019organizzazione e i suoi dati verranno rimossi.',
       cancel: 'Annulla',
@@ -45,6 +43,24 @@ const copy = it
       otpTitle: 'Verifica richiesta',
       otpBody: 'Inserisci il codice a 6 cifre dalla tua app authenticator per autorizzare questa azione.',
       verify: 'Verifica',
+      facts: [
+        {
+          lead: 'Nessun fattore, nessuna esecuzione.',
+          body: 'Accedi senza MFA e la piattaforma ti propone l\u2019enrollment dopo il login. Puoi rimandare — ma la prima azione distruttiva lo rende inevitabile: senza un secondo fattore lo step-up non può nemmeno iniziare.',
+        },
+        {
+          lead: '5 minuti, un solo uso.',
+          body: 'Il token d\u2019azione scade dopo 5 minuti e viene consumato al primo utilizzo. Rigenerato, scaduto o assente — la risposta è la stessa: 403.',
+        },
+        {
+          lead: 'Per un\u2019azione, su una risorsa.',
+          body: 'Il token è emesso per una sola azione su un solo tipo di risorsa — uno per eliminare un\u2019organizzazione non può fare purge dei role mappings, né toccare nient\u2019altro.',
+        },
+        {
+          lead: 'TOTP standard.',
+          body: 'Qualsiasi app authenticator — con i recovery code emessi all\u2019enrollment, per il giorno in cui perdi il telefono.',
+        },
+      ],
     }
   : {
       title: 'Step-up MFA on destructive actions',
@@ -61,8 +77,6 @@ const copy = it
       comeCaption:
         'Real wiring: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — same gate on config_entries and role-mappings. The middleware validates and consumes a single-use token: missing, expired or replayed → 403.',
       effettoTitle: 'the EFFECT — recreated, not screenshotted',
-      effettoCaption:
-        'A stereotyped recreation in the FE design language — not a screenshot: the destructive bordered confirmation dialog with the OTP dialog covering it right where the Delete button sits. The real components are <code class="rounded bg-slate-800 px-1">BorderedDialog</code> + <code class="rounded bg-slate-800 px-1">OtpInput</code>.',
       deleteTitle: 'Delete the organization?',
       deleteBody: 'This action cannot be undone. The organization and its data will be removed.',
       cancel: 'Cancel',
@@ -70,6 +84,24 @@ const copy = it
       otpTitle: 'Verification required',
       otpBody: 'Enter the 6-digit code from your authenticator app to authorize this action.',
       verify: 'Verify',
+      facts: [
+        {
+          lead: 'No factor, no execution.',
+          body: 'Sign in without MFA and the platform prompts enrollment after login. You can postpone it — but the first destructive action makes it unavoidable: without an enrolled factor the step-up cannot even start.',
+        },
+        {
+          lead: '5 minutes, one use.',
+          body: 'The action token expires after 5 minutes and is consumed on first use. Replayed, expired or missing — the answer is the same: 403.',
+        },
+        {
+          lead: 'One action on one resource.',
+          body: 'The token is minted for a single action on a single resource kind — one for deleting an organization cannot purge role mappings, or touch anything else.',
+        },
+        {
+          lead: 'Standard TOTP.',
+          body: 'Any authenticator app — with recovery codes issued at enrollment, for the day the phone gets lost.',
+        },
+      ],
     };
 ---
 
@@ -89,6 +121,14 @@ const copy = it
       <p class="proof-para">
         {copy.para1a}{' '}<em class="proof-now">{copy.now}</em>{copy.para1b}{' '}<strong class="proof-token">{copy.token}</strong>{copy.para1c}{' '}<code class="proof-chip">HTTP 403</code>{copy.para1d}
       </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(56, 189, 248, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
 
     <!-- right column — COME on top, EFFETTO below -->
@@ -167,7 +207,6 @@ const copy = it
           </div>
         </div>
         </div>
-        <div class="mt-2 text-[10px] leading-relaxed text-slate-500" set:html={copy.effettoCaption} />
       </div>
     </div>
   </div>

@@ -356,3 +356,28 @@ test('dev-c — effect box has no simulated-app background: recreation floats on
   const bg = await recreation.evaluate((el) => getComputedStyle(el).backgroundImage);
   expect(bg).toBe('none');
 });
+
+/** DEV-C info enrichment (user 2026-12-11): the disclaimer caption under the
+ *  effect box goes away; useful VERIFIED facts fill the empty space instead —
+ *  enrollment unavoidable at first destructive action (not "mandatory" — the
+ *  prompt is dismissible, truth matters), 5-minute single-use scoped token,
+ *  standard TOTP with recovery codes. */
+test('dev-c — disclaimer caption removed: no component-inventory text under the effect box', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).not.toContainText('The real components are');
+});
+
+test('dev-c — verified facts fill the space: enrollment, TTL, scope, recovery codes', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const body = page.locator('body');
+  await expect(body).toContainText(/enrolled factor/i);
+  await expect(body).toContainText(/5 minutes/);
+  await expect(body).toContainText(/recovery codes/i);
+  await expect(body).toContainText(/one action on one resource/i);
+  await page.goto(`${BASE}/it/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const bodyIt = page.locator('body');
+  await expect(bodyIt).toContainText(/secondo fattore/i);
+  await expect(bodyIt).toContainText(/5 minuti/);
+  await expect(bodyIt).toContainText(/recovery code/i);
+});
