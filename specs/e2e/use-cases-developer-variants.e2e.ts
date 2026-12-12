@@ -464,3 +464,28 @@ test('dev-c — internal vertical gaps follow the consistent 32px rhythm', async
   // 32px = gap-8, the rhythm of the parent grid — no mt-3 extras stacking up
   expect(Math.abs(gaps.comeToEffetto - 32)).toBeLessThan(5);
 });
+
+/** REGRESSION PIN (user 2026-12-12, IT page at narrow viewport): the proof
+ *  section was double-wrapped — page-level px-6/max-w-6xl around the component's
+ *  own scaffolding — invisible at wide viewports (centered max-w masks it),
+ *  naked-eye obvious at narrow ones (double padding: x=48 vs standard x=24).
+ *  The width parity contract is now pinned AT the narrow viewport where it broke. */
+test('dev-c — width parity holds at narrow viewport too (1024px, the regression width)', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await page.goto(`${BASE}/it/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const geom = await page.evaluate(() => {
+    const proof = document.querySelector('[data-proof-title]');
+    const sib = [...document.querySelectorAll('h2')].find((h) => /cosa cambia per te/i.test(h.textContent));
+    if (!proof || !sib) return null;
+    return {
+      proofX: Math.round(proof.getBoundingClientRect().left),
+      sibX: Math.round(sib.getBoundingClientRect().left),
+    };
+  });
+  expect(geom).toBeTruthy();
+  if (!geom) return;
+  // same left edge — no double padding, no width divergence, at ANY viewport
+  expect(Math.abs(geom.proofX - geom.sibX)).toBeLessThan(3);
+  // and it must be the standard edge: px-6 = 24px at this viewport (max-w not yet constraining)
+  expect(geom.sibX).toBe(24);
+});
