@@ -316,12 +316,12 @@ test('dev-c — proof section opens with a gradient persona title (user chose th
   expect(bg).toContain('linear-gradient');
 });
 
-test('dev-c — trafiletto carries the user copy verbatim: fresh proof before the point of no return', async ({ page }) => {
+test('dev-c — trafiletto carries the ratified copy: fresh proof before the point of no return (trimmed per user 2026-12-12)', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
   const body = page.locator('body');
   await expect(body).toContainText(/point of no return/i);
   await expect(body).toContainText(/at the keyboard/i);
-  await expect(body).toContainText(/single-use action authorization token/i);
+  await expect(body).toContainText(/single-use action token/i);
   await expect(body).toContainText(/403/);
   await expect(body).toContainText(/resumes transparently/i);
   await page.goto(`${BASE}/it/preview/dev-c/`, { waitUntil: 'networkidle' });
@@ -490,27 +490,43 @@ test('dev-c — width parity holds at narrow viewport too (1024px, the regressio
   expect(geom.sibX).toBe(24);
 });
 
-/** FACTS FLUSH alignment (user 2026-12-12 — measured in the user's own screenshot
- *  pixels: facts text at x=310 vs everything else at x=303-304). Every text block
- *  in the trafiletto column shares one flush left edge — the accent-border indent
- *  breaks the column's edge and reads as misalignment. Zero decoration is better
- *  than a ragged edge. */
-test('dev-c — facts text is flush with the trafiletto paragraph left edge', async ({ page }) => {
+/** 60/40 + bullet restore + trim (user 2026-12-12): text column gets 60% width;
+ *  the fact bullets (sky accent border) are RESTORED — they were a loved style
+ *  wrongly removed during a layout fix (layout and styles are orthogonal axes);
+ *  the trafiletto is trimmed without losing mechanism or layout. */
+test('dev-c — trafiletto column takes 60% of the grid width', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
   const geom = await page.evaluate(() => {
-    const para = document.querySelector('.proof-para');
-    const leads = [...document.querySelectorAll('.proof-fact dt')];
-    const bodies = [...document.querySelectorAll('.proof-fact dd')];
-    if (!para || !leads.length) return null;
+    const grid = document.querySelector('.proof-grid');
+    if (!grid) return null;
+    const [left, right] = [...grid.children];
     return {
-      paraX: Math.round(para.getBoundingClientRect().left),
-      leadXs: leads.map((el) => Math.round(el.getBoundingClientRect().left)),
-      bodyXs: bodies.map((el) => Math.round(el.getBoundingClientRect().left)),
+      left: Math.round(left.getBoundingClientRect().width),
+      right: Math.round(right.getBoundingClientRect().width),
     };
   });
   expect(geom).toBeTruthy();
   if (!geom) return;
-  for (const x of [...geom.leadXs, ...geom.bodyXs]) {
-    expect(Math.abs(x - geom.paraX)).toBeLessThan(3);
+  const ratio = geom.left / (geom.left + geom.right);
+  expect(ratio).toBeGreaterThan(0.56);
+  expect(ratio).toBeLessThan(0.64);
+});
+
+test('dev-c — fact bullets restored: sky accent border present on every fact', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const facts = page.locator('.proof-fact');
+  await expect(facts).toHaveCount(4);
+  for (let i = 0; i < 4; i++) {
+    const border = await facts.nth(i).evaluate((el) => getComputedStyle(el).borderLeftWidth);
+    expect(border).toBe('2px');
   }
+});
+
+test('dev-c — trafiletto is trimmed: tighter copy, mechanism preserved', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const len = await page.evaluate(() => document.querySelector('.proof-para')?.textContent?.length ?? 9999);
+  // was ~470 chars before the trim — the tightened copy lands well below, never gutted
+  expect(len).toBeLessThan(430);
+  expect(len).toBeGreaterThan(300);
 });

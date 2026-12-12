@@ -26,11 +26,11 @@ const copy = it
       para1a: 'Un token di sessione prova chi ha fatto login un\u2019ora fa. Non prova chi è alla tastiera',
       now: 'adesso',
       para1b:
-        '. Le route distruttive — cancellare un\u2019organizzazione, fare purge dei role mapping, bulk-delete di configurazioni — sono protette da un middleware che esige un',
-      token: 'action authorization token monouso',
-      para1c: ', emesso tramite una verifica OTP fresca pochi secondi prima della chiamata. Nessun token,',
+        '. Le route distruttive — cancellare un\u2019organizzazione, fare purge dei role mapping, bulk-delete di configurazioni — esigono un',
+      token: 'action token monouso',
+      para1c: ', emesso tramite OTP fresco pochi secondi prima della chiamata. Nessun token,',
       para1d:
-        '. Il frontend intercetta il 403 e solleva il dialog di challenge da solo — l\u2019operazione riprende in modo trasparente quando la prova arriva.',
+        '. Il frontend lo trasforma nel dialog di challenge da solo — l\u2019operazione riprende in modo trasparente quando la prova arriva.',
       comeTitle: 'il COME — il gate, verbatim',
       comeCaption:
         'Wiring reale: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — stesso gate su config_entries e role-mappings. Il middleware valida e consuma un token monouso: assente, scaduto o rigenerato → 403.',
@@ -62,14 +62,14 @@ const copy = it
     }
   : {
       title: 'Fresh proof before the point of no return.',
-      para1a: 'A session token proves who logged in an hour ago. It does not prove who is at the keyboard',
+      para1a: 'A session token proves who logged in an hour ago — not who is at the keyboard',
       now: 'right now',
       para1b:
-        '. Destructive routes — deleting an organization, purging role mappings, bulk-deleting configurations — are guarded by a middleware that demands a',
-      token: 'single-use action authorization token',
-      para1c: ', minted through a fresh OTP verification seconds before the call. No token,',
+        '. Destructive routes — deleting an organization, purging role mappings, bulk-deleting configurations — demand a',
+      token: 'single-use action token',
+      para1c: ', minted via fresh OTP seconds before the call. No token,',
       para1d:
-        '. The frontend intercepts the 403 and raises the challenge dialog itself — the operation resumes transparently once proof arrives.',
+        '. The frontend turns it into the challenge dialog itself — the operation resumes transparently once proof arrives.',
       comeTitle: 'the HOW — the gate, verbatim',
       comeCaption:
         'Real wiring: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — same gate on config_entries and role-mappings. The middleware validates and consumes a single-use token: missing, expired or replayed → 403.',
@@ -111,15 +111,15 @@ const copy = it
     {copy.title}
   </h2>
 
-  <div class="proof-grid mt-8 grid items-stretch gap-10">
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[3fr_2fr]">
     <!-- trafiletto — spans the height of the two stacked boxes -->
-    <div class="flex flex-col">
+    <div class="flex min-w-0 flex-col">
       <p class="proof-para">
         {copy.para1a}{' '}<em class="proof-now">{copy.now}</em>{copy.para1b}{' '}<strong class="proof-token">{copy.token}</strong>{copy.para1c}{' '}<code class="proof-chip">HTTP 403</code>{copy.para1d}
       </p>
       <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
         {copy.facts.map((fact) => (
-          <div class="proof-fact" >
+          <div class="proof-fact" style="border-left: 2px solid rgba(56, 189, 248, 0.35); padding-left: 0.9rem;">
             <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
             <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
           </div>
@@ -128,7 +128,7 @@ const copy = it
     </div>
 
     <!-- right column — COME on top, EFFETTO below -->
-    <div class="flex flex-col gap-8">
+    <div class="flex min-w-0 flex-col gap-8">
       <!-- COME — the real wiring, in the entity-class chrome window -->
       <div>
         <div class="come-chip"><span class="come-chip-glyph">&gt;_</span>{copy.comeTitle}</div>
@@ -228,7 +228,7 @@ const copy = it
   }
   @media (min-width: 1024px) {
     .proof-grid {
-      grid-template-columns: 5fr 6fr;
+      grid-template-columns: 3fr 2fr;
     }
   }
   .proof-para {
