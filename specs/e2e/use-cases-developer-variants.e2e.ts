@@ -489,3 +489,28 @@ test('dev-c — width parity holds at narrow viewport too (1024px, the regressio
   // and it must be the standard edge: px-6 = 24px at this viewport (max-w not yet constraining)
   expect(geom.sibX).toBe(24);
 });
+
+/** FACTS FLUSH alignment (user 2026-12-12 — measured in the user's own screenshot
+ *  pixels: facts text at x=310 vs everything else at x=303-304). Every text block
+ *  in the trafiletto column shares one flush left edge — the accent-border indent
+ *  breaks the column's edge and reads as misalignment. Zero decoration is better
+ *  than a ragged edge. */
+test('dev-c — facts text is flush with the trafiletto paragraph left edge', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const geom = await page.evaluate(() => {
+    const para = document.querySelector('.proof-para');
+    const leads = [...document.querySelectorAll('.proof-fact dt')];
+    const bodies = [...document.querySelectorAll('.proof-fact dd')];
+    if (!para || !leads.length) return null;
+    return {
+      paraX: Math.round(para.getBoundingClientRect().left),
+      leadXs: leads.map((el) => Math.round(el.getBoundingClientRect().left)),
+      bodyXs: bodies.map((el) => Math.round(el.getBoundingClientRect().left)),
+    };
+  });
+  expect(geom).toBeTruthy();
+  if (!geom) return;
+  for (const x of [...geom.leadXs, ...geom.bodyXs]) {
+    expect(Math.abs(x - geom.paraX)).toBeLessThan(3);
+  }
+});
