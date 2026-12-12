@@ -22,8 +22,7 @@ const it = lang === 'it';
 
 const copy = it
   ? {
-      title: 'Step-up MFA sulle azioni distruttive',
-      lead: 'Prova fresca prima del punto di non ritorno.',
+      title: 'Prova fresca prima del punto di non ritorno.',
       para1a: 'Un token di sessione prova chi ha fatto login un\u2019ora fa. Non prova chi è alla tastiera',
       now: 'adesso',
       para1b:
@@ -35,7 +34,6 @@ const copy = it
       comeTitle: 'il COME — il gate, verbatim',
       comeCaption:
         'Wiring reale: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — stesso gate su config_entries e role-mappings. Il middleware valida e consuma un token monouso: assente, scaduto o rigenerato → 403.',
-      effettoTitle: "l'EFFETTO — ricreato, non screenshottato",
       deleteTitle: 'Eliminare l\u2019organizzazione?',
       deleteBody: 'Questa azione non può essere annullata. L\u2019organizzazione e i suoi dati verranno rimossi.',
       cancel: 'Annulla',
@@ -53,7 +51,7 @@ const copy = it
           body: 'Il token d\u2019azione scade dopo 5 minuti e viene consumato al primo utilizzo. Rigenerato, scaduto o assente — la risposta è la stessa: 403.',
         },
         {
-          lead: 'Per un\u2019azione, su una risorsa.',
+          lead: 'Per un’azione, su una risorsa.',
           body: 'Il token è emesso per una sola azione su un solo tipo di risorsa — uno per eliminare un\u2019organizzazione non può fare purge dei role mappings, né toccare nient\u2019altro.',
         },
         {
@@ -63,8 +61,7 @@ const copy = it
       ],
     }
   : {
-      title: 'Step-up MFA on destructive actions',
-      lead: 'Fresh proof before the point of no return.',
+      title: 'Fresh proof before the point of no return.',
       para1a: 'A session token proves who logged in an hour ago. It does not prove who is at the keyboard',
       now: 'right now',
       para1b:
@@ -76,7 +73,6 @@ const copy = it
       comeTitle: 'the HOW — the gate, verbatim',
       comeCaption:
         'Real wiring: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — same gate on config_entries and role-mappings. The middleware validates and consumes a single-use token: missing, expired or replayed → 403.',
-      effettoTitle: 'the EFFECT — recreated, not screenshotted',
       deleteTitle: 'Delete the organization?',
       deleteBody: 'This action cannot be undone. The organization and its data will be removed.',
       cancel: 'Cancel',
@@ -109,7 +105,7 @@ const copy = it
   <!-- gradient persona title — home vocabulary (sky-to-cyan developer gradient) -->
   <h2
     data-proof-title
-    class="bg-gradient-to-r from-sky-400 to-cyan-400 bg-clip-text text-2xl font-bold text-transparent sm:text-3xl"
+    class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-2xl font-bold text-transparent sm:text-3xl"
   >
     {copy.title}
   </h2>
@@ -117,7 +113,6 @@ const copy = it
   <div class="proof-grid mt-8 grid items-stretch gap-10">
     <!-- trafiletto — spans the height of the two stacked boxes -->
     <div class="flex flex-col justify-center">
-      <p class="proof-lead">{copy.lead}</p>
       <p class="proof-para">
         {copy.para1a}{' '}<em class="proof-now">{copy.now}</em>{copy.para1b}{' '}<strong class="proof-token">{copy.token}</strong>{copy.para1c}{' '}<code class="proof-chip">HTTP 403</code>{copy.para1d}
       </p>
@@ -135,7 +130,7 @@ const copy = it
     <div class="flex flex-col gap-8">
       <!-- COME — the real wiring, in the entity-class chrome window -->
       <div>
-        <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">{copy.comeTitle}</div>
+        <div class="come-chip"><span class="come-chip-glyph">&gt;_</span>{copy.comeTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
           <div class="flex items-center gap-2 border-b border-slate-800/50 px-4 py-2">
             <div class="flex gap-1.5">
@@ -161,7 +156,6 @@ const copy = it
 
       <!-- EFFETTO — stereotyped recreation, no fake-app background, wider than tall -->
       <div>
-        <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">{copy.effettoTitle}</div>
         <div class="effetto-frame mt-3">
         <div
           data-proof-recreation="mfa-stepup"
@@ -213,6 +207,26 @@ const copy = it
 </section>
 
 <style>
+
+  .come-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: rgba(56, 189, 248, 0.08);
+    padding: 0.3rem 0.85rem;
+    font-family: ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #7dd3fc;
+  }
+  .come-chip-glyph {
+    color: #38bdf8;
+    font-weight: 700;
+  }
+
   /* Layout-critical CSS lives here, not in Tailwind arbitrary values —
      guaranteed rendering regardless of the utility-scan state. */
   .proof-grid {
@@ -221,18 +235,6 @@ const copy = it
   @media (min-width: 1024px) {
     .proof-grid {
       grid-template-columns: 5fr 6fr;
-    }
-  }
-  .proof-lead {
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.35;
-    color: #fff;
-    margin: 0;
-  }
-  @media (min-width: 640px) {
-    .proof-lead {
-      font-size: 1.375rem;
     }
   }
   .proof-para {

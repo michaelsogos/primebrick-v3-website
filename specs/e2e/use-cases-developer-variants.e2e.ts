@@ -279,10 +279,15 @@ test('dev-c — EFFETTO proof: recreated delete dialog + OTP dialog layered, NOT
   expect(await recreation.locator('img').count()).toBe(0);
 });
 
-test('dev-c — honest labeling: recreation declared as recreation, wiring declared as verbatim', async ({ page }) => {
-  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+test('dev-c — honesty is structural enforcement, not labels (user direction: EFFETTO eyebrow removed)', async ({ page }) => {
+  await page.goto(BASE + '/en/preview/dev-c/', { waitUntil: 'networkidle' });
   const body = page.locator('body');
-  await expect(body).toContainText(/recreat|stylized|not a screenshot/i);
+  // the EFFETTO eyebrow is gone — user direction, it added nothing
+  await expect(body).not.toContainText(/ricreato, non screenshottato/i);
+  await expect(body).not.toContainText(/recreated, not screenshotted/i);
+  // the honesty of the recreation is enforced by construction: pure DOM, zero screenshots
+  const recreation = page.locator('[data-proof-recreation="mfa-stepup"]');
+  expect(await recreation.locator('img').count()).toBe(0);
 });
 
 test('dev-c — IT locale carries the same pilot', async ({ page }) => {
@@ -295,15 +300,20 @@ test('dev-c — IT locale carries the same pilot', async ({ page }) => {
  *  trafiletto left spanning height; right column COME box then EFFETTO box
  *  stacked (wider than tall); dialogs NOT tilted; delete left, OTP overlaying
  *  it on the right-lower side — over the Delete button area; no fake-app bg. */
-test('dev-c — proof section opens with a gradient persona title (home vocabulary)', async ({ page }) => {
-  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+test('dev-c — proof section opens with a gradient persona title (user chose the wow phrase)', async ({ page }) => {
+  await page.goto(BASE + '/en/preview/dev-c/', { waitUntil: 'networkidle' });
   const title = page.locator('[data-proof-title]');
   expect(await title.count()).toBe(1);
+  // user direction: ONE title — the wow phrase wins over the feature name
+  await expect(title).toContainText(/point of no return/i);
   const cls = await title.getAttribute('class');
   expect(cls).toContain('bg-clip-text');
   expect(cls).toContain('text-transparent');
-  expect(cls).toMatch(/from-sky-400/);
-  await expect(title).toContainText(/step-up mfa/i);
+  // the gradient must be VISIBLE — sky-to-indigo hue shift, not sky-to-cyan near-identical blues
+  expect(cls).toMatch(/to-indigo-400/);
+  // end-user truth: the computed background is a real two-stop gradient
+  const bg = await title.evaluate((el) => getComputedStyle(el).backgroundImage);
+  expect(bg).toContain('linear-gradient');
 });
 
 test('dev-c — trafiletto carries the user copy verbatim: fresh proof before the point of no return', async ({ page }) => {
