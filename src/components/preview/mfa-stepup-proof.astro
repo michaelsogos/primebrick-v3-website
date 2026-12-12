@@ -113,7 +113,7 @@ const copy = it
 
   <div class="proof-grid mt-8 grid items-stretch gap-10">
     <!-- trafiletto — spans the height of the two stacked boxes -->
-    <div class="flex flex-col justify-center">
+    <div class="flex flex-col">
       <p class="proof-para">
         {copy.para1a}{' '}<em class="proof-now">{copy.now}</em>{copy.para1b}{' '}<strong class="proof-token">{copy.token}</strong>{copy.para1c}{' '}<code class="proof-chip">HTTP 403</code>{copy.para1d}
       </p>
@@ -149,7 +149,7 @@ const copy = it
 
       <!-- EFFETTO — stereotyped recreation, no fake-app background, wider than tall -->
       <div>
-        <div class="effetto-frame mt-3">
+        <div class="effetto-frame">
         <div
           data-proof-recreation="mfa-stepup"
           class="recreation-stage"
@@ -232,7 +232,7 @@ const copy = it
     }
   }
   .proof-para {
-    margin-top: 1.25rem;
+    margin-top: 0;
     font-size: 15px;
     line-height: 1.75;
     color: #cbd5e1;

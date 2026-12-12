@@ -425,3 +425,42 @@ test('dev-c — COME window: real verbatim wiring, zero invented comments, no ca
   const preText = await pre.textContent();
   expect((preText?.match(/\/\//g) ?? []).length).toBe(0);
 });
+
+/** DEV-C standard layout positioning (user 2026-12-12): the proof section must
+ *  follow the same positioning standard as every sibling section — columns share
+ *  one top line, internal gaps use the consistent rhythm, no vertical centering
+ *  tricks, no dead slack. Geometric, end-user measurable — never impressions. */
+test('dev-c — proof columns share one top line like standard section columns', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const geom = await page.evaluate(() => {
+    const grid = document.querySelector('.proof-grid');
+    if (!grid) return null;
+    const [left, right] = [...grid.children];
+    const firstVisible = (col) => {
+      // first content-bearing descendant top inside the column
+      const el = col.querySelector('.proof-para, .come-chip');
+      return el ? Math.round(el.getBoundingClientRect().top) : null;
+    };
+    return { leftTop: firstVisible(left), rightTop: firstVisible(right) };
+  });
+  expect(geom).toBeTruthy();
+  if (!geom) return;
+  // sibling standard: card columns share the exact same top line (measured 1957/1957)
+  expect(Math.abs((geom.leftTop ?? 0) - (geom.rightTop ?? 0))).toBeLessThan(4);
+});
+
+test('dev-c — internal vertical gaps follow the consistent 32px rhythm', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const gaps = await page.evaluate(() => {
+    const win = document.querySelector('.proof-grid .overflow-hidden.rounded-2xl');
+    const effetto = document.querySelector('.effetto-frame');
+    if (!win || !effetto) return null;
+    const winBottom = win.getBoundingClientRect().bottom;
+    const effettoTop = effetto.getBoundingClientRect().top;
+    return { comeToEffetto: Math.round(effettoTop - winBottom) };
+  });
+  expect(gaps).toBeTruthy();
+  if (!gaps) return;
+  // 32px = gap-8, the rhythm of the parent grid — no mt-3 extras stacking up
+  expect(Math.abs(gaps.comeToEffetto - 32)).toBeLessThan(5);
+});
