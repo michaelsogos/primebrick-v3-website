@@ -1,4 +1,5 @@
 ---
+import DocChrome from './doc-chrome.astro';
 /**
  * Shared shell for the developer-persona preview variants (dev-a/dev-b/dev-c).
  * The variants differ ONLY in copy — same section structure, so the user
@@ -21,7 +22,6 @@ interface DevVariantCopy {
   personaBadge: string;
   heroTagline: string;
   heroIntro: string;
-  codeSample: { windowTitle: string };
   changes: Array<{ title: string; body: string; icon: string }>;
   dayInLife: { title: string; steps: Array<{ time: string; title: string; body: string }> };
   comparison: {
@@ -122,10 +122,7 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
       <section class="px-6 pb-16">
         <div class="mx-auto max-w-5xl">
           <div class="overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl backdrop-blur-sm">
-            <div class="flex items-center gap-2 border-b border-slate-800/50 px-4 py-2">
-              <div class="flex gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-red-500/70"></span><span class="h-2.5 w-2.5 rounded-full bg-yellow-500/70"></span><span class="h-2.5 w-2.5 rounded-full bg-green-500/70"></span></div>
-              <span class="ml-2 text-xs text-slate-500 font-mono">{page.codeSample.windowTitle}</span>
-            </div>
+            <DocChrome path="/dal/dev/entities" />
             <pre class="p-4 text-xs font-mono leading-relaxed text-slate-300 overflow-x-auto"><span class="text-violet-400">import</span> &lbrace; Column, Entity, Key, Auditable, Deletable, EntityBase, <span class="text-violet-400">type</span> UUID &rbrace; <span class="text-violet-400">from</span> <span class="text-emerald-400">'@primebrick/dal-pg'</span>;
 
 <span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">'customers'</span>)

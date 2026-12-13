@@ -280,6 +280,35 @@ test('dev-c — EFFETTO proof: recreated delete dialog + OTP dialog layered, NOT
   expect(await recreation.locator('img').count()).toBe(0);
 });
 
+test('dev variants — entity window chrome IS the dal entities doc link, no mac chrome (user 2026-12-15)', async ({ page }) => {
+  for (const variant of ['dev-a', 'dev-b', 'dev-c']) {
+    await page.goto(`${BASE}/en/preview/${variant}/`, { waitUntil: 'domcontentloaded' });
+    const chrome = await page.evaluate(() => {
+      const entityPre = [...document.querySelectorAll('pre')].find((p) => (p.textContent ?? '').includes('CustomerEntity'));
+      const win = entityPre?.closest('.overflow-hidden');
+      const bar = win?.querySelector('[data-doc-chrome]');
+      if (!bar) return null;
+      return {
+        tag: bar.tagName,
+        href: bar.getAttribute('href'),
+        target: bar.getAttribute('target'),
+        dots: bar.querySelectorAll('span.rounded-full:not([data-chrome-arrow])').length,
+        hasBadge: !!bar.querySelector('[data-chrome-badge]'),
+        barText: (bar.textContent ?? '').trim(),
+      };
+    });
+    expect(chrome, `doc chrome missing on ${variant}`).toBeTruthy();
+    if (!chrome) continue;
+    expect(chrome.tag).toBe('A');
+    expect(chrome.href).toBe('https://docs.primebrick.dev/dal/dev/entities');
+    expect(chrome.target).toBe('_blank');
+    expect(chrome.dots).toBe(0);
+    expect(chrome.hasBadge).toBe(true);
+    // the illustrative filename title is gone — the doc reference carries the window now
+    expect(chrome.barText).not.toContain('customer.entity.ts');
+  }
+});
+
 test('dev variants — entity sample contains zero comments: claims live in prose, never disguised as code comments (user 2026-12-15)', async ({ page }) => {
   for (const variant of ['dev-a', 'dev-b', 'dev-c']) {
     for (const lang of ['en', 'it']) {
@@ -331,7 +360,8 @@ test('dev-c — code window shows real file line numbers and the makeEntityRoute
 test('dev-c — chrome visual hierarchy: icon in tinted badge, two-tone URL, arrow in own pill (user 2026-12-15: no flat monochrome mass)', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
   const hier = await page.evaluate(() => {
-    const bar = document.querySelector('[data-come-chrome]');
+    const win = document.querySelector('[data-come-pre]')?.closest('.overflow-hidden');
+    const bar = win?.querySelector('[data-doc-chrome]');
     if (!bar) return null;
     const svg = bar.querySelector('svg');
     const badge = svg?.closest('[data-chrome-badge]');
@@ -368,7 +398,8 @@ test('dev-c — chrome visual hierarchy: icon in tinted badge, two-tone URL, arr
 test('dev-c — codebox chrome IS the doc link: no mac chrome, whole bar anchors to the exact doc (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
   const chrome = await page.evaluate(() => {
-    const bar = document.querySelector('[data-come-chrome]');
+    const win = document.querySelector('[data-come-pre]')?.closest('.overflow-hidden');
+    const bar = win?.querySelector('[data-doc-chrome]');
     if (!bar) return null;
     const dots = bar.querySelectorAll('span.rounded-full:not([data-chrome-arrow])').length;
     return {
