@@ -458,9 +458,15 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
           const m = src.match(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/);
           if (!m) return false;
           const lum = 0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3];
-          return lum > 180;
+          return lum > 80 && lum < 185; // v3 user: uniform medium tone — neither dark nor glaring
         });
       })(),
+      flowUniform: (() => {
+        const boxes = [...sec.querySelectorAll('[data-flow-node], [data-flow-target]')];
+        const bgs = new Set(boxes.map((el) => el.getAttribute('data-flow-bg') ?? ''));
+        return bgs.size === 1 && bgs.has('uniform');
+      })(),
+      flowArrows: sec.querySelectorAll('[data-flow-arrow]').length,
       flowDashed: [...sec.querySelectorAll('[data-events-flow] *')].filter(
         (el) => getComputedStyle(el).borderStyle.includes('dashed'),
       ).length,
@@ -489,8 +495,9 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(factsText).toContain('writing a record of an entity, not adding it in code and deploying a service');
   // the dev writes NOTHING — the window shows the verbatim resolution logic whose own
   // the dev-truth window: ONE boot line wires emission for the whole service
-  expect(r.preText).toContain('wireEntityEventEmission');
-  expect(r.preText).not.toContain('entityEventsEnabled');
+  expect(r.preText).toContain('events: false');
+  expect(r.preText).toContain('except');
+  expect(r.preText).not.toContain('wireEntityEventEmission');
   // the effect is a FLOW not JSON artifacts: action → wire → Job Handler → fan-out to services
   expect(r.flowNodes).toBeGreaterThanOrEqual(4);
   expect(r.secText).not.toMatch(/job handler/i);
@@ -499,6 +506,9 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   // light solid boxes on the dark page — no dashed lanes, no dark fills
   expect(r.flowLight).toBe(true);
   expect(r.flowDashed).toBe(0);
+  // v3: uniform node backgrounds (one treatment, not rainbow), centered arrows
+  expect(r.flowUniform).toBe(true);
+  expect(r.flowArrows).toBeGreaterThanOrEqual(3);
   expect(r.wireText).toContain('events.be.organization.');
   expect(r.fanoutCount).toBeGreaterThanOrEqual(2);
   expect(r.envGone).toBe(true);
