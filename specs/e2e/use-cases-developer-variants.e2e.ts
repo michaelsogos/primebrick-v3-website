@@ -448,6 +448,22 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
       trigText: trig?.textContent ?? '',
       preNoScroll: pre ? (pre as HTMLElement).scrollWidth <= (pre as HTMLElement).clientWidth + 1 : false,
       flowNodes: sec.querySelectorAll('[data-flow-node], [data-flow-wire], [data-flow-target]').length,
+      secText: (sec.textContent ?? '').slice(0, 4000),
+      flowLight: (() => {
+        const boxes = sec.querySelectorAll('[data-flow-node], [data-flow-target]');
+        if (!boxes.length) return false;
+        return [...boxes].every((el) => {
+          const cs = getComputedStyle(el);
+          const src = cs.backgroundImage !== 'none' ? cs.backgroundImage : cs.backgroundColor;
+          const m = src.match(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/);
+          if (!m) return false;
+          const lum = 0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3];
+          return lum > 180;
+        });
+      })(),
+      flowDashed: [...sec.querySelectorAll('[data-events-flow] *')].filter(
+        (el) => getComputedStyle(el).borderStyle.includes('dashed'),
+      ).length,
       wireText: sec.querySelector('[data-flow-wire]')?.textContent ?? '',
       fanoutCount: sec.querySelectorAll('[data-flow-target]').length,
       envGone: !sec.querySelector('[data-events-envelope]'),
@@ -472,11 +488,17 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(factsText).toContain('Everything is an event');
   expect(factsText).toContain('writing a record of an entity, not adding it in code and deploying a service');
   // the dev writes NOTHING — the window shows the verbatim resolution logic whose own
-  // comment is the proof: "absent = emitting (the default by design)"
-  expect(r.preText).toContain('entityEventsEnabled');
-  expect(r.preText).toContain('default by design');
+  // the dev-truth window: ONE boot line wires emission for the whole service
+  expect(r.preText).toContain('wireEntityEventEmission');
+  expect(r.preText).not.toContain('entityEventsEnabled');
   // the effect is a FLOW not JSON artifacts: action → wire → Job Handler → fan-out to services
   expect(r.flowNodes).toBeGreaterThanOrEqual(4);
+  expect(r.secText).not.toMatch(/job handler/i);
+  expect(r.secText).toMatch(/passacarte|pass-through/i);
+  expect(r.secText).toMatch(/coreografia|choreography|decoupl/i);
+  // light solid boxes on the dark page — no dashed lanes, no dark fills
+  expect(r.flowLight).toBe(true);
+  expect(r.flowDashed).toBe(0);
   expect(r.wireText).toContain('events.be.organization.');
   expect(r.fanoutCount).toBeGreaterThanOrEqual(2);
   expect(r.envGone).toBe(true);

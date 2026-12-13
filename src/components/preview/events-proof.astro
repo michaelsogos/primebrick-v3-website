@@ -21,7 +21,7 @@ const copy = it
       titlePost: '. Ogni write è un evento — per costruzione.',
       paraA: 'Il write path del DAL pubblica un evento per riga su JetStream — l’envelope',
       paraB: 'porta before/after/delta già calcolati dalla write, zero query extra. L’emissione è',
-      paraC: ': un emit fallito non fallisce mai la write. Job Handler è l’unico consumer sanctioned — le reazioni cross-service si dichiarano come righe',
+      paraC: ': un emit fallito non fallisce mai la write. L’orchestratore passacarte della piattaforma consegna subito — le reazioni cross-service si dichiarano come righe',
       paraD: ', mai come subscription nel codice.',
       mono: 'fire-and-forget',
       facts: [
@@ -38,12 +38,13 @@ const copy = it
       flowWriteNote: ' — la tua, qualsiasi write',
       wireMeta: 'schema 3 · before/after/delta dentro',
       wireNote: 'il wire — JetStream ENTITY_EVENTS, durable, FIFO bounded',
-      jhTitle: 'Job Handler — l’unico consumer',
-      jhNoteA: 'matcha le righe',
-      jhNoteB: ' — reactions dichiarate come record, mai subscription nel codice',
+      jhTitle: 'l’orchestratore passacarte',
+      jhNoteA: 'passthrough immediato — matcha i record',
+      jhNoteB: ' — reactions dichiarate come dati, mai subscription nel codice',
       t1Note: 'parte la mail — callable esistente',
       t2Title: 'il tuo microservizio',
       t2Note: 'la tua callable reagisce — zero consumer code',
+      flowFoot: 'coreografia, non chiamate dirette — nessun servizio conosce l’altro: decoupled per costruzione',
     }
   : {
       titlePre: 'Events ',
@@ -51,7 +52,7 @@ const copy = it
       titlePost: '. Every write is an event — by construction.',
       paraA: 'The DAL write path publishes one event per row to JetStream — the',
       paraB: 'envelope carries before/after/delta already computed by the write, zero extra queries. Emission is',
-      paraC: ': a failing emit never fails the write. Job Handler is the ONLY sanctioned consumer — cross-service reactions are declared as',
+      paraC: ': a failing emit never fails the write. The platform’s pass-through orchestrator delivers at once — cross-service reactions are declared as',
       paraD: 'rows, never as subscriptions in code.',
       mono: 'fire-and-forget',
       facts: [
@@ -68,12 +69,13 @@ const copy = it
       flowWriteNote: ' — yours, any write',
       wireMeta: 'schema 3 · before/after/delta inside',
       wireNote: 'the wire — JetStream ENTITY_EVENTS, durable, FIFO bounded',
-      jhTitle: 'Job Handler — the ONLY consumer',
-      jhNoteA: 'matches',
-      jhNoteB: ' rows — reactions declared as records, never subscriptions in code',
+      jhTitle: 'the pass-through orchestrator',
+      jhNoteA: 'immediate passthrough — matches',
+      jhNoteB: ' records — reactions declared as data, never subscriptions in code',
       t1Note: 'the email goes out — existing callable',
       t2Title: 'your microservice',
       t2Note: 'your callable reacts — zero consumer code',
+      flowFoot: 'choreography, not direct calls — no service knows another: decoupled by construction',
     };
 ---
 
@@ -97,49 +99,53 @@ const copy = it
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
           <DocChrome path="/sdk/dev/entity-events" />
           <pre data-events-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div data-ln="183" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">183</span><span><span style="color:#475569;">/** Resolve the meta flag into a runtime verdict: absent = emitting (the</span></span></div>
-<div data-ln="184" style="display: flex; white-space: pre; background: rgba(56, 189, 248, 0.07); border-radius: 3px;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">184</span><span><span style="color:#475569;"> *  default by design); `false` silences; `&lbrace;except&rbrace;` silences actions. */</span></span></div>
-<div data-ln="185" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">185</span><span><span class="text-violet-400">export function</span> <span class="text-sky-400">entityEventsEnabled</span>(</span></div>
-<div data-ln="186" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">186</span><span>  cfg: EntityEventsConfig | <span class="text-violet-400">undefined</span>,</span></div>
-<div data-ln="187" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">187</span><span>  action: EntityWriteAction,</span></div>
-<div data-ln="188" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">188</span><span>: <span class="text-sky-400">boolean</span> &lbrace;</span></div>
-<div data-ln="189" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">189</span><span>  <span class="text-violet-400">if</span> (cfg === <span class="text-amber-400">false</span>) <span class="text-violet-400">return</span> <span class="text-amber-400">false</span>;</span></div>
-<div data-ln="190" style="display: flex; white-space: pre; background: rgba(56, 189, 248, 0.07); border-radius: 3px;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">190</span><span>  <span class="text-violet-400">if</span> (!cfg) <span class="text-violet-400">return</span> <span class="text-amber-400">true</span>;</span></div>
-<div data-ln="191" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">191</span><span>  <span class="text-violet-400">return</span> !(cfg.except ?? []).<span class="text-sky-400">includes</span>(action);</span></div>
-<div data-ln="192" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">192</span><span>&rbrace;</span></div>
+<div data-ln="17" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">17</span><span><span class="text-violet-400">export async function</span> <span class="text-sky-400">initDal</span>(): Promise&lt;void&gt; &lbrace;</span></div>
+<div data-ln="18" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">18</span><span>  <span class="text-violet-400">const</span> &lbrace; url &rbrace; = <span class="text-sky-400">assertDbEnv</span>();</span></div>
+<div data-ln="19" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">19</span><span> </span></div>
+<div data-ln="20" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">20</span><span>  <span class="text-sky-400">getDal</span>(&lbrace;</span></div>
+<div data-ln="21" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">21</span><span>    connectionString: url,</span></div>
+<div data-ln="22" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">22</span><span>    schemas: [...OWNED_SCHEMAS],</span></div>
+<div data-ln="23" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">23</span><span>    max: <span class="text-amber-400">10</span>,</span></div>
+<div data-ln="24" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">24</span><span>    statementTimeoutMs: <span class="text-amber-400">30000</span>,</span></div>
+<div data-ln="25" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">25</span><span>    applicationName: <span class="text-emerald-400">"primebrick-crm"</span>,</span></div>
+<div data-ln="26" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">26</span><span>  &rbrace;);</span></div>
+<div data-ln="27" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">27</span><span> </span></div>
+<div data-ln="28" style="display: flex; white-space: pre; background: rgba(56, 189, 248, 0.07); border-radius: 3px;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">28</span><span>  <span class="text-violet-400">await</span> <span class="text-sky-400">wireEntityEventEmission</span>(<span class="text-sky-400">getDal</span>(), <span class="text-emerald-400">"crm"</span>);</span></div>
+<div data-ln="29" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">29</span><span>&rbrace;</span></div>
 </pre>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
         <div class="mt-3" data-events-flow style="display: flex; flex-direction: column; gap: 0;">
-          <div data-flow-node style="align-self: flex-start; border: 1px solid rgba(56,189,248,0.35); background: rgba(56,189,248,0.07); border-radius: 10px; padding: 6px 12px; font-family: ui-monospace, monospace; font-size: 11px; color: #7dd3fc;"><span style="color: #475569;">write:</span> {copy.flowWrite} <span style="color: #e2e8f0;">organization</span> <span style="color: #475569;">{copy.flowWriteNote}</span></div>
-          <div style="height: 18px; margin-left: 34px; border-left: 2px solid rgba(56,189,248,0.4);"></div>
-          <div data-flow-wire style="position: relative; border: 1px dashed rgba(125,211,252,0.45); border-radius: 10px; padding: 8px 12px; background: rgba(2,6,23,0.5);">
+          <div data-flow-node style="align-self: flex-start; border: 2px solid transparent; background: linear-gradient(#f0f9ff, #e0f2fe) padding-box, linear-gradient(135deg, #38bdf8, #6366f1) border-box; border-radius: 10px; padding: 6px 12px; font-family: ui-monospace, monospace; font-size: 11px; color: #075985;"><span style="color: #64748b;">write:</span> {copy.flowWrite} <span style="color: #0c4a6e; font-weight: 600;">organization</span> <span style="color: #64748b;">{copy.flowWriteNote}</span></div>
+          <div style="height: 18px; margin-left: 34px; border-left: 3px solid #7dd3fc;"></div>
+          <div data-flow-wire style="position: relative; border: 2px solid transparent; background: linear-gradient(#f0f9ff, #e0f2fe) padding-box, linear-gradient(135deg, #38bdf8, #6366f1) border-box; border-radius: 10px; padding: 8px 12px;">
             <div style="display: flex; align-items: center; gap: 8px;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
-              <span style="font-family: ui-monospace, monospace; font-size: 10.5px; color: #7dd3fc;">events.be.organization.0191f8c2-…</span>
-              <span style="margin-left: auto; font-family: ui-monospace, monospace; font-size: 9.5px; color: #475569;">{copy.wireMeta}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+              <span style="font-family: ui-monospace, monospace; font-size: 10.5px; color: #0369a1; font-weight: 600;">events.be.organization.0191f8c2-…</span>
+              <span style="margin-left: auto; font-family: ui-monospace, monospace; font-size: 9.5px; color: #64748b;">{copy.wireMeta}</span>
             </div>
-            <div style="margin-top: 4px; font-family: ui-monospace, monospace; font-size: 9.5px; color: #475569;">{copy.wireNote}</div>
+            <div style="margin-top: 4px; font-family: ui-monospace, monospace; font-size: 9.5px; color: #64748b;">{copy.wireNote}</div>
           </div>
-          <div style="height: 18px; margin-left: 34px; border-left: 2px solid rgba(56,189,248,0.4);"></div>
-          <div data-flow-node style="border: 1px solid rgba(165,180,252,0.4); background: rgba(165,180,252,0.07); border-radius: 10px; padding: 6px 12px;">
-            <div style="font-family: ui-monospace, monospace; font-size: 11px; color: #a5b4fc; font-weight: 600;">{copy.jhTitle}</div>
-            <div style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #64748b; margin-top: 2px;">{copy.jhNoteA} <span style="color: #7dd3fc;">job_triggers</span>{copy.jhNoteB}</div>
+          <div style="height: 18px; margin-left: 34px; border-left: 3px solid #a5b4fc;"></div>
+          <div data-flow-node style="border: 2px solid transparent; background: linear-gradient(#f5f3ff, #ede9fe) padding-box, linear-gradient(135deg, #6366f1, #8b5cf6) border-box; border-radius: 10px; padding: 6px 12px;">
+            <div style="font-family: ui-monospace, monospace; font-size: 11px; color: #5b21b6; font-weight: 700;">{copy.jhTitle}</div>
+            <div style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #6d6396; margin-top: 2px;">{copy.jhNoteA} <span style="color: #0369a1; font-weight: 600;">job_triggers</span>{copy.jhNoteB}</div>
           </div>
           <div style="display: flex; gap: 10px; margin-top: 0;">
-            <div style="flex: 1; display: flex; flex-direction: column;"><div style="height: 18px; align-self: center; border-left: 2px solid rgba(52,211,153,0.45);"></div>
-              <div data-flow-target style="border: 1px solid rgba(52,211,153,0.35); background: rgba(52,211,153,0.06); border-radius: 10px; padding: 6px 12px;">
-                <div style="font-family: ui-monospace, monospace; font-size: 10.5px; color: #6ee7b7; font-weight: 600;">emailsender.send</div>
-                <div style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #64748b; margin-top: 2px;">{copy.t1Note}</div>
+            <div style="flex: 1; display: flex; flex-direction: column;"><div style="height: 18px; align-self: center; border-left: 3px solid #34d399;"></div>
+              <div data-flow-target style="border: 2px solid transparent; background: linear-gradient(#ecfdf5, #d1fae5) padding-box, linear-gradient(135deg, #10b981, #0ea5e9) border-box; border-radius: 10px; padding: 6px 12px;">
+                <div style="font-family: ui-monospace, monospace; font-size: 10.5px; color: #065f46; font-weight: 700;">emailsender.send</div>
+                <div style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #4b7a6a; margin-top: 2px;">{copy.t1Note}</div>
               </div>
             </div>
-            <div style="flex: 1; display: flex; flex-direction: column;"><div style="height: 18px; align-self: center; border-left: 2px solid rgba(52,211,153,0.45);"></div>
-              <div data-flow-target style="border: 1px solid rgba(52,211,153,0.35); background: rgba(52,211,153,0.06); border-radius: 10px; padding: 6px 12px;">
-                <div style="font-family: ui-monospace, monospace; font-size: 10.5px; color: #6ee7b7; font-weight: 600;">{copy.t2Title}</div>
-                <div style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #64748b; margin-top: 2px;">{copy.t2Note}</div>
+            <div style="flex: 1; display: flex; flex-direction: column;"><div style="height: 18px; align-self: center; border-left: 3px solid #34d399;"></div>
+              <div data-flow-target style="border: 2px solid transparent; background: linear-gradient(#ecfdf5, #d1fae5) padding-box, linear-gradient(135deg, #10b981, #0ea5e9) border-box; border-radius: 10px; padding: 6px 12px;">
+                <div style="font-family: ui-monospace, monospace; font-size: 10.5px; color: #065f46; font-weight: 700;">{copy.t2Title}</div>
+                <div style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #4b7a6a; margin-top: 2px;">{copy.t2Note}</div>
               </div>
             </div>
           </div>
+          <div style="margin-top: 10px; font-family: ui-monospace, monospace; font-size: 9.5px; color: #94a3b8; text-align: center;">{copy.flowFoot}</div>
         </div>
       </div>
     </div>
