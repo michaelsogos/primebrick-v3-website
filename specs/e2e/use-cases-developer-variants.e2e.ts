@@ -596,6 +596,24 @@ test('dev-c — trafiletto is technical, not marketing: mechanism tokens present
   await expect(bodyIt).not.toContainText(/prova fresca/i);
 });
 
+test('dev-c — OTP dialog right edge flush with the code window right edge (user 2026-12-15)', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('http://localhost:4321/en/preview/dev-c/', { waitUntil: 'domcontentloaded' });
+  const geo = await page.evaluate(() => {
+    const otp = document.querySelector('[data-otp-dialog]') as HTMLElement;
+    const codeWin = document.querySelector('[data-come-pre]')?.closest('.overflow-hidden') as HTMLElement;
+    const del = document.querySelector('[data-delete-dialog]') as HTMLElement;
+    const o = otp.getBoundingClientRect();
+    const w = codeWin.getBoundingClientRect();
+    const d = del.getBoundingClientRect();
+    return { otpRight: o.right, winRight: w.right, otpLeft: o.left, delRight: d.right, overlap: o.left < d.right };
+  });
+  // flush alignment with the code preview right edge — the user-visible contract
+  expect(Math.abs(geo.otpRight - geo.winRight)).toBeLessThanOrEqual(3);
+  // the overlap with the delete dialog must survive — the recreation story is unchanged
+  expect(geo.overlap).toBe(true);
+});
+
 test('dev-c — dialogs are straight: no rotation anywhere in the recreation', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
   const recreation = page.locator('[data-proof-recreation="mfa-stepup"]');
