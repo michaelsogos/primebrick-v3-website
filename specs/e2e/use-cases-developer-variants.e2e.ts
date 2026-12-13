@@ -300,12 +300,12 @@ test('dev-c — IT locale carries the same pilot', async ({ page }) => {
  *  trafiletto left spanning height; right column COME box then EFFETTO box
  *  stacked (wider than tall); dialogs NOT tilted; delete left, OTP overlaying
  *  it on the right-lower side — over the Delete button area; no fake-app bg. */
-test('dev-c — proof section opens with the wow phrase in the STANDARD section-title treatment (user 2026-12-13: no gradient — identical to siblings)', async ({ page }) => {
+test('dev-c — proof section opens with the dev-wow title in the STANDARD section-title treatment (user 2026-12-14: technical punch, no slogans)', async ({ page }) => {
   await page.goto(BASE + '/en/preview/dev-c/', { waitUntil: 'networkidle' });
   const title = page.locator('[data-proof-title]');
   expect(await title.count()).toBe(1);
   // user direction: ONE title — the wow phrase wins over the feature name
-  await expect(title).toContainText(/point of no return/i);
+  await expect(title).toContainText(/answers 403/i);
   // user ratification 2026-12-13: the gradient read non-bold at section-title
   // sizes — the title must appear EXACTLY like "What changes for you": solid
   // white, same classes, zero special treatment
@@ -330,19 +330,22 @@ test('dev-c — proof section opens with the wow phrase in the STANDARD section-
   expect((cls ?? '').replace(/\s+/g, ' ').trim()).toBe(((sibCls ?? '') as string).replace(/\s+/g, ' ').trim());
 });
 
-test('dev-c — trafiletto carries the ratified copy: fresh proof before the point of no return (trimmed per user 2026-12-12)', async ({ page }) => {
+test('dev-c — trafiletto is technical, not marketing: mechanism tokens present, slogans absent (user 2026-12-14)', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
   const body = page.locator('body');
-  await expect(body).toContainText(/point of no return/i);
-  await expect(body).toContainText(/at the keyboard/i);
-  await expect(body).toContainText(/single-use action token/i);
-  await expect(body).toContainText(/403/);
-  await expect(body).toContainText(/resumes transparently/i);
+  // the dev substance: real middleware name, real error codes, real TTL
+  await expect(body).toContainText('requireMfaStepUp');
+  await expect(body).toContainText('MFA_NO_FACTORS');
+  await expect(body).toContainText('300s');
+  await expect(body).toContainText('resource_kind');
+  // marketing slogans are gone — the wow is the mechanism, never a tagline
+  await expect(body).not.toContainText(/point of no return/i);
+  await expect(body).not.toContainText(/fresh proof/i);
   await page.goto(`${BASE}/it/preview/dev-c/`, { waitUntil: 'networkidle' });
   const bodyIt = page.locator('body');
-  await expect(bodyIt).toContainText(/punto di non ritorno/i);
-  await expect(bodyIt).toContainText(/alla tastiera/i);
-  await expect(bodyIt).toContainText(/monouso/i);
+  await expect(bodyIt).toContainText('MFA_NO_FACTORS');
+  await expect(bodyIt).not.toContainText(/punto di non ritorno/i);
+  await expect(bodyIt).not.toContainText(/prova fresca/i);
 });
 
 test('dev-c — dialogs are straight: no rotation anywhere in the recreation', async ({ page }) => {
@@ -392,17 +395,17 @@ test('dev-c — disclaimer caption removed: no component-inventory text under th
   await expect(body).not.toContainText('The real components are');
 });
 
-test('dev-c — verified facts fill the space: enrollment, TTL, scope, recovery codes', async ({ page }) => {
+test('dev-c — verified facts, tightened: error codes, TTL, scope, recovery codes (user 2026-12-14)', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
   const body = page.locator('body');
-  await expect(body).toContainText(/enrolled factor/i);
-  await expect(body).toContainText(/5 minutes/);
+  await expect(body).toContainText('MFA_NO_FACTORS');
+  await expect(body).toContainText(/TTL 300 seconds/);
   await expect(body).toContainText(/recovery codes/i);
-  await expect(body).toContainText(/one action on one resource/i);
+  await expect(body).toContainText(/One action, one resource/i);
   await page.goto(`${BASE}/it/preview/dev-c/`, { waitUntil: 'networkidle' });
   const bodyIt = page.locator('body');
-  await expect(bodyIt).toContainText(/secondo fattore/i);
-  await expect(bodyIt).toContainText(/5 minuti/);
+  await expect(bodyIt).toContainText('MFA_NO_FACTORS');
+  await expect(bodyIt).toContainText(/TTL 300 secondi/);
   await expect(bodyIt).toContainText(/recovery code/i);
 });
 
@@ -508,7 +511,7 @@ test('dev-c — width parity holds at narrow viewport too (1024px, the regressio
  *  the fact bullets (sky accent border) are RESTORED — they were a loved style
  *  wrongly removed during a layout fix (layout and styles are orthogonal axes);
  *  the trafiletto is trimmed without losing mechanism or layout. */
-test('dev-c — trafiletto column takes 60% of the grid width', async ({ page }) => {
+test('dev-c — trafiletto column takes 55% of the grid width (user 2026-12-14: wider proof column, no code scroll)', async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 1000 });
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
   const geom = await page.evaluate(() => {
@@ -523,8 +526,45 @@ test('dev-c — trafiletto column takes 60% of the grid width', async ({ page })
   expect(geom).toBeTruthy();
   if (!geom) return;
   const ratio = geom.left / (geom.left + geom.right);
-  expect(ratio).toBeGreaterThan(0.56);
-  expect(ratio).toBeLessThan(0.64);
+  expect(ratio).toBeGreaterThan(0.51);
+  expect(ratio).toBeLessThan(0.59);
+});
+
+/** COME window + dialog scale (user 2026-12-14): the verbatim wiring must be
+ *  fully visible — zero horizontal scrolling at any desktop width; the dialogs
+ *  must be big enough to actually read, overlapping more if needed. */
+test('dev-c — COME window never scrolls horizontally at desktop widths', async ({ page }) => {
+  for (const width of [1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+    const m = await page.evaluate(() => {
+      const pre = document.querySelector('[data-come-pre]');
+      if (!pre) return null;
+      return { scroll: pre.scrollWidth, client: pre.clientWidth };
+    });
+    expect(m, `pre present @${width}`).toBeTruthy();
+    if (!m) continue;
+    expect(m.scroll - m.client, `horizontal overflow @${width}: scroll=${m.scroll} client=${m.client}`).toBeLessThanOrEqual(1);
+  }
+});
+
+test('dev-c — dialogs are legibly big: recreation base font at least 10.5px at 1440px viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+  const m = await page.evaluate(() => {
+    const del = document.querySelector('[data-delete-dialog]');
+    const otp = document.querySelector('[data-otp-dialog]');
+    if (!del || !otp) return null;
+    const fs = parseFloat(getComputedStyle(del).fontSize);
+    const dw = del.getBoundingClientRect().width;
+    const ow = otp.getBoundingClientRect().width;
+    return { fs, dw, ow };
+  });
+  expect(m).toBeTruthy();
+  if (!m) return;
+  expect(m.fs, `dialog base font ${m.fs}px — too small to read`).toBeGreaterThanOrEqual(10.5);
+  expect(m.dw, `delete dialog width ${m.dw}px`).toBeGreaterThanOrEqual(190);
+  expect(m.ow, `otp dialog width ${m.ow}px`).toBeGreaterThanOrEqual(210);
 });
 
 test('dev-c — fact bullets restored: sky accent border present on every fact', async ({ page }) => {

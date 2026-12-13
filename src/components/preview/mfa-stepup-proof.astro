@@ -22,15 +22,14 @@ const it = lang === 'it';
 
 const copy = it
   ? {
-      title: 'Prova fresca prima del punto di non ritorno.',
-      para1a: 'Un token di sessione prova chi ha fatto login un\u2019ora fa — non chi è alla tastiera',
-      now: 'adesso',
-      para1b:
-        '. Le route distruttive — cancellare un\u2019organizzazione, fare purge dei role mapping, bulk-delete di configurazioni — esigono un',
-      token: 'action token monouso',
-      para1c: ', emesso tramite OTP fresco pochi secondi prima della chiamata. Nessun token,',
-      para1d:
-        '. Il frontend lo trasforma nel dialog di challenge da solo — l\u2019operazione riprende in modo trasparente quando la prova arriva.',
+      title: 'Una riga. E la delete risponde 403.',
+      paraA: 'Le route distruttive passano per',
+      paraB: ' — senza un action token valido la risposta è',
+      paraC: ', sempre. Il token è',
+      mono: 'monouso',
+      paraD: ', scoped su una sola (azione, risorsa), TTL',
+      paraE:
+        ', emesso solo dopo un OTP fresco. Il frontend intercetta il 403, solleva la challenge e riemette la richiesta identica — zero stato perso.',
       comeTitle: 'il COME — il gate, verbatim',
       comeCaption:
         'Wiring reale: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — stesso gate su config_entries e role-mappings. Il middleware valida e consuma un token monouso: assente, scaduto o rigenerato → 403.',
@@ -44,32 +43,31 @@ const copy = it
       facts: [
         {
           lead: 'Nessun fattore, nessuna esecuzione.',
-          body: 'Accedi senza MFA e la piattaforma ti propone l\u2019enrollment dopo il login. Puoi rimandare — ma la prima azione distruttiva lo rende inevitabile: senza un secondo fattore lo step-up non può nemmeno iniziare.',
+          body: 'Senza un fattore enrolled la challenge risponde 400 MFA_NO_FACTORS — lo step-up non parte nemmeno. L’enrollment si può rimandare dopo il login, la prima azione distruttiva no.',
         },
         {
-          lead: '5 minuti, un solo uso.',
-          body: 'Il token d\u2019azione scade dopo 5 minuti e viene consumato al primo utilizzo. Rigenerato, scaduto o assente — la risposta è la stessa: 403.',
+          lead: 'TTL 300 secondi, un solo uso.',
+          body: 'Il token scade dopo 5 minuti ed è consumato al primo utilizzo. Replay, scadenza o assenza — la risposta è sempre la stessa: 403.',
         },
         {
-          lead: 'Per un’azione, su una risorsa.',
-          body: 'Il token è emesso per una sola azione su un solo tipo di risorsa — uno per eliminare un\u2019organizzazione non può fare purge dei role mappings, né toccare nient\u2019altro.',
+          lead: 'Un’azione, una risorsa.',
+          body: 'Scoped su (action, resource_kind): il token della delete-org non apre il purge dei role mapping, né tocca altro.',
         },
         {
           lead: 'TOTP standard.',
-          body: 'Qualsiasi app authenticator — con i recovery code emessi all\u2019enrollment, per il giorno in cui perdi il telefono.',
+          body: 'Qualsiasi app authenticator — recovery code emessi all’enrollment.',
         },
       ],
     }
   : {
-      title: 'Fresh proof before the point of no return.',
-      para1a: 'A session token proves who logged in an hour ago — not who is at the keyboard',
-      now: 'right now',
-      para1b:
-        '. Destructive routes — deleting an organization, purging role mappings, bulk-deleting configurations — demand a',
-      token: 'single-use action token',
-      para1c: ', minted via fresh OTP seconds before the call. No token,',
-      para1d:
-        '. The frontend turns it into the challenge dialog itself — the operation resumes transparently once proof arrives.',
+      title: 'One line. And the delete answers 403.',
+      paraA: 'Destructive routes pass through',
+      paraB: ' — without a valid action token the answer is',
+      paraC: ', always. The token is',
+      mono: 'single-use',
+      paraD: ', scoped to a single (action, resource kind), TTL',
+      paraE:
+        ', minted only after a fresh OTP. The frontend intercepts the 403, raises the challenge and re-issues the identical request — zero state lost.',
       comeTitle: 'the HOW — the gate, verbatim',
       comeCaption:
         'Real wiring: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — same gate on config_entries and role-mappings. The middleware validates and consumes a single-use token: missing, expired or replayed → 403.',
@@ -83,19 +81,19 @@ const copy = it
       facts: [
         {
           lead: 'No factor, no execution.',
-          body: 'Sign in without MFA and the platform prompts enrollment after login. You can postpone it — but the first destructive action makes it unavoidable: without an enrolled factor the step-up cannot even start.',
+          body: 'Without an enrolled factor the challenge answers 400 MFA_NO_FACTORS — the step-up cannot even start. Enrollment can be postponed after login, the first destructive action cannot.',
         },
         {
-          lead: '5 minutes, one use.',
-          body: 'The action token expires after 5 minutes and is consumed on first use. Replayed, expired or missing — the answer is the same: 403.',
+          lead: 'TTL 300 seconds, one use.',
+          body: 'The token expires after 5 minutes and is consumed on first use. Replay, expiry or absence — the answer is always the same: 403.',
         },
         {
-          lead: 'One action on one resource.',
-          body: 'The token is minted for a single action on a single resource kind — one for deleting an organization cannot purge role mappings, or touch anything else.',
+          lead: 'One action, one resource.',
+          body: 'Scoped on (action, resource_kind): the delete-org token cannot purge role mappings, or touch anything else.',
         },
         {
           lead: 'Standard TOTP.',
-          body: 'Any authenticator app — with recovery codes issued at enrollment, for the day the phone gets lost.',
+          body: 'Any authenticator app — recovery codes issued at enrollment.',
         },
       ],
     };
@@ -111,12 +109,12 @@ const copy = it
     {copy.title}
   </h2>
 
-  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[3fr_2fr]">
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
     <!-- trafiletto — spans the height of the two stacked boxes; deliberately
          inset from the title (user ratification 2026-12-14: prose indented) -->
     <div class="flex min-w-0 flex-col pl-4">
       <p class="proof-para">
-        {copy.para1a}{' '}<em class="proof-now">{copy.now}</em>{copy.para1b}{' '}<strong class="proof-token">{copy.token}</strong>{copy.para1c}{' '}<code class="proof-chip">HTTP 403</code>{copy.para1d}
+        {copy.paraA}{' '}<code class="proof-mono">requireMfaStepUp</code>{copy.paraB}{' '}<code class="proof-chip">403</code>{copy.paraC}{' '}<strong class="proof-token">{copy.mono}</strong>{copy.paraD}{' '}<code class="proof-mono">300s</code>{copy.paraE}
       </p>
       <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
         {copy.facts.map((fact) => (
@@ -140,7 +138,7 @@ const copy = it
             </div>
             <span class="ml-2 font-mono text-xs text-slate-500">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</span>
           </div>
-          <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-slate-300"><span class="text-violet-400">hooks</span>: &lbrace;
+          <pre data-come-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: pre;"><span class="text-violet-400">hooks</span>: &lbrace;
   <span class="text-violet-400">actionMiddlewares</span>: &lbrace;
     <span class="text-violet-400">delete</span>: [<span class="text-sky-400">requireMfaStepUp</span>(<span class="text-emerald-400">"delete"</span>, <span class="text-emerald-400">"organization"</span>)],
   &rbrace;,
@@ -154,9 +152,10 @@ const copy = it
         <div
           data-proof-recreation="mfa-stepup"
           class="recreation-stage"
+          style="height: 58cqi; font-size: 2.95cqi;"
         >
           <!-- delete confirmation dialog — destructive bordered, straight, on the left -->
-          <div data-delete-dialog class="dlg dlg-delete">
+          <div data-delete-dialog class="dlg dlg-delete" style="left: 1cqi; top: 4cqi; width: 52cqi;">
             <div class="strip strip-destructive"></div>
             <div class="dlg-body">
               <div class="dlg-title">{copy.deleteTitle}</div>
@@ -169,7 +168,7 @@ const copy = it
           </div>
 
           <!-- OTP dialog — overlaid right+lower, covering the Delete button area -->
-          <div data-otp-dialog class="dlg dlg-otp">
+          <div data-otp-dialog class="dlg dlg-otp" style="left: 32cqi; top: 16cqi; width: 60cqi; z-index: 2;">
             <div class="strip strip-verify"></div>
             <div class="dlg-body">
               <div class="otp-head">
@@ -229,7 +228,7 @@ const copy = it
   }
   @media (min-width: 1024px) {
     .proof-grid {
-      grid-template-columns: 3fr 2fr;
+      grid-template-columns: 11fr 9fr;
     }
   }
   .proof-para {
@@ -246,6 +245,16 @@ const copy = it
   .proof-token {
     font-weight: 600;
     color: #fff;
+  }
+  .proof-mono {
+    border-radius: 6px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.08);
+    padding: 2px 7px;
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+    color: #7dd3fc;
+    white-space: nowrap;
   }
   .proof-chip {
     border-radius: 6px;
@@ -270,8 +279,8 @@ const copy = it
   .recreation-stage {
     position: relative;
     width: 100%;
-    height: 50cqi;
-    font-size: 2.45cqi;
+    height: 58cqi;
+    font-size: 2.95cqi;
   }
   .dlg {
     position: absolute;
@@ -283,13 +292,13 @@ const copy = it
   .dlg-delete {
     left: 1cqi;
     top: 4cqi;
-    width: 50cqi;
+    width: 52cqi;
     box-shadow: 0 1.2em 3em rgba(2, 6, 23, 0.55);
   }
   .dlg-otp {
-    left: 37cqi;
-    top: 15cqi;
-    width: 56cqi;
+    left: 32cqi;
+    top: 16cqi;
+    width: 60cqi;
     z-index: 2;
     box-shadow:
       0 1.6em 4em rgba(2, 6, 23, 0.65),
