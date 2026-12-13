@@ -280,6 +280,23 @@ test('dev-c — EFFETTO proof: recreated delete dialog + OTP dialog layered, NOT
   expect(await recreation.locator('img').count()).toBe(0);
 });
 
+test('dev variants — entity sample contains zero comments: claims live in prose, never disguised as code comments (user 2026-12-15)', async ({ page }) => {
+  for (const variant of ['dev-a', 'dev-b', 'dev-c']) {
+    for (const lang of ['en', 'it']) {
+      await page.goto(`${BASE}/${lang}/preview/${variant}/`, { waitUntil: 'domcontentloaded' });
+      const preText = await page.evaluate(() => {
+        const pres = [...document.querySelectorAll('pre')];
+        const entityPre = pres.find((p) => (p.textContent ?? '').includes('CustomerEntity'));
+        return entityPre ? (entityPre.textContent ?? '') : null;
+      });
+      expect(preText, `entity sample missing on ${variant}/${lang}`).toBeTruthy();
+      if (!preText) continue;
+      // a real entity file ends at the closing brace — no marketing voice-over in comment disguise
+      expect(preText, `claim-comment present on ${variant}/${lang}`).not.toContain('//');
+    }
+  }
+});
+
 test('dev-c — code window shows real file line numbers and the makeEntityRouter context (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
   const win = await page.evaluate(() => {

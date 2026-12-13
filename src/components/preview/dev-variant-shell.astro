@@ -21,7 +21,7 @@ interface DevVariantCopy {
   personaBadge: string;
   heroTagline: string;
   heroIntro: string;
-  codeSample: { windowTitle: string; comment1: string; comment2: string };
+  codeSample: { windowTitle: string };
   changes: Array<{ title: string; body: string; icon: string }>;
   dayInLife: { title: string; steps: Array<{ time: string; title: string; body: string }> };
   comparison: {
@@ -140,9 +140,7 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
   <span class="text-violet-400">@Column</span>(&lbrace; length: <span class="text-amber-400">100</span>, nullable: <span class="text-amber-400">true</span> &rbrace;)
   tax_code<span class="text-slate-500">?:</span> <span class="text-sky-400">string</span>;
 &rbrace;
-
-<span class="text-slate-500">{page.codeSample.comment1}</span>
-<span class="text-slate-500">{page.codeSample.comment2}</span></pre>
+</pre>
           </div>
         </div>
       </section>
