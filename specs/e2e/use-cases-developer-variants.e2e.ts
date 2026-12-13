@@ -334,7 +334,7 @@ test('dev-c — proof section opens with the dev-wow title in the STANDARD secti
     fw: getComputedStyle(el).fontWeight,
   }));
   expect(computed.bg).toBe('none');
-  expect(computed.color).toBe('rgb(125, 211, 252)'); // user 2026-12-14: whole title solid sky-300
+  expect(computed.color).toBe('rgb(56, 189, 248)'); // user 2026-12-14: whole title solid sky-400, the forDevs accent
   expect(Number(computed.fw)).toBeGreaterThanOrEqual(700);
   // and the treatment matches the sibling standard exactly — same classes as "What changes for you"
   const sibCls = await page.locator('h2', { hasText: /what changes/i }).first().getAttribute('class');
