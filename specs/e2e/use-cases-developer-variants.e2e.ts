@@ -357,7 +357,7 @@ test('dev-c — code window shows real file line numbers and the makeEntityRoute
   expect(win.scrollsX).toBe(false);
 });
 
-test('dev-c — chrome visual hierarchy: icon in tinted badge, two-tone URL, arrow in own pill (user 2026-12-15: no flat monochrome mass)', async ({ page }) => {
+test('dev-c — chrome visual hierarchy: icon in tinted badge, two-tone URL, no redundant trailing arrow (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
   const hier = await page.evaluate(() => {
     const win = document.querySelector('[data-come-pre]')?.closest('.overflow-hidden');
@@ -368,15 +368,14 @@ test('dev-c — chrome visual hierarchy: icon in tinted badge, two-tone URL, arr
     const domain = bar.querySelector('[data-chrome-domain]');
     const path = bar.querySelector('[data-chrome-path]');
     const arrow = bar.querySelector('[data-chrome-arrow]');
-    if (!badge || !domain || !path || !arrow) return { missing: true };
+    if (!badge || !domain || !path) return { missing: true };
     const cs = (el) => getComputedStyle(el);
     return {
       badgeBg: cs(badge).backgroundColor,
       badgeBorder: cs(badge).borderTopColor,
       domainColor: cs(domain).color,
       pathColor: cs(path).color,
-      arrowBorder: cs(arrow).borderTopColor,
-      arrowRadius: cs(arrow).borderTopLeftRadius,
+      arrowAbsent: !arrow,
       barBg: cs(bar).backgroundColor,
     };
   });
@@ -390,9 +389,8 @@ test('dev-c — chrome visual hierarchy: icon in tinted badge, two-tone URL, arr
   expect(hier.badgeBorder).not.toBe('rgba(0, 0, 0, 0)');
   // the URL is two-tone — domain bright, path muted: typographic hierarchy, not one flat mass
   expect(hier.domainColor).not.toBe(hier.pathColor);
-  // the arrow is a distinct trailing pill, not more glued sky ink
-  expect(hier.arrowRadius).not.toBe('0px');
-  expect(hier.arrowBorder).not.toBe('rgba(0, 0, 0, 0)');
+  // no trailing arrow pill — the whole bar is the click target, the icon is redundant (user 2026-12-15)
+  expect(hier.arrowAbsent).toBe(true);
 });
 
 test('dev-c — codebox chrome IS the doc link: no mac chrome, whole bar anchors to the exact doc (user 2026-12-15)', async ({ page }) => {
