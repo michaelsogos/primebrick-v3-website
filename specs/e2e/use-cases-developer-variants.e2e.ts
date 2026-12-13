@@ -280,27 +280,34 @@ test('dev-c — EFFETTO proof: recreated delete dialog + OTP dialog layered, NOT
   expect(await recreation.locator('img').count()).toBe(0);
 });
 
-test('dev-c — codebox chrome title is a live doc link, not the file path (user 2026-12-15)', async ({ page }) => {
+test('dev-c — codebox chrome IS the doc link: no mac chrome, whole bar anchors to the exact doc (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
   const chrome = await page.evaluate(() => {
-    const bar = document.querySelector('[data-come-pre]')?.closest('.overflow-hidden')?.querySelector('.border-b');
+    const bar = document.querySelector('[data-come-chrome]');
     if (!bar) return null;
-    const a = bar.querySelector('a');
+    const dots = bar.querySelectorAll('span.rounded-full').length;
     return {
+      tag: bar.tagName,
+      href: bar.getAttribute('href'),
+      target: bar.getAttribute('target'),
+      rel: bar.getAttribute('rel'),
       barText: (bar.textContent ?? '').trim(),
-      href: a?.getAttribute('href') ?? null,
-      target: a?.getAttribute('target') ?? null,
-      rel: a?.getAttribute('rel') ?? null,
-      linkText: (a?.textContent ?? '').trim(),
+      hasIcon: !!bar.querySelector('svg'),
+      trafficLightDots: dots,
     };
   });
   expect(chrome).toBeTruthy();
   if (!chrome) return;
+  // the chrome bar itself is the anchor — maximum honest click target, no fake-os decoration
+  expect(chrome.tag).toBe('A');
   expect(chrome.href).toBe('https://docs.primebrick.dev/backend/dev/entities-crud');
   expect(chrome.target).toBe('_blank');
   expect(chrome.rel).toContain('noopener');
-  expect(chrome.linkText).toContain('docs.primebrick.dev');
-  // the useless file path is gone from the chrome bar
+  expect(chrome.barText).toContain('docs.primebrick.dev');
+  expect(chrome.hasIcon).toBe(true);
+  // the fake-mac traffic lights are gone — the chrome references the docs, not an OS it isn't
+  expect(chrome.trafficLightDots).toBe(0);
+  // the useless file path stays gone
   expect(chrome.barText).not.toContain('organizations.router.ts');
 });
 

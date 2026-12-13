@@ -137,12 +137,17 @@ const copy = it
       <div>
         <div class="come-chip"><span class="come-chip-glyph">&lt;&gt;</span>{copy.comeTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
-          <div class="flex items-center gap-2 border-b border-slate-800/50 px-4 py-2">
-            <div class="flex gap-1.5">
-              <span class="h-2.5 w-2.5 rounded-full bg-red-500/70"></span><span class="h-2.5 w-2.5 rounded-full bg-yellow-500/70"></span><span class="h-2.5 w-2.5 rounded-full bg-green-500/70"></span>
-            </div>
-            <a href="https://docs.primebrick.dev/backend/dev/entities-crud" target="_blank" rel="noopener" class="ml-2 font-mono text-xs text-sky-400/90 underline decoration-sky-400/30 underline-offset-2 transition-colors hover:text-sky-300 hover:decoration-sky-300/60">docs.primebrick.dev/backend/dev/entities-crud ↗</a>
-          </div>
+          <a
+            data-come-chrome
+            href="https://docs.primebrick.dev/backend/dev/entities-crud"
+            target="_blank"
+            rel="noopener"
+            class="group flex items-center gap-2.5 border-b border-slate-800/50 px-4 py-2.5 transition-colors hover:bg-sky-400/5"
+          >
+            <svg class="h-3.5 w-3.5 shrink-0 text-sky-400/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span class="font-mono text-xs text-sky-400/90 transition-colors group-hover:text-sky-300">docs.primebrick.dev/backend/dev/entities-crud</span>
+            <span class="ml-auto font-mono text-xs text-sky-400/60 transition-colors group-hover:text-sky-300">↗</span>
+          </a>
           <pre data-come-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: pre;"><span class="text-violet-400">hooks</span>: &lbrace;
   <span class="text-violet-400">actionMiddlewares</span>: &lbrace;
     <span class="text-violet-400">delete</span>: [<span class="text-sky-400">requireMfaStepUp</span>(<span class="text-emerald-400">"delete"</span>, <span class="text-emerald-400">"organization"</span>)],
