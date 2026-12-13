@@ -463,6 +463,10 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.afterMfa).toBe(true);
   // feature named + wow punch — same ratified title doctrine as MFA
   expect(r.titleText).toContain('Events included');
+  const factsText = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('[data-events-proof] li')).map((li) => li.textContent ?? '').join(' | '));
+  expect(factsText).toContain('Everything is an event');
+  expect(factsText).toContain('writing a row, not deploying a service');
   // the verbatim write-path proof — real emission internals, real line numbers
   expect(r.preText).toContain('emitEntityEvent');
   expect(r.preText).toContain('schema: 3');
