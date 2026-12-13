@@ -261,7 +261,8 @@ test('dev-c — COME proof: step-up middleware wiring in chrome window, verbatim
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
   const body = page.locator('body');
   await expect(body).toContainText('requireMfaStepUp');
-  await expect(body).toContainText(/organizations\.router\.ts/);
+  // verifiability is carried by the doc link in the chrome title (pinned in its own test) —
+  // the raw file path was deliberately removed as useless to the visitor (user 2026-12-15)
 });
 
 test('dev-c — EFFETTO proof: recreated delete dialog + OTP dialog layered, NOT a screenshot', async ({ page }) => {
@@ -277,6 +278,30 @@ test('dev-c — EFFETTO proof: recreated delete dialog + OTP dialog layered, NOT
   expect(await otpCells.count()).toBe(6);
   // no screenshot images inside the recreation — it is DOM, by design
   expect(await recreation.locator('img').count()).toBe(0);
+});
+
+test('dev-c — codebox chrome title is a live doc link, not the file path (user 2026-12-15)', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
+  const chrome = await page.evaluate(() => {
+    const bar = document.querySelector('[data-come-pre]')?.closest('.overflow-hidden')?.querySelector('.border-b');
+    if (!bar) return null;
+    const a = bar.querySelector('a');
+    return {
+      barText: (bar.textContent ?? '').trim(),
+      href: a?.getAttribute('href') ?? null,
+      target: a?.getAttribute('target') ?? null,
+      rel: a?.getAttribute('rel') ?? null,
+      linkText: (a?.textContent ?? '').trim(),
+    };
+  });
+  expect(chrome).toBeTruthy();
+  if (!chrome) return;
+  expect(chrome.href).toBe('https://docs.primebrick.dev/backend/dev/entities-crud');
+  expect(chrome.target).toBe('_blank');
+  expect(chrome.rel).toContain('noopener');
+  expect(chrome.linkText).toContain('docs.primebrick.dev');
+  // the useless file path is gone from the chrome bar
+  expect(chrome.barText).not.toContain('organizations.router.ts');
 });
 
 test('dev-c — come pill carries the code glyph <> not the terminal glyph (user 2026-12-15: it is code, not a terminal)', async ({ page }) => {
