@@ -466,7 +466,7 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   const factsText = await page.evaluate(() =>
     Array.from(document.querySelectorAll('[data-events-proof] li')).map((li) => li.textContent ?? '').join(' | '));
   expect(factsText).toContain('Everything is an event');
-  expect(factsText).toContain('writing a row, not deploying a service');
+  expect(factsText).toContain('writing a record of an entity, not adding it in code and deploying a service');
   // the verbatim write-path proof — real emission internals, real line numbers
   expect(r.preText).toContain('emitEntityEvent');
   expect(r.preText).toContain('schema: 3');
