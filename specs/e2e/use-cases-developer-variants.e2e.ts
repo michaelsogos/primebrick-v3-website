@@ -280,6 +280,37 @@ test('dev-c — EFFETTO proof: recreated delete dialog + OTP dialog layered, NOT
   expect(await recreation.locator('img').count()).toBe(0);
 });
 
+test('dev-c — code window shows real file line numbers and the makeEntityRouter context (user 2026-12-15)', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
+  const win = await page.evaluate(() => {
+    const pre = document.querySelector('[data-come-pre]');
+    if (!pre) return null;
+    const rows = [...pre.querySelectorAll('[data-ln]')].map((r) => ({
+      ln: r.getAttribute('data-ln'),
+      text: (r.textContent ?? '').trim(),
+    }));
+    const gateRow = pre.querySelector('[data-gate-line]');
+    return {
+      rows: rows.map((r) => ({ ln: r.ln, hasGate: r.text.includes('requireMfaStepUp'), hasRouter: r.text.includes('makeEntityRouter') })),
+      firstLn: rows[0]?.ln,
+      gateLn: gateRow?.closest('[data-ln]')?.getAttribute('data-ln') ?? null,
+      hasElision: (pre.textContent ?? '').includes('…'),
+      scrollsX: pre.scrollWidth > pre.clientWidth + 1,
+    };
+  });
+  expect(win).toBeTruthy();
+  if (!win) return;
+  // the context answer: hooks lives inside the makeEntityRouter declaration — visible verbatim
+  expect(win.rows.some((r) => r.hasRouter)).toBe(true);
+  // real line numbers from the real file: the window opens at line 67 and the gate sits at line 99
+  expect(win.firstLn).toBe('67');
+  expect(win.gateLn).toBe('99');
+  // the elision is explicit — no illusion of contiguous lines (structural honesty)
+  expect(win.hasElision).toBe(true);
+  // no horizontal scroll regression
+  expect(win.scrollsX).toBe(false);
+});
+
 test('dev-c — chrome visual hierarchy: icon in tinted badge, two-tone URL, arrow in own pill (user 2026-12-15: no flat monochrome mass)', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
   const hier = await page.evaluate(() => {
