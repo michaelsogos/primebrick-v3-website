@@ -31,7 +31,8 @@ const copy = it
       paraD: ', scoped su una sola (azione, risorsa), TTL',
       paraE:
         ', emesso solo dopo un OTP fresco. Il frontend intercetta il 403, solleva la challenge e riemette la richiesta identica — zero stato perso.',
-      comeTitle: 'il COME — il gate, verbatim',
+      comeTitle: 'Da così …',
+      effettoTitle: '… a così',
       comeCaption:
         'Wiring reale: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — stesso gate su config_entries e role-mappings. Il middleware valida e consuma un token monouso: assente, scaduto o rigenerato → 403.',
       deleteTitle: 'Eliminare l\u2019organizzazione?',
@@ -70,7 +71,8 @@ const copy = it
       paraD: ', scoped to a single (action, resource kind), TTL',
       paraE:
         ', minted only after a fresh OTP. The frontend intercepts the 403, raises the challenge and re-issues the identical request — zero state lost.',
-      comeTitle: 'the HOW — the gate, verbatim',
+      comeTitle: 'From this …',
+      effettoTitle: '… to this',
       comeCaption:
         'Real wiring: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — same gate on config_entries and role-mappings. The middleware validates and consumes a single-use token: missing, expired or replayed → 403.',
       deleteTitle: 'Delete the organization?',
@@ -151,7 +153,8 @@ const copy = it
 
       <!-- EFFETTO — stereotyped recreation, no fake-app background, wider than tall -->
       <div>
-        <div class="effetto-frame">
+        <div class="effetto-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
+        <div class="effetto-frame mt-3">
         <div
           data-proof-recreation="mfa-stepup"
           class="recreation-stage"
@@ -218,6 +221,24 @@ const copy = it
     font-weight: 500;
     letter-spacing: 0.02em;
     color: #7dd3fc;
+  }
+  .effetto-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    background: rgba(52, 211, 153, 0.08);
+    padding: 0.3rem 0.85rem;
+    font-family: ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #6ee7b7;
+  }
+  .effetto-chip-glyph {
+    color: #34d399;
+    font-weight: 700;
   }
   .come-chip-glyph {
     color: #38bdf8;

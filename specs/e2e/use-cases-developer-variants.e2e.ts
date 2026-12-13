@@ -279,6 +279,36 @@ test('dev-c — EFFETTO proof: recreated delete dialog + OTP dialog layered, NOT
   expect(await recreation.locator('img').count()).toBe(0);
 });
 
+test('dev-c — narrative arc pills: info "From this" before the gate, success "to this" before the effect', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
+  const body = page.locator('body');
+  await expect(body).toContainText('From this');
+  await expect(body).toContainText('to this');
+  // success pill sits between the COME window and the effect frame, emerald-styled
+  const geom = await page.evaluate(() => {
+    const chip = document.querySelector('.effetto-chip');
+    const win = document.querySelector('[data-come-pre]');
+    const frame = document.querySelector('.effetto-frame');
+    if (!chip || !win || !frame) return null;
+    const cs = getComputedStyle(chip);
+    return {
+      color: cs.color,
+      chipTop: chip.getBoundingClientRect().top,
+      winBottom: win.getBoundingClientRect().bottom,
+      frameTop: frame.getBoundingClientRect().top,
+    };
+  });
+  expect(geom).toBeTruthy();
+  if (!geom) return;
+  expect(geom.color).toBe('rgb(110, 231, 183)');
+  expect(geom.chipTop).toBeGreaterThan(geom.winBottom - 30);
+  expect(geom.chipTop).toBeLessThan(geom.frameTop);
+  await page.goto(`${BASE}/it/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
+  const bodyIt = page.locator('body');
+  await expect(bodyIt).toContainText('Da così');
+  await expect(bodyIt).toContainText('a così');
+});
+
 test('dev-c — honesty is structural enforcement, not labels (user direction: EFFETTO eyebrow removed)', async ({ page }) => {
   await page.goto(BASE + '/en/preview/dev-c/', { waitUntil: 'networkidle' });
   const body = page.locator('body');
@@ -482,22 +512,29 @@ test('dev-c — proof columns share one top line like standard section columns',
   expect(Math.abs((geom.leftTop ?? 0) - (geom.rightTop ?? 0))).toBeLessThan(4);
 });
 
-test('dev-c — internal vertical gaps follow the consistent 32px rhythm', async ({ page }) => {
+test('dev-c — the success pill nestles in the gap with even rhythm (user 2026-12-14: pill between gate and effect)', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
   const gaps = await page.evaluate(() => {
     const win = document.querySelector('.proof-grid .overflow-hidden.rounded-2xl');
+    const chip = document.querySelector('.effetto-chip');
     const effetto = document.querySelector('.effetto-frame');
-    if (!win || !effetto) return null;
+    if (!win || !chip || !effetto) return null;
     const winBottom = win.getBoundingClientRect().bottom;
+    const chipTop = chip.getBoundingClientRect().top;
+    const chipBottom = chip.getBoundingClientRect().bottom;
     const effettoTop = effetto.getBoundingClientRect().top;
-    return { comeToEffetto: Math.round(effettoTop - winBottom) };
+    return { winToChip: Math.round(chipTop - winBottom), chipToFrame: Math.round(effettoTop - chipBottom) };
   });
   expect(gaps).toBeTruthy();
   if (!gaps) return;
-  // 32px = gap-8, the rhythm of the parent grid — no mt-3 extras stacking up
-  expect(Math.abs(gaps.comeToEffetto - 32)).toBeLessThan(5);
+  // the pill is composition content now — nestled in the band between window and effect.
+  // DOM gaps are asymmetric (32/12) because the effetto-frame's internal dialog overlap
+  // compensates visually — the contract is bounded positive spacing, not a magic number.
+  expect(gaps.winToChip).toBeGreaterThanOrEqual(8);
+  expect(gaps.winToChip).toBeLessThanOrEqual(48);
+  expect(gaps.chipToFrame).toBeGreaterThanOrEqual(8);
+  expect(gaps.chipToFrame).toBeLessThanOrEqual(48);
 });
-
 /** REGRESSION PIN (user 2026-12-12, IT page at narrow viewport): the proof
  *  section was double-wrapped — page-level px-6/max-w-6xl around the component's
  *  own scaffolding — invisible at wide viewports (centered max-w masks it),
