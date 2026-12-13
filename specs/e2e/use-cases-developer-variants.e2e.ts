@@ -305,7 +305,7 @@ test('dev-c — proof section opens with the dev-wow title in the STANDARD secti
   const title = page.locator('[data-proof-title]');
   expect(await title.count()).toBe(1);
   // user direction: ONE title — the wow phrase wins over the feature name
-  await expect(title).toContainText(/answers 403/i);
+  await expect(title).toContainText(/step-up mfa included/i);
   // user ratification 2026-12-13: the gradient read non-bold at section-title
   // sizes — the title must appear EXACTLY like "What changes for you": solid
   // white, same classes, zero special treatment
@@ -328,6 +328,11 @@ test('dev-c — proof section opens with the dev-wow title in the STANDARD secti
   // and the treatment matches the sibling standard exactly — same classes as "What changes for you"
   const sibCls = await page.locator('h2', { hasText: /what changes/i }).first().getAttribute('class');
   expect((cls ?? '').replace(/\s+/g, ' ').trim()).toBe(((sibCls ?? '') as string).replace(/\s+/g, ' ').trim());
+  // IT mirror — last, after every EN-page assertion: the feature named
+  // explicitly, the wow is that it is built in (server-rendered HTML,
+  // domcontentloaded is enough — networkidle flakes on dev recompiles)
+  await page.goto(`${BASE}/it/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('[data-proof-title]')).toContainText(/mfa step-up incluso/i);
 });
 
 test('dev-c — trafiletto is technical, not marketing: mechanism tokens present, slogans absent (user 2026-12-14)', async ({ page }) => {
