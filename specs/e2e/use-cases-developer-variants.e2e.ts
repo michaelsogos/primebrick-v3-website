@@ -279,6 +279,15 @@ test('dev-c — EFFETTO proof: recreated delete dialog + OTP dialog layered, NOT
   expect(await recreation.locator('img').count()).toBe(0);
 });
 
+test('dev-c — come pill carries the code glyph <> not the terminal glyph (user 2026-12-15: it is code, not a terminal)', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
+  const glyph = await page.evaluate(() => {
+    const el = document.querySelector('.come-chip-glyph');
+    return el ? el.textContent : null;
+  });
+  expect(glyph).toBe('<>');
+});
+
 test('dev-c — narrative arc pills: info "From this" before the gate, success "to this" before the effect', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
   const body = page.locator('body');
