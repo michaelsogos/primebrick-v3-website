@@ -1,0 +1,125 @@
+---
+/**
+ * events-proof.astro — the WOW-A proof section (user pick 2026-12-15):
+ * every governed write is an event BY CONSTRUCTION; reactions are job_triggers
+ * rows, never consumer subscriptions. The window shows the verbatim write-path
+ * emission internals (primebrick-dal-v3/src/repository/repository.ts — line
+ * numbers verified by grep 2026-12-15). The effect side shows the two honest
+ * artifacts of the contract: the schema-3 envelope on the wire subject and
+ * the reaction-as-row. Same ratified layout as the MFA proof section.
+ */
+import DocChrome from './doc-chrome.astro';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      titlePre: 'Eventi ',
+      titleAccent: 'inclusi',
+      titlePost: '. Ogni write è un evento — per costruzione.',
+      paraA: 'Il write path del DAL pubblica un evento per riga su JetStream — l’envelope',
+      paraB: 'porta before/after/delta già calcolati dalla write, zero query extra. L’emissione è',
+      paraC: ': un emit fallito non fallisce mai la write. Job Handler è l’unico consumer sanctioned — le reazioni cross-service si dichiarano come righe',
+      paraD: ', mai come subscription nel codice.',
+      mono: 'fire-and-forget',
+      facts: [
+        { lead: 'events.<service>.<entity>.<uuid>', rest: ' — il subject porta l’istanza; l’azione vive nel payload, mai nel subject.' },
+        { lead: 'schema 3', rest: ' — entity, action, uuid, version, emitted_by/at + diff per campo, gratis dalla write.' },
+        { lead: 'FIFO bounded', rest: ' — retention per-subject con eviction silenziosa: il publisher non si blocca mai.' },
+        { lead: 'Una reaction = un INSERT', rest: ' — aggiungere una reazione è scrivere una riga, non deployare un servizio.' },
+      ],
+      comeTitle: 'Da così …',
+      effettoTitle: '… a così',
+      envCaption: 'l’envelope sul wire — shape del contratto',
+      trigCaption: 'la reaction come riga — nessun consumer da scrivere',
+    }
+  : {
+      titlePre: 'Events ',
+      titleAccent: 'included',
+      titlePost: '. Every write is an event — by construction.',
+      paraA: 'The DAL write path publishes one event per row to JetStream — the',
+      paraB: 'envelope carries before/after/delta already computed by the write, zero extra queries. Emission is',
+      paraC: ': a failing emit never fails the write. Job Handler is the ONLY sanctioned consumer — cross-service reactions are declared as',
+      paraD: 'rows, never as subscriptions in code.',
+      mono: 'fire-and-forget',
+      facts: [
+        { lead: 'events.<service>.<entity>.<uuid>', rest: ' — the subject carries the instance; the action lives in the payload, never the subject.' },
+        { lead: 'schema 3', rest: ' — entity, action, uuid, version, emitted_by/at + per-field diff, free from the write.' },
+        { lead: 'FIFO bounded', rest: ' — per-subject retention with silent eviction: the publisher never blocks.' },
+        { lead: 'A reaction is an INSERT', rest: ' — adding a reaction is writing a row, not deploying a service.' },
+      ],
+      comeTitle: 'From this …',
+      effettoTitle: '… to this',
+      envCaption: 'the envelope on the wire — contract shape',
+      trigCaption: 'the reaction as a row — no consumer to write',
+    };
+---
+
+<section data-events-proof class="px-6 pb-16">
+  <div class="mx-auto max-w-5xl">
+    <h2 data-events-title class="text-2xl font-bold sm:text-3xl" style="color: #38bdf8;">{copy.titlePre}<span>{copy.titleAccent}</span>{copy.titlePost}</h2>
+    <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+      <div>
+        <p class="max-w-xl text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<code class="rounded bg-slate-800 px-1 text-sky-300">schema 3</code>{' '}{copy.paraB}{' '}<strong class="text-slate-200">{copy.mono}</strong>{copy.paraC}{' '}<code class="rounded bg-slate-800 px-1 text-sky-300">job_triggers</code>{' '}{copy.paraD}</p>
+        <ul class="mt-5 space-y-2.5">
+          {copy.facts.map((fact) => (
+            <li class="flex gap-2.5 text-sm leading-relaxed text-slate-400">
+              <span style="color: #38bdf8; flex-shrink: 0;">▸</span>
+              <span><code class="rounded bg-slate-800 px-1 text-sky-300">{fact.lead}</code>{fact.rest}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #7dd3fc;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
+          <DocChrome path="/sdk/dev/entity-events" />
+          <pre data-events-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;"><div data-ln="499" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">499</span><span><span class="text-violet-400">private</span> <span class="text-sky-400">emitEntityEvent</span>(</span></div>
+<div data-ln="513" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">513</span><span>  <span class="text-violet-400">if</span> (!<span class="text-sky-400">entityEventsEnabled</span>(meta.events, evt.action)) <span class="text-violet-400">return</span>;</span></div>
+<div data-ln="516" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">516</span><span>  <span class="text-violet-400">if</span> (meta.isAuditTrailEntity) <span class="text-violet-400">return</span>;</span></div>
+<div data-ln="519" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">519</span><span>  <span class="text-violet-400">const</span> draft: EntityEventDraft = &lbrace;</span></div>
+<div data-ln="520" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">520</span><span>    event: &lbrace;</span></div>
+<div data-ln="521" data-gate-line style="display: flex; white-space: pre; background: rgba(56, 189, 248, 0.07); border-radius: 3px;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">521</span><span>      schema: <span class="text-amber-400">3</span>,</span></div>
+<div data-ln="526" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">526</span><span>      emitted_by: actor,</span></div>
+<div style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;"></span><span style="color: #475569;">…</span></div>
+<div data-ln="540" data-emit-line style="display: flex; white-space: pre; background: rgba(56, 189, 248, 0.07); border-radius: 3px;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">540</span><span>  <span class="text-violet-400">void</span> options.events!.<span class="text-sky-400">emit</span>(draft).<span class="text-sky-400">catch</span>((err) =&gt;</span></div>
+</pre>
+        </div>
+        <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
+        <div class="mt-3 grid gap-3">
+          <div class="overflow-hidden rounded-xl border border-slate-800/50 bg-slate-950/80 shadow-xl">
+            <div style="border-bottom: 1px solid rgba(30,41,59,0.5); padding: 6px 12px; font-family: ui-monospace, monospace; font-size: 10px; color: #64748b;">{copy.envCaption}</div>
+            <pre data-events-envelope class="p-3 font-mono leading-relaxed overflow-x-hidden" style="font-size: 10.5px; white-space: pre-wrap; color: #a5f3fc;"><span style="color: #7dd3fc;">events.be.organization.0191f8c2-7d4e-7a1b-9c3d-2e5f8a1b4c6d</span>
+&lbrace;
+  <span class="text-violet-400">"event"</span>: &lbrace; <span class="text-violet-400">"schema"</span>: <span class="text-amber-400">3</span>, <span class="text-violet-400">"entity"</span>: <span class="text-emerald-400">"organization"</span>, <span class="text-violet-400">"action"</span>: <span class="text-emerald-400">"update"</span>,
+    <span class="text-violet-400">"uuid"</span>: <span class="text-emerald-400">"0191f8c2-…"</span>, <span class="text-violet-400">"emitted_by"</span>: <span class="text-emerald-400">"user:admin"</span>, <span class="text-violet-400">"emitted_at"</span>: <span class="text-emerald-400">"2026-12-15T09:41:07.223Z"</span> &rbrace;,
+  <span class="text-violet-400">"entity_diff"</span>: &lbrace; <span class="text-violet-400">"delta"</span>: &lbrace; <span class="text-violet-400">"display_name"</span>: &lbrace; <span class="text-violet-400">"old"</span>: <span class="text-emerald-400">"Acme"</span>, <span class="text-violet-400">"new"</span>: <span class="text-emerald-400">"Acme Group"</span> &rbrace; &rbrace; &rbrace;
+&rbrace;</pre>
+          </div>
+          <div class="overflow-hidden rounded-xl border border-slate-800/50 bg-slate-950/80 shadow-xl">
+            <div style="border-bottom: 1px solid rgba(30,41,59,0.5); padding: 6px 12px; font-family: ui-monospace, monospace; font-size: 10px; color: #64748b;">{copy.trigCaption}</div>
+            <pre data-events-trigger class="p-3 font-mono leading-relaxed overflow-x-hidden" style="font-size: 10.5px; white-space: pre-wrap; color: #a5f3fc;"><span class="text-emerald-400">job_triggers</span>  <span style="color: #475569;">— one row per reaction</span>
+  <span class="text-violet-400">filter</span>:    &lbrace; <span class="text-emerald-400">"event.entity"</span>: <span class="text-emerald-400">"organization"</span>, <span class="text-emerald-400">"event.action"</span>: <span class="text-emerald-400">"update"</span> &rbrace;
+  <span class="text-violet-400">callable</span>:  <span class="text-emerald-400">"emailsender.send"</span>
+  <span class="text-violet-400">payload_map</span>: <span style="color: #475569;">declarative — paths, constants, injected values</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Layout-critical CSS lives here, not in Tailwind arbitrary values —
+     guaranteed rendering regardless of the utility-scan state. */
+  .proof-grid {
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 1024px) {
+    .proof-grid {
+      grid-template-columns: 11fr 9fr;
+    }
+  }
+</style>

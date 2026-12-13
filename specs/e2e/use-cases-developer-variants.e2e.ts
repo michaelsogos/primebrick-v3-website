@@ -425,6 +425,66 @@ test('dev-c — codebox chrome IS the doc link: no mac chrome, whole bar anchors
   expect(chrome.barText).not.toContain('organizations.router.ts');
 });
 
+test('dev-c — events proof section after MFA: verbatim emission window, envelope+trigger artifacts, doc chrome (user 2026-12-15, WOW-A)', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('http://localhost:4321/en/preview/dev-c/', { waitUntil: 'domcontentloaded' });
+  const r = await page.evaluate(() => {
+    const sec = document.querySelector('[data-events-proof]') as HTMLElement;
+    if (!sec) return { missing: true };
+    const mfa = document.querySelector('[data-come-pre]');
+    const pre = sec.querySelector('[data-events-pre]');
+    const chrome = sec.querySelector('[data-doc-chrome]');
+    const env = sec.querySelector('[data-events-envelope]');
+    const trig = sec.querySelector('[data-events-trigger]');
+    const title = sec.querySelector('[data-events-title]');
+    const order = mfa && sec ? (mfa.compareDocumentPosition(sec) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0 : false;
+    return {
+      missing: false,
+      afterMfa: order,
+      titleText: title?.textContent ?? '',
+      preText: pre?.textContent ?? '',
+      chromeHref: (chrome as HTMLAnchorElement)?.href ?? '',
+      envText: env?.textContent ?? '',
+      trigText: trig?.textContent ?? '',
+      preNoScroll: pre ? (pre as HTMLElement).scrollWidth <= (pre as HTMLElement).clientWidth + 1 : false,
+      gridCols: (() => { const g = sec.querySelector('.proof-grid') as HTMLElement; return g ? getComputedStyle(g).gridTemplateColumns : ''; })(),
+      colsSideBySide: (() => {
+        const g = sec.querySelector('.proof-grid') as HTMLElement;
+        if (!g) return false;
+        const kids = Array.from(g.children) as HTMLElement[];
+        if (kids.length < 2) return false;
+        return kids[1].getBoundingClientRect().x > kids[0].getBoundingClientRect().x + 100;
+      })(),
+      firstLn: !!sec.querySelector('[data-ln="499"]'),
+      noMacDots: sec.querySelectorAll('span.rounded-full').length === 0,
+    };
+  });
+  expect(r.missing).toBe(false);
+  expect(r.afterMfa).toBe(true);
+  // feature named + wow punch — same ratified title doctrine as MFA
+  expect(r.titleText).toContain('Events included');
+  // the verbatim write-path proof — real emission internals, real line numbers
+  expect(r.preText).toContain('emitEntityEvent');
+  expect(r.preText).toContain('schema: 3');
+  expect(r.firstLn).toBe(true);
+  // the effect artifacts: the envelope on the wire subject + the reaction-as-row
+  expect(r.envText).toContain('events.be.organization.');
+  expect(r.envText).toContain('"emitted_by"');
+  expect(r.trigText).toContain('job_triggers');
+  // doc chrome — deterministic sync-pattern URL (user ratified 2026-12-15: page exists in sdk repo, goes live on merge+deploy)
+  expect(r.chromeHref).toBe('https://docs.primebrick.dev/sdk/dev/entity-events');
+  expect(r.preNoScroll).toBe(true);
+  expect(r.noMacDots).toBe(true);
+  // the ratified 55/45 layout — text left, proof right at desktop widths
+  expect(r.colsSideBySide).toBe(true);
+
+  await page.goto('http://localhost:4321/it/preview/dev-c/', { waitUntil: 'domcontentloaded' });
+  const it = await page.evaluate(() => ({
+    title: document.querySelector('[data-events-title]')?.textContent ?? '',
+  }));
+  expect(it.title).toContain('Eventi inclusi');
+});
+
 test('dev-c — entity window claims reinstated as PAGE COPY, never as code or chrome (user 2026-12-15)', async ({ page }) => {
   // The claims the user wants back — verbatim, as they were. What changed is ONLY the costume:
   // they render as figure title (above the window, where the fake chrome title was) and caption

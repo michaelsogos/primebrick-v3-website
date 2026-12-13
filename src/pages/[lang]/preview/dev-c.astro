@@ -8,6 +8,7 @@
 import { LANGUAGES, type LangCode } from '../../../i18n/translations';
 import DevVariantShell from '../../../components/preview/dev-variant-shell.astro';
 import MfaStepupProof from '../../../components/preview/mfa-stepup-proof.astro';
+import EventsProof from '../../../components/preview/events-proof.astro';
 
 export const prerender = true;
 
@@ -347,4 +348,5 @@ const copy = COPY[langCode === 'it' ? 'it' : 'en'];
 
 <DevVariantShell lang={langCode} copy={copy}>
   <MfaStepupProof lang={langCode} />
+  <EventsProof lang={langCode} />
 </DevVariantShell>
