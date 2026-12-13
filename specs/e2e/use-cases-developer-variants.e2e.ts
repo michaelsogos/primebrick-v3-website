@@ -448,7 +448,13 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
       trigText: trig?.textContent ?? '',
       preNoScroll: pre ? (pre as HTMLElement).scrollWidth <= (pre as HTMLElement).clientWidth + 1 : false,
       flowNodes: sec.querySelectorAll('[data-flow-node], [data-flow-wire], [data-flow-target]').length,
-      secText: (sec.textContent ?? '').slice(0, 4000),
+      secText: (sec.textContent ?? '').slice(0, 6000),
+      leftText: (sec.querySelector('.proof-grid > div:first-child')?.textContent ?? '').slice(0, 3000),
+      winBoxText: (sec.querySelector('[data-events-pre]')?.closest('.rounded-2xl')?.textContent ?? ''),
+      flowBorder: (() => {
+        const el = sec.querySelector('[data-flow-node]');
+        return el ? parseFloat(getComputedStyle(el).borderTopWidth) : 0;
+      })(),
       flowLight: (() => {
         const boxes = sec.querySelectorAll('[data-flow-node], [data-flow-target]');
         if (!boxes.length) return false;
@@ -458,7 +464,7 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
           const m = src.match(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/);
           if (!m) return false;
           const lum = 0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3];
-          return lum > 80 && lum < 185; // v3 user: uniform medium tone — neither dark nor glaring
+          return lum > 55 && lum < 135; // v4 user: dark shapes but visible on the dark page
         });
       })(),
       flowUniform: (() => {
@@ -495,6 +501,8 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(factsText).toContain('writing a record of an entity, not adding it in code and deploying a service');
   // the dev writes NOTHING — the window shows the verbatim resolution logic whose own
   // the dev-truth window: ONE boot line wires emission for the whole service
+  expect(r.leftText).toMatch(/unico codice eventi|only events code/i);
+  expect(r.winBoxText).not.toMatch(/unico codice eventi|only events code/i);
   expect(r.preText).toContain('events: false');
   expect(r.preText).toContain('except');
   expect(r.preText).not.toContain('wireEntityEventEmission');
@@ -508,6 +516,11 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.flowDashed).toBe(0);
   // v3: uniform node backgrounds (one treatment, not rainbow), centered arrows
   expect(r.flowUniform).toBe(true);
+  // v4 enrichment — security/privacy/architecture details sourced from doc receipts
+  expect(r.secText).toMatch(/72h/);
+  expect(r.secText).toMatch(/emitted_by/);
+  expect(r.secText).toMatch(/malformati|malformed/);
+  expect(r.flowBorder).toBeGreaterThanOrEqual(3);
   expect(r.flowArrows).toBeGreaterThanOrEqual(3);
   expect(r.wireText).toContain('events.be.organization.');
   expect(r.fanoutCount).toBeGreaterThanOrEqual(2);
