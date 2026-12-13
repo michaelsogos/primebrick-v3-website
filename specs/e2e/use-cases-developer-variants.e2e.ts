@@ -316,7 +316,7 @@ test('dev-c — proof section opens with the dev-wow title in the STANDARD secti
   }));
   // bg-clip-text kills subpixel AA (user-verified: glyphs lose their curves)
   // — solid sky-300 keeps full ClearType rendering AND the brand accent
-  expect(accent).toHaveCSS('color', 'rgb(125, 211, 252)');
+  expect(accent).toHaveCSS('color', 'rgb(56, 189, 248)');
   expect(Number(accStyle.fw)).toBeGreaterThanOrEqual(700);
   // user ratification 2026-12-13: the gradient read non-bold at section-title
   // sizes — the title must appear EXACTLY like "What changes for you": solid
