@@ -280,12 +280,49 @@ test('dev-c — EFFETTO proof: recreated delete dialog + OTP dialog layered, NOT
   expect(await recreation.locator('img').count()).toBe(0);
 });
 
+test('dev-c — chrome visual hierarchy: icon in tinted badge, two-tone URL, arrow in own pill (user 2026-12-15: no flat monochrome mass)', async ({ page }) => {
+  await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
+  const hier = await page.evaluate(() => {
+    const bar = document.querySelector('[data-come-chrome]');
+    if (!bar) return null;
+    const svg = bar.querySelector('svg');
+    const badge = svg?.closest('[data-chrome-badge]');
+    const domain = bar.querySelector('[data-chrome-domain]');
+    const path = bar.querySelector('[data-chrome-path]');
+    const arrow = bar.querySelector('[data-chrome-arrow]');
+    if (!badge || !domain || !path || !arrow) return { missing: true };
+    const cs = (el) => getComputedStyle(el);
+    return {
+      badgeBg: cs(badge).backgroundColor,
+      badgeBorder: cs(badge).borderTopColor,
+      domainColor: cs(domain).color,
+      pathColor: cs(path).color,
+      arrowBorder: cs(arrow).borderTopColor,
+      arrowRadius: cs(arrow).borderTopLeftRadius,
+      barBg: cs(bar).backgroundColor,
+    };
+  });
+  expect(hier).toBeTruthy();
+  if (!hier || hier.missing) {
+    expect(hier?.missing).not.toBe(true);
+    return;
+  }
+  // the icon sits in its own tinted badge — a container, not floating ink
+  expect(hier.badgeBg).not.toBe('rgba(0, 0, 0, 0)');
+  expect(hier.badgeBorder).not.toBe('rgba(0, 0, 0, 0)');
+  // the URL is two-tone — domain bright, path muted: typographic hierarchy, not one flat mass
+  expect(hier.domainColor).not.toBe(hier.pathColor);
+  // the arrow is a distinct trailing pill, not more glued sky ink
+  expect(hier.arrowRadius).not.toBe('0px');
+  expect(hier.arrowBorder).not.toBe('rgba(0, 0, 0, 0)');
+});
+
 test('dev-c — codebox chrome IS the doc link: no mac chrome, whole bar anchors to the exact doc (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
   const chrome = await page.evaluate(() => {
     const bar = document.querySelector('[data-come-chrome]');
     if (!bar) return null;
-    const dots = bar.querySelectorAll('span.rounded-full').length;
+    const dots = bar.querySelectorAll('span.rounded-full:not([data-chrome-arrow])').length;
     return {
       tag: bar.tagName,
       href: bar.getAttribute('href'),
