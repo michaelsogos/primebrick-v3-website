@@ -300,20 +300,34 @@ test('dev-c — IT locale carries the same pilot', async ({ page }) => {
  *  trafiletto left spanning height; right column COME box then EFFETTO box
  *  stacked (wider than tall); dialogs NOT tilted; delete left, OTP overlaying
  *  it on the right-lower side — over the Delete button area; no fake-app bg. */
-test('dev-c — proof section opens with a gradient persona title (user chose the wow phrase)', async ({ page }) => {
+test('dev-c — proof section opens with the wow phrase in the STANDARD section-title treatment (user 2026-12-13: no gradient — identical to siblings)', async ({ page }) => {
   await page.goto(BASE + '/en/preview/dev-c/', { waitUntil: 'networkidle' });
   const title = page.locator('[data-proof-title]');
   expect(await title.count()).toBe(1);
   // user direction: ONE title — the wow phrase wins over the feature name
   await expect(title).toContainText(/point of no return/i);
-  const cls = await title.getAttribute('class');
-  expect(cls).toContain('bg-clip-text');
-  expect(cls).toContain('text-transparent');
-  // the gradient must be VISIBLE — sky-to-indigo hue shift, not sky-to-cyan near-identical blues
-  expect(cls).toMatch(/to-indigo-400/);
-  // end-user truth: the computed background is a real two-stop gradient
-  const bg = await title.evaluate((el) => getComputedStyle(el).backgroundImage);
-  expect(bg).toContain('linear-gradient');
+  // user ratification 2026-12-13: the gradient read non-bold at section-title
+  // sizes — the title must appear EXACTLY like "What changes for you": solid
+  // white, same classes, zero special treatment
+  const cls = (await title.getAttribute('class')) ?? '';
+  expect(cls).not.toContain('bg-clip-text');
+  expect(cls).not.toContain('text-transparent');
+  expect(cls).toContain('text-white');
+  expect(cls).toContain('font-bold');
+  expect(cls).toContain('text-2xl');
+  expect(cls).toContain('sm:text-3xl');
+  // end-user truth: computed rendering is solid white — no background image, transparent-free color
+  const computed = await title.evaluate((el) => ({
+    bg: getComputedStyle(el).backgroundImage,
+    color: getComputedStyle(el).color,
+    fw: getComputedStyle(el).fontWeight,
+  }));
+  expect(computed.bg).toBe('none');
+  expect(computed.color).toBe('rgb(255, 255, 255)');
+  expect(Number(computed.fw)).toBeGreaterThanOrEqual(700);
+  // and the treatment matches the sibling standard exactly — same classes as "What changes for you"
+  const sibCls = await page.locator('h2', { hasText: /what changes/i }).first().getAttribute('class');
+  expect((cls ?? '').replace(/\s+/g, ' ').trim()).toBe(((sibCls ?? '') as string).replace(/\s+/g, ' ').trim());
 });
 
 test('dev-c — trafiletto carries the ratified copy: fresh proof before the point of no return (trimmed per user 2026-12-12)', async ({ page }) => {
