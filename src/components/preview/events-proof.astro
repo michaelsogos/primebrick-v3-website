@@ -34,6 +34,16 @@ const copy = it
       effettoTitle: '… a così',
       envCaption: 'l’envelope sul wire — shape del contratto',
       trigCaption: 'la reaction come riga — nessun consumer da scrivere',
+      flowWrite: 'update',
+      flowWriteNote: ' — la tua, qualsiasi write',
+      wireMeta: 'schema 3 · before/after/delta dentro',
+      wireNote: 'il wire — JetStream ENTITY_EVENTS, durable, FIFO bounded',
+      jhTitle: 'Job Handler — l’unico consumer',
+      jhNoteA: 'matcha le righe',
+      jhNoteB: ' — reactions dichiarate come record, mai subscription nel codice',
+      t1Note: 'parte la mail — callable esistente',
+      t2Title: 'il tuo microservizio',
+      t2Note: 'la tua callable reagisce — zero consumer code',
     }
   : {
       titlePre: 'Events ',
@@ -54,6 +64,16 @@ const copy = it
       effettoTitle: '… to this',
       envCaption: 'the envelope on the wire — contract shape',
       trigCaption: 'the reaction as a row — no consumer to write',
+      flowWrite: 'update',
+      flowWriteNote: ' — yours, any write',
+      wireMeta: 'schema 3 · before/after/delta inside',
+      wireNote: 'the wire — JetStream ENTITY_EVENTS, durable, FIFO bounded',
+      jhTitle: 'Job Handler — the ONLY consumer',
+      jhNoteA: 'matches',
+      jhNoteB: ' rows — reactions declared as records, never subscriptions in code',
+      t1Note: 'the email goes out — existing callable',
+      t2Title: 'your microservice',
+      t2Note: 'your callable reacts — zero consumer code',
     };
 ---
 
@@ -76,34 +96,49 @@ const copy = it
         <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #7dd3fc;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
           <DocChrome path="/sdk/dev/entity-events" />
-          <pre data-events-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;"><div data-ln="499" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">499</span><span><span class="text-violet-400">private</span> <span class="text-sky-400">emitEntityEvent</span>(</span></div>
-<div data-ln="513" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">513</span><span>  <span class="text-violet-400">if</span> (!<span class="text-sky-400">entityEventsEnabled</span>(meta.events, evt.action)) <span class="text-violet-400">return</span>;</span></div>
-<div data-ln="516" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">516</span><span>  <span class="text-violet-400">if</span> (meta.isAuditTrailEntity) <span class="text-violet-400">return</span>;</span></div>
-<div data-ln="519" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">519</span><span>  <span class="text-violet-400">const</span> draft: EntityEventDraft = &lbrace;</span></div>
-<div data-ln="520" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">520</span><span>    event: &lbrace;</span></div>
-<div data-ln="521" data-gate-line style="display: flex; white-space: pre; background: rgba(56, 189, 248, 0.07); border-radius: 3px;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">521</span><span>      schema: <span class="text-amber-400">3</span>,</span></div>
-<div data-ln="526" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">526</span><span>      emitted_by: actor,</span></div>
-<div style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;"></span><span style="color: #475569;">…</span></div>
-<div data-ln="540" data-emit-line style="display: flex; white-space: pre; background: rgba(56, 189, 248, 0.07); border-radius: 3px;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">540</span><span>  <span class="text-violet-400">void</span> options.events!.<span class="text-sky-400">emit</span>(draft).<span class="text-sky-400">catch</span>((err) =&gt;</span></div>
+          <pre data-events-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div data-ln="183" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">183</span><span><span style="color:#475569;">/** Resolve the meta flag into a runtime verdict: absent = emitting (the</span></span></div>
+<div data-ln="184" style="display: flex; white-space: pre; background: rgba(56, 189, 248, 0.07); border-radius: 3px;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">184</span><span><span style="color:#475569;"> *  default by design); `false` silences; `&lbrace;except&rbrace;` silences actions. */</span></span></div>
+<div data-ln="185" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">185</span><span><span class="text-violet-400">export function</span> <span class="text-sky-400">entityEventsEnabled</span>(</span></div>
+<div data-ln="186" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">186</span><span>  cfg: EntityEventsConfig | <span class="text-violet-400">undefined</span>,</span></div>
+<div data-ln="187" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">187</span><span>  action: EntityWriteAction,</span></div>
+<div data-ln="188" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">188</span><span>: <span class="text-sky-400">boolean</span> &lbrace;</span></div>
+<div data-ln="189" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">189</span><span>  <span class="text-violet-400">if</span> (cfg === <span class="text-amber-400">false</span>) <span class="text-violet-400">return</span> <span class="text-amber-400">false</span>;</span></div>
+<div data-ln="190" style="display: flex; white-space: pre; background: rgba(56, 189, 248, 0.07); border-radius: 3px;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">190</span><span>  <span class="text-violet-400">if</span> (!cfg) <span class="text-violet-400">return</span> <span class="text-amber-400">true</span>;</span></div>
+<div data-ln="191" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">191</span><span>  <span class="text-violet-400">return</span> !(cfg.except ?? []).<span class="text-sky-400">includes</span>(action);</span></div>
+<div data-ln="192" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">192</span><span>&rbrace;</span></div>
 </pre>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
-        <div class="mt-3 grid gap-3">
-          <div class="overflow-hidden rounded-xl border border-slate-800/50 bg-slate-950/80 shadow-xl">
-            <div style="border-bottom: 1px solid rgba(30,41,59,0.5); padding: 6px 12px; font-family: ui-monospace, monospace; font-size: 10px; color: #64748b;">{copy.envCaption}</div>
-            <pre data-events-envelope class="p-3 font-mono leading-relaxed overflow-x-hidden" style="font-size: 10.5px; white-space: pre-wrap; color: #a5f3fc;"><span style="color: #7dd3fc;">events.be.organization.0191f8c2-7d4e-7a1b-9c3d-2e5f8a1b4c6d</span>
-&lbrace;
-  <span class="text-violet-400">"event"</span>: &lbrace; <span class="text-violet-400">"schema"</span>: <span class="text-amber-400">3</span>, <span class="text-violet-400">"entity"</span>: <span class="text-emerald-400">"organization"</span>, <span class="text-violet-400">"action"</span>: <span class="text-emerald-400">"update"</span>,
-    <span class="text-violet-400">"uuid"</span>: <span class="text-emerald-400">"0191f8c2-…"</span>, <span class="text-violet-400">"emitted_by"</span>: <span class="text-emerald-400">"user:admin"</span>, <span class="text-violet-400">"emitted_at"</span>: <span class="text-emerald-400">"2026-12-15T09:41:07.223Z"</span> &rbrace;,
-  <span class="text-violet-400">"entity_diff"</span>: &lbrace; <span class="text-violet-400">"delta"</span>: &lbrace; <span class="text-violet-400">"display_name"</span>: &lbrace; <span class="text-violet-400">"old"</span>: <span class="text-emerald-400">"Acme"</span>, <span class="text-violet-400">"new"</span>: <span class="text-emerald-400">"Acme Group"</span> &rbrace; &rbrace; &rbrace;
-&rbrace;</pre>
+        <div class="mt-3" data-events-flow style="display: flex; flex-direction: column; gap: 0;">
+          <div data-flow-node style="align-self: flex-start; border: 1px solid rgba(56,189,248,0.35); background: rgba(56,189,248,0.07); border-radius: 10px; padding: 6px 12px; font-family: ui-monospace, monospace; font-size: 11px; color: #7dd3fc;"><span style="color: #475569;">write:</span> {copy.flowWrite} <span style="color: #e2e8f0;">organization</span> <span style="color: #475569;">{copy.flowWriteNote}</span></div>
+          <div style="height: 18px; margin-left: 34px; border-left: 2px solid rgba(56,189,248,0.4);"></div>
+          <div data-flow-wire style="position: relative; border: 1px dashed rgba(125,211,252,0.45); border-radius: 10px; padding: 8px 12px; background: rgba(2,6,23,0.5);">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+              <span style="font-family: ui-monospace, monospace; font-size: 10.5px; color: #7dd3fc;">events.be.organization.0191f8c2-…</span>
+              <span style="margin-left: auto; font-family: ui-monospace, monospace; font-size: 9.5px; color: #475569;">{copy.wireMeta}</span>
+            </div>
+            <div style="margin-top: 4px; font-family: ui-monospace, monospace; font-size: 9.5px; color: #475569;">{copy.wireNote}</div>
           </div>
-          <div class="overflow-hidden rounded-xl border border-slate-800/50 bg-slate-950/80 shadow-xl">
-            <div style="border-bottom: 1px solid rgba(30,41,59,0.5); padding: 6px 12px; font-family: ui-monospace, monospace; font-size: 10px; color: #64748b;">{copy.trigCaption}</div>
-            <pre data-events-trigger class="p-3 font-mono leading-relaxed overflow-x-hidden" style="font-size: 10.5px; white-space: pre-wrap; color: #a5f3fc;"><span class="text-emerald-400">job_triggers</span>  <span style="color: #475569;">— one row per reaction</span>
-  <span class="text-violet-400">filter</span>:    &lbrace; <span class="text-emerald-400">"event.entity"</span>: <span class="text-emerald-400">"organization"</span>, <span class="text-emerald-400">"event.action"</span>: <span class="text-emerald-400">"update"</span> &rbrace;
-  <span class="text-violet-400">callable</span>:  <span class="text-emerald-400">"emailsender.send"</span>
-  <span class="text-violet-400">payload_map</span>: <span style="color: #475569;">declarative — paths, constants, injected values</span></pre>
+          <div style="height: 18px; margin-left: 34px; border-left: 2px solid rgba(56,189,248,0.4);"></div>
+          <div data-flow-node style="border: 1px solid rgba(165,180,252,0.4); background: rgba(165,180,252,0.07); border-radius: 10px; padding: 6px 12px;">
+            <div style="font-family: ui-monospace, monospace; font-size: 11px; color: #a5b4fc; font-weight: 600;">{copy.jhTitle}</div>
+            <div style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #64748b; margin-top: 2px;">{copy.jhNoteA} <span style="color: #7dd3fc;">job_triggers</span>{copy.jhNoteB}</div>
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 0;">
+            <div style="flex: 1; display: flex; flex-direction: column;"><div style="height: 18px; align-self: center; border-left: 2px solid rgba(52,211,153,0.45);"></div>
+              <div data-flow-target style="border: 1px solid rgba(52,211,153,0.35); background: rgba(52,211,153,0.06); border-radius: 10px; padding: 6px 12px;">
+                <div style="font-family: ui-monospace, monospace; font-size: 10.5px; color: #6ee7b7; font-weight: 600;">emailsender.send</div>
+                <div style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #64748b; margin-top: 2px;">{copy.t1Note}</div>
+              </div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column;"><div style="height: 18px; align-self: center; border-left: 2px solid rgba(52,211,153,0.45);"></div>
+              <div data-flow-target style="border: 1px solid rgba(52,211,153,0.35); background: rgba(52,211,153,0.06); border-radius: 10px; padding: 6px 12px;">
+                <div style="font-family: ui-monospace, monospace; font-size: 10.5px; color: #6ee7b7; font-weight: 600;">{copy.t2Title}</div>
+                <div style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #64748b; margin-top: 2px;">{copy.t2Note}</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

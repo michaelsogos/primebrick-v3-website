@@ -447,6 +447,10 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
       envText: env?.textContent ?? '',
       trigText: trig?.textContent ?? '',
       preNoScroll: pre ? (pre as HTMLElement).scrollWidth <= (pre as HTMLElement).clientWidth + 1 : false,
+      flowNodes: sec.querySelectorAll('[data-flow-node], [data-flow-wire], [data-flow-target]').length,
+      wireText: sec.querySelector('[data-flow-wire]')?.textContent ?? '',
+      fanoutCount: sec.querySelectorAll('[data-flow-target]').length,
+      envGone: !sec.querySelector('[data-events-envelope]'),
       gridCols: (() => { const g = sec.querySelector('.proof-grid') as HTMLElement; return g ? getComputedStyle(g).gridTemplateColumns : ''; })(),
       colsSideBySide: (() => {
         const g = sec.querySelector('.proof-grid') as HTMLElement;
@@ -467,14 +471,15 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
     Array.from(document.querySelectorAll('[data-events-proof] li')).map((li) => li.textContent ?? '').join(' | '));
   expect(factsText).toContain('Everything is an event');
   expect(factsText).toContain('writing a record of an entity, not adding it in code and deploying a service');
-  // the verbatim write-path proof — real emission internals, real line numbers
-  expect(r.preText).toContain('emitEntityEvent');
-  expect(r.preText).toContain('schema: 3');
-  expect(r.firstLn).toBe(true);
-  // the effect artifacts: the envelope on the wire subject + the reaction-as-row
-  expect(r.envText).toContain('events.be.organization.');
-  expect(r.envText).toContain('"emitted_by"');
-  expect(r.trigText).toContain('job_triggers');
+  // the dev writes NOTHING — the window shows the verbatim resolution logic whose own
+  // comment is the proof: "absent = emitting (the default by design)"
+  expect(r.preText).toContain('entityEventsEnabled');
+  expect(r.preText).toContain('default by design');
+  // the effect is a FLOW not JSON artifacts: action → wire → Job Handler → fan-out to services
+  expect(r.flowNodes).toBeGreaterThanOrEqual(4);
+  expect(r.wireText).toContain('events.be.organization.');
+  expect(r.fanoutCount).toBeGreaterThanOrEqual(2);
+  expect(r.envGone).toBe(true);
   // doc chrome — deterministic sync-pattern URL (user ratified 2026-12-15: page exists in sdk repo, goes live on merge+deploy)
   expect(r.chromeHref).toBe('https://docs.primebrick.dev/sdk/dev/entity-events');
   expect(r.preNoScroll).toBe(true);
