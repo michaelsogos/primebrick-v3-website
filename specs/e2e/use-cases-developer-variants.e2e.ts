@@ -425,6 +425,53 @@ test('dev-c — codebox chrome IS the doc link: no mac chrome, whole bar anchors
   expect(chrome.barText).not.toContain('organizations.router.ts');
 });
 
+test('dev-c — entity window claims reinstated as PAGE COPY, never as code or chrome (user 2026-12-15)', async ({ page }) => {
+  // The claims the user wants back — verbatim, as they were. What changed is ONLY the costume:
+  // they render as figure title (above the window, where the fake chrome title was) and caption
+  // (below the window, where the fake comment was) — both OUTSIDE the window box entirely.
+  await page.goto('http://localhost:4321/en/preview/dev-c/', { waitUntil: 'domcontentloaded' });
+  const geo = await page.evaluate(() => {
+    const win = document.querySelector('pre')?.closest('.overflow-hidden');
+    const title = document.querySelector('[data-entity-title]');
+    const caption = document.querySelector('[data-entity-caption]');
+    if (!win || !title || !caption) return { missing: true };
+    const w = (win as HTMLElement).getBoundingClientRect();
+    const t = (title as HTMLElement).getBoundingClientRect();
+    const cp = (caption as HTMLElement).getBoundingClientRect();
+    return {
+      missing: false,
+      titleText: (title as HTMLElement).textContent?.trim() ?? '',
+      captionText: (caption as HTMLElement).textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      titleAboveWindow: t.bottom <= w.top + 2,
+      captionBelowWindow: cp.top >= w.bottom - 2,
+      titleInsideWindow: win.contains(title),
+      captionInsideWindow: win.contains(caption),
+      captionInsidePre: !!caption.closest('pre'),
+      titleInsidePre: !!title.closest('pre'),
+    };
+  });
+  expect(geo.missing).toBe(false);
+  // verbatim claim copy — never rewritten, the user approved the CONTENT, only the costume was wrong
+  expect(geo.titleText).toBe('customer.entity.ts — the whole story');
+  expect(geo.captionText).toBe('No generation step. Restart the service — the CRUD API, the OpenAPI spec, the admin UI and the audit trail now exist. You never wrote them.');
+  // positions: where they were — title above, caption below — but OUTSIDE the window box
+  expect(geo.titleAboveWindow).toBe(true);
+  expect(geo.captionBelowWindow).toBe(true);
+  expect(geo.titleInsideWindow).toBe(false);
+  expect(geo.captionInsideWindow).toBe(false);
+  expect(geo.titleInsidePre).toBe(false);
+  expect(geo.captionInsidePre).toBe(false);
+
+  await page.goto('http://localhost:4321/it/preview/dev-c/', { waitUntil: 'domcontentloaded' });
+  const it = await page.evaluate(() => ({
+    title: document.querySelector('[data-entity-title]')?.textContent?.trim() ?? '',
+    caption: document.querySelector('[data-entity-caption]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+  }));
+  expect(it.title).toBe('customer.entity.ts — tutta la storia');
+  expect(it.caption).toContain('Nessun passo di generazione.');
+  expect(it.caption).toContain('Non li hai mai scritti.');
+});
+
 test('dev-c — come pill carries the code glyph <> not the terminal glyph (user 2026-12-15: it is code, not a terminal)', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'domcontentloaded' });
   const glyph = await page.evaluate(() => {

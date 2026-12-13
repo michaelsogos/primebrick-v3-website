@@ -121,6 +121,7 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
 
       <section class="px-6 pb-16">
         <div class="mx-auto max-w-5xl">
+          <p data-entity-title class="mb-2 font-mono text-xs"><span class="text-sky-400">customer.entity.ts</span><span class="text-slate-500"> — {isEn ? 'the whole story' : 'tutta la storia'}</span></p>
           <div class="overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl backdrop-blur-sm">
             <DocChrome path="/dal/dev/entities" />
             <pre class="p-4 text-xs font-mono leading-relaxed text-slate-300 overflow-x-auto"><span class="text-violet-400">import</span> &lbrace; Column, Entity, Key, Auditable, Deletable, EntityBase, <span class="text-violet-400">type</span> UUID &rbrace; <span class="text-violet-400">from</span> <span class="text-emerald-400">'@primebrick/dal-pg'</span>;
@@ -139,6 +140,9 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
 &rbrace;
 </pre>
           </div>
+          <p data-entity-caption class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">{isEn
+            ? 'No generation step. Restart the service — the CRUD API, the OpenAPI spec, the admin UI and the audit trail now exist. You never wrote them.'
+            : 'Nessun passo di generazione. Riavvia il servizio — la CRUD API, la specifica OpenAPI, la admin UI e l’audit trail ora esistono. Non li hai mai scritti.'}</p>
         </div>
       </section>
 
