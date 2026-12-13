@@ -22,7 +22,8 @@ const it = lang === 'it';
 
 const copy = it
   ? {
-      title: 'MFA step-up incluso. Sicurezza di alto livello, nativa.',
+      titlePre: '',
+      titlePost: ' step-up incluso. Sicurezza di alto livello, nativa.',
       paraA: 'Le route distruttive passano per',
       paraB: ' — senza un action token valido la risposta è',
       paraC: ', sempre. Il token è',
@@ -60,7 +61,8 @@ const copy = it
       ],
     }
   : {
-      title: 'Step-up MFA included. High-level security, built in.',
+      titlePre: 'Step-up ',
+      titlePost: ' included. High-level security, built in.',
       paraA: 'Destructive routes pass through',
       paraB: ' — without a valid action token the answer is',
       paraC: ', always. The token is',
@@ -106,7 +108,7 @@ const copy = it
     data-proof-title
     class="text-2xl font-bold text-white sm:text-3xl"
   >
-    {copy.title}
+    {copy.titlePre}<span data-title-accent style="background-image: linear-gradient(90deg, #7dd3fc, #a5b4fc); -webkit-background-clip: text; background-clip: text; color: transparent;">MFA</span>{copy.titlePost}
   </h2>
 
   <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">

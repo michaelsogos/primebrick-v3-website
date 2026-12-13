@@ -306,6 +306,16 @@ test('dev-c — proof section opens with the dev-wow title in the STANDARD secti
   expect(await title.count()).toBe(1);
   // user direction: ONE title — the wow phrase wins over the feature name
   await expect(title).toContainText(/step-up mfa included/i);
+  // user trial 2026-12-14: the MFA word carries the brand gradient — the rest
+  // of the title stays solid white bold (full-gradient read non-bold, ratified)
+  const accent = page.locator('[data-proof-title] [data-title-accent]');
+  await expect(accent).toHaveText('MFA');
+  const accStyle = await accent.evaluate((el) => ({
+    bg: getComputedStyle(el).backgroundImage,
+    fw: getComputedStyle(el).fontWeight,
+  }));
+  expect(accStyle.bg).toContain('linear-gradient');
+  expect(Number(accStyle.fw)).toBeGreaterThanOrEqual(700);
   // user ratification 2026-12-13: the gradient read non-bold at section-title
   // sizes — the title must appear EXACTLY like "What changes for you": solid
   // white, same classes, zero special treatment
