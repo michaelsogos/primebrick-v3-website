@@ -324,7 +324,6 @@ test('dev-c — proof section opens with the dev-wow title in the STANDARD secti
   const cls = (await title.getAttribute('class')) ?? '';
   expect(cls).not.toContain('bg-clip-text');
   expect(cls).not.toContain('text-transparent');
-  expect(cls).toContain('text-white');
   expect(cls).toContain('font-bold');
   expect(cls).toContain('text-2xl');
   expect(cls).toContain('sm:text-3xl');
@@ -335,7 +334,7 @@ test('dev-c — proof section opens with the dev-wow title in the STANDARD secti
     fw: getComputedStyle(el).fontWeight,
   }));
   expect(computed.bg).toBe('none');
-  expect(computed.color).toBe('rgb(255, 255, 255)');
+  expect(computed.color).toBe('rgb(125, 211, 252)'); // user 2026-12-14: whole title solid sky-300
   expect(Number(computed.fw)).toBeGreaterThanOrEqual(700);
   // and the treatment matches the sibling standard exactly — same classes as "What changes for you"
   const sibCls = await page.locator('h2', { hasText: /what changes/i }).first().getAttribute('class');
