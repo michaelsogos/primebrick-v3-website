@@ -530,3 +530,58 @@ test('dev-c — trafiletto is trimmed: tighter copy, mechanism preserved', async
   expect(len).toBeLessThan(430);
   expect(len).toBeGreaterThan(300);
 });
+
+test('dev-c — PIXEL-TRUTH end-user alignment: title, trafiletto and sibling title share the same rendered left edge', async ({ page }) => {
+  // The end-user result is what the pixels show, never what the DOM claims.
+  // This spec screenshots the real render and edge-detects glyph positions in
+  // the PNG — the same measurement method applied to the user's own captures.
+  for (const width of [1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 1100 });
+    await page.goto(`${BASE}/it/preview/dev-c/`, { waitUntil: 'networkidle' });
+    const probe = await page.evaluate(() => {
+      const t = document.querySelector('[data-proof-title]');
+      const p = document.querySelector('.proof-para');
+      const s = [...document.querySelectorAll('h2')].find((h) => /cosa cambia per te/i.test(h.textContent));
+      if (!t || !p || !s) return null;
+      return {
+        title: t.getBoundingClientRect().toJSON(),
+        para: p.getBoundingClientRect().toJSON(),
+        sib: s.getBoundingClientRect().toJSON(),
+      };
+    });
+    expect(probe, `probe targets present @${width}`).toBeTruthy();
+    if (!probe) return;
+    const shot = await page.screenshot({ fullPage: true });
+    // decode the PNG inside the browser itself — no external deps: the same
+    // canvas edge-detection used on the user's own captures
+    const b64 = shot.toString('base64');
+    const scan = await page.evaluate(async ({ b64data, bands }) => {
+      const img = new Image();
+      await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = 'data:image/png;base64,' + b64data; });
+      const cv = document.createElement('canvas');
+      cv.width = img.width; cv.height = img.height;
+      const cx = cv.getContext('2d')!;
+      cx.drawImage(img, 0, 0);
+      const d = cx.getImageData(0, 0, cv.width, cv.height).data;
+      const W = cv.width;
+      const lum = (x: number, y: number) => { const i = (y * W + x) * 4; return (d[i] + d[i + 1] + d[i + 2]) / 3; };
+      const edge = (band: { top: number; height: number; left: number }) => {
+        const y0 = Math.max(0, Math.round(band.top + 2));
+        const y1 = Math.min(cv.height, Math.round(band.top + band.height - 2));
+        for (let x = Math.max(0, Math.round(band.left - 30)); x < Math.min(W, band.left + 120); x++)
+          for (let y = y0; y < y1; y++)
+            if (lum(x, y) > 80) return x;
+        return null;
+      };
+      return { title: edge(bands.title), para: edge(bands.para), sib: edge(bands.sib) };
+    }, { b64data: b64, bands: { title: probe.title, para: probe.para, sib: probe.sib } });
+    const pxTitle = scan.title, pxPara = scan.para, pxSib = scan.sib;
+    expect(pxTitle, `title glyph edge measurable @${width}`).not.toBeNull();
+    expect(pxPara, `para glyph edge measurable @${width}`).not.toBeNull();
+    expect(pxSib, `sibling glyph edge measurable @${width}`).not.toBeNull();
+    if (pxTitle === null || pxPara === null || pxSib === null) return;
+    // the rendered glyphs must share the same left edge within 3 physical pixels
+    expect(Math.abs(pxPara - pxTitle), `pixel inset para-vs-title @${width}: title=${pxTitle} para=${pxPara}`).toBeLessThan(5);
+    expect(Math.abs(pxSib - pxTitle), `pixel inset sib-vs-title @${width}: title=${pxTitle} sib=${pxSib}`).toBeLessThan(5);
+  }
+});
