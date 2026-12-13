@@ -453,7 +453,7 @@ test('dev-c — entity window claims reinstated as PAGE COPY, never as code or c
   expect(geo.missing).toBe(false);
   // verbatim claim copy — never rewritten, the user approved the CONTENT, only the costume was wrong
   expect(geo.titleText).toBe('customer.entity.ts — the whole story');
-  expect(geo.captionText).toBe('No generation step. Restart the service — the CRUD API, the OpenAPI spec, the admin UI and the audit trail now exist. You never wrote them.');
+  expect(geo.captionText).toBe('No generation step. Start the service — the CRUD API, the OpenAPI spec, the admin UI and the audit trail now exist. You never wrote them.');
   // positions: where they were — title above, caption below — but OUTSIDE the window box
   expect(geo.titleAboveWindow).toBe(true);
   expect(geo.captionBelowWindow).toBe(true);
