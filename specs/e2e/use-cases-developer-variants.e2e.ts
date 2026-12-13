@@ -594,8 +594,12 @@ test('dev-c — PIXEL-TRUTH end-user alignment: title, trafiletto and sibling ti
     expect(pxPara, `para glyph edge measurable @${width}`).not.toBeNull();
     expect(pxSib, `sibling glyph edge measurable @${width}`).not.toBeNull();
     if (pxTitle === null || pxPara === null || pxSib === null) return;
-    // the rendered glyphs must share the same left edge within 3 physical pixels
-    expect(Math.abs(pxPara - pxTitle), `pixel inset para-vs-title @${width}: title=${pxTitle} para=${pxPara}`).toBeLessThan(5);
+    // user ratification 2026-12-14: the TEXT part is intentionally indented
+    // relative to the title — a deliberate prose-inset, not a defect. Titles
+    // across sections stay flush with each other; only the proof prose indents.
+    const paraInset = pxPara - pxTitle;
+    expect(paraInset, `prose inset para-vs-title @${width}: title=${pxTitle} para=${pxPara} — must be deliberately indented (8..28px)`).toBeGreaterThanOrEqual(8);
+    expect(paraInset, `prose inset para-vs-title @${width}: title=${pxTitle} para=${pxPara} — must stay a small inset, not a drift`).toBeLessThanOrEqual(28);
     expect(Math.abs(pxSib - pxTitle), `pixel inset sib-vs-title @${width}: title=${pxTitle} sib=${pxSib}`).toBeLessThan(5);
   }
 });
