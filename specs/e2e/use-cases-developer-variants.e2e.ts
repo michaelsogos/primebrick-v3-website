@@ -1301,3 +1301,29 @@ test('dev-c — behaviors proof section: horizontal left-to-right flow, rich mix
   expect(sectionText).toContain('referenced to its parent');
   expect(sectionText).toContain('uniqueness');
 });
+
+test('dev-c — proof grids keep the 55/45 ratio for ALL sections; behaviors targets are fit-content compact (user 2026-12-15)', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + '/en/preview/dev-c/', { waitUntil: 'networkidle' });
+  const grids = await page.locator('.proof-grid').all();
+  expect(grids.length).toBeGreaterThanOrEqual(3);
+  for (const g of grids) {
+    const cols = await g.evaluate((el) => getComputedStyle(el).gridTemplateColumns);
+    const parts = cols.split(' ').map((v) => parseFloat(v)).filter((v) => !Number.isNaN(v));
+    if (parts.length === 2) {
+      const ratio = parts[0] / (parts[0] + parts[1]);
+      expect(Math.abs(ratio - 0.55)).toBeLessThanOrEqual(0.03);
+    }
+  }
+  // behaviors targets hug content — never stretched across the column
+  const targets = await page.locator('[data-behaviors-flow] [data-flow-target]').all();
+  expect(targets.length).toBe(3);
+  for (const t of targets) {
+    const tb = await t.boundingBox();
+    expect(tb!.width).toBeLessThan(150);
+  }
+  // and the whole horizontal flow fits inside its grid column — no overflow
+  const flowWidth = await page.locator('[data-behaviors-flow]').evaluate((el) => el.scrollWidth);
+  const flowClient = await page.locator('[data-behaviors-flow]').evaluate((el) => el.clientWidth);
+  expect(flowWidth).toBeLessThanOrEqual(flowClient + 1);
+});
