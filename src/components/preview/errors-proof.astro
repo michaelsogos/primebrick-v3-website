@@ -1,0 +1,74 @@
+---
+/**
+ * errors-proof.astro — "Gli errori sono un contratto" proof section.
+ * Evidence: live-captured 401 AUTH_SIGNATURE_MISSING problem+json (2026-12-15)
+ * — even an auth failure is a typed RFC 7807 document, never a free string.
+ */
+import DocChrome from './doc-chrome.astro';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      title: 'Gli errori sono un contratto. Anche il 401.',
+      paraA: 'Ogni errore della piattaforma è un documento RFC 7807 problem+json: type machine-readable, title, status, detail. Il client decide sul type — mai regex su stringhe libere. Quello nella finestra non è un esempio inventato: è un 401 reale, catturato live.',
+      facts: [
+        { lead: 'type machine-readable', rest: ' — il client fa switch sul tipo: AUTH_SIGNATURE_MISSING è un valore di un vocabolario, non un messaggio da indovinare.' },
+        { lead: 'problem+json', rest: ' — il content-type è lo standard RFC 7807: gli errori entrano in qualunque toolchain HTTP senza adattatori.' },
+        { lead: 'detail per l’umano, type per la macchina', rest: ' — ogni errore porta entrambi: leggibile in console, gestibile in codice.' },
+        { lead: 'persino il 401 è tipizzato', rest: ' — anche chi non è autenticato riceve un contratto, non una stringa di cortesia.' },
+        { lead: 'stessa fonte delle rotte', rest: ' — gli errori nascono dallo stesso contratto che instrada le richieste: successo e fallimento sono una superficie sola.' },
+      ],
+      winTitle: 'POST /api/v1/entities/customer → 401',
+      caption: 'un 401 reale, catturato live dalla piattaforma',
+    }
+  : {
+      title: 'Errors are a contract. Even the 401.',
+      paraA: 'Every platform error is an RFC 7807 problem+json document: machine-readable type, title, status, detail. The client switches on the type — never regexes free-form strings. The one in the window is not a made-up example: it is a real 401, captured live.',
+      facts: [
+        { lead: 'machine-readable type', rest: ' — the client switches on the type: AUTH_SIGNATURE_MISSING is a vocabulary value, not a message to guess.' },
+        { lead: 'problem+json', rest: ' — the content-type is the RFC 7807 standard: errors plug into any HTTP toolchain with no adapters.' },
+        { lead: 'detail for humans, type for machines', rest: ' — every error carries both: readable in a console, actionable in code.' },
+        { lead: 'even the 401 is typed', rest: ' — even the unauthenticated get a contract, not a courtesy string.' },
+        { lead: 'same source as the routes', rest: ' — errors are born from the same contract that routes the requests: success and failure are one surface.' },
+      ],
+      winTitle: 'POST /api/v1/entities/customer → 401',
+      caption: 'a real 401, captured live from the platform',
+    };
+---
+
+<section data-errors-proof class="px-6 py-16 border-t border-slate-800/30">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="text-2xl font-bold text-white sm:text-3xl">{copy.title}</h2>
+    <p class="mt-4 max-w-3xl text-sm leading-relaxed text-slate-400">{copy.paraA}</p>
+    <div class="proof-grid mt-8 grid gap-8 lg:grid-cols-[11fr_9fr]">
+      <div>
+        <ul class="space-y-3.5">
+          {copy.facts.map((fact) => (
+            <li class="flex items-start gap-2.5 text-sm leading-relaxed text-slate-300">
+              <span style="color: #38bdf8; flex-shrink: 0;">▸</span>
+              <span><code class="rounded bg-slate-800 px-1 text-sky-300">{fact.lead}</code>{fact.rest}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="min-w-0">
+<div class="overflow-hidden rounded-xl border border-slate-800/50 bg-slate-950/70">
+          <DocChrome path="/sdk/dev/error-contract" />
+          <pre class="overflow-x-auto px-4 py-3 font-mono text-[11px] leading-relaxed text-slate-300"><div style="white-space: pre;"><span style="color:#94a3b8">HTTP/1.1</span> <span style="color:#f87171">401 Unauthorized</span></div>
+<div style="white-space: pre;"><span style="color:#94a3b8">content-type:</span> <span style="color:#7dd3fc">application/problem+json</span></div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;">{'{'}</div>
+<div style="white-space: pre;">  <span style="color:#7dd3fc">"type"</span>: <span style="color:#a5b4fc">"urn:primebrick:problem:AUTH_SIGNATURE_MISSING"</span>,</div>
+<div style="white-space: pre;">  <span style="color:#7dd3fc">"title"</span>: <span style="color:#a5b4fc">"AUTH_SIGNATURE_MISSING"</span>,</div>
+<div style="white-space: pre;">  <span style="color:#7dd3fc">"status"</span>: <span style="color:#fbbf24">401</span>,</div>
+<div style="white-space: pre;">  <span style="color:#7dd3fc">"detail"</span>: <span style="color:#a5b4fc">"The request carries no authentication signature."</span></div>
+<div style="white-space: pre;">{'}'}</div></pre>
+        </div>
+        <p class="mt-2 text-[11px] italic text-slate-500">{copy.caption}</p>
+      </div>
+    </div>
+  </div>
+</section>

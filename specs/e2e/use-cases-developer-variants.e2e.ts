@@ -1364,6 +1364,18 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
     await expect(page.locator('[data-hero-verse]')).toContainText('in the heart of PrimeBrick, where everything takes shape');
   });
 
+  test('dev-c errors proof section: RFC7807 contract with live-captured 401 — user 2026-12-15', async ({ page }) => {
+    for (const [lang, title] of [['it', 'Gli errori sono un contratto'], ['en', 'Errors are a contract']] as const) {
+      await page.goto(`${BASE}/${lang}/preview/dev-c/`);
+      const section = page.locator('[data-errors-proof]');
+      await expect(section).toBeVisible();
+      await expect(section.locator('h2')).toContainText(title);
+      await expect(section).toContainText('application/problem+json');
+      await expect(section).toContainText('AUTH_SIGNATURE_MISSING');
+      await expect(section).toContainText('"status"');
+    }
+  });
+
   test('dev-c gradient bot icon right after AI (artificial intelligence) copy — user 2026-12-15', async ({ page }) => {
     // EN: topic card title + compare row + faq pgvector + openapi bullets x2 = 5
     await page.goto(`${BASE}/en/preview/dev-c/`);
@@ -1393,15 +1405,15 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
 test('dev-c — proof section order: caching right after behaviors (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const order = await page.evaluate(() => {
-    const attrs = ['data-zero-gen-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof'];
-    const names = ['zeroGen', 'behaviors', 'caching', 'mfa', 'events', 'openapi'];
+    const attrs = ['data-zero-gen-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof'];
+    const names = ['zeroGen', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors'];
     const found: string[] = [];
     document.querySelectorAll(attrs.map((a) => `[${a}]`).join(',')).forEach((el) => {
       attrs.forEach((a, i) => { if (el.hasAttribute(a)) found.push(names[i]); });
     });
     return found;
   });
-  expect(order).toEqual(['zeroGen', 'behaviors', 'caching', 'openapi', 'mfa', 'events']);
+  expect(order).toEqual(['zeroGen', 'behaviors', 'caching', 'openapi', 'errors', 'events', 'mfa']);
 });
 
 test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabricated numbers', async ({ page }) => {
