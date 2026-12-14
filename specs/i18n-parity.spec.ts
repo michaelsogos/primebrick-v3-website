@@ -135,4 +135,18 @@ describe('localization audit fixes — user decisions 2026-12-16 (plan feature-w
     expect(card('de'), 'de already correct — guard').toContain('DB-Server UND Vektorserver');
     expect(card('fr'), 'fr already correct — guard').toContain('serveur BD ET serveur vectoriel');
   });
+
+  test('native phrasing polish — de casing/loanwords and fr bare-verb anglicisms (user: sistema anche questi)', () => {
+    // Round-2 judgment fixes, exact end-user strings — plan feature-website-i18n-audit.
+    const deAll = leaves(translations.de as Record<string, unknown>).join(' ');
+    expect(deAll, 'de: lowercase deine mid-sentence, consistent within the same sentence').not.toContain('Scheibe: Deine Nutzer');
+    expect(deAll).toContain('Scheibe: deine Nutzer');
+    expect(deAll, 'de: no awkward shipped-loanword — native in Produktion like oracle in produzione').not.toContain('heute shipped');
+    expect(deAll).toContain('heute bereits in Produktion');
+    const frAll = leaves(translations.fr as Record<string, unknown>).join(' ');
+    expect(frAll, 'fr: drill is not a french verb').not.toContain('cellule drill');
+    expect(frAll).toContain('cellule mène jusqu');
+    expect(frAll, 'fr: se review pseudo-reflexive — native relecture').not.toContain('se review');
+    expect(frAll).toContain('se relit comme le travail');
+  });
 });

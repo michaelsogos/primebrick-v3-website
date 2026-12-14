@@ -1055,7 +1055,7 @@ export const translations = {
     aiNative: {
       badge: 'KI-native, durchgängig',
       title: 'KI ist kein Feature. Sie ist das Betriebsmodell.',
-      text: 'In PrimeBrick arbeitet die KI auf beiden Seiten der Scheibe: Deine Nutzer fragen live Geschäftsdaten in natürlicher Sprache ab, deine Builder shippen über Agenten, die derselben Architektur folgen — und alles bleibt unter Governance, auditiert, berechtigt.',
+      text: 'In PrimeBrick arbeitet die KI auf beiden Seiten der Scheibe: deine Nutzer fragen live Geschäftsdaten in natürlicher Sprache ab, deine Builder shippen über Agenten, die derselben Architektur folgen — und alles bleibt unter Governance, auditiert, berechtigt.',
       cards: [
         { title: 'Für deine Nutzer', text: 'Jede App shippt mit einem KI-Chat unter Governance über live Geschäftsdaten — Antworten gefiltert von denselben Row-Level-Berechtigungen wie die UI. Keine Exports, kein Shadow-BI, kein Copy-Paste in externe Tools.' },
         { title: 'Für deine Builder', text: 'KI-Agenten bauen Features innerhalb der Plattform-Verträge — geschlossen und lint-enforced, sodass generierter Code korrekt by construction ist und sich reviewt wie die Arbeit eines Kollegen.' },
@@ -1069,7 +1069,7 @@ export const translations = {
       cards: [
         { title: 'Eingefrorene Zurechnung', cite: 'Art. 17(3) DSGVO · art. 2220 c.c.', text: 'Jeder Geschäftsdatensatz trägt den Namen seines Autors, eingefroren zum Schreibzeitpunkt. Der Audit-Trail hängt nie vom Überleben eines Profils ab — Zurechnung ist Teil des Datensatzes, kein Lookup.' },
         { title: 'Löschung ohne Amnesie', cite: 'Art. 17 DSGVO · Art. 5(1)(c) Datenminimierung', text: 'Personenbezogene Daten sind architektonisch von der operativen Zurechnung trennbar: Eine Person zu löschen degradiert nie den Audit-Trail, und den Audit-Trail zu behalten erfordert nie, die Person zu behalten.' },
-        { title: 'Aufbewahrung, die sich selbst durchsetzt', cite: 'Art. 5(1)(e) DSGVO Speicherbegrenzung', text: 'Die Audit-Historie wird automatisch partitioniert und nach 12 Monaten von der Datenbank selbst gelöscht — heute shipped, nicht in der Roadmap. Aufbewahrung ist Infrastruktur, kein Policy-Versprechen.' },
+        { title: 'Aufbewahrung, die sich selbst durchsetzt', cite: 'Art. 5(1)(e) DSGVO Speicherbegrenzung', text: 'Die Audit-Historie wird automatisch partitioniert und nach 12 Monaten von der Datenbank selbst gelöscht — heute bereits in Produktion, nicht in der Roadmap. Aufbewahrung ist Infrastruktur, kein Policy-Versprechen.' },
         { title: 'Rechtmäßig by design', cite: 'EuGH C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'Operative Zurechnung ist das Nebenprodukt eines Arbeitswerkzeugs, nicht Mitarbeiterüberwachung — die Unterscheidung, die Gerichte wirklich ziehen. PrimeBrick zeichnet die Urheberschaft von Geschäftsdatensätzen auf, nie Aktivitäts-Timelines.' },
       ],
     },
@@ -2563,7 +2563,7 @@ export const translations = {
       text: 'Des décisions architecturales dont vous bénéficiez chaque jour d’exploitation — pas des promesses qu’un jour (basse priorité) vous traiterez.',
       cards: [
         { title: 'Identité portable — UUID v7', text: 'Chaque enregistrement porte un UUIDv7 ordonné dans le temps. Exportez-le, déplacez-le, promouvez-le entre environnements — l’identité ne dépend jamais de la séquence interne d’une base de données.' },
-        { title: 'La navigation est dérivée, jamais câblée', text: 'Déclarez une référence une fois dans les métadonnées. Chaque cellule drill jusqu’à l’enregistrement ; chaque enregistrement relie ses listes filtrées — zéro lien câblé à la main.' },
+        { title: 'La navigation est dérivée, jamais câblée', text: 'Déclarez une référence une fois dans les métadonnées. Chaque cellule mène jusqu’à l’enregistrement ; chaque enregistrement relie ses listes filtrées — zéro lien câblé à la main.' },
         { title: 'Un seul contrat de métadonnées', text: 'Déclarez un champ une fois — il existe correctement dans le schéma, l’API, les formulaires, les listes, les filtres et les traductions. Imposé par la toolchain, pas par les conventions.' },
         { title: 'Contrats fermés, lint-enforced', text: 'Les points d’extension sont des contrats fermés imposés au lint time — ce qui viole l’architecture ne compile pas, ne part pas en production, ne pourrit pas en silence.' },
         { title: 'Fuseaux horaires par enregistrement', text: 'Chaque datetime porte le fuseau de son contexte métier — une échéance à Tokyo et une à New York se lisent correctement pour quiconque regarde, où que tourne le serveur.' },
@@ -2576,7 +2576,7 @@ export const translations = {
       text: 'Dans PrimeBrick, l’IA travaille des deux côtés de la vitre : vos utilisateurs interrogent les données métier en direct en langage naturel, vos builders livrent via des agents qui suivent la même architecture — et tout reste gouverné, audité, autorisé.',
       cards: [
         { title: 'Pour vos utilisateurs', text: 'Chaque app embarque un chat IA gouverné sur les données métier en direct — réponses filtrées par les mêmes permissions row-level que l’UI. Pas d’exports, pas de shadow BI, pas de copier-coller vers des outils externes.' },
-        { title: 'Pour vos builders', text: 'Les agents IA construisent des features dans les contrats de la plateforme — fermés et lint-enforced, donc le code généré est correct par construction et se review comme le travail d’un collègue.' },
+        { title: 'Pour vos builders', text: 'Les agents IA construisent des features dans les contrats de la plateforme — fermés et lint-enforced, donc le code généré est correct par construction et se relit comme le travail d’un collègue.' },
         { title: 'Pour vos operations', text: 'Les agents agissent via les mêmes API gouvernées que vos utilisateurs — chaque action auditée et attribuée à un principal. Une IA dont vous pouvez vraiment répondre, devant un client ou un auditeur.' },
       ],
     },
