@@ -1240,3 +1240,11 @@ test('dev-c — the ring verse epigraph also under the hero intro at page top, d
     await expect(page.locator('[data-hero-verse]')).toHaveCount(0);
   }
 });
+
+test('dev-c — hero ring verse is enlarged: noticeable, one step below the tagline (user 2026-12-15)', async ({ page }) => {
+  await page.goto(BASE + '/en/preview/dev-c/', { waitUntil: 'networkidle' });
+  const verse = page.locator('[data-hero-verse]');
+  const vs = await verse.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  expect(vs).toBeGreaterThanOrEqual(17);
+  expect(vs).toBeLessThan(20);
+});
