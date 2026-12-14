@@ -522,6 +522,13 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
         }
         return max;
       })(),
+      proseInset: (() => {
+        const title = sec.querySelector('[data-events-title]');
+        const grid = sec.querySelector('.proof-grid');
+        const firstP = grid?.children[0]?.querySelector('p');
+        if (!title || !firstP) return -1;
+        return Math.round(firstP.getBoundingClientRect().x - title.getBoundingClientRect().x);
+      })(),
       titleColors: ['[data-proof-title]', '[data-events-title]'].map((sel) => {
         const el = document.querySelector(sel);
         return el ? getComputedStyle(el).color : 'missing';
@@ -596,6 +603,8 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.wireRatio).toBeLessThan(0.92);
   // section titles are pure white — no sky/gradient tint (user directive 2026-12-15)
   expect(r.titleColors).toEqual(['rgb(255, 255, 255)', 'rgb(255, 255, 255)']);
+  // prose inset parity with the ratified MFA layout: 16px from the title edge (user 2026-12-15)
+  expect(r.proseInset).toBe(16);
   // v8: the fan-out junction ATTACHES to the dispatcher — stem centered, zero gap, drops over targets
   expect(r.attachStemDrift).toBeLessThanOrEqual(3);
   expect(r.attachGap).toBeLessThanOrEqual(2);
