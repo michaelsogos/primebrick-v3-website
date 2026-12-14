@@ -7,12 +7,12 @@ import pkg from '../../../package.json';
 
 interface Props {
   currentLang: LangCode;
-  showFinalCta?: boolean;
+  hideFinalCta?: boolean;
   finalCtaTitle?: string;
   finalCtaText?: string;
 }
 
-const { currentLang, showFinalCta = true, finalCtaTitle, finalCtaText } = Astro.props;
+const { currentLang, hideFinalCta = false, finalCtaTitle, finalCtaText } = Astro.props;
 
 const langCode = currentLang;
 const t = translations[langCode] ?? translations.en;
@@ -51,7 +51,7 @@ const personaLinks = [
 ];
 ---
 
-{showFinalCta && <FinalCta currentLang={langCode} title={finalCtaTitle} text={finalCtaText} />}
+{!hideFinalCta && <FinalCta currentLang={langCode} title={finalCtaTitle} text={finalCtaText} />}
 
 <footer class="relative z-10 border-t border-slate-800/50 px-6 py-8">
   <div class="mx-auto max-w-7xl">

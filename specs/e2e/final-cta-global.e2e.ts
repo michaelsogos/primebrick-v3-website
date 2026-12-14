@@ -6,6 +6,7 @@
  * family. Requires the dev server on :4321.
  */
 import { test, expect, type Page, type Locator } from '@playwright/test';
+import { signAccessToken } from '../../src/lib/investors/token';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:4321';
 
@@ -152,6 +153,20 @@ test('home and developer preview variants do not drift or duplicate the final CT
   const devPreview = await expectGlobalShell(page, '/en/preview/dev-a/');
   await expect(devPreview).toContainText('Ready to write the class?');
   await expect(devPreview).not.toContainText('Ready to ship code, not ceremony?');
+});
+
+test('investors library is the single intentional exclusion while keeping the footer', async ({ page }) => {
+  const token = await signAccessToken(
+    'final-cta-probe@example.com',
+    process.env.INVESTORS_HMAC_SECRET || 'local-dev-only-hmac-secret-not-for-production-use-32bytes',
+    3600,
+  );
+  await page.context().addCookies([{ name: 'pb_inv', value: token, url: BASE }]);
+
+  const response = await page.goto(`${BASE}/en/investors/library/`, { waitUntil: 'domcontentloaded' });
+  expect(response?.status()).toBe(200);
+  await expect(page.locator('[data-final-cta]'), 'private document utility has no marketing CTA').toHaveCount(0);
+  await expect(page.locator('footer'), 'footer itself remains').toHaveCount(1);
 });
 
 test('final CTA creates no horizontal overflow and no browser console errors on the production home', async ({ page }) => {
