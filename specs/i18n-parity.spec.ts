@@ -95,7 +95,7 @@ describe('localization audit fixes — user decisions 2026-12-16 (plan feature-w
     // amazon.fr writes RGPD, microsoft.de writes DSGVO. Italy is the exception
     // that natively uses GDPR, so en+it keep it verbatim (guard pin below).
     for (const l of ['de', 'es', 'pt', 'fr']) {
-      const bad = leaves(translations[l] as Record<string, unknown>).filter((s) => s.includes('GDPR'));
+      const bad = leaves((translations as Record<string, unknown>)[l] as Record<string, unknown>).filter((s) => s.includes('GDPR'));
       expect(bad, `${l}: non-localized GDPR survives: ${bad.slice(0, 2).join(' | ')}`).toEqual([]);
     }
     expect(
@@ -125,7 +125,7 @@ describe('localization audit fixes — user decisions 2026-12-16 (plan feature-w
     // already localize both occurrences — it/es/pt were internally inconsistent
     // (native connective in the tagline, english AND in the /DATA card).
     const card = (l: string) =>
-      leaves(get(translations[l], 'bricks') as Record<string, unknown>)
+      leaves(get((translations as Record<string, unknown>)[l], 'bricks') as Record<string, unknown>)
         .filter((s) => s.includes('PostgreSQL'))
         .sort((a, b) => b.length - a.length)[0] ?? '';
     expect(card('it'), 'it: native E like the ratified tagline').toContain('server DB E server vector');

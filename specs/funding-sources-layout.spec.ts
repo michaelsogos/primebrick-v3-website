@@ -21,10 +21,10 @@ function extractSourcesAnswers(html: string): string[] {
 }
 
 const en: { answers: string[] } = { answers: [] };
-const it: { answers: string[] } = { answers: [] };
+const itStore: { answers: string[] } = { answers: [] };
 
 beforeAll(async () => {
-  for (const [lang, store] of [['en', en], ['it', it]] as const) {
+  for (const [lang, store] of [['en', en], ['it', itStore]] as const) {
     const res = await fetch(`${BASE}/${lang}/use-cases/visionary-entrepreneur/`);
     if (!res.ok) throw new Error(`fetch ${lang} failed: ${res.status}`);
     store.answers = extractSourcesAnswers(await res.text());
@@ -33,8 +33,8 @@ beforeAll(async () => {
 
 describe.each([
   ['en', en],
-  ['it', it],
-] as const)('funding sources layout — /%s/', (lang, store) => {
+  ['it', itStore],
+] as const)('funding sources layout — /%s/', (_lang, store) => {
   it('all five sources answers are extracted from the accordion', () => {
     expect(store.answers.length, `extracted ${store.answers.length}`).toBe(5);
   });

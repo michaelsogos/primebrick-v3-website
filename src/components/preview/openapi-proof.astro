@@ -21,11 +21,11 @@ const it = lang === 'it';
 // Gradient bot icon after every "AI" (artificial intelligence) occurrence — user 2026-12-15.
 // Lucide bot paths verbatim from fe-v3 bot-icon.svelte; stroke = primary gradient sky-400 -> indigo-400.
 const AI_BOT_SVG = '<svg data-ai-bot style="display:inline-block;vertical-align:-0.15em;height:1.05em;width:1.05em;margin-left:0.18em" viewBox="0 0 24 24" fill="none" stroke="url(#aibotg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="aibotg" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>';
-function iconifyAI(value) {
+function iconifyAI(value: any): any {
   if (typeof value === 'string') return value.replace(/\bAI\b/g, 'AI' + AI_BOT_SVG);
   if (Array.isArray(value)) return value.map(iconifyAI);
   if (value && typeof value === 'object') {
-    const out = {};
+    const out: Record<string, any> = {};
     for (const k of Object.keys(value)) out[k] = iconifyAI(value[k]);
     return out;
   }
@@ -87,7 +87,7 @@ const copy = iconifyAI(it
       <div class="min-w-0 pl-4">
         <p class="max-w-xl text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<strong class="text-slate-200">{copy.mono}</strong>{' '}<strong class="text-slate-200">{copy.byConstr}</strong>{copy.paraB}</p>
         <dl style="margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
-          {copy.facts.map((fact) => (
+          {copy.facts.map((fact: any) => (
             <div class="proof-fact" style="border-left: 2px solid rgba(56, 189, 248, 0.35); padding-left: 0.9rem;">
               <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em; font-family: ui-monospace, monospace;">{fact.lead}</dt>
               <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;" set:html={fact.rest.replace(/^ — /, '')} />
@@ -170,9 +170,9 @@ const copy = iconifyAI(it
 <script>
   const root = document.querySelector('[data-openapi-proof]');
   if (root) {
-    const tabs = Array.from(root.querySelectorAll('[data-doc-tab]'));
+    const tabs = Array.from(root.querySelectorAll('[data-doc-tab]')) as HTMLElement[];
     let userControl = false;
-    const activate = (key) => {
+    const activate = (key: string) => {
       tabs.forEach((t) => {
         const on = t.dataset.tab === key;
         t.dataset.active = String(on);
@@ -180,7 +180,7 @@ const copy = iconifyAI(it
         t.style.borderBottomColor = on ? '#38bdf8' : 'transparent';
       });
       ['spec', 'docs'].forEach((k) => {
-        const p = root.querySelector('[data-doc-panel-' + k + ']');
+        const p = root.querySelector('[data-doc-panel-' + k + ']') as HTMLElement | null;
         if (p) p.style.visibility = k === key ? 'visible' : 'hidden';
       });
     };

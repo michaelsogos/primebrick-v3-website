@@ -1,6 +1,6 @@
 <script lang="ts">
   type HeadlineSegment = { text?: string; accentText?: string };
-  let { segments, phrases }: { segments: HeadlineSegment[]; phrases: string[] } = $props();
+  let { segments, phrases }: { segments: readonly HeadlineSegment[]; phrases: readonly string[] } = $props();
 
   let currentIndex = $state(0);
   let visible = $state(true);

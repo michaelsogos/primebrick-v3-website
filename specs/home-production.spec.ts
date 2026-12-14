@@ -261,7 +261,6 @@ describe('FLE section — the engineering proof of the erasure promise (user man
     const page = await fragmentsOf('/en/');
     const iG = page.html.indexOf('Erasure-ready');
     const iF = page.html.indexOf('Field-Level Encryption');
-    const iO = page.html.indexOf('openSource');
     expect(iG).toBeGreaterThan(-1);
     expect(iF, 'fle badge missing — section absent').toBeGreaterThan(iG);
     expect(page.html.indexOf('MIT', iF), 'openSource MIT-license body content must render after the fle section (head meta excluded)').toBeGreaterThan(iF);

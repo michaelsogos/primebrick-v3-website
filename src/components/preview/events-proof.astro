@@ -52,7 +52,6 @@ const copy = it
       wireDetail: 'Dentro ci sono già before/after/delta calcolati dalla write — zero query extra — e emitted_by, chi ha scritto. La retention è bounded, 72h o 100 messaggi per soggetto: gli eventi scadono da soli, minimizzazione per design. E i payload malformati non raggiungono mai lo stream.',
       jhDetail: 'un thin event per riga anche nei bulk — completezza garantita',
       winTitle: 'l’unico codice eventi che potrai mai scrivere — lo spegnimento',
-      paraD: ', mai come subscription nel codice.',
       paraE: 'Il risultato è coreografia, non orchestrazione a catena: il producer non conosce i consumer, i consumer non si conoscono tra loro — nessun servizio chiama l’altro, mai. Aggiungi un microservizio e comincia a reagire senza toccare una riga di ciò che esiste già: decoupled per costruzione.',
     }
   : {
@@ -92,7 +91,6 @@ const copy = it
       wireDetail: 'Inside are before/after/delta already computed by the write — zero extra queries — and emitted_by, who wrote. Retention is bounded, 72h or 100 messages per subject: events expire on their own, minimization by design. And malformed payloads never reach the stream.',
       jhDetail: 'one thin event per row even in bulk — completeness guaranteed',
       winTitle: 'the only events code you will ever write — the off switch',
-      paraD: 'rows, never as subscriptions in code.',
       paraE: 'The result is choreography, not chained orchestration: the producer does not know the consumers, the consumers do not know each other — no service ever calls another. Add a microservice and it starts reacting without touching a line of what already exists: decoupled by construction.',
     };
 ---

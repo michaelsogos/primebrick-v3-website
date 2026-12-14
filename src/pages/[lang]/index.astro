@@ -11,7 +11,6 @@ import Footer from '../../components/astro/Footer.astro';
 import pkg from '../../../package.json';
 import '../../styles/global.css';
 
-const version = pkg.version;
 
 export const prerender = true;
 
@@ -26,10 +25,7 @@ const langCode = (lang ?? 'en') as LangCode;
 const t = translations[langCode] ?? translations.en;
 const isEn = langCode === 'en';
 const docsPath = 'https://docs.primebrick.dev';
-const homeHref = isEn ? '/en/' : `/${langCode}/`;
-const contactHref = isEn ? '/en/contact/' : `/${langCode}/contact/`;
 const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
-const thankyouHref = isEn ? '/en/thank-you/' : `/${langCode}/thank-you/`;
 // ── variant-E promotion (user mandate 2026-12-15) — presentation constants are
 // not copy: chips/frame accents/link targets live here, copy lives in translations ×6
 const FRAME_META = [

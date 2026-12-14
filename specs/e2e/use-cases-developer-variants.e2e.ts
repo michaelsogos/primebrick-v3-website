@@ -150,7 +150,7 @@ test('dev-a v2 — field security stays OUT until implementation proof (D6 ratif
 
 test('dev-a v2 — B and C content merged: assistant RAG + deploy + license survive', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-a/`, { waitUntil: 'networkidle' });
-  const body = await page.locator('body');
+  const body = page.locator('body');
   // B content: the in-product assistant citation story
   await expect(body).toContainText('citations');
   // C content: honest docker deploy + MIT no-per-seat
@@ -369,7 +369,7 @@ test('dev-c — chrome visual hierarchy: icon in tinted badge, two-tone URL, no 
     const path = bar.querySelector('[data-chrome-path]');
     const arrow = bar.querySelector('[data-chrome-arrow]');
     if (!badge || !domain || !path) return { missing: true };
-    const cs = (el) => getComputedStyle(el);
+    const cs = (el: Element) => getComputedStyle(el);
     return {
       badgeBg: cs(badge).backgroundColor,
       badgeBorder: cs(badge).borderTopColor,
@@ -463,7 +463,6 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
           const src = cs.backgroundImage !== 'none' ? cs.backgroundImage : cs.backgroundColor;
           const m = src.match(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/);
           if (!m) return false;
-          const lum = 0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3];
           return true; // v6: fill luminance irrelevant — shapes are transparent, see flowFillAlpha
         });
       })(),
@@ -524,8 +523,8 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
       })(),
       writeBg: (sec.querySelectorAll('[data-flow-node]')[0] ? getComputedStyle(sec.querySelectorAll('[data-flow-node]')[0]).backgroundImage : ''),
       dispBg: (sec.querySelectorAll('[data-flow-node]')[1] ? getComputedStyle(sec.querySelectorAll('[data-flow-node]')[1]).backgroundImage : ''),
-      wireBg: (sec.querySelector('[data-flow-wire]') ? getComputedStyle(sec.querySelector('[data-flow-wire]')).backgroundImage : ''),
-      targetBg: (sec.querySelector('[data-flow-target]') ? getComputedStyle(sec.querySelector('[data-flow-target]')).backgroundImage : ''),
+      wireBg: (sec.querySelector('[data-flow-wire]') ? getComputedStyle(sec.querySelector('[data-flow-wire]')!).backgroundImage : ''),
+      targetBg: (sec.querySelector('[data-flow-target]') ? getComputedStyle(sec.querySelector('[data-flow-target]')!).backgroundImage : ''),
       arrowColors: [...sec.querySelectorAll('[data-flow-arrow]')].map((a) => getComputedStyle(a.children[0]).backgroundColor),
       dropHeadColor: (() => {
         const j = sec.querySelector('[data-flow-junction]');
@@ -533,7 +532,7 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
         const heads = [...j.querySelectorAll('div')].filter((d) => getComputedStyle(d).borderTopColor !== 'rgba(0, 0, 0, 0)' && getComputedStyle(d).borderTopStyle === 'solid' && d.style.borderTop);
         return heads.length ? getComputedStyle(heads[0]).borderTopColor : 'missing';
       })(),
-      junctionColor: (sec.querySelector('[data-flow-junction]') ? getComputedStyle(sec.querySelector('[data-flow-junction]').querySelector('div')).backgroundColor : 'missing'),
+      junctionColor: (sec.querySelector('[data-flow-junction]') ? getComputedStyle(sec.querySelector('[data-flow-junction]')!.querySelector('div')!).backgroundColor : 'missing'),
       proseInset: (() => {
         const title = sec.querySelector('[data-events-title]');
         const grid = sec.querySelector('.proof-grid');
@@ -594,7 +593,7 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   // feature named + wow punch — same ratified title doctrine as MFA
   expect(r.titleText).toContain('Event-Driven Architecture EDA included');
   const factsText = await page.evaluate(() =>
-    Array.from(document.querySelectorAll('[data-events-proof] li')).map((li) => li.textContent ?? '').join(' | '));
+    Array.from(document.querySelectorAll('[data-events-proof] .proof-fact')).map((fact) => fact.textContent ?? '').join(' | '));
   expect(factsText).toContain('Everything is an event');
   expect(factsText).toContain('writing a record of an entity in a table, not adding it in code and deploying a service');
   // the dev writes NOTHING — the window shows the verbatim resolution logic whose own
@@ -614,7 +613,7 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.flowText).not.toContain('— any');
   expect(r.wireRatio).toBeLessThan(0.92);
   // section titles are pure white — no sky/gradient tint (user directive 2026-12-15)
-  expect(r.titleColors[0]).toBe('rgb(255, 255, 255)'); // gradient era: pre-accent ink stays white; accent span is transparent-by-design (user 2026-12-15)
+  expect(r.titleColors![0]).toBe('rgb(255, 255, 255)'); // gradient era: pre-accent ink stays white; accent span is transparent-by-design (user 2026-12-15)
   // prose inset parity with the ratified MFA layout: 16px from the title edge (user 2026-12-15)
   expect(r.proseInset).toBe(16);
   // v13 semantic colors (dialog-bordered.svelte vocabulary, user-ratified 2026-12-15):
@@ -628,8 +627,8 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.targetBg).toContain('rgb(56, 189, 248)');
   expect(r.targetBg).toContain('rgb(37, 99, 235)');
   // arrows tinted as their source shape: stem-write emerald, stem-wire amber, junction indigo
-  expect(r.arrowColors[0]).toBe('rgb(16, 185, 129)');
-  expect(r.arrowColors[1]).toBe('rgb(245, 158, 11)');
+  expect(r.arrowColors![0]).toBe('rgb(16, 185, 129)');
+  expect(r.arrowColors![1]).toBe('rgb(245, 158, 11)');
   expect(r.junctionColor).toBe('rgb(129, 140, 248)');
   expect(r.dropHeadColor).toBe('rgb(129, 140, 248)');
   // v8: the fan-out junction ATTACHES to the dispatcher — stem centered, zero gap, drops over targets
@@ -659,7 +658,7 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   // v6: shapes are transparent — exactly the page background; the gradient border IS the shape
   expect(r.flowFillAlpha).toBe(true);
   // v6: right column is a MUTE diagram — minimal labels only; ALL narrative lives left
-  expect(r.flowText.length).toBeLessThan(500);
+  expect(r.flowText!.length).toBeLessThan(500);
   expect(r.flowText).not.toMatch(/retention|minimizzazione|minimization|completezza|completeness|malformat|malformed/);
   expect(r.leftText).toMatch(/malformat|malformed/);
   expect(r.leftText).toMatch(/bulk/);
@@ -682,7 +681,7 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   const it = await page.evaluate(() => ({
     title: document.querySelector('[data-events-title]')?.textContent ?? '',
   }));
-  expect(it.title).toContain('Eventi inclusi');
+  expect(it.title).toContain('Event-Driven Architecture EDA incluso');
 });
 
 test('dev-c — entity window claims reinstated as PAGE COPY, never as code or chrome (user 2026-12-15)', async ({ page }) => {
@@ -980,7 +979,7 @@ test('dev-c — proof columns share one top line like standard section columns',
     const grid = document.querySelector('[data-proof-title]')?.closest('section')?.querySelector('.proof-grid') ?? null;
     if (!grid) return null;
     const [left, right] = [...grid.children];
-    const firstVisible = (col) => {
+    const firstVisible = (col: any) => {
       // first content-bearing descendant top inside the column
       const el = col.querySelector('.proof-para, .come-chip');
       return el ? Math.round(el.getBoundingClientRect().top) : null;
@@ -1102,9 +1101,9 @@ test('dev-c — dialogs are legibly big: recreation base font at least 10.5px at
   expect(m.ow, `otp dialog width ${m.ow}px`).toBeGreaterThanOrEqual(210);
 });
 
-test('dev-c — fact bullets restored: sky accent border present on every fact', async ({ page }) => {
+test('dev-c — fact bullets restored: sky accent border present on every MFA fact', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
-  const facts = page.locator('.proof-fact');
+  const facts = page.locator('section:has([data-proof-recreation="mfa-stepup"]) .proof-fact');
   await expect(facts).toHaveCount(4);
   for (let i = 0; i < 4; i++) {
     const border = await facts.nth(i).evaluate((el) => getComputedStyle(el).borderLeftWidth);
@@ -1184,7 +1183,7 @@ test('dev-c — zero-gen proof section: first proof position, ring title, dev-wr
   const r = await page.evaluate(() => {
     const sec = document.querySelector('[data-zero-gen-proof]');
     if (!sec) return { missing: true };
-    const rect = (el) => (el ? el.getBoundingClientRect() : null);
+    const rect = (el: Element | null) => (el ? el.getBoundingClientRect() : null);
     const title = sec.querySelector('[data-zero-gen-title]');
     const mfa = document.querySelector('[data-proof-title]');
     const flow = sec.querySelector('[data-zero-gen-flow]');
@@ -1193,13 +1192,13 @@ test('dev-c — zero-gen proof section: first proof position, ring title, dev-wr
     const dropDrift = drops.map((d, i) => {
       const t = targets[i];
       if (!t) return 999;
-      const dr = rect(d); const tr = rect(t);
+      const dr = rect(d)!; const tr = rect(t)!;
       return Math.abs(dr.x + dr.width / 2 - (tr.x + tr.width / 2));
     });
     return {
       titleText: title?.textContent ?? '',
       titleColor: title ? getComputedStyle(title).color : '',
-      beforeMfa: !!(title && mfa && (sec.compareDocumentPosition(document.querySelector('[data-proof-title]')?.closest('section')) & Node.DOCUMENT_POSITION_FOLLOWING)),
+      beforeMfa: !!(title && mfa && (sec.compareDocumentPosition(document.querySelector('[data-proof-title]')?.closest('section') as Node) & Node.DOCUMENT_POSITION_FOLLOWING)),
       preText: sec.querySelector('[data-zero-gen-pre]')?.textContent ?? '',
       targetCount: targets.length,
       targetLabels: targets.map((t) => t.textContent ?? ''),
@@ -1216,8 +1215,8 @@ test('dev-c — zero-gen proof section: first proof position, ring title, dev-wr
   expect(r.preText).toContain('makeServiceRoutes');
   expect(r.preText).toContain('Deletable');
   expect(r.targetCount).toBe(4);
-  expect(r.targetLabels.join(' ')).toContain('OpenAPI');
-  expect(r.targetLabels.join(' ')).toContain('audit');
+  expect(r.targetLabels!.join(' ')).toContain('OpenAPI');
+  expect(r.targetLabels!.join(' ')).toContain('audit');
   expect(r.verse, 'the ring verse epigraph present').toBe(true);
   expect(r.dropMaxDrift, 'each junction drop centered on its target').toBeLessThanOrEqual(10);
 });
@@ -1354,7 +1353,6 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
     await expect(verse).toContainText('nel cuore di PrimeBrick, dove tutto prende forma');
     // the closing line must render BELOW the verse line, not beside it
     const breaks = await verse.evaluate((el) => {
-      const r = el.getClientRects();
       const range = document.createRange();
       range.selectNodeContents(el);
       return range.getClientRects().length;
@@ -1457,6 +1455,15 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
     await expect(page.locator('svg[data-ai-bot]')).toHaveCount(4);
   });
 
+  test('dev-c — AI icons inside proof facts render as real SVG, never escaped markup (P0 regression pin)', async ({ page }) => {
+    for (const lang of ['en', 'it'] as const) {
+      await page.goto(`${BASE}/${lang}/preview/dev-c/`, { waitUntil: 'networkidle' });
+      const serialized = await page.content();
+      expect(serialized).not.toContain('&lt;svg');
+      await expect(page.locator('[data-openapi-proof] .proof-fact svg[data-ai-bot]')).toHaveCount(2);
+    }
+  });
+
   test('dev-c — error-contract topic card present; vietato fact replaced by emit-docs truth', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const body = await page.textContent('body');
@@ -1498,8 +1505,8 @@ test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabr
   expect(prose).toContain('ETag');
   expect(prose).not.toContain('findAll');
   expect(prose).toContain('TTL');
-  const facts = await section.locator('.proof-grid li').allTextContents();
-  expect(facts.length).toBeGreaterThanOrEqual(5);
+  const facts = await section.locator('.proof-fact').allTextContents();
+  expect(facts.length).toBe(5);
   for (const ftxt of facts) expect(ftxt).not.toMatch(/[0-9]+%/);
   const flow = section.locator('[data-caching-flow]');
   const nodes = await flow.locator('[data-flow-node]').all();
