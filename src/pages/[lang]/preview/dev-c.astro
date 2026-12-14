@@ -84,6 +84,11 @@ const COPY = {
         body: 'One declaration — <code class="rounded bg-slate-800 px-1 text-sky-300">makeServiceRoutes</code> — produces both the routers and <code class="rounded bg-slate-800 px-1 text-sky-300">/api/v1/openapi.json</code>. The spec is a projection of the routes, not a file you maintain. It cannot lie about what the API does.',
       },
       {
+        title: 'Errors are a contract',
+        icon: ICONS.doc,
+        body: 'Every error is RFC 7807 problem+json — machine-readable type, title, status, detail: the client branches on the type, never regex-parses free-form strings. Even a 401 is a typed document you can switch on, not an incident to interpret.',
+      },
+      {
         title: 'Auth, permissions and audit are built in',
         icon: ICONS.shield,
         body: 'Passkeys, MFA and OIDC ship with the platform. Permissions are a closed grammar enforced at the entity layer — API and UI alike. The audit trail is insert-only by construction: no code path in the entity layer can rewrite history, and the database itself enforces retention.',
@@ -236,6 +241,11 @@ const COPY = {
         title: 'OpenAPI che non può disallinearsi',
         icon: ICONS.doc,
         body: 'Una dichiarazione — <code class="rounded bg-slate-800 px-1 text-sky-300">makeServiceRoutes</code> — produce sia i router che <code class="rounded bg-slate-800 px-1 text-sky-300">/api/v1/openapi.json</code>. La spec è una proiezione delle route, non un file che mantieni. Non può mentire su cosa fa l\u2019API.',
+      },
+      {
+        title: 'Gli errori sono un contratto',
+        icon: ICONS.doc,
+        body: 'Ogni errore è RFC 7807 problem+json — type machine-readable, title, status, detail: il client decide sul tipo, mai regex su stringhe libere. Persino un 401 è un documento tipizzato su cui fare switch, non un incidente da interpretare.',
       },
       {
         title: 'Auth, permessi e audit integrati',

@@ -1307,6 +1307,18 @@ test('dev-c — IT copy never uses drift-words: disallineare is the italian dev 
   expect(enBody).toContain('drift'); // EN keeps it — english devs say drift
 });
 
+test('dev-c — error-contract topic card present; vietato fact replaced by emit-docs truth', async ({ page }) => {
+  await page.goto(`${BASE}/it/preview/dev-c/`);
+  const body = await page.textContent('body');
+  expect(body).toContain('Gli errori sono un contratto');
+  expect(body).toContain('RFC 7807');
+  expect(body).toContain('emit-docs');
+  expect(body).not.toContain('vietato per costruzione');
+  await page.goto(`${BASE}/en/preview/dev-c/`);
+  const enBody = await page.textContent('body');
+  expect(enBody).toContain('Errors are a contract');
+});
+
 test('dev-c — proof section order: caching right after behaviors (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const order = await page.evaluate(() => {
