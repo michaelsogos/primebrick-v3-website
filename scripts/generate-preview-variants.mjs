@@ -289,6 +289,14 @@ const orderD = [
   S.enforcedSecurity, S.posture, S.compliance, 'gdpr', S.openSource,
 ];
 
+// variant E (user mandate 2026-12-15): the promotion candidate — home-D merged
+// with everything shipped since the extraction. The merge is structural, not
+// additive: final CTA/labels/banner live in the shared shell + translations and
+// are inherited by construction, and regenerating on the current anatomy pulls
+// in any production-section drift. Order and injected copy are exactly D's —
+// the ratified winner narrative. dev-c material explicitly excluded by user.
+const orderE = orderD;
+
 // iter-5: thesis statement — one line, no cards, the key to read everything after it
 const thesisSection = `<section class="relative z-10 px-6 pb-4 pt-24">
   <div class="mx-auto max-w-4xl text-center">
@@ -357,4 +365,5 @@ writeFileSync('src/pages/[lang]/preview/home-a.astro', buildPage('variant A', or
 writeFileSync('src/pages/[lang]/preview/home-b.astro', buildPage('variant B', orderB, { injectCopy: true }));
 writeFileSync('src/pages/[lang]/preview/home-c.astro', buildPage('variant C', orderC, { injectCopy: true }));
 writeFileSync('src/pages/[lang]/preview/home-d.astro', buildPage('variant D', orderD, { injectCopy: true }));
-console.log('generated: preview home-a/b/c/d');
+writeFileSync('src/pages/[lang]/preview/home-e.astro', buildPage('variant E', orderE, { injectCopy: true }));
+console.log('generated: preview home-a/b/c/d/e');

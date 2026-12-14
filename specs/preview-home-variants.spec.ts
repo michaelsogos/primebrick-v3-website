@@ -279,3 +279,72 @@ describe('iteration 5 — thesis statement + visual storytelling frames', () => 
     }
   });
 });
+
+describe('promotion candidate — variant E merged (user mandate 2026-12-15)', () => {
+  // E = home-d (the ratified winner) regenerated on the current production
+  // anatomy, merging everything shipped since the extraction: the global final
+  // CTA (Footer shell — silver docs gradient, icons, documentation labels ×6),
+  // the seed-round banner, the hero strike device. dev-c material is explicitly
+  // OUT (user 2026-12-15: "MA COSA CAZZO CENTRA DEV-C"). Field-security claim
+  // deferred by user. Since regeneration is deterministic, E must carry the
+  // winner narrative byte-identically — identity modulo the variant badge is
+  // the mechanical merge proof.
+  const normalize = (fragments: string[]) =>
+    fragments.filter((f) => !f.includes('scaffolding, not production'));
+
+  for (const lang of ['en', 'it']) {
+    test(`/${lang}/preview/home-e/ renders 200 with noindex — scaffolding contract`, async () => {
+      const { status, html } = await fragmentsOf(`/${lang}/preview/home-e/`);
+      expect(status).toBe(200);
+      expect(html).toContain('noindex');
+    });
+
+    test(`/${lang}/preview/home-e/ carries the winner narrative identical to home-d (badge normalized)`, async () => {
+      const e = await fragmentsOf(`/${lang}/preview/home-e/`);
+      const d = await fragmentsOf(`/${lang}/preview/home-d/`);
+      expect(normalize(e.fragments)).toEqual(normalize(d.fragments));
+    });
+  }
+
+  test('merge evidence — seed-round banner is part of variant E', async () => {
+    const { fragments } = await fragmentsOf('/en/preview/home-e/');
+    expect(fragments.join(' ')).toMatch(/seed round/i);
+  });
+
+  test('merge evidence — global final CTA exactly once, documentation label ×2 langs', async () => {
+    const en = await fragmentsOf('/en/preview/home-e/');
+    expect((en.html.match(/data-final-cta(?![a-z-])/g) ?? []).length, 'final CTA must render exactly once').toBe(1);
+    expect(en.fragments.join(' ')).toContain('Read the documentation');
+    expect(en.fragments.join(' ')).toContain('Have you ever seen a backoffice like this?');
+    const it = await fragmentsOf('/it/preview/home-e/');
+    expect(it.fragments.join(' ')).toContain('Leggi la Documentazione');
+  });
+
+  test('winner copy self-standing — thesis, story frames, vp, legal citations, aiNative', async () => {
+    const { fragments } = await fragmentsOf('/en/preview/home-e/');
+    const joined = fragments.join(' ');
+    expect(joined).toContain('The back office is already built.');
+    expect(joined).toContain('You build only your business');
+    expect(joined).toContain('AI is not a feature');
+    for (const probe of ['UUID v7', 'derived, never wired', 'metadata contract', 'Art. 17', 'C-484/24']) {
+      expect(joined, `missing ${probe}`).toContain(probe);
+    }
+    const { html } = await fragmentsOf('/en/preview/home-e/');
+    expect((html.match(/data-story-frame/g) ?? []).length, 'story frames count').toBe(5);
+  });
+
+  test('winner drops stay dropped — terminal, two-ways, enterprise, design-free absent', async () => {
+    const { fragments } = await fragmentsOf('/en/preview/home-e/');
+    const joined = fragments.join(' ');
+    expect(joined).not.toContain('primebrick generate');
+    expect(joined).not.toContain('Two ways to build. Both are first-class.');
+    expect(joined).not.toContain('Optimized for enterprise and high traffic.');
+    expect(joined).not.toContain('Design-Free');
+  });
+
+  test('IT winner copy — thesis and frames in Italian', async () => {
+    const { html } = await fragmentsOf('/it/preview/home-e/');
+    expect(html).toContain('Tu costruisci solo il tuo business');
+    expect(html).toContain('La shell si assembla attorno ai tuoi brick');
+  });
+});
