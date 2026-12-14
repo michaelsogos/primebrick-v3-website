@@ -1266,6 +1266,49 @@ test('dev-c zero-gen window — shows the example entity decls graph so the loop
   expect(declIdx).toBeLessThan(useIdx);
 });
 
+test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabricated numbers', async ({ page }) => {
+  await page.goto(`${BASE}/it/preview/dev-c/`);
+  const section = page.locator('section[data-caching-proof]');
+  await expect(section).toBeVisible();
+  await expect(section.locator('[data-caching-title]')).toHaveText('La cache è server-side. E non può mentire.');
+  const pre = section.locator('[data-caching-pre]');
+  await expect(pre).toContainText('@Cached(300_000)');
+  await expect(pre).toContainText('@CacheKey');
+  const prose = await section.locator('.proof-grid > div:first-child').textContent();
+  expect(prose).toContain('server-side');
+  expect(prose).toContain('refresh del browser');
+  expect(prose).toContain('ETag');
+  const facts = await section.locator('.proof-grid li').allTextContents();
+  expect(facts.length).toBeGreaterThanOrEqual(5);
+  for (const ftxt of facts) expect(ftxt).not.toMatch(/[0-9]+%/);
+  const flow = section.locator('[data-caching-flow]');
+  const nodes = await flow.locator('[data-flow-node]').all();
+  expect(nodes.length).toBe(2);
+  const sb = await nodes[0].boundingBox();
+  const mb = await nodes[1].boundingBox();
+  expect(mb!.x).toBeGreaterThan(sb!.x + sb!.width);
+  expect(Math.abs((sb!.y + sb!.height / 2) - (mb!.y + mb!.height / 2))).toBeLessThanOrEqual(4);
+  const targets = await flow.locator('[data-flow-target]').all();
+  expect(targets.length).toBe(3);
+  const midCx = mb!.x + mb!.width / 2;
+  const midBottom = mb!.y + mb!.height;
+  let minX = Infinity, maxX = -Infinity;
+  for (const t of targets) {
+    const tb = await t.boundingBox();
+    expect(tb!.y).toBeGreaterThan(midBottom + 10);
+    minX = Math.min(minX, tb!.x);
+    maxX = Math.max(maxX, tb!.x + tb!.width);
+  }
+  expect(Math.abs((minX + maxX) / 2 - midCx)).toBeLessThanOrEqual(8);
+  const widths = await flow.evaluate((el) => ({ sw: el.scrollWidth, cw: el.clientWidth }));
+  expect(widths.sw).toBeLessThanOrEqual(widths.cw + 2);
+  await page.goto(`${BASE}/en/preview/dev-c/`);
+  const en = page.locator('section[data-caching-proof]');
+  await expect(en.locator('[data-caching-title]')).toHaveText('Caching is server-side. And it cannot lie.');
+  const enProse = await en.locator('.proof-grid > div:first-child').textContent();
+  expect(enProse).toContain('browser refresh');
+});
+
 test('dev-c — behaviors proof section: horizontal left-to-right flow, rich mixin vocabulary, user-verbatim clonable copy (user 2026-12-15)', async ({ page }) => {
   await page.goto(BASE + '/en/preview/dev-c/', { waitUntil: 'networkidle' });
   const section = page.locator('[data-behaviors-proof]');
