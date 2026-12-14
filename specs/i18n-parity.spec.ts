@@ -150,3 +150,33 @@ describe('localization audit fixes — user decisions 2026-12-16 (plan feature-w
     expect(frAll).toContain('se relit comme le travail');
   });
 });
+
+describe('product-story surface — ratified standards claims (plan feature-website-product-story, user 2026-12-16)', () => {
+  function leaves(obj: Record<string, unknown>, out: string[] = []): string[] {
+    for (const v of Object.values(obj)) {
+      if (typeof v === 'string') out.push(v);
+      else if (v && typeof v === 'object') leaves(v as Record<string, unknown>, out);
+    }
+    return out;
+  }
+
+  test('NIST SP 800-57 key management is cited on the FLE crypto-shredding card in all six locales', () => {
+    // Ratified commitment crm-customer-model-local-address.md:358 — crypto-shredding IS the
+    // destruction phase of the key lifecycle, and 800-57 is THE key management standard.
+    for (const l of langs) {
+      const cite = leaves(get(translations[l], 'fle') as Record<string, unknown>).find((s) => s.includes('800-88')) ?? '';
+      expect(cite, `${l}: FLE erase-card cite carries 800-57 next to 800-88`).toContain('NIST SP 800-57 key management');
+    }
+  });
+
+  test('the ratified MFA claim is complete — CISA ZTMM + phishing-resistant Optimal tier in all six locales', () => {
+    // feature-mfa-2fa-plan.md:328-344 ratified THREE frameworks; the site carried only
+    // NIS2+ISO27001. Binding constraint: "aligned with", never "certified".
+    for (const l of langs) {
+      const all = leaves(translations[l] as Record<string, unknown>).join(' ');
+      expect(all, `${l}: CISA ZTMM present`).toContain('CISA Zero Trust Maturity Model v2.0');
+      expect(all, `${l}: phishing-resistant passkey claim`).toContain('phishing-resistant');
+      expect(all, `${l}: Optimal tier`).toContain('Optimal');
+    }
+  });
+});
