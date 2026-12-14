@@ -21,7 +21,7 @@ const it = lang === 'it';
 
 const copy = it
   ? {
-      title: 'La cache è server-side. E non può mentire.',
+      title: 'La cache che abiliti. E mai più stale nei client.',
       paraA: 'Ogni entità può essere cached senza interventi dev: una parola nella',
       paraB: 'e la piattaforma applica il cache-aside da manuale — server-side, dove ne beneficia tutta la struttura backend,',
       paraC: '. Non è una feature spuntata da una checklist: è implementata come deve essere. E alla peggio un refresh del browser è sempre il rimedio funzionante — la fonte di verità resta il database, mai la cache.',
@@ -33,7 +33,7 @@ const copy = it
         { lead: 'DB-first', rest: ' — ogni write va al database prima; l’invalidazione parte dopo il commit riuscito: la corsa non esiste per costruzione.' },
         { lead: 'Redis giù', rest: ' — la lettura cade al DB e il caller non vede mai un errore di cache: può solo accelerare, mai corrompere.' },
         { lead: 'ogni hit', rest: ' — è una query che il DB non esegue: config, traduzioni, preferenze — i dati più letti sono quelli a cardinalità bassa e hit rate altissimo.' },
-        { lead: 'findAll', rest: ' — mai cachato: solo finder a riga singola. La cardinalità alta è una memory bomb documentata, non scoperta in produzione.' },
+        { lead: 'TTL', rest: ' — dato immutabile: nessuna scadenza; dato mutabile: il TTL dichiara il massimo ritardo possibile. La cache confessa il suo bound, mai lo nasconde.' },
         { lead: 'version', rest: ' — il campo nato dal mixin Auditable diventa l’ETag: la stessa dichiarazione paga due volte.' },
       ],
       comeTitle: 'Da così …',
@@ -47,7 +47,7 @@ const copy = it
       t3: 'redis giù', t3n: 'cade al db',
     }
   : {
-      title: 'Caching is server-side. And it cannot lie.',
+      title: 'The cache you just enable. And never stale in clients again.',
       paraA: 'Every entity can be cached with zero dev effort: one word in the',
       paraB: 'and the platform applies textbook cache-aside — server-side, where the whole backend structure benefits,',
       paraC: '. Not a checkbox feature: it is implemented the way it must be. And if anything ever went wrong, a browser refresh is always the working remedy — the source of truth stays the database, never the cache.',
@@ -59,7 +59,7 @@ const copy = it
         { lead: 'DB-first', rest: ' — every write hits the database first; invalidation starts after the successful commit: the race does not exist by construction.' },
         { lead: 'Redis down', rest: ' — the read falls through to the DB and the caller never sees a cache error: it can only accelerate, never corrupt.' },
         { lead: 'every hit', rest: ' — is a query the DB never executes: config, translations, preferences — the most-read data is the low-cardinality, high hit-rate kind.' },
-        { lead: 'findAll', rest: ' — never cached: single-row finders only. High cardinality is a documented memory bomb, not a production incident.' },
+        { lead: 'TTL', rest: ' — immutable data: no expiry; mutable data: the TTL declares the maximum possible lag. The cache confesses its bound, never hides it.' },
         { lead: 'version', rest: ' — the field born from the Auditable mixin becomes the ETag: the same declaration pays twice.' },
       ],
       comeTitle: 'From this …',

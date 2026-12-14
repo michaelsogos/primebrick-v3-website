@@ -1284,7 +1284,7 @@ test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabr
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const section = page.locator('section[data-caching-proof]');
   await expect(section).toBeVisible();
-  await expect(section.locator('[data-caching-title]')).toHaveText('La cache è server-side. E non può mentire.');
+  await expect(section.locator('[data-caching-title]')).toHaveText('La cache che abiliti. E mai più stale nei client.');
   const pre = section.locator('[data-caching-pre]');
   await expect(pre).toContainText('@Cached(300_000)');
   await expect(pre).toContainText('@CacheKey');
@@ -1292,6 +1292,8 @@ test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabr
   expect(prose).toContain('server-side');
   expect(prose).toContain('refresh del browser');
   expect(prose).toContain('ETag');
+  expect(prose).not.toContain('findAll');
+  expect(prose).toContain('TTL');
   const facts = await section.locator('.proof-grid li').allTextContents();
   expect(facts.length).toBeGreaterThanOrEqual(5);
   for (const ftxt of facts) expect(ftxt).not.toMatch(/[0-9]+%/);
@@ -1318,7 +1320,7 @@ test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabr
   expect(widths.sw).toBeLessThanOrEqual(widths.cw + 2);
   await page.goto(`${BASE}/en/preview/dev-c/`);
   const en = page.locator('section[data-caching-proof]');
-  await expect(en.locator('[data-caching-title]')).toHaveText('Caching is server-side. And it cannot lie.');
+  await expect(en.locator('[data-caching-title]')).toHaveText('The cache you just enable. And never stale in clients again.');
   const enProse = await en.locator('.proof-grid > div:first-child').textContent();
   expect(enProse).toContain('browser refresh');
 });
