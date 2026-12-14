@@ -294,3 +294,29 @@ describe('FLE section — the engineering proof of the erasure promise (user man
     }
   });
 });
+
+describe('FLE security-standards integration (user 2026-12-15: FSE is NOT only GDPR)', () => {
+  test('security norms render in every language — NIST SP 800-88, ISO/IEC 27002, FIPS 197', async () => {
+    for (const lang of ['en', 'it', 'de', 'es', 'pt', 'fr'] as const) {
+      const page = await fragmentsOf(`/${lang}/`);
+      expect(page.html, `${lang}: NIST SP 800-88 crypto-erasure cite missing`).toContain('NIST SP 800-88');
+      expect(page.html, `${lang}: ISO/IEC 27002 cite missing`).toContain('ISO/IEC 27002');
+      expect(page.html, `${lang}: FIPS 197 cipher cite missing`).toContain('FIPS 197');
+    }
+  });
+
+  test('GDPR cites preserved verbatim — the lasciamo constraint', async () => {
+    for (const lang of ['en', 'it', 'de', 'es', 'pt', 'fr'] as const) {
+      const page = await fragmentsOf(`/${lang}/`);
+      expect(page.html, `${lang}: Art. 17 cite must survive`).toContain('Art. 17');
+      expect(page.html, `${lang}: Art. 32(1)(a) cite must survive`).toContain('Art. 32(1)(a)');
+    }
+  });
+
+  test('intro carries the security-frame sentence — field security is not only GDPR', async () => {
+    const en = await fragmentsOf('/en/');
+    expect(en.fragments.join(' ')).toContain('security standard');
+    const it = await fragmentsOf('/it/');
+    expect(it.fragments.join(' ')).toContain('standard di sicurezza');
+  });
+});
