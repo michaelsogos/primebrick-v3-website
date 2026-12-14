@@ -107,35 +107,37 @@ const copy = it
 </pre>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
-        <div class="mt-3" data-behaviors-flow style="display: flex; align-items: center; gap: 0; padding: 4px 0 2px; height: 150px;">
-          <div data-flow-node data-flow-bg="uniform" style="flex-shrink: 0; display: flex; align-items: center; gap: 8px; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #7dd3fc, #6366f1) border-box; border-radius: 10px; padding: 6px 8px; font-family: ui-monospace, monospace; font-size: 9px; color: #f1f5f9;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><span style="display: flex; flex-direction: column;"><span data-flow-main style="font-weight: 700;">{copy.srcTitle}</span><span data-flow-note style="color: #94a3b8; font-size: 9px; margin-top: 1px;">{copy.srcNote}</span></span></div>
-          <div data-flow-arrow style="flex-shrink: 0; display: flex; align-items: center; width: 14px;"><div style="width: 6px; height: 3px; background: #6366f1;"></div><div style="width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 8px solid #6366f1;"></div></div>
-          <div data-flow-node data-flow-bg="uniform" style="flex-shrink: 0; display: flex; align-items: center; gap: 8px; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #a78bfa, #9333ea) border-box; border-radius: 10px; padding: 6px 8px;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-            <div>
-              <div data-flow-main style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #ede9fe; font-weight: 700;">{copy.midTitle}</div>
-              <div data-flow-note style="font-family: ui-monospace, monospace; font-size: 9px; color: #b8b3d9; margin-top: 1px;">{copy.midNote}</div>
-            </div>
-          </div>
-          <div data-flow-junction data-flow-arrow style="flex-shrink: 0; position: relative; width: 20px; height: 150px;">
-            <div style="position: absolute; left: 0; top: 73.5px; width: 8px; height: 3px; background: #818cf8;"></div>
-            <div style="position: absolute; left: 8px; top: 25px; bottom: 25px; width: 3px; background: #818cf8;"></div>
-            {[25, 75, 125].map((y) => (
-              <div data-flow-drop style={`position: absolute; left: 8px; top: ${y - 1.5}px; display: flex; align-items: center;`}>
-                <div style="width: 4px; height: 3px; background: #818cf8;"></div>
-                <div style="width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 7px solid #818cf8;"></div>
+        <div class="mt-3" data-behaviors-flow style="position: relative; padding: 4px 0 96px;">
+          <div style="display: flex; align-items: center;">
+            <div data-flow-node data-flow-bg="uniform" style="flex-shrink: 0; display: flex; align-items: center; gap: 8px; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #7dd3fc, #6366f1) border-box; border-radius: 10px; padding: 6px 8px; font-family: ui-monospace, monospace; font-size: 9px; color: #f1f5f9;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><span style="display: flex; flex-direction: column;"><span data-flow-main style="font-weight: 700;">{copy.srcTitle}</span><span data-flow-note style="color: #94a3b8; font-size: 8.5px; margin-top: 1px;">{copy.srcNote}</span></span></div>
+            <div data-flow-arrow style="flex-shrink: 0; display: flex; align-items: center; width: 13px;"><div style="width: 6px; height: 3px; background: #6366f1;"></div><div style="width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 8px solid #6366f1;"></div></div>
+            <div data-flow-node data-flow-bg="uniform" style="position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 8px; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #a78bfa, #9333ea) border-box; border-radius: 10px; padding: 6px 8px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              <div>
+                <div data-flow-main style="font-family: ui-monospace, monospace; font-size: 9px; color: #ede9fe; font-weight: 700;">{copy.midTitle}</div>
+                <div data-flow-note style="font-family: ui-monospace, monospace; font-size: 8.5px; color: #b8b3d9; margin-top: 1px;">{copy.midNote}</div>
               </div>
-            ))}
-          </div>
-          <div style="flex: 1; min-width: 0; height: 150px; display: flex; flex-direction: column;">
-            {[copy.t1, copy.t2, copy.t3].map((t, i) => (
-              <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;">
-                <div data-flow-target data-flow-bg="uniform" style="border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #38bdf8, #2563eb) border-box; border-radius: 10px; padding: 6px 8px;">
-                  <div data-flow-main style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #e0f2fe; font-weight: 700;">{t}</div>
-                  <div data-flow-note style="font-family: ui-monospace, monospace; font-size: 8.5px; color: #9fc5b8; margin-top: 1px;">{[copy.t1n, copy.t2n, copy.t3n][i]}</div>
+              <div data-flow-fanout style="position: absolute; left: 50%; transform: translateX(-50%); top: 100%; width: 300px; height: 0;">
+                <div data-flow-arrow style="position: absolute; left: 148.5px; top: 0; width: 3px; height: 14px; background: #818cf8;"></div>
+                <div style="position: absolute; top: 14px; left: 50px; width: 200px; height: 3px; background: #818cf8;"></div>
+                {[50, 150, 250].map((x) => (
+                  <div data-flow-drop style={`position: absolute; top: 17px; left: ${x - 1.5}px; width: 3px; display: flex; flex-direction: column; align-items: center;`}>
+                    <div style="width: 3px; height: 9px; background: #818cf8;"></div>
+                    <div style="width: 0; height: 0; margin-left: -4px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid #818cf8; transform: translateX(4px);"></div>
+                  </div>
+                ))}
+                <div style="position: absolute; top: 34px; left: 0; width: 300px; display: flex;">
+                  {[copy.t1, copy.t2, copy.t3].map((t, i) => (
+                    <div style="width: 100px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding: 0 3px; box-sizing: border-box;">
+                      <div data-flow-target data-flow-bg="uniform" style="width: 100%; box-sizing: border-box; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #38bdf8, #2563eb) border-box; border-radius: 10px; padding: 5px 4px; text-align: center;">
+                        <div data-flow-main style="font-family: ui-monospace, monospace; font-size: 9px; color: #e0f2fe; font-weight: 700;">{t}</div>
+                        <div data-flow-note style="font-family: ui-monospace, monospace; font-size: 8px; color: #9fc5b8; margin-top: 1px;">{[copy.t1n, copy.t2n, copy.t3n][i]}</div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </div>

@@ -1275,7 +1275,8 @@ test('dev-c — behaviors proof section: horizontal left-to-right flow, rich mix
   const win = await section.locator('pre').first().textContent();
   expect(win).toContain('Deletable');
   expect(win).toContain('Clonable');
-  // HORIZONTAL flow: source and mid share the same center line, targets on the right stacked vertically
+  // HYBRID flow: serial horizontal at top-left, then drop from mixin composition
+  // into a horizontal fanout centered on the mixin node axis (user 2026-12-15)
   const flow = section.locator('[data-behaviors-flow]');
   const nodes = await flow.locator('[data-flow-node]').all();
   expect(nodes.length).toBe(2);
@@ -1285,13 +1286,17 @@ test('dev-c — behaviors proof section: horizontal left-to-right flow, rich mix
   expect(Math.abs((sb!.y + sb!.height / 2) - (mb!.y + mb!.height / 2))).toBeLessThanOrEqual(4);
   const targets = await flow.locator('[data-flow-target]').all();
   expect(targets.length).toBe(3);
-  let prevY = -1;
+  const midCx = mb!.x + mb!.width / 2;
+  const midBottom = mb!.y + mb!.height;
+  let minX = Infinity, maxX = -Infinity;
   for (const t of targets) {
     const tb = await t.boundingBox();
-    expect(tb!.x).toBeGreaterThan(mb!.x + mb!.width - 40);
-    expect(tb!.y).toBeGreaterThan(prevY);
-    prevY = tb!.y;
+    expect(tb!.y).toBeGreaterThan(midBottom + 10); // below, not beside
+    minX = Math.min(minX, tb!.x);
+    maxX = Math.max(maxX, tb!.x + tb!.width);
   }
+  // the fanout group is horizontally centered on the mixin composition axis
+  expect(Math.abs((minX + maxX) / 2 - midCx)).toBeLessThanOrEqual(8);
   // rich vocabulary: the word "parola" is banned — mixin is the defined term
   const sectionText = (await section.textContent()) ?? '';
   expect(sectionText).not.toContain('parola');
