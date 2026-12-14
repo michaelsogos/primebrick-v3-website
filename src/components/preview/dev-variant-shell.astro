@@ -112,6 +112,9 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
           <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{pc.developer.name}</h1>
           <p class="mt-3 text-xl font-medium text-sky-400">{page.heroTagline}</p>
           <p class="mt-4 max-w-2xl text-lg text-slate-400">{page.heroIntro}</p>
+          {(page as { heroVerse?: string }).heroVerse && (
+            <p data-hero-verse class="mt-4 max-w-2xl text-sm" style="color: #a5b4fc; font-style: italic; border-left: 3px solid #6366f1; padding-left: 0.9rem; line-height: 1.6;">{(page as { heroVerse?: string }).heroVerse}</p>
+          )}
           <div class="mt-6 flex flex-wrap gap-3">
             <a href={docsPath} class="rounded-xl bg-gradient-to-r from-sky-500 to-cyan-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition-all hover:scale-105" target="_blank" rel="noopener">{common.readDocs}</a>
             <a href={contactHref} class="rounded-xl border border-slate-700 bg-slate-900/50 px-5 py-2.5 text-sm font-semibold text-slate-200 transition-all hover:border-sky-500 hover:text-sky-400">{common.getInTouch}</a>

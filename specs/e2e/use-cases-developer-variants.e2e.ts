@@ -1221,3 +1221,22 @@ test('dev-c — zero-gen proof section: first proof position, ring title, dev-wr
   expect(r.verse, 'the ring verse epigraph present').toBe(true);
   expect(r.dropMaxDrift, 'each junction drop centered on its target').toBeLessThanOrEqual(10);
 });
+
+test('dev-c — the ring verse epigraph also under the hero intro at page top, dev-c only (user 2026-12-15)', async ({ page }) => {
+  await page.goto(BASE + '/en/preview/dev-c/', { waitUntil: 'networkidle' });
+  const verse = page.locator('[data-hero-verse]');
+  await expect(verse).toHaveCount(1);
+  await expect(verse).toContainText('One Class to rule them all');
+  // same epigraph treatment as the section twin: italic indigo, indigo left border
+  const st = await verse.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return { style: cs.fontStyle, border: cs.borderLeftColor, width: cs.borderLeftWidth };
+  });
+  expect(st.style).toBe('italic');
+  expect(st.width).toBe('3px');
+  // other variants do not carry it
+  for (const v of ['dev-a', 'dev-b']) {
+    await page.goto(`${BASE}/en/preview/${v}/`, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('[data-hero-verse]')).toHaveCount(0);
+  }
+});
