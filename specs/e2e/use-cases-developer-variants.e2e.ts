@@ -1312,7 +1312,8 @@ test('dev-c — error-contract topic card present; vietato fact replaced by emit
   const body = await page.textContent('body');
   expect(body).toContain('Gli errori sono un contratto');
   expect(body).toContain('RFC 7807');
-  expect(body).toContain('emit-docs');
+  expect(body).not.toContain('--emit-docs');
+  expect(body).toContain('docs pack');
   expect(body).not.toContain('vietato per costruzione');
   await page.goto(`${BASE}/en/preview/dev-c/`);
   const enBody = await page.textContent('body');
