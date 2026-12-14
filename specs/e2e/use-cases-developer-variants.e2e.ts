@@ -522,6 +522,18 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
         }
         return max;
       })(),
+      writeBg: (document.querySelectorAll('[data-flow-node]')[0] ? getComputedStyle(document.querySelectorAll('[data-flow-node]')[0]).backgroundImage : ''),
+      dispBg: (document.querySelectorAll('[data-flow-node]')[1] ? getComputedStyle(document.querySelectorAll('[data-flow-node]')[1]).backgroundImage : ''),
+      wireBg: (sec.querySelector('[data-flow-wire]') ? getComputedStyle(sec.querySelector('[data-flow-wire]')).backgroundImage : ''),
+      targetBg: (sec.querySelector('[data-flow-target]') ? getComputedStyle(sec.querySelector('[data-flow-target]')).backgroundImage : ''),
+      arrowColors: [...sec.querySelectorAll('[data-flow-arrow]')].map((a) => getComputedStyle(a.children[0]).backgroundColor),
+      dropHeadColor: (() => {
+        const j = sec.querySelector('[data-flow-junction]');
+        if (!j) return 'missing';
+        const heads = [...j.querySelectorAll('div')].filter((d) => getComputedStyle(d).borderTopColor !== 'rgba(0, 0, 0, 0)' && getComputedStyle(d).borderTopStyle === 'solid' && d.style.borderTop);
+        return heads.length ? getComputedStyle(heads[0]).borderTopColor : 'missing';
+      })(),
+      junctionColor: (sec.querySelector('[data-flow-junction]') ? getComputedStyle(sec.querySelector('[data-flow-junction]').querySelector('div')).backgroundColor : 'missing'),
       proseInset: (() => {
         const title = sec.querySelector('[data-events-title]');
         const grid = sec.querySelector('.proof-grid');
@@ -605,6 +617,21 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.titleColors).toEqual(['rgb(255, 255, 255)', 'rgb(255, 255, 255)']);
   // prose inset parity with the ratified MFA layout: 16px from the title edge (user 2026-12-15)
   expect(r.proseInset).toBe(16);
+  // v13 semantic colors (dialog-bordered.svelte vocabulary, user-ratified 2026-12-15):
+  // update=success emerald, event=warning amber, dispatcher=primary sky/indigo, targets=info sky/blue
+  expect(r.writeBg).toContain('rgb(52, 211, 153)');
+  expect(r.writeBg).toContain('rgb(5, 150, 105)');
+  expect(r.wireBg).toContain('rgb(251, 191, 36)');
+  expect(r.wireBg).toContain('rgb(217, 119, 6)');
+  expect(r.dispBg).toContain('rgb(125, 211, 252)');
+  expect(r.dispBg).toContain('rgb(99, 102, 241)');
+  expect(r.targetBg).toContain('rgb(56, 189, 248)');
+  expect(r.targetBg).toContain('rgb(37, 99, 235)');
+  // arrows tinted as their source shape: stem-write emerald, stem-wire amber, junction indigo
+  expect(r.arrowColors[0]).toBe('rgb(16, 185, 129)');
+  expect(r.arrowColors[1]).toBe('rgb(245, 158, 11)');
+  expect(r.junctionColor).toBe('rgb(129, 140, 248)');
+  expect(r.dropHeadColor).toBe('rgb(129, 140, 248)');
   // v8: the fan-out junction ATTACHES to the dispatcher — stem centered, zero gap, drops over targets
   expect(r.attachStemDrift).toBeLessThanOrEqual(3);
   expect(r.attachGap).toBeLessThanOrEqual(2);
