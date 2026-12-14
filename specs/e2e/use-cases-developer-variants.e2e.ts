@@ -522,6 +522,11 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
         }
         return max;
       })(),
+      wireRatio: (() => {
+        const w = sec.querySelector('[data-flow-wire]');
+        if (!w || !w.parentElement) return 1;
+        return w.getBoundingClientRect().width / w.parentElement.getBoundingClientRect().width;
+      })(),
       noteOnOwnLine: (() => {
         const notes = [...sec.querySelectorAll('[data-flow-note]')];
         if (!notes.length) return false;
@@ -581,8 +586,10 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.secText).not.toMatch(/job handler/i);
   expect(r.secText).toMatch(/event dispatcher/i);
   expect(r.secText).not.toMatch(/passacarte/i);
-  expect(r.flowText).toContain('0191f…');
-  expect(r.flowText).not.toContain('0191f8c2');
+  expect(r.flowText).toContain('events.be.organization.0191f8c2-*****');
+  expect(r.flowText).not.toContain('— qualsiasi');
+  expect(r.flowText).not.toContain('— any');
+  expect(r.wireRatio).toBeLessThan(0.92);
   // v8: the fan-out junction ATTACHES to the dispatcher — stem centered, zero gap, drops over targets
   expect(r.attachStemDrift).toBeLessThanOrEqual(3);
   expect(r.attachGap).toBeLessThanOrEqual(2);
@@ -590,7 +597,7 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.dropGap).toBeLessThanOrEqual(3);
   // v9: secondary texts are on their own line inside the shapes
   expect(r.noteOnOwnLine).toBe(true);
-  expect(r.flowText).toContain('Entity events with diff evidences');
+  expect(r.flowText).toContain('Entity Events with Diff Evidences');
   // v7: every flow shape carries an icon; the wire's is the amber zap
   expect(r.shapeIcons).toBe(5);
   expect(r.wireZap).toBe(true);
