@@ -206,3 +206,48 @@ describe('hero second CTA IS the documentation action — unified language (user
     expect(ghostDocs.length, 'a ghost-styled docs anchor still exists').toBe(0);
   });
 });
+
+describe('every section title renders a gradient — never flat white, never brand identity (user mandate 2026-12-15)', () => {
+  test('all h2 section titles carry bg-clip-text + text-transparent — zero flat white titles', async () => {
+    const page = await fragmentsOf('/en/');
+    // Scope: the narrative home sections. The global final CTA title is the
+    // user-ratified monochrome silver block — deliberately excluded (reported).
+    const narrative = page.html.split('data-final-cta')[0];
+    const h2classes = [...narrative.matchAll(/<h2 class="([^"]*)"/g)].map((m) => m[1]);
+    expect(h2classes.length, 'sanity: the home renders its 13 section titles').toBeGreaterThanOrEqual(13);
+    const flat = h2classes.filter((c) => !(c.includes('bg-clip-text') && c.includes('text-transparent')));
+    expect(flat, `flat non-gradient titles survive: ${flat.join(' | ')}`).toEqual([]);
+  });
+
+
+  test('the eight gradient titles render their real translated text — never broken markup (prova-del-9 regression)', async () => {
+    // Regression pin for the group-ordering incident: a class-level green once
+    // hid title text corrupted into literal "4xl". Title text is the end-user truth.
+    const { translations } = await import('../src/i18n/translations');
+    const page = await fragmentsOf('/en/');
+    const keys = ['multicloud', 'bricks', 'modularity', 'collaboration', 'security', 'securityPosture', 'securityCompliance', 'openSource'] as const;
+    for (const key of keys) {
+      const section = (translations.en as Record<string, { title?: string }>)[key];
+      expect(page.fragments.join(' '), `en: ${key} title text must render as visible text`).toContain(section.title ?? '');
+    }
+    const h2texts = [...page.html.split('data-final-cta')[0].matchAll(/<h2 class="[^"]*">([^<]*)</g)].map((m) => m[1]);
+    expect(h2texts.filter((t) => /^\dxl$/.test(t.trim())), 'no h2 may render a tailwind size token as its text').toEqual([]);
+  });
+
+  test('no title gradient uses the brand identity sky+indigo pair', async () => {
+    const page = await fragmentsOf('/en/');
+    const h2classes = [...page.html.split('data-final-cta')[0].matchAll(/<h2 class="([^"]*)"/g)].map((m) => m[1]);
+    const branded = h2classes.filter((c) => c.includes('sky') && c.includes('indigo'));
+    expect(branded, 'brand identity pair (sky+indigo) leaked into a section title').toEqual([]);
+  });
+
+  test('the eight previously-white titles each render their own distinct gradient', async () => {
+    const page = await fragmentsOf('/en/');
+    const h2classes = [...page.html.split('data-final-cta')[0].matchAll(/<h2 class="([^"]*)"/g)].map((m) => m[1]);
+    const gradientStops = h2classes
+      .filter((c) => c.includes('bg-clip-text'))
+      .map((c) => (c.match(/(?:from|via|to)-[a-z]+-\d{3}/g) ?? []).join(' '));
+    const unique = new Set(gradientStops);
+    expect(unique.size, 'gradients must be distinct per title, not copy-pasted').toBeGreaterThanOrEqual(8);
+  });
+});
