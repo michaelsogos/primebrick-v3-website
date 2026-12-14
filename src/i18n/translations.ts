@@ -295,6 +295,19 @@ export const translations = {
       text: 'MIT license, open and inspectable code, deploy where you decide. Reduce time-to-market and technical debt from minute zero. No vendor lock-in, no contractual surprises.',
       bullets: ['Free commercial use (MIT)', 'Host it where needed: cloud or on-prem', 'Verifiable standards, not promises'],
     },
+    fle: {
+      badge: 'Field-Level Encryption',
+      title: 'Encrypted per record. Erased by destroying a key — even in backups.',
+      text: 'Sensitive fields are encrypted per record with a dedicated key per subject, wrapped by a root key that lives in a custody service — never in the database. Privacy here is not a policy document: it is how the bytes are written.',
+      cards: [
+        { title: 'Included. For real.', cite: 'platform-native — no add-ons', text: 'Declare a field as secured in the entity class and everything else — storage, keys, masking, erasure — is wired by construction. Nothing to buy, nothing to bolt on.' },
+        { title: 'Erased even in the backups', cite: 'Art. 17 GDPR — the backup paradox, solved', text: 'No one can physically delete rows inside backups already written. Crypto-shredding answers it: destroy the subject key and every ciphertext — live rows, backups, replicas, logs — becomes permanently unreadable, untouched.' },
+        { title: 'Security and GDPR, one mechanism', cite: 'Art. 32(1)(a) · Art. 25 GDPR', text: 'Encryption is not a security feature with a privacy bolt-on: the same mechanism that protects the data is the one that makes erasure real. One engineering decision, two obligations satisfied.' },
+        { title: 'Never exposed without permission', cite: 'RBAC-gated reads', text: 'A secured field decrypts only when the reader’s permissions explicitly allow it — everyone else sees a mask, never the value. Not in the UI, not in the API, not in exports.' },
+        { title: 'Zero performance cost', cite: 'hot-tier in-memory index', text: 'Queryable encrypted fields ride an in-memory index inside the owning process — exact match, LIKE and sorting at full speed. Cold fields stay display-only, honest by construction.' },
+        { title: 'Plaintext never touches disk', cite: 'no plaintext at rest — ever', text: 'The database only ever stores ciphertext. Sealing happens in memory before the write, opening in memory after the read — there is no disk surface where plaintext exists.' },
+      ],
+    },
     openSource: {
       title: 'Open source. Even for commercial use.',
       text: 'Primebrick v3 is released under the MIT license: you can use, modify, redistribute, and integrate it in commercial products without royalties. Code is public on GitHub®, design decisions are documented, contributions are welcome.',
@@ -787,6 +800,19 @@ export const translations = {
       title: 'Selezione software senza rischio.',
       text: 'Licenza MIT, codice aperto e ispezionabile, deploy dove decidi tu. Riduci il time-to-market e il debito tecnico dal minuto zero. Nessun vendor lock-in, nessuna sorpresa contrattuale.',
       bullets: ['Uso commerciale gratuito (MIT)', 'Host dove serve: cloud o on-prem', 'Standard verificabili, non promesse'],
+    },
+    fle: {
+      badge: 'Field-Level Encryption',
+      title: 'Cifrato per record. Cancellato distruggendo una chiave — anche nei backup.',
+      text: 'I campi sensibili sono cifrati per record con una chiave dedicata per soggetto, wrappata da una root key che vive in un servizio di custody — mai nel database. La privacy qui non è un documento di policy: è come vengono scritti i byte.',
+      cards: [
+        { title: 'Inclusa. Per davvero.', cite: 'platform-native — niente add-on', text: 'Dichiari un campo secured nella entity class e tutto il resto — storage, chiavi, mascheramento, cancellazione — è cablato per costruzione. Niente da comprare, niente da imbullonare.' },
+        { title: 'Cancellato anche nei backup', cite: 'Art. 17 GDPR — il paradosso dei backup, risolto', text: 'Nessuno può cancellare fisicamente righe dentro backup già scritti. Il crypto-shredding risponde: distruggi la chiave del soggetto e ogni ciphertext — righe live, backup, repliche, log — diventa permanentemente illeggibile, senza toccare nulla.' },
+        { title: 'Sicurezza e GDPR, un meccanismo', cite: 'Art. 32(1)(a) · Art. 25 GDPR', text: 'La cifratura non è una feature di sicurezza con un bolt-on privacy: lo stesso meccanismo che protegge il dato è quello che rende la cancellazione vera. Una decisione di ingegneria, due obblighi soddisfatti.' },
+        { title: 'Mai esposto senza permesso', cite: 'letture RBAC-gated', text: 'Un campo secured si decifra solo quando i permessi di chi legge lo permettono esplicitamente — tutti gli altri vedono una maschera, mai il valore. Né nella UI, né nelle API, né negli export.' },
+        { title: 'Zero costo di performance', cite: 'hot-tier in-memory index', text: 'I campi cifrati queryable viaggiano su un indice in-memory nel processo owner — exact match, LIKE e ordinamento a piena velocità. I campi cold restano display-only, onesti per costruzione.' },
+        { title: 'Il plaintext non tocca mai disco', cite: 'no plaintext at rest — mai', text: 'Il database conserva solo ciphertext. Il sealing avviene in memoria prima della scrittura, l’apertura in memoria dopo la lettura — non esiste una superficie disco dove il plaintext esista.' },
+      ],
     },
     openSource: {
       title: 'Open source. Anche per uso commerciale.',
@@ -1281,6 +1307,19 @@ export const translations = {
       text: 'MIT-Lizenz, offener und prüfbarer Code, deploy wo Sie entscheiden. Reduzieren Sie Time-to-Market und technische Schulden ab Minute Null. Kein Vendor Lock-in, keine vertraglichen Überraschungen.',
       bullets: ['Kostenlose kommerzielle Nutzung (MIT)', 'Hosten wo nötig: Cloud oder On-prem', 'Überprüfbare Standards, keine Versprechen'],
     },
+    fle: {
+      badge: 'Field-Level Encryption',
+      title: 'Pro Record verschlüsselt. Gelöscht durch Schlüsselvernichtung — selbst in Backups.',
+      text: 'Sensible Felder werden pro Record mit einem eigenen Schlüssel pro Subjekt verschlüsselt, gewrappt von einem Root-Key in einem Custody-Service — niemals in der Datenbank. Privacy ist hier kein Policy-Dokument: sie ist, wie die Bytes geschrieben werden.',
+      cards: [
+        { title: 'Inklusive. Wirklich.', cite: 'plattform-nativ — keine Add-ons', text: 'Deklariere ein Feld als secured in der Entity-Klasse und alles andere — Storage, Schlüssel, Maskierung, Löschung — ist per Konstruktion verdrahtet. Nichts zu kaufen, nichts anzuflanschen.' },
+        { title: 'Selbst in den Backups gelöscht', cite: 'Art. 17 DSGVO — das Backup-Paradox, gelöst', text: 'Niemand kann Zeilen in bereits geschriebenen Backups physisch löschen. Crypto-Shredding antwortet: vernichte den Subjekt-Schlüssel und jedes Ciphertext — Live-Zeilen, Backups, Repliken, Logs — wird permanent unlesbar, unberührt.' },
+        { title: 'Security und DSGVO, ein Mechanismus', cite: 'Art. 32(1)(a) · Art. 25 DSGVO', text: 'Verschlüsselung ist kein Security-Feature mit Privacy-Bolt-on: derselbe Mechanismus, der die Daten schützt, macht die Löschung real. Eine Ingenieursentscheidung, zwei Pflichten erfüllt.' },
+        { title: 'Nie ohne Berechtigung exponiert', cite: 'RBAC-gated reads', text: 'Ein Secured-Feld entschlüsselt nur, wenn die Berechtigungen des Lesers es explizit erlauben — alle anderen sehen eine Maske, nie den Wert. Weder in der UI noch in der API noch in Exports.' },
+        { title: 'Null Performance-Kosten', cite: 'Hot-Tier-In-Memory-Index', text: 'Abfragbare verschlüsselte Felder reiten auf einem In-Memory-Index im Owner-Prozess — Exact-Match, LIKE und Sortierung mit voller Geschwindigkeit. Cold-Felder bleiben display-only, ehrlich per Konstruktion.' },
+        { title: 'Plaintext berührt nie die Disk', cite: 'kein plaintext-at-rest — nie', text: 'Die Datenbank speichert ausschließlich Ciphertext. Sealing geschieht im Speicher vor dem Schreiben, Öffnen im Speicher nach dem Lesen — es gibt keine Disk-Oberfläche, auf der Plaintext existiert.' },
+      ],
+    },
     openSource: {
       title: 'Open Source. Auch für kommerzielle Nutzung.',
       text: 'Primebrick v3 ist unter der MIT-Lizenz veröffentlicht: verwenden, ändern, weiterverbreiten und in kommerziellen Produkten integrieren ohne Lizenzgebühren. Code ist öffentlich auf GitHub®.',
@@ -1773,6 +1812,19 @@ export const translations = {
       title: 'Selección de software sin riesgo.',
       text: 'Licencia MIT, código abierto e inspeccionable, deploy donde decidas. Reduce el time-to-market y la deuda técnica desde el minuto cero. Sin vendor lock-in, sin sorpresas contractuales.',
       bullets: ['Uso comercial gratuito (MIT)', 'Hóstalo donde necesites: cloud o on-prem', 'Estándares verificables, no promesas'],
+    },
+    fle: {
+      badge: 'Field-Level Encryption',
+      title: 'Cifrado por registro. Borrado destruyendo una clave — incluso en los backups.',
+      text: 'Los campos sensibles se cifran por registro con una clave dedicada por sujeto, envuelta por una root key que vive en un servicio de custodia — nunca en la base de datos. La privacidad aquí no es un documento de policy: es cómo se escriben los bytes.',
+      cards: [
+        { title: 'Incluida. De verdad.', cite: 'platform-native — sin add-ons', text: 'Declaras un campo como secured en la entity class y todo lo demás — storage, claves, enmascaramiento, borrado — queda cableado por construcción. Nada que comprar, nada que atornillar.' },
+        { title: 'Borrado incluso en los backups', cite: 'Art. 17 GDPR — la paradoja de los backups, resuelta', text: 'Nadie puede borrar físicamente filas dentro de backups ya escritos. El crypto-shredding responde: destruye la clave del sujeto y cada ciphertext — filas live, backups, réplicas, logs — se vuelve permanentemente ilegible, sin tocar nada.' },
+        { title: 'Seguridad y GDPR, un mecanismo', cite: 'Art. 32(1)(a) · Art. 25 GDPR', text: 'El cifrado no es una feature de seguridad con un bolt-on de privacidad: el mismo mecanismo que protege el dato es el que hace real el borrado. Una decisión de ingeniería, dos obligaciones satisfechas.' },
+        { title: 'Nunca expuesto sin permiso', cite: 'lecturas RBAC-gated', text: 'Un campo secured se descifra solo cuando los permisos del lector lo permiten explícitamente — todos los demás ven una máscara, nunca el valor. Ni en la UI, ni en la API, ni en los exports.' },
+        { title: 'Coste cero de performance', cite: 'hot-tier in-memory index', text: 'Los campos cifrados queryable viajan sobre un índice in-memory en el proceso owner — exact match, LIKE y ordenación a plena velocidad. Los campos cold quedan display-only, honestos por construcción.' },
+        { title: 'El plaintext nunca toca disco', cite: 'no plaintext at rest — nunca', text: 'La base de datos solo almacena ciphertext. El sealing ocurre en memoria antes de la escritura, la apertura en memoria después de la lectura — no existe una superficie de disco donde el plaintext exista.' },
+      ],
     },
     openSource: {
       title: 'Open source. También para uso comercial.',
@@ -2267,6 +2319,19 @@ export const translations = {
       text: 'Licença MIT, código aberto e inspeccionável, deploy onde decides. Reduz o time-to-market e a dívida técnica desde o minuto zero. Sem vendor lock-in, sem surpresas contratuais.',
       bullets: ['Uso comercial gratuito (MIT)', 'Hospeda onde precisar: cloud ou on-prem', 'Padrões verificáveis, não promessas'],
     },
+    fle: {
+      badge: 'Field-Level Encryption',
+      title: 'Criptografado por registro. Apagado destruindo uma chave — até nos backups.',
+      text: 'Os campos sensíveis são criptografados por registro com uma chave dedicada por sujeito, wrapped por uma root key que vive num serviço de custody — nunca no banco de dados. A privacidade aqui não é um documento de policy: é como os bytes são escritos.',
+      cards: [
+        { title: 'Incluída. De verdade.', cite: 'platform-native — sem add-ons', text: 'Você declara um campo como secured na entity class e todo o resto — storage, chaves, mascaramento, apagamento — é cablado por construção. Nada para comprar, nada para parafusar.' },
+        { title: 'Apagado até nos backups', cite: 'Art. 17 GDPR — o paradoxo dos backups, resolvido', text: 'Ninguém pode apagar fisicamente linhas dentro de backups já escritos. O crypto-shredding responde: destrua a chave do sujeito e todo ciphertext — linhas live, backups, réplicas, logs — torna-se permanentemente ilegível, sem tocar em nada.' },
+        { title: 'Segurança e GDPR, um mecanismo', cite: 'Art. 32(1)(a) · Art. 25 GDPR', text: 'A criptografia não é uma feature de segurança com um bolt-on de privacidade: o mesmo mecanismo que protege o dado é o que torna o apagamento real. Uma decisão de engenharia, duas obrigações satisfeitas.' },
+        { title: 'Nunca exposto sem permissão', cite: 'leituras RBAC-gated', text: 'Um campo secured é decriptado apenas quando as permissões de quem lê permitem explicitamente — todos os outros veem uma máscara, nunca o valor. Nem na UI, nem na API, nem nos exports.' },
+        { title: 'Custo zero de performance', cite: 'hot-tier in-memory index', text: 'Os campos criptografados queryable trafegam num índice in-memory no processo owner — exact match, LIKE e ordenação em plena velocidade. Os campos cold ficam display-only, honestos por construção.' },
+        { title: 'O plaintext nunca toca o disco', cite: 'no plaintext at rest — nunca', text: 'O banco de dados armazena apenas ciphertext. O sealing acontece em memória antes da escrita, a abertura em memória após a leitura — não existe uma superfície de disco onde o plaintext exista.' },
+      ],
+    },
     openSource: {
       title: 'Open source. Mesmo para uso comercial.',
       text: 'Primebrick v3 é publicado sob licença MIT: podes usar, modificar, redistribuir e integrar em produtos comerciais sem royalties. O código é público no GitHub®.',
@@ -2759,6 +2824,19 @@ export const translations = {
       title: 'Sélection logicielle sans risque.',
       text: 'Licence MIT, code ouvert et inspectable, déployez où vous décidez. Réduisez le time-to-market et la dette technique dès la minute zéro. Pas de vendor lock-in, pas de surprises contractuelles.',
       bullets: ['Usage commercial gratuit (MIT)', 'Hébergez où nécessaire : cloud ou on-prem', 'Standards vérifiables, pas des promesses'],
+    },
+    fle: {
+      badge: 'Field-Level Encryption',
+      title: 'Chiffré par enregistrement. Effacé en détruisant une clé — même dans les sauvegardes.',
+      text: 'Les champs sensibles sont chiffrés par enregistrement avec une clé dédiée par sujet, wrappée par une root key qui vit dans un service de custody — jamais dans la base de données. La privacy ici n’est pas un document de policy : c’est la façon dont les bytes sont écrits.',
+      cards: [
+        { title: 'Incluse. Pour de vrai.', cite: 'platform-native — pas d’add-ons', text: 'Déclarez un champ comme secured dans la entity class et tout le reste — storage, clés, masquage, effacement — est câblé par construction. Rien à acheter, rien à boulonner.' },
+        { title: 'Effacé même dans les sauvegardes', cite: 'Art. 17 RGPD — le paradoxe des sauvegardes, résolu', text: 'Personne ne peut physiquement supprimer des lignes dans des sauvegardes déjà écrites. Le crypto-shredding répond : détruisez la clé du sujet et chaque ciphertext — lignes live, sauvegardes, réplicas, logs — devient définitivement illisible, sans rien toucher.' },
+        { title: 'Sécurité et RGPD, un mécanisme', cite: 'Art. 32(1)(a) · Art. 25 RGPD', text: 'Le chiffrement n’est pas une feature de sécurité avec un bolt-on privacy : le même mécanisme qui protège la donnée est celui qui rend l’effacement réel. Une décision d’ingénierie, deux obligations satisfaites.' },
+        { title: 'Jamais exposé sans permission', cite: 'lectures RBAC-gated', text: 'Un champ secured se déchiffre uniquement quand les permissions du lecteur l’autorisent explicitement — tous les autres voient un masque, jamais la valeur. Ni dans la UI, ni dans l’API, ni dans les exports.' },
+        { title: 'Coût zéro de performance', cite: 'hot-tier in-memory index', text: 'Les champs chiffrés queryable voyagent sur un index in-memory dans le processus owner — exact match, LIKE et tri à pleine vitesse. Les champs cold restent display-only, honnêtes par construction.' },
+        { title: 'Le plaintext ne touche jamais le disque', cite: 'no plaintext at rest — jamais', text: 'La base de données ne stocke que du ciphertext. Le sealing a lieu en mémoire avant l’écriture, l’ouverture en mémoire après la lecture — il n’existe aucune surface disque où le plaintext existe.' },
+      ],
     },
     openSource: {
       title: 'Open source. Même pour un usage commercial.',

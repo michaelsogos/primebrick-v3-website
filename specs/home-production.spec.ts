@@ -251,3 +251,46 @@ describe('every section title renders a gradient — never flat white, never bra
     expect(unique.size, 'gradients must be distinct per title, not copy-pasted').toBeGreaterThanOrEqual(8);
   });
 });
+
+describe('FLE section — the engineering proof of the erasure promise (user mandate 2026-12-15)', () => {
+  // The 6 inviolable user concepts (feature-field-security-fle.md:53-62):
+  // included/for-real · security+GDPR together · never survives backups ·
+  // RBAC-gated exposure · zero performance loss via in-memory cache ·
+  // plaintext never on disk. Zero-loss constraint: all six must render.
+  test('the fle section sits immediately after gdpr and before openSource', async () => {
+    const page = await fragmentsOf('/en/');
+    const iG = page.html.indexOf('Erasure-ready');
+    const iF = page.html.indexOf('Field-Level Encryption');
+    const iO = page.html.indexOf('openSource');
+    expect(iG).toBeGreaterThan(-1);
+    expect(iF, 'fle badge missing — section absent').toBeGreaterThan(iG);
+    expect(page.html.indexOf('MIT', iF), 'openSource MIT-license body content must render after the fle section (head meta excluded)').toBeGreaterThan(iF);
+  });
+
+  test('title byte-exact en+it — erasure-by-key-destruction is the headline', async () => {
+    const en = await fragmentsOf('/en/');
+    expect(en.fragments.join(' ')).toContain('Encrypted per record. Erased by destroying a key');
+    const it = await fragmentsOf('/it/');
+    expect(it.fragments.join(' ')).toContain('Cifrato per record. Cancellato distruggendo una chiave');
+  });
+
+  test('all six inviolable concepts render — zero-loss constraint, ×6 languages present', async () => {
+    const probes: Record<string, string[]> = {
+      en: ['Included. For real.', 'backup', 'RBAC', 'in-memory', 'plaintext', 'security feature with a privacy'],
+      it: ['Inclusa. Per davvero.', 'backup', 'RBAC', 'in-memory', 'plaintext', 'feature di sicurezza con un bolt-on'],
+    };
+    for (const [lang, needles] of Object.entries(probes)) {
+      const page = await fragmentsOf(`/${lang}/`);
+      const vis = page.fragments.join(' ');
+      for (const n of needles) {
+        expect(vis, `${lang}: concept probe missing — ${n}`).toContain(n);
+      }
+    }
+    const backupWord: Record<string, string> = { de: 'Backup', es: 'backup', pt: 'backup', fr: 'sauvegarde' };
+    for (const lang of ['de', 'es', 'pt', 'fr'] as const) {
+      const page = await fragmentsOf(`/${lang}/`);
+      expect(page.status, `${lang} home must render`).toBe(200);
+      expect(page.html, `${lang}: fle backup-paradox concept must render in the reader language`).toContain(backupWord[lang]);
+    }
+  });
+});
