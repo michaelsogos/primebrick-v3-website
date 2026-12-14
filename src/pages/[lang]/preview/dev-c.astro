@@ -12,6 +12,7 @@ import EventsProof from '../../../components/preview/events-proof.astro';
 import ZeroGenProof from '../../../components/preview/zero-gen-proof.astro';
 import BehaviorsProof from '../../../components/preview/behaviors-proof.astro';
 import CachingProof from '../../../components/preview/caching-proof.astro';
+import OpenapiProof from '../../../components/preview/openapi-proof.astro';
 
 export const prerender = true;
 
@@ -357,4 +358,5 @@ const copy = COPY[langCode === 'it' ? 'it' : 'en'];
   <CachingProof lang={langCode} />
   <MfaStepupProof lang={langCode} />
   <EventsProof lang={langCode} />
+  <OpenapiProof lang={langCode} />
 </DevVariantShell>

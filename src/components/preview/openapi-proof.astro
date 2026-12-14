@@ -1,0 +1,113 @@
+---
+/**
+ * openapi-proof.astro — the WOW no-drift OpenAPI proof section (topic
+ * #7, user-ratified design 2026-12-15): the documentation cannot lie
+ * because it IS the route table — one in-memory source, served live.
+ * Receipts: sdk/src/http/service-routes.ts:3 (routers AND
+ * /api/v1/openapi.json from ONE declaration), openapi.ts:48
+ * (operationId auto-derived from method+path), api-path-conventions
+ * rule (hand-composing the spec is FORBIDDEN — second source of truth).
+ * Window: entity class with FRESH decorators (@Unique, nullable
+ * typing — never used in other examples) + ellipsed route decl showing
+ * CRUD + RPC. Right side: the DERIVED yaml spec — never a node flow.
+ * Fifth proof section, after events. Same ratified twin layout.
+ */
+import DocChrome from './doc-chrome.astro';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      title: 'La documentazione non può mentire. È la route table.',
+      paraA: 'La spec OpenAPI non è un file che qualcuno aggiorna: è la route table serializzata, servita live dallo stesso processo che instrada le richieste —',
+      paraB: '. Non esiste una seconda cosa che possa driftare.',
+      mono: 'una sola fonte in memoria',
+      byConstr: 'per costruzione',
+      facts: [
+        { lead: 'una sola fonte', rest: ' — makeServiceRoutes emette router e spec dalla stessa dichiarazione: non due artifact sincronizzati, un artifact letto in due modi.' },
+        { lead: 'operationId', rest: ' — derivato da method+path, mai scritto a mano: anche i nomi delle operazioni non possono driftare.' },
+        { lead: 'live', rest: ' — /api/v1/openapi.json riflette quello che gira adesso: quello che leggi è quello che il server instrada, sempre.' },
+        { lead: 'RFC7807', rest: ' — anche gli errori sono contratto: problem+json tipizzato con type/title/status/detail, mai stringhe libere.' },
+        { lead: 'vietato', rest: ' — comporre la spec a mano è vietato per costruzione: reintrodurrebbe la seconda fonte di verità che il design elimina.' },
+      ],
+      comeTitle: 'Da così …',
+      effettoTitle: '… a così',
+      declNoteCrud: '// … CRUD derivato dalle entity decl',
+      declNoteRpc: '// … azioni custom, stesso contratto',
+    }
+  : {
+      title: 'Documentation cannot lie. It is the route table.',
+      paraA: 'The OpenAPI spec is not a file someone keeps updated: it is the serialized route table, served live by the same process that routes the requests —',
+      paraB: '. There is no second thing that could drift.',
+      mono: 'one single in-memory source',
+      byConstr: 'by construction',
+      facts: [
+        { lead: 'one source', rest: ' — makeServiceRoutes emits routers and spec from the same declaration: not two synchronized artifacts, one artifact read two ways.' },
+        { lead: 'operationId', rest: ' — derived from method+path, never hand-written: even operation names cannot drift.' },
+        { lead: 'live', rest: ' — /api/v1/openapi.json reflects what is running now: what you read is what the server routes, always.' },
+        { lead: 'RFC7807', rest: ' — even errors are a contract: typed problem+json with type/title/status/detail, never free-form strings.' },
+        { lead: 'forbidden', rest: ' — hand-composing the spec is forbidden by construction: it would reintroduce the second source of truth the design eliminates.' },
+      ],
+      comeTitle: 'From this …',
+      effettoTitle: '… to this',
+      declNoteCrud: '// … CRUD derived from the entity decls',
+      declNoteRpc: '// … custom actions, same contract',
+    };
+---
+
+<section data-openapi-proof class="px-6 pb-16">
+  <div class="mx-auto max-w-5xl">
+    <h2 data-openapi-title class="text-2xl font-bold text-white sm:text-3xl">{copy.title}</h2>
+    <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+      <div class="min-w-0 pl-4">
+        <p class="max-w-xl text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<strong class="text-slate-200">{copy.mono}</strong>{' '}<strong class="text-slate-200">{copy.byConstr}</strong>{copy.paraB}</p>
+        <ul class="mt-5 space-y-2.5">
+          {copy.facts.map((fact) => (
+            <li class="flex gap-2.5 text-sm leading-relaxed text-slate-400">
+              <span style="color: #38bdf8; flex-shrink: 0;">▸</span>
+              <span><code class="rounded bg-slate-800 px-1 text-sky-300">{fact.lead}</code>{fact.rest}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="min-w-0">
+        <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #7dd3fc;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
+          <DocChrome path="/dal/dev/entities" />
+          <pre data-openapi-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">"customer"</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">CustomerEntity</span> <span class="text-violet-400">extends</span></div>
+<div style="white-space: pre;">  <span class="text-amber-300">Deletable</span>(<span class="text-amber-300">Auditable</span>(EntityBase)) &lbrace;</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Key</span>() <span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span> &rbrace;) uuid!: UUID;</div>
+<div style="white-space: pre;">  <span class="text-amber-300">@Unique</span>()</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; length: <span class="text-amber-400">100</span>, nullable: <span class="text-amber-400">false</span> &rbrace;) vat_number!: string;</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; nullable: <span class="text-amber-400">true</span> &rbrace;) notes!: string | <span class="text-amber-400">null</span>;</div>
+<div style="white-space: pre;">&rbrace;</div>
+<div style="white-space: pre; margin-top: 8px;"><span class="text-violet-400">makeServiceRoutes</span>(&lbrace;</div>
+<div style="white-space: pre;">  entities: customerEntityDecls,  <span class="text-slate-500">&#32;{copy.declNoteCrud}</span></div>
+<div style="white-space: pre;">  rpc: customerRpcRoutes,  <span class="text-slate-500">&#32;{copy.declNoteRpc}</span></div>
+<div style="white-space: pre;">&rbrace;)</div>
+</pre>
+        </div>
+        <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
+          <DocChrome path="/api/v1/openapi.json" />
+          <pre data-openapi-yaml class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-sky-300">openapi</span>: <span class="text-emerald-400">3.0.3</span></div>
+<div style="white-space: pre;"><span class="text-sky-300">paths</span>:</div>
+<div style="white-space: pre;">  <span class="text-emerald-400">/api/v1/entities/customer/&lbrace;id&rbrace;</span>:</div>
+<div style="white-space: pre;">    <span class="text-violet-400">get</span>:</div>
+<div style="white-space: pre;">      <span class="text-sky-300">operationId</span>: <span class="text-amber-300">get_entities_customer_id</span></div>
+<div style="white-space: pre;">    <span class="text-violet-400">patch</span>: <span class="text-slate-500"># …</span></div>
+<div style="white-space: pre;">    <span class="text-violet-400">delete</span>: <span class="text-slate-500"># …</span></div>
+<div style="white-space: pre;">  <span class="text-emerald-400">/api/v1/actions/recalculate_credit</span>:</div>
+<div style="white-space: pre;">    <span class="text-violet-400">post</span>:</div>
+<div style="white-space: pre;">      <span class="text-sky-300">operationId</span>: <span class="text-amber-300">post_actions_recalculate_credit</span></div>
+</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

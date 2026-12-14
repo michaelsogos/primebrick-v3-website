@@ -1266,18 +1266,40 @@ test('dev-c zero-gen window — shows the example entity decls graph so the loop
   expect(declIdx).toBeLessThan(useIdx);
 });
 
+test('dev-c — openapi proof section: entity+decl window, derived yaml spec instead of flow', async ({ page }) => {
+  await page.goto(`${BASE}/it/preview/dev-c/`);
+  const section = page.locator('section[data-openapi-proof]');
+  await expect(section).toBeVisible();
+  await expect(section.locator('[data-openapi-title]')).toHaveText('La documentazione non può mentire. È la route table.');
+  const pre = section.locator('[data-openapi-pre]');
+  await expect(pre).toContainText('@Unique()');
+  await expect(pre).toContainText('makeServiceRoutes');
+  await expect(pre).toContainText('rpc');
+  // the derived artifact is a yaml spec window — never a node flow
+  const yaml = section.locator('[data-openapi-yaml]');
+  await expect(yaml).toContainText('paths:');
+  await expect(yaml).toContainText('operationId');
+  await expect(yaml).toContainText('/api/v1/entities/customer');
+  expect(await section.locator('[data-flow-node]').count()).toBe(0);
+  const prose = await section.locator('.proof-grid > div:first-child').textContent();
+  expect(prose).toContain('RFC7807');
+  expect(prose).toContain('drift');
+  await page.goto(`${BASE}/en/preview/dev-c/`);
+  await expect(page.locator('section[data-openapi-proof] [data-openapi-title]')).toHaveText('Documentation cannot lie. It is the route table.');
+});
+
 test('dev-c — proof section order: caching right after behaviors (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const order = await page.evaluate(() => {
-    const attrs = ['data-zero-gen-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof'];
-    const names = ['zeroGen', 'behaviors', 'caching', 'mfa', 'events'];
+    const attrs = ['data-zero-gen-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof'];
+    const names = ['zeroGen', 'behaviors', 'caching', 'mfa', 'events', 'openapi'];
     const found: string[] = [];
     document.querySelectorAll('section').forEach((sec) => {
       attrs.forEach((a, i) => { if (sec.hasAttribute(a)) found.push(names[i]); });
     });
     return found;
   });
-  expect(order).toEqual(['zeroGen', 'behaviors', 'caching', 'mfa', 'events']);
+  expect(order).toEqual(['zeroGen', 'behaviors', 'caching', 'mfa', 'events', 'openapi']);
 });
 
 test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabricated numbers', async ({ page }) => {
