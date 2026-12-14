@@ -302,6 +302,7 @@ describe('FLE security-standards integration (user 2026-12-15: FSE is NOT only G
       expect(page.html, `${lang}: NIST SP 800-88 crypto-erasure cite missing`).toContain('NIST SP 800-88');
       expect(page.html, `${lang}: ISO/IEC 27002 cite missing`).toContain('ISO/IEC 27002');
       expect(page.html, `${lang}: FIPS 197 cipher cite missing`).toContain('FIPS 197');
+      expect(page.html, `${lang}: PCI-DSS cite missing — the industry security standard the access-control card stands on`).toContain('PCI-DSS');
     }
   });
 
