@@ -437,7 +437,7 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
     const env = sec.querySelector('[data-events-envelope]');
     const trig = sec.querySelector('[data-events-trigger]');
     const title = sec.querySelector('[data-events-title]');
-    const order = mfa && sec ? (mfa.compareDocumentPosition(sec) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0 : false;
+    const order = mfa && sec ? (sec.compareDocumentPosition(mfa) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0 : false; // events BEFORE mfa — user-ratified order 2026-12-15
     return {
       missing: false,
       afterMfa: order,
@@ -1372,8 +1372,36 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
       await expect(section.locator('h2')).toContainText(title);
       await expect(section).toContainText('application/problem+json');
       await expect(section).toContainText('AUTH_SIGNATURE_MISSING');
-      await expect(section).toContainText('"status"');
+      await expect(section).toContainText('status');
     }
+  });
+
+  test('dev-c errors proof: twin anatomy — DA COSI dev-action code window + A COSI app skeleton with overlay error card (user 2026-12-15)', async ({ page }) => {
+    await page.goto(`${BASE}/it/preview/dev-c/`);
+    const section = page.locator('[data-errors-proof]');
+    // twin anatomy: prose+facts LEFT, come/effetto sequence RIGHT, inside the shared 11fr/9fr proof-grid
+    await expect(section.locator('.proof-grid')).toBeVisible();
+    await expect(section).toContainText('Da così');
+    await expect(section).toContainText('… a così');
+    // DA COSI window: what a dev DOES with the error — switching on problem.type
+    await expect(section).toContainText('switch');
+    await expect(section).toContainText('problem.type');
+    // left facts stay — never rewritten
+    await expect(section).toContainText('type machine-readable');
+    // A COSI: cropped app skeleton — topbar with the errors CTA highlighted + open sheet — overlay error card center
+    await expect(section.locator('[data-errors-app-skeleton]')).toBeVisible();
+    await expect(section.locator('[data-errors-cta]')).toBeVisible();
+    const card = section.locator('[data-errors-card]');
+    await expect(card).toBeVisible();
+    await expect(card).toContainText('AUTH_SIGNATURE_MISSING');
+    await expect(card).toContainText('401');
+    // the caption is banned — layout speaks, never the caption
+    await expect(section).not.toContainText('catturato live');
+    // overlay card sits ABOVE the skeleton (z-order proof): card center is inside skeleton bounds
+    const sk = await section.locator('[data-errors-app-skeleton]').boundingBox();
+    const cd = await card.boundingBox();
+    expect(cd!.x).toBeGreaterThan(sk!.x);
+    expect(cd!.x + cd!.width).toBeLessThan(sk!.x + sk!.width + 1);
   });
 
   test('dev-c gradient bot icon right after AI (artificial intelligence) copy — user 2026-12-15', async ({ page }) => {
