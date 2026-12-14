@@ -597,7 +597,7 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.dropGap).toBeLessThanOrEqual(3);
   // v9: secondary texts are on their own line inside the shapes
   expect(r.noteOnOwnLine).toBe(true);
-  expect(r.flowText).toContain('Entity Events with Diff Evidences');
+  expect(r.flowText).toContain('entity events with diff evidences');
   // v7: every flow shape carries an icon; the wire's is the amber zap
   expect(r.shapeIcons).toBe(5);
   expect(r.wireZap).toBe(true);
