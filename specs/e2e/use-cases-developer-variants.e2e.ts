@@ -1376,29 +1376,40 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
     }
   });
 
-  test('dev-c errors proof: twin anatomy — DA COSI dev-action code window + A COSI app skeleton with overlay error card (user 2026-12-15)', async ({ page }) => {
+  test('dev-c errors proof: twin anatomy — DA COSI the dev EMITS a complete RFC error; A COSI light-mode app skeleton + real dialog anatomy (user 2026-12-15)', async ({ page }) => {
     await page.goto(`${BASE}/it/preview/dev-c/`);
     const section = page.locator('[data-errors-proof]');
-    // twin anatomy: prose+facts LEFT, come/effetto sequence RIGHT, inside the shared 11fr/9fr proof-grid
     await expect(section.locator('.proof-grid')).toBeVisible();
     await expect(section).toContainText('Da così');
     await expect(section).toContainText('… a così');
-    // DA COSI window: what a dev DOES with the error — switching on problem.type
-    await expect(section).toContainText('switch');
-    await expect(section).toContainText('problem.type');
+    // DA COSI: the only dev gesture — EMITTING a complete typed error from business logic (everything else is platform-handled)
+    await expect(section).toContainText('internal_code');
+    await expect(section).toContainText('throw');
+    await expect(section.locator('[data-errors-pre]')).not.toContainText('switch');
     // left facts stay — never rewritten
     await expect(section).toContainText('type machine-readable');
-    // A COSI: cropped app skeleton — topbar with the errors CTA highlighted + open sheet — overlay error card center
-    await expect(section.locator('[data-errors-app-skeleton]')).toBeVisible();
-    await expect(section.locator('[data-errors-cta]')).toBeVisible();
+    // A COSI: LIGHT MODE skeleton + overlay dialog — like the MFA recreation, never dark invention
+    const skel = section.locator('[data-errors-app-skeleton]');
+    await expect(skel).toBeVisible();
+    const skelBg = await skel.evaluate((el) => getComputedStyle(el).backgroundColor);
+    const rgb = skelBg.match(/\d+/g)!.map(Number);
+    expect(rgb[0] + rgb[1] + rgb[2], 'skeleton must be light-mode').toBeGreaterThan(450);
+    // the dialog copies the REAL rfc-error-dialog anatomy — never invented
     const card = section.locator('[data-errors-card]');
     await expect(card).toBeVisible();
+    const cardBg = await card.evaluate((el) => getComputedStyle(el).backgroundColor);
+    const crgb = cardBg.match(/\d+/g)!.map(Number);
+    expect(crgb[0] + crgb[1] + crgb[2], 'dialog must be light-mode white').toBeGreaterThan(600);
+    await expect(card).toContainText('Error Details');
     await expect(card).toContainText('AUTH_SIGNATURE_MISSING');
-    await expect(card).toContainText('401');
-    // the caption is banned — layout speaks, never the caption
+    await expect(card).toContainText('Impact');
+    await expect(card).toContainText('Scope');
+    await expect(card).toContainText('Message');
+    // the honest RFC shape — real emit format, never invented urn
+    await expect(card).toContainText('https://primebrick.io/errors/');
     await expect(section).not.toContainText('catturato live');
-    // overlay card sits ABOVE the skeleton (z-order proof): card center is inside skeleton bounds
-    const sk = await section.locator('[data-errors-app-skeleton]').boundingBox();
+    // overlay geometry: card inside skeleton bounds
+    const sk = await skel.boundingBox();
     const cd = await card.boundingBox();
     expect(cd!.x).toBeGreaterThan(sk!.x);
     expect(cd!.x + cd!.width).toBeLessThan(sk!.x + sk!.width + 1);
