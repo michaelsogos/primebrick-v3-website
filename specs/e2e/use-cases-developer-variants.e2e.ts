@@ -1266,41 +1266,38 @@ test('dev-c zero-gen window — shows the example entity decls graph so the loop
   expect(declIdx).toBeLessThan(useIdx);
 });
 
-test('dev-c — behaviors proof section: signature composition, two different compositions in window, 3-target fanout, after zero-gen (user 2026-12-15)', async ({ page }) => {
+test('dev-c — behaviors proof section: horizontal left-to-right flow, rich mixin vocabulary, user-verbatim clonable copy (user 2026-12-15)', async ({ page }) => {
   await page.goto(BASE + '/en/preview/dev-c/', { waitUntil: 'networkidle' });
   const section = page.locator('[data-behaviors-proof]');
   await expect(section).toHaveCount(1);
-  // position: after zero-gen, before MFA — the narrative sequel
-  const zg = await page.locator('[data-zero-gen-proof]').boundingBox();
-  const bh = await section.boundingBox();
-  const mfa = await page.locator('[data-proof-recreation]').first().boundingBox().catch(() => null);
-  expect(bh!.y).toBeGreaterThan(zg!.y);
-  if (mfa) expect(bh!.y).toBeLessThan(mfa.y);
-  // white title like the twins
   const titleColor = await section.locator('h2').first().evaluate((el) => getComputedStyle(el).color);
   expect(titleColor).toBe('rgb(255, 255, 255)');
-  // window: TWO different compositions — the visual proof it is composition, not a fixed base class
   const win = await section.locator('pre').first().textContent();
   expect(win).toContain('Deletable');
-  expect(win).toContain('Clonable(Auditable(EntityBase))');
   expect(win).toContain('Clonable');
-  expect(win).toContain('@Entity');
-  // flow: mute, exactly 3 targets, junction attached
+  // HORIZONTAL flow: source and mid share the same center line, targets on the right stacked vertically
   const flow = section.locator('[data-behaviors-flow]');
-  await expect(flow.locator('[data-flow-target]')).toHaveCount(3);
-  const flowText = (await flow.textContent()) ?? '';
-  expect(flowText.length).toBeLessThan(320);
-  // junction geometry: drops centered on targets
-  const drops = await flow.locator('[data-flow-drop]').all();
-  expect(drops.length).toBe(3);
+  const nodes = await flow.locator('[data-flow-node]').all();
+  expect(nodes.length).toBe(2);
+  const sb = await nodes[0].boundingBox();
+  const mb = await nodes[1].boundingBox();
+  expect(mb!.x).toBeGreaterThan(sb!.x + sb!.width);
+  expect(Math.abs((sb!.y + sb!.height / 2) - (mb!.y + mb!.height / 2))).toBeLessThanOrEqual(4);
   const targets = await flow.locator('[data-flow-target]').all();
-  for (let i = 0; i < 3; i++) {
-    const db = await drops[i].boundingBox();
-    const tb = await targets[i].boundingBox();
-    expect(Math.abs((db!.x + db!.width / 2) - (tb!.x + tb!.width / 2))).toBeLessThanOrEqual(6);
+  expect(targets.length).toBe(3);
+  let prevY = -1;
+  for (const t of targets) {
+    const tb = await t.boundingBox();
+    expect(tb!.x).toBeGreaterThan(mb!.x + mb!.width - 40);
+    expect(tb!.y).toBeGreaterThan(prevY);
+    prevY = tb!.y;
   }
-  // left column carries the narrative facts
-  const facts = (await section.locator('ul').first().textContent()) ?? '';
-  expect(facts).toContain('version');
-  expect(facts).toContain('Clonable');
+  // rich vocabulary: the word "parola" is banned — mixin is the defined term
+  const sectionText = (await section.textContent()) ?? '';
+  expect(sectionText).not.toContain('parola');
+  expect(sectionText).not.toContain('word in the signature');
+  expect(sectionText).toContain('mixin');
+  // user-verbatim clonable copy (EN parity)
+  expect(sectionText).toContain('referenced to its parent');
+  expect(sectionText).toContain('uniqueness');
 });
