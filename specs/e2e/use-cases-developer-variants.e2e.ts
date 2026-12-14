@@ -464,9 +464,10 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
           const m = src.match(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/);
           if (!m) return false;
           const lum = 0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3];
-          return lum > 55 && lum < 135; // v4 user: dark shapes but visible on the dark page
+          return lum < 55; // v5 user: same dark fill as the cards below (slate-900/30) — borders carry visibility
         });
       })(),
+      flowText: (sec.querySelector('[data-events-flow]')?.textContent ?? '').slice(0, 4000),
       flowUniform: (() => {
         const boxes = [...sec.querySelectorAll('[data-flow-node], [data-flow-target]')];
         const bgs = new Set(boxes.map((el) => el.getAttribute('data-flow-bg') ?? ''));
@@ -522,6 +523,12 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.secText).toMatch(/malformati|malformed/);
   expect(r.flowBorder).toBeGreaterThanOrEqual(3);
   expect(r.flowArrows).toBeGreaterThanOrEqual(3);
+  // v5: choreography narrative lives LEFT, never as a caption inside the proof flow
+  expect(r.flowText).not.toMatch(/coreografia|choreography/i);
+  expect(r.leftText).toMatch(/coreografia|choreography/i);
+  // v5: full sentences in the flow, not compressed fragments
+  expect(r.flowText).toMatch(/scadono da soli|expire on their own/);
+  expect(r.flowText).toMatch(/mai codice consumer|never consumer code/);
   expect(r.wireText).toContain('events.be.organization.');
   expect(r.fanoutCount).toBeGreaterThanOrEqual(2);
   expect(r.envGone).toBe(true);
