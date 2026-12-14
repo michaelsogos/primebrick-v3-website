@@ -169,6 +169,74 @@ test('investors library is the single intentional exclusion while keeping the fo
   await expect(page.locator('footer'), 'footer itself remains').toHaveCount(1);
 });
 
+test('docs CTA is a literal greyscale gradient with book-open icon, contact ghost gains mail icon', async ({ page }) => {
+  const cta = await expectGlobalShell(page, '/en/');
+
+  // end-user visual hierarchy: github colored gradient → docs silver gradient → contact ghost
+  const docs = cta.locator('[data-final-cta-docs]');
+  const contact = cta.locator('[data-final-cta-contact]');
+
+  // icons are visible, exactly one per action, and carry the lucide signatures
+  const docsSvgs = docs.locator('svg');
+  await expect(docsSvgs, 'docs CTA carries its book-open icon').toHaveCount(1);
+  await expect(docsSvgs.first()).toBeVisible();
+  const docsPaths = await docsSvgs.first().locator('path').all();
+  const docsD = await Promise.all(docsPaths.map((p) => p.getAttribute('d')));
+  expect(docsD, 'docs icon is the same lucide book-open used on docs.primebrick.dev').toContain(
+    'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z',
+  );
+
+  const contactSvgs = contact.locator('svg');
+  await expect(contactSvgs, 'contact CTA carries its mail icon').toHaveCount(1);
+  await expect(contactSvgs.first()).toBeVisible();
+  const contactHtml = await contactSvgs.first().evaluate((el) => el.innerHTML);
+  expect(contactHtml, 'contact icon is the lucide mail already used in the footer').toContain('m22 7-8.97');
+
+  // the docs gradient is literal greyscale: every stop is pure grey in whichever
+  // color space the browser serializes — Tailwind v4 emits the neutral palette as
+  // oklch with zero chroma; slate (blue-grey) would carry chroma and fail here
+  const greyLightness = (css: string): number => {
+    const oklch = css.match(/oklch\(\s*([\d.]+)\s+([\d.]+)\s+[\d.]+\s*\)/);
+    if (oklch) {
+      expect(Number(oklch[2]), `oklch chroma in "${css}" must be zero — pure grey, never slate`).toBe(0);
+      return Number(oklch[1]);
+    }
+    const rgb = css.match(/rgb\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)\s*\)/);
+    if (rgb) {
+      expect(rgb[2], `rgb channels in "${css}" must satisfy r=g=b`).toBe(rgb[1]);
+      expect(rgb[3], `rgb channels in "${css}" must satisfy r=g=b`).toBe(rgb[1]);
+      return Number(rgb[1]) / 255;
+    }
+    throw new Error(`unrecognized color serialization: ${css}`);
+  };
+
+  const docsBg = await docs.evaluate((el) => getComputedStyle(el).backgroundImage);
+  expect(docsBg, 'docs CTA is a gradient, not the old flat ghost fill').toContain('linear-gradient');
+  const stopColors = docsBg.match(/oklch\([^)]*\)|rgb\([^)]*\)/g) ?? [];
+  expect(stopColors.length, 'gradient has at least two color stops').toBeGreaterThanOrEqual(2);
+  const lightnesses = stopColors.map((stop) => greyLightness(stop));
+  expect(Math.max(...lightnesses), 'silver metallic gradient — the light end stays light').toBeGreaterThan(0.6);
+
+  // dark grey text on the silver gradient; contact stays the bordered ghost — no gradient
+  const textLightness = greyLightness(await docs.evaluate((el) => getComputedStyle(el).color));
+  expect(textLightness, 'docs text is dark grey on the silver gradient').toBeLessThan(0.4);
+  expect(await contact.evaluate((el) => getComputedStyle(el).backgroundImage), 'contact must not become a gradient').toBe('none');
+  expect(Number((await contact.evaluate((el) => getComputedStyle(el).borderTopWidth)).replace('px', ''))).toBeGreaterThan(0);
+
+  // github keeps its colored gradient on the inner control — the only colored action in the row
+  const ghBg = await cta
+    .locator('[data-final-cta-github] a, [data-final-cta-github] button')
+    .first()
+    .evaluate((el) => getComputedStyle(el).backgroundImage);
+  expect(ghBg, 'github remains the colored primary gradient').toContain('linear-gradient');
+
+  // row order is the ratified hierarchy: github → docs → contact
+  const order = await cta.locator('[data-final-cta-github], [data-final-cta-docs], [data-final-cta-contact]').evaluateAll((els) =>
+    els.map((el) => Object.keys(el.dataset).find((k) => k.startsWith('finalCta'))),
+  );
+  expect(order).toEqual(['finalCtaGithub', 'finalCtaDocs', 'finalCtaContact']);
+});
+
 test('final CTA creates no horizontal overflow and no browser console errors on the production home', async ({ page }) => {
   const errors: string[] = [];
   page.on('console', (msg) => {
