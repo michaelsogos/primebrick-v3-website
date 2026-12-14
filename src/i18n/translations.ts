@@ -1027,7 +1027,7 @@ export const translations = {
       ],
     },
     aiNative: {
-      badge: 'AI-native, durchgängig',
+      badge: 'KI-native, durchgängig',
       title: 'KI ist kein Feature. Sie ist das Betriebsmodell.',
       text: 'In PrimeBrick arbeitet die KI auf beiden Seiten der Scheibe: Deine Nutzer fragen live Geschäftsdaten in natürlicher Sprache ab, deine Builder shippen über Agenten, die derselben Architektur folgen — und alles bleibt governiert, auditiert, berechtigt.',
       cards: [
@@ -1038,7 +1038,7 @@ export const translations = {
     },
     gdpr: {
       badge: 'GDPR — Privacy-positives Engineering',
-      title: 'Löschbereit. Audit-sicher. By construction.',
+      title: 'Löschbereit. Audit-sicher. Per Konstruktion.',
       text: 'Die meisten Plattformen behandeln Datenschutz als Policy-Dokumente. PrimeBrick baut ihn in die Datenarchitektur — das Schwierige ist nicht das Löschen, sondern accountable und compliant zu bleiben, während man es tut. Jede Karte zitiert die Rechtsgrundlage, auf der sie steht.',
       cards: [
         { title: 'Eingefrorene Zurechnung', cite: 'Art. 17(3) GDPR · art. 2220 c.c.', text: 'Jeder Geschäftsdatensatz trägt den Namen seines Autors, eingefroren zum Schreibzeitpunkt. Der Audit-Trail hängt nie vom Überleben eines Profils ab — Zurechnung ist Teil des Datensatzes, kein Lookup.' },
@@ -1142,7 +1142,7 @@ export const translations = {
         { title: 'Integriert & Privat', text: 'AI Chat lebt in Ihrem Backoffice. Prompts, Antworten und Konversationen verlassen nie Ihre Infrastruktur. Das LLM läuft als lokaler Container — standardmäßig keine Cloud-Aufrufe.' },
         { title: 'Qwen3™ — Apache 2.0', text: 'Standardmodell: Qwen3™-4B-Instruct-2507, lizenziert unter Apache 2.0. Läuft auf CPU mit ~2,5 GB RAM. Keine GPU erforderlich, keine kommerziellen Lizenzen, kein Vendor-Lock-in.' },
         { title: 'OpenAI®-compatible', text: 'Die Runtime stellt eine OpenAI®-compatible API bereit. Wechseln Sie zu OpenAI®, Anthropic™, Zhipu™ GLM™, DeepSeek™, Groq™ oder jedem compatible Provider, indem Sie einen Config-Schlüssel ändern. Ihr Code bleibt derselbe.' },
-        { title: 'Compliance-bereit', text: 'All-Apache-2.0-Stack (mistral.rs™, Qwen3™, Vercel AI SDK™, pgvector™). Air-gapped-Deployment unterstützt. GDPR-aligned: keine Datenübertragung an LLM-Provider von Drittanbietern. Geeignet für regulierte Branchen.' },
+        { title: 'Compliance-bereit', text: 'All-Apache-2.0-Stack (mistral.rs™, Qwen3™, Vercel KI SDK™, pgvector™). Air-gapped-Deployment unterstützt. GDPR-aligned: keine Datenübertragung an LLM-Provider von Drittanbietern. Geeignet für regulierte Branchen.' },
       ],
       privacyNote: 'Keine Daten verlassen Ihre Infrastruktur. Die Standardkonfiguration läuft zu 100% On-Premise. Cloud-LLM ist optional und Opt-in — Sie konfigurieren sie explizit, wenn Sie sie wollen.',
       privacyBadge: 'Keine Daten verlassen Ihre Infrastruktur',
@@ -1197,9 +1197,9 @@ export const translations = {
       text: 'Vom Browser zur Datenbank — klare Ports, Protokolle und Datenfluss. Dockerisiert für lokale Entwicklung, Terraform®-bereit für Produktion.',
     },
     knowledgePipeline: {
-      badge: 'AI Knowledge-Pipeline',
+      badge: 'KI Knowledge-Pipeline',
       title: 'Von MDX-Docs zu RAG — end to end.',
-      text: 'Docs werden als MDX in jedem Repo geschrieben, von CI synchronisiert, lokal mit Transformers.js™ eingebettet und in pgvector™ gespeichert. Der AI-Microservice ruft Kontext ab und sendet Prompts an einen separaten LLM-Container — standardmäßig keine Cloud-Aufrufe.',
+      text: 'Docs werden als MDX in jedem Repo geschrieben, von CI synchronisiert, lokal mit Transformers.js™ eingebettet und in pgvector™ gespeichert. Der KI-Microservice ruft Kontext ab und sendet Prompts an einen separaten LLM-Container — standardmäßig keine Cloud-Aufrufe.',
     },
     architecture: {
       badge: 'Architektur',
@@ -1337,11 +1337,11 @@ export const translations = {
       },
       answer: {
         title: 'Die Antwort — eine Plattform, auf der Wissen wächst',
-        body: 'PrimeBrick ist eine Open-Source-Plattform (MIT), auf der Geschäftsfähigkeiten als Bricks gebaut werden: atomare, wiederverwendbare, versionierbare Software-Assets. Auth, RBAC, Audit und AI sind eingebaut — und kein Lock-in: Alles ist Code, den Sie besitzen.',
+        body: 'PrimeBrick ist eine Open-Source-Plattform (MIT), auf der Geschäftsfähigkeiten als Bricks gebaut werden: atomare, wiederverwendbare, versionierbare Software-Assets. Auth, RBAC, Audit und KI sind eingebaut — und kein Lock-in: Alles ist Code, den Sie besitzen.',
         items: [
           { title: 'Der Brick', body: 'Die atomare Einheit wiederverwendbarer Geschäftsfähigkeit — verpacktes Wissen, nicht verpackter Boilerplate.' },
           { title: 'Open Source, MIT', body: 'Kein Lock-in, keine Lizenzgebühren. Die Plattform ist ein Commons; der Wert liegt in dem, was darauf gebaut wird.' },
-          { title: 'Alles eingebaut', body: 'Auth, RBAC, Audit, AI-Unterstützung — die Infrastruktur, die jede Business-App neu baut, einmal gelöst.' },
+          { title: 'Alles eingebaut', body: 'Auth, RBAC, Audit, KI-Unterstützung — die Infrastruktur, die jede Business-App neu baut, einmal gelöst.' },
         ],
       },
       economy: {
@@ -1356,9 +1356,9 @@ export const translations = {
       },
       whyNow: {
         title: 'Warum jetzt',
-        body: 'AI und Cloud commoditisieren die Produktion von Code. Wenn jeder Software produzieren kann, verschiebt sich der dauerhafte Vorteil zu dem, der wiederverwendbares Geschäftswissen besitzt. Die fehlende Schicht zwischen Low-Level-Frameworks und echten Geschäftsanwendungen ist genau dort, wo PrimeBrick sitzt.',
+        body: 'KI und Cloud commoditisieren die Produktion von Code. Wenn jeder Software produzieren kann, verschiebt sich der dauerhafte Vorteil zu dem, der wiederverwendbares Geschäftswissen besitzt. Die fehlende Schicht zwischen Low-Level-Frameworks und echten Geschäftsanwendungen ist genau dort, wo PrimeBrick sitzt.',
         items: [
-          'AI schreibt Code — aber nicht das Wissen, was man bauen soll. Dieses Wissen ist das Asset.',
+          'KI schreibt Code — aber nicht das Wissen, was man bauen soll. Dieses Wissen ist das Asset.',
           'Unternehmen schreiben ihre Legacy-Systeme jetzt neu; wer dieses Wissen erfasst, gewinnt das nächste Jahrzehnt.',
           'Open-Source-Distribution erlaubt einem kleinen Team, eine Plattformschicht zu besetzen, die einst Hunderte erforderte.',
         ],
@@ -1484,7 +1484,7 @@ export const translations = {
         shell:    { title: 'Die Shell',               desc: 'Anatomie der App-Shell: Org- & Modul-Umschalter, dynamische Sidebar-Nav aus /meta, Command-Palette, IANA-Zeitzone, Theme-Umschalter, Health-Badge.', megaDesc: 'Die Shell, die jeden Brick umhüllt.' },
         entities: { title: 'Entitätslisten-Tabelle',  desc: 'Das Aushängeschild: Suche, erweiterte Filter, IANA-Datetime-Umschalter, Spaltenwähler, fixierte Spalten, Auswahl, Massenaktionen, Exporte, CRUD, Vorschau.', megaDesc: 'Suchen, filtern, bearbeiten, exportieren.' },
         exports:  { title: 'Exporte',                 desc: 'XLSX-, CSV-, HTML-, PDF- und E-Mail-optimierte Exporte mit Live-Vorschau-Dock und Scope-Auswahl.', megaDesc: 'XLSX, CSV, PDF, E-Mail.' },
-        aiChat:   { title: 'E2E-verschlüsselte AI Chat — Private by Design', desc: 'Im Backoffice integrierter AI-Assistent mit SSE-Streaming, RAG-Zitaten und clientseitigen Tool-Aufrufen. LLM läuft lokal — keine Daten verlassen Ihre Infra.', megaDesc: 'Private AI, lokales LLM.' },
+        aiChat:   { title: 'E2E-verschlüsselte AI Chat — Private by Design', desc: 'Im Backoffice integrierter KI-Assistent mit SSE-Streaming, RAG-Zitaten und clientseitigen Tool-Aufrufen. LLM läuft lokal — keine Daten verlassen Ihre Infra.', megaDesc: 'Private KI, lokales LLM.' },
         security: { title: 'Sicherheit & Step-Up',    desc: 'Passkey/WebAuthn-Registrierung & Login mit biometrischen Zeremonien, plus MFA-Step-Up-Modal für kritische Aktionen.', megaDesc: 'Passkeys, MFA, Step-Up.' },
         versions: { title: 'Versionsverlauf & Fehler', desc: 'Audit-Zeitleiste mit Aktions-Icons und Feld-level-Diffs, plus zentralisiertes Fehler-Panel mit nach Auswirkung farbigen Event-Karten.', megaDesc: 'Audit-Trail + Fehler-Panel.' },
         modules:  { title: 'Modulare Bricks',         desc: 'Modulliste mit Health-Status, dynamischen Einstellungen aus config_entries und selbst-registrierenden Microservices, entdeckt via /meta.', megaDesc: 'Selbst-registrierende Module.' },
@@ -2064,25 +2064,25 @@ export const translations = {
       title: 'Multi-cloud, a sério.',
       text: 'A sua infrastrutura, as suas regras. Sem vendor lock-in: Primebrick corre igual do laptop ao datacenter empresarial, do cluster K8s à nuvem pública mais próxima dos utilizadores.',
       labels: [
-        { title: 'Self-hosted', text: 'Executa na tua própria infraestrutura' },
+        { title: 'Self-hosted', text: 'Executa na sua própria infraestrutura' },
         { title: 'Cloud-hosted', text: 'Deploy em qualquer nuvem pública' },
         { title: 'On-Premise', text: 'Deploy no datacenter empresarial' },
       ],
     },
     frontend: {
       badge: 'Design-Free',
-      title: 'O teu frontend. Os teus componentes. As nossas convenções.',
+      title: 'O seu frontend. Os seus componentes. As nossas convenções.',
       text: 'Primebrick é opinionated sobre arquitetura mas design-free sobre UI. Usa qualquer biblioteca de componentes — vanilla, Svelte™, ou a nossa própria Primebrick UI Library. A arquitetura de micro-frontend permite-te construir qualquer página com qualquer componente, enquanto o framework aplica as melhores práticas.',
       cards: [
         { title: 'Tudo é uma entidade', text: 'Definições, configurações, metadados — tudo entidades. Os mesmos padrões CRUD, RBAC e validação aplicam-se em todo o lado.' },
         { title: 'Opinionated mas design-free', text: 'Melhores práticas aplicadas pelo framework. Mas tu escolhes a UI: HTML vanilla, Svelte™, ou a nossa Primebrick UI Library.' },
-        { title: 'Primebrick UI Library', text: 'A nossa própria biblioteca de componentes com melhores práticas integradas. Usa-a diretamente ou como referência para os teus componentes.' },
+        { title: 'Primebrick UI Library', text: 'A nossa própria biblioteca de componentes com melhores práticas integradas. Usa-a diretamente ou como referência para os seus componentes.' },
         { title: 'Arquitetura de micro-frontend', text: 'Como microserviços, mas para o frontend. Cada página é independente, deployable, e pode usar stacks de componentes diferentes.' },
       ],
     },
     postgres: {
       badge: 'DB + Vector Server',
-      title: 'PostgreSQL®: a tua base de dados E o teu servidor vectorial.',
+      title: 'PostgreSQL®: a sua base de dados E o seu servidor vectorial.',
       text: 'Primebrick usa PostgreSQL® não apenas como base de dados, mas como servidor vectorial para IA generativa. Sem base de dados vectorial separada para gerir. Em breve mais suporte de bases de dados.',
       codeTitle: 'Pesquisa de similaridade vectorial',
       codeLines: [
@@ -2122,22 +2122,22 @@ export const translations = {
     },
     ai: {
       badge: 'AI Chat — Privado por design',
-      title: 'Um assistente de IA que conhece o teu domínio. E nunca sai da tua infraestrutura.',
-      text: 'O Primebrick AI Chat está integrado no backoffice, não sobreposto. O LLM corre como um contentor local, a base de conhecimento vive no teu PostgreSQL®, as conversas ficam na tua base de dados. Zero chamadas para LLM na nuvem por defeito — a privacidade é o padrão, não uma opção.',
+      title: 'Um assistente de IA que conhece o seu domínio. E nunca sai da sua infraestrutura.',
+      text: 'O Primebrick AI Chat está integrado no backoffice, não sobreposto. O LLM corre como um contentor local, a base de conhecimento vive no seu PostgreSQL®, as conversas ficam na sua base de dados. Zero chamadas para LLM na nuvem por defeito — a privacidade é o padrão, não uma opção.',
       cards: [
-        { title: 'Integrado e Privado', text: 'O AI Chat vive dentro do teu backoffice. Os prompts, as respostas e as conversas nunca saem da tua infraestrutura. O LLM corre como contentor local — zero chamadas à nuvem por defeito.' },
+        { title: 'Integrado e Privado', text: 'O AI Chat vive dentro do seu backoffice. Os prompts, as respostas e as conversas nunca saem da sua infraestrutura. O LLM corre como contentor local — zero chamadas à nuvem por defeito.' },
         { title: 'Qwen3™ — Apache 2.0', text: 'Modelo padrão: Qwen3™-4B-Instruct-2507, licenciado sob Apache 2.0. Corre em CPU com ~2,5GB RAM. Sem GPU necessário, sem licenças comerciais, sem vendor lock-in.' },
-        { title: 'OpenAI®-compatible', text: 'O runtime expõe uma API OpenAI®-compatible. Muda para OpenAI®, Anthropic™, Zhipu™ GLM™, DeepSeek™, Groq™ ou qualquer provider compatible alterando uma chave de config. O teu código não muda.' },
+        { title: 'OpenAI®-compatible', text: 'O runtime expõe uma API OpenAI®-compatible. Muda para OpenAI®, Anthropic™, Zhipu™ GLM™, DeepSeek™, Groq™ ou qualquer provider compatible alterando uma chave de config. O seu código não muda.' },
         { title: 'Pronto para compliance', text: 'Stack todo Apache-2.0 (mistral.rs™, Qwen3™, Vercel AI SDK™, pgvector™). Deployment air-gapped suportado. GDPR-aligned: sem transferência de dados para providers LLM de terceiros. Adequado para setores regulados.' },
       ],
-      privacyNote: 'Nenhum dado sai da tua infraestrutura. A configuração padrão corre 100% on-premise. O LLM na nuvem é opcional e opt-in — configuras-o explicitamente apenas se o quiseres.',
-      privacyBadge: 'Nenhum dado sai da tua infraestrutura',
+      privacyNote: 'Nenhum dado sai da sua infraestrutura. A configuração padrão corre 100% on-premise. O LLM na nuvem é opcional e opt-in — configuras-o explicitamente apenas se o quiseres.',
+      privacyBadge: 'Nenhum dado sai da sua infraestrutura',
       modelNote: 'Powered by Qwen3™-4B-Instruct-2507 · Apache 2.0 · mistral.rs™ · OpenAI®-compatible',
     },
     agentic: {
       badge: 'Desenvolvimento Agentic',
       title: 'Duas formas de construir. Ambas first-class.',
-      text: 'Primebrick suporta todo o espetro de fluxos de desenvolvimento. Usa o teu IDE preferido para codificação profunda e hands-on. Ou deixa que os agentes IA construam funcionalidades diretamente da app web — sem ambiente local.',
+      text: 'Primebrick suporta todo o espetro de fluxos de desenvolvimento. Usa o seu IDE preferido para codificação profunda e hands-on. Ou deixa que os agentes IA construam funcionalidades diretamente da app web — sem ambiente local.',
       cards: [
         { title: 'Modo IDE', subtitle: 'VS Code, Cursor, Windsurf', text: 'Clona, executa localmente, depura com breakpoints, controlo total. A experiência de desenvolvedor tradicional com todas as convenções do framework aplicadas pelo tooling.' },
         { title: 'Modo Agentic', subtitle: 'Agentes IA no navegador', text: 'Descreve o que queres, aprova o plano, e os agentes IA constroem-no diretamente na app web. Sem setup local, sem config de ambiente. Da ideia à funcionalidade deployada sem sair do navegador.' },
@@ -2202,7 +2202,7 @@ export const translations = {
     accessibility: {
       badge: 'Acessibilidade',
       title: 'WCAG, VPAT & ARIA. Testado, não prometido.',
-      text: 'Primebrick é construído acessibilidade-primeiro. A auditoria automatizada WCAG 2.x + ARIA é executada em cada rota via axe-core. Um relatório de conformidade VPAT 2.5 INT descarregável cobre WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508, e EN 301 549 — para que a tua equipa de conformidade tenha evidência real, não afirmações de marketing.',
+      text: 'Primebrick é construído acessibilidade-primeiro. A auditoria automatizada WCAG 2.x + ARIA é executada em cada rota via axe-core. Um relatório de conformidade VPAT 2.5 INT descarregável cobre WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508, e EN 301 549 — para que a sua equipa de conformidade tenha evidência real, não afirmações de marketing.',
       cards: [
         { title: 'WCAG 2.2 A/AA/AAA', text: 'Scans axe-core automatizados em cada rota, cada build. Critérios de sucesso nível A, AA e AAA testados continuamente.' },
         { title: 'Relatório VPAT 2.5 INT', text: 'Voluntary Product Accessibility Template descarregável que cobre WCAG, Section 508, e EN 301 549. Gerado a partir de dados de scan reais.' },
@@ -2241,7 +2241,7 @@ export const translations = {
         { title: 'ISO 27001 Anexo A', text: '17 controlos mapeados ao Anexo A (A.5, A.6, A.8) com evidência: RBAC, audit trail, encriptação, controlo de acesso.' },
         { title: 'NIS2 Artigo 21(2)', text: 'As 10 medidas de segurança obrigatórias cobertas: gestão de incidentes, continuidade de negócio, segurança da cadeia de fornecimento.' },
         { title: 'OWASP Top 10', text: 'Injection, falhas de autenticação, falhas criptográficas, misconfiguration — mapeados a padrões de código reais com evidência.' },
-        { title: 'Relatório PDF descarregável', text: 'Relatório de conformidade completo gerado como PDF em cada build. Entrega-o aos teus auditores ou equipa de compliance.' },
+        { title: 'Relatório PDF descarregável', text: 'Relatório de conformidade completo gerado como PDF em cada build. Entrega-o aos seus auditores ou equipa de compliance.' },
       ],
       cta: { label: 'Ver relatório de conformidade', href: 'https://docs.primebrick.dev/getting-started/compliance-assessment' },
     },
@@ -2275,7 +2275,7 @@ export const translations = {
     },
     finalCta: {
       title: 'Já viste um backoffice assim? Não, a sério: existe?',
-      text: 'Clona o repo, segue o quick-start, e estás em produção com uma arquitetura pela qual os teus futuros desenvolvedores te agradecerão.',
+      text: 'Clona o repo, segue o quick-start, e estás em produção com uma arquitetura pela qual os seus futuros desenvolvedores te agradecerão.',
       ctaGithub: 'Começar no GitHub®',
       ctaDocs: 'Ler a documentação',
       ctaContact: 'Contacta-nos',

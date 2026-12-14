@@ -51,3 +51,32 @@ describe('i18n parity — keyset alignment across all six locales', () => {
     }
   });
 });
+
+describe('locale consistency — register and native terminology (user mandate 2026-12-15)', () => {
+  function leaves(obj: Record<string, unknown>, out: string[] = []): string[] {
+    for (const v of Object.values(obj)) {
+      if (typeof v === 'string') out.push(v);
+      else if (v && typeof v === 'object') leaves(v as Record<string, unknown>, out);
+    }
+    return out;
+  }
+
+  test('pt is uniformly Brazilian register — zero European teu/tua forms anywhere', () => {
+    const bad = leaves(translations.pt as Record<string, unknown>).filter((s) => new RegExp('\\b(teu|tua|teus|tuas)\\b', 'i').test(s));
+    expect(bad, `PT-PT forms survive: ${bad.slice(0, 3).join(' | ')}`).toEqual([]);
+  });
+
+  test('de uses native KI for generic AI references — only OpenAI and the AI Chat feature name survive', () => {
+    // Germany is the opposite of Italy: KI is the everyday native norm (press,
+    // government, EU "KI-Verordnung"); bare AI is an anglicism. "AI Chat" is the
+    // cross-locale feature NAME and OpenAI the company — both legitimate.
+    const bad = leaves(translations.de as Record<string, unknown>).filter((s) => new RegExp('(?<!Open)\\bAI\\b(?! Chat)').test(s));
+    expect(bad, `bare AI anglicisms survive in de: ${bad.slice(0, 3).join(' | ')}`).toEqual([]);
+  });
+
+  test('de gdpr title is fully German — no english "By construction" fragment', () => {
+    const title = (translations.de as { gdpr: { title: string } }).gdpr.title;
+    expect(title).not.toContain('By construction');
+    expect(title).toContain('Per Konstruktion');
+  });
+});
