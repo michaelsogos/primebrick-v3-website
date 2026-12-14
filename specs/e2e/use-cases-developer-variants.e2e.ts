@@ -596,7 +596,7 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   const factsText = await page.evaluate(() =>
     Array.from(document.querySelectorAll('[data-events-proof] li')).map((li) => li.textContent ?? '').join(' | '));
   expect(factsText).toContain('Everything is an event');
-  expect(factsText).toContain('writing a record of an entity, not adding it in code and deploying a service');
+  expect(factsText).toContain('writing a record of an entity in a table, not adding it in code and deploying a service');
   // the dev writes NOTHING — the window shows the verbatim resolution logic whose own
   // the dev-truth window: ONE boot line wires emission for the whole service
   expect(r.leftText).toMatch(/unico codice eventi|only events code/i);
