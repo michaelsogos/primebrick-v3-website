@@ -1,6 +1,6 @@
 {
   "url": "/en/use-cases/solution-architect/",
-  "captured": "pre-extraction baseline",
+  "captured": "approved rendering baseline after global final CTA migration",
   "fragments": [
     "PrimeBrick — Use Cases: Solution Architect",
     "We're raising our seed round — investors, talk to us",
@@ -169,7 +169,8 @@
     "Conventions, not meetings.",
     "Ready to design architecture that survives?",
     "Read the architecture docs or get in touch — we'll walk you through the layers.",
-    "Read the docs",
+    "Start on GitHub®",
+    "Read the architecture",
     "Get in touch",
     "Virtual Tour",
     "All Demos",
@@ -196,6 +197,6 @@
     "&copy; 2026 Primebrick. MIT License.",
     "v3.16.0"
   ],
-  "capturedAt": "2026-12-09T22:44:35.741Z",
-  "note": "re-captured 2026-12-09 after user-directed nav reorder (R3-T6): Use Cases before Virtual Tour — diff-inspected, zero fragments added/removed, pure permutation"
+  "capturedAt": "2026-12-14T00:45:20.884Z",
+  "note": "re-captured 2026-12-14 after the user-approved global final CTA migration: contextual title/body preserved; legacy per-page CTA chrome intentionally replaced by GitHub/Docs/Contact"
 }

@@ -1,6 +1,6 @@
 {
   "url": "/en/use-cases/cto/",
-  "captured": "pre-extraction baseline",
+  "captured": "approved rendering baseline after global final CTA migration",
   "fragments": [
     "PrimeBrick — Use Cases: CTO",
     "We're raising our seed round — investors, talk to us",
@@ -175,8 +175,9 @@
     "Architecture that survives.",
     "Ready to de-risk your roadmap?",
     "Let's talk about how Primebrick fits your timeline, your budget, and your audit calendar.",
+    "Start on GitHub®",
+    "Read the architecture",
     "Get in touch",
-    "Read the docs",
     "Virtual Tour",
     "All Demos",
     "The Shell",
@@ -202,6 +203,6 @@
     "&copy; 2026 Primebrick. MIT License.",
     "v3.16.0"
   ],
-  "capturedAt": "2026-12-09T22:44:35.229Z",
-  "note": "re-captured 2026-12-09 after user-directed nav reorder (R3-T6): Use Cases before Virtual Tour — diff-inspected, zero fragments added/removed, pure permutation"
+  "capturedAt": "2026-12-14T00:45:20.126Z",
+  "note": "re-captured 2026-12-14 after the user-approved global final CTA migration: contextual title/body preserved; legacy per-page CTA chrome intentionally replaced by GitHub/Docs/Contact"
 }

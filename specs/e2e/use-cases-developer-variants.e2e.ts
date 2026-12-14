@@ -468,6 +468,23 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
         });
       })(),
       flowText: (sec.querySelector('[data-events-flow]')?.textContent ?? '').slice(0, 4000),
+      shapeIcons: [...sec.querySelectorAll('[data-flow-node], [data-flow-wire], [data-flow-target]')].filter((el) => el.querySelector('svg')).length,
+      wireZap: (() => {
+        const svg = sec.querySelector('[data-flow-wire] svg');
+        return svg ? /amber|#f59e0b|245,? ?158/i.test(svg.getAttribute('stroke') ?? svg.innerHTML) || (svg.getAttribute('stroke') ?? '').includes('#f') : false;
+      })(),
+      arrowMaxDrift: (() => {
+        let max = 0;
+        for (const t of sec.querySelectorAll('[data-flow-target]')) {
+          const col = t.parentElement;
+          const arrow = col?.querySelector('[data-flow-arrow]');
+          if (!arrow) continue;
+          const ar = arrow.getBoundingClientRect();
+          const tr = t.getBoundingClientRect();
+          max = Math.max(max, Math.abs((ar.left + ar.width / 2) - (tr.left + tr.width / 2)));
+        }
+        return max;
+      })(),
       flowFillAlpha: (() => {
         const el = sec.querySelector('[data-flow-wire]');
         if (!el) return false;
@@ -516,7 +533,15 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   // the effect is a FLOW not JSON artifacts: action → wire → Job Handler → fan-out to services
   expect(r.flowNodes).toBeGreaterThanOrEqual(4);
   expect(r.secText).not.toMatch(/job handler/i);
-  expect(r.secText).toMatch(/passacarte|pass-through/i);
+  expect(r.secText).toMatch(/event dispatcher/i);
+  expect(r.secText).not.toMatch(/passacarte/i);
+  expect(r.flowText).toContain('0191f8c2-*****');
+  expect(r.flowText).toContain('Entity events with diff evidences');
+  // v7: every flow shape carries an icon; the wire's is the amber zap
+  expect(r.shapeIcons).toBe(5);
+  expect(r.wireZap).toBe(true);
+  // v7: fan-out arrows are centered on their targets — geometry is test-pinned
+  expect(r.arrowMaxDrift).toBeLessThanOrEqual(3);
   expect(r.secText).toMatch(/coreografia|choreography|decoupl/i);
   // light solid boxes on the dark page — no dashed lanes, no dark fills
   expect(r.flowLight).toBe(true);

@@ -1,6 +1,6 @@
 {
   "url": "/en/use-cases/soc-team/",
-  "captured": "pre-extraction baseline",
+  "captured": "approved rendering baseline after global final CTA migration",
   "fragments": [
     "PrimeBrick — Use Cases: SOC Team",
     "We're raising our seed round — investors, talk to us",
@@ -171,8 +171,9 @@
     "Turn ideas into infrastructure.",
     "Want the evidence package?",
     "See the audit, compliance and observability docs in detail. Or book a session — we'll run the scanner on a sample app live.",
+    "Start on GitHub®",
+    "Read the architecture",
     "Get in touch",
-    "Read the docs",
     "Virtual Tour",
     "All Demos",
     "The Shell",
@@ -197,5 +198,7 @@
     "MIT License",
     "&copy; 2026 Primebrick. MIT License.",
     "v3.16.0"
-  ]
+  ],
+  "capturedAt": "2026-12-14T00:45:23.463Z",
+  "note": "re-captured 2026-12-14 after the user-approved global final CTA migration: contextual title/body preserved; legacy per-page CTA chrome intentionally replaced by GitHub/Docs/Contact"
 }
