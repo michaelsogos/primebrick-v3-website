@@ -1,5 +1,8 @@
 /**
- * R4 wave-1-fix iter-8 — END-USER visual contract for the home-d storytelling.
+ * END-USER visual contract for the production home storytelling.
+ * (born as the home-d preview contract — retargeted to production at the
+ * variant-E promotion, user mandate 2026-12-15; the preview scaffolding is gone.)
+ *
  * Requires dev server on :4321.
  *
  * iter-8 pivot (user mandate 2026-12-11: "annulla solo la parte con gli screen,
@@ -17,7 +20,7 @@ import { test, expect } from '@playwright/test';
 const BASE = process.env.BASE_URL ?? 'http://localhost:4321';
 
 test.beforeEach(async ({ page }) => {
-  await page.goto(`${BASE}/en/preview/home-d/`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/en/`, { waitUntil: 'networkidle' });
 });
 
 const THEME_ORDER = ['shell', 'table', 'ai', 'versions', 'exports'];

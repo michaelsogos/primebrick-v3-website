@@ -16,6 +16,51 @@ export type LangCode = (typeof LANGUAGES)[number]['code'];
 
 export const translations = {
   en: {
+    thesis: { line1: 'The back office is already built.', line2: 'You build only your business.' },
+    story: {
+      tourLink: 'See it live in the tour',
+      frames: [
+        { kicker: 'Modularity', title: 'The shell assembles itself around your bricks', text: 'Navigation derives from module metadata — add a brick and the shell grows with it. No menu wiring, ever.' },
+        { kicker: 'Daily workflow', title: 'Your data, workable from day one', text: 'Search, filter, sort, bulk actions, view modes — the daily tools, finished before you start.' },
+        { kicker: 'Governed AI', title: 'AI inside the product, not beside it', text: 'The agent works through governed APIs — every plan reviewed before execution, every action audited, nothing silent.' },
+        { kicker: 'Audit & evidence', title: 'Every action leaves evidence', text: 'Versioned records and a frozen audit trail — compliance you can show, not just claim.' },
+        { kicker: 'Portability', title: 'Your data leaves when you say so', text: 'Exports in open formats, permission-checked — no lock-in, ever.' },
+      ],
+    },
+    vp: {
+      badge: 'Why it compounds',
+      title: 'The details that pay off every day',
+      text: 'Architectural decisions you benefit from every day you operate — not promises you’ll get around to someday (low priority).',
+      cards: [
+        { title: 'Portable identity — UUID v7', text: 'Every record carries a time-ordered UUIDv7. Export it, move it, promote it across environments — identity never depends on one database’s internal sequence.' },
+        { title: 'Navigation is derived, never wired', text: 'Declare a reference once in metadata. Every cell drills through to the record; every record links back to its filtered lists — zero hand-wired links.' },
+        { title: 'One metadata contract', text: 'Declare a field once — it exists correctly in schema, API, forms, lists, filters and translations. Enforced by the toolchain, not by conventions.' },
+        { title: 'Closed contracts, lint-enforced', text: 'Extension points are closed contracts enforced at lint time — what violates the architecture does not compile, does not ship, does not silently rot.' },
+        { title: 'Timezones per record', text: 'Every datetime carries the timezone of its business context — a deadline in Tokyo and one in New York read correctly for whoever looks, wherever the server runs.' },
+        { title: 'Six languages, managed in-product', text: 'UI and business-data translations edited where your users already work — localization is daily operations, not a release train.' },
+      ],
+    },
+    aiNative: {
+      badge: 'AI-native, end to end',
+      title: 'AI is not a feature. It’s the operating model.',
+      text: 'In PrimeBrick, AI works on both sides of the glass: your users query live business data in plain language, your builders ship through agents that follow the same architecture — and everything stays governed, audited, permissioned.',
+      cards: [
+        { title: 'For your users', text: 'Every app ships with a governed AI chat over live business data — answers filtered by the same row-level permissions as the UI. No exports, no shadow BI, no copy-paste into external tools.' },
+        { title: 'For your builders', text: 'AI agents build features inside the platform’s own contracts — closed and lint-enforced, so generated code is correct by construction and reviews like a colleague’s work.' },
+        { title: 'For your operations', text: 'Agents act through the same governed APIs your users do — every action audited and attributed to a principal. AI you can actually answer for, in front of a customer or an auditor.' },
+      ],
+    },
+    gdpr: {
+      badge: 'GDPR — Privacy-positive engineering',
+      title: 'Erasure-ready. Audit-proof. By construction.',
+      text: 'Most platforms treat privacy as policy documents. PrimeBrick builds it into the data architecture — the hard part is not deleting data, it is staying accountable and compliant while doing it. Every card below cites the legal ground it stands on.',
+      cards: [
+        { title: 'Frozen attribution', cite: 'Art. 17(3) GDPR · art. 2220 c.c.', text: 'Every business record carries its author’s name frozen at write time. The audit trail never depends on a profile surviving — attribution is part of the record, not a lookup.' },
+        { title: 'Erasure without amnesia', cite: 'Art. 17 GDPR · Art. 5(1)(c) data minimization', text: 'Personal data is architecturally separable from operational attribution: erasing a person never degrades the audit trail, and keeping the audit trail never requires keeping the person.' },
+        { title: 'Retention that enforces itself', cite: 'Art. 5(1)(e) GDPR storage limitation', text: 'Audit history is automatically partitioned and dropped after 12 months by the database itself — shipped today, not on the roadmap. Retention is infrastructure, not a policy promise.' },
+        { title: 'Lawful by design', cite: 'CJEU C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'Operational attribution is the byproduct of a work tool, not employee surveillance — the distinction courts actually draw. PrimeBrick records authorship of business records, never activity timelines.' },
+      ],
+    },
     nav: { home: 'Home', features: 'Features', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'MIT License', contact: 'Contact', thankyou: 'Thank You', virtualTour: 'Virtual Tour', useCases: 'Use Cases', investors: 'Investors' },
     hero: {
       badge: 'MIT Licensed • Open Source • Multi-Cloud',
@@ -40,7 +85,7 @@ export const translations = {
         'solution architects who refuse to reinvent the wheel every sprint',
         'engineers who treat technical debt as a bug, not a feature',
         'founders who want a truly royalty-free solution for their business',
-        'SOC teams building serious software with serious rules, regardless of competence',
+        'SOC teams governing and observing serious software with serious rules, regardless of competence',
       ],
     },
     stats: { license: 'MIT License', deploy: '6+ Deploy targets', lockin: 'Zero vendor lock-in' },
@@ -465,6 +510,51 @@ export const translations = {
   },
 
   it: {
+    thesis: { line1: 'Il backoffice è già costruito.', line2: 'Tu costruisci solo il tuo business.' },
+    story: {
+      tourLink: 'Vedilo dal vivo nel tour',
+      frames: [
+        { kicker: 'Modularità', title: 'La shell si assembla attorno ai tuoi brick', text: 'La navigazione deriva dai metadati dei moduli — aggiungi un brick e la shell cresce con lui. Zero menu cablati, mai.' },
+        { kicker: 'Lavoro quotidiano', title: 'I tuoi dati, lavorabili dal primo giorno', text: 'Ricerca, filtri, ordinamento, azioni bulk, viste — gli strumenti di ogni giorno, finiti prima che inizi.' },
+        { kicker: 'AI governata', title: 'L’AI dentro il prodotto, non accanto', text: 'L’agente lavora tramite API governate — ogni piano revisionato prima dell’esecuzione, ogni azione auditata, niente di silenzioso.' },
+        { kicker: 'Audit ed evidenza', title: 'Ogni azione lascia evidenza', text: 'Record versionati e audit trail congelato — compliance che mostri, non solo dichiari.' },
+        { kicker: 'Portabilità', title: 'I tuoi dati escono quando lo decidi tu', text: 'Export in formati aperti, controllati dai permessi — nessun lock-in, mai.' },
+      ],
+    },
+    vp: {
+      badge: 'Perché conviene',
+      title: 'I dettagli che ripagano ogni giorno',
+      text: 'Decisioni architetturali da cui benefici ogni giorno di operatività — non promesse che un giorno (a bassa priorità) affronterai.',
+      cards: [
+        { title: 'Identità portabile — UUID v7', text: 'Ogni record porta un UUIDv7 time-ordered. Esportalo, spostalo, promuovilo tra ambienti — l’identità non dipende mai dalla sequenza interna di un database.' },
+        { title: 'Navigazione derivata, mai cablata', text: 'Dichiari un riferimento una volta nei metadati. Ogni cella apre il record; ogni record linka le sue liste filtrate — zero link cablati a mano.' },
+        { title: 'Un solo contratto di metadati', text: 'Dichiari un campo una volta — esiste correttamente in schema, API, form, liste, filtri e traduzioni. Imposto dalla toolchain, non da convenzioni.' },
+        { title: 'Contratti chiusi, lint-enforced', text: 'I punti di estensione sono contratti chiusi imposti a lint time — ciò che viola l’architettura non compila, non parte, non marcisce in silenzio.' },
+        { title: 'Fusi orari per record', text: 'Ogni datetime porta il fuso del suo contesto di business — una scadenza a Tokyo e una a New York si leggono corrette per chiunque, ovunque giri il server.' },
+        { title: 'Sei lingue, gestite nel prodotto', text: 'Traduzioni di UI e dati di business modificate dove i tuoi utenti già lavorano — la localizzazione è operatività quotidiana, non un treno di release.' },
+      ],
+    },
+    aiNative: {
+      badge: 'AI nativa, end to end',
+      title: 'L’AI non è una feature. È il modello operativo.',
+      text: 'In PrimeBrick l’AI lavora su entrambi i lati del vetro: i tuoi utenti interrogano i dati di business live in linguaggio naturale, i tuoi builder rilasciano tramite agenti che seguono la stessa architettura — e tutto resta governato, auditato, autorizzato.',
+      cards: [
+        { title: 'Per i tuoi utenti', text: 'Ogni app include una chat AI governata sui dati di business live — risposte filtrate dalle stesse permission row-level della UI. Niente export, niente shadow BI, niente copia-incolla in strumenti esterni.' },
+        { title: 'Per i tuoi builder', text: 'Gli agenti AI costruiscono feature dentro i contratti della piattaforma — chiusi e lint-enforced, così il codice generato è corretto per costruzione e si revisiona come quello di un collega.' },
+        { title: 'Per le tue operations', text: 'Gli agenti agiscono tramite le stesse API governate dei tuoi utenti — ogni azione auditata e attribuita a un principal. Un’AI di cui puoi davvero rispondere, davanti a un cliente o a un auditor.' },
+      ],
+    },
+    gdpr: {
+      badge: 'GDPR — Ingegneria privacy-positive',
+      title: 'Cancellazione vera. Audit intatto. Per costruzione.',
+      text: 'Molte piattaforme trattano la privacy come documenti di policy. PrimeBrick la costruisce nell’architettura dei dati — la parte difficile non è cancellare, è restare accountable e compliant mentre lo fai. Ogni card cita il fondamento legale su cui poggia.',
+      cards: [
+        { title: 'Attribuzione congelata', cite: 'Art. 17(3) GDPR · art. 2220 c.c.', text: 'Ogni record di business porta il nome del suo autore congelato al momento della scrittura. L’audit trail non dipende mai dalla sopravvivenza di un profilo — l’attribuzione è parte del record, non una lookup.' },
+        { title: 'Cancellazione senza amnesia', cite: 'Art. 17 GDPR · Art. 5(1)(c) minimizzazione', text: 'I dati personali sono architetturalmente separabili dall’attribuzione operativa: cancellare una persona non degrada mai l’audit trail, e conservare l’audit trail non richiede mai di conservare la persona.' },
+        { title: 'Retention che si auto-impone', cite: 'Art. 5(1)(e) GDPR limitazione della conservazione', text: 'Lo storico audit è partizionato automaticamente ed eliminato dopo 12 mesi dal database stesso — già in produzione, non in roadmap. La retention è infrastruttura, non una promessa di policy.' },
+        { title: 'Lecito per design', cite: 'CGUE C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'L’attribuzione operativa è il sottoprodotto di uno strumento di lavoro, non sorveglianza dei dipendenti — la distinzione che le corti tracciano davvero. PrimeBrick registra la paternità dei record di business, mai timeline di attività.' },
+      ],
+    },
     nav: { home: 'Home', features: 'Funzionalità', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'Licenza MIT', contact: 'Contatti', thankyou: 'Grazie', virtualTour: 'Tour Virtuale', useCases: 'Casi d\'Uso', investors: 'Investitori' },
     hero: {
       badge: 'Licenza MIT • Open Source • Multi-Cloud',
@@ -489,7 +579,7 @@ export const translations = {
         'solution architect che si rifiutano di reinventare la ruota a ogni sprint',
         'ingegneri che trattano il debito tecnico come un bug, non una feature',
         'founder che vogliono una soluzione davvero royalty-free per il loro business',
-        'team SOC che costruiscono software serio con regole serie, a prescindere dalla competenza',
+        'team SOC che governano e osservano software serio con regole serie, a prescindere dalla competenza',
       ],
     },
     stats: { license: 'Licenza MIT', deploy: '6+ destinazioni', lockin: 'Zero vendor lock-in' },
@@ -914,6 +1004,51 @@ export const translations = {
   },
 
   de: {
+    thesis: { line1: 'Das Backoffice ist bereits gebaut.', line2: 'Du baust nur noch dein Business.' },
+    story: {
+      tourLink: 'Live in der Tour ansehen',
+      frames: [
+        { kicker: 'Modularität', title: 'Die Shell assembliert sich um deine Bricks', text: 'Navigation leitet sich aus Modul-Metadaten ab — füge einen Brick hinzu und die Shell wächst mit. Nie Menü-Verdrahtung.' },
+        { kicker: 'Täglicher Workflow', title: 'Deine Daten, ab Tag eins nutzbar', text: 'Suche, Filter, Sortierung, Bulk-Aktionen, Ansichten — die täglichen Werkzeuge, fertig bevor du anfängst.' },
+        { kicker: 'Governierte KI', title: 'KI im Produkt, nicht daneben', text: 'Der Agent arbeitet über governtierte APIs — jeder Plan vor Ausführung reviewt, jede Aktion auditiert, nichts im Verborgenen.' },
+        { kicker: 'Audit & Evidenz', title: 'Jede Aktion hinterlässt Evidenz', text: 'Versionierte Datensätze und ein eingefrorener Audit-Trail — Compliance, die du zeigen kannst, nicht nur behauptest.' },
+        { kicker: 'Portabilität', title: 'Deine Daten gehen, wenn du es sagst', text: 'Exports in offenen Formaten, berechtigungsgeprüft — kein Lock-in, niemals.' },
+      ],
+    },
+    vp: {
+      badge: 'Warum es sich lohnt',
+      title: 'Die Details, die sich jeden Tag auszahlen',
+      text: 'Architektonische Entscheidungen, von denen du jeden Betriebstag profitierst — keine Versprechen, die du irgendwann (mit niedriger Priorität) angehst.',
+      cards: [
+        { title: 'Portable Identität — UUID v7', text: 'Jeder Datensatz trägt eine zeitgeordnete UUIDv7. Exportiere sie, verschiebe sie, überführe sie zwischen Umgebungen — die Identität hängt nie von der internen Sequenz einer Datenbank ab.' },
+        { title: 'Navigation ist abgeleitet, nie verdrahtet', text: 'Deklariere eine Referenz einmal in den Metadaten. Jede Zelle drillt zum Datensatz durch; jeder Datensatz verlinkt zurück auf seine gefilterten Listen — null handverdrahtete Links.' },
+        { title: 'Ein Metadaten-Vertrag', text: 'Deklariere ein Feld einmal — es existiert korrekt in Schema, API, Formularen, Listen, Filtern und Übersetzungen. Durchgesetzt von der Toolchain, nicht von Konventionen.' },
+        { title: 'Geschlossene Verträge, lint-enforced', text: 'Erweiterungspunkte sind geschlossene Verträge, die zur Lint-Zeit durchgesetzt werden — was die Architektur verletzt, kompiliert nicht, shippt nicht, verrottet nicht lautlos.' },
+        { title: 'Zeitzonen pro Datensatz', text: 'Jeder Datetime trägt die Zeitzone seines Geschäftskontexts — eine Frist in Tokio und eine in New York lesen sich korrekt für alle, egal wo der Server läuft.' },
+        { title: 'Sechs Sprachen, im Produkt gepflegt', text: 'UI- und Geschäftsdaten-Übersetzungen dort bearbeitet, wo deine Nutzer bereits arbeiten — Lokalisierung ist täglicher Betrieb, kein Release-Zug.' },
+      ],
+    },
+    aiNative: {
+      badge: 'AI-native, durchgängig',
+      title: 'KI ist kein Feature. Sie ist das Betriebsmodell.',
+      text: 'In PrimeBrick arbeitet die KI auf beiden Seiten der Scheibe: Deine Nutzer fragen live Geschäftsdaten in natürlicher Sprache ab, deine Builder shippen über Agenten, die derselben Architektur folgen — und alles bleibt governiert, auditiert, berechtigt.',
+      cards: [
+        { title: 'Für deine Nutzer', text: 'Jede App shippt mit einem governten KI-Chat über live Geschäftsdaten — Antworten gefiltert von denselben Row-Level-Berechtigungen wie die UI. Keine Exports, kein Shadow-BI, kein Copy-Paste in externe Tools.' },
+        { title: 'Für deine Builder', text: 'KI-Agenten bauen Features innerhalb der Plattform-Verträge — geschlossen und lint-enforced, sodass generierter Code korrekt by construction ist und sich reviewt wie die Arbeit eines Kollegen.' },
+        { title: 'Für deine Operations', text: 'Agenten handeln über dieselben governten APIs wie deine Nutzer — jede Aktion auditiert und einem Principal zugeordnet. KI, für die du wirklich Rechenschaft ablegen kannst — vor einem Kunden oder einem Auditor.' },
+      ],
+    },
+    gdpr: {
+      badge: 'GDPR — Privacy-positives Engineering',
+      title: 'Löschbereit. Audit-sicher. By construction.',
+      text: 'Die meisten Plattformen behandeln Datenschutz als Policy-Dokumente. PrimeBrick baut ihn in die Datenarchitektur — das Schwierige ist nicht das Löschen, sondern accountable und compliant zu bleiben, während man es tut. Jede Karte zitiert die Rechtsgrundlage, auf der sie steht.',
+      cards: [
+        { title: 'Eingefrorene Zurechnung', cite: 'Art. 17(3) GDPR · art. 2220 c.c.', text: 'Jeder Geschäftsdatensatz trägt den Namen seines Autors, eingefroren zum Schreibzeitpunkt. Der Audit-Trail hängt nie vom Überleben eines Profils ab — Zurechnung ist Teil des Datensatzes, kein Lookup.' },
+        { title: 'Löschung ohne Amnesie', cite: 'Art. 17 GDPR · Art. 5(1)(c) Datenminimierung', text: 'Personenbezogene Daten sind architektonisch von der operativen Zurechnung trennbar: Eine Person zu löschen degradiert nie den Audit-Trail, und den Audit-Trail zu behalten erfordert nie, die Person zu behalten.' },
+        { title: 'Aufbewahrung, die sich selbst durchsetzt', cite: 'Art. 5(1)(e) GDPR Speicherbegrenzung', text: 'Die Audit-Historie wird automatisch partitioniert und nach 12 Monaten von der Datenbank selbst gelöscht — heute shipped, nicht in der Roadmap. Aufbewahrung ist Infrastruktur, kein Policy-Versprechen.' },
+        { title: 'Rechtmäßig by design', cite: 'EuGH C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'Operative Zurechnung ist das Nebenprodukt eines Arbeitswerkzeugs, nicht Mitarbeiterüberwachung — die Unterscheidung, die Gerichte wirklich ziehen. PrimeBrick zeichnet die Urheberschaft von Geschäftsdatensätzen auf, nie Aktivitäts-Timelines.' },
+      ],
+    },
     nav: { home: 'Startseite', features: 'Funktionen', docs: 'Doku', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'MIT-Lizenz', contact: 'Kontakt', thankyou: 'Danke', virtualTour: 'Virtuelle Tour', useCases: 'Anwendungsfälle', investors: 'Investoren' },
     hero: {
       badge: 'MIT-Lizenziert • Open Source • Multi-Cloud',
@@ -938,7 +1073,7 @@ export const translations = {
         'Solution Architects, die sich weigern, das Rad in jedem Sprint neu zu erfinden',
         'Ingenieure, die technische Schulden als Bug behandeln, nicht als Feature',
         'Gründer, die eine wirklich lizenzfreie Lösung für ihr Geschäft wollen',
-        'SOC-Teams, die ernsthafte Software mit ernsthaften Regeln bauen, unabhängig von der Kompetenz',
+        'SOC-Teams, die ernsthafte Software mit ernsthaften Regeln steuern und überwachen, unabhängig von der Kompetenz',
       ],
     },
     stats: { license: 'MIT-Lizenz', deploy: '6+ Deploy-Ziele', lockin: 'Zero Vendor Lock-in' },
@@ -1363,6 +1498,51 @@ export const translations = {
   },
 
   es: {
+    thesis: { line1: 'El back office ya está construido.', line2: 'Tú construyes solo tu negocio.' },
+    story: {
+      tourLink: 'Verlo en vivo en el tour',
+      frames: [
+        { kicker: 'Modularidad', title: 'La shell se ensambla alrededor de tus bricks', text: 'La navegación se deriva de los metadatos de los módulos — añade un brick y la shell crece con él. Cero menús cableados, nunca.' },
+        { kicker: 'Trabajo diario', title: 'Tus datos, utilizables desde el día uno', text: 'Búsqueda, filtros, ordenación, acciones bulk, vistas — las herramientas de cada día, terminadas antes de que empieces.' },
+        { kicker: 'IA gobernada', title: 'La IA dentro del producto, no al lado', text: 'El agente trabaja mediante APIs gobernadas — cada plan revisado antes de la ejecución, cada acción auditada, nada en silencio.' },
+        { kicker: 'Auditoría y evidencia', title: 'Cada acción deja evidencia', text: 'Registros versionados y un audit trail congelado — compliance que puedes mostrar, no solo declarar.' },
+        { kicker: 'Portabilidad', title: 'Tus datos salen cuando tú lo decides', text: 'Exports en formatos abiertos, controlados por permisos — sin lock-in, nunca.' },
+      ],
+    },
+    vp: {
+      badge: 'Por qué conviene',
+      title: 'Los detalles que rinden cada día',
+      text: 'Decisiones arquitectónicas de las que te beneficias cada día de operación — no promesas que algún día (con baja prioridad) abordarás.',
+      cards: [
+        { title: 'Identidad portable — UUID v7', text: 'Cada registro lleva un UUIDv7 ordenado en el tiempo. Expórtalo, muévelo, promuévelo entre entornos — la identidad nunca depende de la secuencia interna de una base de datos.' },
+        { title: 'La navegación se deriva, nunca se cablea', text: 'Declara una referencia una vez en los metadatos. Cada celda profundiza hasta el registro; cada registro enlaza de vuelta a sus listas filtradas — cero enlaces cableados a mano.' },
+        { title: 'Un solo contrato de metadatos', text: 'Declara un campo una vez — existe correctamente en esquema, API, formularios, listas, filtros y traducciones. Impuesto por la toolchain, no por convenciones.' },
+        { title: 'Contratos cerrados, lint-enforced', text: 'Los puntos de extensión son contratos cerrados impuestos en tiempo de lint — lo que viola la arquitectura no compila, no se despliega, no se pudre en silencio.' },
+        { title: 'Zonas horarias por registro', text: 'Cada datetime lleva la zona horaria de su contexto de negocio — un plazo en Tokio y uno en Nueva York se leen correctamente para quien mire, donde sea que corra el servidor.' },
+        { title: 'Seis idiomas, gestionados en el producto', text: 'Traducciones de UI y datos de negocio editadas donde tus usuarios ya trabajan — la localización es operación diaria, no un tren de release.' },
+      ],
+    },
+    aiNative: {
+      badge: 'IA nativa, end to end',
+      title: 'La IA no es una feature. Es el modelo operativo.',
+      text: 'En PrimeBrick, la IA trabaja en ambos lados del cristal: tus usuarios consultan datos de negocio en vivo en lenguaje natural, tus builders despliegan mediante agentes que siguen la misma arquitectura — y todo permanece gobernado, auditado, autorizado.',
+      cards: [
+        { title: 'Para tus usuarios', text: 'Cada app se entrega con un chat de IA gobernado sobre datos de negocio en vivo — respuestas filtradas por los mismos permisos row-level que la UI. Sin exports, sin shadow BI, sin copiar-pegar en herramientas externas.' },
+        { title: 'Para tus builders', text: 'Los agentes de IA construyen features dentro de los contratos de la plataforma — cerrados y lint-enforced, así que el código generado es correcto por construcción y se revisa como el trabajo de un colega.' },
+        { title: 'Para tus operations', text: 'Los agentes actúan mediante las mismas APIs gobernadas que tus usuarios — cada acción auditada y atribuida a un principal. Una IA de la que realmente puedes responder, frente a un cliente o un auditor.' },
+      ],
+    },
+    gdpr: {
+      badge: 'GDPR — Ingeniería privacy-positive',
+      title: 'Borrado real. Auditoría intacta. Por construcción.',
+      text: 'La mayoría de las plataformas tratan la privacidad como documentos de política. PrimeBrick la construye en la arquitectura de datos — la parte difícil no es borrar, es seguir siendo accountable y compliant mientras lo haces. Cada tarjeta cita el fundamento legal sobre el que se apoya.',
+      cards: [
+        { title: 'Atribución congelada', cite: 'Art. 17(3) GDPR · art. 2220 c.c.', text: 'Cada registro de negocio lleva el nombre de su autor congelado al momento de la escritura. El audit trail nunca depende de la supervivencia de un perfil — la atribución es parte del registro, no una lookup.' },
+        { title: 'Borrado sin amnesia', cite: 'Art. 17 GDPR · Art. 5(1)(c) minimización', text: 'Los datos personales son arquitectónicamente separables de la atribución operativa: borrar a una persona nunca degrada el audit trail, y conservar el audit trail nunca requiere conservar a la persona.' },
+        { title: 'Retención que se autoimpone', cite: 'Art. 5(1)(e) GDPR limitación de conservación', text: 'El historial de auditoría se particiona automáticamente y se elimina después de 12 meses por la propia base de datos — ya en producción, no en la roadmap. La retención es infraestructura, no una promesa de política.' },
+        { title: 'Lícito por diseño', cite: 'TJUE C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'La atribución operativa es el subproducto de una herramienta de trabajo, no vigilancia de empleados — la distinción que los tribunales realmente trazan. PrimeBrick registra la autoría de los registros de negocio, nunca timelines de actividad.' },
+      ],
+    },
     nav: { home: 'Inicio', features: 'Características', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'Licencia MIT', contact: 'Contacto', thankyou: 'Gracias', virtualTour: 'Tour Virtual', useCases: 'Casos de Uso', investors: 'Inversores' },
     hero: {
       badge: 'Licencia MIT • Open Source • Multi-Cloud',
@@ -1387,7 +1567,7 @@ export const translations = {
         'solution architects que se niegan a reinventar la rueda en cada sprint',
         'ingenieros que tratan la deuda técnica como un bug, no como una feature',
         'fundadores que quieren una solución realmente royalty-free para su negocio',
-        'equipos SOC que construyen software serio con reglas serias, sin importar la competencia',
+        'equipos SOC que gobiernan y observan software serio con reglas serias, sin importar la competencia',
       ],
     },
     stats: { license: 'Licencia MIT', deploy: '6+ destinos', lockin: 'Zero vendor lock-in' },
@@ -1812,6 +1992,51 @@ export const translations = {
   },
 
   pt: {
+    thesis: { line1: 'O back office já está construído.', line2: 'Você constrói apenas o seu negócio.' },
+    story: {
+      tourLink: 'Veja ao vivo no tour',
+      frames: [
+        { kicker: 'Modularidade', title: 'A shell se monta ao redor dos seus bricks', text: 'A navegação deriva dos metadados dos módulos — adicione um brick e a shell cresce com ele. Zero menus feitos à mão, nunca.' },
+        { kicker: 'Trabalho diário', title: 'Seus dados, utilizáveis desde o primeiro dia', text: 'Busca, filtros, ordenação, ações em massa, visões — as ferramentas de todo dia, prontas antes de você começar.' },
+        { kicker: 'IA governada', title: 'A IA dentro do produto, não ao lado', text: 'O agente trabalha através de APIs governadas — cada plano revisado antes da execução, cada ação auditada, nada em silêncio.' },
+        { kicker: 'Auditoria e evidência', title: 'Cada ação deixa evidência', text: 'Registros versionados e um audit trail congelado — compliance que você mostra, não apenas declara.' },
+        { kicker: 'Portabilidade', title: 'Seus dados saem quando você decide', text: 'Exports em formatos abertos, controlados por permissões — sem lock-in, nunca.' },
+      ],
+    },
+    vp: {
+      badge: 'Por que compensa',
+      title: 'Os detalhes que rendem todos os dias',
+      text: 'Decisões arquiteturais das quais você se beneficia a cada dia de operação — não promessas que um dia (com baixa prioridade) você enfrentará.',
+      cards: [
+        { title: 'Identidade portátil — UUID v7', text: 'Cada registro carrega um UUIDv7 ordenado no tempo. Exporte-o, mova-o, promova-o entre ambientes — a identidade nunca depende da sequência interna de um banco de dados.' },
+        { title: 'Navegação é derivada, nunca ligada à mão', text: 'Declare uma referência uma vez nos metadados. Cada célula navega até o registro; cada registro aponta de volta para suas listas filtradas — zero links feitos à mão.' },
+        { title: 'Um só contrato de metadados', text: 'Declare um campo uma vez — ele existe corretamente no schema, API, formulários, listas, filtros e traduções. Imposto pela toolchain, não por convenções.' },
+        { title: 'Contratos fechados, lint-enforced', text: 'Os pontos de extensão são contratos fechados impostos em tempo de lint — o que viola a arquitetura não compila, não vai para produção, não apodrece em silêncio.' },
+        { title: 'Fusos horários por registro', text: 'Cada datetime carrega o fuso do seu contexto de negócio — um prazo em Tóquio e um em Nova York são lidos corretamente por qualquer pessoa, onde quer que o servidor rode.' },
+        { title: 'Seis idiomas, gerenciados no produto', text: 'Traduções de UI e de dados de negócio editadas onde seus usuários já trabalham — localização é operação diária, não um trem de release.' },
+      ],
+    },
+    aiNative: {
+      badge: 'IA nativa, end to end',
+      title: 'A IA não é uma feature. É o modelo operacional.',
+      text: 'No PrimeBrick, a IA trabalha dos dois lados do vidro: seus usuários consultam dados de negócio ao vivo em linguagem natural, seus builders entregam através de agentes que seguem a mesma arquitetura — e tudo permanece governado, auditado, autorizado.',
+      cards: [
+        { title: 'Para seus usuários', text: 'Todo app entrega um chat de IA governado sobre dados de negócio ao vivo — respostas filtradas pelas mesmas permissões row-level da UI. Sem exports, sem shadow BI, sem copiar-colar em ferramentas externas.' },
+        { title: 'Para seus builders', text: 'Agentes de IA constroem features dentro dos contratos da plataforma — fechados e lint-enforced, então o código gerado é correto por construção e se revisa como o trabalho de um colega.' },
+        { title: 'Para suas operations', text: 'Os agentes atuam através das mesmas APIs governadas dos seus usuários — cada ação auditada e atribuída a um principal. Uma IA pela qual você pode realmente responder, diante de um cliente ou de um auditor.' },
+      ],
+    },
+    gdpr: {
+      badge: 'GDPR — Engenharia privacy-positive',
+      title: 'Apagamento real. Auditoria intacta. Por construção.',
+      text: 'A maioria das plataformas trata privacidade como documentos de política. O PrimeBrick a constrói na arquitetura de dados — a parte difícil não é apagar, é continuar accountable e compliant enquanto se faz isso. Cada card cita o fundamento legal em que se apoia.',
+      cards: [
+        { title: 'Atribuição congelada', cite: 'Art. 17(3) GDPR · art. 2220 c.c.', text: 'Cada registro de negócio carrega o nome do seu autor congelado no momento da escrita. O audit trail nunca depende da sobrevivência de um perfil — a atribuição é parte do registro, não uma lookup.' },
+        { title: 'Apagamento sem amnesia', cite: 'Art. 17 GDPR · Art. 5(1)(c) minimização', text: 'Dados pessoais são arquiteturalmente separáveis da atribuição operacional: apagar uma pessoa nunca degrada o audit trail, e manter o audit trail nunca exige manter a pessoa.' },
+        { title: 'Retenção que se autoimpõe', cite: 'Art. 5(1)(e) GDPR limitação de conservação', text: 'O histórico de auditoria é particionado automaticamente e eliminado após 12 meses pelo próprio banco de dados — já em produção, não no roadmap. Retenção é infraestrutura, não uma promessa de política.' },
+        { title: 'Lícito por design', cite: 'TJUE C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'A atribuição operacional é o subproduto de uma ferramenta de trabalho, não vigilância de empregados — a distinção que os tribunais realmente traçam. O PrimeBrick registra a autoria dos registros de negócio, nunca timelines de atividade.' },
+      ],
+    },
     nav: { home: 'Início', features: 'Funcionalidades', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'Licença MIT', contact: 'Contato', thankyou: 'Obrigado', virtualTour: 'Tour Virtual', useCases: 'Casos de Uso', investors: 'Investidores' },
     hero: {
       badge: 'Licença MIT • Open Source • Multi-Cloud',
@@ -1836,7 +2061,7 @@ export const translations = {
         'solution architects que se recusam a reinventar a roda a cada sprint',
         'engenheiros que tratam dívida técnica como um bug, não como uma feature',
         'fundadores que querem uma solução verdadeiramente royalty-free para o seu negócio',
-        'equipes SOC que constroem software sério com regras sérias, independentemente da competência',
+        'equipes SOC que governam e observam software sério com regras sérias, independentemente da competência',
       ],
     },
     stats: { license: 'Licença MIT', deploy: '6+ destinos', lockin: 'Zero vendor lock-in' },
@@ -2261,6 +2486,51 @@ export const translations = {
   },
 
   fr: {
+    thesis: { line1: 'Le back office est déjà construit.', line2: 'Vous ne construisez que votre métier.' },
+    story: {
+      tourLink: 'Voir en direct dans le tour',
+      frames: [
+        { kicker: 'Modularité', title: 'La shell s’assemble autour de vos bricks', text: 'La navigation dérive des métadonnées des modules — ajoutez un brick et la shell grandit avec lui. Zéro menu câblé, jamais.' },
+        { kicker: 'Travail quotidien', title: 'Vos données, exploitables dès le premier jour', text: 'Recherche, filtres, tri, actions en masse, vues — les outils de tous les jours, finis avant que vous commenciez.' },
+        { kicker: 'IA gouvernée', title: 'L’IA dans le produit, pas à côté', text: 'L’agent travaille via des API gouvernées — chaque plan revu avant exécution, chaque action auditée, rien en silence.' },
+        { kicker: 'Audit et preuve', title: 'Chaque action laisse une preuve', text: 'Enregistrements versionnés et audit trail figé — une compliance que vous montrez, pas seulement déclarez.' },
+        { kicker: 'Portabilité', title: 'Vos données partent quand vous le décidez', text: 'Exports en formats ouverts, contrôlés par les permissions — aucun lock-in, jamais.' },
+      ],
+    },
+    vp: {
+      badge: 'Pourquoi ça paie',
+      title: 'Les détails qui paient chaque jour',
+      text: 'Des décisions architecturales dont vous bénéficiez chaque jour d’exploitation — pas des promesses qu’un jour (basse priorité) vous traiterez.',
+      cards: [
+        { title: 'Identité portable — UUID v7', text: 'Chaque enregistrement porte un UUIDv7 ordonné dans le temps. Exportez-le, déplacez-le, promouvez-le entre environnements — l’identité ne dépend jamais de la séquence interne d’une base de données.' },
+        { title: 'La navigation est dérivée, jamais câblée', text: 'Déclarez une référence une fois dans les métadonnées. Chaque cellule drill jusqu’à l’enregistrement ; chaque enregistrement relie ses listes filtrées — zéro lien câblé à la main.' },
+        { title: 'Un seul contrat de métadonnées', text: 'Déclarez un champ une fois — il existe correctement dans le schéma, l’API, les formulaires, les listes, les filtres et les traductions. Imposé par la toolchain, pas par les conventions.' },
+        { title: 'Contrats fermés, lint-enforced', text: 'Les points d’extension sont des contrats fermés imposés au lint time — ce qui viole l’architecture ne compile pas, ne part pas en production, ne pourrit pas en silence.' },
+        { title: 'Fuseaux horaires par enregistrement', text: 'Chaque datetime porte le fuseau de son contexte métier — une échéance à Tokyo et une à New York se lisent correctement pour quiconque regarde, où que tourne le serveur.' },
+        { title: 'Six langues, gérées dans le produit', text: 'Traductions de l’UI et des données métier éditées là où vos utilisateurs travaillent déjà — la localisation est une opération quotidienne, pas un train de release.' },
+      ],
+    },
+    aiNative: {
+      badge: 'IA native, end to end',
+      title: 'L’IA n’est pas une feature. C’est le modèle opérationnel.',
+      text: 'Dans PrimeBrick, l’IA travaille des deux côtés de la vitre : vos utilisateurs interrogent les données métier en direct en langage naturel, vos builders livrent via des agents qui suivent la même architecture — et tout reste gouverné, audité, autorisé.',
+      cards: [
+        { title: 'Pour vos utilisateurs', text: 'Chaque app embarque un chat IA gouverné sur les données métier en direct — réponses filtrées par les mêmes permissions row-level que l’UI. Pas d’exports, pas de shadow BI, pas de copier-coller vers des outils externes.' },
+        { title: 'Pour vos builders', text: 'Les agents IA construisent des features dans les contrats de la plateforme — fermés et lint-enforced, donc le code généré est correct par construction et se review comme le travail d’un collègue.' },
+        { title: 'Pour vos operations', text: 'Les agents agissent via les mêmes API gouvernées que vos utilisateurs — chaque action auditée et attribuée à un principal. Une IA dont vous pouvez vraiment répondre, devant un client ou un auditeur.' },
+      ],
+    },
+    gdpr: {
+      badge: 'GDPR — Ingénierie privacy-positive',
+      title: 'Effacement réel. Audit intact. Par construction.',
+      text: 'La plupart des plateformes traitent la vie privée comme des documents de policy. PrimeBrick la construit dans l’architecture des données — le difficile n’est pas d’effacer, c’est de rester accountable et compliant en le faisant. Chaque carte cite le fondement légal sur lequel elle repose.',
+      cards: [
+        { title: 'Attribution figée', cite: 'Art. 17(3) GDPR · art. 2220 c.c.', text: 'Chaque enregistrement métier porte le nom de son auteur figé au moment de l’écriture. L’audit trail ne dépend jamais de la survie d’un profil — l’attribution fait partie de l’enregistrement, pas une lookup.' },
+        { title: 'Effacement sans amnésie', cite: 'Art. 17 GDPR · Art. 5(1)(c) minimisation', text: 'Les données personnelles sont architecturalement séparables de l’attribution opérationnelle : effacer une personne ne dégrade jamais l’audit trail, et conserver l’audit trail n’exige jamais de conserver la personne.' },
+        { title: 'Rétention qui s’auto-impose', cite: 'Art. 5(1)(e) GDPR limitation de conservation', text: 'L’historique d’audit est partitionné automatiquement et supprimé après 12 mois par la base de données elle-même — déjà en production, pas dans la roadmap. La rétention est de l’infrastructure, pas une promesse de policy.' },
+        { title: 'Licite par design', cite: 'CJUE C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'L’attribution opérationnelle est le sous-produit d’un outil de travail, pas la surveillance des employés — la distinction que les tribunaux tracent vraiment. PrimeBrick enregistre la paternité des enregistrements métier, jamais les timelines d’activité.' },
+      ],
+    },
     nav: { home: 'Accueil', features: 'Fonctionnalités', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'Licence MIT', contact: 'Contact', thankyou: 'Merci', virtualTour: 'Tour Virtuel', useCases: 'Cas d\'Usage', investors: 'Investisseurs' },
     hero: {
       badge: 'Licence MIT • Open Source • Multi-Cloud',
@@ -2285,7 +2555,7 @@ export const translations = {
         'solution architects qui refusent de réinventer la roue à chaque sprint',
         'ingénieurs qui traitent la dette technique comme un bug, pas comme une feature',
         'fondateurs qui veulent une solution vraiment royalty-free pour leur business',
-        'équipes SOC qui construisent des logiciels sérieux avec des règles sérieuses, quelle que soit la compétence',
+        'équipes SOC qui gouvernent et surveillent des logiciels sérieux avec des règles sérieuses, quelle que soit la compétence',
       ],
     },
     stats: { license: 'Licence MIT', deploy: '6+ cibles', lockin: 'Zero vendor lock-in' },

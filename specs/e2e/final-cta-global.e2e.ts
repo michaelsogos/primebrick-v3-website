@@ -153,12 +153,7 @@ test('developer-only ceremony claim never leaks into generic pages', async ({ pa
   await expect(developer).toContainText('Pronto a rilasciare codice, non cerimonie?');
 });
 
-test('home and developer preview variants do not drift or duplicate the final CTA', async ({ page }) => {
-  for (const route of ['/en/preview/home-a/', '/en/preview/home-d/']) {
-    const cta = await expectGlobalShell(page, route);
-    await expect(cta).toContainText(GENERIC_COPY.en.title);
-  }
-
+test('developer preview variants do not drift or duplicate the final CTA', async ({ page }) => {
   const devPreview = await expectGlobalShell(page, '/en/preview/dev-a/');
   await expect(devPreview).toContainText('Ready to write the class?');
   await expect(devPreview).not.toContainText('Ready to ship code, not ceremony?');
