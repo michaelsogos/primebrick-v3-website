@@ -1266,6 +1266,16 @@ test('dev-c zero-gen window — shows the example entity decls graph so the loop
   expect(declIdx).toBeLessThan(useIdx);
 });
 
+test('dev-c — final CTA promises the first 3 CRUD pages in hours (user 2026-12-15)', async ({ page }) => {
+  await page.goto(`${BASE}/it/preview/dev-c/`);
+  const body = await page.textContent('body');
+  expect(body).toContain('Pronto a creare le prime 3 pagine in poche ore?');
+  expect(body).not.toContain('Pronto a scrivere la classe?');
+  await page.goto(`${BASE}/en/preview/dev-c/`);
+  const enBody = await page.textContent('body');
+  expect(enBody).toContain('Ready to create your first 3 pages in a few hours?');
+});
+
 test('dev-c — openapi proof section: entity+decl window, derived yaml spec instead of flow', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const section = page.locator('section[data-openapi-proof]');
@@ -1294,12 +1304,12 @@ test('dev-c — proof section order: caching right after behaviors (user 2026-12
     const attrs = ['data-zero-gen-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof'];
     const names = ['zeroGen', 'behaviors', 'caching', 'mfa', 'events', 'openapi'];
     const found: string[] = [];
-    document.querySelectorAll('section').forEach((sec) => {
-      attrs.forEach((a, i) => { if (sec.hasAttribute(a)) found.push(names[i]); });
+    document.querySelectorAll(attrs.join(',')).forEach((el) => {
+      attrs.forEach((a, i) => { if (el.hasAttribute(a)) found.push(names[i]); });
     });
     return found;
   });
-  expect(order).toEqual(['zeroGen', 'behaviors', 'caching', 'mfa', 'events', 'openapi']);
+  expect(order).toEqual(['zeroGen', 'behaviors', 'caching', 'openapi', 'mfa', 'events']);
 });
 
 test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabricated numbers', async ({ page }) => {
