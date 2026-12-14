@@ -473,6 +473,43 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
         const svg = sec.querySelector('[data-flow-wire] svg');
         return svg ? /amber|#f59e0b|245,? ?158/i.test(svg.getAttribute('stroke') ?? svg.innerHTML) || (svg.getAttribute('stroke') ?? '').includes('#f') : false;
       })(),
+      attachStemDrift: (() => {
+        const disp = [...sec.querySelectorAll('[data-flow-node]')].find((n) => n.textContent?.includes('dispatcher'));
+        const j = sec.querySelector('[data-flow-junction]');
+        if (!disp || !j) return 999;
+        const d = disp.getBoundingClientRect();
+        const jr = j.getBoundingClientRect();
+        return Math.abs((d.left + d.width / 2) - (jr.left + jr.width / 2));
+      })(),
+      attachGap: (() => {
+        const disp = [...sec.querySelectorAll('[data-flow-node]')].find((n) => n.textContent?.includes('dispatcher'));
+        const j = sec.querySelector('[data-flow-junction]');
+        if (!disp || !j) return 999;
+        return j.getBoundingClientRect().top - disp.getBoundingClientRect().bottom;
+      })(),
+      dropMaxDrift: (() => {
+        const targets = [...sec.querySelectorAll('[data-flow-target]')];
+        const drops = [...sec.querySelectorAll('[data-flow-drop]')];
+        if (!targets.length || drops.length < targets.length) return 999;
+        let max = 0;
+        targets.forEach((t, i) => {
+          const tr = t.getBoundingClientRect();
+          const dr = drops[i].getBoundingClientRect();
+          max = Math.max(max, Math.abs((dr.left + dr.width / 2) - (tr.left + tr.width / 2)));
+        });
+        return max;
+      })(),
+      dropGap: (() => {
+        const targets = [...sec.querySelectorAll('[data-flow-target]')];
+        const drops = [...sec.querySelectorAll('[data-flow-drop]')];
+        if (!targets.length || !drops.length) return 999;
+        let max = 0;
+        targets.forEach((t, i) => {
+          if (!drops[i]) return;
+          max = Math.max(max, t.getBoundingClientRect().top - drops[i].getBoundingClientRect().bottom);
+        });
+        return max;
+      })(),
       arrowMaxDrift: (() => {
         let max = 0;
         for (const t of sec.querySelectorAll('[data-flow-target]')) {
@@ -535,7 +572,13 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.secText).not.toMatch(/job handler/i);
   expect(r.secText).toMatch(/event dispatcher/i);
   expect(r.secText).not.toMatch(/passacarte/i);
-  expect(r.flowText).toContain('0191f8c2-*****');
+  expect(r.flowText).toContain('0191f…');
+  expect(r.flowText).not.toContain('0191f8c2');
+  // v8: the fan-out junction ATTACHES to the dispatcher — stem centered, zero gap, drops over targets
+  expect(r.attachStemDrift).toBeLessThanOrEqual(3);
+  expect(r.attachGap).toBeLessThanOrEqual(2);
+  expect(r.dropMaxDrift).toBeLessThanOrEqual(4);
+  expect(r.dropGap).toBeLessThanOrEqual(3);
   expect(r.flowText).toContain('Entity events with diff evidences');
   // v7: every flow shape carries an icon; the wire's is the amber zap
   expect(r.shapeIcons).toBe(5);
