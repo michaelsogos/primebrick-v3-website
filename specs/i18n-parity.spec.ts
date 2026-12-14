@@ -80,3 +80,59 @@ describe('locale consistency — register and native terminology (user mandate 2
     expect(title).toContain('Per Konstruktion');
   });
 });
+
+describe('localization audit fixes — user decisions 2026-12-16 (plan feature-website-i18n-audit)', () => {
+  function leaves(obj: Record<string, unknown>, out: string[] = []): string[] {
+    for (const v of Object.values(obj)) {
+      if (typeof v === 'string') out.push(v);
+      else if (v && typeof v === 'object') leaves(v as Record<string, unknown>, out);
+    }
+    return out;
+  }
+
+  test('the regulation name is natively localized — zero GDPR in de/es/pt/fr, verbatim in en+it', () => {
+    // The EU itself localizes the regulation name: DSGVO (de), RGPD (es/pt/fr) —
+    // amazon.fr writes RGPD, microsoft.de writes DSGVO. Italy is the exception
+    // that natively uses GDPR, so en+it keep it verbatim (guard pin below).
+    for (const l of ['de', 'es', 'pt', 'fr']) {
+      const bad = leaves(translations[l] as Record<string, unknown>).filter((s) => s.includes('GDPR'));
+      expect(bad, `${l}: non-localized GDPR survives: ${bad.slice(0, 2).join(' | ')}`).toEqual([]);
+    }
+    expect(
+      leaves(translations.en as Record<string, unknown>).some((s) => s.includes('GDPR')),
+      'en must keep GDPR verbatim',
+    ).toBe(true);
+    expect(
+      leaves(translations.it as Record<string, unknown>).some((s) => s.includes('GDPR')),
+      'it must keep GDPR verbatim (native Italian usage)',
+    ).toBe(true);
+  });
+
+  test('de never uses the pseudo-words governtiert/governten/governiert — native Governance restructure', () => {
+    // "governtiert" is a malformed hybrid that exists in neither language; the
+    // oracle (it) uses the fully native "governate". German natively restructures
+    // around the accepted noun "Governance".
+    const bad = leaves(translations.de as Record<string, unknown>).filter((s) => /governt|governier/i.test(s));
+    expect(bad, `de pseudo-forms survive: ${bad.slice(0, 2).join(' | ')}`).toEqual([]);
+    const all = leaves(translations.de as Record<string, unknown>).join(' ');
+    expect(all).toContain('KI unter Governance');
+    expect(all).toContain('über APIs unter Governance');
+    expect(all).toContain('KI-Chat unter Governance');
+  });
+
+  test('bricks /DATA card uses the native emphasized connective — no bare uppercase AND outside en', () => {
+    // The uppercase connective is deliberate emphasis from the en oracle; de/fr
+    // already localize both occurrences — it/es/pt were internally inconsistent
+    // (native connective in the tagline, english AND in the /DATA card).
+    const card = (l: string) =>
+      leaves(get(translations[l], 'bricks') as Record<string, unknown>)
+        .filter((s) => s.includes('PostgreSQL'))
+        .sort((a, b) => b.length - a.length)[0] ?? '';
+    expect(card('it'), 'it: native E like the ratified tagline').toContain('server DB E server vector');
+    expect(card('es'), 'es: native Y').toContain('servidor BD Y servidor vector');
+    expect(card('pt'), 'pt: native E').toContain('servidor BD E servidor vector');
+    expect(card('en'), 'en oracle keeps AND').toContain('DB server AND vector server');
+    expect(card('de'), 'de already correct — guard').toContain('DB-Server UND Vektorserver');
+    expect(card('fr'), 'fr already correct — guard').toContain('serveur BD ET serveur vectoriel');
+  });
+});
