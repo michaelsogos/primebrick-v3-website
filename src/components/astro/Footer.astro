@@ -2,13 +2,17 @@
 import { translations, type LangCode } from '../../i18n/translations';
 import { getPersonasCopy } from '../../i18n/use-cases';
 import GitHubIcon from '../GitHubIcon.astro';
+import FinalCta from './final-cta.astro';
 import pkg from '../../../package.json';
 
 interface Props {
   currentLang: LangCode;
+  showFinalCta?: boolean;
+  finalCtaTitle?: string;
+  finalCtaText?: string;
 }
 
-const { currentLang } = Astro.props;
+const { currentLang, showFinalCta = true, finalCtaTitle, finalCtaText } = Astro.props;
 
 const langCode = currentLang;
 const t = translations[langCode] ?? translations.en;
@@ -46,6 +50,8 @@ const personaLinks = [
   { href: `${useCasesHref}soc-team/`, label: footerPersonas['soc-team'].name },
 ];
 ---
+
+{showFinalCta && <FinalCta currentLang={langCode} title={finalCtaTitle} text={finalCtaText} />}
 
 <footer class="relative z-10 border-t border-slate-800/50 px-6 py-8">
   <div class="mx-auto max-w-7xl">

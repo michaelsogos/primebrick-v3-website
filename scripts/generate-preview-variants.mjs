@@ -1,7 +1,7 @@
 /**
  * R4 wave-1-fix — generates the home preview variant pages (throwaway scaffolding).
  *
- * Reads src/pages/[lang]/index.astro, splits it into its 23 flat <section> blocks
+ * Reads src/pages/[lang]/index.astro, splits it into its 22 flat <section> blocks
  * (positional — verified count, the script THROWS if the anatomy drifts), then
  * reassembles two variants:
  *
@@ -27,7 +27,7 @@ const frontmatter = src.slice(0, fmClose);
 const body = src.slice(fmClose + 4);
 
 // ─── anatomy-aware extraction: flat sections + interstitial gaps ─────────────
-// Verified 2026-12-10 (census in R4 plan): 23 flat <section> blocks, plus depth-0
+// Verified 2026-12-14 (global final CTA extraction): 22 flat <section> blocks, plus depth-0
 // interstitial content — critically the SchemaToProduction terminal island sits
 // OUTSIDE any section. Gaps ride as prefix of the following section; a gap holding
 // real component markup becomes its own movable block ('terminal').
@@ -46,7 +46,7 @@ while (true) {
   cursor = end + '</section>'.length;
 }
 
-const EXPECTED = 23;
+const EXPECTED = 22;
 if (parts.filter((p) => p.type === 'section').length !== EXPECTED) {
   throw new Error(
     `index.astro anatomy drifted: expected ${EXPECTED} flat sections. ` +
@@ -87,7 +87,7 @@ const S = {
   hero: 0, badges: 1, multicloud: 2, aiChat: 3, agentic: 4, designFree: 5, rules: 6, bricks: 7,
   modularity: 8, postgres: 9, realtime: 10, enterprise: 11, infrastructure: 12, rag: 13,
   architecture: 14, accessibility: 15, enforcedSecurity: 16, posture: 17, compliance: 18,
-  privacy: 19, benefits: 20, openSource: 21, finalCta: 22,
+  privacy: 19, benefits: 20, openSource: 21,
 };
 
 // ─── shared preview copy ─────────────────────────────────────────────────────
@@ -267,26 +267,26 @@ const aiNativeSection = `<section class="relative z-10 px-6 py-24">
 const orderA = [
   S.hero, S.badges, S.benefits, 'terminal', S.multicloud, S.agentic, S.aiChat, S.designFree, S.rules, S.bricks,
   S.modularity, S.postgres, S.realtime, S.enterprise, S.enforcedSecurity, S.posture, S.compliance,
-  S.privacy, S.accessibility, S.architecture, S.infrastructure, S.rag, S.openSource, S.finalCta,
+  S.privacy, S.accessibility, S.architecture, S.infrastructure, S.rag, S.openSource,
 ];
 // variant B: same + value props after benefits, GDPR story replaces the privacy section
 const orderB = [
   S.hero, S.badges, S.benefits, 'vp', 'terminal', S.multicloud, S.agentic, S.aiChat, S.designFree, S.rules, S.bricks,
   S.modularity, S.postgres, S.realtime, S.enterprise, S.enforcedSecurity, S.posture, S.compliance,
-  'gdpr', S.accessibility, S.architecture, S.infrastructure, S.rag, S.openSource, S.finalCta,
+  'gdpr', S.accessibility, S.architecture, S.infrastructure, S.rag, S.openSource,
 ];
 // variant C (iter 2): tech-out — terminal/agentic/infra/rag/architecture dropped (moved to
 // dev persona+docs); AI-native pervasive section carries the AI story for end-users+builders
 const orderC = [
   S.hero, S.badges, S.benefits, 'vp', 'aiNative', S.aiChat, S.multicloud, S.designFree, S.rules, S.bricks,
   S.modularity, S.postgres, S.realtime, S.enterprise, S.enforcedSecurity, S.posture, S.compliance,
-  'gdpr', S.accessibility, S.openSource, S.finalCta,
+  'gdpr', S.accessibility, S.openSource,
 ];
 // variant D (iter 5): thesis after hero, visual storytelling before the proofs,
 // then slim founder-scan — C minus the remaining tech-depth sections
 const orderD = [
   S.hero, S.badges, 'thesis', 'story', S.benefits, 'vp', 'aiNative', S.multicloud, S.bricks, S.modularity, S.realtime,
-  S.enforcedSecurity, S.posture, S.compliance, 'gdpr', S.openSource, S.finalCta,
+  S.enforcedSecurity, S.posture, S.compliance, 'gdpr', S.openSource,
 ];
 
 // iter-5: thesis statement — one line, no cards, the key to read everything after it

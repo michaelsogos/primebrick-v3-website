@@ -27,9 +27,11 @@ const copy = it
       facts: [
         { lead: 'events.<service>.<entity>.<uuid>', rest: ' — il subject porta l’istanza; l’azione vive nel payload, mai nel subject.' },
         { lead: 'schema 3', rest: ' — entity, action, uuid, version, emitted_by/at + diff per campo, gratis dalla write.' },
-        { lead: 'FIFO bounded', rest: ' — retention per-subject con eviction silenziosa: il publisher non si blocca mai.' },
+        { lead: 'FIFO bounded', rest: ' — retention bounded, 72h o 100 messaggi per soggetto: gli eventi scadono da soli, il publisher non si blocca mai.' },
         { lead: 'Tutto è un evento', rest: ' — aggiungere una reazione è scrivere un record di una entità, non è aggiungerlo da codice e deployare un servizio.' },
         { lead: 'L’unico codice eventi che potrai mai scrivere', rest: ' — lo spegnimento: events false o except. Tutto il resto è acceso per costruzione.' },
+        { lead: 'validazione obbligatoria', rest: ' — ad ogni emissione: i payload malformati non raggiungono mai lo stream.' },
+        { lead: 'un evento per riga', rest: ' — anche nei bulk, uno per riga toccata: completezza garantita.' },
       ],
       comeTitle: 'Da così …',
       effettoTitle: '… a così',
@@ -42,9 +44,10 @@ const copy = it
       jhTitle: 'l’orchestratore passacarte',
       jhNoteA: 'Consegna in tempo reale a chiunque abbia dichiarato interesse: le reaction sono record di una entità',
       jhNoteB: ' — mai codice consumer. Anche nei bulk parte un evento per riga: completezza garantita.',
-      t1Note: 'parte la mail — una callable della piattaforma, già esistente',
+      t1Note: 'parte la mail',
+      jhTiny: 'passthrough immediato',
       t2Title: 'il tuo microservizio',
-      t2Note: 'la tua callable reagisce allo stesso evento — scrivi solo lei, zero consumer code',
+      t2Note: 'la tua callable reagisce',
       flowFoot: 'coreografia, non chiamate dirette — nessun servizio conosce l’altro: decoupled per costruzione',
       wireDetail: 'Dentro ci sono già before/after/delta calcolati dalla write — zero query extra — e emitted_by, chi ha scritto. La retention è bounded, 72h o 100 messaggi per soggetto: gli eventi scadono da soli, minimizzazione per design. E i payload malformati non raggiungono mai lo stream.',
       jhDetail: 'un thin event per riga anche nei bulk — completezza garantita',
@@ -64,9 +67,11 @@ const copy = it
       facts: [
         { lead: 'events.<service>.<entity>.<uuid>', rest: ' — the subject carries the instance; the action lives in the payload, never the subject.' },
         { lead: 'schema 3', rest: ' — entity, action, uuid, version, emitted_by/at + per-field diff, free from the write.' },
-        { lead: 'FIFO bounded', rest: ' — per-subject retention with silent eviction: the publisher never blocks.' },
+        { lead: 'FIFO bounded', rest: ' — bounded retention, 72h or 100 messages per subject: events expire on their own, the publisher never blocks.' },
         { lead: 'Everything is an event', rest: ' — adding a reaction is writing a record of an entity, not adding it in code and deploying a service.' },
         { lead: 'The only events code you will ever write', rest: ' — the off switch: events false or except. Everything else is on by construction.' },
+        { lead: 'mandatory validation', rest: ' — on every emission: malformed payloads never reach the stream.' },
+        { lead: 'one event per row', rest: ' — even in bulk, one per row touched: completeness guaranteed.' },
       ],
       comeTitle: 'From this …',
       effettoTitle: '… to this',
@@ -79,9 +84,10 @@ const copy = it
       jhTitle: 'the pass-through orchestrator',
       jhNoteA: 'Delivers in real time to whoever declared interest: reactions are records of an entity',
       jhNoteB: ' — never consumer code. Even in bulk one event fires per row: completeness guaranteed.',
-      t1Note: 'the email goes out — a platform callable, already there',
+      t1Note: 'the email goes out',
+      jhTiny: 'immediate passthrough',
       t2Title: 'your microservice',
-      t2Note: 'your callable reacts to the same event — you write only it, zero consumer code',
+      t2Note: 'your callable reacts',
       flowFoot: 'choreography, not direct calls — no service knows another: decoupled by construction',
       wireDetail: 'Inside are before/after/delta already computed by the write — zero extra queries — and emitted_by, who wrote. Retention is bounded, 72h or 100 messages per subject: events expire on their own, minimization by design. And malformed payloads never reach the stream.',
       jhDetail: 'one thin event per row even in bulk — completeness guaranteed',
@@ -118,31 +124,29 @@ const copy = it
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
         <div class="mt-3" data-events-flow style="display: flex; flex-direction: column; gap: 0; padding: 4px 0 2px;">
-          <div data-flow-node data-flow-bg="uniform" style="align-self: center; border: 3px solid transparent; background: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)) padding-box, linear-gradient(135deg, #38bdf8, #6366f1) border-box; border-radius: 10px; padding: 9px 16px; font-family: ui-monospace, monospace; font-size: 11px; color: #f1f5f9;"><span style="color: #94a3b8;">write:</span> {copy.flowWrite} <span style="font-weight: 700;">organization</span> <span style="color: #94a3b8;">{copy.flowWriteNote}</span></div>
+          <div data-flow-node data-flow-bg="uniform" style="align-self: center; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #38bdf8, #6366f1) border-box; border-radius: 10px; padding: 9px 16px; font-family: ui-monospace, monospace; font-size: 11px; color: #f1f5f9;"><span style="color: #94a3b8;">write:</span> {copy.flowWrite} <span style="font-weight: 700;">organization</span> <span style="color: #94a3b8;">{copy.flowWriteNote}</span></div>
           <div data-flow-arrow style="display: flex; flex-direction: column; align-items: center; align-self: center;"><div style="width: 3px; height: 24px; background: #38bdf8;"></div><div style="width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid #38bdf8;"></div></div>
-          <div data-flow-wire data-flow-bg="uniform" style="align-self: stretch; border: 3px solid transparent; background: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)) padding-box, linear-gradient(135deg, #38bdf8, #6366f1) border-box; border-radius: 10px; padding: 10px 14px;">
+          <div data-flow-wire data-flow-bg="uniform" style="align-self: stretch; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #38bdf8, #6366f1) border-box; border-radius: 10px; padding: 10px 14px;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
               <span style="font-family: ui-monospace, monospace; font-size: 10.5px; color: #7dd3fc; font-weight: 700;">events.be.organization.0191f8c2-…</span>
-              <span style="margin-left: auto; font-family: ui-monospace, monospace; font-size: 9.5px; color: #94a3b8;">{copy.wireMeta}</span>
+              <span style="margin-left: auto; font-family: ui-monospace, monospace; font-size: 9.5px; color: #94a3b8;">JetStream ENTITY_EVENTS</span>
             </div>
-            <div style="margin-top: 4px; font-family: ui-monospace, monospace; font-size: 9.5px; color: #94a3b8;">{copy.wireNote}</div>
-            <div style="margin-top: 4px; font-family: ui-monospace, monospace; font-size: 9px; color: #64748b; line-height: 1.5;">{copy.wireDetail}</div>
           </div>
           <div data-flow-arrow style="display: flex; flex-direction: column; align-items: center; align-self: center;"><div style="width: 3px; height: 24px; background: #8b5cf6;"></div><div style="width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid #8b5cf6;"></div></div>
-          <div data-flow-node data-flow-bg="uniform" style="align-self: center; border: 3px solid transparent; background: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)) padding-box, linear-gradient(135deg, #6366f1, #8b5cf6) border-box; border-radius: 10px; padding: 9px 16px;">
+          <div data-flow-node data-flow-bg="uniform" style="align-self: center; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #6366f1, #8b5cf6) border-box; border-radius: 10px; padding: 9px 16px;">
             <div style="font-family: ui-monospace, monospace; font-size: 11px; color: #ede9fe; font-weight: 700;">{copy.jhTitle}</div>
-            <div style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #b8b3d9; margin-top: 3px;">{copy.jhNoteA} <span style="color: #7dd3fc; font-weight: 700;">job_triggers</span>{copy.jhNoteB}</div>
+            <div style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #b8b3d9; margin-top: 3px;">{copy.jhTiny}</div>
           </div>
           <div style="display: flex; gap: 12px;">
             <div style="flex: 1; display: flex; flex-direction: column;"><div data-flow-arrow style="display: flex; flex-direction: column; align-items: center; align-self: center;"><div style="width: 3px; height: 24px; background: #10b981;"></div><div style="width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid #10b981;"></div></div>
-              <div data-flow-target data-flow-bg="uniform" style="border: 3px solid transparent; background: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)) padding-box, linear-gradient(135deg, #10b981, #0ea5e9) border-box; border-radius: 10px; padding: 9px 14px;">
+              <div data-flow-target data-flow-bg="uniform" style="border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #10b981, #0ea5e9) border-box; border-radius: 10px; padding: 9px 14px;">
                 <div style="font-family: ui-monospace, monospace; font-size: 10.5px; color: #d1fae5; font-weight: 700;">emailsender.send</div>
                 <div style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #9fc5b8; margin-top: 3px;">{copy.t1Note}</div>
               </div>
             </div>
             <div style="flex: 1; display: flex; flex-direction: column;"><div data-flow-arrow style="display: flex; flex-direction: column; align-items: center; align-self: center;"><div style="width: 3px; height: 24px; background: #10b981;"></div><div style="width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid #10b981;"></div></div>
-              <div data-flow-target data-flow-bg="uniform" style="border: 3px solid transparent; background: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)) padding-box, linear-gradient(135deg, #10b981, #0ea5e9) border-box; border-radius: 10px; padding: 9px 14px;">
+              <div data-flow-target data-flow-bg="uniform" style="border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #10b981, #0ea5e9) border-box; border-radius: 10px; padding: 9px 14px;">
                 <div style="font-family: ui-monospace, monospace; font-size: 10.5px; color: #d1fae5; font-weight: 700;">{copy.t2Title}</div>
                 <div style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #9fc5b8; margin-top: 3px;">{copy.t2Note}</div>
               </div>
