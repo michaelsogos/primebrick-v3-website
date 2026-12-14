@@ -522,8 +522,8 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
         }
         return max;
       })(),
-      writeBg: (document.querySelectorAll('[data-flow-node]')[0] ? getComputedStyle(document.querySelectorAll('[data-flow-node]')[0]).backgroundImage : ''),
-      dispBg: (document.querySelectorAll('[data-flow-node]')[1] ? getComputedStyle(document.querySelectorAll('[data-flow-node]')[1]).backgroundImage : ''),
+      writeBg: (sec.querySelectorAll('[data-flow-node]')[0] ? getComputedStyle(sec.querySelectorAll('[data-flow-node]')[0]).backgroundImage : ''),
+      dispBg: (sec.querySelectorAll('[data-flow-node]')[1] ? getComputedStyle(sec.querySelectorAll('[data-flow-node]')[1]).backgroundImage : ''),
       wireBg: (sec.querySelector('[data-flow-wire]') ? getComputedStyle(sec.querySelector('[data-flow-wire]')).backgroundImage : ''),
       targetBg: (sec.querySelector('[data-flow-target]') ? getComputedStyle(sec.querySelector('[data-flow-target]')).backgroundImage : ''),
       arrowColors: [...sec.querySelectorAll('[data-flow-arrow]')].map((a) => getComputedStyle(a.children[0]).backgroundColor),
@@ -748,9 +748,10 @@ test('dev-c — narrative arc pills: info "From this" before the gate, success "
   await expect(body).toContainText('to this');
   // success pill sits between the COME window and the effect frame, emerald-styled
   const geom = await page.evaluate(() => {
-    const chip = document.querySelector('.effetto-chip');
-    const win = document.querySelector('[data-come-pre]');
-    const frame = document.querySelector('.effetto-frame');
+    const mfaSec = document.querySelector('[data-proof-title]')?.closest('section') ?? document;
+    const chip = mfaSec.querySelector('.effetto-chip');
+    const win = mfaSec.querySelector('[data-come-pre]');
+    const frame = mfaSec.querySelector('.effetto-frame');
     if (!chip || !win || !frame) return null;
     const cs = getComputedStyle(chip);
     return {
@@ -976,7 +977,7 @@ test('dev-c — COME window: real verbatim wiring, zero invented comments, no ca
 test('dev-c — proof columns share one top line like standard section columns', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
   const geom = await page.evaluate(() => {
-    const grid = document.querySelector('.proof-grid');
+    const grid = document.querySelector('[data-proof-title]')?.closest('section')?.querySelector('.proof-grid') ?? null;
     if (!grid) return null;
     const [left, right] = [...grid.children];
     const firstVisible = (col) => {
@@ -995,9 +996,10 @@ test('dev-c — proof columns share one top line like standard section columns',
 test('dev-c — the success pill nestles in the gap with even rhythm (user 2026-12-14: pill between gate and effect)', async ({ page }) => {
   await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
   const gaps = await page.evaluate(() => {
-    const win = document.querySelector('.proof-grid .overflow-hidden.rounded-2xl');
-    const chip = document.querySelector('.effetto-chip');
-    const effetto = document.querySelector('.effetto-frame');
+    const mfaSec = document.querySelector('[data-proof-title]')?.closest('section') ?? document;
+    const win = mfaSec.querySelector('.proof-grid .overflow-hidden.rounded-2xl');
+    const chip = mfaSec.querySelector('.effetto-chip');
+    const effetto = mfaSec.querySelector('.effetto-frame');
     if (!win || !chip || !effetto) return null;
     const winBottom = win.getBoundingClientRect().bottom;
     const chipTop = chip.getBoundingClientRect().top;
@@ -1175,4 +1177,47 @@ test('dev-c — PIXEL-TRUTH end-user alignment: title, trafiletto and sibling ti
     expect(paraInset, `prose inset para-vs-title @${width}: title=${pxTitle} para=${pxPara} — must stay a small inset, not a drift`).toBeLessThanOrEqual(28);
     expect(Math.abs(pxSib - pxTitle), `pixel inset sib-vs-title @${width}: title=${pxTitle} sib=${pxSib}`).toBeLessThan(5);
   }
+});
+
+test('dev-c — zero-gen proof section: first proof position, ring title, dev-written window, 4-surface fanout (user 2026-12-15)', async ({ page }) => {
+  await page.goto(BASE + '/en/preview/dev-c/', { waitUntil: 'networkidle' });
+  const r = await page.evaluate(() => {
+    const sec = document.querySelector('[data-zero-gen-proof]');
+    if (!sec) return { missing: true };
+    const rect = (el) => (el ? el.getBoundingClientRect() : null);
+    const title = sec.querySelector('[data-zero-gen-title]');
+    const mfa = document.querySelector('[data-proof-title]');
+    const flow = sec.querySelector('[data-zero-gen-flow]');
+    const drops = [...sec.querySelectorAll('[data-flow-drop]')];
+    const targets = [...sec.querySelectorAll('[data-flow-target]')];
+    const dropDrift = drops.map((d, i) => {
+      const t = targets[i];
+      if (!t) return 999;
+      const dr = rect(d); const tr = rect(t);
+      return Math.abs(dr.x + dr.width / 2 - (tr.x + tr.width / 2));
+    });
+    return {
+      titleText: title?.textContent ?? '',
+      titleColor: title ? getComputedStyle(title).color : '',
+      beforeMfa: !!(title && mfa && (sec.compareDocumentPosition(document.querySelector('[data-proof-title]')?.closest('section')) & Node.DOCUMENT_POSITION_FOLLOWING)),
+      preText: sec.querySelector('[data-zero-gen-pre]')?.textContent ?? '',
+      targetCount: targets.length,
+      targetLabels: targets.map((t) => t.textContent ?? ''),
+      flowText: flow?.textContent ?? '',
+      dropMaxDrift: Math.max(...dropDrift),
+      verse: sec.textContent?.includes('One Class to rule them all') ?? false,
+    };
+  });
+  expect(r.missing).not.toBe(true);
+  expect(r.titleText).toContain('One class to rule them all');
+  expect(r.titleColor).toBe('rgb(255, 255, 255)');
+  expect(r.beforeMfa, 'zero-gen section must come BEFORE the MFA proof section').toBe(true);
+  expect(r.preText).toContain('@Entity');
+  expect(r.preText).toContain('makeServiceRoutes');
+  expect(r.preText).toContain('Deletable');
+  expect(r.targetCount).toBe(4);
+  expect(r.targetLabels.join(' ')).toContain('OpenAPI');
+  expect(r.targetLabels.join(' ')).toContain('audit');
+  expect(r.verse, 'the ring verse epigraph present').toBe(true);
+  expect(r.dropMaxDrift, 'each junction drop centered on its target').toBeLessThanOrEqual(10);
 });
