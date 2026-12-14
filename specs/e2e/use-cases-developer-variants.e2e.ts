@@ -522,6 +522,10 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
         }
         return max;
       })(),
+      titleColors: ['[data-proof-title]', '[data-events-title]'].map((sel) => {
+        const el = document.querySelector(sel);
+        return el ? getComputedStyle(el).color : 'missing';
+      }),
       wireRatio: (() => {
         const w = sec.querySelector('[data-flow-wire]');
         if (!w || !w.parentElement) return 1;
@@ -590,6 +594,8 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.flowText).not.toContain('— qualsiasi');
   expect(r.flowText).not.toContain('— any');
   expect(r.wireRatio).toBeLessThan(0.92);
+  // section titles are pure white — no sky/gradient tint (user directive 2026-12-15)
+  expect(r.titleColors).toEqual(['rgb(255, 255, 255)', 'rgb(255, 255, 255)']);
   // v8: the fan-out junction ATTACHES to the dispatcher — stem centered, zero gap, drops over targets
   expect(r.attachStemDrift).toBeLessThanOrEqual(3);
   expect(r.attachGap).toBeLessThanOrEqual(2);
@@ -766,7 +772,7 @@ test('dev-c — proof section opens with the dev-wow title in the STANDARD secti
   }));
   // bg-clip-text kills subpixel AA (user-verified: glyphs lose their curves)
   // — solid sky-300 keeps full ClearType rendering AND the brand accent
-  expect(accent).toHaveCSS('color', 'rgb(56, 189, 248)');
+  expect(accent).toHaveCSS('color', 'rgb(255, 255, 255)'); // user 2026-12-15: no sky/gradient tint — titles back to pure white
   expect(Number(accStyle.fw)).toBeGreaterThanOrEqual(700);
   // user ratification 2026-12-13: the gradient read non-bold at section-title
   // sizes — the title must appear EXACTLY like "What changes for you": solid
@@ -784,7 +790,7 @@ test('dev-c — proof section opens with the dev-wow title in the STANDARD secti
     fw: getComputedStyle(el).fontWeight,
   }));
   expect(computed.bg).toBe('none');
-  expect(computed.color).toBe('rgb(56, 189, 248)'); // user 2026-12-14: whole title solid sky-400, the forDevs accent
+  expect(computed.color).toBe('rgb(255, 255, 255)'); // user 2026-12-15: pure white — supersedes the sky-400 pin
   expect(Number(computed.fw)).toBeGreaterThanOrEqual(700);
   // and the treatment matches the sibling standard exactly — same classes as "What changes for you"
   const sibCls = await page.locator('h2', { hasText: /what changes/i }).first().getAttribute('class');
