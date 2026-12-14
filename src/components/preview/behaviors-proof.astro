@@ -1,0 +1,144 @@
+---
+/**
+ * behaviors-proof.astro — the WOW behaviors-composition proof section
+ * (topic #4, user ratified 2026-12-15): behaviors compose in the class
+ * signature — Deletable/Auditable/Clonable mixins are real
+ * (dal-v3/src/entities/entity-base.ts:43/66/84, decorator markers
+ * entity-decorators.ts:786/797). The window shows TWO different
+ * compositions — the visual proof it is composition, never a fixed base
+ * class. The flow fans out mute: signature → mixin expansion → three
+ * derived behaviors. Third proof section, right after zero-gen — the
+ * narrative sequel. Same ratified twin layout/grammar.
+ */
+import DocChrome from './doc-chrome.astro';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      title: 'Ogni comportamento è una parola nella firma.',
+      paraA: 'Negli altri framework soft-delete, audit e controllo di concorrenza sono boilerplate sparso in ogni repository. Qui componi la',
+      paraB: 'della classe — e da essa derivano colonne, write-path e superfici',
+      paraC: ': togli una parola e il comportamento sparisce ovunque, insieme.',
+      mono: 'firma',
+      byConstr: 'per costruzione',
+      winNoteA: '// ← soft-delete + restore',
+      winNoteB: '// ← stamps + version su ogni write',
+      winNoteC: '// ← composizione diversa: + provenance del clone, mai editabile',
+      facts: [
+        { lead: '@AuditableField', rest: ' — i decorator marcano le colonne: la metadata deriva e il DAL applica gli stamp alla write path per costruzione — attore incluso.' },
+        { lead: 'version', rest: ' — optimistic lock: due edit concorrenti confliggono invece di corrompere. Nessun check scritto a mano.' },
+        { lead: 'deleted_at', rest: ' — delete non distrugge: restore esiste, le query filtrano i cancellati da sole.' },
+        { lead: 'Clonable', rest: ' — ogni duplicato porta incatenati origine, istante e attore: scritti una volta al clone, mai editabili.' },
+        { lead: 'togli una parola', rest: ' — la superficie si restringe di conseguenza: componi i comportamenti che servono, niente di più.' },
+      ],
+      comeTitle: 'Da così …',
+      effettoTitle: '… a così',
+      srcTitle: 'la firma della classe',
+      srcNote: 'le parole che scegli',
+      midTitle: 'la composizione mixin',
+      midNote: 'i decorator marcano le colonne',
+      t1: 'audit stamps', t1n: 'chi e quando',
+      t2: 'soft-delete', t2n: '+ restore',
+      t3: 'version', t3n: 'optimistic lock',
+    }
+  : {
+      title: 'Every behavior is a word in the signature.',
+      paraA: 'In other frameworks soft-delete, audit and concurrency control are boilerplate scattered across every repository. Here you compose the',
+      paraB: 'of the class — and from it columns, write paths and surfaces derive',
+      paraC: ': remove a word and the behavior disappears everywhere, together.',
+      mono: 'signature',
+      byConstr: 'by construction',
+      winNoteA: '// ← soft-delete + restore',
+      winNoteB: '// ← stamps + version on every write',
+      winNoteC: '// ← a different composition: + clone provenance, never editable',
+      facts: [
+        { lead: '@AuditableField', rest: ' — the decorators mark the columns: the metadata derives and the DAL applies the stamps at the write path by construction — actor included.' },
+        { lead: 'version', rest: ' — optimistic lock: two concurrent edits conflict instead of corrupting. No hand-written check.' },
+        { lead: 'deleted_at', rest: ' — delete does not destroy: restore exists, queries filter the deleted on their own.' },
+        { lead: 'Clonable', rest: ' — every duplicate carries origin, instant and actor bound in: written once at clone time, never editable.' },
+        { lead: 'remove a word', rest: ' — the surface shrinks accordingly: compose the behaviors you need, nothing more.' },
+      ],
+      comeTitle: 'From this …',
+      effettoTitle: '… to this',
+      srcTitle: 'the class signature',
+      srcNote: 'the words you pick',
+      midTitle: 'the mixin composition',
+      midNote: 'the decorators mark the columns',
+      t1: 'audit stamps', t1n: 'who and when',
+      t2: 'soft-delete', t2n: '+ restore',
+      t3: 'version', t3n: 'optimistic lock',
+    };
+---
+
+<section data-behaviors-proof class="px-6 pb-16">
+  <div class="mx-auto max-w-5xl">
+    <h2 data-behaviors-title class="text-2xl font-bold text-white sm:text-3xl">{copy.title}</h2>
+    <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+      <div class="min-w-0 pl-4">
+        <p class="max-w-xl text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<strong class="text-slate-200">{copy.mono}</strong>{' '}{copy.paraB}{' '}<strong class="text-slate-200">{copy.byConstr}</strong>{copy.paraC}</p>
+        <ul class="mt-5 space-y-2.5">
+          {copy.facts.map((fact) => (
+            <li class="flex gap-2.5 text-sm leading-relaxed text-slate-400">
+              <span style="color: #38bdf8; flex-shrink: 0;">▸</span>
+              <span><code class="rounded bg-slate-800 px-1 text-sky-300">{fact.lead}</code>{fact.rest}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #7dd3fc;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
+          <DocChrome path="/dal/dev/entities" />
+          <pre data-behaviors-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">"customer"</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">CustomerEntity</span> <span class="text-violet-400">extends</span></div>
+<div style="white-space: pre;">  <span class="text-amber-300">Deletable</span>(  <span class="text-slate-500">&#32;{copy.winNoteA}</span></div>
+<div style="white-space: pre;">    <span class="text-amber-300">Auditable</span>(  <span class="text-slate-500">&#32;{copy.winNoteB}</span></div>
+<div style="white-space: pre;">      EntityBase)) &lbrace;</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Key</span>() <span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span> &rbrace;) uuid!: UUID;</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; length: <span class="text-amber-400">200</span> &rbrace;) display_name!: string;</div>
+<div style="white-space: pre;">&rbrace;</div>
+<div style="white-space: pre; margin-top: 8px;"><span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">"report_template"</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">ReportTemplateEntity</span> <span class="text-violet-400">extends</span></div>
+<div style="white-space: pre;">  <span class="text-amber-300">Clonable</span>(<span class="text-amber-300">Auditable</span>(EntityBase)) &lbrace;  <span class="text-slate-500">&#32;{copy.winNoteC}</span></div>
+</pre>
+        </div>
+        <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
+        <div class="mt-3" data-behaviors-flow style="display: flex; flex-direction: column; gap: 0; padding: 4px 0 2px;">
+          <div data-flow-node data-flow-bg="uniform" style="align-self: center; display: flex; align-items: center; gap: 8px; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #7dd3fc, #6366f1) border-box; border-radius: 10px; padding: 9px 16px; font-family: ui-monospace, monospace; font-size: 11px; color: #f1f5f9;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><span style="display: flex; flex-direction: column;"><span data-flow-main style="font-weight: 700;">{copy.srcTitle}</span><span data-flow-note style="color: #94a3b8; font-size: 9.5px; margin-top: 1px;">{copy.srcNote}</span></span></div>
+          <div data-flow-arrow style="display: flex; flex-direction: column; align-items: center; align-self: center; width: 14px;"><div style="width: 3px; height: 22px; background: #6366f1;"></div><div style="width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid #6366f1;"></div></div>
+          <div data-flow-node data-flow-bg="uniform" style="align-self: center; display: flex; align-items: center; gap: 8px; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #a78bfa, #9333ea) border-box; border-radius: 10px; padding: 9px 16px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <div>
+              <div data-flow-main style="font-family: ui-monospace, monospace; font-size: 11px; color: #ede9fe; font-weight: 700;">{copy.midTitle}</div>
+              <div data-flow-note style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #b8b3d9; margin-top: 2px;">{copy.midNote}</div>
+            </div>
+          </div>
+          <div data-flow-junction data-flow-arrow style="position: relative; height: 32px; margin-top: 0;">
+            <div style="position: absolute; left: 50%; margin-left: -1.5px; top: 0; width: 3px; height: 9px; background: #818cf8;"></div>
+            <div style="position: absolute; top: 9px; height: 3px; left: calc(16.6667% - 3px); right: calc(16.6667% - 3px); background: #818cf8;"></div>
+            {[16.6667, 50, 83.3333].map((x) => (
+              <div data-flow-drop style={`position: absolute; top: 12px; left: calc(${x}% - 4.5px); width: 3px; display: flex; flex-direction: column; align-items: center;`}>
+                <div style="width: 3px; height: 11px; background: #818cf8;"></div>
+                <div style="width: 0; height: 0; margin-left: -5.5px; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid #818cf8; transform: translateX(5.5px);"></div>
+              </div>
+            ))}
+          </div>
+          <div style="display: flex; gap: 8px;">
+            {[copy.t1, copy.t2, copy.t3].map((t, i) => (
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                <div data-flow-target data-flow-bg="uniform" style="align-self: stretch; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #38bdf8, #2563eb) border-box; border-radius: 10px; padding: 8px 6px; text-align: center;">
+                  <div data-flow-main style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #e0f2fe; font-weight: 700;">{t}</div>
+                  <div data-flow-note style="font-family: ui-monospace, monospace; font-size: 8.5px; color: #9fc5b8; margin-top: 2px;">{[copy.t1n, copy.t2n, copy.t3n][i]}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

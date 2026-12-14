@@ -10,6 +10,7 @@ import DevVariantShell from '../../../components/preview/dev-variant-shell.astro
 import MfaStepupProof from '../../../components/preview/mfa-stepup-proof.astro';
 import EventsProof from '../../../components/preview/events-proof.astro';
 import ZeroGenProof from '../../../components/preview/zero-gen-proof.astro';
+import BehaviorsProof from '../../../components/preview/behaviors-proof.astro';
 
 export const prerender = true;
 
@@ -351,6 +352,7 @@ const copy = COPY[langCode === 'it' ? 'it' : 'en'];
 
 <DevVariantShell lang={langCode} copy={copy}>
   <ZeroGenProof lang={langCode} />
+  <BehaviorsProof lang={langCode} />
   <MfaStepupProof lang={langCode} />
   <EventsProof lang={langCode} />
 </DevVariantShell>
