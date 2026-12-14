@@ -522,6 +522,15 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
         }
         return max;
       })(),
+      noteOnOwnLine: (() => {
+        const notes = [...sec.querySelectorAll('[data-flow-note]')];
+        if (!notes.length) return false;
+        return notes.every((n) => {
+          const main = n.parentElement?.querySelector('[data-flow-main]');
+          if (!main) return false;
+          return n.getBoundingClientRect().top > main.getBoundingClientRect().top + 4;
+        });
+      })(),
       flowFillAlpha: (() => {
         const el = sec.querySelector('[data-flow-wire]');
         if (!el) return false;
@@ -579,6 +588,8 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.attachGap).toBeLessThanOrEqual(2);
   expect(r.dropMaxDrift).toBeLessThanOrEqual(4);
   expect(r.dropGap).toBeLessThanOrEqual(3);
+  // v9: secondary texts are on their own line inside the shapes
+  expect(r.noteOnOwnLine).toBe(true);
   expect(r.flowText).toContain('Entity events with diff evidences');
   // v7: every flow shape carries an icon; the wire's is the amber zap
   expect(r.shapeIcons).toBe(5);
