@@ -31,36 +31,42 @@ const PRODUCTION_ROUTES = [
   '/en/demo/versions/',
 ] as const;
 
-const GENERIC_COPY: Record<string, { title: string; text: string; contact: string }> = {
+const GENERIC_COPY: Record<string, { title: string; text: string; contact: string; docs: string }> = {
   en: {
     title: 'Have you ever seen a backoffice like this? No, seriously — does it exist?',
     text: "Clone the repo, follow the quick-start, and you're in production with an architecture your future developers will thank you for choosing.",
     contact: 'Get in touch',
+    docs: 'Read the documentation',
   },
   it: {
     title: 'Hai mai visto un backoffice così? No, sul serio, esiste ?',
     text: "Clona il repo, segui il quick-start, e sei in produzione con un'architettura per cui i tuoi futuri sviluppatori ti ringrazieranno.",
     contact: 'Contattaci',
+    docs: 'Leggi la Documentazione',
   },
   de: {
     title: 'Haben Sie schon einmal ein Backoffice wie dieses gesehen? Nein, im Ernst — existiert es?',
     text: 'Repo klonen, Quick-Start folgen, und Sie sind in Produktion mit einer Architektur, für die Ihre zukünftigen Entwickler dankbar sein werden.',
     contact: 'Kontaktiere uns',
+    docs: 'Dokumentation lesen',
   },
   es: {
     title: '¿Has visto alguna vez un backoffice así? No, en serio: ¿existe?',
     text: 'Clona el repo, sigue el quick-start, y estás en producción con una arquitectura por la que tus futuros desarrolladores te agradecerán.',
     contact: 'Contáctanos',
+    docs: 'Leer la documentación',
   },
   pt: {
     title: 'Já viste um backoffice assim? Não, a sério: existe?',
     text: 'Clona o repo, segue o quick-start, e estás em produção com uma arquitetura pela qual os teus futuros desenvolvedores te agradecerão.',
     contact: 'Contacta-nos',
+    docs: 'Ler a documentação',
   },
   fr: {
     title: 'Avez-vous déjà vu un backoffice pareil ? Non, sérieusement : existe-t-il ?',
     text: 'Clonez le repo, suivez le quick-start, et vous êtes en production avec une architecture dont vos futurs développeurs vous remercieront.',
     contact: 'Contacte-nous',
+    docs: 'Lire la documentation',
   },
 };
 
@@ -112,6 +118,9 @@ test('home renders the localized generic title, unchanged existing subclaim, and
     await expect(cta, `${lang}: generic title`).toContainText(copy.title);
     await expect(cta, `${lang}: existing finalCta.text stays as the subclaim`).toContainText(copy.text);
     await expect(cta.locator('[data-final-cta-contact]'), `${lang}: localized contact label`).toHaveText(copy.contact);
+    const docsCta = cta.locator('[data-final-cta-docs]');
+    await expect(docsCta, `${lang}: docs CTA says documentation, not architecture`).toHaveText(copy.docs);
+    await expect(docsCta, `${lang}: no architecture wording remains in the docs CTA`).not.toContainText(/archit/i);
   }
 });
 
