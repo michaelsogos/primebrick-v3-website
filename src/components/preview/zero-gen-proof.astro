@@ -99,6 +99,12 @@ const copy = it
 <div style="white-space: pre;">  <span class="text-violet-400">@Key</span>() <span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span> &rbrace;) uuid!: UUID;</div>
 <div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; length: <span class="text-amber-400">200</span>, nullable: <span class="text-amber-400">false</span> &rbrace;) display_name!: string;</div>
 <div style="white-space: pre;">&rbrace;</div>
+<div style="white-space: pre; margin-top: 8px;"><span class="text-violet-400">export const</span> customerEntityDecls: <span class="text-sky-300">EntityRouteDecl</span>[] = [&lbrace;</div>
+<div style="white-space: pre;">  entityName: <span class="text-emerald-400">"customer"</span>,</div>
+<div style="white-space: pre;">  service: <span class="text-violet-400">new</span> <span class="text-amber-300">CustomersService</span>(),</div>
+<div style="white-space: pre;">  meta: customerMeta,</div>
+<div style="white-space: pre;">  permissions: &lbrace; create: writePerms, update: writePerms, &hellip; &rbrace;,</div>
+<div style="white-space: pre;">&rbrace;];</div>
 <div style="white-space: pre; margin-top: 8px;"><span class="text-violet-400">export const</span> routeHandler = <span class="text-amber-300">makeServiceRoutes</span>(&lbrace;</div>
 <div style="white-space: pre;">  entities: customerEntityDecls,  <span class="text-slate-500">&#32;{copy.winNote}</span></div>
 <div style="white-space: pre;">&rbrace;);</div>

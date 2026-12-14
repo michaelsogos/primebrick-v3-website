@@ -1248,3 +1248,20 @@ test('dev-c — hero ring verse is enlarged: noticeable, one step below the tagl
   expect(vs).toBeGreaterThanOrEqual(17);
   expect(vs).toBeLessThan(20);
 });
+
+test('dev-c zero-gen window — shows the example entity decls graph so the loop closes visually (user 2026-12-15)', async ({ page }) => {
+  await page.goto(BASE + '/en/preview/dev-c/', { waitUntil: 'networkidle' });
+  const pre = page.locator('[data-zero-gen-pre]');
+  const txt = await pre.textContent();
+  // the decl array itself is now in the window — the dev sees where customerEntityDecls comes from
+  expect(txt).toContain('customerEntityDecls');
+  expect(txt).toContain('EntityRouteDecl');
+  expect(txt).toContain('entityName:');
+  expect(txt).toContain('service:');
+  expect(txt).toContain('permissions:');
+  // and it appears BEFORE the makeServiceRoutes usage (declaration order)
+  const declIdx = (txt ?? '').indexOf('EntityRouteDecl');
+  const useIdx = (txt ?? '').indexOf('makeServiceRoutes');
+  expect(declIdx).toBeGreaterThan(-1);
+  expect(declIdx).toBeLessThan(useIdx);
+});
