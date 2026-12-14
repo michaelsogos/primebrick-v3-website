@@ -72,7 +72,6 @@ export const translations = {
       headline: 'The definitive backoffice platform',
       subheadline: 'Primebrick v3 is an open-source platform that defines infrastructure, architecture, and coding rules according to best practices. MIT license: use it in commercial projects, no strings attached.',
       ctaGithub: 'See on GitHub®',
-      ctaArchitecture: 'Discover the architecture',
       rotatingPhrases: [
         'serious builders, software architects, visionary CTOs',
         'visionary entrepreneurs who start from scratch and want fast time-to-market',
@@ -566,7 +565,6 @@ export const translations = {
       headline: 'La piattaforma backoffice definitiva',
       subheadline: 'Primebrick v3 è una piattaforma open-source che definisce infrastruttura, architettura e regole di codifica secondo le best practice. Licenza MIT: usalo in progetti commerciali, senza vincoli.',
       ctaGithub: 'Vedi su GitHub®',
-      ctaArchitecture: 'Scopri l\'architettura',
       rotatingPhrases: [
         'builder seri, architetti software, CTO visionari',
         'imprenditori visionari che partono da zero e vogliono un time-to-market rapido',
@@ -1060,7 +1058,6 @@ export const translations = {
       headline: 'Die definitive Backoffice-Plattform',
       subheadline: 'Primebrick v3 ist eine Open-Source-Plattform, die Infrastruktur, Architektur und Codierungsregeln nach Best Practices definiert. MIT-Lizenz: kommerzielle Nutzung ohne Einschränkungen.',
       ctaGithub: 'Auf GitHub® ansehen',
-      ctaArchitecture: 'Architektur entdecken',
       rotatingPhrases: [
         'seriöse Builder, Softwarearchitekten, visionäre CTOs',
         'visionäre Unternehmer, die bei null anfangen und schnelle Time-to-Market wollen',
@@ -1554,7 +1551,6 @@ export const translations = {
       headline: 'La plataforma backoffice definitiva',
       subheadline: 'Primebrick v3 es una plataforma open-source que define infraestructura, arquitectura y reglas de codificación según las mejores prácticas. Licencia MIT: úsalo en proyectos comerciales sin ataduras.',
       ctaGithub: 'Ver en GitHub®',
-      ctaArchitecture: 'Descubre la arquitectura',
       rotatingPhrases: [
         'builders serios, arquitectos de software, CTOs visionarios',
         'emprendedores visionarios que empiezan desde cero y quieren un time-to-market rápido',
@@ -2048,7 +2044,6 @@ export const translations = {
       headline: 'A plataforma backoffice definitiva',
       subheadline: 'Primebrick v3 é uma plataforma open-source que define infraestrutura, arquitetura e regras de codificação segundo as melhores práticas. Licença MIT: use em projetos comerciais, sem amarras.',
       ctaGithub: 'Ver no GitHub®',
-      ctaArchitecture: 'Descobrir a arquitetura',
       rotatingPhrases: [
         'builders sérios, arquitetos de software, CTOs visionários',
         'empreendedores visionários que começam do zero e querem um time-to-market rápido',
@@ -2542,7 +2537,6 @@ export const translations = {
       headline: 'La plateforme backoffice définitive',
       subheadline: 'Primebrick v3 est une plateforme open-source qui définit l\'infrastructure, l\'architecture et les règles de codage selon les meilleures pratiques. Licence MIT : utilisation commerciale sans contraintes.',
       ctaGithub: 'Voir sur GitHub®',
-      ctaArchitecture: 'Découvrir l\'architecture',
       rotatingPhrases: [
         'builders sérieux, architectes logiciels, CTO visionnaires',
         'entrepreneurs visionnaires qui partent de zéro et veulent un time-to-market rapide',

@@ -167,3 +167,42 @@ describe('production home — merge evidence: final CTA, banner, SOC rotating ph
     }
   });
 });
+
+describe('hero second CTA IS the documentation action — unified language (user mandate 2026-12-15)', () => {
+  const langs = ['en', 'it', 'de', 'es', 'pt', 'fr'] as const;
+  const docsLabels: Record<string, string> = {
+    en: 'Read the documentation', it: 'Leggi la Documentazione', de: 'Dokumentation lesen',
+    es: 'Leer la documentación', pt: 'Ler a documentação', fr: 'Lire la documentation',
+  };
+  const archLabels: Record<string, string> = {
+    en: 'Discover the architecture', it: "Scopri l'architettura", de: 'Architektur entdecken',
+    es: 'Descubre la arquitectura', pt: 'Descobrir a arquitetura', fr: "Découvrir l'architecture",
+  };
+
+  test('no architecture-CTA label survives anywhere in the rendered home, ×6', async () => {
+    for (const lang of langs) {
+      const page = await fragmentsOf(`/${lang}/`);
+      expect(page.html, `${lang}: old architecture CTA label still rendered`).not.toContain(archLabels[lang]);
+    }
+  });
+
+  test('the documentation label renders exactly twice — hero CTA + final CTA, ×6', async () => {
+    for (const lang of langs) {
+      const page = await fragmentsOf(`/${lang}/`);
+      const count = page.html.split(docsLabels[lang]).length - 1;
+      expect(count, `${lang}: docs label must appear in hero AND final CTA`).toBe(2);
+    }
+  });
+
+  test('at least two silver-gradient documentation anchors exist — hero inherits the ratified style', async () => {
+    const page = await fragmentsOf('/en/');
+    const matches = page.html.match(/<a[^>]*from-neutral-100[^>]*>/g) ?? [];
+    expect(matches.length, 'hero docs CTA must carry the silver greyscale gradient like the final CTA').toBeGreaterThanOrEqual(2);
+  });
+
+  test('no ghost-styled anchor to docs.primebrick.dev survives — the hero ghost is gone', async () => {
+    const page = await fragmentsOf('/en/');
+    const ghostDocs = page.html.match(/<a[^>]*border-slate-700[^>]*>[\s\S]{0,400}?docs\.primebrick\.dev/g) ?? [];
+    expect(ghostDocs.length, 'a ghost-styled docs anchor still exists').toBe(0);
+  });
+});
