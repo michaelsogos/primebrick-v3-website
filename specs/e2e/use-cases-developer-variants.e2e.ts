@@ -1304,7 +1304,7 @@ test('dev-c — proof section order: caching right after behaviors (user 2026-12
     const attrs = ['data-zero-gen-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof'];
     const names = ['zeroGen', 'behaviors', 'caching', 'mfa', 'events', 'openapi'];
     const found: string[] = [];
-    document.querySelectorAll(attrs.join(',')).forEach((el) => {
+    document.querySelectorAll(attrs.map((a) => `[${a}]`).join(',')).forEach((el) => {
       attrs.forEach((a, i) => { if (el.hasAttribute(a)) found.push(names[i]); });
     });
     return found;
