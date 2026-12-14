@@ -18,7 +18,9 @@ const it = lang === 'it';
 
 const copy = it
   ? {
-      title: 'I comportamenti sono mixin nella firma della classe.',
+      titlePre: 'I comportamenti sono ',
+      titleAccent: 'mixin',
+      titlePost: ' nella firma della classe.',
       paraA: 'Ogni mixin — Deletable, Auditable, Clonable — è un comportamento completo e autonomo: lo componi nella',
       paraB: 'della classe — e da essa derivano colonne, write-path e superfici',
       paraC: ': rimuovi un mixin e il comportamento sparisce ovunque, insieme. Negli altri framework lo stesso comportamento è boilerplate sparso in ogni repository.',
@@ -45,7 +47,9 @@ const copy = it
       t3: 'version', t3n: 'optimistic lock',
     }
   : {
-      title: 'Behaviors are mixins in the class signature.',
+      titlePre: 'Behaviors are ',
+      titleAccent: 'mixins',
+      titlePost: ' in the class signature.',
       paraA: 'Every mixin — Deletable, Auditable, Clonable — is a complete, self-contained behavior: you compose it into the',
       paraB: 'of the class — and from it columns, write paths and surfaces derive',
       paraC: ': remove a mixin and the behavior disappears everywhere, together. In other frameworks the same behavior is boilerplate scattered across every repository.',
@@ -75,18 +79,18 @@ const copy = it
 
 <section data-behaviors-proof class="px-6 pb-16">
   <div class="mx-auto max-w-5xl">
-    <h2 data-behaviors-title class="text-2xl font-bold text-white sm:text-3xl">{copy.title}</h2>
+    <h2 data-behaviors-title class="text-2xl font-bold text-white sm:text-3xl">{copy.titlePre}<span data-title-accent style="background-image: linear-gradient(90deg, #a78bfa, #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}</h2>
     <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
       <div class="min-w-0 pl-4">
         <p class="max-w-xl text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<strong class="text-slate-200">{copy.mono}</strong>{' '}{copy.paraB}{' '}<strong class="text-slate-200">{copy.byConstr}</strong>{copy.paraC}</p>
-        <ul class="mt-5 space-y-2.5">
+        <dl style="margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
           {copy.facts.map((fact) => (
-            <li class="flex gap-2.5 text-sm leading-relaxed text-slate-400">
-              <span style="color: #38bdf8; flex-shrink: 0;">▸</span>
-              <span><code class="rounded bg-slate-800 px-1 text-sky-300">{fact.lead}</code>{fact.rest}</span>
-            </li>
+            <div class="proof-fact" style="border-left: 2px solid rgba(56, 189, 248, 0.35); padding-left: 0.9rem;">
+              <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em; font-family: ui-monospace, monospace;">{fact.lead}</dt>
+              <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.rest.replace(/^ — /, '')}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </div>
       <div class="min-w-0">
         <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #7dd3fc;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>

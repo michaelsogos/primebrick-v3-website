@@ -21,7 +21,9 @@ const it = lang === 'it';
 
 const copy = it
   ? {
-      title: 'La cache che abiliti. E mai più stale nei client.',
+      titlePre: 'La ',
+      titleAccent: 'cache',
+      titlePost: ' che abiliti. E mai più stale nei client.',
       paraA: 'Ogni entità può essere cached senza interventi dev: una parola nella',
       paraB: 'e la piattaforma applica il cache-aside da manuale — server-side, dove ne beneficia tutta la struttura backend,',
       paraC: '. Non è una feature spuntata da una checklist: è implementata come deve essere. E alla peggio un refresh del browser è sempre il rimedio funzionante — la fonte di verità resta il database, mai la cache.',
@@ -47,7 +49,9 @@ const copy = it
       t3: 'redis giù', t3n: 'cade al db',
     }
   : {
-      title: 'The cache you just enable. And never stale in clients again.',
+      titlePre: 'The ',
+      titleAccent: 'cache',
+      titlePost: ' you just enable. And never stale in clients again.',
       paraA: 'Every entity can be cached with zero dev effort: one word in the',
       paraB: 'and the platform applies textbook cache-aside — server-side, where the whole backend structure benefits,',
       paraC: '. Not a checkbox feature: it is implemented the way it must be. And if anything ever went wrong, a browser refresh is always the working remedy — the source of truth stays the database, never the cache.',
@@ -76,18 +80,18 @@ const copy = it
 
 <section data-caching-proof class="px-6 pb-16">
   <div class="mx-auto max-w-5xl">
-    <h2 data-caching-title class="text-2xl font-bold text-white sm:text-3xl">{copy.title}</h2>
+    <h2 data-caching-title class="text-2xl font-bold text-white sm:text-3xl">{copy.titlePre}<span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}</h2>
     <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
       <div class="min-w-0 pl-4">
         <p class="max-w-xl text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<strong class="text-slate-200">{copy.mono}</strong>{' '}{copy.paraB}{' '}<strong class="text-slate-200">{copy.byConstr}</strong>{copy.paraC}</p>
-        <ul class="mt-5 space-y-2.5">
+        <dl style="margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
           {copy.facts.map((fact) => (
-            <li class="flex gap-2.5 text-sm leading-relaxed text-slate-400">
-              <span style="color: #38bdf8; flex-shrink: 0;">▸</span>
-              <span><code class="rounded bg-slate-800 px-1 text-sky-300">{fact.lead}</code>{fact.rest}</span>
-            </li>
+            <div class="proof-fact" style="border-left: 2px solid rgba(56, 189, 248, 0.35); padding-left: 0.9rem;">
+              <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em; font-family: ui-monospace, monospace;">{fact.lead}</dt>
+              <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.rest.replace(/^ — /, '')}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </div>
       <div class="min-w-0">
         <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #7dd3fc;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>

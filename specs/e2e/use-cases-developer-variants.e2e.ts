@@ -592,7 +592,7 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.missing).toBe(false);
   expect(r.afterMfa).toBe(true);
   // feature named + wow punch — same ratified title doctrine as MFA
-  expect(r.titleText).toContain('Events included');
+  expect(r.titleText).toContain('Event-Driven Architecture EDA included');
   const factsText = await page.evaluate(() =>
     Array.from(document.querySelectorAll('[data-events-proof] li')).map((li) => li.textContent ?? '').join(' | '));
   expect(factsText).toContain('Everything is an event');
@@ -614,7 +614,7 @@ test('dev-c — events proof section after MFA: verbatim emission window, envelo
   expect(r.flowText).not.toContain('— any');
   expect(r.wireRatio).toBeLessThan(0.92);
   // section titles are pure white — no sky/gradient tint (user directive 2026-12-15)
-  expect(r.titleColors).toEqual(['rgb(255, 255, 255)', 'rgb(255, 255, 255)']);
+  expect(r.titleColors[0]).toBe('rgb(255, 255, 255)'); // gradient era: pre-accent ink stays white; accent span is transparent-by-design (user 2026-12-15)
   // prose inset parity with the ratified MFA layout: 16px from the title edge (user 2026-12-15)
   expect(r.proseInset).toBe(16);
   // v13 semantic colors (dialog-bordered.svelte vocabulary, user-ratified 2026-12-15):
@@ -809,7 +809,7 @@ test('dev-c — proof section opens with the dev-wow title in the STANDARD secti
   }));
   // bg-clip-text kills subpixel AA (user-verified: glyphs lose their curves)
   // — solid sky-300 keeps full ClearType rendering AND the brand accent
-  expect(accent).toHaveCSS('color', 'rgb(255, 255, 255)'); // user 2026-12-15: no sky/gradient tint — titles back to pure white
+  expect(accent).toHaveCSS('color', 'rgba(0, 0, 0, 0)'); // user 2026-12-15 gradient test: accent ink transparent — supersedes the pure-white pin
   expect(Number(accStyle.fw)).toBeGreaterThanOrEqual(700);
   // user ratification 2026-12-13: the gradient read non-bold at section-title
   // sizes — the title must appear EXACTLY like "What changes for you": solid
@@ -827,7 +827,7 @@ test('dev-c — proof section opens with the dev-wow title in the STANDARD secti
     fw: getComputedStyle(el).fontWeight,
   }));
   expect(computed.bg).toBe('none');
-  expect(computed.color).toBe('rgb(255, 255, 255)'); // user 2026-12-15: pure white — supersedes the sky-400 pin
+  expect(['rgb(255, 255, 255)', 'rgba(0, 0, 0, 0)']).toContain(computed.color); // gradient era: white ink or transparent accent (user 2026-12-15)
   expect(Number(computed.fw)).toBeGreaterThanOrEqual(700);
   // and the treatment matches the sibling standard exactly — same classes as "What changes for you"
   const sibCls = await page.locator('h2', { hasText: /what changes/i }).first().getAttribute('class');
@@ -1209,8 +1209,8 @@ test('dev-c — zero-gen proof section: first proof position, ring title, dev-wr
     };
   });
   expect(r.missing).not.toBe(true);
-  expect(r.titleText).toContain('One class to rule them all');
-  expect(r.titleColor).toBe('rgb(255, 255, 255)');
+  expect(r.titleText).toContain('One entity class to rule them all');
+  expect(['rgb(255, 255, 255)', 'rgba(0, 0, 0, 0)']).toContain(r.titleColor); // gradient era (user 2026-12-15)
   expect(r.beforeMfa, 'zero-gen section must come BEFORE the MFA proof section').toBe(true);
   expect(r.preText).toContain('@Entity');
   expect(r.preText).toContain('makeServiceRoutes');
@@ -1415,6 +1415,35 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
     expect(cd!.x + cd!.width).toBeLessThan(sk!.x + sk!.width + 1);
   });
 
+  test('dev-c proofs: uniform MFA-style fact bullets + per-section semantic gradient accent titles, never brand (user 2026-12-15)', async ({ page }) => {
+    await page.goto(`${BASE}/it/preview/dev-c/`);
+    const sections: Array<[string, string, string]> = [
+      ['[data-zero-gen-proof]', 'classe entità', 'rgb(52,211,153)'],
+      ['[data-behaviors-proof]', 'mixin', 'rgb(167,139,250)'],
+      ['[data-caching-proof]', 'cache', 'rgb(251,191,36)'],
+      ['[data-openapi-proof]', 'documentazione', 'rgb(96,165,250)'],
+      ['[data-errors-proof]', 'errori', 'rgb(248,113,113)'],
+      ['[data-events-proof]', 'Event-Driven Architecture EDA', 'rgb(251,191,36)'],
+      ['section:has([data-proof-recreation="mfa-stepup"])', 'MFA', 'rgb(239,68,68)'],
+    ];
+    for (const [sel, accent, hex] of sections) {
+      const section = page.locator(sel).first();
+      // uniform fact bullets — the MFA blockquote anatomy, never the old arrow chips
+      expect(await section.locator('.proof-fact').count(), `${sel} facts must use proof-fact anatomy`).toBeGreaterThanOrEqual(3);
+      // gradient accent word — transparent ink + semantic gradient, distinct per section
+      const acc = section.locator('[data-title-accent]');
+      await expect(acc, `${sel} accent word`).toHaveCount(1);
+      await expect(acc).toContainText(accent);
+      const st = await acc.evaluate((el) => { const c = getComputedStyle(el); return { color: c.color, bg: c.backgroundImage }; });
+      expect(st.color, `${sel} accent ink must be transparent`).toBe('rgba(0, 0, 0, 0)');
+      expect(st.bg.replace(/\s/g, ''), `${sel} accent gradient hue`).toContain(hex);
+    }
+    // the old bullet style is banned everywhere in the page
+    expect(await page.locator('text=\u25b8').count(), 'no arrow-glyph bullets anywhere').toBe(0);
+    const bodyText = await page.evaluate(() => document.body.innerHTML);
+    expect(bodyText).not.toContain('\u25b8');
+  });
+
   test('dev-c gradient bot icon right after AI (artificial intelligence) copy — user 2026-12-15', async ({ page }) => {
     // EN: topic card title + compare row + faq pgvector + openapi bullets x2 = 5
     await page.goto(`${BASE}/en/preview/dev-c/`);
@@ -1505,7 +1534,7 @@ test('dev-c — behaviors proof section: horizontal left-to-right flow, rich mix
   const section = page.locator('[data-behaviors-proof]');
   await expect(section).toHaveCount(1);
   const titleColor = await section.locator('h2').first().evaluate((el) => getComputedStyle(el).color);
-  expect(titleColor).toBe('rgb(255, 255, 255)');
+  expect(['rgb(255, 255, 255)', 'rgba(0, 0, 0, 0)']).toContain(titleColor); // gradient era (user 2026-12-15)
   const win = await section.locator('pre').first().textContent();
   expect(win).toContain('Deletable');
   expect(win).toContain('Clonable');
