@@ -205,7 +205,7 @@ const COPY = {
       {
         title: 'Niente da generare, niente da rigenerare',
         icon: ICONS.bolt,
-        body: 'Non esiste un comando di scaffolding perché non c\u2019è niente da scaffoldare. Dichiari l\u2019entità una volta; gli endpoint CRUD, la specifica OpenAPI, la admin UI e l\u2019audit trail derivano dai suoi metadati a runtime. Niente drift tra schema e codice, niente file generati che invecchiano, niente "ricordati di rilanciare il generatore" — perché non esiste.',
+        body: 'Non esiste un comando di scaffolding perché non c\u2019è niente da scaffoldare. Dichiari l\u2019entità una volta; gli endpoint CRUD, la specifica OpenAPI, la admin UI e l\u2019audit trail derivano dai suoi metadati a runtime. Niente disallineamento tra schema e codice, niente file generati che invecchiano, niente "ricordati di rilanciare il generatore" — perché non esiste.',
       },
       {
         title: 'Agent AI, cablati per davvero',
@@ -233,7 +233,7 @@ const COPY = {
         body: 'I tipi delle colonne sono dichiarati, enforced dal lint e portati sul wire come snake_case end-to-end — niente rinomine DTO. Persino le date calendario sono branded string pg→entity→JSON→FE, perché una data non ha timezone e un oggetto <code class="rounded bg-slate-800 px-1 text-sky-300">Date</code> sposterebbe silenziosamente il giorno. Cambi il tipo di una colonna e il compilatore trova ogni consumatore, prima dei tuoi utenti.',
       },
       {
-        title: 'OpenAPI che non può andare in drift',
+        title: 'OpenAPI che non può disallinearsi',
         icon: ICONS.doc,
         body: 'Una dichiarazione — <code class="rounded bg-slate-800 px-1 text-sky-300">makeServiceRoutes</code> — produce sia i router che <code class="rounded bg-slate-800 px-1 text-sky-300">/api/v1/openapi.json</code>. La spec è una proiezione delle route, non un file che mantieni. Non può mentire su cosa fa l\u2019API.',
       },
@@ -323,7 +323,7 @@ const COPY = {
     faq: [
       {
         q: 'Davvero non c\u2019è generazione di codice?',
-        a: 'Davvero nessuna — ed è il punto. Il codice generato è una fotografia che va in drift dallo schema appena lo modifichi. Il comportamento derivato non può andare in drift, perché è computato dai metadati vivi a ogni boot. Il file che scrivi è l\u2019unica copia della verità.',
+        a: 'Davvero nessuna — ed è il punto. Il codice generato è una fotografia che si disallinea dallo schema appena lo modifichi. Il comportamento derivato non può disallinearsi, perché è computato dai metadati vivi a ogni boot. Il file che scrivi è l\u2019unica copia della verità.',
       },
       {
         q: 'Come funziona l\u2019assistente in-prodotto?',

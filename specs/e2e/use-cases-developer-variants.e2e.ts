@@ -1293,9 +1293,18 @@ test('dev-c — openapi proof section: entity+decl window, derived yaml spec ins
   expect(await section.locator('[data-flow-node]').count()).toBe(0);
   const prose = await section.locator('.proof-grid > div:first-child').textContent();
   expect(prose).toContain('RFC7807');
-  expect(prose).toContain('drift');
+  expect(prose).toContain('disalline');
   await page.goto(`${BASE}/en/preview/dev-c/`);
   await expect(page.locator('section[data-openapi-proof] [data-openapi-title]')).toHaveText('Documentation cannot lie. It is the route table.');
+});
+
+test('dev-c — IT copy never uses drift-words: disallineare is the italian dev vocabulary (user 2026-12-15)', async ({ page }) => {
+  await page.goto(`${BASE}/it/preview/dev-c/`);
+  const body = await page.textContent('body');
+  expect(body).not.toMatch(/drift/i);
+  await page.goto(`${BASE}/en/preview/dev-c/`);
+  const enBody = await page.textContent('body');
+  expect(enBody).toContain('drift'); // EN keeps it — english devs say drift
 });
 
 test('dev-c — proof section order: caching right after behaviors (user 2026-12-15)', async ({ page }) => {
