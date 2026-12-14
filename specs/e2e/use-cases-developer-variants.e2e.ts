@@ -1266,6 +1266,20 @@ test('dev-c zero-gen window — shows the example entity decls graph so the loop
   expect(declIdx).toBeLessThan(useIdx);
 });
 
+test('dev-c — proof section order: caching right after behaviors (user 2026-12-15)', async ({ page }) => {
+  await page.goto(`${BASE}/it/preview/dev-c/`);
+  const order = await page.evaluate(() => {
+    const attrs = ['data-zero-gen-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof'];
+    const names = ['zeroGen', 'behaviors', 'caching', 'mfa', 'events'];
+    const found: string[] = [];
+    document.querySelectorAll('section').forEach((sec) => {
+      attrs.forEach((a, i) => { if (sec.hasAttribute(a)) found.push(names[i]); });
+    });
+    return found;
+  });
+  expect(order).toEqual(['zeroGen', 'behaviors', 'caching', 'mfa', 'events']);
+});
+
 test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabricated numbers', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const section = page.locator('section[data-caching-proof]');
