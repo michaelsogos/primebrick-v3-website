@@ -7,13 +7,18 @@
     "node": "24"
   },
   "scripts": {
+    "predev": "pnpm run check",
     "dev": "astro dev",
+    "prebuild": "pnpm run check && pnpm run test:static",
     "build": "astro build",
+    "postbuild": "node scripts/check-orphans.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "vitest run",
-    "build:full": "pnpm install && astro build && node scripts/check-orphans.mjs",
-    "deploy": "astro build && wrangler deploy"
+    "test": "pnpm run check && vitest run",
+    "test:static": "vitest run",
+    "test:e2e": "playwright test",
+    "build:full": "pnpm install && pnpm run build",
+    "deploy": "pnpm run build && wrangler deploy"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.9",
