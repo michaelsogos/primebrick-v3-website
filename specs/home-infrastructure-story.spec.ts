@@ -283,3 +283,53 @@ describe('P3 — bricks title option B is the localized end-user headline', () =
     });
   }
 });
+
+describe('KS — KMS secrets-never-retrievable card carries the four governing standards', () => {
+  for (const lang of LANGS) {
+    test(`${lang}: KMS renders the secrets-standards card with all four references end-user visible`, async () => {
+      const page = await pageOf(lang);
+      const copy = copyFor(lang);
+      expect(page.status).toBe(200);
+
+      const card = (copy.kms.cards as Array<{ title: string; cite: string; text: string }>).find((c) =>
+        c.cite.includes('800-53'),
+      );
+      expect(card, `${lang}: kms secrets-standards card missing from copy`).toBeTruthy();
+      expect(page.visible, `${lang}: card title not rendered`).toContain(card!.title);
+      expect(page.visible, `${lang}: card text not rendered`).toContain(card!.text);
+
+      for (const probe of [
+        'ISO/IEC 27002:2022 5.17',
+        'NIST SP 800-53 IA-5',
+        'OWASP Secrets Management',
+        '5(2)',
+      ]) {
+        expect(page.visible, `${lang}: missing normative reference ${probe}`).toContain(probe);
+      }
+
+      const kmsAt = htmlIndexOfRendered(page.html, copy.kms.title);
+      const s3At = htmlIndexOfRendered(page.html, copy.s3.title);
+      expect(kmsAt, `${lang}: kms section missing`).toBeGreaterThan(-1);
+      expect(s3At, `${lang}: s3 section missing`).toBeGreaterThan(kmsAt);
+      const kmsSection = page.html.slice(kmsAt, s3At);
+      expect(kmsSection, `${lang}: the standards cite must live inside the KMS section`).toContain(
+        'OWASP Secrets Management',
+      );
+      expect(kmsSection).toContain('800-53');
+    });
+
+    test(`${lang}: the card tells separation of duties as a product story, never a norm dump`, async () => {
+      const copy = copyFor(lang);
+      const card = (copy.kms.cards as Array<{ title: string; cite: string; text: string }>).find((c) =>
+        c.cite.includes('800-53'),
+      );
+      expect(card, `${lang}: card missing`).toBeTruthy();
+      // the normative references live ONLY in the cite line — the story text never
+      // degenerates into a list of standard codes (end-user readability contract)
+      expect(card!.text, 'story text must not mention standard codes').not.toContain('ISO/IEC');
+      expect(card!.text).not.toContain('800-53');
+      expect(card!.text).not.toContain('OWASP');
+      expect(card!.title).not.toContain('ISO');
+    });
+  }
+});

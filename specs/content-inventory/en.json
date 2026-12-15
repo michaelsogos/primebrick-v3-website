@@ -4,7 +4,7 @@
   "routes": {
     "/en/": {
       "status": 200,
-      "fragment_count": 366,
+      "fragment_count": 369,
       "fragments": [
         "PrimeBrick — The definitive backoffice platform",
         "We're raising our seed round — investors, talk to us",
@@ -286,6 +286,9 @@
         "zero hardcoded secrets",
         "Nothing hardcoded, anywhere",
         "No secret lives in source code, config files or environment defaults. What the platform needs sealed is sealed by construction — the hardcoded-key era is retired at the root.",
+        "ISO/IEC 27002:2022 5.17 · NIST SP 800-53 IA-5 · OWASP Secrets Management · Art. 32 + 5(2) GDPR",
+        "Never retrievable. Not even by admins.",
+        "Platform services consume secrets through automated delivery — no human role ever reads them. Managing a secret means rotating, revoking or expiring it, never revealing it: administration and content are separated by design, and every significant event is audit-recorded. A compromised admin account never becomes access to tenant data.",
         "Integrated Object Storage",
         "S3-compatible object storage — inside the platform, not next to it.",
         "Files, exports, assets and attachments live in a cluster-grade object store that ships with PrimeBrick: metadata stays transactional in PostgreSQL, bytes stay out of it. Standard S3 tools and SDKs simply work — and every byte passes through the platform’s perimeter, never around it. Already invested in AWS S3? The standard API means your buckets, tooling, and SDKs interoperate — data moves freely in both directions, never locked in.",

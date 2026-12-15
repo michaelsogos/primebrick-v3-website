@@ -190,16 +190,22 @@ describe('KMS + S3 dedicated home sections — user: sono prodotto, sezione dedi
     return out;
   }
 
-  test('kms section exists with 6 cards in all six locales — scale-to-zero + custody concepts inviolable', () => {
+  test('kms section exists with 7 cards in all six locales — scale-to-zero + custody + secrets-standards concepts inviolable', () => {
     // Verbatim concepts feature-field-security-fle.md:879 — cost zero because always off
     // thanks to the mesh, ceremonial recovery, custody unification, nothing hardcoded.
+    // Count updated 6→7 by the KMS-SECRETS-STANDARDS batch (2026-12-15 sera, user-ratified
+    // in feature-website-product-story.md): the secrets-never-retrievable card carries
+    // ISO/IEC 27002:2022 5.17, NIST SP 800-53 IA-5, OWASP Secrets Management, GDPR art. 5(2).
     for (const l of langs) {
       const kms = get(translations[l], 'kms') as { cards?: unknown[]; title?: string; badge?: string };
-      expect(kms?.cards?.length, `${l}: kms 6 cards`).toBe(6);
+      expect(kms?.cards?.length, `${l}: kms 7 cards`).toBe(7);
       const all = leaves(kms as Record<string, unknown>).join(' ');
       expect(all, `${l}: scale-to-zero economics claim`).toContain('scale-to-zero');
       expect(all, `${l}: key management standard`).toContain('NIST SP 800-57');
       expect(all, `${l}: ceremony`).toMatch(/ceremony|cerimonia|Zeremonie|ceremonia|cérémonie/i);
+      expect(all, `${l}: secrets management standard`).toContain('NIST SP 800-53 IA-5');
+      expect(all, `${l}: authentication-information control`).toContain('ISO/IEC 27002:2022 5.17');
+      expect(all, `${l}: OWASP secrets management practice`).toContain('OWASP Secrets Management');
     }
   });
 

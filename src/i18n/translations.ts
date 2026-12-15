@@ -345,6 +345,11 @@ export const translations = {
           cite: 'zero hardcoded secrets',
           text: 'No secret lives in source code, config files or environment defaults. What the platform needs sealed is sealed by construction — the hardcoded-key era is retired at the root.',
         },
+        {
+          title: 'Never retrievable. Not even by admins.',
+          cite: 'ISO/IEC 27002:2022 5.17 · NIST SP 800-53 IA-5 · OWASP Secrets Management · Art. 32 + 5(2) GDPR',
+          text: 'Platform services consume secrets through automated delivery — no human role ever reads them. Managing a secret means rotating, revoking or expiring it, never revealing it: administration and content are separated by design, and every significant event is audit-recorded. A compromised admin account never becomes access to tenant data.',
+        },
       ],
     },
     s3: {
@@ -927,6 +932,11 @@ export const translations = {
           title: 'Niente di hardcoded, da nessuna parte',
           cite: 'zero hardcoded secrets',
           text: 'Nessun secret vive nel codice sorgente, nei file di config o nei default di ambiente. Ciò che la piattaforma deve sigillare è sigillato per costruzione — l’era delle chiavi hardcoded è pensionata alla radice.',
+        },
+        {
+          title: 'Mai recuperabili. Nemmeno dagli admin.',
+          cite: 'ISO/IEC 27002:2022 5.17 · NIST SP 800-53 IA-5 · OWASP Secrets Management · Art. 32 + 5(2) GDPR',
+          text: 'I servizi della piattaforma consumano i secret tramite consegna automatizzata — nessun ruolo umano li legge mai. Gestire un secret significa ruotarlo, revocarlo o farlo scadere, mai rivelarlo: amministrazione e contenuto sono separati per design, e ogni evento significativo è registrato in audit. Un account admin compromesso non diventa mai accesso ai dati dei tenant.',
         },
       ],
     },
@@ -1511,6 +1521,11 @@ export const translations = {
           cite: 'zero hardcoded secrets',
           text: 'Kein Secret lebt in Source-Code, Config-Dateien oder Environment-Defaults. Was die Plattform versiegelt braucht, ist per Konstruktion versiegelt — die Ära hardcodierter Schlüssel ist an der Wurzel pensioniert.',
         },
+        {
+          title: 'Nie abrufbar. Nicht einmal durch Admins.',
+          cite: 'ISO/IEC 27002:2022 5.17 · NIST SP 800-53 IA-5 · OWASP Secrets Management · Art. 32 + 5(2) DSGVO',
+          text: 'Plattform-Services konsumieren Secrets durch automatisierte Zustellung — keine menschliche Rolle liest sie jemals. Ein Secret zu verwalten bedeutet, es zu rotieren, zu widerrufen oder ablaufen zu lassen — niemals es offenzulegen: Verwaltung und Inhalt sind per Design getrennt, und jedes signifikante Ereignis wird audit-festgehalten. Ein kompromittierter Admin-Account wird niemals zum Zugriff auf Tenant-Daten.',
+        },
       ],
     },
     s3: {
@@ -2093,6 +2108,11 @@ export const translations = {
           title: 'Nada hardcoded, en ninguna parte',
           cite: 'zero hardcoded secrets',
           text: 'Ningún secret vive en el código fuente, archivos de config o defaults de entorno. Lo que la plataforma necesita sellado está sellado por construcción — la era de las claves hardcoded está retirada en la raíz.',
+        },
+        {
+          title: 'Nunca recuperables. Ni siquiera por los admins.',
+          cite: 'ISO/IEC 27002:2022 5.17 · NIST SP 800-53 IA-5 · OWASP Secrets Management · Art. 32 + 5(2) RGPD',
+          text: 'Los servicios de la plataforma consumen secrets mediante entrega automatizada — ningún rol humano los lee jamás. Gestionar un secret significa rotarlo, revocarlo o dejarlo expirar, nunca revelarlo: administración y contenido están separados por diseño, y cada evento significativo queda registrado en audit. Una cuenta de admin comprometida nunca se convierte en acceso a los datos de los tenants.',
         },
       ],
     },
@@ -2677,6 +2697,11 @@ export const translations = {
           cite: 'zero hardcoded secrets',
           text: 'Nenhum secret vive em código-fonte, arquivos de config ou defaults de ambiente. O que a plataforma precisa selado está selado por construção — a era das chaves hardcoded está aposentada na raiz.',
         },
+        {
+          title: 'Nunca recuperáveis. Nem sequer pelos admins.',
+          cite: 'ISO/IEC 27002:2022 5.17 · NIST SP 800-53 IA-5 · OWASP Secrets Management · Art. 32 + 5(2) RGPD',
+          text: 'Os serviços da plataforma consomem secrets através de entrega automatizada — nenhum papel humano os lê jamais. Gerir um secret significa rotacioná-lo, revogá-lo ou deixá-lo expirar, nunca revelá-lo: administração e conteúdo são separados por design, e cada evento significativo é registado em audit. Uma conta de admin comprometida nunca se torna acesso aos dados dos tenants.',
+        },
       ],
     },
     s3: {
@@ -3259,6 +3284,11 @@ export const translations = {
           title: 'Rien de hardcodé, nulle part',
           cite: 'zero hardcoded secrets',
           text: 'Aucun secret ne vit dans le code source, les fichiers de config ou les defaults d’environnement. Ce que la plateforme doit sceller est scellé par construction — l’ère des clés hardcodées est retirée à la racine.',
+        },
+        {
+          title: 'Jamais récupérables. Pas même par les admins.',
+          cite: 'ISO/IEC 27002:2022 5.17 · NIST SP 800-53 IA-5 · OWASP Secrets Management · Art. 32 + 5(2) RGPD',
+          text: 'Les services de la plateforme consomment les secrets par livraison automatisée — aucun rôle humain ne les lit jamais. Gérer un secret signifie effectuer sa rotation, sa révocation ou son expiration — jamais sa révélation : administration et contenu sont séparés par design, et chaque événement significatif est enregistré en audit. Un compte admin compromis ne devient jamais un accès aux données des tenants.',
         },
       ],
     },
