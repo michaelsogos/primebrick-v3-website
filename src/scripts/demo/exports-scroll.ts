@@ -236,12 +236,12 @@ export function initExportsScroll(): void {
       const annChoicebox = document.getElementById('ann-export-choicebox');
       const annChoiceboxRbac = document.getElementById('ann-export-choicebox-rbac');
       const annCtaReal = document.getElementById('ann-export-cta-real');
-      const lineChoicebox = document.getElementById('line-export-choicebox');
-      const dotChoicebox = document.getElementById('dot-export-choicebox');
-      const lineChoiceboxRbac = document.getElementById('line-export-choicebox-rbac');
-      const dotChoiceboxRbac = document.getElementById('dot-export-choicebox-rbac');
-      const lineCtaReal = document.getElementById('line-export-cta-real');
-      const dotCtaReal = document.getElementById('dot-export-cta-real');
+      const lineChoicebox = document.getElementById('line-export-choicebox') as SVGLineElement | null;
+      const dotChoicebox = document.getElementById('dot-export-choicebox') as SVGCircleElement | null;
+      const lineChoiceboxRbac = document.getElementById('line-export-choicebox-rbac') as SVGLineElement | null;
+      const dotChoiceboxRbac = document.getElementById('dot-export-choicebox-rbac') as SVGCircleElement | null;
+      const lineCtaReal = document.getElementById('line-export-cta-real') as SVGLineElement | null;
+      const dotCtaReal = document.getElementById('dot-export-cta-real') as SVGCircleElement | null;
 
       if (progress < ph3.start + ph3Dur * 0.40 - 0.001 || progress > ph3.end + 0.001) {
         if (annChoicebox) annChoicebox.style.opacity = '0';
@@ -413,8 +413,8 @@ export function initExportsScroll(): void {
       SUBS.forEach(sub => {
         const exEl = document.getElementById(sub.exId);
         const annEl = document.getElementById(sub.annId);
-        const line = document.getElementById(sub.lineId);
-        const dot = document.getElementById(sub.dotId);
+        const line = document.getElementById(sub.lineId) as SVGLineElement | null;
+        const dot = document.getElementById(sub.dotId) as SVGCircleElement | null;
         if (!exEl || !annEl) return;
 
         const ph = PHASES[sub.phaseIdx];
