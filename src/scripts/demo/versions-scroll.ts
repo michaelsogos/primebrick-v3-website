@@ -156,7 +156,7 @@ export function initVersionsScroll(): void {
       if (claimFinalEl) {
         const lastPh = PHASES[PHASES.length - 1];
         const lastDur = lastPh.end - lastPh.start;
-        claimFinalEl.style.opacity = smoothstep(lastPh.start + lastDur * 0.3, lastPh.start + lastDur * 0.7, progress);
+        claimFinalEl.style.opacity = String(smoothstep(lastPh.start + lastDur * 0.3, lastPh.start + lastDur * 0.7, progress));
       }
 
       // ===== Phase tracking =====
