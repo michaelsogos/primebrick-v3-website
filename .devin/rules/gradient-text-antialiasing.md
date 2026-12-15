@@ -18,3 +18,17 @@ gradient text reads non-bold even at font-weight 700.
   anchor is `sky-400` (#38bdf8), the hero tagline color.
 - The persistent spec `use-cases-developer-variants.e2e.ts` pins the
   rendered color — enforcement over verification.
+
+## Scope exception — home narrative sections (ratified 2026-12-15)
+
+The home page (`src/pages/[lang]/index.astro`) is an explicit, user-ratified
+exception: its narrative section titles deliberately use gradient ink as part
+of the home's visual identity, and the persistent spec
+`specs/home-production.spec.ts` pins `bg-clip-text` + `text-transparent` on
+every narrative `h2`. The antialiasing trade-off is consciously accepted on
+the home by user decision (see `primebrick-workspace/ai-plans/
+feature-website-product-story.md` — RESUME DECISIONS and GRADIENT CONFLICT
+CLOSEOUT 2026-12-15).
+
+The prohibition remains fully in force everywhere else: use-cases pages,
+demo pages, and any other section-title context below hero size.
