@@ -70,6 +70,15 @@ const COLLAB_NEW_CARD_TITLES: Record<string, string[]> = {
   fr: ['Transport temps réel inclus', "Un decorator pour l'activer"],
 };
 
+const PG_FEATURE_PROBES: Record<string, string[]> = {
+  en: ['UUIDv7 keys', 'pgvector inside'],
+  it: ['Chiavi UUIDv7', 'pgvector dentro'],
+  de: ['UUIDv7-Schlüssel', 'pgvector integriert'],
+  es: ['Claves UUIDv7', 'pgvector integrado'],
+  pt: ['Chaves UUIDv7', 'pgvector integrado'],
+  fr: ['Clés UUIDv7', 'pgvector intégré'],
+};
+
 const BRICKS_TITLES: Record<string, string> = {
   en: 'The foundations are already built.',
   it: 'Le fondamenta sono già costruite.',
@@ -121,13 +130,44 @@ describe('P0 — PostgreSQL and Enterprise/Redis are rendered product sections a
       expect(openSourceAt, `${lang}: openSource must remain after enterprise`).toBeGreaterThan(enterpriseAt);
     });
 
-    test(`${lang}: PostgreSQL vector terminal renders the user-visible SQL proof`, async () => {
+    test(`${lang}: PostgreSQL renders five grounded feature boxes, never a code terminal`, async () => {
       const page = await pageOf(lang);
       const copy = copyFor(lang);
-      expect(page.visible).toContain(copy.postgres.codeTitle);
-      expect(page.visible).toContain('embedding <=> $1');
-      expect(page.visible).toContain('LIMIT 5;');
+      expect(copy.postgres.features, `${lang}: postgres.features missing`).toHaveLength(5);
+      expect(copy.postgres.codeTitle, 'code terminal copy must be gone').toBeUndefined();
+      expect(copy.postgres.codeLines, 'code terminal copy must be gone').toBeUndefined();
       expect(page.visible).toContain(copy.postgres.moreDbs);
+
+      const postgresAt = htmlIndexOfRendered(page.html, copy.postgres.title);
+      const enterpriseAt = htmlIndexOfRendered(page.html, copy.enterprise.title);
+      const section = page.html.slice(postgresAt, enterpriseAt);
+      expect(section, 'SQL terminal must be gone from the PG section').not.toContain('embedding &lt;=&gt;');
+      expect(section, 'SQL terminal must be gone from the PG section').not.toContain('embedding <=>');
+      expect(section).not.toContain('LIMIT 5;');
+
+      for (const probe of PG_FEATURE_PROBES[lang]) {
+        expect(page.visible, `${lang}: missing PG feature probe ${probe}`).toContain(probe);
+      }
+      for (const feature of copy.postgres.features) {
+        expect(page.visible, `${lang}: feature title not rendered`).toContain(feature.title);
+        expect(page.visible, `${lang}: feature text not rendered`).toContain(feature.text);
+      }
+    });
+
+    test(`${lang}: BYO PostgreSQL is a sibling box inside the same feature grid`, async () => {
+      const page = await pageOf(lang);
+      const copy = copyFor(lang);
+      const gridAt = page.html.indexOf('data-pg-grid');
+      const enterpriseAt = page.html.indexOf('data-enterprise-section');
+      expect(gridAt, `${lang}: data-pg-grid missing`).toBeGreaterThan(-1);
+      expect(enterpriseAt, `${lang}: enterprise section missing`).toBeGreaterThan(gridAt);
+      const grid = page.html.slice(gridAt, enterpriseAt);
+      expect(grid, 'BYO must live inside the feature grid').toContain('data-byo-postgres');
+      expect(grid).toContain(copy.postgres.features[0].title);
+      expect(grid, 'grid must hold all five features plus the BYO sibling').toContain(copy.postgres.features[4].title);
+      const byoAt = grid.indexOf('data-byo-postgres');
+      const firstFeatureAt = grid.indexOf(copy.postgres.features[0].title);
+      expect(byoAt, 'BYO must render after the feature boxes as their sibling').toBeGreaterThan(firstFeatureAt);
     });
 
     test(`${lang}: Enterprise/Redis renders all four product cards`, async () => {
