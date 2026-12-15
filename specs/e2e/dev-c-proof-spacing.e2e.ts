@@ -7,7 +7,8 @@ import { test, expect } from '@playwright/test';
  * /en/preview/dev-c/ (zero-gen → behaviors → caching → openapi → errors →
  * events → mfa-stepup) must breathe like the rest of the page. The shell
  * sections run on a py-16 rhythm (128px content-to-content); the proofs
- * historically had pb-16 only (64px, half rhythm) and felt crammed
+ * historically had pb-16 only (64px, half rhythm); iterazione 2 2026-12-16:
+ * user asked for even more air — target py-24 (192px content-to-content)
  * together (user report 2026-12-16).
  *
  * Measurement is content-to-content — the visible air between the last
@@ -17,7 +18,7 @@ import { test, expect } from '@playwright/test';
  * gaps in the rendered browser.
  */
 const BASE = process.env.PREVIEW_BASE_URL ?? 'http://localhost:4321';
-const MIN_GAP_PX = 120; // py-16 + py-16 = 128 nominal; tolerance for rounding
+const MIN_GAP_PX = 180; // py-24 + py-24 = 192 nominal; tolerance for rounding (iterazione 2 — utente: piu gap ancora)
 
 test.describe('dev-c proof section spacing', () => {
   test('content-to-content gap between consecutive proofs >= 120px', async ({ page }) => {
