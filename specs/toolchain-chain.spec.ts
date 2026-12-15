@@ -9,6 +9,7 @@ import { readFileSync, existsSync, mkdtempSync, writeFileSync, rmSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as {
   scripts: Record<string, string>;
@@ -59,6 +60,47 @@ describe('verification gates are lifecycle-chained, never optional', () => {
 
   it('test:e2e alias exists for playwright (second net, in-session)', () => {
     expect(scripts['test:e2e']).toBe('playwright test');
+  });
+});
+
+describe('documentation contract — enforcement doctrine and lifecycle gates are discoverable', () => {
+  it('ships the canonical enforcement-over-verification doctrine verbatim', () => {
+    const doctrinePath = 'docs/ai/enforcement-over-verification.md';
+    expect(existsSync(doctrinePath), 'canonical enforcement doctrine missing — the repo cannot teach the gate contract').toBe(true);
+    const doctrineText = readFileSync(doctrinePath, 'utf8').replace(/\r\n/g, '\n');
+    const digest = createHash('sha256').update(doctrineText, 'utf8').digest('hex');
+    expect(digest).toBe('ed93d3b5b4adb94efe91c45e873529e6aceba447b38437cfe5e06e106ebbfae9');
+  });
+
+  it('commands table documents every lifecycle gate as a first-class command', () => {
+    const agents = readFileSync('AGENTS.md', 'utf8');
+    for (const row of [
+      '| Typecheck gate | `pnpm run check` |',
+      '| Vitest specs | `pnpm run test:static` |',
+      '| Full test gate chain | `pnpm run test` |',
+      '| Browser E2E specs | `pnpm run test:e2e` |',
+      '| Deploy | `pnpm run deploy` |',
+    ]) {
+      expect(agents, `missing Commands row: ${row}`).toContain(row);
+    }
+  });
+
+  it('documents the lifecycle chain as construction, never optional verification', () => {
+    const agents = readFileSync('AGENTS.md', 'utf8');
+    expect(agents).toContain('## Verification lifecycle chain');
+    expect(agents).toContain('not optional commands');
+    expect(agents).toContain('`pnpm run dev` first runs `predev`');
+    expect(agents).toContain('`pnpm run build` first runs `prebuild`');
+    expect(agents).toContain('`pnpm run test` first runs the typecheck gate');
+    expect(agents).toContain('`pnpm run build:full` and `pnpm run deploy` route through `pnpm run build`');
+    expect(agents).toContain('`pnpm run test:e2e` is the browser second net');
+    expect(agents).toContain('Do not bypass the lifecycle by invoking `astro build` directly');
+  });
+
+  it('documents build:full routing through pnpm run build for Cloudflare', () => {
+    const agents = readFileSync('AGENTS.md', 'utf8');
+    expect(agents).toContain('`build:full` is defined in `package.json` and runs `pnpm install && pnpm run build`.');
+    expect(agents).not.toContain('`build:full` is defined in `package.json` and runs `pnpm install && astro build`.');
   });
 });
 
