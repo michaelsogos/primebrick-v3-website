@@ -73,11 +73,22 @@ export function initEntityListTableScroll(): void {
     { id: 'claim-7',     start: 16, end: 17 }, // Bulk Ops & Preview
   ];
 
+  type DemoSub = {
+    id: string;
+    exId: string;
+    annId: string;
+    lineId: string;
+    dotId: string;
+    phaseIdx: number;
+    side: AnnotationSide;
+    special: string;
+  };
+
   // Sub-extractions: each {id, exId, annId, lineId, dotId}
   // phaseIdx = which PHASE index triggers this extraction
   // NOTE: 'table' removed — phases 0-1 slide the mock right instead of extracting
   // NOTE: 'pagination' handled specially (slides DOWN from mock bottom like shell-v2 topbar)
-  const SUBS = [
+  const SUBS: DemoSub[] = [
     { id: 'pagination',  exId: 'ex-pagination',  annId: 'ann-pagination',  lineId: 'line-pagination',  dotId: 'dot-pagination',  phaseIdx: 2,  side: 'bottom', special: 'pagination-bottom' },
     { id: 'search',      exId: 'ex-search',      annId: 'ann-search',      lineId: 'line-search',      dotId: 'dot-search',      phaseIdx: 3,  side: 'top-left', special: 'search-fixed' },
     { id: 'searchin',    exId: 'ex-searchin',    annId: 'ann-searchin',    lineId: 'line-searchin',    dotId: 'dot-searchin',    phaseIdx: 3,  side: 'left', special: 'sheet-right' },
@@ -122,12 +133,12 @@ export function initEntityListTableScroll(): void {
 
 
   // ===== Annotation positioning (wrapper using demo-utils) =====
-  function positionAnnotation(sub: any, exEl: HTMLElement, annEl: HTMLElement) {
+  function positionAnnotation(sub: DemoSub, exEl: HTMLElement, annEl: HTMLElement) {
     _positionAnnotation(canvas as HTMLElement, exEl, annEl, sub.side as AnnotationSide);
   }
 
     // ===== Connector drawing per sub (wrapper using demo-utils) =====
-  function updateConnector(sub: any, exEl: HTMLElement, annEl: HTMLElement) {
+  function updateConnector(sub: DemoSub, exEl: HTMLElement, annEl: HTMLElement) {
     const lineEl = document.getElementById(sub.lineId) as SVGLineElement | null;
     const dotEl = document.getElementById(sub.dotId) as SVGCircleElement | null;
     _updateConnector(canvas as HTMLElement, exEl, annEl, lineEl, dotEl, sub.side as AnnotationSide);
@@ -135,7 +146,7 @@ export function initEntityListTableScroll(): void {
 
     // ===== Compute extraction target position (where the overlay ends up) =====
   // Returns {left, top, width, height} in canvas coords, based on side + content area.
-  function getExtractionTarget(sub, contentRect, canvasRect) {
+  function getExtractionTarget(sub: DemoSub, contentRect: DOMRect, canvasRect: DOMRect) {
     const cw = canvasRect.width, ch = canvasRect.height;
     const cLeft = contentRect.left - canvasRect.left;
     const cTop = contentRect.top - canvasRect.top;
@@ -1607,7 +1618,7 @@ export function initEntityListTableScroll(): void {
         const p3 = smoothstep(ph.start + phaseDurSel * 0.50, ph.start + phaseDurSel * 0.70, progress); // Row 3
 
         // Apply selection to rows
-        const applySelection = (rowIdx, p) => {
+        const applySelection = (rowIdx: number, p: number) => {
           const check = document.getElementById('src-check-' + rowIdx);
           const row = document.getElementById('src-row-' + rowIdx);
           if (check) {
@@ -1894,9 +1905,9 @@ export function initEntityListTableScroll(): void {
         const state3Opacity = inState3 ? pState3 * (1 - pFadeOut) : 0;
 
         // Helper to position a state annotation to the LEFT of the Name column header
-        const positionStateAnn = (annEl, lineEl, dotEl, opacity) => {
+        const positionStateAnn = (annEl: HTMLElement | null, lineEl: SVGLineElement | null, dotEl: SVGCircleElement | null, opacity: number) => {
           if (!annEl) return;
-          annEl.style.opacity = opacity;
+          annEl.style.opacity = String(opacity);
           if (lineEl) lineEl.classList.toggle('visible', opacity > 0.5);
           if (dotEl) dotEl.classList.toggle('visible', opacity > 0.5);
           if (opacity > 0.05) {
@@ -1912,7 +1923,7 @@ export function initEntityListTableScroll(): void {
             annEl.style.left = leftPx + 'px';
             annEl.style.top = topPx + 'px';
             annEl.style.width = annWidth + 'px';
-            const card = annEl.querySelector('.ann-card') as HTMLElement | null;
+            const card = annEl.querySelector<HTMLElement>('.ann-card');
             if (card) card.style.width = annWidth + 'px';
             const dotX = leftPx + annWidth;
             const dotY = topPx + annH / 2;
@@ -2127,7 +2138,7 @@ export function initEntityListTableScroll(): void {
         // Phase 1: table → grid (pToGrid 0→1)
         // Phase 2: grid → list (pToList 0→1)
         // (No Phase 3 fade-back — deletion phase handles list→table)
-        const clamp01 = (v) => Math.max(0, Math.min(1, v));
+        const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
         // Card views container — visible whenever in card mode (grid or list)
         const cardViews = document.getElementById('src-card-views');
         if (cardViews) {
@@ -2199,9 +2210,9 @@ export function initEntityListTableScroll(): void {
         }
 
         // Helper to position annotation above view toggle, vertical connector (SAME position for all 3 annotations)
-        const positionAnnAboveToggle = (annEl, lineEl, dotEl, opacity) => {
+        const positionAnnAboveToggle = (annEl: HTMLElement | null, lineEl: SVGLineElement | null, dotEl: SVGCircleElement | null, opacity: number) => {
           if (!annEl) return;
-          annEl.style.opacity = opacity;
+          annEl.style.opacity = String(opacity);
           if (lineEl) lineEl.classList.toggle('visible', opacity > 0.5);
           if (dotEl) dotEl.classList.toggle('visible', opacity > 0.5);
           if (opacity > 0.05 && viewToggle) {
@@ -2216,7 +2227,7 @@ export function initEntityListTableScroll(): void {
             annEl.style.left = leftPx + 'px';
             annEl.style.top = topPx + 'px';
             annEl.style.width = annWidth + 'px';
-            const card = annEl.querySelector('.ann-card') as HTMLElement | null;
+            const card = annEl.querySelector<HTMLElement>('.ann-card');
             if (card) card.style.width = annWidth + 'px';
             const dotX = leftPx + annWidth / 2;
             const dotY = topPx + annH;
@@ -2227,9 +2238,9 @@ export function initEntityListTableScroll(): void {
         };
 
         // Helper to position annotation to the left of an element with horizontal connector
-        const positionAnnLeft = (annEl, lineEl, dotEl, opacity, targetEl) => {
+        const positionAnnLeft = (annEl: HTMLElement | null, lineEl: SVGLineElement | null, dotEl: SVGCircleElement | null, opacity: number, targetEl: HTMLElement | null) => {
           if (!annEl) return;
-          annEl.style.opacity = opacity;
+          annEl.style.opacity = String(opacity);
           if (lineEl) lineEl.classList.toggle('visible', opacity > 0.5);
           if (dotEl) dotEl.classList.toggle('visible', opacity > 0.5);
           if (opacity > 0.05 && targetEl) {
@@ -2245,7 +2256,7 @@ export function initEntityListTableScroll(): void {
             annEl.style.left = leftPx + 'px';
             annEl.style.top = topPx + 'px';
             annEl.style.width = annWidth + 'px';
-            const card = annEl.querySelector('.ann-card') as HTMLElement | null;
+            const card = annEl.querySelector<HTMLElement>('.ann-card');
             if (card) card.style.width = annWidth + 'px';
             const dotX = leftPx + annWidth;
             const dotY = topPx + annH / 2;
@@ -2323,7 +2334,7 @@ export function initEntityListTableScroll(): void {
         const dotAll = document.getElementById('dot-deletion-all') as SVGCircleElement | null;
 
         const phaseDur = ph.end - ph.start;
-        const clamp01 = (v) => Math.max(0, Math.min(1, v));
+        const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
         // Phase timeline:
         // 0-10%:   Smooth fade back from card list → table view
@@ -2469,9 +2480,9 @@ export function initEntityListTableScroll(): void {
         }
 
         // Helper to position annotation above del-filter, vertical connector
-        const positionAnnAboveDelFilter = (annEl2, lineEl2, dotEl2, opacity) => {
+        const positionAnnAboveDelFilter = (annEl2: HTMLElement | null, lineEl2: SVGLineElement | null, dotEl2: SVGCircleElement | null, opacity: number) => {
           if (!annEl2 || !delFilter) return;
-          annEl2.style.opacity = opacity;
+          annEl2.style.opacity = String(opacity);
           if (lineEl2) lineEl2.classList.toggle('visible', opacity > 0.5);
           if (dotEl2) dotEl2.classList.toggle('visible', opacity > 0.5);
           if (opacity > 0.05) {
