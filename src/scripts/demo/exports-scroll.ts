@@ -27,7 +27,7 @@ export function initExportsScroll(): void {
     const railFill = document.getElementById('rail-fill');
     const dotsContainer = document.getElementById('dots');
     const phaseLabel = document.getElementById('phase-label');
-    const canvas = document.getElementById('canvas');
+    const canvas = document.getElementById('canvas')!;
     if (!track || !screenMock || !contentArea) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -127,9 +127,9 @@ export function initExportsScroll(): void {
 
     // ===== Main update loop =====
     function update() {
-      const rect = track.getBoundingClientRect();
+      const rect = track!.getBoundingClientRect();
       const vh = window.innerHeight;
-      const totalScroll = track.offsetHeight - vh;
+      const totalScroll = track!.offsetHeight - vh;
       const scrolled = Math.max(0, -rect.top);
       const progress = clamp01(scrolled / totalScroll);
 
@@ -210,7 +210,7 @@ export function initExportsScroll(): void {
       // No horizontal slide — mock stays centered
       const tx = 0;
       const ty = lerp(0, 8, pShrinkFeatures) * (1 - pZoomBack);
-      screenMock.style.transform = `translate(-50%, -50%) scale(${scale}) translate(${tx}%, ${ty}%)`;
+      screenMock!.style.transform = `translate(-50%, -50%) scale(${scale}) translate(${tx}%, ${ty}%)`;
 
       // ===== Modal preview (export dialog over mock) =====
       // Phase 1: fade in after claim-1, HOLD, fade out at end of phase 1
@@ -405,7 +405,7 @@ export function initExportsScroll(): void {
       }
 
       // ===== Per-sub extraction + annotation =====
-      const contentRect = contentArea.getBoundingClientRect();
+      const contentRect = contentArea!.getBoundingClientRect();
 
       // Track which exIds are currently active (for shared overlays)
       const activeExIds = new Set<string>();
@@ -582,7 +582,7 @@ export function initExportsScroll(): void {
             let targetIcon = null;
             dockIcons.forEach(ic => { if (ic.classList.contains('selected')) targetIcon = ic; });
             if (!targetIcon && dockIcons.length > 0) targetIcon = dockIcons[0];
-            const iconR = targetIcon ? targetIcon.getBoundingClientRect() : dock?.getBoundingClientRect();
+            const iconR = (targetIcon ? targetIcon.getBoundingClientRect() : dock?.getBoundingClientRect())!;
 
             const annW = 240;
             const annH = annEl.offsetHeight || 90;
