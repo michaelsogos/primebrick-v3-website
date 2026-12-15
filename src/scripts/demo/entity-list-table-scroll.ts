@@ -123,14 +123,14 @@ export function initEntityListTableScroll(): void {
 
   // ===== Annotation positioning (wrapper using demo-utils) =====
   function positionAnnotation(sub: any, exEl: HTMLElement, annEl: HTMLElement) {
-    _positionAnnotation(canvas, exEl, annEl, sub.side as AnnotationSide);
+    _positionAnnotation(canvas as HTMLElement, exEl, annEl, sub.side as AnnotationSide);
   }
 
     // ===== Connector drawing per sub (wrapper using demo-utils) =====
   function updateConnector(sub: any, exEl: HTMLElement, annEl: HTMLElement) {
     const lineEl = document.getElementById(sub.lineId) as SVGLineElement | null;
     const dotEl = document.getElementById(sub.dotId) as SVGCircleElement | null;
-    _updateConnector(canvas, exEl, annEl, lineEl, dotEl, sub.side as AnnotationSide);
+    _updateConnector(canvas as HTMLElement, exEl, annEl, lineEl, dotEl, sub.side as AnnotationSide);
   }
 
     // ===== Compute extraction target position (where the overlay ends up) =====
@@ -294,8 +294,8 @@ export function initEntityListTableScroll(): void {
     SUBS.forEach(sub => {
       const exEl = document.getElementById(sub.exId);
       const annEl = document.getElementById(sub.annId);
-      const line = document.getElementById(sub.lineId);
-      const dot = document.getElementById(sub.dotId);
+      const line = document.getElementById(sub.lineId) as SVGLineElement | null;
+      const dot = document.getElementById(sub.dotId) as SVGCircleElement | null;
       if (!exEl || !annEl) return;
 
       const ph = PHASES[sub.phaseIdx];
@@ -407,8 +407,8 @@ export function initEntityListTableScroll(): void {
 
         // Hide the "Contains operator" annotation during STD phase (kept for ADV phase)
         const stdFieldAnn = document.getElementById('ann-stdfilter-field');
-        const stdFieldLine = document.getElementById('line-stdfilter-field');
-        const stdFieldDot = document.getElementById('dot-stdfilter-field');
+        const stdFieldLine = document.getElementById('line-stdfilter-field') as SVGLineElement | null;
+        const stdFieldDot = document.getElementById('dot-stdfilter-field') as SVGCircleElement | null;
         if (stdFieldAnn) stdFieldAnn.style.opacity = String(0);
         if (stdFieldLine) stdFieldLine.classList.remove('visible');
         if (stdFieldDot) stdFieldDot.classList.remove('visible');
@@ -520,8 +520,8 @@ export function initEntityListTableScroll(): void {
 
         subAnnotations.forEach(sub => {
           const subAnnEl = document.getElementById(sub.annId);
-          const subLine = document.getElementById(sub.lineId);
-          const subDot = document.getElementById(sub.dotId);
+          const subLine = document.getElementById(sub.lineId) as SVGLineElement | null;
+          const subDot = document.getElementById(sub.dotId) as SVGCircleElement | null;
           if (!subAnnEl) return;
           subAnnEl.style.opacity = String(annOpacity);
 
@@ -1017,14 +1017,14 @@ export function initEntityListTableScroll(): void {
           if (cardGrid) { cardGrid.style.opacity = String(0); cardGrid.style.display = 'none'; }
           if (cardList) { cardList.style.opacity = String(0); cardList.style.display = 'none'; }
           const annGrid = document.getElementById('ann-viewmode-grid');
-          const lineGrid = document.getElementById('line-viewmode-grid');
-          const dotGrid = document.getElementById('dot-viewmode-grid');
+          const lineGrid = document.getElementById('line-viewmode-grid') as SVGLineElement | null;
+          const dotGrid = document.getElementById('dot-viewmode-grid') as SVGCircleElement | null;
           const annToolbar = document.getElementById('ann-viewmode-toolbar');
-          const lineToolbar = document.getElementById('line-viewmode-toolbar');
-          const dotToolbar = document.getElementById('dot-viewmode-toolbar');
+          const lineToolbar = document.getElementById('line-viewmode-toolbar') as SVGLineElement | null;
+          const dotToolbar = document.getElementById('dot-viewmode-toolbar') as SVGCircleElement | null;
           const annList = document.getElementById('ann-viewmode-list');
-          const lineList = document.getElementById('line-viewmode-list');
-          const dotList = document.getElementById('dot-viewmode-list');
+          const lineList = document.getElementById('line-viewmode-list') as SVGLineElement | null;
+          const dotList = document.getElementById('dot-viewmode-list') as SVGCircleElement | null;
           if (annGrid) annGrid.style.opacity = String(0);
           if (lineGrid) lineGrid.classList.remove('visible');
           if (dotGrid) dotGrid.classList.remove('visible');
@@ -1158,8 +1158,8 @@ export function initEntityListTableScroll(): void {
 
           // Connector 2: from LEFT side of "Search In Panel" annotation to "All Fields" CTA in ex-search (searchin only)
           if (sub.id === 'searchin') {
-            const lineCta = document.getElementById('line-searchin-cta');
-            const dotCta = document.getElementById('dot-searchin-cta');
+            const lineCta = document.getElementById('line-searchin-cta') as SVGLineElement | null;
+            const dotCta = document.getElementById('dot-searchin-cta') as SVGCircleElement | null;
             const scopeCta = document.getElementById('ex-search-scope');
             if (lineCta) lineCta.classList.toggle('visible', annOpacity > 0.5);
             if (dotCta) dotCta.classList.toggle('visible', annOpacity > 0.5);
@@ -1187,8 +1187,8 @@ export function initEntityListTableScroll(): void {
             const extraGap = 16;
             extraAnnIds.forEach((info, idx) => {
               const exAnn = document.getElementById(info.annId);
-              const exLine = document.getElementById(info.lineId);
-              const exDot = document.getElementById(info.dotId);
+              const exLine = document.getElementById(info.lineId) as SVGLineElement | null;
+              const exDot = document.getElementById(info.dotId) as SVGCircleElement | null;
               const targetEl = document.getElementById(info.targetId);
               if (exAnn) exAnn.style.opacity = String(annOpacity);
               if (exLine) exLine.classList.toggle('visible', annOpacity > 0.5);
@@ -1267,8 +1267,8 @@ export function initEntityListTableScroll(): void {
           const colselGap = 16;
           colselExtraAnns.forEach(info => {
             const exAnn = document.getElementById(info.annId);
-            const exLine = document.getElementById(info.lineId);
-            const exDot = document.getElementById(info.dotId);
+            const exLine = document.getElementById(info.lineId) as SVGLineElement | null;
+            const exDot = document.getElementById(info.dotId) as SVGCircleElement | null;
             const targetEl = document.getElementById(info.targetId);
             // All annotations share the same opacity as the main annotation
             if (exAnn) exAnn.style.opacity = String(annOpacity);
@@ -1365,8 +1365,8 @@ export function initEntityListTableScroll(): void {
           drawConnector(line, dot, dotX, dotY, targetX, targetY);
 
           // Connector 2: from search annotation (bottom-right) to "All Fields" CTA in ex-search (right side)
-          const lineCta = document.getElementById('line-searchin-cta');
-          const dotCta = document.getElementById('dot-searchin-cta');
+          const lineCta = document.getElementById('line-searchin-cta') as SVGLineElement | null;
+          const dotCta = document.getElementById('dot-searchin-cta') as SVGCircleElement | null;
           const scopeCta = document.getElementById('ex-search-scope');
           if (lineCta) lineCta.classList.toggle('visible', annOpacity > 0.5);
           if (dotCta) dotCta.classList.toggle('visible', annOpacity > 0.5);
@@ -1432,16 +1432,16 @@ export function initEntityListTableScroll(): void {
 
         // 2nd annotation (above, about Clear all)
         const annClear = document.getElementById('ann-filterchips-clear');
-        const lineClear = document.getElementById('line-filterchips-clear');
-        const dotClear = document.getElementById('dot-filterchips-clear');
+        const lineClear = document.getElementById('line-filterchips-clear') as SVGLineElement | null;
+        const dotClear = document.getElementById('dot-filterchips-clear') as SVGCircleElement | null;
         if (annClear) annClear.style.opacity = String(annOpacity);
         if (lineClear) lineClear.classList.toggle('visible', annOpacity > 0.5);
         if (dotClear) dotClear.classList.toggle('visible', annOpacity > 0.5);
 
         // 3rd annotation (below, about filter badges)
         const annEl2 = document.getElementById('ann-filterchips-2');
-        const line2 = document.getElementById('line-filterchips-2');
-        const dot2 = document.getElementById('dot-filterchips-2');
+        const line2 = document.getElementById('line-filterchips-2') as SVGLineElement | null;
+        const dot2 = document.getElementById('dot-filterchips-2') as SVGCircleElement | null;
         if (annEl2) annEl2.style.opacity = String(annOpacity);
         if (line2) line2.classList.toggle('visible', annOpacity > 0.5);
         if (dot2) dot2.classList.toggle('visible', annOpacity > 0.5);
@@ -1551,11 +1551,11 @@ export function initEntityListTableScroll(): void {
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
           const annAll = document.getElementById('ann-select-all');
-          const lineAll = document.getElementById('line-select-all');
-          const dotAll = document.getElementById('dot-select-all');
+          const lineAll = document.getElementById('line-select-all') as SVGLineElement | null;
+          const dotAll = document.getElementById('dot-select-all') as SVGCircleElement | null;
           const annCounterEl = document.getElementById('ann-selection-counter');
-          const lineCounter = document.getElementById('line-selection-counter');
-          const dotCounter = document.getElementById('dot-selection-counter');
+          const lineCounter = document.getElementById('line-selection-counter') as SVGLineElement | null;
+          const dotCounter = document.getElementById('dot-selection-counter') as SVGCircleElement | null;
           if (annAll) annAll.style.opacity = String(0);
           if (annCounterEl) annCounterEl.style.opacity = String(0);
           if (lineAll) lineAll.classList.remove('visible');
@@ -1587,11 +1587,11 @@ export function initEntityListTableScroll(): void {
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
           const annAll2 = document.getElementById('ann-select-all');
-          const lineAll2 = document.getElementById('line-select-all');
-          const dotAll2 = document.getElementById('dot-select-all');
+          const lineAll2 = document.getElementById('line-select-all') as SVGLineElement | null;
+          const dotAll2 = document.getElementById('dot-select-all') as SVGCircleElement | null;
           const annCounterEl2 = document.getElementById('ann-selection-counter');
-          const lineCounter2 = document.getElementById('line-selection-counter');
-          const dotCounter2 = document.getElementById('dot-selection-counter');
+          const lineCounter2 = document.getElementById('line-selection-counter') as SVGLineElement | null;
+          const dotCounter2 = document.getElementById('dot-selection-counter') as SVGCircleElement | null;
           if (annAll2) annAll2.style.opacity = String(0);
           if (annCounterEl2) annCounterEl2.style.opacity = String(0);
           if (lineAll2) lineAll2.classList.remove('visible');
@@ -1663,8 +1663,8 @@ export function initEntityListTableScroll(): void {
 
         // Select all annotation (points to header checkbox) — positioned first so row selection can go below it
         const annAll = document.getElementById('ann-select-all');
-        const lineAll = document.getElementById('line-select-all');
-        const dotAll = document.getElementById('dot-select-all');
+        const lineAll = document.getElementById('line-select-all') as SVGLineElement | null;
+        const dotAll = document.getElementById('dot-select-all') as SVGCircleElement | null;
         let annAllLeft = 0, annAllTop = 0, annAllH = 90, annAllW = 200;
         if (annAll) {
           annAll.style.opacity = String(annOpacity);
@@ -1726,8 +1726,8 @@ export function initEntityListTableScroll(): void {
 
         // Selection counter annotation (points to footer counter)
         const annCounterEl = document.getElementById('ann-selection-counter');
-        const lineCounter = document.getElementById('line-selection-counter');
-        const dotCounter = document.getElementById('dot-selection-counter');
+        const lineCounter = document.getElementById('line-selection-counter') as SVGLineElement | null;
+        const dotCounter = document.getElementById('dot-selection-counter') as SVGCircleElement | null;
         if (annCounterEl) {
           annCounterEl.style.opacity = String(annOpacity);
           if (lineCounter) lineCounter.classList.toggle('visible', annOpacity > 0.5);
@@ -1924,20 +1924,20 @@ export function initEntityListTableScroll(): void {
 
         positionStateAnn(
           document.getElementById('ann-sort-none'),
-          document.getElementById('line-sort-none'),
-          document.getElementById('dot-sort-none'),
+          document.getElementById('line-sort-none') as SVGLineElement | null,
+          document.getElementById('dot-sort-none') as SVGCircleElement | null,
           state1Opacity
         );
         positionStateAnn(
           document.getElementById('ann-sort-asc'),
-          document.getElementById('line-sort-asc'),
-          document.getElementById('dot-sort-asc'),
+          document.getElementById('line-sort-asc') as SVGLineElement | null,
+          document.getElementById('dot-sort-asc') as SVGCircleElement | null,
           state2Opacity
         );
         positionStateAnn(
           document.getElementById('ann-sort-desc'),
-          document.getElementById('line-sort-desc'),
-          document.getElementById('dot-sort-desc'),
+          document.getElementById('line-sort-desc') as SVGLineElement | null,
+          document.getElementById('dot-sort-desc') as SVGCircleElement | null,
           state3Opacity
         );
 
@@ -2036,14 +2036,14 @@ export function initEntityListTableScroll(): void {
         const cardGrid = document.getElementById('src-card-grid');
         const cardList = document.getElementById('src-card-list');
         const annGrid = document.getElementById('ann-viewmode-grid');
-        const lineGrid = document.getElementById('line-viewmode-grid');
-        const dotGrid = document.getElementById('dot-viewmode-grid');
+        const lineGrid = document.getElementById('line-viewmode-grid') as SVGLineElement | null;
+        const dotGrid = document.getElementById('dot-viewmode-grid') as SVGCircleElement | null;
         const annToolbar = document.getElementById('ann-viewmode-toolbar');
-        const lineToolbar = document.getElementById('line-viewmode-toolbar');
-        const dotToolbar = document.getElementById('dot-viewmode-toolbar');
+        const lineToolbar = document.getElementById('line-viewmode-toolbar') as SVGLineElement | null;
+        const dotToolbar = document.getElementById('dot-viewmode-toolbar') as SVGCircleElement | null;
         const annList = document.getElementById('ann-viewmode-list');
-        const lineList = document.getElementById('line-viewmode-list');
-        const dotList = document.getElementById('dot-viewmode-list');
+        const lineList = document.getElementById('line-viewmode-list') as SVGLineElement | null;
+        const dotList = document.getElementById('dot-viewmode-list') as SVGCircleElement | null;
 
         // Helper to hide all card views
         const hideAllCards = () => {
@@ -2316,11 +2316,11 @@ export function initEntityListTableScroll(): void {
         const cardViews = document.getElementById('src-card-views');
         const cardToolbar = document.getElementById('src-card-toolbar');
         const annDeleted = document.getElementById('ann-deletion-deleted');
-        const lineDeleted = document.getElementById('line-deletion-deleted');
-        const dotDeleted = document.getElementById('dot-deletion-deleted');
+        const lineDeleted = document.getElementById('line-deletion-deleted') as SVGLineElement | null;
+        const dotDeleted = document.getElementById('dot-deletion-deleted') as SVGCircleElement | null;
         const annAll = document.getElementById('ann-deletion-all');
-        const lineAll = document.getElementById('line-deletion-all');
-        const dotAll = document.getElementById('dot-deletion-all');
+        const lineAll = document.getElementById('line-deletion-all') as SVGLineElement | null;
+        const dotAll = document.getElementById('dot-deletion-all') as SVGCircleElement | null;
 
         const phaseDur = ph.end - ph.start;
         const clamp01 = (v) => Math.max(0, Math.min(1, v));
@@ -2571,16 +2571,16 @@ export function initEntityListTableScroll(): void {
 
         // 2nd annotation (toggle button)
         const annToggle = document.getElementById('ann-bulk-toggle');
-        const lineToggle = document.getElementById('line-bulk-toggle');
-        const dotToggle = document.getElementById('dot-bulk-toggle');
+        const lineToggle = document.getElementById('line-bulk-toggle') as SVGLineElement | null;
+        const dotToggle = document.getElementById('dot-bulk-toggle') as SVGCircleElement | null;
         // 3rd annotation (export formats)
         const annExport = document.getElementById('ann-bulk-export');
-        const lineExport = document.getElementById('line-bulk-export');
-        const dotExport = document.getElementById('dot-bulk-export');
+        const lineExport = document.getElementById('line-bulk-export') as SVGLineElement | null;
+        const dotExport = document.getElementById('dot-bulk-export') as SVGCircleElement | null;
         // 4th annotation (duplicate)
         const annDup = document.getElementById('ann-bulk-duplicate');
-        const lineDup = document.getElementById('line-bulk-duplicate');
-        const dotDup = document.getElementById('dot-bulk-duplicate');
+        const lineDup = document.getElementById('line-bulk-duplicate') as SVGLineElement | null;
+        const dotDup = document.getElementById('dot-bulk-duplicate') as SVGCircleElement | null;
         if (annToggle) annToggle.style.opacity = String(annOpacity);
         if (lineToggle) lineToggle.classList.toggle('visible', annOpacity > 0.5);
         if (dotToggle) dotToggle.classList.toggle('visible', annOpacity > 0.5);
@@ -2849,8 +2849,8 @@ export function initEntityListTableScroll(): void {
 
     // Update SVG size
     if (connectorsSvg) {
-      connectorsSvg.setAttribute('width', canvas.offsetWidth);
-      connectorsSvg.setAttribute('height', canvas.offsetHeight);
+      connectorsSvg.setAttribute('width', String(canvas.offsetWidth));
+      connectorsSvg.setAttribute('height', String(canvas.offsetHeight));
     }
 
     ticking = false;
