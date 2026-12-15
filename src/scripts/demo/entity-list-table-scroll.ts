@@ -1843,7 +1843,7 @@ export function initEntityListTableScroll(): void {
           // Row 4 (Umbrella, idx 3) → target idx 4, offset +1
           // Row 5 (Stark, idx 4) → target idx 3, offset -1
           const rowH = document.getElementById('src-row-1')!.offsetHeight;
-          const ascOffsets = { 1: 0, 2: 0, 3: 0, 4: rowH, 5: -rowH };
+          const ascOffsets: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: rowH, 5: -rowH };
           for (let i = 1; i <= 5; i++) {
             const row = document.getElementById('src-row-' + i);
             if (row) row.style.transform = `translateY(${ascOffsets[i]}px)`;
@@ -1863,7 +1863,7 @@ export function initEntityListTableScroll(): void {
           // Row 4 (Umbrella, idx 3) → target idx 0, offset -3
           // Row 5 (Stark, idx 4) → target idx 1, offset -3
           const rowH = document.getElementById('src-row-1')!.offsetHeight;
-          const descOffsets = { 1: 4 * rowH, 2: 2 * rowH, 3: 0, 4: -3 * rowH, 5: -3 * rowH };
+          const descOffsets: Record<number, number> = { 1: 4 * rowH, 2: 2 * rowH, 3: 0, 4: -3 * rowH, 5: -3 * rowH };
           for (let i = 1; i <= 5; i++) {
             const row = document.getElementById('src-row-' + i);
             if (row) row.style.transform = `translateY(${descOffsets[i]}px)`;
@@ -2733,8 +2733,8 @@ export function initEntityListTableScroll(): void {
         const tableScroll = document.getElementById('src-table-scroll');
         const tableViews = document.getElementById('src-table-views');
         // The table content area is where the preview panel appears
-        const contentArea = tableScroll || tableViews || contentEl;
-        const contentRect2 = contentArea.getBoundingClientRect();
+        const previewArea = tableScroll || tableViews || contentArea!;
+        const contentRect2 = previewArea.getBoundingClientRect();
 
         // Start: positioned at the right edge of the mock (sliding in from table area)
         const mockEl0 = document.querySelector('.screen-mock');
