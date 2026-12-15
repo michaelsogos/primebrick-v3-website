@@ -180,3 +180,39 @@ describe('product-story surface — ratified standards claims (plan feature-webs
     }
   });
 });
+
+describe('KMS + S3 dedicated home sections — user: sono prodotto, sezione dedicata (2026-12-16)', () => {
+  function leaves(obj: Record<string, unknown>, out: string[] = []): string[] {
+    for (const v of Object.values(obj)) {
+      if (typeof v === 'string') out.push(v);
+      else if (v && typeof v === 'object') leaves(v as Record<string, unknown>, out);
+    }
+    return out;
+  }
+
+  test('kms section exists with 6 cards in all six locales — scale-to-zero + custody concepts inviolable', () => {
+    // Verbatim concepts feature-field-security-fle.md:879 — cost zero because always off
+    // thanks to the mesh, ceremonial recovery, custody unification, nothing hardcoded.
+    for (const l of langs) {
+      const kms = get(translations[l], 'kms') as { cards?: unknown[]; title?: string; badge?: string };
+      expect(kms?.cards?.length, `${l}: kms 6 cards`).toBe(6);
+      const all = leaves(kms as Record<string, unknown>).join(' ');
+      expect(all, `${l}: scale-to-zero economics claim`).toContain('scale-to-zero');
+      expect(all, `${l}: key management standard`).toContain('NIST SP 800-57');
+      expect(all, `${l}: ceremony`).toMatch(/ceremony|cerimonia|Zeremonie|ceremonia|cérémonie/i);
+    }
+  });
+
+  test('s3 section exists with 6 cards in all six locales — capabilities honest to the proven substance', () => {
+    // Directive arch-object-storage.md:158 — capabilities x/y/z: S3-compatible, SeaweedFS
+    // cluster, never blobs in PG, malware scanning, BE shield, backoffice-managed.
+    for (const l of langs) {
+      const s3 = get(translations[l], 's3') as { cards?: unknown[] };
+      expect(s3?.cards?.length, `${l}: s3 6 cards`).toBe(6);
+      const all = leaves(s3 as Record<string, unknown>).join(' ');
+      expect(all, `${l}: S3 compatibility`).toContain('S3');
+      expect(all, `${l}: cluster engine named`).toContain('SeaweedFS');
+      expect(all, `${l}: scanning engine named`).toContain('ClamAV');
+    }
+  });
+});

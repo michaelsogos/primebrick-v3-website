@@ -308,6 +308,80 @@ export const translations = {
         { title: 'Plaintext never touches disk', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'The database only ever stores ciphertext. Sealing happens in memory before the write, opening in memory after the read — there is no disk surface where plaintext exists.' },
       ],
     },
+    kms: {
+      badge: 'Key Management Service',
+      title: 'Key custody that costs nothing in steady state — the service is almost always off.',
+      text: 'Every secret in the platform converges into one custody service: keys are generated, wrapped and rotated there — and everywhere else only ciphertext exists. The root key never touches the database: it lives in the memory of the service mesh, reconstructable only through the recovery ceremony. The lifecycle follows NIST SP 800-57 key management.',
+      cards: [
+        {
+          title: 'Integrated. Nearly a product of its own.',
+          cite: 'platform-native',
+          text: 'Not a Vault license, not a cloud KMS bill, not an external dependency to operate. Key custody is platform code — deployed with everything else, versioned with everything else.',
+        },
+        {
+          title: 'Almost always off. Zero steady-state cost.',
+          cite: 'scale-to-zero control plane',
+          text: 'Cryptography runs locally in each service’s memory, so the KMS is control-plane only. It wakes on demand — generation, rotation, ceremony — through the mesh, then goes back to sleep. External KMSs bill you always-on; this one is off.',
+        },
+        {
+          title: 'The root key never touches the database',
+          cite: 'NIST SP 800-57 key management',
+          text: 'The database only ever holds wrapped keys. The root lives in the mesh’s RAM — a backup or database theft yields ciphertext and envelopes, never the means to open them.',
+        },
+        {
+          title: 'Recovery is a ceremony, not a panic',
+          cite: 'audited recovery ceremony',
+          text: 'The recovery passphrase is shown once, then forgotten by the system forever. Losing it is not data loss: while the mesh lives you rotate — new root, re-wrap, reseed. Every ceremony is audited.',
+        },
+        {
+          title: 'Every secret converges here',
+          cite: 'custody unification',
+          text: 'Signing keys, fabric secrets, service credentials — one custody, one lifecycle, one audit trail. Services bootstrap against it for free through their fabric identity.',
+        },
+        {
+          title: 'Nothing hardcoded, anywhere',
+          cite: 'zero hardcoded secrets',
+          text: 'No secret lives in source code, config files or environment defaults. What the platform needs sealed is sealed by construction — the hardcoded-key era is retired at the root.',
+        },
+      ],
+    },
+    s3: {
+      badge: 'Integrated Object Storage',
+      title: 'S3-compatible object storage — inside the platform, not next to it.',
+      text: 'Files, exports, assets and attachments live in a cluster-grade object store that ships with PrimeBrick: metadata stays transactional in PostgreSQL, bytes stay out of it. Standard S3 tools and SDKs simply work — and every byte passes through the platform’s perimeter, never around it.',
+      cards: [
+        {
+          title: 'Speaks S3, really',
+          cite: 'S3-compatible API',
+          text: 'Point standard S3 clients and SDKs at it and they work — buckets and objects through the real API. No proprietary SDK to learn, no migration trap.',
+        },
+        {
+          title: 'Cluster-grade from day one',
+          cite: 'SeaweedFS · Raft replication',
+          text: 'Not a single-node toy that becomes a migration project: the store is clustered SeaweedFS — Raft master consensus, volume replication, horizontal scale. It starts small and grows with you.',
+        },
+        {
+          title: 'Bytes never touch PostgreSQL',
+          cite: 'architectural invariant',
+          text: 'PostgreSQL holds metadata — names, versions, permissions, scan state — transactional and searchable. Bytes live in the object layer. Your database stays fast, small and backup-friendly.',
+        },
+        {
+          title: 'Every upload is scanned',
+          cite: 'ClamAV · hash reputation',
+          text: 'Files pass asynchronous malware scanning before they can serve: hash reputation first, ClamAV deep scan after — infected goes to quarantine and admins get notified. The scanner itself is ephemeral: it exists only when there is work.',
+        },
+        {
+          title: 'Behind the platform shield',
+          cite: 'RBAC-gated proxy',
+          text: 'No direct exposure, ever. Reads and writes pass through the backend proxy where permissions are enforced — downloads use short-lived, single-use tickets. Anonymous internet sees only what you explicitly publish.',
+        },
+        {
+          title: 'Managed from the backoffice',
+          cite: 'backoffice-native',
+          text: 'Namespaces, lifecycle rules and notification policies are governed from the same admin UI as everything else — permissioned and audited. Storage is not an ops side quest.',
+        },
+      ],
+    },
     openSource: {
       title: 'Open source. Even for commercial use.',
       text: 'Primebrick v3 is released under the MIT license: you can use, modify, redistribute, and integrate it in commercial products without royalties. Code is public on GitHub®, design decisions are documented, contributions are welcome.',
@@ -812,6 +886,80 @@ export const translations = {
         { title: 'Mai esposto senza permesso', cite: 'letture RBAC-gated · ISO/IEC 27002 A.8.3 · PCI-DSS Req. 7', text: 'Un campo secured si decifra solo quando i permessi di chi legge lo permettono esplicitamente — tutti gli altri vedono una maschera, mai il valore. Né nella UI, né nelle API, né negli export.' },
         { title: 'Zero costo di performance', cite: 'hot-tier in-memory index', text: 'I campi cifrati queryable viaggiano su un indice in-memory nel processo owner — exact match, LIKE e ordinamento a piena velocità. I campi cold restano display-only, onesti per costruzione.' },
         { title: 'Il plaintext non tocca mai disco', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'Il database conserva solo ciphertext. Il sealing avviene in memoria prima della scrittura, l’apertura in memoria dopo la lettura — non esiste una superficie disco dove il plaintext esista.' },
+      ],
+    },
+    kms: {
+      badge: 'Key Management Service',
+      title: 'Custodia delle chiavi a costo zero in steady state — il servizio è quasi sempre spento.',
+      text: 'Ogni secret della piattaforma converge in un unico custody service: le chiavi sono generate, wrappate e ruotate lì — e ovunque altro esiste solo ciphertext. La root key non tocca mai il database: vive nella memoria del mesh dei servizi, ricostruibile solo tramite la cerimonia di recovery. Il ciclo di vita segue NIST SP 800-57 key management.',
+      cards: [
+        {
+          title: 'Integrato. Quasi un prodotto a sé.',
+          cite: 'platform-native',
+          text: 'Niente licenza Vault, niente bolletta cloud KMS, nessuna dipendenza esterna da operare. La custodia delle chiavi è codice della piattaforma — deployata con tutto il resto, versionata con tutto il resto.',
+        },
+        {
+          title: 'Quasi sempre spento. Costo zero in steady state.',
+          cite: 'scale-to-zero control plane',
+          text: 'La crittografia opera localmente nella memoria di ogni servizio, quindi il KMS è solo control-plane. Si sveglia on demand — generazione, rotazione, cerimonia — tramite la mesh, poi torna a dormire. I KMS esterni ti fatturano always-on; questo è spento.',
+        },
+        {
+          title: 'La root key non tocca mai il database',
+          cite: 'NIST SP 800-57 key management',
+          text: 'Il database contiene solo chiavi wrappate. La root vive nella RAM della mesh — un backup o un furto del database produce ciphertext e envelope, mai i mezzi per aprirli.',
+        },
+        {
+          title: 'Il recovery è una cerimonia, non un panico',
+          cite: 'audited recovery ceremony',
+          text: 'La passphrase di recovery è mostrata una volta, poi dimenticata dal sistema per sempre. Perderla non è data loss: finché la mesh vive si ruota — nuova root, re-wrap, reseed. Ogni cerimonia è auditata.',
+        },
+        {
+          title: 'Ogni secret converge qui',
+          cite: 'custody unification',
+          text: 'Signing key, secret del fabric, credenziali dei servizi — una custodia, un ciclo di vita, un audit trail. I servizi fanno bootstrap contro di esso gratis tramite la loro fabric identity.',
+        },
+        {
+          title: 'Niente di hardcoded, da nessuna parte',
+          cite: 'zero hardcoded secrets',
+          text: 'Nessun secret vive nel codice sorgente, nei file di config o nei default di ambiente. Ciò che la piattaforma deve sigillare è sigillato per costruzione — l’era delle chiavi hardcoded è pensionata alla radice.',
+        },
+      ],
+    },
+    s3: {
+      badge: 'Object Storage Integrato',
+      title: 'Object storage S3-compatible — dentro la piattaforma, non accanto.',
+      text: 'File, export, asset e allegati vivono in un object store cluster-grade shipped con PrimeBrick: i metadati restano transazionali in PostgreSQL, i byte ne restano fuori. Tool e SDK S3 standard funzionano e basta — e ogni byte passa attraverso il perimetro della piattaforma, mai intorno.',
+      cards: [
+        {
+          title: 'Parla S3, davvero',
+          cite: 'S3-compatible API',
+          text: 'Punta client e SDK S3 standard e funzionano — bucket e object attraverso la vera API. Nessun SDK proprietario da imparare, nessuna trappola di migrazione.',
+        },
+        {
+          title: 'Cluster-grade dal giorno uno',
+          cite: 'SeaweedFS · Raft replication',
+          text: 'Non un giocattolo single-node che diventa un progetto di migrazione: lo store è SeaweedFS clusterizzato — consenso Raft dei master, replicazione dei volumi, scala orizzontale. Parte piccolo e cresce con te.',
+        },
+        {
+          title: 'I byte non toccano mai PostgreSQL',
+          cite: 'architectural invariant',
+          text: 'PostgreSQL contiene i metadati — nomi, versioni, permessi, stato di scan — transazionali e ricercabili. I byte vivono nel layer object. Il tuo database resta veloce, piccolo e backup-friendly.',
+        },
+        {
+          title: 'Ogni upload è scansionato',
+          cite: 'ClamAV · hash reputation',
+          text: 'I file passano la scansione malware asincrona prima di poter servire: prima la hash reputation, poi la deep scan ClamAV — l’infetto va in quarantena e gli admin sono notificati. Lo scanner stesso è effimero: esiste solo quando c’è lavoro.',
+        },
+        {
+          title: 'Dietro lo shield della piattaforma',
+          cite: 'RBAC-gated proxy',
+          text: 'Nessuna esposizione diretta, mai. Letture e scritture passano dal proxy backend dove i permessi sono enforced — i download usano ticket short-lived a uso singolo. Internet anonimo vede solo ciò che pubblichi esplicitamente.',
+        },
+        {
+          title: 'Gestito dal backoffice',
+          cite: 'backoffice-native',
+          text: 'Namespace, regole di lifecycle e policy di notifica sono governate dalla stessa admin UI di tutto il resto — permissioned e auditate. Lo storage non è un side quest ops.',
+        },
       ],
     },
     openSource: {
@@ -1320,6 +1468,80 @@ export const translations = {
         { title: 'Plaintext berührt nie die Disk', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'Die Datenbank speichert ausschließlich Ciphertext. Sealing geschieht im Speicher vor dem Schreiben, Öffnen im Speicher nach dem Lesen — es gibt keine Disk-Oberfläche, auf der Plaintext existiert.' },
       ],
     },
+    kms: {
+      badge: 'Key Management Service',
+      title: 'Schlüsselverwahrung zum Nulltarif im Steady State — der Service ist fast immer aus.',
+      text: 'Jedes Secret der Plattform konvergiert in einen Custody-Service: Schlüssel werden dort generiert, gewrappt und rotiert — und überall sonst existiert nur Ciphertext. Der Root-Key berührt nie die Datenbank: er lebt im Speicher der Service-Mesh, rekonstruierbar nur durch die Recovery-Zeremonie. Der Lebenszyklus folgt NIST SP 800-57 Key Management.',
+      cards: [
+        {
+          title: 'Integriert. Beinahe ein Produkt für sich.',
+          cite: 'platform-native',
+          text: 'Keine Vault-Lizenz, keine Cloud-KMS-Rechnung, keine externe Abhängigkeit zum Betreiben. Schlüsselverwahrung ist Plattform-Code — mit allem anderen deployt, mit allem anderen versioniert.',
+        },
+        {
+          title: 'Fast immer aus. Null Kosten im Steady State.',
+          cite: 'scale-to-zero control plane',
+          text: 'Kryptographie läuft lokal im Speicher jedes Services, der KMS ist daher nur Control-Plane. Er wacht on demand auf — Generation, Rotation, Zeremonie — durch die Mesh und schläft wieder ein. Externe KMSs stellen Always-on in Rechnung; dieser ist aus.',
+        },
+        {
+          title: 'Der Root-Key berührt nie die Datenbank',
+          cite: 'NIST SP 800-57 key management',
+          text: 'Die Datenbank hält ausschließlich gewrappte Schlüssel. Der Root lebt im RAM der Mesh — ein Backup oder Datenbankdiebstahl ergibt Ciphertext und Envelopes, nie die Mittel sie zu öffnen.',
+        },
+        {
+          title: 'Recovery ist eine Zeremonie, keine Panik',
+          cite: 'audited recovery ceremony',
+          text: 'Die Recovery-Passphrase wird einmal gezeigt und dann für immer vom System vergessen. Sie zu verlieren ist kein Datenverlust: solange die Mesh lebt, rotiert man — neuer Root, Re-Wrap, Reseed. Jede Zeremonie ist auditiert.',
+        },
+        {
+          title: 'Jedes Secret konvergiert hier',
+          cite: 'custody unification',
+          text: 'Signing Keys, Fabric-Secrets, Service-Credentials — eine Verwahrung, ein Lebenszyklus, ein Audit-Trail. Services bootstrappen gratis dagegen durch ihre Fabric-Identität.',
+        },
+        {
+          title: 'Nichts hardcodiert, nirgendwo',
+          cite: 'zero hardcoded secrets',
+          text: 'Kein Secret lebt in Source-Code, Config-Dateien oder Environment-Defaults. Was die Plattform versiegelt braucht, ist per Konstruktion versiegelt — die Ära hardcodierter Schlüssel ist an der Wurzel pensioniert.',
+        },
+      ],
+    },
+    s3: {
+      badge: 'Integrierter Object Storage',
+      title: 'S3-kompatibler Object Storage — in der Plattform, nicht daneben.',
+      text: 'Dateien, Exports, Assets und Anhänge leben in einem Cluster-grade Object Store, der mit PrimeBrick shipped: Metadaten bleiben transaktional in PostgreSQL, Bytes bleiben draußen. Standard-S3-Tools und SDKs funktionieren einfach — und jedes Byte passiert den Perimeter der Plattform, nie außenherum.',
+      cards: [
+        {
+          title: 'Spricht wirklich S3',
+          cite: 'S3-compatible API',
+          text: 'Standard-S3-Clients und SDKs darauf richten und sie funktionieren — Buckets und Objekte über die echte API. Kein proprietäres SDK zu lernen, keine Migrationsfalle.',
+        },
+        {
+          title: 'Cluster-grade ab Tag eins',
+          cite: 'SeaweedFS · Raft replication',
+          text: 'Kein Single-Node-Spielzeug, das zum Migrationsprojekt wird: der Store ist geclustertes SeaweedFS — Raft-Master-Konsens, Volume-Replikation, horizontale Skalierung. Startet klein und wächst mit.',
+        },
+        {
+          title: 'Bytes berühren nie PostgreSQL',
+          cite: 'architectural invariant',
+          text: 'PostgreSQL hält Metadaten — Namen, Versionen, Berechtigungen, Scan-Status — transaktional und durchsuchbar. Bytes leben im Object-Layer. Die Datenbank bleibt schnell, klein und backup-freundlich.',
+        },
+        {
+          title: 'Jeder Upload wird gescannt',
+          cite: 'ClamAV · hash reputation',
+          text: 'Dateien durchlaufen asynchrones Malware-Scanning bevor sie servieren können: erst Hash-Reputation, dann ClamAV-Deep-Scan — Infiziertes geht in Quarantäne und Admins werden benachrichtigt. Der Scanner selbst ist ephemer: er existiert nur bei Arbeit.',
+        },
+        {
+          title: 'Hinter dem Plattform-Shield',
+          cite: 'RBAC-gated proxy',
+          text: 'Nie direkte Exposition. Lese- und Schreibzugriffe laufen über den Backend-Proxy, wo Berechtigungen enforced werden — Downloads nutzen kurzlebige Single-Use-Tickets. Das anonyme Internet sieht nur, was du explizit publizierst.',
+        },
+        {
+          title: 'Aus dem Backoffice verwaltet',
+          cite: 'backoffice-native',
+          text: 'Namespaces, Lifecycle-Regeln und Notification-Policies werden wie alles andere über dieselbe Admin-UI verwaltet — berechtigt und auditiert. Storage ist kein Ops-Nebenquest.',
+        },
+      ],
+    },
     openSource: {
       title: 'Open Source. Auch für kommerzielle Nutzung.',
       text: 'Primebrick v3 ist unter der MIT-Lizenz veröffentlicht: verwenden, ändern, weiterverbreiten und in kommerziellen Produkten integrieren ohne Lizenzgebühren. Code ist öffentlich auf GitHub®.',
@@ -1824,6 +2046,80 @@ export const translations = {
         { title: 'Nunca expuesto sin permiso', cite: 'lecturas RBAC-gated · ISO/IEC 27002 A.8.3 · PCI-DSS Req. 7', text: 'Un campo secured se descifra solo cuando los permisos del lector lo permiten explícitamente — todos los demás ven una máscara, nunca el valor. Ni en la UI, ni en la API, ni en los exports.' },
         { title: 'Coste cero de performance', cite: 'hot-tier in-memory index', text: 'Los campos cifrados queryable viajan sobre un índice in-memory en el proceso owner — exact match, LIKE y ordenación a plena velocidad. Los campos cold quedan display-only, honestos por construcción.' },
         { title: 'El plaintext nunca toca disco', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'La base de datos solo almacena ciphertext. El sealing ocurre en memoria antes de la escritura, la apertura en memoria después de la lectura — no existe una superficie de disco donde el plaintext exista.' },
+      ],
+    },
+    kms: {
+      badge: 'Key Management Service',
+      title: 'Custodia de claves a coste cero en steady state — el servicio está casi siempre apagado.',
+      text: 'Cada secret de la plataforma converge en un único custody service: las claves se generan, wrappean y rotan allí — y en todas partes solo existe ciphertext. La root key nunca toca la base de datos: vive en la memoria del mesh de servicios, reconstruible solo mediante la ceremonia de recovery. El ciclo de vida sigue NIST SP 800-57 key management.',
+      cards: [
+        {
+          title: 'Integrado. Casi un producto en sí mismo.',
+          cite: 'platform-native',
+          text: 'Ni licencia Vault, ni factura cloud KMS, ni dependencia externa que operar. La custodia de claves es código de la plataforma — desplegada con todo lo demás, versionada con todo lo demás.',
+        },
+        {
+          title: 'Casi siempre apagado. Coste cero en steady state.',
+          cite: 'scale-to-zero control plane',
+          text: 'La criptografía opera localmente en la memoria de cada servicio, así que el KMS es solo control-plane. Despierta on demand — generación, rotación, ceremonia — a través del mesh, y vuelve a dormir. Los KMS externos te facturan always-on; este está apagado.',
+        },
+        {
+          title: 'La root key nunca toca la base de datos',
+          cite: 'NIST SP 800-57 key management',
+          text: 'La base de datos solo contiene claves wrappeadas. La root vive en la RAM del mesh — un backup o robo de la base de datos produce ciphertext y envelopes, nunca los medios para abrirlos.',
+        },
+        {
+          title: 'El recovery es una ceremonia, no un pánico',
+          cite: 'audited recovery ceremony',
+          text: 'La passphrase de recovery se muestra una vez y luego el sistema la olvida para siempre. Perderla no es data loss: mientras el mesh vive se rota — nueva root, re-wrap, reseed. Cada ceremonia es auditada.',
+        },
+        {
+          title: 'Cada secret converge aquí',
+          cite: 'custody unification',
+          text: 'Signing keys, secrets del fabric, credenciales de servicios — una custodia, un ciclo de vida, un audit trail. Los servicios hacen bootstrap contra él gratis mediante su fabric identity.',
+        },
+        {
+          title: 'Nada hardcoded, en ninguna parte',
+          cite: 'zero hardcoded secrets',
+          text: 'Ningún secret vive en el código fuente, archivos de config o defaults de entorno. Lo que la plataforma necesita sellado está sellado por construcción — la era de las claves hardcoded está retirada en la raíz.',
+        },
+      ],
+    },
+    s3: {
+      badge: 'Object Storage Integrado',
+      title: 'Object storage S3-compatible — dentro de la plataforma, no al lado.',
+      text: 'Archivos, exports, assets y adjuntos viven en un object store cluster-grade shipped con PrimeBrick: los metadatos permanecen transaccionales en PostgreSQL, los bytes fuera. Tools y SDKs S3 estándar simplemente funcionan — y cada byte pasa por el perímetro de la plataforma, nunca alrededor.',
+      cards: [
+        {
+          title: 'Habla S3, de verdad',
+          cite: 'S3-compatible API',
+          text: 'Apunta clientes y SDKs S3 estándar y funcionan — buckets y objects a través de la API real. Ningún SDK propietario que aprender, ninguna trampa de migración.',
+        },
+        {
+          title: 'Cluster-grade desde el día uno',
+          cite: 'SeaweedFS · Raft replication',
+          text: 'No un juguete single-node que se convierte en proyecto de migración: el store es SeaweedFS clusterizado — consenso Raft de masters, replicación de volúmenes, escala horizontal. Empieza pequeño y crece contigo.',
+        },
+        {
+          title: 'Los bytes nunca tocan PostgreSQL',
+          cite: 'architectural invariant',
+          text: 'PostgreSQL contiene metadatos — nombres, versiones, permisos, estado de scan — transaccionales y buscables. Los bytes viven en la capa object. Tu base de datos permanece rápida, pequeña y backup-friendly.',
+        },
+        {
+          title: 'Cada upload es escaneado',
+          cite: 'ClamAV · hash reputation',
+          text: 'Los archivos pasan escaneo malware asíncrono antes de poder servir: primero hash reputation, luego deep scan ClamAV — el infectado va a cuarentena y los admins son notificados. El scanner mismo es efímero: existe solo cuando hay trabajo.',
+        },
+        {
+          title: 'Detrás del shield de la plataforma',
+          cite: 'RBAC-gated proxy',
+          text: 'Nunca exposición directa. Lecturas y escrituras pasan por el proxy backend donde los permisos son enforced — las descargas usan tickets short-lived de uso único. Internet anónimo ve solo lo que publicas explícitamente.',
+        },
+        {
+          title: 'Gestionado desde el backoffice',
+          cite: 'backoffice-native',
+          text: 'Namespaces, reglas de lifecycle y políticas de notificación se gobiernan desde la misma admin UI que todo lo demás — permissioned y auditadas. El storage no es un side quest de ops.',
+        },
       ],
     },
     openSource: {
@@ -2332,6 +2628,80 @@ export const translations = {
         { title: 'O plaintext nunca toca o disco', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'O banco de dados armazena apenas ciphertext. O sealing acontece em memória antes da escrita, a abertura em memória após a leitura — não existe uma superfície de disco onde o plaintext exista.' },
       ],
     },
+    kms: {
+      badge: 'Key Management Service',
+      title: 'Custódia de chaves a custo zero em steady state — o serviço está quase sempre desligado.',
+      text: 'Cada secret da plataforma converge num único custody service: as chaves são geradas, wrappadas e rotacionadas lá — e em todo o resto só existe ciphertext. A root key nunca toca o banco de dados: vive na memória da mesh de serviços, reconstruível apenas através da cerimônia de recovery. O ciclo de vida segue NIST SP 800-57 key management.',
+      cards: [
+        {
+          title: 'Integrado. Quase um produto em si.',
+          cite: 'platform-native',
+          text: 'Sem licença Vault, sem fatura cloud KMS, sem dependência externa para operar. A custódia de chaves é código da plataforma — deployada com todo o resto, versionada com todo o resto.',
+        },
+        {
+          title: 'Quase sempre desligado. Custo zero em steady state.',
+          cite: 'scale-to-zero control plane',
+          text: 'A criptografia opera localmente na memória de cada serviço, então o KMS é apenas control-plane. Acorda on demand — geração, rotação, cerimônia — através da mesh, e volta a dormir. KMSs externos cobram always-on; este está desligado.',
+        },
+        {
+          title: 'A root key nunca toca o banco de dados',
+          cite: 'NIST SP 800-57 key management',
+          text: 'O banco de dados só contém chaves wrappadas. A root vive na RAM da mesh — um backup ou roubo do banco produz ciphertext e envelopes, nunca os meios de abri-los.',
+        },
+        {
+          title: 'O recovery é uma cerimônia, não um pânico',
+          cite: 'audited recovery ceremony',
+          text: 'A passphrase de recovery é mostrada uma vez e depois esquecida pelo sistema para sempre. Perdê-la não é data loss: enquanto a mesh vive você rotaciona — nova root, re-wrap, reseed. Cada cerimônia é auditada.',
+        },
+        {
+          title: 'Cada secret converge aqui',
+          cite: 'custody unification',
+          text: 'Signing keys, secrets do fabric, credenciais de serviços — uma custódia, um ciclo de vida, um audit trail. Os serviços fazem bootstrap contra ele de graça através da sua fabric identity.',
+        },
+        {
+          title: 'Nada hardcoded, em lugar nenhum',
+          cite: 'zero hardcoded secrets',
+          text: 'Nenhum secret vive em código-fonte, arquivos de config ou defaults de ambiente. O que a plataforma precisa selado está selado por construção — a era das chaves hardcoded está aposentada na raiz.',
+        },
+      ],
+    },
+    s3: {
+      badge: 'Object Storage Integrado',
+      title: 'Object storage S3-compatible — dentro da plataforma, não ao lado.',
+      text: 'Arquivos, exports, assets e anexos vivem num object store cluster-grade shipped com o PrimeBrick: os metadados ficam transacionais no PostgreSQL, os bytes fora dele. Tools e SDKs S3 padrão simplesmente funcionam — e cada byte passa pelo perímetro da plataforma, nunca ao redor.',
+      cards: [
+        {
+          title: 'Fala S3, de verdade',
+          cite: 'S3-compatible API',
+          text: 'Aponte clientes e SDKs S3 padrão e eles funcionam — buckets e objects através da API real. Nenhum SDK proprietário para aprender, nenhuma armadilha de migração.',
+        },
+        {
+          title: 'Cluster-grade desde o dia um',
+          cite: 'SeaweedFS · Raft replication',
+          text: 'Não um brinquedo single-node que vira projeto de migração: o store é SeaweedFS clusterizado — consenso Raft dos masters, replicação de volumes, escala horizontal. Começa pequeno e cresce com você.',
+        },
+        {
+          title: 'Os bytes nunca tocam o PostgreSQL',
+          cite: 'architectural invariant',
+          text: 'O PostgreSQL contém metadados — nomes, versões, permissões, estado de scan — transacionais e pesquisáveis. Os bytes vivem na camada object. Seu banco fica rápido, pequeno e backup-friendly.',
+        },
+        {
+          title: 'Cada upload é escaneado',
+          cite: 'ClamAV · hash reputation',
+          text: 'Os arquivos passam por escaneamento malware assíncrono antes de poderem servir: primeiro hash reputation, depois deep scan ClamAV — o infectado vai para quarentena e os admins são notificados. O scanner em si é efêmero: existe só quando há trabalho.',
+        },
+        {
+          title: 'Atrás do shield da plataforma',
+          cite: 'RBAC-gated proxy',
+          text: 'Nunca exposição direta. Leituras e escritas passam pelo proxy backend onde as permissões são enforced — downloads usam tickets short-lived de uso único. A internet anônima vê só o que você publica explicitamente.',
+        },
+        {
+          title: 'Gerenciado pelo backoffice',
+          cite: 'backoffice-native',
+          text: 'Namespaces, regras de lifecycle e políticas de notificação são governadas pela mesma admin UI de todo o resto — permissionadas e auditadas. Storage não é um side quest de ops.',
+        },
+      ],
+    },
     openSource: {
       title: 'Open source. Mesmo para uso comercial.',
       text: 'Primebrick v3 é publicado sob licença MIT: podes usar, modificar, redistribuir e integrar em produtos comerciais sem royalties. O código é público no GitHub®.',
@@ -2836,6 +3206,80 @@ export const translations = {
         { title: 'Jamais exposé sans permission', cite: 'lectures RBAC-gated · ISO/IEC 27002 A.8.3 · PCI-DSS Req. 7', text: 'Un champ secured se déchiffre uniquement quand les permissions du lecteur l’autorisent explicitement — tous les autres voient un masque, jamais la valeur. Ni dans la UI, ni dans l’API, ni dans les exports.' },
         { title: 'Coût zéro de performance', cite: 'hot-tier in-memory index', text: 'Les champs chiffrés queryable voyagent sur un index in-memory dans le processus owner — exact match, LIKE et tri à pleine vitesse. Les champs cold restent display-only, honnêtes par construction.' },
         { title: 'Le plaintext ne touche jamais le disque', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'La base de données ne stocke que du ciphertext. Le sealing a lieu en mémoire avant l’écriture, l’ouverture en mémoire après la lecture — il n’existe aucune surface disque où le plaintext existe.' },
+      ],
+    },
+    kms: {
+      badge: 'Key Management Service',
+      title: 'Garde des clés à coût zéro en steady state — le service est presque toujours éteint.',
+      text: 'Chaque secret de la plateforme converge dans un unique custody service : les clés y sont générées, wrappées et rotatées — et partout ailleurs il n’existe que du ciphertext. La root key ne touche jamais la base de données : elle vit dans la mémoire du mesh de services, reconstructible uniquement par la cérémonie de recovery. Le cycle de vie suit NIST SP 800-57 key management.',
+      cards: [
+        {
+          title: 'Intégré. Presque un produit à part entière.',
+          cite: 'platform-native',
+          text: 'Ni licence Vault, ni facture cloud KMS, ni dépendance externe à opérer. La garde des clés est du code plateforme — déployée avec tout le reste, versionnée avec tout le reste.',
+        },
+        {
+          title: 'Presque toujours éteint. Coût zéro en steady state.',
+          cite: 'scale-to-zero control plane',
+          text: 'La cryptographie opère localement dans la mémoire de chaque service, donc le KMS n’est que control-plane. Il se réveille on demand — génération, rotation, cérémonie — via le mesh, puis se rendort. Les KMS externes facturent l’always-on ; celui-ci est éteint.',
+        },
+        {
+          title: 'La root key ne touche jamais la base de données',
+          cite: 'NIST SP 800-57 key management',
+          text: 'La base de données ne contient que des clés wrappées. La root vit dans la RAM du mesh — un backup ou un vol de la base produit du ciphertext et des envelopes, jamais les moyens de les ouvrir.',
+        },
+        {
+          title: 'Le recovery est une cérémonie, pas une panique',
+          cite: 'audited recovery ceremony',
+          text: 'La passphrase de recovery est montrée une fois, puis oubliée par le système pour toujours. La perdre n’est pas une data loss : tant que le mesh vit on rotate — nouvelle root, re-wrap, reseed. Chaque cérémonie est auditée.',
+        },
+        {
+          title: 'Chaque secret converge ici',
+          cite: 'custody unification',
+          text: 'Signing keys, secrets du fabric, credentials de services — une garde, un cycle de vie, un audit trail. Les services bootstrapent contre lui gratuitement via leur fabric identity.',
+        },
+        {
+          title: 'Rien de hardcodé, nulle part',
+          cite: 'zero hardcoded secrets',
+          text: 'Aucun secret ne vit dans le code source, les fichiers de config ou les defaults d’environnement. Ce que la plateforme doit sceller est scellé par construction — l’ère des clés hardcodées est retirée à la racine.',
+        },
+      ],
+    },
+    s3: {
+      badge: 'Object Storage Intégré',
+      title: 'Object storage S3-compatible — dans la plateforme, pas à côté.',
+      text: 'Fichiers, exports, assets et pièces jointes vivent dans un object store cluster-grade shipped avec PrimeBrick : les métadonnées restent transactionnelles dans PostgreSQL, les bytes en dehors. Les tools et SDKs S3 standard fonctionnent simplement — et chaque byte passe par le périmètre de la plateforme, jamais autour.',
+      cards: [
+        {
+          title: 'Parle vraiment S3',
+          cite: 'S3-compatible API',
+          text: 'Pointez les clients et SDKs S3 standard et ils fonctionnent — buckets et objects via la vraie API. Aucun SDK propriétaire à apprendre, aucun piège de migration.',
+        },
+        {
+          title: 'Cluster-grade dès le premier jour',
+          cite: 'SeaweedFS · Raft replication',
+          text: 'Pas un jouet single-node qui devient un projet de migration : le store est du SeaweedFS clusterisé — consensus Raft des masters, réplication des volumes, scale horizontal. Commence petit et grandit avec vous.',
+        },
+        {
+          title: 'Les bytes ne touchent jamais PostgreSQL',
+          cite: 'architectural invariant',
+          text: 'PostgreSQL contient les métadonnées — noms, versions, permissions, état de scan — transactionnelles et recherchables. Les bytes vivent dans la couche object. Votre base reste rapide, petite et backup-friendly.',
+        },
+        {
+          title: 'Chaque upload est scanné',
+          cite: 'ClamAV · hash reputation',
+          text: 'Les fichiers passent un scan malware asynchrone avant de pouvoir servir : d’abord la hash reputation, puis le deep scan ClamAV — l’infecté va en quarantaine et les admins sont notifiés. Le scanner lui-même est éphémère : il n’existe que quand il y a du travail.',
+        },
+        {
+          title: 'Derrière le shield de la plateforme',
+          cite: 'RBAC-gated proxy',
+          text: 'Jamais d’exposition directe. Lectures et écritures passent par le proxy backend où les permissions sont enforced — les downloads utilisent des tickets short-lived à usage unique. L’internet anonyme ne voit que ce que vous publiez explicitement.',
+        },
+        {
+          title: 'Géré depuis le backoffice',
+          cite: 'backoffice-native',
+          text: 'Namespaces, règles de lifecycle et politiques de notification sont gouvernées depuis la même admin UI que tout le reste — permissionnées et auditées. Le storage n’est pas une quête secondaire ops.',
+        },
       ],
     },
     openSource: {
