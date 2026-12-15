@@ -100,3 +100,24 @@ describe('H4 — replaceability honesty + heart link, x6', () => {
     expect(near).toMatch(/heart|Heart/i);
   });
 });
+
+describe('heartlink label — direction explicit (we thank open source), x6', () => {
+  const EXPECT: Record<string, string> = {
+    en: 'Our thanks to open source',
+    it: "Il nostro grazie all'open source",
+    de: 'Unser Dank an Open Source',
+    es: 'Nuestro agradecimiento al open source',
+    pt: 'O nosso agradecimento ao open source',
+    fr: "Nos remerciements à l'open source",
+  };
+  for (const lang of ['en','it','de','es','pt','fr']) {
+    it(lang + ': heartLink carries explicit direction', () => {
+      expect(langBlock(lang)).toContain('heartLink:');
+      const block = langBlock(lang);
+      const m = block.match(/heartLink: '((?:[^'\\]|\\.)*)'/);
+      expect(m, lang + ' heartLink present').toBeTruthy();
+      const val = m![1].replace(/\\'/g, "'");
+      expect(val).toBe(EXPECT[lang]);
+    });
+  }
+});

@@ -387,7 +387,7 @@ export const translations = {
       text: 'Primebrick v3 is released under the MIT license: you can use, modify, redistribute, and integrate it in commercial products without royalties. Code is public on GitHub®, design decisions are documented, contributions are welcome.',
       githubLink: 'GitHub® repository',
       licenseLink: 'License text',
-      heartLink: 'Say thanks',
+      heartLink: 'Our thanks to open source',
     },
     finalCta: {
       title: 'Have you ever seen a backoffice like this? No, seriously — does it exist?',
@@ -968,7 +968,7 @@ export const translations = {
       text: 'Primebrick v3 è rilasciato sotto licenza MIT: puoi usare, modificare, ridistribuire e integrare in prodotti commerciali senza royalty. Il codice è pubblico su GitHub®, le decisioni di design sono documentate, i contributi sono benvenuti.',
       githubLink: 'Repository GitHub®',
       licenseLink: 'Testo della licenza',
-      heartLink: 'Ringraziaci',
+      heartLink: 'Il nostro grazie all\'open source',
     },
     finalCta: {
       title: 'Hai mai visto un backoffice così? No, sul serio, esiste ?',
@@ -1549,7 +1549,7 @@ export const translations = {
       text: 'Primebrick v3 ist unter der MIT-Lizenz veröffentlicht: verwenden, ändern, weiterverbreiten und in kommerziellen Produkten integrieren ohne Lizenzgebühren. Code ist öffentlich auf GitHub®.',
       githubLink: 'GitHub®-Repository',
       licenseLink: 'Lizenztext',
-      heartLink: 'Danke sagen',
+      heartLink: 'Unser Dank an Open Source',
     },
     finalCta: {
       title: 'Haben Sie schon einmal ein Backoffice wie dieses gesehen? Nein, im Ernst — existiert es?',
@@ -2130,7 +2130,7 @@ export const translations = {
       text: 'Primebrick v3 se publica bajo licencia MIT: puedes usar, modificar, redistribuir e integrar en productos comerciales sin regalías. El código es público en GitHub®.',
       githubLink: 'Repositorio GitHub®',
       licenseLink: 'Texto de la licencia',
-      heartLink: 'Agradécenos',
+      heartLink: 'Nuestro agradecimiento al open source',
     },
     finalCta: {
       title: '¿Has visto alguna vez un backoffice así? No, en serio: ¿existe?',
@@ -2711,7 +2711,7 @@ export const translations = {
       text: 'Primebrick v3 é publicado sob licença MIT: podes usar, modificar, redistribuir e integrar em produtos comerciais sem royalties. O código é público no GitHub®.',
       githubLink: 'Repositório GitHub®',
       licenseLink: 'Texto da licença',
-      heartLink: 'Agradeça-nos',
+      heartLink: 'O nosso agradecimento ao open source',
     },
     finalCta: {
       title: 'Já viste um backoffice assim? Não, a sério: existe?',
@@ -3292,7 +3292,7 @@ export const translations = {
       text: 'Primebrick v3 est publié sous licence MIT : vous pouvez utiliser, modifier, redistribuer et intégrer dans des produits commerciaux sans redevances. Le code est public sur GitHub®.',
       githubLink: 'Dépôt GitHub®',
       licenseLink: 'Texte de la licence',
-      heartLink: 'Remerciez-nous',
+      heartLink: 'Nos remerciements à l\'open source',
     },
     finalCta: {
       title: 'Avez-vous déjà vu un backoffice pareil ? Non, sérieusement : existe-t-il ?',
