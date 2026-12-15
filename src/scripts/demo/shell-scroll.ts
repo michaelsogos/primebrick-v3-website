@@ -131,7 +131,7 @@ export function initShellScroll(): void {
       // Line to left edge of extracted sidebar
       const targetX = exRect.left - canvasRect.left;
 
-      drawConnector(document.getElementById(a.lineId), document.getElementById(a.dotId), dotX, dotY, targetX, targetY);
+      drawConnector(document.getElementById(a.lineId) as SVGLineElement | null, document.getElementById(a.dotId) as SVGCircleElement | null, dotX, dotY, targetX, targetY);
     });
   }
 
@@ -178,7 +178,7 @@ export function initShellScroll(): void {
         targetY = tbRect.top - canvasRect.top;
       }
 
-      drawConnector(document.getElementById(a.lineId), document.getElementById(a.dotId), dotX, dotY, targetX, targetY);
+      drawConnector(document.getElementById(a.lineId) as SVGLineElement | null, document.getElementById(a.dotId) as SVGCircleElement | null, dotX, dotY, targetX, targetY);
     });
   }
 
@@ -290,7 +290,7 @@ export function initShellScroll(): void {
       annEl.style.left = leftPx + 'px';
       annEl.style.top = topPx + 'px';
       annEl.style.width = annWidth + 'px';
-      const card = annEl.querySelector('.ann-card');
+      const card = annEl.querySelector<HTMLElement>('.ann-card');
       if (card) card.style.width = annWidth + 'px';
     });
   }
@@ -351,7 +351,7 @@ export function initShellScroll(): void {
       annEl.style.left = leftPx + 'px';
       annEl.style.top = clampedTop + 'px';
       annEl.style.width = annWidth + 'px';
-      const card = annEl.querySelector('.ann-card');
+      const card = annEl.querySelector<HTMLElement>('.ann-card');
       if (card) card.style.width = annWidth + 'px';
     });
   }
@@ -384,7 +384,7 @@ export function initShellScroll(): void {
         targetY = ctRect.top + ctRect.height / 2 - canvasRect.top;
       }
 
-      drawConnector(document.getElementById(a.lineId), document.getElementById(a.dotId), dotX, dotY, targetX, targetY);
+      drawConnector(document.getElementById(a.lineId) as SVGLineElement | null, document.getElementById(a.dotId) as SVGCircleElement | null, dotX, dotY, targetX, targetY);
     });
   }
 
@@ -400,7 +400,7 @@ export function initShellScroll(): void {
 
     // Fade out scroll hint as user starts scrolling (gone by 5% progress)
     const scrollHintEl = document.getElementById('scroll-hint');
-    if (scrollHintEl) scrollHintEl.style.opacity = clamp01(1 - progress / 0.05);
+    if (scrollHintEl) scrollHintEl.style.opacity = String(clamp01(1 - progress / 0.05));
 
     // Section claim: appears during sidebar extraction (phase 2) and anatomy (phase 3),
     // fades out during reassembly (phase 4)
@@ -408,7 +408,7 @@ export function initShellScroll(): void {
     if (claimEl) {
       const claimIn = smoothstep(PHASES[2].start + 0.02, PHASES[2].end, progress);
       const claimOut = smoothstep(PHASES[4].start, PHASES[4].end, progress);
-      claimEl.style.opacity = claimIn * (1 - claimOut);
+      claimEl.style.opacity = String(claimIn * (1 - claimOut));
     }
 
     // Topbar section claim: appears during topbar extraction (phase 6), fades out during reassembly (phase 7)
@@ -417,7 +417,7 @@ export function initShellScroll(): void {
     if (claimTbEl) {
       const claimTbIn = smoothstep(PHASES[6].start + 0.05, PHASES[6].start + 0.15, progress);
       const claimTbOut = smoothstep(PHASES[7].start, PHASES[7].end, progress);
-      claimTbEl.style.opacity = claimTbIn * (1 - claimTbOut);
+      claimTbEl.style.opacity = String(claimTbIn * (1 - claimTbOut));
       // Align claim bottom to mock bottom
       const mockRectClaim = screenMock!.getBoundingClientRect();
       const claimRect = claimTbEl.getBoundingClientRect();
@@ -429,14 +429,14 @@ export function initShellScroll(): void {
     if (claimContentEl) {
       const claimContentIn = smoothstep(PHASES[9].start + 0.06, PHASES[9].start + 0.10, progress);
       const claimContentOut = smoothstep(PHASES[10].start, PHASES[10].end, progress);
-      claimContentEl.style.opacity = claimContentIn * (1 - claimContentOut);
+      claimContentEl.style.opacity = String(claimContentIn * (1 - claimContentOut));
     }
 
     // Final conclusion claim: appears during phase 12, stays till end
     const claimFinalEl = document.getElementById('section-claim-final');
     if (claimFinalEl) {
       const claimFinalIn = smoothstep(PHASES[12].start, PHASES[12].end, progress);
-      claimFinalEl.style.opacity = claimFinalIn;
+      claimFinalEl.style.opacity = String(claimFinalIn);
     }
 
     // Phase tracking
@@ -514,7 +514,7 @@ export function initShellScroll(): void {
       // Animate left from right-aligned to centered
       const curLeft = lerp(startLeft, endLeft, tbAmount);
 
-      topbarExtracted.style.opacity = tbAmount > 0.01 ? 1 : 0;
+      topbarExtracted.style.opacity = tbAmount > 0.01 ? '1' : '0';
       topbarExtracted.style.left = curLeft + 'px';
       topbarExtracted.style.top = curTop + 'px';
       topbarExtracted.style.width = tbWidth + 'px';
@@ -528,7 +528,7 @@ export function initShellScroll(): void {
     const pReassemble = smoothstep(PHASES[4].start, PHASES[4].end, progress);
 
     // Show gap in the screen mock's sidebar when extracting
-    sidebarGap.style.opacity = pExtract * (1 - pReassemble);
+    sidebarGap.style.opacity = String(pExtract * (1 - pReassemble));
 
     // Extracted sidebar: slides LEFT out of the screen mock's left edge
     // NO vertical movement — same Y throughout
@@ -557,7 +557,7 @@ export function initShellScroll(): void {
 
     // Opacity: snap to 1 as soon as extraction begins (no slow fade)
     // Use a hard threshold — visible when extractAmount > 0.01
-    sidebarExtracted.style.opacity = extractAmount > 0.01 ? 1 : 0;
+    sidebarExtracted.style.opacity = extractAmount > 0.01 ? '1' : '0';
     sidebarExtracted.style.left = curLeft + 'px';
     sidebarExtracted.style.top = mockCenterY + 'px';
     // Scale matches mock at start, grows to full size as it slides out
@@ -579,7 +579,7 @@ export function initShellScroll(): void {
 
       const opacity = pSbAnnotate * (1 - pSbFadeOut);
 
-      annEl.style.opacity = opacity;
+      annEl.style.opacity = String(opacity);
       if (line) line.classList.toggle('visible', opacity > 0.5);
       if (dot) dot.classList.toggle('visible', opacity > 0.5);
     });
@@ -601,7 +601,7 @@ export function initShellScroll(): void {
       const dot = document.getElementById(a.dotId);
       if (!annEl) return;
 
-      annEl.style.opacity = tbAnnOpacity;
+      annEl.style.opacity = String(tbAnnOpacity);
       if (line) line.classList.toggle('visible', tbAnnOpacity > 0.5);
       if (dot) dot.classList.toggle('visible', tbAnnOpacity > 0.5);
     });
@@ -654,7 +654,7 @@ export function initShellScroll(): void {
       const curHeight = lerp(startHeight, endHeight, effZoom);
 
       const contentVisible = (effSlide > 0.01 || effZoom > 0.01);
-      contentExtracted.style.opacity = contentVisible ? 1 : 0;
+      contentExtracted.style.opacity = contentVisible ? '1' : '0';
       contentExtracted.style.left = curLeft + 'px';
       contentExtracted.style.top = curTop + 'px';
       contentExtracted.style.width = curWidth + 'px';
@@ -676,7 +676,7 @@ export function initShellScroll(): void {
       const dot = document.getElementById(a.dotId);
       if (!annEl) return;
 
-      annEl.style.opacity = pContentAnnotateVis;
+      annEl.style.opacity = String(pContentAnnotateVis);
       if (line) line.classList.toggle('visible', pContentAnnotateVis > 0.5);
       if (dot) dot.classList.toggle('visible', pContentAnnotateVis > 0.5);
     });
