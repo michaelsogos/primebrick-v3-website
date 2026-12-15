@@ -1477,7 +1477,7 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
   expect(enBody).toContain('Errors are a contract');
 });
 
-test('dev-c — proof section order: caching right after behaviors (user 2026-12-15)', async ({ page }) => {
+test('dev-c — proof section order: errors after events, caching right after behaviors (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const order = await page.evaluate(() => {
     const attrs = ['data-zero-gen-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof'];
@@ -1488,7 +1488,7 @@ test('dev-c — proof section order: caching right after behaviors (user 2026-12
     });
     return found;
   });
-  expect(order).toEqual(['zeroGen', 'behaviors', 'caching', 'openapi', 'errors', 'events', 'mfa']);
+  expect(order).toEqual(['zeroGen', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa']);
 });
 
 test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabricated numbers', async ({ page }) => {
