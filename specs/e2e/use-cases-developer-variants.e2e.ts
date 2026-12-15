@@ -1602,3 +1602,21 @@ test('dev-c — proof grids keep the 55/45 ratio for ALL sections; behaviors tar
   const flowClient = await page.locator('[data-behaviors-flow]').evaluate((el) => el.clientWidth);
   expect(flowWidth).toBeLessThanOrEqual(flowClient + 1);
 });
+test('dev-c — events proof carries the honest OTel teaser fact: one trace ID, automatic propagation, never log stitching (user 2026-12-15)', async ({ page }) => {
+  // evidence-bound teaser only: soc-team.ts:75/97 (OpenTelemetry traces live,
+  // propagation automatic across HTTP and NATS, single trace ID, no log
+  // stitching) + sdk AGENTS.md telemetry section. The dev angle is the debug
+  // thread — the full trace story lives in the soc-team use case.
+  const en = await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' }).then(() =>
+    page.locator('[data-events-proof] .proof-fact').allTextContents());
+  const enFacts = en.join(' | ');
+  expect(enFacts).toContain('trace ID');
+  expect(enFacts).toContain('OpenTelemetry');
+  expect(enFacts).toContain('HTTP');
+  expect(enFacts).toContain('NATS');
+  const it = await page.goto(`${BASE}/it/preview/dev-c/`, { waitUntil: 'networkidle' }).then(() =>
+    page.locator('[data-events-proof] .proof-fact').allTextContents());
+  const itFacts = it.join(' | ');
+  expect(itFacts).toContain('trace ID');
+  expect(itFacts).toContain('OpenTelemetry');
+});
