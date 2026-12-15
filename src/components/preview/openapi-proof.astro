@@ -172,7 +172,7 @@ const copy = iconifyAI(it
   if (root) {
     const tabs = Array.from(root.querySelectorAll('[data-doc-tab]')) as HTMLElement[];
     let userControl = false;
-    const activate = (key: string) => {
+    const activate = (key: string | undefined) => {
       tabs.forEach((t) => {
         const on = t.dataset.tab === key;
         t.dataset.active = String(on);
