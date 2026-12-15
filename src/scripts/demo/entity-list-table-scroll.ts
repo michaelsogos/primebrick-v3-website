@@ -200,7 +200,7 @@ export function initEntityListTableScroll(): void {
         claimIn = smoothstep(bulkStart, bulkStart + bulkDur * 0.15, progress);
         const prevPh = PHASES[17];
         const prevDur = prevPh.end - prevPh.start;
-        claimEl.style.opacity = claimIn * (1 - smoothstep(prevPh.start + prevDur * 0.72, prevPh.start + prevDur * 0.85, progress));
+        claimEl.style.opacity = String(claimIn * (1 - smoothstep(prevPh.start + prevDur * 0.72, prevPh.start + prevDur * 0.85, progress)));
         return;
       }
       const claimOut = smoothstep(endP - 0.02, endP, progress);
@@ -209,10 +209,10 @@ export function initEntityListTableScroll(): void {
       if (s.id === 'claim-6') {
         const delPh = PHASES[15];
         const delDur = delPh.end - delPh.start;
-        claimEl.style.opacity = claimIn * (1 - smoothstep(delPh.start + delDur * 0.90, delPh.end, progress));
+        claimEl.style.opacity = String(claimIn * (1 - smoothstep(delPh.start + delDur * 0.90, delPh.end, progress)));
         return;
       }
-      claimEl.style.opacity = claimIn * (1 - claimOut);
+      claimEl.style.opacity = String(claimIn * (1 - claimOut));
     });
 
     // Final conclusion claim — fades in AFTER zoom-back is well underway (92% of last phase)
@@ -220,7 +220,7 @@ export function initEntityListTableScroll(): void {
     if (claimFinalEl) {
       const lastPh = PHASES[PHASES.length - 1];
       const lastDur = lastPh.end - lastPh.start;
-      claimFinalEl.style.opacity = smoothstep(lastPh.start + lastDur * 0.92, lastPh.end, progress);
+      claimFinalEl.style.opacity = String(smoothstep(lastPh.start + lastDur * 0.92, lastPh.end, progress));
     }
 
     // ===== Phase tracking =====
@@ -274,8 +274,8 @@ export function initEntityListTableScroll(): void {
     const toolbarFiltersReset = document.getElementById('src-toolbar-filters');
     const toolbarBulkReset = document.getElementById('src-toolbar-bulk');
     if (pReassembleAll > 0.5) {
-      if (toolbarFiltersReset) { toolbarFiltersReset.style.display = 'flex'; toolbarFiltersReset.style.opacity = 1; }
-      if (toolbarBulkReset) { toolbarBulkReset.style.display = 'none'; toolbarBulkReset.style.opacity = 0; }
+      if (toolbarFiltersReset) { toolbarFiltersReset.style.display = 'flex'; toolbarFiltersReset.style.opacity = String(1); }
+      if (toolbarBulkReset) { toolbarBulkReset.style.display = 'none'; toolbarBulkReset.style.opacity = String(0); }
     }
 
     // ===== JSON metadata snippet (phase 1 only) =====
@@ -284,7 +284,7 @@ export function initEntityListTableScroll(): void {
     if (jsonEl) {
       const jsonIn = smoothstep(ph1.start + ph1Dur * 0.20, ph1.start + ph1Dur * 0.50, progress);
       const jsonOut = smoothstep(ph1.start + ph1Dur * 0.80, ph1.end, progress);
-      jsonEl.style.opacity = jsonIn * (1 - jsonOut);
+      jsonEl.style.opacity = String(jsonIn * (1 - jsonOut));
     }
 
     // ===== Per-sub extraction + annotation =====
@@ -314,10 +314,10 @@ export function initEntityListTableScroll(): void {
       if (sub.special === 'sheet-right-standard') {
         // Only active during phase 6 — before that, advfilter handler controls the panel
         if (progress < ph.start) {
-          annEl.style.opacity = 0;
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
-          ['ann-stdfilter', 'ann-stdfilter-field'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = 0; });
+          ['ann-stdfilter', 'ann-stdfilter-field'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = String(0); });
           ['line-stdfilter', 'line-stdfilter-field'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           ['dot-stdfilter', 'dot-stdfilter-field'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           return;
@@ -335,12 +335,12 @@ export function initEntityListTableScroll(): void {
 
         // When reassembled: hide panel (keep STD tab state — no flash back to ADV)
         if (effAmount < 0.01) {
-          exEl.style.opacity = 0;
-          annEl.style.opacity = 0;
+          exEl.style.opacity = String(0);
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
           exEl.classList.remove('detached', 'glow-border');
-          ['ann-stdfilter', 'ann-stdfilter-field'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = 0; });
+          ['ann-stdfilter', 'ann-stdfilter-field'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = String(0); });
           ['line-stdfilter', 'line-stdfilter-field'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           ['dot-stdfilter', 'dot-stdfilter-field'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           return;
@@ -349,7 +349,7 @@ export function initEntityListTableScroll(): void {
         const curLeft = lerp(startLeft, endLeft, effAmount);
         const exScale = lerp(scale, 1.0, effAmount);
 
-        exEl.style.opacity = 1;
+        exEl.style.opacity = String(1);
         exEl.style.left = curLeft + 'px';
         exEl.style.top = mockCenterY + 'px';
         exEl.style.width = sheetW + 'px';
@@ -377,15 +377,15 @@ export function initEntityListTableScroll(): void {
         if (panelTitle) panelTitle.textContent = pTabSwitch > 0.5 ? 'Filters' : 'Advanced Filters';
 
         // Content fade: advanced body fades out, standard body fades in — crossfade at midpoint
-        if (bodyAdvanced) bodyAdvanced.style.opacity = Math.max(0, 1 - pTabSwitch * 2);
-        if (bodyStandard) bodyStandard.style.opacity = Math.max(0, pTabSwitch * 2 - 1);
+        if (bodyAdvanced) bodyAdvanced.style.opacity = String(Math.max(0, 1 - pTabSwitch * 2));
+        if (bodyStandard) bodyStandard.style.opacity = String(Math.max(0, pTabSwitch * 2 - 1));
         if (bodyAdvanced) bodyAdvanced.style.display = pTabSwitch > 0.5 ? 'none' : 'block';
         if (bodyStandard) bodyStandard.style.display = pTabSwitch < 0.5 ? 'none' : 'block';
 
         // Hide all advanced annotations during this phase
         ['ann-advfilter', 'ann-advfilter-reset', 'ann-advfilter-connector', 'ann-advfilter-preview', 'ann-advfilter-form'].forEach(id => {
           const el = document.getElementById(id);
-          if (el) el.style.opacity = 0;
+          if (el) el.style.opacity = String(0);
         });
         ['line-advfilter', 'line-advfilter-reset', 'line-advfilter-connector', 'line-advfilter-preview', 'line-advfilter-form'].forEach(id => {
           const el = document.getElementById(id);
@@ -401,7 +401,7 @@ export function initEntityListTableScroll(): void {
         const pAnnOut = smoothstep(ph.end - phaseDur * 0.25, ph.end, progress);
         const annOpacity = pAnnIn * (1 - pAnnOut);
 
-        if (annEl) annEl.style.opacity = annOpacity;
+        if (annEl) annEl.style.opacity = String(annOpacity);
         if (line) line.classList.toggle('visible', annOpacity > 0.5);
         if (dot) dot.classList.toggle('visible', annOpacity > 0.5);
 
@@ -409,7 +409,7 @@ export function initEntityListTableScroll(): void {
         const stdFieldAnn = document.getElementById('ann-stdfilter-field');
         const stdFieldLine = document.getElementById('line-stdfilter-field');
         const stdFieldDot = document.getElementById('dot-stdfilter-field');
-        if (stdFieldAnn) stdFieldAnn.style.opacity = 0;
+        if (stdFieldAnn) stdFieldAnn.style.opacity = String(0);
         if (stdFieldLine) stdFieldLine.classList.remove('visible');
         if (stdFieldDot) stdFieldDot.classList.remove('visible');
 
@@ -443,15 +443,15 @@ export function initEntityListTableScroll(): void {
       // ===== Special case: pagination slides DOWN from mock bottom (like shell-v2 topbar inverted) =====
       if (sub.special === 'pagination-bottom') {
         if (amount < 0.01) {
-          exEl.style.opacity = 0;
-          annEl.style.opacity = 0;
+          exEl.style.opacity = String(0);
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
           exEl.classList.remove('detached', 'glow-border');
           // Also hide the 2 sub-annotations
           ['ann-pagination-range', 'ann-pagination-size'].forEach(aId => {
             const el = document.getElementById(aId);
-            if (el) el.style.opacity = 0;
+            if (el) el.style.opacity = String(0);
           });
           ['line-pagination-range', 'dot-pagination-range', 'line-pagination-size', 'dot-pagination-size'].forEach(id => {
             const el = document.getElementById(id);
@@ -484,7 +484,7 @@ export function initEntityListTableScroll(): void {
 
         const pgScale = lerp(scale, 1.0, amount);
 
-        exEl.style.opacity = 1;
+        exEl.style.opacity = String(1);
         exEl.style.left = curLeft + 'px';
         exEl.style.top = curTop + 'px';
         exEl.style.width = pgWidth + 'px';
@@ -523,7 +523,7 @@ export function initEntityListTableScroll(): void {
           const subLine = document.getElementById(sub.lineId);
           const subDot = document.getElementById(sub.dotId);
           if (!subAnnEl) return;
-          subAnnEl.style.opacity = annOpacity;
+          subAnnEl.style.opacity = String(annOpacity);
 
           if (annOpacity > 0.05 && sub.targetEl) {
             const tRect = sub.targetEl.getBoundingClientRect();
@@ -560,8 +560,8 @@ export function initEntityListTableScroll(): void {
         const effAmount = 1 - pReassembleLocal;
 
         if (effAmount < 0.01) {
-          exEl.style.opacity = 0;
-          annEl.style.opacity = 0;
+          exEl.style.opacity = String(0);
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
           exEl.classList.remove('detached', 'glow-border');
@@ -594,7 +594,7 @@ export function initEntityListTableScroll(): void {
         const curTop = lerp(endTop, mockStartTop, pReassembleLocal);
         const exScale = lerp(1.0, scale, pReassembleLocal);
 
-        exEl.style.opacity = effAmount;
+        exEl.style.opacity = String(effAmount);
         exEl.style.left = curLeft + 'px';
         exEl.style.top = curTop + 'px';
         exEl.style.width = natW + 'px';
@@ -609,8 +609,8 @@ export function initEntityListTableScroll(): void {
         // Globe icon fades out, map-pin fades in (both always display:block, overlapping)
         const globeEl = document.getElementById('ex-datetime-globe');
         const pinEl = document.getElementById('ex-datetime-pin');
-        if (globeEl) { globeEl.style.opacity = Math.max(0, 1 - pToggle * 1.5); globeEl.style.display = 'block'; }
-        if (pinEl) { pinEl.style.opacity = Math.max(0, pToggle * 1.5 - 0.5); pinEl.style.display = 'block'; }
+        if (globeEl) { globeEl.style.opacity = String(Math.max(0, 1 - pToggle * 1.5)); globeEl.style.display = 'block'; }
+        if (pinEl) { pinEl.style.opacity = String(Math.max(0, pToggle * 1.5 - 0.5)); pinEl.style.display = 'block'; }
 
         // Cell backgrounds turn amber
         const rows = exEl.querySelectorAll('.ex-datetime-row');
@@ -643,7 +643,7 @@ export function initEntityListTableScroll(): void {
         const pAnnIn = smoothstep(ph.start + phaseDur * 0.35, ph.start + phaseDur * 0.45, progress);
         const pAnnOut = smoothstep(ph.end - phaseDur * 0.25, ph.end, progress);
         const annOpacity = pAnnIn * (1 - pAnnOut);
-        annEl.style.opacity = annOpacity;
+        annEl.style.opacity = String(annOpacity);
         if (line) line.classList.toggle('visible', annOpacity > 0.5);
         if (dot) dot.classList.toggle('visible', annOpacity > 0.5);
 
@@ -676,7 +676,7 @@ export function initEntityListTableScroll(): void {
       if (sub.special === 'datetime-column') {
         // After phase 8 ends — datetime-iana handler controls the element
         if (progress > ph.end + 0.001) {
-          annEl.style.opacity = 0;
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
           return;
@@ -686,8 +686,8 @@ export function initEntityListTableScroll(): void {
         const effAmount = pExtract;
 
         if (effAmount < 0.01) {
-          exEl.style.opacity = 0;
-          annEl.style.opacity = 0;
+          exEl.style.opacity = String(0);
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
           exEl.classList.remove('detached', 'glow-border');
@@ -714,7 +714,7 @@ export function initEntityListTableScroll(): void {
 
         const exScale = lerp(scale, 1.0, effAmount);
 
-        exEl.style.opacity = 1;
+        exEl.style.opacity = String(1);
         exEl.style.left = stayLeft + 'px';
         exEl.style.top = stayTop + 'px';
         exEl.style.width = natW + 'px';
@@ -726,8 +726,8 @@ export function initEntityListTableScroll(): void {
         // Reset to browser mode (in case user scrolled back from phase 9)
         const globeEl = document.getElementById('ex-datetime-globe');
         const pinEl = document.getElementById('ex-datetime-pin');
-        if (globeEl) { globeEl.style.opacity = 1; globeEl.style.display = 'block'; }
-        if (pinEl) { pinEl.style.opacity = 0; pinEl.style.display = 'block'; }
+        if (globeEl) { globeEl.style.opacity = String(1); globeEl.style.display = 'block'; }
+        if (pinEl) { pinEl.style.opacity = String(0); pinEl.style.display = 'block'; }
         const dtRows = exEl.querySelectorAll('.ex-datetime-row');
         dtRows.forEach(row => { row.style.background = ''; });
         const dtValues = exEl.querySelectorAll('.ex-datetime-value');
@@ -739,7 +739,7 @@ export function initEntityListTableScroll(): void {
         const pAnnIn = smoothstep(ph.start + phaseDur * 0.35, ph.start + phaseDur * 0.45, progress);
         const pAnnOut = smoothstep(ph.end - phaseDur * 0.25, ph.end, progress);
         const annOpacity = pAnnIn * (1 - pAnnOut);
-        annEl.style.opacity = annOpacity;
+        annEl.style.opacity = String(annOpacity);
         if (line) line.classList.toggle('visible', annOpacity > 0.5);
         if (dot) dot.classList.toggle('visible', annOpacity > 0.5);
 
@@ -774,8 +774,8 @@ export function initEntityListTableScroll(): void {
         const effAmount = pExtract * (1 - pReassembleLocal);
 
         if (effAmount < 0.01) {
-          exEl.style.opacity = 0;
-          annEl.style.opacity = 0;
+          exEl.style.opacity = String(0);
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
           exEl.classList.remove('detached', 'glow-border');
@@ -807,7 +807,7 @@ export function initEntityListTableScroll(): void {
         const curTop = lerp(stayTop, mockStartTop, pReassembleLocal);
         const exScale = lerp(1.0, scale, pReassembleLocal);
 
-        exEl.style.opacity = effAmount;
+        exEl.style.opacity = String(effAmount);
         exEl.style.left = curLeft + 'px';
         exEl.style.top = curTop + 'px';
         exEl.style.width = natW + 'px';
@@ -820,7 +820,7 @@ export function initEntityListTableScroll(): void {
         const pAnnIn = smoothstep(ph.start + phaseDur * 0.35, ph.start + phaseDur * 0.45, progress);
         const pAnnOut = smoothstep(ph.end - phaseDur * 0.25, ph.end, progress);
         const annOpacity = pAnnIn * (1 - pAnnOut);
-        annEl.style.opacity = annOpacity;
+        annEl.style.opacity = String(annOpacity);
         if (line) line.classList.toggle('visible', annOpacity > 0.5);
         if (dot) dot.classList.toggle('visible', annOpacity > 0.5);
 
@@ -855,8 +855,8 @@ export function initEntityListTableScroll(): void {
         const effAmount = pExtract * (1 - pReassembleLocal);
 
         if (effAmount < 0.01) {
-          exEl.style.opacity = 0;
-          annEl.style.opacity = 0;
+          exEl.style.opacity = String(0);
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
           exEl.classList.remove('detached', 'glow-border');
@@ -888,7 +888,7 @@ export function initEntityListTableScroll(): void {
         const curTop = lerp(stayTop, mockStartTop, pReassembleLocal);
         const exScale = lerp(1.0, scale, pReassembleLocal);
 
-        exEl.style.opacity = effAmount;
+        exEl.style.opacity = String(effAmount);
         exEl.style.left = curLeft + 'px';
         exEl.style.top = curTop + 'px';
         exEl.style.width = natW + 'px';
@@ -901,7 +901,7 @@ export function initEntityListTableScroll(): void {
         const pAnnIn = smoothstep(ph.start + phaseDur * 0.35, ph.start + phaseDur * 0.45, progress);
         const pAnnOut = smoothstep(ph.end - phaseDur * 0.25, ph.end, progress);
         const annOpacity = pAnnIn * (1 - pAnnOut);
-        annEl.style.opacity = annOpacity;
+        annEl.style.opacity = String(annOpacity);
         if (line) line.classList.toggle('visible', annOpacity > 0.5);
         if (dot) dot.classList.toggle('visible', annOpacity > 0.5);
 
@@ -931,20 +931,20 @@ export function initEntityListTableScroll(): void {
       }
 
       if (amount < 0.01) {
-        exEl.style.opacity = 0;
-        annEl.style.opacity = 0;
+        exEl.style.opacity = String(0);
+        annEl.style.opacity = String(0);
         if (line) line.classList.remove('visible');
         if (dot) dot.classList.remove('visible');
         exEl.classList.remove('detached', 'glow-border');
         // Hide colsel extra annotations only when colsel's own amount < 0.01
         if (sub.id === 'colsel') {
-          ['ann-colsel-sticky', 'ann-colsel-audit'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = 0; });
+          ['ann-colsel-sticky', 'ann-colsel-audit'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = String(0); });
           ['line-colsel-sticky', 'line-colsel-audit'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           ['dot-colsel-sticky', 'dot-colsel-audit'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
         }
         // Hide selection extra annotations when selection sub's amount < 0.01
         if (sub.id === 'selection') {
-          ['ann-select-all', 'ann-selection-counter'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = 0; });
+          ['ann-select-all', 'ann-selection-counter'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = String(0); });
           ['line-select-all', 'line-selection-counter'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           ['dot-select-all', 'dot-selection-counter'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           // Reset selection state on mock screen
@@ -965,7 +965,7 @@ export function initEntityListTableScroll(): void {
         }
         // Hide sorting extra annotations when sorting sub's amount < 0.01
         if (sub.id === 'sorting') {
-          ['ann-sort-none', 'ann-sort-asc', 'ann-sort-desc'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = 0; });
+          ['ann-sort-none', 'ann-sort-asc', 'ann-sort-desc'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = String(0); });
           ['line-sort-none', 'line-sort-asc', 'line-sort-desc'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           ['dot-sort-none', 'dot-sort-asc', 'dot-sort-desc'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           // Reset sort state on mock screen
@@ -986,19 +986,19 @@ export function initEntityListTableScroll(): void {
         // Hide row actions dropdown when rowactions sub's amount < 0.01
         if (sub.id === 'rowactions') {
           const dropdown = document.getElementById('row-actions-dropdown');
-          if (dropdown) { dropdown.style.opacity = 0; dropdown.style.pointerEvents = 'none'; }
+          if (dropdown) { dropdown.style.opacity = String(0); dropdown.style.pointerEvents = 'none'; }
           const dropInner = document.getElementById('row-actions-dropdown-inner');
           if (dropInner) { dropInner.classList.remove('detached', 'glow-border'); }
         }
         // Hide advfilter extra annotations when advfilter sub's amount < 0.01
         if (sub.id === 'advfilter') {
-          ['ann-advfilter-reset', 'ann-advfilter-connector', 'ann-advfilter-preview', 'ann-advfilter-form'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = 0; });
+          ['ann-advfilter-reset', 'ann-advfilter-connector', 'ann-advfilter-preview', 'ann-advfilter-form'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = String(0); });
           ['line-advfilter-reset', 'line-advfilter-connector', 'line-advfilter-preview', 'line-advfilter-form'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           ['dot-advfilter-reset', 'dot-advfilter-connector', 'dot-advfilter-preview', 'dot-advfilter-form'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
         }
         // Hide filterchips extra annotations when filterchips sub's amount < 0.01
         if (sub.id === 'filterchips') {
-          ['ann-filterchips-clear', 'ann-filterchips-2'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = 0; });
+          ['ann-filterchips-clear', 'ann-filterchips-2'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = String(0); });
           ['line-filterchips-clear', 'line-filterchips-2'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           ['dot-filterchips-clear', 'dot-filterchips-2'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
         }
@@ -1014,8 +1014,8 @@ export function initEntityListTableScroll(): void {
           if (vtCards) vtCards.classList.remove('active');
           if (vtList) vtList.classList.remove('active');
           if (tableScroll) { tableScroll.style.opacity = ''; tableScroll.style.display = ''; }
-          if (cardGrid) { cardGrid.style.opacity = 0; cardGrid.style.display = 'none'; }
-          if (cardList) { cardList.style.opacity = 0; cardList.style.display = 'none'; }
+          if (cardGrid) { cardGrid.style.opacity = String(0); cardGrid.style.display = 'none'; }
+          if (cardList) { cardList.style.opacity = String(0); cardList.style.display = 'none'; }
           const annGrid = document.getElementById('ann-viewmode-grid');
           const lineGrid = document.getElementById('line-viewmode-grid');
           const dotGrid = document.getElementById('dot-viewmode-grid');
@@ -1025,13 +1025,13 @@ export function initEntityListTableScroll(): void {
           const annList = document.getElementById('ann-viewmode-list');
           const lineList = document.getElementById('line-viewmode-list');
           const dotList = document.getElementById('dot-viewmode-list');
-          if (annGrid) annGrid.style.opacity = 0;
+          if (annGrid) annGrid.style.opacity = String(0);
           if (lineGrid) lineGrid.classList.remove('visible');
           if (dotGrid) dotGrid.classList.remove('visible');
-          if (annToolbar) annToolbar.style.opacity = 0;
+          if (annToolbar) annToolbar.style.opacity = String(0);
           if (lineToolbar) lineToolbar.classList.remove('visible');
           if (dotToolbar) dotToolbar.classList.remove('visible');
-          if (annList) annList.style.opacity = 0;
+          if (annList) annList.style.opacity = String(0);
           if (lineList) lineList.classList.remove('visible');
           if (dotList) dotList.classList.remove('visible');
         }
@@ -1039,9 +1039,9 @@ export function initEntityListTableScroll(): void {
         if (sub.id === 'bulk') {
           const toolbarFilters = document.getElementById('src-toolbar-filters');
           const toolbarBulk = document.getElementById('src-toolbar-bulk');
-          if (toolbarFilters) { toolbarFilters.style.display = 'flex'; toolbarFilters.style.opacity = 1; }
-          if (toolbarBulk) { toolbarBulk.style.display = 'none'; toolbarBulk.style.opacity = 0; }
-          ['ann-bulk-toggle', 'ann-bulk-export', 'ann-bulk-duplicate'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = 0; });
+          if (toolbarFilters) { toolbarFilters.style.display = 'flex'; toolbarFilters.style.opacity = String(1); }
+          if (toolbarBulk) { toolbarBulk.style.display = 'none'; toolbarBulk.style.opacity = String(0); }
+          ['ann-bulk-toggle', 'ann-bulk-export', 'ann-bulk-duplicate'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = String(0); });
           ['line-bulk-toggle', 'line-bulk-export', 'line-bulk-duplicate'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           ['dot-bulk-toggle', 'dot-bulk-export', 'dot-bulk-duplicate'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
         }
@@ -1067,7 +1067,7 @@ export function initEntityListTableScroll(): void {
         const exScale = lerp(scale, 1.0, effAmount);
 
         // Same animation as shell sidebar: translateY(-50%) scale(...)
-        exEl.style.opacity = 1;
+        exEl.style.opacity = String(1);
         exEl.style.left = curLeft + 'px';
         exEl.style.top = mockCenterY + 'px';
         exEl.style.width = sheetW + 'px';
@@ -1088,8 +1088,8 @@ export function initEntityListTableScroll(): void {
         if (tabStandard) tabStandard.style.color = 'var(--pb-sidebar-muted)';
         if (tabAdvanced) tabAdvanced.style.color = 'var(--pb-sidebar-fg)';
         if (panelTitle) panelTitle.textContent = 'Advanced Filters';
-        if (bodyAdvanced) { bodyAdvanced.style.display = 'block'; bodyAdvanced.style.opacity = 1; }
-        if (bodyStandard) { bodyStandard.style.display = 'none'; bodyStandard.style.opacity = 0; }
+        if (bodyAdvanced) { bodyAdvanced.style.display = 'block'; bodyAdvanced.style.opacity = String(1); }
+        if (bodyStandard) { bodyStandard.style.display = 'none'; bodyStandard.style.opacity = String(0); }
 
         // Annotation: fades in during hold, positioned to the LEFT of the sheet
         // For colsel: all 3 annotations appear together during hold period (same as advfilter pattern)
@@ -1102,7 +1102,7 @@ export function initEntityListTableScroll(): void {
           pAnnOut = smoothstep(ph.end - phaseDur * 0.25, ph.end, progress);
         }
         const annOpacity = pAnnIn * (1 - pAnnOut);
-        annEl.style.opacity = annOpacity;
+        annEl.style.opacity = String(annOpacity);
         if (line) line.classList.toggle('visible', annOpacity > 0.5);
         if (dot) dot.classList.toggle('visible', annOpacity > 0.5);
 
@@ -1190,7 +1190,7 @@ export function initEntityListTableScroll(): void {
               const exLine = document.getElementById(info.lineId);
               const exDot = document.getElementById(info.dotId);
               const targetEl = document.getElementById(info.targetId);
-              if (exAnn) exAnn.style.opacity = annOpacity;
+              if (exAnn) exAnn.style.opacity = String(annOpacity);
               if (exLine) exLine.classList.toggle('visible', annOpacity > 0.5);
               if (exDot) exDot.classList.toggle('visible', annOpacity > 0.5);
               if (exAnn && targetEl) {
@@ -1243,7 +1243,7 @@ export function initEntityListTableScroll(): void {
         if (sub.id === 'advfilter' && annOpacity <= 0.05) {
           ['ann-advfilter-reset', 'ann-advfilter-connector', 'ann-advfilter-preview', 'ann-advfilter-form'].forEach(id => {
             const el = document.getElementById(id);
-            if (el) el.style.opacity = 0;
+            if (el) el.style.opacity = String(0);
           });
           ['line-advfilter-reset', 'line-advfilter-connector', 'line-advfilter-preview', 'line-advfilter-form'].forEach(id => {
             const el = document.getElementById(id);
@@ -1271,7 +1271,7 @@ export function initEntityListTableScroll(): void {
             const exDot = document.getElementById(info.dotId);
             const targetEl = document.getElementById(info.targetId);
             // All annotations share the same opacity as the main annotation
-            if (exAnn) exAnn.style.opacity = annOpacity;
+            if (exAnn) exAnn.style.opacity = String(annOpacity);
             if (exLine) exLine.classList.toggle('visible', annOpacity > 0.5);
             if (exDot) exDot.classList.toggle('visible', annOpacity > 0.5);
             if (exAnn && targetEl && annOpacity > 0.05) {
@@ -1323,7 +1323,7 @@ export function initEntityListTableScroll(): void {
         const curTop = lerp(startTop, endTop, amount);
         const exScale = lerp(scale, 1.0, amount);
 
-        exEl.style.opacity = 1;
+        exEl.style.opacity = String(1);
         exEl.style.left = curLeft + 'px';
         exEl.style.top = curTop + 'px';
         exEl.style.width = fixedW + 'px';
@@ -1336,7 +1336,7 @@ export function initEntityListTableScroll(): void {
         const pAnnIn = smoothstep(ph.start + phaseDur * 0.35, ph.start + phaseDur * 0.45, progress);
         const pAnnOut = smoothstep(ph.end - phaseDur * 0.25, ph.end, progress);
         const annOpacity = pAnnIn * (1 - pAnnOut);
-        annEl.style.opacity = annOpacity;
+        annEl.style.opacity = String(annOpacity);
         if (line) line.classList.toggle('visible', annOpacity > 0.5);
         if (dot) dot.classList.toggle('visible', annOpacity > 0.5);
 
@@ -1413,7 +1413,7 @@ export function initEntityListTableScroll(): void {
         const curW = lerp(natW, endW, amount);
         const exScale = lerp(scale, 1.0, amount);
 
-        exEl.style.opacity = 1;
+        exEl.style.opacity = String(1);
         exEl.style.left = curLeft + 'px';
         exEl.style.top = curTop + 'px';
         exEl.style.width = curW + 'px';
@@ -1426,7 +1426,7 @@ export function initEntityListTableScroll(): void {
         const pAnnIn = smoothstep(ph.start + phaseDur * 0.35, ph.start + phaseDur * 0.45, progress);
         const pAnnOut = smoothstep(ph.end - phaseDur * 0.25, ph.end, progress);
         const annOpacity = pAnnIn * (1 - pAnnOut);
-        annEl.style.opacity = annOpacity;
+        annEl.style.opacity = String(annOpacity);
         if (line) line.classList.toggle('visible', annOpacity > 0.5);
         if (dot) dot.classList.toggle('visible', annOpacity > 0.5);
 
@@ -1434,7 +1434,7 @@ export function initEntityListTableScroll(): void {
         const annClear = document.getElementById('ann-filterchips-clear');
         const lineClear = document.getElementById('line-filterchips-clear');
         const dotClear = document.getElementById('dot-filterchips-clear');
-        if (annClear) annClear.style.opacity = annOpacity;
+        if (annClear) annClear.style.opacity = String(annOpacity);
         if (lineClear) lineClear.classList.toggle('visible', annOpacity > 0.5);
         if (dotClear) dotClear.classList.toggle('visible', annOpacity > 0.5);
 
@@ -1442,7 +1442,7 @@ export function initEntityListTableScroll(): void {
         const annEl2 = document.getElementById('ann-filterchips-2');
         const line2 = document.getElementById('line-filterchips-2');
         const dot2 = document.getElementById('dot-filterchips-2');
-        if (annEl2) annEl2.style.opacity = annOpacity;
+        if (annEl2) annEl2.style.opacity = String(annOpacity);
         if (line2) line2.classList.toggle('visible', annOpacity > 0.5);
         if (dot2) dot2.classList.toggle('visible', annOpacity > 0.5);
 
@@ -1527,7 +1527,7 @@ export function initEntityListTableScroll(): void {
       // ===== Special case: selection-mock (phase 11 — simulate selection on mock screen) =====
       if (sub.special === 'selection-mock') {
         // This phase does NOT extract — it animates directly on the mock screen
-        exEl.style.opacity = 0;
+        exEl.style.opacity = String(0);
         const phaseDurSel = ph.end - ph.start;
 
         // Reset when scrolling back before phase 11
@@ -1547,7 +1547,7 @@ export function initEntityListTableScroll(): void {
           const eyeToggle = document.getElementById('src-eye-toggle');
           if (eyeToggle) { eyeToggle.style.display = 'none'; }
           // Hide annotations
-          annEl.style.opacity = 0;
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
           const annAll = document.getElementById('ann-select-all');
@@ -1556,8 +1556,8 @@ export function initEntityListTableScroll(): void {
           const annCounterEl = document.getElementById('ann-selection-counter');
           const lineCounter = document.getElementById('line-selection-counter');
           const dotCounter = document.getElementById('dot-selection-counter');
-          if (annAll) annAll.style.opacity = 0;
-          if (annCounterEl) annCounterEl.style.opacity = 0;
+          if (annAll) annAll.style.opacity = String(0);
+          if (annCounterEl) annCounterEl.style.opacity = String(0);
           if (lineAll) lineAll.classList.remove('visible');
           if (dotAll) dotAll.classList.remove('visible');
           if (lineCounter) lineCounter.classList.remove('visible');
@@ -1583,7 +1583,7 @@ export function initEntityListTableScroll(): void {
           const eyeToggle = document.getElementById('src-eye-toggle');
           if (eyeToggle) { eyeToggle.style.display = 'none'; }
           // Hide annotations
-          annEl.style.opacity = 0;
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
           const annAll2 = document.getElementById('ann-select-all');
@@ -1592,8 +1592,8 @@ export function initEntityListTableScroll(): void {
           const annCounterEl2 = document.getElementById('ann-selection-counter');
           const lineCounter2 = document.getElementById('line-selection-counter');
           const dotCounter2 = document.getElementById('dot-selection-counter');
-          if (annAll2) annAll2.style.opacity = 0;
-          if (annCounterEl2) annCounterEl2.style.opacity = 0;
+          if (annAll2) annAll2.style.opacity = String(0);
+          if (annCounterEl2) annCounterEl2.style.opacity = String(0);
           if (lineAll2) lineAll2.classList.remove('visible');
           if (dotAll2) dotAll2.classList.remove('visible');
           if (lineCounter2) lineCounter2.classList.remove('visible');
@@ -1613,7 +1613,7 @@ export function initEntityListTableScroll(): void {
           if (check) {
             if (p > 0.5) { check.classList.add('checked'); }
             else { check.classList.remove('checked'); }
-            check.style.opacity = p > 0.1 ? 1 : '';
+            check.style.opacity = String(p > 0.1 ? 1 : '');
           }
           if (row) {
             if (p > 0.5) { row.classList.add('selected'); }
@@ -1642,7 +1642,7 @@ export function initEntityListTableScroll(): void {
         if (counter) {
           if (selCount > 0) {
             counter.style.display = 'flex';
-            counter.style.opacity = Math.min(1, p1 * 2);
+            counter.style.opacity = String(Math.min(1, p1 * 2));
           } else {
             counter.style.display = 'none';
           }
@@ -1650,7 +1650,7 @@ export function initEntityListTableScroll(): void {
         if (divider) {
           divider.style.display = selCount > 0 ? 'block' : 'none';
         }
-        if (countEl) countEl.textContent = selCount;
+        if (countEl) countEl.textContent = String(selCount);
         if (eyeToggle) {
           eyeToggle.style.display = p3 > 0.5 ? 'inline-flex' : 'none';
         }
@@ -1667,7 +1667,7 @@ export function initEntityListTableScroll(): void {
         const dotAll = document.getElementById('dot-select-all');
         let annAllLeft = 0, annAllTop = 0, annAllH = 90, annAllW = 200;
         if (annAll) {
-          annAll.style.opacity = annOpacity;
+          annAll.style.opacity = String(annOpacity);
           if (lineAll) lineAll.classList.toggle('visible', annOpacity > 0.5);
           if (dotAll) dotAll.classList.toggle('visible', annOpacity > 0.5);
           if (annOpacity > 0.05) {
@@ -1697,7 +1697,7 @@ export function initEntityListTableScroll(): void {
         }
 
         // Main annotation (below the select-all annotation)
-        annEl.style.opacity = annOpacity;
+        annEl.style.opacity = String(annOpacity);
         if (line) line.classList.toggle('visible', annOpacity > 0.5);
         if (dot) dot.classList.toggle('visible', annOpacity > 0.5);
         if (annOpacity > 0.05) {
@@ -1729,7 +1729,7 @@ export function initEntityListTableScroll(): void {
         const lineCounter = document.getElementById('line-selection-counter');
         const dotCounter = document.getElementById('dot-selection-counter');
         if (annCounterEl) {
-          annCounterEl.style.opacity = annOpacity;
+          annCounterEl.style.opacity = String(annOpacity);
           if (lineCounter) lineCounter.classList.toggle('visible', annOpacity > 0.5);
           if (dotCounter) dotCounter.classList.toggle('visible', annOpacity > 0.5);
           if (annOpacity > 0.05) {
@@ -1763,7 +1763,7 @@ export function initEntityListTableScroll(): void {
       // ===== Special case: sorting-mock (phase 12 — simulate 3-state sorting on mock screen) =====
       if (sub.special === 'sorting-mock') {
         // This phase does NOT extract — it animates directly on the mock screen
-        exEl.style.opacity = 0;
+        exEl.style.opacity = String(0);
         const phaseDurSort = ph.end - ph.start;
 
         // Reset when before or after phase 12
@@ -1783,10 +1783,10 @@ export function initEntityListTableScroll(): void {
             if (row) row.style.transform = '';
           }
           // Hide all annotations
-          annEl.style.opacity = 0;
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
-          ['ann-sort-none', 'ann-sort-asc', 'ann-sort-desc'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = 0; });
+          ['ann-sort-none', 'ann-sort-asc', 'ann-sort-desc'].forEach(id => { const el = document.getElementById(id); if (el) el.style.opacity = String(0); });
           ['line-sort-none', 'line-sort-asc', 'line-sort-desc'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           ['dot-sort-none', 'dot-sort-asc', 'dot-sort-desc'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           return;
@@ -1861,7 +1861,7 @@ export function initEntityListTableScroll(): void {
 
         // Main annotation visible throughout (fade in first 15%, fade out last 5%)
         const mainAnnOpacity = pState1 * (1 - pFadeOut);
-        annEl.style.opacity = mainAnnOpacity;
+        annEl.style.opacity = String(mainAnnOpacity);
         if (line) line.classList.toggle('visible', mainAnnOpacity > 0.5);
         if (dot) dot.classList.toggle('visible', mainAnnOpacity > 0.5);
         const mockRect = screenMock.getBoundingClientRect();
@@ -1946,16 +1946,16 @@ export function initEntityListTableScroll(): void {
 
       // ===== Special case: rowactions-dropdown (phase 13 — dropdown menu appears next to row action button) =====
       if (sub.special === 'rowactions-dropdown') {
-        exEl.style.opacity = 0;
+        exEl.style.opacity = String(0);
         const dropdown = document.getElementById('row-actions-dropdown');
         const actBtn = document.getElementById('src-act-btn-3');
 
         // Reset when before or after phase 13
         if (progress < ph.start - 0.001 || progress > ph.end + 0.001) {
-          if (dropdown) { dropdown.style.opacity = 0; dropdown.style.pointerEvents = 'none'; }
+          if (dropdown) { dropdown.style.opacity = String(0); dropdown.style.pointerEvents = 'none'; }
           const dropInner = document.getElementById('row-actions-dropdown-inner');
           if (dropInner) { dropInner.classList.remove('detached', 'glow-border'); }
-          annEl.style.opacity = 0;
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
           return;
@@ -1969,7 +1969,7 @@ export function initEntityListTableScroll(): void {
         // Position dropdown below the action button, aligned to the right edge
         const dropInner = document.getElementById('row-actions-dropdown-inner');
         if (dropdown && actBtn) {
-          dropdown.style.opacity = dropOpacity;
+          dropdown.style.opacity = String(dropOpacity);
           dropdown.style.pointerEvents = dropOpacity > 0.5 ? 'auto' : 'none';
           // Toggle detached/glow-border on inner element
           if (dropInner) {
@@ -1996,7 +1996,7 @@ export function initEntityListTableScroll(): void {
         const pAnnIn = smoothstep(ph.start + phaseDur * 0.4, ph.start + phaseDur * 0.55, progress);
         const pAnnOut = smoothstep(ph.end - phaseDur * 0.15, ph.end, progress);
         const annOpacity = pAnnIn * (1 - pAnnOut);
-        annEl.style.opacity = annOpacity;
+        annEl.style.opacity = String(annOpacity);
         if (line) line.classList.toggle('visible', annOpacity > 0.5);
         if (dot) dot.classList.toggle('visible', annOpacity > 0.5);
         if (annOpacity > 0.05 && dropdown) {
@@ -2027,7 +2027,7 @@ export function initEntityListTableScroll(): void {
 
       // ===== Special case: viewmode-mock (phase 14 — simulate view mode switch on mock screen) =====
       if (sub.special === 'viewmode-mock') {
-        exEl.style.opacity = 0;
+        exEl.style.opacity = String(0);
         const viewToggle = document.getElementById('src-view-toggle');
         const vtTable = document.getElementById('src-vt-table');
         const vtCards = document.getElementById('src-vt-cards');
@@ -2047,8 +2047,8 @@ export function initEntityListTableScroll(): void {
 
         // Helper to hide all card views
         const hideAllCards = () => {
-          if (cardGrid) { cardGrid.style.opacity = 0; cardGrid.style.display = 'none'; }
-          if (cardList) { cardList.style.opacity = 0; cardList.style.display = 'none'; }
+          if (cardGrid) { cardGrid.style.opacity = String(0); cardGrid.style.display = 'none'; }
+          if (cardList) { cardList.style.opacity = String(0); cardList.style.display = 'none'; }
         };
 
         // Reset when before or after phase 14
@@ -2064,22 +2064,22 @@ export function initEntityListTableScroll(): void {
             if (tableScroll) { tableScroll.style.opacity = ''; tableScroll.style.display = ''; }
             hideAllCards();
             const cardToolbarReset = document.getElementById('src-card-toolbar');
-            if (cardToolbarReset) { cardToolbarReset.style.opacity = 0; cardToolbarReset.style.display = 'none'; }
+            if (cardToolbarReset) { cardToolbarReset.style.opacity = String(0); cardToolbarReset.style.display = 'none'; }
             const cardViewsReset = document.getElementById('src-card-views');
-            if (cardViewsReset) { cardViewsReset.style.opacity = 0; cardViewsReset.style.display = 'none'; }
+            if (cardViewsReset) { cardViewsReset.style.opacity = String(0); cardViewsReset.style.display = 'none'; }
             const tableViewsReset = document.getElementById('src-table-views');
             if (tableViewsReset) { tableViewsReset.style.opacity = ''; tableViewsReset.style.display = ''; }
           }
-          annEl.style.opacity = 0;
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
-          if (annGrid) annGrid.style.opacity = 0;
+          if (annGrid) annGrid.style.opacity = String(0);
           if (lineGrid) lineGrid.classList.remove('visible');
           if (dotGrid) dotGrid.classList.remove('visible');
-          if (annToolbar) annToolbar.style.opacity = 0;
+          if (annToolbar) annToolbar.style.opacity = String(0);
           if (lineToolbar) lineToolbar.classList.remove('visible');
           if (dotToolbar) dotToolbar.classList.remove('visible');
-          if (annList) annList.style.opacity = 0;
+          if (annList) annList.style.opacity = String(0);
           if (lineList) lineList.classList.remove('visible');
           if (dotList) dotList.classList.remove('visible');
           return;
@@ -2133,21 +2133,21 @@ export function initEntityListTableScroll(): void {
         if (cardViews) {
           if (pToGrid > 0.01) {
             cardViews.style.display = 'block';
-            cardViews.style.opacity = 1;
+            cardViews.style.opacity = String(1);
           } else {
             cardViews.style.display = 'none';
-            cardViews.style.opacity = 0;
+            cardViews.style.opacity = String(0);
           }
         }
         if (tableScroll) {
           if (pToGrid > 0.01) {
             // Card mode — table hidden (display:none so it doesn't take space)
-            tableScroll.style.opacity = 0;
+            tableScroll.style.opacity = String(0);
             tableScroll.style.display = 'none';
           } else {
             // In table mode
             tableScroll.style.display = '';
-            tableScroll.style.opacity = clamp01(1 - pToGrid);
+            tableScroll.style.opacity = String(clamp01(1 - pToGrid));
           }
         }
         // Table views container — hide when in card mode so it doesn't take flex space
@@ -2157,32 +2157,32 @@ export function initEntityListTableScroll(): void {
             tableViewsVM.style.display = 'none';
           } else {
             tableViewsVM.style.display = '';
-            tableViewsVM.style.opacity = 1;
+            tableViewsVM.style.opacity = String(1);
           }
         }
         if (cardGrid) {
           if (pToList > 0.01) {
             // Fading out grid → list
             cardGrid.style.display = 'flex';
-            cardGrid.style.opacity = clamp01(1 - pToList);
+            cardGrid.style.opacity = String(clamp01(1 - pToList));
             if (pToList > 0.98) cardGrid.style.display = 'none';
           } else if (pToGrid > 0.01) {
             // Fading in table → grid
             cardGrid.style.display = 'flex';
-            cardGrid.style.opacity = clamp01(pToGrid);
+            cardGrid.style.opacity = String(clamp01(pToGrid));
           } else {
             cardGrid.style.display = 'none';
-            cardGrid.style.opacity = 0;
+            cardGrid.style.opacity = String(0);
           }
         }
         if (cardList) {
           if (pToList > 0.01) {
             // Fading in: grid → list
             cardList.style.display = 'flex';
-            cardList.style.opacity = clamp01(pToList);
+            cardList.style.opacity = String(clamp01(pToList));
           } else {
             cardList.style.display = 'none';
-            cardList.style.opacity = 0;
+            cardList.style.opacity = String(0);
           }
         }
         // Shared card toolbar — visible whenever in card mode (grid or list), hidden in table mode
@@ -2191,10 +2191,10 @@ export function initEntityListTableScroll(): void {
           if (pToGrid > 0.01) {
             // In card mode (grid or list) — toolbar stays in place
             cardToolbar.style.display = 'flex';
-            cardToolbar.style.opacity = 1;
+            cardToolbar.style.opacity = String(1);
           } else {
             cardToolbar.style.display = 'none';
-            cardToolbar.style.opacity = 0;
+            cardToolbar.style.opacity = String(0);
           }
         }
 
@@ -2267,7 +2267,7 @@ export function initEntityListTableScroll(): void {
         const annToolbarOpacity = annToolbar ? (pAnnToolbarIn * (1 - pFadeOut)) : 0;
         const activeToolbar = document.getElementById('src-card-toolbar');
         if (annToolbar) {
-          annToolbar.style.opacity = annToolbarOpacity;
+          annToolbar.style.opacity = String(annToolbarOpacity);
           if (lineToolbar) lineToolbar.classList.toggle('visible', annToolbarOpacity > 0.5);
           if (dotToolbar) dotToolbar.classList.toggle('visible', annToolbarOpacity > 0.5);
           if (annToolbarOpacity > 0.05 && activeToolbar) {
@@ -2303,7 +2303,7 @@ export function initEntityListTableScroll(): void {
 
       // ===== Special case: deletion-mock (phase 15 — simulate deletion filter toggle on mock screen) =====
       if (sub.special === 'deletion-mock') {
-        exEl.style.opacity = 0; // No extraction — del-filter stays in mock
+        exEl.style.opacity = String(0); // No extraction — del-filter stays in mock
 
         const delFilter = document.getElementById('src-del-filter');
         const dfActive = document.getElementById('src-df-active');
@@ -2356,15 +2356,15 @@ export function initEntityListTableScroll(): void {
             if (tableScroll) { tableScroll.style.opacity = ''; tableScroll.style.display = ''; }
             if (tableViews) { tableViews.style.opacity = ''; tableViews.style.display = ''; }
           }
-          if (tableDeleted) { tableDeleted.style.opacity = 0; tableDeleted.style.display = 'none'; }
-          if (tableAll) { tableAll.style.opacity = 0; tableAll.style.display = 'none'; }
-          annEl.style.opacity = 0;
+          if (tableDeleted) { tableDeleted.style.opacity = String(0); tableDeleted.style.display = 'none'; }
+          if (tableAll) { tableAll.style.opacity = String(0); tableAll.style.display = 'none'; }
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
-          if (annDeleted) annDeleted.style.opacity = 0;
+          if (annDeleted) annDeleted.style.opacity = String(0);
           if (lineDeleted) lineDeleted.classList.remove('visible');
           if (dotDeleted) dotDeleted.classList.remove('visible');
-          if (annAll) annAll.style.opacity = 0;
+          if (annAll) annAll.style.opacity = String(0);
           if (lineAll) lineAll.classList.remove('visible');
           if (dotAll) dotAll.classList.remove('visible');
           return;
@@ -2374,53 +2374,53 @@ export function initEntityListTableScroll(): void {
         if (cardViews) {
           if (pFadeBack < 0.98) {
             cardViews.style.display = 'block';
-            cardViews.style.opacity = clamp01(1 - pFadeBack);
+            cardViews.style.opacity = String(clamp01(1 - pFadeBack));
           } else {
             cardViews.style.display = 'none';
-            cardViews.style.opacity = 0;
+            cardViews.style.opacity = String(0);
           }
         }
         const cardListEl = document.getElementById('src-card-list');
         if (cardListEl) {
           if (pFadeBack < 0.98) {
             cardListEl.style.display = 'flex';
-            cardListEl.style.opacity = clamp01(1 - pFadeBack);
+            cardListEl.style.opacity = String(clamp01(1 - pFadeBack));
           } else {
             cardListEl.style.display = 'none';
-            cardListEl.style.opacity = 0;
+            cardListEl.style.opacity = String(0);
           }
         }
         if (cardToolbar) {
           if (pFadeBack < 0.98) {
             cardToolbar.style.display = 'flex';
-            cardToolbar.style.opacity = clamp01(1 - pFadeBack);
+            cardToolbar.style.opacity = String(clamp01(1 - pFadeBack));
           } else {
             cardToolbar.style.display = 'none';
-            cardToolbar.style.opacity = 0;
+            cardToolbar.style.opacity = String(0);
           }
         }
 
         // Table views container — visible during deletion phase
         if (tableViews) {
           tableViews.style.display = '';
-          tableViews.style.opacity = clamp01(1 - pFadeOut);
+          tableViews.style.opacity = String(clamp01(1 - pFadeOut));
         }
 
         // Active table — visible when not in deleted or all mode
         if (tableScroll) {
           if (pToAll > 0.01) {
             // In all mode — active table hidden
-            tableScroll.style.opacity = 0;
+            tableScroll.style.opacity = String(0);
             tableScroll.style.display = 'none';
           } else if (pToDeleted > 0.01) {
             // Fading out active → deleted
             tableScroll.style.display = '';
-            tableScroll.style.opacity = clamp01(1 - pToDeleted);
+            tableScroll.style.opacity = String(clamp01(1 - pToDeleted));
             if (pToDeleted > 0.98) tableScroll.style.display = 'none';
           } else {
             // Active mode
             tableScroll.style.display = '';
-            tableScroll.style.opacity = clamp01(pFadeBack);
+            tableScroll.style.opacity = String(clamp01(pFadeBack));
           }
         }
 
@@ -2429,15 +2429,15 @@ export function initEntityListTableScroll(): void {
           if (pToAll > 0.01) {
             // Fading out deleted → all
             tableDeleted.style.display = '';
-            tableDeleted.style.opacity = clamp01(1 - pToAll);
+            tableDeleted.style.opacity = String(clamp01(1 - pToAll));
             if (pToAll > 0.98) tableDeleted.style.display = 'none';
           } else if (pToDeleted > 0.01) {
             // Fading in active → deleted
             tableDeleted.style.display = '';
-            tableDeleted.style.opacity = clamp01(pToDeleted);
+            tableDeleted.style.opacity = String(clamp01(pToDeleted));
           } else {
             tableDeleted.style.display = 'none';
-            tableDeleted.style.opacity = 0;
+            tableDeleted.style.opacity = String(0);
           }
         }
 
@@ -2446,10 +2446,10 @@ export function initEntityListTableScroll(): void {
           if (pToAll > 0.01) {
             // Fading in deleted → all
             tableAll.style.display = '';
-            tableAll.style.opacity = clamp01(pToAll);
+            tableAll.style.opacity = String(clamp01(pToAll));
           } else {
             tableAll.style.display = 'none';
-            tableAll.style.opacity = 0;
+            tableAll.style.opacity = String(0);
           }
         }
 
@@ -2535,7 +2535,7 @@ export function initEntityListTableScroll(): void {
         const curW = lerp(natW, endW, amount);
         const exScale = lerp(scale, 1.0, amount);
 
-        exEl.style.opacity = 1;
+        exEl.style.opacity = String(1);
         exEl.style.left = curLeft + 'px';
         exEl.style.top = curTop + 'px';
         exEl.style.width = curW + 'px';
@@ -2550,14 +2550,14 @@ export function initEntityListTableScroll(): void {
         if (toolbarFilters && toolbarBulk) {
           if (pToggle < 0.5) {
             toolbarFilters.style.display = 'flex';
-            toolbarFilters.style.opacity = clamp01(1 - pToggle * 2);
+            toolbarFilters.style.opacity = String(clamp01(1 - pToggle * 2));
             toolbarBulk.style.display = 'none';
-            toolbarBulk.style.opacity = 0;
+            toolbarBulk.style.opacity = String(0);
           } else {
             toolbarFilters.style.display = 'none';
-            toolbarFilters.style.opacity = 0;
+            toolbarFilters.style.opacity = String(0);
             toolbarBulk.style.display = 'flex';
-            toolbarBulk.style.opacity = clamp01((pToggle - 0.5) * 2);
+            toolbarBulk.style.opacity = String(clamp01((pToggle - 0.5) * 2));
           }
         }
 
@@ -2565,7 +2565,7 @@ export function initEntityListTableScroll(): void {
         const pAnnIn = smoothstep(ph.start + phaseDur * 0.45, ph.start + phaseDur * 0.55, progress);
         const pAnnOut = smoothstep(ph.start + phaseDur * 0.88, ph.start + phaseDur * 0.98, progress);
         const annOpacity = pAnnIn * (1 - pAnnOut);
-        annEl.style.opacity = annOpacity;
+        annEl.style.opacity = String(annOpacity);
         if (line) line.classList.toggle('visible', annOpacity > 0.5);
         if (dot) dot.classList.toggle('visible', annOpacity > 0.5);
 
@@ -2581,13 +2581,13 @@ export function initEntityListTableScroll(): void {
         const annDup = document.getElementById('ann-bulk-duplicate');
         const lineDup = document.getElementById('line-bulk-duplicate');
         const dotDup = document.getElementById('dot-bulk-duplicate');
-        if (annToggle) annToggle.style.opacity = annOpacity;
+        if (annToggle) annToggle.style.opacity = String(annOpacity);
         if (lineToggle) lineToggle.classList.toggle('visible', annOpacity > 0.5);
         if (dotToggle) dotToggle.classList.toggle('visible', annOpacity > 0.5);
-        if (annExport) annExport.style.opacity = annOpacity;
+        if (annExport) annExport.style.opacity = String(annOpacity);
         if (lineExport) lineExport.classList.toggle('visible', annOpacity > 0.5);
         if (dotExport) dotExport.classList.toggle('visible', annOpacity > 0.5);
-        if (annDup) annDup.style.opacity = annOpacity;
+        if (annDup) annDup.style.opacity = String(annOpacity);
         if (lineDup) lineDup.classList.toggle('visible', annOpacity > 0.5);
         if (dotDup) dotDup.classList.toggle('visible', annOpacity > 0.5);
 
@@ -2696,19 +2696,19 @@ export function initEntityListTableScroll(): void {
 
         // Reset when before or after phase
         if (progress < ph.start - 0.001 || progress > ph.end + 0.001) {
-          if (toolbarFilters) { toolbarFilters.style.display = 'flex'; toolbarFilters.style.opacity = 1; }
-          if (toolbarBulk) { toolbarBulk.style.display = 'none'; toolbarBulk.style.opacity = 0; }
-          exEl.style.opacity = 0;
-          annEl.style.opacity = 0;
+          if (toolbarFilters) { toolbarFilters.style.display = 'flex'; toolbarFilters.style.opacity = String(1); }
+          if (toolbarBulk) { toolbarBulk.style.display = 'none'; toolbarBulk.style.opacity = String(0); }
+          exEl.style.opacity = String(0);
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
-          if (annToggle) annToggle.style.opacity = 0;
+          if (annToggle) annToggle.style.opacity = String(0);
           if (lineToggle) lineToggle.classList.remove('visible');
           if (dotToggle) dotToggle.classList.remove('visible');
-          if (annExport) annExport.style.opacity = 0;
+          if (annExport) annExport.style.opacity = String(0);
           if (lineExport) lineExport.classList.remove('visible');
           if (dotExport) dotExport.classList.remove('visible');
-          if (annDup) annDup.style.opacity = 0;
+          if (annDup) annDup.style.opacity = String(0);
           if (lineDup) lineDup.classList.remove('visible');
           if (dotDup) dotDup.classList.remove('visible');
           return;
@@ -2751,7 +2751,7 @@ export function initEntityListTableScroll(): void {
         const curW = lerp(startW, endW, effectiveAmount);
         const exScale2 = lerp(scale, 1.0, effectiveAmount);
 
-        exEl.style.opacity = 1 - pReassemblePreview;
+        exEl.style.opacity = String(1 - pReassemblePreview);
         exEl.style.left = curLeft + 'px';
         exEl.style.top = curTop + 'px';
         exEl.style.width = curW + 'px';
@@ -2765,7 +2765,7 @@ export function initEntityListTableScroll(): void {
         const pAnnIn = smoothstep(ph.start + phaseDur * 0.30, ph.start + phaseDur * 0.45, progress);
         const pAnnOut = pReassemblePreview;
         const annOpacity = pAnnIn * (1 - pAnnOut);
-        annEl.style.opacity = annOpacity;
+        annEl.style.opacity = String(annOpacity);
         if (line) line.classList.toggle('visible', annOpacity > 0.5);
         if (dot) dot.classList.toggle('visible', annOpacity > 0.5);
 
@@ -2797,8 +2797,8 @@ export function initEntityListTableScroll(): void {
 
         // Reset when before or after phase
         if (progress < ph.start - 0.001 || progress > ph.end + 0.001) {
-          exEl.style.opacity = 0;
-          annEl.style.opacity = 0;
+          exEl.style.opacity = String(0);
+          annEl.style.opacity = String(0);
           if (line) line.classList.remove('visible');
           if (dot) dot.classList.remove('visible');
           return;
@@ -2823,7 +2823,7 @@ export function initEntityListTableScroll(): void {
       const curH = lerp(startH, target.height, amount);
       const exScale = lerp(0.82, 1.0, amount); // grow from mock scale to full
 
-      exEl.style.opacity = 1;
+      exEl.style.opacity = String(1);
       exEl.style.left = curLeft + 'px';
       exEl.style.top = curTop + 'px';
       exEl.style.width = curW + 'px';
@@ -2837,7 +2837,7 @@ export function initEntityListTableScroll(): void {
       const pAnnIn = smoothstep(ph.start + phaseDur * 0.35, ph.start + phaseDur * 0.45, progress);
       const pAnnOut = smoothstep(ph.end - phaseDur * 0.25, ph.end, progress);
       const annOpacity = pAnnIn * (1 - pAnnOut);
-      annEl.style.opacity = annOpacity;
+      annEl.style.opacity = String(annOpacity);
       if (line) line.classList.toggle('visible', annOpacity > 0.5);
       if (dot) dot.classList.toggle('visible', annOpacity > 0.5);
 
