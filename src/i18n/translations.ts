@@ -90,7 +90,7 @@ export const translations = {
     stats: { license: 'MIT License', deploy: '6+ Deploy targets', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, truly.',
-      text: 'Your infrastructure, your rules. No vendor lock-in: Primebrick runs identically from your laptop to the enterprise datacenter, from K8s cluster to the public cloud closest to your users.',
+      text: 'Your infrastructure, your rules. No vendor lock-in: Primebrick runs identically from your laptop to the enterprise datacenter, from K8s cluster to the public cloud closest to your users. Every infrastructure piece is replaceable — your PostgreSQL, your cache, your object storage, your identity provider, your key manager. The platform adapts to what you already own. The cache layer speaks the Redis protocol — swap in Valkey, Azure Cache for Redis, ElastiCache, or your own on-premise cluster at any time. Runs on any PostgreSQL — your managed instance on Azure, RDS, or Cloud SQL, or the one bundled with the platform.',
       labels: [
         { title: 'Self-hosted', text: 'Run on your own infrastructure' },
         { title: 'Cloud-hosted', text: 'Deploy to any public cloud' },
@@ -264,7 +264,7 @@ export const translations = {
     securityCompliance: {
       badge: 'Security Compliance',
       title: 'ISO 27001 & NIS2. Scanned, not self-reported.',
-      text: 'An automated compliance scanner reads the Primebrick source code on every build and maps security controls to ISO 27001 Annex A, NIS2 Article 21(2), and OWASP Top 10 — with file:line evidence for each control. No manual questionnaires, no self-assessment spreadsheets. Download the full report as PDF and see exactly what is compliant, what is partial, and where the evidence lives.',
+      text: 'An automated compliance scanner reads the Primebrick source code on every build and maps security controls to ISO 27001 Annex A, NIS2 Article 21(2), and OWASP Top 10 — with file:line evidence for each control. No manual questionnaires, no self-assessment spreadsheets. Download the full report as PDF and see exactly what is compliant, what is partial, and where the evidence lives. Already have an identity provider? Authentication federates upstream to Microsoft Entra, Keycloak, or any OIDC provider — your users keep their existing login.',
       cards: [
         { title: 'ISO 27001 Annex A', text: '17 controls mapped to Annex A (A.5, A.6, A.8) with evidence: RBAC, audit trail, encryption, access control, and more.' },
         { title: 'NIS2 Article 21(2)', text: 'All 10 mandatory security measures covered: incident management, business continuity, supply chain security, cryptography.' },
@@ -311,7 +311,7 @@ export const translations = {
     kms: {
       badge: 'Key Management Service',
       title: 'Key custody that costs nothing in steady state — the service is almost always off.',
-      text: 'Every secret in the platform converges into one custody service: keys are generated, wrapped and rotated there — and everywhere else only ciphertext exists. The root key never touches the database: it lives in the memory of the service mesh, reconstructable only through the recovery ceremony. The lifecycle follows NIST SP 800-57 key management.',
+      text: 'Every secret in the platform converges into one custody service: keys are generated, wrapped and rotated there — and everywhere else only ciphertext exists. The root key never touches the database: it lives in the memory of the service mesh, reconstructable only through the recovery ceremony. The lifecycle follows NIST SP 800-57 key management. Bring your own when you need it: the key-custody port is designed for Azure Key Vault, Google Cloud KMS, or any Vault-compatible service.',
       cards: [
         {
           title: 'Integrated. Nearly a product of its own.',
@@ -348,7 +348,7 @@ export const translations = {
     s3: {
       badge: 'Integrated Object Storage',
       title: 'S3-compatible object storage — inside the platform, not next to it.',
-      text: 'Files, exports, assets and attachments live in a cluster-grade object store that ships with PrimeBrick: metadata stays transactional in PostgreSQL, bytes stay out of it. Standard S3 tools and SDKs simply work — and every byte passes through the platform’s perimeter, never around it.',
+      text: 'Files, exports, assets and attachments live in a cluster-grade object store that ships with PrimeBrick: metadata stays transactional in PostgreSQL, bytes stay out of it. Standard S3 tools and SDKs simply work — and every byte passes through the platform’s perimeter, never around it. Already invested in AWS S3? The standard API means your buckets, tooling, and SDKs interoperate — data moves freely in both directions, never locked in.',
       cards: [
         {
           title: 'Speaks S3, really',
@@ -387,6 +387,7 @@ export const translations = {
       text: 'Primebrick v3 is released under the MIT license: you can use, modify, redistribute, and integrate it in commercial products without royalties. Code is public on GitHub®, design decisions are documented, contributions are welcome.',
       githubLink: 'GitHub® repository',
       licenseLink: 'License text',
+      heartLink: 'Say thanks',
     },
     finalCta: {
       title: 'Have you ever seen a backoffice like this? No, seriously — does it exist?',
@@ -670,7 +671,7 @@ export const translations = {
     stats: { license: 'Licenza MIT', deploy: '6+ destinazioni', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, davvero.',
-      text: 'La tua infrastruttura, le tue regole. Nessun vendor lock-in: Primebrick gira identico dal tuo laptop al datacenter aziendale, dal cluster K8s al cloud pubblico più vicino ai tuoi utenti.',
+      text: 'La tua infrastruttura, le tue regole. Nessun vendor lock-in: Primebrick gira identico dal tuo laptop al datacenter aziendale, dal cluster K8s al cloud pubblico più vicino ai tuoi utenti. Ogni pezzo di infrastruttura è sostituibile — il tuo PostgreSQL, la tua cache, il tuo object storage, il tuo identity provider, il tuo key manager. La piattaforma si adatta a ciò che possiedi già. Il layer di cache parla il protocollo Redis — sostituisci con Valkey, Azure Cache for Redis, ElastiCache o il tuo cluster on-premise in qualsiasi momento. Gira su qualsiasi PostgreSQL — la tua istanza managed su Azure, RDS o Cloud SQL, oppure quella bundled con la piattaforma.',
       labels: [
         { title: 'Self-hosted', text: 'Esegui sulla tua infrastruttura' },
         { title: 'Cloud-hosted', text: 'Deploy su qualsiasi cloud pubblico' },
@@ -844,7 +845,7 @@ export const translations = {
     securityCompliance: {
       badge: 'Conformità Sicurezza',
       title: 'ISO 27001 e NIS2. Scansionato, non auto-dichiarato.',
-      text: 'Uno scanner di conformità automatizzato legge il codice sorgente di Primebrick ad ogni build e mappa i controlli di sicurezza a ISO 27001 Allegato A, NIS2 Articolo 21(2) e OWASP Top 10 — con evidenza file:riga per ogni controllo. Nessun questionario manuale, nessun foglio di calcolo. Scarica il report completo in PDF e vedi esattamente cosa è conforme, cosa è parziale, e dove vive l\'evidenza.',
+      text: 'Uno scanner di conformità automatizzato legge il codice sorgente di Primebrick ad ogni build e mappa i controlli di sicurezza a ISO 27001 Allegato A, NIS2 Articolo 21(2) e OWASP Top 10 — con evidenza file:riga per ogni controllo. Nessun questionario manuale, nessun foglio di calcolo. Scarica il report completo in PDF e vedi esattamente cosa è conforme, cosa è parziale, e dove vive l\'evidenza. Hai già un identity provider? L\'autenticazione si federa a monte con Microsoft Entra, Keycloak o qualsiasi provider OIDC — i tuoi utenti mantengono il login esistente.',
       cards: [
         { title: 'ISO 27001 Allegato A', text: '17 controlli mappati all\'Allegato A (A.5, A.6, A.8) con evidenza: RBAC, audit trail, crittografia, controllo accessi.' },
         { title: 'NIS2 Articolo 21(2)', text: 'Tutte le 10 misure di sicurezza obbligatorie coperte: gestione incidenti, continuità aziendale, sicurezza supply chain.' },
@@ -891,7 +892,7 @@ export const translations = {
     kms: {
       badge: 'Key Management Service',
       title: 'Custodia delle chiavi a costo zero in steady state — il servizio è quasi sempre spento.',
-      text: 'Ogni secret della piattaforma converge in un unico custody service: le chiavi sono generate, wrappate e ruotate lì — e ovunque altro esiste solo ciphertext. La root key non tocca mai il database: vive nella memoria del mesh dei servizi, ricostruibile solo tramite la cerimonia di recovery. Il ciclo di vita segue NIST SP 800-57 key management.',
+      text: 'Ogni secret della piattaforma converge in un unico custody service: le chiavi sono generate, wrappate e ruotate lì — e ovunque altro esiste solo ciphertext. La root key non tocca mai il database: vive nella memoria del mesh dei servizi, ricostruibile solo tramite la cerimonia di recovery. Il ciclo di vita segue NIST SP 800-57 key management. Porta il tuo quando serve: la porta di custodia delle chiavi è progettata per Azure Key Vault, Google Cloud KMS o qualsiasi servizio Vault-compatible.',
       cards: [
         {
           title: 'Integrato. Quasi un prodotto a sé.',
@@ -928,7 +929,7 @@ export const translations = {
     s3: {
       badge: 'Object Storage Integrato',
       title: 'Object storage S3-compatible — dentro la piattaforma, non accanto.',
-      text: 'File, export, asset e allegati vivono in un object store cluster-grade shipped con PrimeBrick: i metadati restano transazionali in PostgreSQL, i byte ne restano fuori. Tool e SDK S3 standard funzionano e basta — e ogni byte passa attraverso il perimetro della piattaforma, mai intorno.',
+      text: 'File, export, asset e allegati vivono in un object store cluster-grade shipped con PrimeBrick: i metadati restano transazionali in PostgreSQL, i byte ne restano fuori. Tool e SDK S3 standard funzionano e basta — e ogni byte passa attraverso il perimetro della piattaforma, mai intorno. Hai già investito in AWS S3? L\'API standard significa che bucket, tooling e SDK interoperano — i dati si muovono liberamente in entrambe le direzioni, mai lock-in.',
       cards: [
         {
           title: 'Parla S3, davvero',
@@ -967,6 +968,7 @@ export const translations = {
       text: 'Primebrick v3 è rilasciato sotto licenza MIT: puoi usare, modificare, ridistribuire e integrare in prodotti commerciali senza royalty. Il codice è pubblico su GitHub®, le decisioni di design sono documentate, i contributi sono benvenuti.',
       githubLink: 'Repository GitHub®',
       licenseLink: 'Testo della licenza',
+      heartLink: 'Ringraziaci',
     },
     finalCta: {
       title: 'Hai mai visto un backoffice così? No, sul serio, esiste ?',
@@ -1250,7 +1252,7 @@ export const translations = {
     stats: { license: 'MIT-Lizenz', deploy: '6+ Deploy-Ziele', lockin: 'Zero Vendor Lock-in' },
     multicloud: {
       title: 'Multi-cloud, wirklich.',
-      text: 'Ihre Infrastruktur, Ihre Regeln. Kein Vendor Lock-in: Primebrick läuft identisch vom Laptop bis zum Enterprise-Rechenzentrum, vom K8s-Cluster zur öffentlichen Cloud.',
+      text: 'Ihre Infrastruktur, Ihre Regeln. Kein Vendor Lock-in: Primebrick läuft identisch vom Laptop bis zum Enterprise-Rechenzentrum, vom K8s-Cluster zur öffentlichen Cloud. Jedes Infrastrukturteil ist austauschbar — Ihr PostgreSQL, Ihr Cache, Ihr Object Storage, Ihr Identity-Provider, Ihr Key Manager. Die Plattform passt sich dem an, was Sie bereits besitzen. Der Cache-Layer spricht das Redis-Protokoll — jederzeit austauschbar gegen Valkey, Azure Cache for Redis, ElastiCache oder Ihren eigenen On-Premise-Cluster. Läuft auf jedem PostgreSQL — Ihrer verwalteten Instanz auf Azure, RDS oder Cloud SQL oder der mit der Plattform gebundelten.',
       labels: [
         { title: 'Self-hosted', text: 'Auf eigener Infrastruktur ausführen' },
         { title: 'Cloud-hosted', text: 'In jeder öffentlichen Cloud deployen' },
@@ -1424,7 +1426,7 @@ export const translations = {
     securityCompliance: {
       badge: 'Sicherheits-Compliance',
       title: 'ISO 27001 & NIS2. Gescannt, nicht selbst gemeldet.',
-      text: 'Ein automatisierter Compliance-Scanner liest den Primebrick-Quellcode bei jedem Build und ordnet Sicherheitskontrollen ISO 27001 Anhang A, NIS2 Artikel 21(2) und OWASP Top 10 zu — mit Datei:Zeile-Evidenz für jede Kontrolle. Keine manuellen Fragebögen, keine Tabellen. Laden Sie den vollständigen Bericht als PDF herunter.',
+      text: 'Ein automatisierter Compliance-Scanner liest den Primebrick-Quellcode bei jedem Build und ordnet Sicherheitskontrollen ISO 27001 Anhang A, NIS2 Artikel 21(2) und OWASP Top 10 zu — mit Datei:Zeile-Evidenz für jede Kontrolle. Keine manuellen Fragebögen, keine Tabellen. Laden Sie den vollständigen Bericht als PDF herunter. Sie haben bereits einen Identity-Provider? Die Authentifizierung föderiert upstream zu Microsoft Entra, Keycloak oder jedem OIDC-Provider — Ihre Nutzer behalten ihren bestehenden Login.',
       cards: [
         { title: 'ISO 27001 Anhang A', text: '17 Kontrollen zugeordnet zu Anhang A (A.5, A.6, A.8) mit Evidenz: RBAC, Audit-Trail, Verschlüsselung, Zugriffskontrolle.' },
         { title: 'NIS2 Artikel 21(2)', text: 'Alle 10 obligatorischen Sicherheitsmaßnahmen abgedeckt: Incident Management, Business Continuity, Supply Chain Security.' },
@@ -1471,7 +1473,7 @@ export const translations = {
     kms: {
       badge: 'Key Management Service',
       title: 'Schlüsselverwahrung zum Nulltarif im Steady State — der Service ist fast immer aus.',
-      text: 'Jedes Secret der Plattform konvergiert in einen Custody-Service: Schlüssel werden dort generiert, gewrappt und rotiert — und überall sonst existiert nur Ciphertext. Der Root-Key berührt nie die Datenbank: er lebt im Speicher der Service-Mesh, rekonstruierbar nur durch die Recovery-Zeremonie. Der Lebenszyklus folgt NIST SP 800-57 Key Management.',
+      text: 'Jedes Secret der Plattform konvergiert in einen Custody-Service: Schlüssel werden dort generiert, gewrappt und rotiert — und überall sonst existiert nur Ciphertext. Der Root-Key berührt nie die Datenbank: er lebt im Speicher der Service-Mesh, rekonstruierbar nur durch die Recovery-Zeremonie. Der Lebenszyklus folgt NIST SP 800-57 Key Management. Bringen Sie bei Bedarf Ihren eigenen mit: Die Schlüsselverwahrungs-Schnittstelle ist für Azure Key Vault, Google Cloud KMS oder jeden Vault-kompatiblen Dienst ausgelegt.',
       cards: [
         {
           title: 'Integriert. Beinahe ein Produkt für sich.',
@@ -1508,7 +1510,7 @@ export const translations = {
     s3: {
       badge: 'Integrierter Object Storage',
       title: 'S3-kompatibler Object Storage — in der Plattform, nicht daneben.',
-      text: 'Dateien, Exports, Assets und Anhänge leben in einem Cluster-grade Object Store, der mit PrimeBrick shipped: Metadaten bleiben transaktional in PostgreSQL, Bytes bleiben draußen. Standard-S3-Tools und SDKs funktionieren einfach — und jedes Byte passiert den Perimeter der Plattform, nie außenherum.',
+      text: 'Dateien, Exports, Assets und Anhänge leben in einem Cluster-grade Object Store, der mit PrimeBrick shipped: Metadaten bleiben transaktional in PostgreSQL, Bytes bleiben draußen. Standard-S3-Tools und SDKs funktionieren einfach — und jedes Byte passiert den Perimeter der Plattform, nie außenherum. Bereits in AWS S3 investiert? Die Standard-API bedeutet, dass Buckets, Tooling und SDKs interoperieren — Daten bewegen sich frei in beide Richtungen, niemals Lock-in.',
       cards: [
         {
           title: 'Spricht wirklich S3',
@@ -1547,6 +1549,7 @@ export const translations = {
       text: 'Primebrick v3 ist unter der MIT-Lizenz veröffentlicht: verwenden, ändern, weiterverbreiten und in kommerziellen Produkten integrieren ohne Lizenzgebühren. Code ist öffentlich auf GitHub®.',
       githubLink: 'GitHub®-Repository',
       licenseLink: 'Lizenztext',
+      heartLink: 'Danke sagen',
     },
     finalCta: {
       title: 'Haben Sie schon einmal ein Backoffice wie dieses gesehen? Nein, im Ernst — existiert es?',
@@ -1830,7 +1833,7 @@ export const translations = {
     stats: { license: 'Licencia MIT', deploy: '6+ destinos', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, de verdad.',
-      text: 'Tu infraestructura, tus reglas. Sin vendor lock-in: Primebrick funciona igual desde tu laptop hasta el datacenter empresarial, del cluster K8s a la nube pública más cercana.',
+      text: 'Tu infraestructura, tus reglas. Sin vendor lock-in: Primebrick funciona igual desde tu laptop hasta el datacenter empresarial, del cluster K8s a la nube pública más cercana. Cada pieza de infraestructura es reemplazable — tu PostgreSQL, tu caché, tu object storage, tu proveedor de identidad, tu gestor de claves. La plataforma se adapta a lo que ya posees. La capa de caché habla el protocolo Redis — sustitúyela por Valkey, Azure Cache for Redis, ElastiCache o tu propio cluster on-premise en cualquier momento. Funciona sobre cualquier PostgreSQL — tu instancia gestionada en Azure, RDS o Cloud SQL, o la incluida con la plataforma.',
       labels: [
         { title: 'Self-hosted', text: 'Ejecuta en tu propia infraestructura' },
         { title: 'Cloud-hosted', text: 'Despliega en cualquier nube pública' },
@@ -2004,7 +2007,7 @@ export const translations = {
     securityCompliance: {
       badge: 'Cumplimiento de Seguridad',
       title: 'ISO 27001 y NIS2. Escaneado, no auto-reportado.',
-      text: 'Un escáner de cumplimiento automatizado lee el código fuente de Primebrick en cada build y mapea los controles de seguridad a ISO 27001 Anexo A, NIS2 Artículo 21(2) y OWASP Top 10 — con evidencia archivo:línea para cada control. Sin cuestionarios manuales. Descarga el reporte completo en PDF.',
+      text: 'Un escáner de cumplimiento automatizado lee el código fuente de Primebrick en cada build y mapea los controles de seguridad a ISO 27001 Anexo A, NIS2 Artículo 21(2) y OWASP Top 10 — con evidencia archivo:línea para cada control. Sin cuestionarios manuales. Descarga el reporte completo en PDF. ¿Ya tienes un proveedor de identidad? La autenticación federa upstream a Microsoft Entra, Keycloak o cualquier proveedor OIDC — tus usuarios conservan su login actual.',
       cards: [
         { title: 'ISO 27001 Anexo A', text: '17 controles mapeados al Anexo A (A.5, A.6, A.8) con evidencia: RBAC, audit trail, cifrado, control de acceso.' },
         { title: 'NIS2 Artículo 21(2)', text: 'Las 10 medidas de seguridad obligatorias cubiertas: gestión de incidentes, continuidad de negocio, seguridad de cadena de suministro.' },
@@ -2051,7 +2054,7 @@ export const translations = {
     kms: {
       badge: 'Key Management Service',
       title: 'Custodia de claves a coste cero en steady state — el servicio está casi siempre apagado.',
-      text: 'Cada secret de la plataforma converge en un único custody service: las claves se generan, wrappean y rotan allí — y en todas partes solo existe ciphertext. La root key nunca toca la base de datos: vive en la memoria del mesh de servicios, reconstruible solo mediante la ceremonia de recovery. El ciclo de vida sigue NIST SP 800-57 key management.',
+      text: 'Cada secret de la plataforma converge en un único custody service: las claves se generan, wrappean y rotan allí — y en todas partes solo existe ciphertext. La root key nunca toca la base de datos: vive en la memoria del mesh de servicios, reconstruible solo mediante la ceremonia de recovery. El ciclo de vida sigue NIST SP 800-57 key management. Trae el tuyo cuando lo necesites: el puerto de custodia de claves está diseñado para Azure Key Vault, Google Cloud KMS o cualquier servicio compatible con Vault.',
       cards: [
         {
           title: 'Integrado. Casi un producto en sí mismo.',
@@ -2088,7 +2091,7 @@ export const translations = {
     s3: {
       badge: 'Object Storage Integrado',
       title: 'Object storage S3-compatible — dentro de la plataforma, no al lado.',
-      text: 'Archivos, exports, assets y adjuntos viven en un object store cluster-grade shipped con PrimeBrick: los metadatos permanecen transaccionales en PostgreSQL, los bytes fuera. Tools y SDKs S3 estándar simplemente funcionan — y cada byte pasa por el perímetro de la plataforma, nunca alrededor.',
+      text: 'Archivos, exports, assets y adjuntos viven en un object store cluster-grade shipped con PrimeBrick: los metadatos permanecen transaccionales en PostgreSQL, los bytes fuera. Tools y SDKs S3 estándar simplemente funcionan — y cada byte pasa por el perímetro de la plataforma, nunca alrededor. ¿Ya invertiste en AWS S3? La API estándar significa que buckets, tooling y SDKs interoperan — los datos se mueven libremente en ambas direcciones, nunca lock-in.',
       cards: [
         {
           title: 'Habla S3, de verdad',
@@ -2127,6 +2130,7 @@ export const translations = {
       text: 'Primebrick v3 se publica bajo licencia MIT: puedes usar, modificar, redistribuir e integrar en productos comerciales sin regalías. El código es público en GitHub®.',
       githubLink: 'Repositorio GitHub®',
       licenseLink: 'Texto de la licencia',
+      heartLink: 'Agradécenos',
     },
     finalCta: {
       title: '¿Has visto alguna vez un backoffice así? No, en serio: ¿existe?',
@@ -2410,7 +2414,7 @@ export const translations = {
     stats: { license: 'Licença MIT', deploy: '6+ destinos', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, a sério.',
-      text: 'A sua infrastrutura, as suas regras. Sem vendor lock-in: Primebrick corre igual do laptop ao datacenter empresarial, do cluster K8s à nuvem pública mais próxima dos utilizadores.',
+      text: 'A sua infrastrutura, as suas regras. Sem vendor lock-in: Primebrick corre igual do laptop ao datacenter empresarial, do cluster K8s à nuvem pública mais próxima dos utilizadores. Cada peça de infraestrutura é substituível — seu PostgreSQL, seu cache, seu object storage, seu provedor de identidade, seu gerenciador de chaves. A plataforma se adapta ao que você já possui. A camada de cache fala o protocolo Redis — troque por Valkey, Azure Cache for Redis, ElastiCache ou seu próprio cluster on-premise a qualquer momento. Roda em qualquer PostgreSQL — sua instância gerenciada no Azure, RDS ou Cloud SQL, ou a incluída na plataforma.',
       labels: [
         { title: 'Self-hosted', text: 'Executa na sua própria infraestrutura' },
         { title: 'Cloud-hosted', text: 'Deploy em qualquer nuvem pública' },
@@ -2584,7 +2588,7 @@ export const translations = {
     securityCompliance: {
       badge: 'Conformidade de Segurança',
       title: 'ISO 27001 e NIS2. Analisado, não auto-reportado.',
-      text: 'Um scanner de conformidade automatizado lê o código-fonte do Primebrick em cada build e mapeia os controlos de segurança para ISO 27001 Anexo A, NIS2 Artigo 21(2) e OWASP Top 10 — com evidência ficheiro:linha para cada controlo. Sem questionários manuais. Descarrega o relatório completo em PDF.',
+      text: 'Um scanner de conformidade automatizado lê o código-fonte do Primebrick em cada build e mapeia os controlos de segurança para ISO 27001 Anexo A, NIS2 Artigo 21(2) e OWASP Top 10 — com evidência ficheiro:linha para cada controlo. Sem questionários manuais. Descarrega o relatório completo em PDF. Já tem um provedor de identidade? A autenticação federa upstream para Microsoft Entra, Keycloak ou qualquer provedor OIDC — seus usuários mantêm o login existente.',
       cards: [
         { title: 'ISO 27001 Anexo A', text: '17 controlos mapeados ao Anexo A (A.5, A.6, A.8) com evidência: RBAC, audit trail, encriptação, controlo de acesso.' },
         { title: 'NIS2 Artigo 21(2)', text: 'As 10 medidas de segurança obrigatórias cobertas: gestão de incidentes, continuidade de negócio, segurança da cadeia de fornecimento.' },
@@ -2631,7 +2635,7 @@ export const translations = {
     kms: {
       badge: 'Key Management Service',
       title: 'Custódia de chaves a custo zero em steady state — o serviço está quase sempre desligado.',
-      text: 'Cada secret da plataforma converge num único custody service: as chaves são geradas, wrappadas e rotacionadas lá — e em todo o resto só existe ciphertext. A root key nunca toca o banco de dados: vive na memória da mesh de serviços, reconstruível apenas através da cerimônia de recovery. O ciclo de vida segue NIST SP 800-57 key management.',
+      text: 'Cada secret da plataforma converge num único custody service: as chaves são geradas, wrappadas e rotacionadas lá — e em todo o resto só existe ciphertext. A root key nunca toca o banco de dados: vive na memória da mesh de serviços, reconstruível apenas através da cerimônia de recovery. O ciclo de vida segue NIST SP 800-57 key management. Traga o seu quando precisar: a porta de custódia de chaves foi projetada para Azure Key Vault, Google Cloud KMS ou qualquer serviço compatível com Vault.',
       cards: [
         {
           title: 'Integrado. Quase um produto em si.',
@@ -2668,7 +2672,7 @@ export const translations = {
     s3: {
       badge: 'Object Storage Integrado',
       title: 'Object storage S3-compatible — dentro da plataforma, não ao lado.',
-      text: 'Arquivos, exports, assets e anexos vivem num object store cluster-grade shipped com o PrimeBrick: os metadados ficam transacionais no PostgreSQL, os bytes fora dele. Tools e SDKs S3 padrão simplesmente funcionam — e cada byte passa pelo perímetro da plataforma, nunca ao redor.',
+      text: 'Arquivos, exports, assets e anexos vivem num object store cluster-grade shipped com o PrimeBrick: os metadados ficam transacionais no PostgreSQL, os bytes fora dele. Tools e SDKs S3 padrão simplesmente funcionam — e cada byte passa pelo perímetro da plataforma, nunca ao redor. Já investiu em AWS S3? A API padrão significa que buckets, ferramentas e SDKs interoperam — os dados se movem livremente em ambas as direções, nunca lock-in.',
       cards: [
         {
           title: 'Fala S3, de verdade',
@@ -2707,6 +2711,7 @@ export const translations = {
       text: 'Primebrick v3 é publicado sob licença MIT: podes usar, modificar, redistribuir e integrar em produtos comerciais sem royalties. O código é público no GitHub®.',
       githubLink: 'Repositório GitHub®',
       licenseLink: 'Texto da licença',
+      heartLink: 'Agradeça-nos',
     },
     finalCta: {
       title: 'Já viste um backoffice assim? Não, a sério: existe?',
@@ -2990,7 +2995,7 @@ export const translations = {
     stats: { license: 'Licence MIT', deploy: '6+ cibles', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, vraiment.',
-      text: 'Votre infrastructure, vos règles. Pas de vendor lock-in : Primebrick fonctionne identiquement de votre laptop au datacenter d\'entreprise, du cluster K8s au cloud public le plus proche.',
+      text: 'Votre infrastructure, vos règles. Pas de vendor lock-in : Primebrick fonctionne identiquement de votre laptop au datacenter d\'entreprise, du cluster K8s au cloud public le plus proche. Chaque pièce d\'infrastructure est remplaçable — votre PostgreSQL, votre cache, votre object storage, votre fournisseur d\'identité, votre gestionnaire de clés. La plateforme s\'adapte à ce que vous possédez déjà. La couche de cache parle le protocole Redis — remplacez-la par Valkey, Azure Cache for Redis, ElastiCache ou votre propre cluster on-premise à tout moment. Fonctionne sur tout PostgreSQL — votre instance managée sur Azure, RDS ou Cloud SQL, ou celle fournie avec la plateforme.',
       labels: [
         { title: 'Self-hosted', text: 'Exécutez sur votre propre infrastructure' },
         { title: 'Cloud-hosted', text: 'Déployez sur n\'importe quel cloud public' },
@@ -3164,7 +3169,7 @@ export const translations = {
     securityCompliance: {
       badge: 'Conformité Sécurité',
       title: 'ISO 27001 et NIS2. Scanné, pas auto-déclaré.',
-      text: 'Un scanner de conformité automatisé lit le code source de Primebrick à chaque build et mappe les contrôles de sécurité vers ISO 27001 Annexe A, NIS2 Article 21(2) et OWASP Top 10 — avec preuve fichier:ligne pour chaque contrôle. Pas de questionnaires manuels. Téléchargez le rapport complet en PDF.',
+      text: 'Un scanner de conformité automatisé lit le code source de Primebrick à chaque build et mappe les contrôles de sécurité vers ISO 27001 Annexe A, NIS2 Article 21(2) et OWASP Top 10 — avec preuve fichier:ligne pour chaque contrôle. Pas de questionnaires manuels. Téléchargez le rapport complet en PDF. Vous avez déjà un fournisseur d\'identité ? L\'authentification fédère en amont vers Microsoft Entra, Keycloak ou tout fournisseur OIDC — vos utilisateurs conservent leur login existant.',
       cards: [
         { title: 'ISO 27001 Annexe A', text: '17 contrôles mappés à l\'Annexe A (A.5, A.6, A.8) avec preuves : RBAC, audit trail, chiffrement, contrôle d\'accès.' },
         { title: 'NIS2 Article 21(2)', text: 'Les 10 mesures de sécurité obligatoires couvertes : gestion d\'incidents, continuité d\'activité, sécurité de la chaîne d\'approvisionnement.' },
@@ -3211,7 +3216,7 @@ export const translations = {
     kms: {
       badge: 'Key Management Service',
       title: 'Garde des clés à coût zéro en steady state — le service est presque toujours éteint.',
-      text: 'Chaque secret de la plateforme converge dans un unique custody service : les clés y sont générées, wrappées et rotatées — et partout ailleurs il n’existe que du ciphertext. La root key ne touche jamais la base de données : elle vit dans la mémoire du mesh de services, reconstructible uniquement par la cérémonie de recovery. Le cycle de vie suit NIST SP 800-57 key management.',
+      text: 'Chaque secret de la plateforme converge dans un unique custody service : les clés y sont générées, wrappées et rotatées — et partout ailleurs il n’existe que du ciphertext. La root key ne touche jamais la base de données : elle vit dans la mémoire du mesh de services, reconstructible uniquement par la cérémonie de recovery. Le cycle de vie suit NIST SP 800-57 key management. Apportez le vôtre si besoin : le port de conservation des clés est conçu pour Azure Key Vault, Google Cloud KMS ou tout service compatible Vault.',
       cards: [
         {
           title: 'Intégré. Presque un produit à part entière.',
@@ -3248,7 +3253,7 @@ export const translations = {
     s3: {
       badge: 'Object Storage Intégré',
       title: 'Object storage S3-compatible — dans la plateforme, pas à côté.',
-      text: 'Fichiers, exports, assets et pièces jointes vivent dans un object store cluster-grade shipped avec PrimeBrick : les métadonnées restent transactionnelles dans PostgreSQL, les bytes en dehors. Les tools et SDKs S3 standard fonctionnent simplement — et chaque byte passe par le périmètre de la plateforme, jamais autour.',
+      text: 'Fichiers, exports, assets et pièces jointes vivent dans un object store cluster-grade shipped avec PrimeBrick : les métadonnées restent transactionnelles dans PostgreSQL, les bytes en dehors. Les tools et SDKs S3 standard fonctionnent simplement — et chaque byte passe par le périmètre de la plateforme, jamais autour. Déjà investi dans AWS S3 ? L\'API standard signifie que buckets, outils et SDK interopèrent — les données circulent librement dans les deux sens, jamais de lock-in.',
       cards: [
         {
           title: 'Parle vraiment S3',
@@ -3287,6 +3292,7 @@ export const translations = {
       text: 'Primebrick v3 est publié sous licence MIT : vous pouvez utiliser, modifier, redistribuer et intégrer dans des produits commerciaux sans redevances. Le code est public sur GitHub®.',
       githubLink: 'Dépôt GitHub®',
       licenseLink: 'Texte de la licence',
+      heartLink: 'Remerciez-nous',
     },
     finalCta: {
       title: 'Avez-vous déjà vu un backoffice pareil ? Non, sérieusement : existe-t-il ?',
