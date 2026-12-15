@@ -290,7 +290,7 @@ export function initExportsScroll(): void {
               annChoicebox.style.left = leftPx + 'px';
               annChoicebox.style.top = topPx + 'px';
               annChoicebox.style.width = annWidth + 'px';
-              const card = annChoicebox.querySelector('.ann-card');
+              const card = annChoicebox.querySelector<HTMLElement>('.ann-card');
               if (card) card.style.width = annWidth + 'px';
               // Horizontal connector: from right-center of annotation to left of modal (same Y = label centerY)
               const dotX = leftPx + annWidth;
@@ -312,7 +312,7 @@ export function initExportsScroll(): void {
               annChoiceboxRbac.style.left = leftPx + 'px';
               annChoiceboxRbac.style.top = topPx + 'px';
               annChoiceboxRbac.style.width = annWidth + 'px';
-              const card = annChoiceboxRbac.querySelector('.ann-card');
+              const card = annChoiceboxRbac.querySelector<HTMLElement>('.ann-card');
               if (card) card.style.width = annWidth + 'px';
               // Horizontal connector: from right-center of annotation to left of modal (same Y)
               const dotX = leftPx + annWidth;
@@ -331,7 +331,7 @@ export function initExportsScroll(): void {
               annCtaReal.style.left = leftPx + 'px';
               annCtaReal.style.top = topPx + 'px';
               annCtaReal.style.width = annWidth + 'px';
-              const card = annCtaReal.querySelector('.ann-card');
+              const card = annCtaReal.querySelector<HTMLElement>('.ann-card');
               if (card) card.style.width = annWidth + 'px';
               const dotX = leftPx + annWidth / 2;
               const dotY = topPx;
@@ -732,7 +732,7 @@ export function initExportsScroll(): void {
             annEl.style.left = leftPx1 + 'px';
             annEl.style.top = topPx1 + 'px';
             annEl.style.width = annWidth + 'px';
-            const card1 = annEl.querySelector('.ann-card');
+            const card1 = annEl.querySelector<HTMLElement>('.ann-card');
             if (card1) card1.style.width = annWidth + 'px';
 
             // Connector: vertical line from bottom-center of annotation to top-center of Export button
