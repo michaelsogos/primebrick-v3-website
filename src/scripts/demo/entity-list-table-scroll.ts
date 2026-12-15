@@ -632,10 +632,10 @@ export function initEntityListTableScroll(): void {
         tzBadges.forEach(badge => {
           if (pToggle > 0.3) {
             badge.style.display = 'inline-flex';
-            badge.style.opacity = Math.min(1, (pToggle - 0.3) / 0.3);
+            badge.style.opacity = String(Math.min(1, (pToggle - 0.3) / 0.3));
           } else {
             badge.style.display = 'none';
-            badge.style.opacity = 0;
+            badge.style.opacity = String(0);
           }
         });
 
@@ -733,7 +733,7 @@ export function initEntityListTableScroll(): void {
         const dtValues = exEl.querySelectorAll<HTMLElement>('.ex-datetime-value');
         dtValues.forEach(val => { val.textContent = '16 May 2026, 19:00'; });
         const dtTzBadges = exEl.querySelectorAll<HTMLElement>('.ex-datetime-tz');
-        dtTzBadges.forEach(badge => { badge.style.display = 'none'; badge.style.opacity = 0; });
+        dtTzBadges.forEach(badge => { badge.style.display = 'none'; badge.style.opacity = String(0); });
 
         // Annotations during hold
         const pAnnIn = smoothstep(ph.start + phaseDur * 0.35, ph.start + phaseDur * 0.45, progress);
