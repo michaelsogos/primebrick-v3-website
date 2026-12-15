@@ -427,7 +427,7 @@ export function initEntityListTableScroll(): void {
           annEl.style.left = leftPx + 'px';
           annEl.style.top = topPx + 'px';
           annEl.style.width = annWidth + 'px';
-          const card = annEl.querySelector('.ann-card');
+          const card = annEl.querySelector<HTMLElement>('.ann-card');
           if (card) card.style.width = annWidth + 'px';
           // Connector: from right edge of annotation to left edge of panel
           const dotX = leftPx + annWidth;
@@ -536,7 +536,7 @@ export function initEntityListTableScroll(): void {
             subAnnEl.style.left = annLeft + 'px';
             subAnnEl.style.top = annTop + 'px';
             subAnnEl.style.width = annWidth + 'px';
-            const card = subAnnEl.querySelector('.ann-card');
+            const card = subAnnEl.querySelector<HTMLElement>('.ann-card');
             if (card) card.style.width = annWidth + 'px';
 
             // Connector: dot at TOP of annotation (centered), line straight up to target center
@@ -613,13 +613,13 @@ export function initEntityListTableScroll(): void {
         if (pinEl) { pinEl.style.opacity = String(Math.max(0, pToggle * 1.5 - 0.5)); pinEl.style.display = 'block'; }
 
         // Cell backgrounds turn amber
-        const rows = exEl.querySelectorAll('.ex-datetime-row');
+        const rows = exEl.querySelectorAll<HTMLElement>('.ex-datetime-row');
         rows.forEach(row => {
           row.style.background = pToggle > 0.5 ? 'rgba(251, 191, 36, 0.08)' : '';
         });
 
         // Values change from browser-mode to IANA-mode
-        const values = exEl.querySelectorAll('.ex-datetime-value');
+        const values = exEl.querySelectorAll<HTMLElement>('.ex-datetime-value');
         const ianaValues = ['16 May 2026, 13:00', '16 May 2026, 19:00', '17 May 2026, 02:00'];
         values.forEach((val, i) => {
           if (i < ianaValues.length) {
@@ -628,7 +628,7 @@ export function initEntityListTableScroll(): void {
         });
 
         // Timezone badges fade in
-        const tzBadges = exEl.querySelectorAll('.ex-datetime-tz');
+        const tzBadges = exEl.querySelectorAll<HTMLElement>('.ex-datetime-tz');
         tzBadges.forEach(badge => {
           if (pToggle > 0.3) {
             badge.style.display = 'inline-flex';
@@ -660,7 +660,7 @@ export function initEntityListTableScroll(): void {
           annEl.style.left = leftPx + 'px';
           annEl.style.top = topPx + 'px';
           annEl.style.width = annWidth + 'px';
-          const card = annEl.querySelector('.ann-card');
+          const card = annEl.querySelector<HTMLElement>('.ann-card');
           if (card) card.style.width = annWidth + 'px';
           const dotX = leftPx;
           const dotY = topPx + annH / 2;
@@ -728,11 +728,11 @@ export function initEntityListTableScroll(): void {
         const pinEl = document.getElementById('ex-datetime-pin');
         if (globeEl) { globeEl.style.opacity = String(1); globeEl.style.display = 'block'; }
         if (pinEl) { pinEl.style.opacity = String(0); pinEl.style.display = 'block'; }
-        const dtRows = exEl.querySelectorAll('.ex-datetime-row');
+        const dtRows = exEl.querySelectorAll<HTMLElement>('.ex-datetime-row');
         dtRows.forEach(row => { row.style.background = ''; });
-        const dtValues = exEl.querySelectorAll('.ex-datetime-value');
+        const dtValues = exEl.querySelectorAll<HTMLElement>('.ex-datetime-value');
         dtValues.forEach(val => { val.textContent = '16 May 2026, 19:00'; });
-        const dtTzBadges = exEl.querySelectorAll('.ex-datetime-tz');
+        const dtTzBadges = exEl.querySelectorAll<HTMLElement>('.ex-datetime-tz');
         dtTzBadges.forEach(badge => { badge.style.display = 'none'; badge.style.opacity = 0; });
 
         // Annotations during hold
@@ -756,7 +756,7 @@ export function initEntityListTableScroll(): void {
           annEl.style.left = leftPx + 'px';
           annEl.style.top = topPx + 'px';
           annEl.style.width = annWidth + 'px';
-          const card = annEl.querySelector('.ann-card');
+          const card = annEl.querySelector<HTMLElement>('.ann-card');
           if (card) card.style.width = annWidth + 'px';
           const dotX = leftPx;
           const dotY = topPx + annH / 2;
@@ -838,7 +838,7 @@ export function initEntityListTableScroll(): void {
           annEl.style.left = leftPx + 'px';
           annEl.style.top = topPx + 'px';
           annEl.style.width = annWidth + 'px';
-          const card = annEl.querySelector('.ann-card');
+          const card = annEl.querySelector<HTMLElement>('.ann-card');
           if (card) card.style.width = annWidth + 'px';
           const dotX = leftPx;
           const dotY = topPx + annH / 2;
@@ -919,7 +919,7 @@ export function initEntityListTableScroll(): void {
           annEl.style.left = leftPx + 'px';
           annEl.style.top = topPx + 'px';
           annEl.style.width = annWidth + 'px';
-          const card = annEl.querySelector('.ann-card');
+          const card = annEl.querySelector<HTMLElement>('.ann-card');
           if (card) card.style.width = annWidth + 'px';
           const dotX = leftPx + annWidth;
           const dotY = topPx + annH / 2;
@@ -1152,7 +1152,7 @@ export function initEntityListTableScroll(): void {
           annEl.style.left = leftPx + 'px';
           annEl.style.top = topPx + 'px';
           annEl.style.width = annWidth + 'px';
-          const card = annEl.querySelector('.ann-card');
+          const card = annEl.querySelector<HTMLElement>('.ann-card');
           if (card) card.style.width = annWidth + 'px';
           drawConnector(line, dot, dotX, dotY, targetX, targetY);
 
@@ -1207,7 +1207,7 @@ export function initEntityListTableScroll(): void {
                   exAnn.style.left = exLeft + 'px';
                   exAnn.style.top = exTop + 'px';
                   exAnn.style.width = extraAnnWidth + 'px';
-                  const exCard = exAnn.querySelector('.ann-card');
+                  const exCard = exAnn.querySelector<HTMLElement>('.ann-card');
                   if (exCard) exCard.style.width = extraAnnWidth + 'px';
                   // Connector: from bottom-center of annotation to top of reset CTA
                   const exDotX = exLeft + extraAnnWidth / 2;
@@ -1224,7 +1224,7 @@ export function initEntityListTableScroll(): void {
                   exAnn.style.left = exLeft + 'px';
                   exAnn.style.top = exTop + 'px';
                   exAnn.style.width = extraAnnWidth + 'px';
-                  const exCard = exAnn.querySelector('.ann-card');
+                  const exCard = exAnn.querySelector<HTMLElement>('.ann-card');
                   if (exCard) exCard.style.width = extraAnnWidth + 'px';
                   // Connector: from right edge of annotation to left edge of target element
                   const exDotX = exLeft + extraAnnWidth;
@@ -1286,7 +1286,7 @@ export function initEntityListTableScroll(): void {
               exAnn.style.left = exLeft + 'px';
               exAnn.style.top = exTop + 'px';
               exAnn.style.width = colselAnnWidth + 'px';
-              const exCard = exAnn.querySelector('.ann-card');
+              const exCard = exAnn.querySelector<HTMLElement>('.ann-card');
               if (exCard) exCard.style.width = colselAnnWidth + 'px';
               // Connector: from right edge of annotation to left edge of panel (at target height)
               const exDotX = exLeft + colselAnnWidth;
@@ -1354,7 +1354,7 @@ export function initEntityListTableScroll(): void {
           annEl.style.left = leftPx + 'px';
           annEl.style.top = topPx + 'px';
           annEl.style.width = annWidth + 'px';
-          const card = annEl.querySelector('.ann-card');
+          const card = annEl.querySelector<HTMLElement>('.ann-card');
           if (card) card.style.width = annWidth + 'px';
 
           // Connector 1: dot at right edge of annotation, line to left edge of search input
@@ -1460,7 +1460,7 @@ export function initEntityListTableScroll(): void {
           annEl.style.left = leftPx1 + 'px';
           annEl.style.top = topPx1 + 'px';
           annEl.style.width = annWidth + 'px';
-          const card1 = annEl.querySelector('.ann-card');
+          const card1 = annEl.querySelector<HTMLElement>('.ann-card');
           if (card1) card1.style.width = annWidth + 'px';
 
           // Connector 1: from right edge of toolbar annotation to left edge of toolbar
@@ -1483,7 +1483,7 @@ export function initEntityListTableScroll(): void {
             annClear.style.left = leftPx2 + 'px';
             annClear.style.top = topPx2 + 'px';
             annClear.style.width = annWidth + 'px';
-            const cardClear = annClear.querySelector('.ann-card');
+            const cardClear = annClear.querySelector<HTMLElement>('.ann-card');
             if (cardClear) cardClear.style.width = annWidth + 'px';
 
             // Connector 2: from bottom-center of Clear all annotation to top of "Clear all" CTA
@@ -1510,7 +1510,7 @@ export function initEntityListTableScroll(): void {
             annEl2.style.left = leftPx3 + 'px';
             annEl2.style.top = topPx3 + 'px';
             annEl2.style.width = annWidth + 'px';
-            const card2 = annEl2.querySelector('.ann-card');
+            const card2 = annEl2.querySelector<HTMLElement>('.ann-card');
             if (card2) card2.style.width = annWidth + 'px';
 
             // Connector 3: from top-center of filter badges annotation to bottom of toolbar
@@ -1686,7 +1686,7 @@ export function initEntityListTableScroll(): void {
             annAll.style.left = annAllLeft + 'px';
             annAll.style.top = annAllTop + 'px';
             annAll.style.width = annAllW + 'px';
-            const card2 = annAll.querySelector('.ann-card');
+            const card2 = annAll.querySelector<HTMLElement>('.ann-card');
             if (card2) card2.style.width = annAllW + 'px';
             const dotX2 = annAllLeft + annAllW;
             const dotY2 = annAllTop + annAllH / 2;
@@ -1712,7 +1712,7 @@ export function initEntityListTableScroll(): void {
           annEl.style.left = leftPx + 'px';
           annEl.style.top = topPx + 'px';
           annEl.style.width = annWidth + 'px';
-          const card = annEl.querySelector('.ann-card');
+          const card = annEl.querySelector<HTMLElement>('.ann-card');
           if (card) card.style.width = annWidth + 'px';
           // Connector: from right edge of annotation to the 3rd row checkbox (nearly horizontal)
           const dotX = leftPx + annWidth;
@@ -1747,7 +1747,7 @@ export function initEntityListTableScroll(): void {
             annCounterEl.style.left = leftPx3 + 'px';
             annCounterEl.style.top = topPx3 + 'px';
             annCounterEl.style.width = annWidth3 + 'px';
-            const card3 = annCounterEl.querySelector('.ann-card');
+            const card3 = annCounterEl.querySelector<HTMLElement>('.ann-card');
             if (card3) card3.style.width = annWidth3 + 'px';
             const dotX3 = leftPx3 + annWidth3 / 2;
             const dotY3 = topPx3;
@@ -1878,7 +1878,7 @@ export function initEntityListTableScroll(): void {
           annEl.style.left = leftPx + 'px';
           annEl.style.top = topPx + 'px';
           annEl.style.width = annWidth + 'px';
-          const card = annEl.querySelector('.ann-card');
+          const card = annEl.querySelector<HTMLElement>('.ann-card');
           if (card) card.style.width = annWidth + 'px';
           // Vertical connector to the Name column header
           const dotX = leftPx + annWidth / 2;
@@ -1912,7 +1912,7 @@ export function initEntityListTableScroll(): void {
             annEl.style.left = leftPx + 'px';
             annEl.style.top = topPx + 'px';
             annEl.style.width = annWidth + 'px';
-            const card = annEl.querySelector('.ann-card');
+            const card = annEl.querySelector('.ann-card') as HTMLElement | null;
             if (card) card.style.width = annWidth + 'px';
             const dotX = leftPx + annWidth;
             const dotY = topPx + annH / 2;
@@ -2013,7 +2013,7 @@ export function initEntityListTableScroll(): void {
           annEl.style.left = leftPx + 'px';
           annEl.style.top = topPx + 'px';
           annEl.style.width = annWidth + 'px';
-          const card = annEl.querySelector('.ann-card');
+          const card = annEl.querySelector<HTMLElement>('.ann-card');
           if (card) card.style.width = annWidth + 'px';
           const dotX = leftPx + annWidth;
           const dotY = topPx + annH / 2;
@@ -2216,7 +2216,7 @@ export function initEntityListTableScroll(): void {
             annEl.style.left = leftPx + 'px';
             annEl.style.top = topPx + 'px';
             annEl.style.width = annWidth + 'px';
-            const card = annEl.querySelector('.ann-card');
+            const card = annEl.querySelector('.ann-card') as HTMLElement | null;
             if (card) card.style.width = annWidth + 'px';
             const dotX = leftPx + annWidth / 2;
             const dotY = topPx + annH;
@@ -2245,7 +2245,7 @@ export function initEntityListTableScroll(): void {
             annEl.style.left = leftPx + 'px';
             annEl.style.top = topPx + 'px';
             annEl.style.width = annWidth + 'px';
-            const card = annEl.querySelector('.ann-card');
+            const card = annEl.querySelector('.ann-card') as HTMLElement | null;
             if (card) card.style.width = annWidth + 'px';
             const dotX = leftPx + annWidth;
             const dotY = topPx + annH / 2;
@@ -2283,7 +2283,7 @@ export function initEntityListTableScroll(): void {
             annToolbar.style.left = leftPx + 'px';
             annToolbar.style.top = topPx + 'px';
             annToolbar.style.width = annWidth + 'px';
-            const card = annToolbar.querySelector('.ann-card');
+            const card = annToolbar.querySelector<HTMLElement>('.ann-card');
             if (card) card.style.width = annWidth + 'px';
             // Connector from bottom-center of annotation to top of toolbar (at annotation's horizontal center)
             const dotX = leftPx + annWidth / 2;
@@ -2606,7 +2606,7 @@ export function initEntityListTableScroll(): void {
           annEl.style.left = leftPx1 + 'px';
           annEl.style.top = topPx1 + 'px';
           annEl.style.width = annWidth + 'px';
-          const card1 = annEl.querySelector('.ann-card');
+          const card1 = annEl.querySelector<HTMLElement>('.ann-card');
           if (card1) card1.style.width = annWidth + 'px';
 
           // Connector 1: from bottom-center of annotation to top-center of toolbar (vertical)
@@ -2629,7 +2629,7 @@ export function initEntityListTableScroll(): void {
             annToggle.style.left = leftPx2 + 'px';
             annToggle.style.top = topPx2 + 'px';
             annToggle.style.width = annWidth + 'px';
-            const cardToggle = annToggle.querySelector('.ann-card');
+            const cardToggle = annToggle.querySelector<HTMLElement>('.ann-card');
             if (cardToggle) cardToggle.style.width = annWidth + 'px';
 
             // Connector 2: from bottom-center of toggle annotation to top of toggle button
@@ -2656,7 +2656,7 @@ export function initEntityListTableScroll(): void {
             annExport.style.left = leftPx3 + 'px';
             annExport.style.top = topPx3 + 'px';
             annExport.style.width = annWidth + 'px';
-            const cardExport = annExport.querySelector('.ann-card');
+            const cardExport = annExport.querySelector<HTMLElement>('.ann-card');
             if (cardExport) cardExport.style.width = annWidth + 'px';
 
             // Connector 3: from top-center of export annotation to bottom of export button (vertical)
@@ -2682,7 +2682,7 @@ export function initEntityListTableScroll(): void {
             annDup.style.left = leftPx4 + 'px';
             annDup.style.top = topPx4 + 'px';
             annDup.style.width = annWidth + 'px';
-            const cardDup = annDup.querySelector('.ann-card');
+            const cardDup = annDup.querySelector<HTMLElement>('.ann-card');
             if (cardDup) cardDup.style.width = annWidth + 'px';
 
             // Connector 4: from bottom-center of duplicate annotation to top of duplicate button (vertical)
@@ -2784,7 +2784,7 @@ export function initEntityListTableScroll(): void {
           annEl.style.left = leftPx + 'px';
           annEl.style.top = topPx + 'px';
           annEl.style.width = annWidth + 'px';
-          const card = annEl.querySelector('.ann-card');
+          const card = annEl.querySelector<HTMLElement>('.ann-card');
           if (card) card.style.width = annWidth + 'px';
 
           // Connector: from right edge of annotation to left edge of panel (horizontal)
