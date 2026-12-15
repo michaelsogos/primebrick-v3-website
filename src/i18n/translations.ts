@@ -90,7 +90,8 @@ export const translations = {
     stats: { license: 'MIT License', deploy: '6+ Deploy targets', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, truly.',
-      text: 'Your infrastructure, your rules. No vendor lock-in: Primebrick runs identically from your laptop to the enterprise datacenter, from K8s cluster to the public cloud closest to your users. Every infrastructure piece is replaceable — your PostgreSQL, your cache, your object storage, your identity provider, your key manager. The platform adapts to what you already own. The cache layer speaks the Redis protocol — swap in Valkey, Azure Cache for Redis, ElastiCache, or your own on-premise cluster at any time. Runs on any PostgreSQL — your managed instance on Azure, RDS, or Cloud SQL, or the one bundled with the platform.',
+      badge: 'Deploy anywhere',
+      text: 'Your infrastructure, your rules. No vendor lock-in: Primebrick runs identically from your laptop to the enterprise datacenter, from K8s cluster to the public cloud closest to your users. Every infrastructure piece is replaceable — your PostgreSQL, your cache, your object storage, your identity provider, your key manager. The platform adapts to what you already own.',
       labels: [
         { title: 'Self-hosted', text: 'Run on your own infrastructure' },
         { title: 'Cloud-hosted', text: 'Deploy to any public cloud' },
@@ -111,7 +112,7 @@ export const translations = {
     postgres: {
       badge: 'DB + Vector Server',
       title: 'PostgreSQL®: your database AND your vector server.',
-      text: 'Primebrick uses PostgreSQL® not just as a database, but as a vector server for generative AI. No separate vector database to manage. More database support coming soon.',
+      text: 'Primebrick uses PostgreSQL® not just as a database, but as a vector server for generative AI. No separate vector database to manage.',
       codeTitle: 'Vector similarity search',
       codeLines: [
         { prompt: '-- Find similar customers using vector embeddings', color: 'comment' },
@@ -123,6 +124,8 @@ export const translations = {
         { prompt: 'LIMIT 5;', color: 'normal' },
       ],
       moreDbs: 'More database support coming soon',
+      byoLabel: 'Bring your own PostgreSQL',
+      byoText: 'Runs on any PostgreSQL — your managed instance on Azure, RDS, or Cloud SQL, or the one bundled with the platform.',
     },
     collaboration: {
       badge: 'Real-Time Collaboration',
@@ -133,9 +136,9 @@ export const translations = {
         { title: 'Field-level merge', text: 'When a colleague saves, their changes merge into your form field by field. Untouched fields update silently with a transient green badge. No full-page reload.' },
         { title: 'Conflict resolution', text: 'Both editing the same field? The conflict panel shows your value, their value, and the original — side by side. Pick which wins, field by field.' },
         { title: 'Optimistic locking', text: 'State-of-the-art optimistic concurrency built in. No more silent overwrites, no more lost data — just safe, conflict-free saves.' },
+        { title: 'Real-time transport included', text: 'SSE + Redis® + NATS™ power the collaboration fabric. It works on HTTP/1.1 or HTTP/2 — no WebSocket-only requirement, no extra infrastructure to design.' },
+        { title: 'One decorator to enable it', text: 'Sync is not a separate integration project. One decorator enables collaboration on an entity — zero config, ready from minute one.' },
       ],
-      techNote: 'Real-time stack: SSE + Redis® + NATS™ · Works on HTTP/1.1 or HTTP/2',
-      autoEnabled: 'One decorator to sync them all — zero config, ready from minute one',
     },
     enterprise: {
       badge: 'Enterprise-Ready',
@@ -147,6 +150,8 @@ export const translations = {
         { title: 'Multi-instance ready', text: 'Redis® is the shared cache. Pod #1 invalidates a key, pod #2 sees the miss and re-hydrates from PostgreSQL®. No NATS™ broadcaster needed. Scale the BE horizontally behind any LB — Docker®, K8s, Swarm, Azure® Container Apps, Cloud Run.' },
         { title: 'Zero vendor lock-in on cache too', text: 'Redis® is the only cache implementation shipped today, but the CachePort interface is open. Implement your own cache port for Memcached™, DragonflyDB™, or any KV store — no SDK changes needed.' },
       ],
+      byoLabel: 'Bring your own cache',
+      byoText: 'The cache layer speaks the Redis protocol — swap in Valkey, Azure Cache for Redis, ElastiCache, or your own on-premise cluster at any time.',
     },
     ai: {
       badge: 'AI Chat — Private by design',
@@ -182,7 +187,7 @@ export const translations = {
       ],
     },
     bricks: {
-      title: 'Everything you need. Nothing you don\'t.',
+      title: 'The foundations are already built.',
       text: 'We made the hard decisions once, so your teams don\'t make them every sprint. Every brick is tested, integrated, and documented.',
       cards: [
         { label: '/ AUTH', title: 'Identity & RBAC', text: 'OIDC, role management, granular schema-level permissions.' },
@@ -671,7 +676,8 @@ export const translations = {
     stats: { license: 'Licenza MIT', deploy: '6+ destinazioni', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, davvero.',
-      text: 'La tua infrastruttura, le tue regole. Nessun vendor lock-in: Primebrick gira identico dal tuo laptop al datacenter aziendale, dal cluster K8s al cloud pubblico più vicino ai tuoi utenti. Ogni pezzo di infrastruttura è sostituibile — il tuo PostgreSQL, la tua cache, il tuo object storage, il tuo identity provider, il tuo key manager. La piattaforma si adatta a ciò che possiedi già. Il layer di cache parla il protocollo Redis — sostituisci con Valkey, Azure Cache for Redis, ElastiCache o il tuo cluster on-premise in qualsiasi momento. Gira su qualsiasi PostgreSQL — la tua istanza managed su Azure, RDS o Cloud SQL, oppure quella bundled con la piattaforma.',
+      badge: 'Deploy ovunque',
+      text: 'La tua infrastruttura, le tue regole. Nessun vendor lock-in: Primebrick gira identico dal tuo laptop al datacenter aziendale, dal cluster K8s al cloud pubblico più vicino ai tuoi utenti. Ogni pezzo di infrastruttura è sostituibile — il tuo PostgreSQL, la tua cache, il tuo object storage, il tuo identity provider, il tuo key manager. La piattaforma si adatta a ciò che possiedi già.',
       labels: [
         { title: 'Self-hosted', text: 'Esegui sulla tua infrastruttura' },
         { title: 'Cloud-hosted', text: 'Deploy su qualsiasi cloud pubblico' },
@@ -692,7 +698,7 @@ export const translations = {
     postgres: {
       badge: 'DB + Vector Server',
       title: 'PostgreSQL®: il tuo database E il tuo vector server.',
-      text: 'Primebrick usa PostgreSQL® non solo come database, ma come vector server per l\'AI generativa. Nessun database vettoriale separato da gestire. Presto supporto per altri database.',
+      text: 'Primebrick usa PostgreSQL® non solo come database, ma come vector server per l\'AI generativa. Nessun database vettoriale separato da gestire.',
       codeTitle: 'Ricerca di similarità vettoriale',
       codeLines: [
         { prompt: '-- Trova clienti simili usando embeddings vettoriali', color: 'comment' },
@@ -704,6 +710,8 @@ export const translations = {
         { prompt: 'LIMIT 5;', color: 'normal' },
       ],
       moreDbs: 'Presto supporto per altri database',
+      byoLabel: 'Porta il tuo PostgreSQL',
+      byoText: 'Gira su qualsiasi PostgreSQL — la tua istanza managed su Azure, RDS o Cloud SQL, oppure quella bundled con la piattaforma.',
     },
     collaboration: {
       badge: 'Collaborazione Real-Time',
@@ -714,9 +722,9 @@ export const translations = {
         { title: 'Merge a livello di campo', text: 'Quando un collega salva, le sue modifiche si uniscono al tuo form campo per campo. I campi non toccati si aggiornano silenziosamente con un badge verde temporaneo. Nessun reload della pagina.' },
         { title: 'Risoluzione conflitti', text: 'Entrambi state modificando lo stesso campo? Il pannello di conflitto mostra il tuo valore, il suo e l\u2019originale — affiancati. Scegli quale vince, campo per campo.' },
         { title: 'Locking ottimistico', text: 'Concorrenza ottimistica state-of-the-art integrata. Niente più sovrascritture silenziose, niente più dati persi — solo salvataggi sicuri e senza conflitti.' },
+        { title: 'Trasporto real-time incluso', text: 'SSE + Redis® + NATS™ alimentano il tessuto collaborativo. Funziona su HTTP/1.1 o HTTP/2 — nessun requisito WebSocket-only, nessuna infrastruttura extra da progettare.' },
+        { title: 'Un decorator per attivarla', text: 'La sincronizzazione non è un progetto di integrazione separato. Un decorator abilita la collaborazione su un\'entità — zero config, pronta dal primo minuto.' },
       ],
-      techNote: 'Stack real-time: SSE + Redis® + NATS™ · Funziona su HTTP/1.1 o HTTP/2',
-      autoEnabled: 'Un decorator per sincronizzarli tutti — zero config, pronto dal primo minuto',
     },
     enterprise: {
       badge: 'Pronto per l\'Enterprise',
@@ -728,6 +736,8 @@ export const translations = {
         { title: 'Pronto per multi-istanza', text: 'Redis® è la cache condivisa. Il pod #1 invalida una chiave, il pod #2 vede il miss e re-idrata da PostgreSQL®. Nessun broadcaster NATS™ necessario. Scala il BE orizzontalmente dietro qualsiasi LB — Docker®, K8s, Swarm, Azure® Container Apps, Cloud Run.' },
         { title: 'Zero vendor lock-in anche sulla cache', text: 'Redis® è l\'unica implementazione di cache fornita oggi, ma l\'interfaccia CachePort è aperta. Implementa la tua cache port per Memcached™, DragonflyDB™ o qualsiasi KV store — nessuna modifica all\'SDK necessaria.' },
       ],
+      byoLabel: 'Porta la tua cache',
+      byoText: 'Il layer di cache parla il protocollo Redis — sostituisci con Valkey, Azure Cache for Redis, ElastiCache o il tuo cluster on-premise in qualsiasi momento.',
     },
     ai: {
       badge: 'AI Chat — Privato per design',
@@ -763,7 +773,7 @@ export const translations = {
       ],
     },
     bricks: {
-      title: 'Tutto ciò che serve. Niente di più.',
+      title: 'Le fondamenta sono già costruite.',
       text: 'Abbiamo preso le decisioni difficili una volta, così i tuoi team non le prendono ogni sprint. Ogni brick è testato, integrato e documentato.',
       cards: [
         { label: '/ AUTH', title: 'Identità & RBAC', text: 'OIDC, gestione ruoli, permessi granulari a livello di schema.' },
@@ -1252,7 +1262,8 @@ export const translations = {
     stats: { license: 'MIT-Lizenz', deploy: '6+ Deploy-Ziele', lockin: 'Zero Vendor Lock-in' },
     multicloud: {
       title: 'Multi-cloud, wirklich.',
-      text: 'Ihre Infrastruktur, Ihre Regeln. Kein Vendor Lock-in: Primebrick läuft identisch vom Laptop bis zum Enterprise-Rechenzentrum, vom K8s-Cluster zur öffentlichen Cloud. Jedes Infrastrukturteil ist austauschbar — Ihr PostgreSQL, Ihr Cache, Ihr Object Storage, Ihr Identity-Provider, Ihr Key Manager. Die Plattform passt sich dem an, was Sie bereits besitzen. Der Cache-Layer spricht das Redis-Protokoll — jederzeit austauschbar gegen Valkey, Azure Cache for Redis, ElastiCache oder Ihren eigenen On-Premise-Cluster. Läuft auf jedem PostgreSQL — Ihrer verwalteten Instanz auf Azure, RDS oder Cloud SQL oder der mit der Plattform gebundelten.',
+      badge: 'Überall deploybar',
+      text: 'Ihre Infrastruktur, Ihre Regeln. Kein Vendor Lock-in: Primebrick läuft identisch vom Laptop bis zum Enterprise-Rechenzentrum, vom K8s-Cluster zur öffentlichen Cloud. Jedes Infrastrukturteil ist austauschbar — Ihr PostgreSQL, Ihr Cache, Ihr Object Storage, Ihr Identity-Provider, Ihr Key Manager. Die Plattform passt sich dem an, was Sie bereits besitzen.',
       labels: [
         { title: 'Self-hosted', text: 'Auf eigener Infrastruktur ausführen' },
         { title: 'Cloud-hosted', text: 'In jeder öffentlichen Cloud deployen' },
@@ -1273,7 +1284,7 @@ export const translations = {
     postgres: {
       badge: 'DB + Vector Server',
       title: 'PostgreSQL®: Ihre Datenbank UND Ihr Vektorserver.',
-      text: 'Primebrick nutzt PostgreSQL® nicht nur als Datenbank, sondern als Vektorserver für generative KI. Keine separate Vektordatenbank zu verwalten. Weitere Datenbank-Unterstützung folgt bald.',
+      text: 'Primebrick nutzt PostgreSQL® nicht nur als Datenbank, sondern als Vektorserver für generative KI. Keine separate Vektordatenbank zu verwalten.',
       codeTitle: 'Vektor-Ähnlichkeitssuche',
       codeLines: [
         { prompt: '-- Ähnliche Kunden über Vektor-Embeddings finden', color: 'comment' },
@@ -1285,6 +1296,8 @@ export const translations = {
         { prompt: 'LIMIT 5;', color: 'normal' },
       ],
       moreDbs: 'Weitere Datenbank-Unterstützung folgt bald',
+      byoLabel: 'Bringen Sie Ihr eigenes PostgreSQL mit',
+      byoText: 'Läuft auf jedem PostgreSQL — Ihrer verwalteten Instanz auf Azure, RDS oder Cloud SQL oder der mit der Plattform gebundelten.',
     },
     collaboration: {
       badge: 'Echtzeit-Kollaboration',
@@ -1295,9 +1308,9 @@ export const translations = {
         { title: 'Zusammenführung auf Feldebene', text: 'Wenn ein Kollege speichert, werden seine Änderungen Feld für Feld in Ihr Formular eingemischt. Unberührte Felder aktualisieren sich still mit einem temporären grünen Badge. Kein Neuladen der Seite.' },
         { title: 'Konfliktlösung', text: 'Beide bearbeiten dasselbe Feld? Das Konflikt-Panel zeigt Ihren Wert, seinen Wert und das Original — Seite an Seite. Wählen Sie, welcher gewinnt, Feld für Feld.' },
         { title: 'Optimistisches Locking', text: 'State-of-the-art optimistische Nebenläufigkeit eingebaut. Keine stillen Überschreibungen mehr, keine verlorenen Daten mehr — nur sichere, konfliktfreie Speicherungen.' },
+        { title: 'Echtzeit-Transport inklusive', text: 'SSE + Redis® + NATS™ bilden das Kollaborations-Fabric. Es funktioniert über HTTP/1.1 oder HTTP/2 — keine WebSocket-only-Voraussetzung, keine zusätzliche Infrastruktur zu entwerfen.' },
+        { title: 'Ein Decorator zur Aktivierung', text: 'Synchronisierung ist kein separates Integrationsprojekt. Ein Decorator aktiviert Zusammenarbeit für eine Entität — ohne Konfiguration, ab Minute eins bereit.' },
       ],
-      techNote: 'Echtzeit-Stack: SSE + Redis® + NATS™ · Funktioniert auf HTTP/1.1 oder HTTP/2',
-      autoEnabled: 'Ein Decorator, um sie alle zu synchronisieren — zero Config, ab Minute eins bereit',
     },
     enterprise: {
       badge: 'Enterprise-Tauglich',
@@ -1309,6 +1322,8 @@ export const translations = {
         { title: 'Multi-Instanz-fähig', text: 'Redis® ist der gemeinsame Cache. Pod #1 invalidiert einen Key, Pod #2 sieht den Miss und rehydriert von PostgreSQL®. Kein NATS™-Broadcaster nötig. Skalieren Sie das BE horizontal hinter jedem LB — Docker®, K8s, Swarm, Azure® Container Apps, Cloud Run.' },
         { title: 'Zero Vendor Lock-in auch beim Cache', text: 'Redis® ist heute die einzige mitgelieferte Cache-Implementierung, aber das CachePort-Interface ist offen. Implementieren Sie Ihren eigenen Cache-Port für Memcached™, DragonflyDB™ oder jeden KV-Store — keine SDK-Änderungen nötig.' },
       ],
+      byoLabel: 'Bringen Sie Ihren eigenen Cache mit',
+      byoText: 'Der Cache-Layer spricht das Redis-Protokoll — jederzeit austauschbar gegen Valkey, Azure Cache for Redis, ElastiCache oder Ihren eigenen On-Premise-Cluster.',
     },
     ai: {
       badge: 'AI Chat — Private by design',
@@ -1344,7 +1359,7 @@ export const translations = {
       ],
     },
     bricks: {
-      title: 'Alles was Sie brauchen. Nichts, was Sie nicht brauchen.',
+      title: 'Das Fundament ist bereits gelegt.',
       text: 'Wir haben die schweren Entscheidungen einmal getroffen, damit Ihre Teams sie nicht jeden Sprint treffen. Jeder Baustein ist getestet, integriert und dokumentiert.',
       cards: [
         { label: '/ AUTH', title: 'Identität & RBAC', text: 'OIDC, Rollenverwaltung, granulare Berechtigungen auf Schema-Ebene.' },
@@ -1833,7 +1848,8 @@ export const translations = {
     stats: { license: 'Licencia MIT', deploy: '6+ destinos', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, de verdad.',
-      text: 'Tu infraestructura, tus reglas. Sin vendor lock-in: Primebrick funciona igual desde tu laptop hasta el datacenter empresarial, del cluster K8s a la nube pública más cercana. Cada pieza de infraestructura es reemplazable — tu PostgreSQL, tu caché, tu object storage, tu proveedor de identidad, tu gestor de claves. La plataforma se adapta a lo que ya posees. La capa de caché habla el protocolo Redis — sustitúyela por Valkey, Azure Cache for Redis, ElastiCache o tu propio cluster on-premise en cualquier momento. Funciona sobre cualquier PostgreSQL — tu instancia gestionada en Azure, RDS o Cloud SQL, o la incluida con la plataforma.',
+      badge: 'Deploy en cualquier lugar',
+      text: 'Tu infraestructura, tus reglas. Sin vendor lock-in: Primebrick funciona igual desde tu laptop hasta el datacenter empresarial, del cluster K8s a la nube pública más cercana. Cada pieza de infraestructura es reemplazable — tu PostgreSQL, tu caché, tu object storage, tu proveedor de identidad, tu gestor de claves. La plataforma se adapta a lo que ya posees.',
       labels: [
         { title: 'Self-hosted', text: 'Ejecuta en tu propia infraestructura' },
         { title: 'Cloud-hosted', text: 'Despliega en cualquier nube pública' },
@@ -1854,7 +1870,7 @@ export const translations = {
     postgres: {
       badge: 'DB + Vector Server',
       title: 'PostgreSQL®: tu base de datos Y tu servidor vectorial.',
-      text: 'Primebrick usa PostgreSQL® no solo como base de datos, sino como servidor vectorial para IA generativa. Sin base de datos vectorial separada que gestionar. Pronto más soporte de bases de datos.',
+      text: 'Primebrick usa PostgreSQL® no solo como base de datos, sino como servidor vectorial para IA generativa. Sin base de datos vectorial separada que gestionar.',
       codeTitle: 'Búsqueda de similitud vectorial',
       codeLines: [
         { prompt: '-- Encuentra clientes similares usando embeddings vectoriales', color: 'comment' },
@@ -1866,6 +1882,8 @@ export const translations = {
         { prompt: 'LIMIT 5;', color: 'normal' },
       ],
       moreDbs: 'Pronto más soporte de bases de datos',
+      byoLabel: 'Trae tu propio PostgreSQL',
+      byoText: 'Funciona sobre cualquier PostgreSQL — tu instancia gestionada en Azure, RDS o Cloud SQL, o la incluida con la plataforma.',
     },
     collaboration: {
       badge: 'Colaboración en Tiempo Real',
@@ -1876,9 +1894,9 @@ export const translations = {
         { title: 'Combinación a nivel de campo', text: 'Cuando un colega guarda, sus cambios se combinan en su formulario campo por campo. Los campos no tocados se actualizan silenciosamente con un badge verde temporal. Sin recarga de página.' },
         { title: 'Resolución de conflictos', text: '¿Ambos editando el mismo campo? El panel de conflictos muestra su valor, el suyo y el original — lado a lado. Elija cuál gana, campo por campo.' },
         { title: 'Bloqueo optimista', text: 'Concurrencia optimista state-of-the-art integrada. No más sobrescrituras silenciosas, no más datos perdidos — solo guardados seguros y sin conflictos.' },
+        { title: 'Transporte en tiempo real incluido', text: 'SSE + Redis® + NATS™ alimentan la capa colaborativa. Funciona sobre HTTP/1.1 o HTTP/2 — sin requisito WebSocket-only, sin infraestructura extra que diseñar.' },
+        { title: 'Un decorator para activarla', text: 'La sincronización no es un proyecto de integración separado. Un decorator activa la colaboración en una entidad — zero config, lista desde el minuto uno.' },
       ],
-      techNote: 'Stack en tiempo real: SSE + Redis® + NATS™ · Funciona en HTTP/1.1 o HTTP/2',
-      autoEnabled: 'Un decorator para sincronizarlos todos — zero config, listo desde el minuto uno',
     },
     enterprise: {
       badge: 'Listo para Enterprise',
@@ -1890,6 +1908,8 @@ export const translations = {
         { title: 'Listo para multi-instancia', text: 'Redis® es la caché compartida. El pod #1 invalida una clave, el pod #2 ve el miss y re-hidrata desde PostgreSQL®. No se necesita broadcaster NATS™. Escala el BE horizontalmente detrás de cualquier LB — Docker®, K8s, Swarm, Azure® Container Apps, Cloud Run.' },
         { title: 'Cero vendor lock-in también en caché', text: 'Redis® es la única implementación de caché entregada hoy, pero la interfaz CachePort es abierta. Implementa tu propio cache port para Memcached™, DragonflyDB™ o cualquier KV store — sin cambios en el SDK.' },
       ],
+      byoLabel: 'Trae tu propia caché',
+      byoText: 'La capa de caché habla el protocolo Redis — sustitúyela por Valkey, Azure Cache for Redis, ElastiCache o tu propio cluster on-premise en cualquier momento.',
     },
     ai: {
       badge: 'AI Chat — Privado por diseño',
@@ -1925,7 +1945,7 @@ export const translations = {
       ],
     },
     bricks: {
-      title: 'Todo lo que necesitas. Nada que no.',
+      title: 'Los cimientos ya están construidos.',
       text: 'Tomamos las decisiones difíciles una vez, para que tus equipos no las tomen cada sprint. Cada brick está testado, integrado y documentado.',
       cards: [
         { label: '/ AUTH', title: 'Identidad & RBAC', text: 'OIDC, gestión de roles, permisos granulares a nivel de schema.' },
@@ -2414,7 +2434,8 @@ export const translations = {
     stats: { license: 'Licença MIT', deploy: '6+ destinos', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, a sério.',
-      text: 'A sua infrastrutura, as suas regras. Sem vendor lock-in: Primebrick corre igual do laptop ao datacenter empresarial, do cluster K8s à nuvem pública mais próxima dos utilizadores. Cada peça de infraestrutura é substituível — seu PostgreSQL, seu cache, seu object storage, seu provedor de identidade, seu gerenciador de chaves. A plataforma se adapta ao que você já possui. A camada de cache fala o protocolo Redis — troque por Valkey, Azure Cache for Redis, ElastiCache ou seu próprio cluster on-premise a qualquer momento. Roda em qualquer PostgreSQL — sua instância gerenciada no Azure, RDS ou Cloud SQL, ou a incluída na plataforma.',
+      badge: 'Deploy em qualquer lugar',
+      text: 'A sua infrastrutura, as suas regras. Sem vendor lock-in: Primebrick corre igual do laptop ao datacenter empresarial, do cluster K8s à nuvem pública mais próxima dos utilizadores. Cada peça de infraestrutura é substituível — seu PostgreSQL, seu cache, seu object storage, seu provedor de identidade, seu gerenciador de chaves. A plataforma se adapta ao que você já possui.',
       labels: [
         { title: 'Self-hosted', text: 'Executa na sua própria infraestrutura' },
         { title: 'Cloud-hosted', text: 'Deploy em qualquer nuvem pública' },
@@ -2435,7 +2456,7 @@ export const translations = {
     postgres: {
       badge: 'DB + Vector Server',
       title: 'PostgreSQL®: a sua base de dados E o seu servidor vectorial.',
-      text: 'Primebrick usa PostgreSQL® não apenas como base de dados, mas como servidor vectorial para IA generativa. Sem base de dados vectorial separada para gerir. Em breve mais suporte de bases de dados.',
+      text: 'Primebrick usa PostgreSQL® não apenas como base de dados, mas como servidor vectorial para IA generativa. Sem base de dados vectorial separada para gerir.',
       codeTitle: 'Pesquisa de similaridade vectorial',
       codeLines: [
         { prompt: '-- Encontrar clientes similares usando embeddings vectoriais', color: 'comment' },
@@ -2447,6 +2468,8 @@ export const translations = {
         { prompt: 'LIMIT 5;', color: 'normal' },
       ],
       moreDbs: 'Em breve mais suporte de bases de dados',
+      byoLabel: 'Traga seu próprio PostgreSQL',
+      byoText: 'Roda em qualquer PostgreSQL — sua instância gerenciada no Azure, RDS ou Cloud SQL, ou a incluída na plataforma.',
     },
     collaboration: {
       badge: 'Colaboração em Tempo Real',
@@ -2457,9 +2480,9 @@ export const translations = {
         { title: 'Combinação a nível de campo', text: 'Quando um colega guarda, as suas alterações combinam-se no seu formulário campo por campo. Os campos não tocados atualizam-se silenciosamente com um badge verde temporário. Sem recarga de página.' },
         { title: 'Resolução de conflitos', text: 'Ambos a editar o mesmo campo? O painel de conflitos mostra o seu valor, o dele e o original — lado a lado. Escolha qual ganha, campo por campo.' },
         { title: 'Bloqueio otimista', text: 'Concorrência otimista state-of-the-art integrada. Chega de sobrescritas silenciosas, chega de dados perdidos — apenas guardas seguros e sem conflitos.' },
+        { title: 'Transporte em tempo real incluído', text: 'SSE + Redis® + NATS™ alimentam a camada colaborativa. Funciona sobre HTTP/1.1 ou HTTP/2 — sem requisito WebSocket-only, sem infraestrutura extra para desenhar.' },
+        { title: 'Um decorator para ativá-la', text: 'A sincronização não é um projeto de integração separado. Um decorator ativa a colaboração em uma entidade — zero config, pronta desde o primeiro minuto.' },
       ],
-      techNote: 'Stack em tempo real: SSE + Redis® + NATS™ · Funciona em HTTP/1.1 ou HTTP/2',
-      autoEnabled: 'Um decorator para sincronizar todos — zero config, pronto desde o primeiro minuto',
     },
     enterprise: {
       badge: 'Pronto para Enterprise',
@@ -2471,6 +2494,8 @@ export const translations = {
         { title: 'Pronto para multi-instância', text: 'Redis® é o cache compartilhado. O pod #1 invalida uma chave, o pod #2 vê o miss e re-hidrata do PostgreSQL®. Sem broadcaster NATS™ necessário. Escale o BE horizontalmente atrás de qualquer LB — Docker®, K8s, Swarm, Azure® Container Apps, Cloud Run.' },
         { title: 'Zero vendor lock-in também no cache', text: 'Redis® é a única implementação de cache entregue hoje, mas a interface CachePort é aberta. Implemente seu próprio cache port para Memcached™, DragonflyDB™ ou qualquer KV store — sem mudanças no SDK.' },
       ],
+      byoLabel: 'Traga seu próprio cache',
+      byoText: 'A camada de cache fala o protocolo Redis — troque por Valkey, Azure Cache for Redis, ElastiCache ou seu próprio cluster on-premise a qualquer momento.',
     },
     ai: {
       badge: 'AI Chat — Privado por design',
@@ -2506,7 +2531,7 @@ export const translations = {
       ],
     },
     bricks: {
-      title: 'Tudo o que precisa. Nada que não.',
+      title: 'As fundações já estão construídas.',
       text: 'Tomámos as decisões difíceis uma vez, para que as suas equipas não as tomem a cada sprint. Cada brick é testado, integrado e documentado.',
       cards: [
         { label: '/ AUTH', title: 'Identidade & RBAC', text: 'OIDC, gestão de roles, permissões granulares ao nível de schema.' },
@@ -2995,7 +3020,8 @@ export const translations = {
     stats: { license: 'Licence MIT', deploy: '6+ cibles', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, vraiment.',
-      text: 'Votre infrastructure, vos règles. Pas de vendor lock-in : Primebrick fonctionne identiquement de votre laptop au datacenter d\'entreprise, du cluster K8s au cloud public le plus proche. Chaque pièce d\'infrastructure est remplaçable — votre PostgreSQL, votre cache, votre object storage, votre fournisseur d\'identité, votre gestionnaire de clés. La plateforme s\'adapte à ce que vous possédez déjà. La couche de cache parle le protocole Redis — remplacez-la par Valkey, Azure Cache for Redis, ElastiCache ou votre propre cluster on-premise à tout moment. Fonctionne sur tout PostgreSQL — votre instance managée sur Azure, RDS ou Cloud SQL, ou celle fournie avec la plateforme.',
+      badge: 'Déploiement partout',
+      text: 'Votre infrastructure, vos règles. Pas de vendor lock-in : Primebrick fonctionne identiquement de votre laptop au datacenter d\'entreprise, du cluster K8s au cloud public le plus proche. Chaque pièce d\'infrastructure est remplaçable — votre PostgreSQL, votre cache, votre object storage, votre fournisseur d\'identité, votre gestionnaire de clés. La plateforme s\'adapte à ce que vous possédez déjà.',
       labels: [
         { title: 'Self-hosted', text: 'Exécutez sur votre propre infrastructure' },
         { title: 'Cloud-hosted', text: 'Déployez sur n\'importe quel cloud public' },
@@ -3016,7 +3042,7 @@ export const translations = {
     postgres: {
       badge: 'DB + Vector Server',
       title: 'PostgreSQL® : votre base de données ET votre serveur vectoriel.',
-      text: 'Primebrick utilise PostgreSQL® non seulement comme base de données, mais comme serveur vectoriel pour l\'IA générative. Pas de base de données vectorielle séparée à gérer. Bientôt plus de support de bases de données.',
+      text: 'Primebrick utilise PostgreSQL® non seulement comme base de données, mais comme serveur vectoriel pour l\'IA générative. Pas de base de données vectorielle séparée à gérer.',
       codeTitle: 'Recherche de similarité vectorielle',
       codeLines: [
         { prompt: '-- Trouver des clients similaires via des embeddings vectoriels', color: 'comment' },
@@ -3028,6 +3054,8 @@ export const translations = {
         { prompt: 'LIMIT 5;', color: 'normal' },
       ],
       moreDbs: 'Bientôt plus de support de bases de données',
+      byoLabel: 'Apportez votre propre PostgreSQL',
+      byoText: 'Fonctionne sur tout PostgreSQL — votre instance managée sur Azure, RDS ou Cloud SQL, ou celle fournie avec la plateforme.',
     },
     collaboration: {
       badge: 'Collaboration en Temps Réel',
@@ -3038,9 +3066,9 @@ export const translations = {
         { title: 'Fusion au niveau du champ', text: 'Quand un collègue sauvegarde, ses changements se fusionnent dans votre formulaire champ par champ. Les champs non touchés se mettent à jour silencieusement avec un badge vert temporaire. Sans rechargement de page.' },
         { title: 'Résolution de conflits', text: 'Vous éditez tous les deux le même champ ? Le panneau de conflits affiche votre valeur, la sienne et l\'original — côte à côte. Choisissez laquelle gagne, champ par champ.' },
         { title: 'Verrouillage optimiste', text: 'Concurrence optimiste state-of-the-art intégrée. Plus d\'écrasements silencieux, plus de données perdues — juste des sauvegardes sûres et sans conflit.' },
+        { title: 'Transport temps réel inclus', text: 'SSE + Redis® + NATS™ alimentent la couche collaborative. Fonctionne sur HTTP/1.1 ou HTTP/2 — sans exigence WebSocket-only, sans infrastructure supplémentaire à concevoir.' },
+        { title: 'Un decorator pour l\'activer', text: 'La synchronisation n\'est pas un projet d\'intégration séparé. Un decorator active la collaboration sur une entité — zero config, prête dès la première minute.' },
       ],
-      techNote: 'Stack temps réel : SSE + Redis® + NATS™ · Fonctionne sur HTTP/1.1 ou HTTP/2',
-      autoEnabled: 'Un decorator pour les synchroniser tous — zero config, prêt dès la première minute',
     },
     enterprise: {
       badge: 'Prêt pour l\'Enterprise',
@@ -3052,6 +3080,8 @@ export const translations = {
         { title: 'Prêt pour multi-instance', text: 'Redis® est le cache partagé. Le pod #1 invalide une clé, le pod #2 voit le miss et ré-hydrate depuis PostgreSQL®. Aucun broadcaster NATS™ nécessaire. Faites évoluer le BE horizontalement derrière n\'importe quel LB — Docker®, K8s, Swarm, Azure® Container Apps, Cloud Run.' },
         { title: 'Zéro vendor lock-in aussi sur le cache', text: 'Redis® est la seule implémentation de cache livrée aujourd\'hui, mais l\'interface CachePort est ouverte. Implémentez votre propre cache port pour Memcached™, DragonflyDB™ ou n\'importe quel KV store — aucune modification du SDK nécessaire.' },
       ],
+      byoLabel: 'Apportez votre propre cache',
+      byoText: 'La couche de cache parle le protocole Redis — remplacez-la par Valkey, Azure Cache for Redis, ElastiCache ou votre propre cluster on-premise à tout moment.',
     },
     ai: {
       badge: 'AI Chat — Privé par design',
@@ -3087,7 +3117,7 @@ export const translations = {
       ],
     },
     bricks: {
-      title: 'Tout ce dont vous avez besoin. Rien de superflu.',
+      title: 'Les fondations sont déjà construites.',
       text: 'Nous avons pris les décisions difficiles une fois, pour que vos équipes ne les prennent pas à chaque sprint. Chaque brique est testée, intégrée et documentée.',
       cards: [
         { label: '/ AUTH', title: 'Identité & RBAC', text: 'OIDC, gestion des rôles, permissions granulaires au niveau schema.' },

@@ -125,12 +125,11 @@ describe('production home — ×6 coverage: de/es/pt/fr translated, never englis
   });
 
 describe('production home — winner drops stay dropped', () => {
-  test('terminal, two-ways, enterprise, design-free, postgres depth are gone', async () => {
+  test('terminal, two-ways and design-free depth stay gone; enterprise/postgres are restored product sections', async () => {
     const { fragments } = await fragmentsOf('/en/');
     const joined = fragments.join(' ');
     expect(joined).not.toContain('primebrick generate');
     expect(joined).not.toContain('Two ways to build. Both are first-class.');
-    expect(joined).not.toContain('Optimized for enterprise and high traffic.');
     expect(joined).not.toContain('Design-Free');
   });
 });
