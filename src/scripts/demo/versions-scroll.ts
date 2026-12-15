@@ -80,13 +80,13 @@ export function initVersionsScroll(): void {
     let ticking = false;
 
     function positionAnnotation(sub: any, exEl: HTMLElement, annEl: HTMLElement) {
-      _positionAnnotation(canvas, exEl, annEl, sub.side as AnnotationSide);
+      _positionAnnotation(canvas!, exEl, annEl, sub.side as AnnotationSide);
     }
 
     function updateConnector(sub: any, exEl: HTMLElement, annEl: HTMLElement) {
       const lineEl = document.getElementById(sub.lineId) as SVGLineElement | null;
       const dotEl = document.getElementById(sub.dotId) as SVGCircleElement | null;
-      _updateConnector(canvas, exEl, annEl, lineEl, dotEl, sub.side as AnnotationSide);
+      _updateConnector(canvas!, exEl, annEl, lineEl, dotEl, sub.side as AnnotationSide);
     }
 
     // ===== Compute extraction target position =====
@@ -114,9 +114,9 @@ export function initVersionsScroll(): void {
 
     // ===== Main update loop =====
     function update() {
-      const rect = track.getBoundingClientRect();
+      const rect = track!.getBoundingClientRect();
       const vh = window.innerHeight;
-      const totalScroll = track.offsetHeight - vh;
+      const totalScroll = track!.offsetHeight - vh;
       const scrolled = Math.max(0, -rect.top);
       const progress = clamp01(scrolled / totalScroll);
 
@@ -130,7 +130,7 @@ export function initVersionsScroll(): void {
       if (railFill) railFill.style.height = (progress * 100) + '%';
       fadeScrollHint(progress);
 
-      const canvasRect = canvas.getBoundingClientRect();
+      const canvasRect = canvas!.getBoundingClientRect();
 
       // ===== Section claims opacity =====
       SECTIONS.forEach(s => {
@@ -193,8 +193,8 @@ export function initVersionsScroll(): void {
       const mockAOpacity = (1 - pCrossAB) * (1 - pCrossBA) + pCrossBA;
       // Mock B opacity: 0 until crossAB, then 1, then 0 after crossBA
       const mockBOpacity = pCrossAB * (1 - pCrossBA);
-      mockA.style.opacity = String(mockAOpacity);
-      mockB.style.opacity = String(mockBOpacity);
+      mockA!.style.opacity = String(mockAOpacity);
+      mockB!.style.opacity = String(mockBOpacity);
 
       // ===== Screen mock transform (shared scale) =====
       // Phase 0: full size centered
@@ -209,12 +209,12 @@ export function initVersionsScroll(): void {
       const scale = lerp(1.0, 0.82, pShrink) * lerp(1.0, 1.0 / 0.82, pZoomBack);
       const ty = lerp(0, 8, pShrink) * (1 - pZoomBack);
       const transform = `translate(-50%, -50%) scale(${scale}) translate(0%, ${ty}%)`;
-      mockA.style.transform = transform;
-      mockB.style.transform = transform;
+      mockA!.style.transform = transform;
+      mockB!.style.transform = transform;
 
       // Determine which mock is active for content-area queries
       const activeMock = mockBOpacity > 0.5 ? mockB : mockA;
-      const contentArea = activeMock.querySelector('.pb-content') as HTMLElement | null;
+      const contentArea = activeMock!.querySelector('.pb-content') as HTMLElement | null;
 
       // ===== Sub-extractions =====
       SUBS.forEach(sub => {
@@ -232,7 +232,7 @@ export function initVersionsScroll(): void {
 
         // ===== Special case: rowactions-dropdown (dropdown appears next to row action button) =====
         if (sub.special === 'rowactions-dropdown') {
-          exEl.style.opacity = '0';
+          exEl!.style.opacity = '0';
           const dropdown = document.getElementById('row-actions-dropdown');
           const actBtn = document.getElementById('src-act-btn-3-a');
 
@@ -308,7 +308,7 @@ export function initVersionsScroll(): void {
 
         // ===== Special case: form-footer-badge (annotation above the v2 badge, connector to badge top) =====
         if (sub.special === 'form-footer-badge') {
-          exEl.style.opacity = '0';
+          exEl!.style.opacity = '0';
           const badge = document.getElementById('form-version-badge');
 
           if (progress < ph.start - 0.001 || progress > ph.end + 0.001) {
@@ -353,9 +353,9 @@ export function initVersionsScroll(): void {
         // ===== Special case: sheet-right (panel slides from mock's right edge, annotation on left) =====
         if (sub.special === 'sheet-right') {
           const activeMockEl = mockBOpacity > 0.5 ? mockB : mockA;
-          const mockRect = activeMockEl.getBoundingClientRect();
+          const mockRect = activeMockEl!.getBoundingClientRect();
           const mockCenterY = mockRect.top + mockRect.height / 2 - canvasRect.top;
-          const sheetW = parseFloat(exEl.style.width) || 420;
+          const sheetW = parseFloat(exEl!.style.width) || 420;
 
           // Extraction progress
           const exIn = smoothstep(ph.start + phDur * 0.15, ph.start + phDur * 0.45, progress);
@@ -363,9 +363,9 @@ export function initVersionsScroll(): void {
           const amount = exIn * (1 - exOut);
 
           if (amount < 0.01) {
-            exEl.style.opacity = '0';
+            exEl!.style.opacity = '0';
             annEl.style.opacity = '0';
-            exEl.classList.remove('detached', 'glow-border');
+            exEl!.classList.remove('detached', 'glow-border');
             if (lineEl) lineEl.classList.remove('visible');
             if (dotEl) dotEl.classList.remove('visible');
             return;
@@ -380,14 +380,14 @@ export function initVersionsScroll(): void {
           // Scale: start at mock's scale, grow to 1.0 as it slides out
           const exScale = lerp(scale, 1.0, amount);
 
-          exEl.style.opacity = '1';
-          exEl.style.left = curLeft + 'px';
-          exEl.style.top = mockCenterY + 'px';
-          exEl.style.width = sheetW + 'px';
-          exEl.style.transform = `translateY(-50%) scale(${exScale})`;
-          exEl.style.transformOrigin = 'center center';
-          exEl.classList.toggle('detached', amount > 0.1);
-          exEl.classList.toggle('glow-border', amount > 0.9 && exOut < 0.1);
+          exEl!.style.opacity = '1';
+          exEl!.style.left = curLeft + 'px';
+          exEl!.style.top = mockCenterY + 'px';
+          exEl!.style.width = sheetW + 'px';
+          exEl!.style.transform = `translateY(-50%) scale(${exScale})`;
+          exEl!.style.transformOrigin = 'center center';
+          exEl!.classList.toggle('detached', amount > 0.1);
+          exEl!.classList.toggle('glow-border', amount > 0.9 && exOut < 0.1);
 
           // Annotation: fades in during hold, positioned to the LEFT of the sheet, slightly above center
           const pAnnIn = smoothstep(ph.start + phDur * 0.35, ph.start + phDur * 0.45, progress);
@@ -398,7 +398,7 @@ export function initVersionsScroll(): void {
           if (dotEl) dotEl.classList.toggle('visible', annOpacity > 0.5);
 
           if (annOpacity > 0.05) {
-            const exRect = exEl.getBoundingClientRect();
+            const exRect = exEl!.getBoundingClientRect();
             const annWidth = 220;
             const annH = annEl.offsetHeight || 90;
             const gap = 24;
@@ -488,28 +488,28 @@ export function initVersionsScroll(): void {
         const exOp = exIn * (1 - exOut);
 
         if (exOp < 0.01) {
-          exEl.style.opacity = '0';
+          exEl!.style.opacity = '0';
           annEl.style.opacity = '0';
           if (lineEl) lineEl.classList.remove('visible');
           if (dotEl) dotEl.classList.remove('visible');
           return;
         }
 
-        exEl.style.opacity = String(exOp);
+        exEl!.style.opacity = String(exOp);
         annEl.style.opacity = String(exOp);
 
         // Position the extracted overlay
         if (contentArea) {
           const contentRect = contentArea.getBoundingClientRect();
           const target = getExtractionTarget(sub, contentRect, canvasRect, activeMock as HTMLElement);
-          exEl.style.left = target.left + 'px';
-          exEl.style.top = target.top + 'px';
-          if (target.width) exEl.style.width = target.width + 'px';
+          exEl!.style.left = target.left + 'px';
+          exEl!.style.top = target.top + 'px';
+          if (target.width) exEl!.style.width = target.width + 'px';
         }
 
         // Position annotation and draw connector
-        positionAnnotation(sub, exEl, annEl);
-        updateConnector(sub, exEl, annEl);
+        positionAnnotation(sub, exEl!, annEl);
+        updateConnector(sub, exEl!, annEl);
 
         if (lineEl) lineEl.classList.toggle('visible', exOp > 0.5);
         if (dotEl) dotEl.classList.toggle('visible', exOp > 0.5);
