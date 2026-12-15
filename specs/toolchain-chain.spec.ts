@@ -5,7 +5,10 @@
 // RED until the chain wiring lands: this file IS the enforcement contract.
 
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as {
   scripts: Record<string, string>;
@@ -56,6 +59,50 @@ describe('verification gates are lifecycle-chained, never optional', () => {
 
   it('test:e2e alias exists for playwright (second net, in-session)', () => {
     expect(scripts['test:e2e']).toBe('playwright test');
+  });
+});
+
+describe('negative probe — a failed gate blocks the build before it starts', () => {
+  it('prebuild failure prevents the build script from executing', () => {
+    const fixtureDir = mkdtempSync(join(tmpdir(), 'primebrick-chain-negative-'));
+    try {
+      writeFileSync(
+        join(fixtureDir, 'package.json'),
+        JSON.stringify({
+          name: 'primebrick-chain-negative-probe',
+          private: true,
+          scripts: {
+            prebuild: 'node failing-gate.js',
+            build: 'node build-must-not-run.js',
+          },
+        }),
+      );
+      writeFileSync(
+        join(fixtureDir, 'failing-gate.js'),
+        "process.stdout.write('negative gate failed\\n');\nprocess.exit(1);\n",
+      );
+      writeFileSync(
+        join(fixtureDir, 'build-must-not-run.js'),
+        "require('node:fs').writeFileSync('build-ran.txt', 'build executed');\n",
+      );
+
+      const result = process.platform === 'win32'
+        ? spawnSync('cmd.exe', ['/d', '/s', '/c', 'pnpm run build'], {
+          cwd: fixtureDir,
+          encoding: 'utf8',
+        })
+        : spawnSync('pnpm', ['run', 'build'], {
+          cwd: fixtureDir,
+          encoding: 'utf8',
+        });
+      const output = `${result.stdout}\n${result.stderr}`;
+
+      expect(result.status, output).not.toBe(0);
+      expect(output).toContain('negative gate failed');
+      expect(existsSync(join(fixtureDir, 'build-ran.txt'))).toBe(false);
+    } finally {
+      rmSync(fixtureDir, { recursive: true, force: true });
+    }
   });
 });
 
