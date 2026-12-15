@@ -142,7 +142,7 @@ export function initEntityListTableScroll(): void {
     const cW = contentRect.width, cH = contentRect.height;
     const exEl = document.getElementById(sub.exId);
     // Measure natural size by briefly showing
-    let natW = exEl.offsetWidth || 300, natH = exEl.offsetHeight || 120;
+    let natW = exEl!.offsetWidth || 300, natH = exEl!.offsetHeight || 120;
 
     switch (sub.side) {
       case 'center':
@@ -167,9 +167,9 @@ export function initEntityListTableScroll(): void {
 
   // ===== Main update loop =====
   function update() {
-    const rect = track.getBoundingClientRect();
+    const rect = track!.getBoundingClientRect();
     const vh = window.innerHeight;
-    const totalScroll = track.offsetHeight - vh;
+    const totalScroll = track!.offsetHeight - vh;
     const scrolled = Math.max(0, -rect.top);
     const progress = clamp01(scrolled / totalScroll);
 
@@ -267,7 +267,7 @@ export function initEntityListTableScroll(): void {
     const tx = slideAmount * -22;
     // Vertical: slight down for features + UP during pagination phase, reset during zoom-back
     const ty = (lerp(0, 8, pShrinkFeatures) - pgUpAmount * 20) * (1 - pZoomBack);
-    screenMock.style.transform = `translate(-50%, -50%) scale(${scale}) translate(${tx}%, ${ty}%)`;
+    screenMock!.style.transform = `translate(-50%, -50%) scale(${scale}) translate(${tx}%, ${ty}%)`;
 
     // ===== Reassembly: reset mock toolbar to filters mode during 72-85% of preview phase =====
     const pReassembleAll = smoothstep(prevPh.start + prevDur * 0.72, prevPh.start + prevDur * 0.85, progress);
@@ -288,8 +288,8 @@ export function initEntityListTableScroll(): void {
     }
 
     // ===== Per-sub extraction + annotation =====
-    const canvasRect = canvas.getBoundingClientRect();
-    const contentRect = contentArea.getBoundingClientRect();
+    const canvasRect = canvas!.getBoundingClientRect();
+    const contentRect = contentArea!.getBoundingClientRect();
 
     SUBS.forEach(sub => {
       const exEl = document.getElementById(sub.exId);
@@ -322,7 +322,7 @@ export function initEntityListTableScroll(): void {
           ['dot-stdfilter', 'dot-stdfilter-field'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('visible'); });
           return;
         }
-        const mockRect = screenMock.getBoundingClientRect();
+        const mockRect = screenMock!.getBoundingClientRect();
         const mockCenterY = mockRect.top + mockRect.height / 2 - canvasRect.top;
         const sheetW = 255;
         const startLeft = mockRect.right - canvasRect.left - sheetW;
@@ -460,7 +460,7 @@ export function initEntityListTableScroll(): void {
           return;
         }
 
-        const mockRect = screenMock.getBoundingClientRect();
+        const mockRect = screenMock!.getBoundingClientRect();
         const mockLeft = mockRect.left - canvasRect.left;
         const mockTop = mockRect.top - canvasRect.top;
         const mockWidth = mockRect.width;
@@ -569,7 +569,7 @@ export function initEntityListTableScroll(): void {
         }
 
         // Position: same as phase 8 — in place over the column's original position
-        const mockRect = screenMock.getBoundingClientRect();
+        const mockRect = screenMock!.getBoundingClientRect();
         const onboardedTh = document.getElementById('src-onboarded-th');
         const colRect = onboardedTh ? onboardedTh.getBoundingClientRect() : mockRect;
         const tbodyEl = document.getElementById('src-tbody');
@@ -1050,7 +1050,7 @@ export function initEntityListTableScroll(): void {
 
       // ===== Special case: sheet-right (Search In panel — mirrors shell sidebar, slides from right edge of mock) =====
       if (sub.special === 'sheet-right') {
-        const mockRect = screenMock.getBoundingClientRect();
+        const mockRect = screenMock!.getBoundingClientRect();
         const mockCenterY = mockRect.top + mockRect.height / 2 - canvasRect.top;
         const sheetW = 255;
 
@@ -1302,7 +1302,7 @@ export function initEntityListTableScroll(): void {
 
       // ===== Special case: search-fixed (search input extracts with fixed width) =====
       if (sub.special === 'search-fixed') {
-        const mockRect = screenMock.getBoundingClientRect();
+        const mockRect = screenMock!.getBoundingClientRect();
         const mockLeft = mockRect.left - canvasRect.left;
         const fixedW = 280;
         const natH = exEl.offsetHeight || 48;
@@ -1659,7 +1659,7 @@ export function initEntityListTableScroll(): void {
         const pAnnIn = smoothstep(ph.start + phaseDurSel * 0.75, ph.start + phaseDurSel * 0.85, progress);
         const pAnnOut = smoothstep(ph.end - phaseDurSel * 0.05, ph.end, progress);
         const annOpacity = pAnnIn * (1 - pAnnOut);
-        const mockRect = screenMock.getBoundingClientRect();
+        const mockRect = screenMock!.getBoundingClientRect();
 
         // Select all annotation (points to header checkbox) — positioned first so row selection can go below it
         const annAll = document.getElementById('ann-select-all');
@@ -1831,7 +1831,7 @@ export function initEntityListTableScroll(): void {
           // Ascending order: Acme(1), Globex(2), Initech(3), Stark(5), Umbrella(4)
           // Row 4 (Umbrella, idx 3) → target idx 4, offset +1
           // Row 5 (Stark, idx 4) → target idx 3, offset -1
-          const rowH = document.getElementById('src-row-1').offsetHeight;
+          const rowH = document.getElementById('src-row-1')!.offsetHeight;
           const ascOffsets = { 1: 0, 2: 0, 3: 0, 4: rowH, 5: -rowH };
           for (let i = 1; i <= 5; i++) {
             const row = document.getElementById('src-row-' + i);
@@ -1851,7 +1851,7 @@ export function initEntityListTableScroll(): void {
           // Row 3 (Initech, idx 2) → target idx 2, offset 0
           // Row 4 (Umbrella, idx 3) → target idx 0, offset -3
           // Row 5 (Stark, idx 4) → target idx 1, offset -3
-          const rowH = document.getElementById('src-row-1').offsetHeight;
+          const rowH = document.getElementById('src-row-1')!.offsetHeight;
           const descOffsets = { 1: 4 * rowH, 2: 2 * rowH, 3: 0, 4: -3 * rowH, 5: -3 * rowH };
           for (let i = 1; i <= 5; i++) {
             const row = document.getElementById('src-row-' + i);
@@ -1864,7 +1864,7 @@ export function initEntityListTableScroll(): void {
         annEl.style.opacity = String(mainAnnOpacity);
         if (line) line.classList.toggle('visible', mainAnnOpacity > 0.5);
         if (dot) dot.classList.toggle('visible', mainAnnOpacity > 0.5);
-        const mockRect = screenMock.getBoundingClientRect();
+        const mockRect = screenMock!.getBoundingClientRect();
         if (mainAnnOpacity > 0.05) {
           const annWidth = 220;
           const annH = annEl.offsetHeight || 90;
@@ -2849,8 +2849,8 @@ export function initEntityListTableScroll(): void {
 
     // Update SVG size
     if (connectorsSvg) {
-      connectorsSvg.setAttribute('width', String(canvas.offsetWidth));
-      connectorsSvg.setAttribute('height', String(canvas.offsetHeight));
+      connectorsSvg.setAttribute('width', String(canvas!.offsetWidth));
+      connectorsSvg.setAttribute('height', String(canvas!.offsetHeight));
     }
 
     ticking = false;
