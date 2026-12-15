@@ -163,7 +163,7 @@ export function initExportsScroll(): void {
       if (claimFinalEl) {
         const lastPh = PHASES[PHASES.length - 1];
         const lastDur = lastPh.end - lastPh.start;
-        claimFinalEl.style.opacity = smoothstep(lastPh.start + lastDur * 0.3, lastPh.start + lastDur * 0.7, progress);
+        claimFinalEl.style.opacity = String(smoothstep(lastPh.start + lastDur * 0.3, lastPh.start + lastDur * 0.7, progress));
       }
 
       // ===== Phase tracking =====
@@ -639,8 +639,8 @@ export function initExportsScroll(): void {
           if (progress < ph.start - 0.001 || progress > phReassembly.end + 0.001) {
             const toolbarFilters0 = document.getElementById('src-toolbar-filters');
             const toolbarBulk0 = document.getElementById('src-toolbar-bulk');
-            if (toolbarFilters0) { toolbarFilters0.style.display = 'flex'; toolbarFilters0.style.opacity = 1; }
-            if (toolbarBulk0) { toolbarBulk0.style.display = 'none'; toolbarBulk0.style.opacity = 0; }
+            if (toolbarFilters0) { toolbarFilters0.style.display = 'flex'; toolbarFilters0.style.opacity = '1'; }
+            if (toolbarBulk0) { toolbarBulk0.style.display = 'none'; toolbarBulk0.style.opacity = '0'; }
             exEl.style.opacity = '0';
             annEl.style.opacity = '0';
             if (line) line.classList.remove('visible');
@@ -692,14 +692,14 @@ export function initExportsScroll(): void {
           if (toolbarFilters && toolbarBulk) {
             if (pToggle < 0.5) {
               toolbarFilters.style.display = 'flex';
-              toolbarFilters.style.opacity = clamp01(1 - pToggle * 2);
+              toolbarFilters.style.opacity = String(clamp01(1 - pToggle * 2));
               toolbarBulk.style.display = 'none';
-              toolbarBulk.style.opacity = 0;
+              toolbarBulk.style.opacity = '0';
             } else {
               toolbarFilters.style.display = 'none';
-              toolbarFilters.style.opacity = 0;
+              toolbarFilters.style.opacity = '0';
               toolbarBulk.style.display = 'flex';
-              toolbarBulk.style.opacity = clamp01((pToggle - 0.5) * 2);
+              toolbarBulk.style.opacity = String(clamp01((pToggle - 0.5) * 2));
             }
           }
 
