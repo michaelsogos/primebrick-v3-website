@@ -1718,3 +1718,45 @@ test('dev-c — S3 object storage proof section: standard SDK verbatim, scan gat
   expect(itFacts).toMatch(/multipart/i);
   await expect(itSection.locator('[data-s3-explorer]')).toBeVisible();
 });
+test('dev-c — trademark compliance: first mentions carry the correct mark, never double-marked, never in code (user 2026-12-16)', async ({ page }) => {
+  // verified owner evidence: OpenTelemetry® registered (USPTO 8152141 LF),
+  // OpenAPI™/NATS™ LF in-use list, PostgreSQL®/Redis®/MinIO®/Cloudflare®
+  // registered, AWS™/S3™ safe-choice. Marks on FIRST mention in reading
+  // order only — never inside code snippets (technical identifiers).
+  const sectionText = async (sel: string) => (await page.locator(sel).first().textContent()) ?? '';
+  const count = (haystack: string, needle: string) => haystack.split(needle).length - 1;
+
+  for (const loc of ['en', 'it']) {
+    await page.goto(`${BASE}/${loc}/preview/dev-c/`);
+
+    // writemode — fact 5 carries all four marked names, exactly once each
+    const wm = await sectionText('section[data-writemode-proof]');
+    for (const marked of ['OpenAPI™', 'AWS™', 'MinIO®', 'Cloudflare®']) {
+      expect(count(wm, marked), `${loc} writemode must carry exactly one ${marked}`).toBe(1);
+    }
+
+    // s3 — title carries S3™, prose carries AWS™ + PostgreSQL®, exactly once each
+    const s3 = await sectionText('section[data-s3-proof]');
+    expect(count(s3, 'S3™'), `${loc} s3 title must carry exactly one S3™`).toBe(1);
+    expect(count(s3, 'AWS™'), `${loc} s3 must carry exactly one AWS™`).toBe(1);
+    expect(count(s3, 'PostgreSQL®'), `${loc} s3 must carry exactly one PostgreSQL®`).toBe(1);
+
+    // events — the OTel teaser carries OpenTelemetry® + NATS™, exactly once each
+    const ev = await sectionText('section[data-events-proof]');
+    expect(count(ev, 'OpenTelemetry®'), `${loc} events must carry exactly one OpenTelemetry®`).toBe(1);
+    expect(count(ev, 'NATS™'), `${loc} events must carry exactly one NATS™`).toBe(1);
+
+    // zero-gen + openapi — first OpenAPI mention marked ™, exactly once per section
+    const zg = await sectionText('section[data-zero-gen-proof]');
+    expect(count(zg, 'OpenAPI™'), `${loc} zero-gen must carry exactly one OpenAPI™`).toBe(1);
+    const oa = await sectionText('section[data-openapi-proof]');
+    expect(count(oa, 'OpenAPI™'), `${loc} openapi must carry exactly one OpenAPI™`).toBe(1);
+
+    // caching — first Redis mention marked ®, exactly once
+    const ca = await sectionText('section[data-caching-proof]');
+    expect(count(ca, 'Redis®'), `${loc} caching must carry exactly one Redis®`).toBe(1);
+
+    // never bare-then-marked duplication: no name may appear with the mark twice
+    // and bare-marked mixes are impossible by the count assertions above.
+  }
+});

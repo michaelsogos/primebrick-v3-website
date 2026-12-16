@@ -33,7 +33,7 @@ const copy = it
       winNoteB: '// ← nessun TTL: dato immutabile, mai stale',
       facts: [
         { lead: 'DB-first', rest: ' — ogni write va al database prima; l’invalidazione parte dopo il commit riuscito: la corsa non esiste per costruzione.' },
-        { lead: 'Redis giù', rest: ' — la lettura cade al DB e il caller non vede mai un errore di cache: può solo accelerare, mai corrompere.' },
+        { lead: 'Redis® giù', rest: ' — la lettura cade al DB e il caller non vede mai un errore di cache: può solo accelerare, mai corrompere.' },
         { lead: 'ogni hit', rest: ' — è una query che il DB non esegue: config, traduzioni, preferenze — i dati più letti sono quelli a cardinalità bassa e hit rate altissimo.' },
         { lead: 'TTL', rest: ' — dato immutabile: nessuna scadenza; dato mutabile: il TTL dichiara il massimo ritardo possibile. La cache confessa il suo bound, mai lo nasconde.' },
         { lead: 'version', rest: ' — il campo nato dal mixin Auditable diventa l’ETag: la stessa dichiarazione paga due volte.' },
@@ -61,7 +61,7 @@ const copy = it
       winNoteB: '// ← no TTL: immutable data, never stale',
       facts: [
         { lead: 'DB-first', rest: ' — every write hits the database first; invalidation starts after the successful commit: the race does not exist by construction.' },
-        { lead: 'Redis down', rest: ' — the read falls through to the DB and the caller never sees a cache error: it can only accelerate, never corrupt.' },
+        { lead: 'Redis® down', rest: ' — the read falls through to the DB and the caller never sees a cache error: it can only accelerate, never corrupt.' },
         { lead: 'every hit', rest: ' — is a query the DB never executes: config, translations, preferences — the most-read data is the low-cardinality, high hit-rate kind.' },
         { lead: 'TTL', rest: ' — immutable data: no expiry; mutable data: the TTL declares the maximum possible lag. The cache confesses its bound, never hides it.' },
         { lead: 'version', rest: ' — the field born from the Auditable mixin becomes the ETag: the same declaration pays twice.' },
