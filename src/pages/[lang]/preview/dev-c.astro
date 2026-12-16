@@ -14,6 +14,7 @@ import BehaviorsProof from '../../../components/preview/behaviors-proof.astro';
 import CachingProof from '../../../components/preview/caching-proof.astro';
 import OpenapiProof from '../../../components/preview/openapi-proof.astro';
 import ErrorsProof from '../../../components/preview/errors-proof.astro';
+import WritemodeProof from '../../../components/preview/writemode-proof.astro';
 
 export const prerender = true;
 
@@ -386,4 +387,5 @@ const copy = iconifyAI(COPY[langCode === 'it' ? 'it' : 'en']);
   <EventsProof lang={langCode} />
   <ErrorsProof lang={langCode} />
   <MfaStepupProof lang={langCode} />
+  <WritemodeProof lang={langCode} />
 </DevVariantShell>

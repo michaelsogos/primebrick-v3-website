@@ -1480,15 +1480,15 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
 test('dev-c — proof section order: errors after events, caching right after behaviors (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const order = await page.evaluate(() => {
-    const attrs = ['data-zero-gen-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof'];
-    const names = ['zeroGen', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors'];
+    const attrs = ['data-zero-gen-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof'];
+    const names = ['zeroGen', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode'];
     const found: string[] = [];
     document.querySelectorAll(attrs.map((a) => `[${a}]`).join(',')).forEach((el) => {
       attrs.forEach((a, i) => { if (el.hasAttribute(a)) found.push(names[i]); });
     });
     return found;
   });
-  expect(order).toEqual(['zeroGen', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa']);
+  expect(order).toEqual(['zeroGen', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode']);
 });
 
 test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabricated numbers', async ({ page }) => {
@@ -1619,4 +1619,53 @@ test('dev-c — events proof carries the honest OTel teaser fact: one trace ID, 
   const itFacts = it.join(' | ');
   expect(itFacts).toContain('trace ID');
   expect(itFacts).toContain('OpenTelemetry');
+});
+test('dev-c — writeMode proof section: one enum, never-read honesty, verbatim snippet, shield + frozen preview (user 2026-12-16)', async ({ page }) => {
+  // evidence bindings: arch-object-storage.md:1377/1296/1388/1246/1316-1320 (ratified
+  // enum, illegal-state-unrepresentable, audit fact-of-change, OpenAPI writeOnly,
+  // industry shown-once doctrine) + verbatim entity declarations (crm
+  // customer_entity.ts:87/92, storage s3_credential_entity.ts:36-38) + live FE
+  // surfaces (VersionHistoryPanel shield, EntityFormField frozen chrome).
+  await page.goto(`${BASE}/en/preview/dev-c/`);
+  const section = page.locator('section[data-writemode-proof]');
+  await expect(section).toBeVisible();
+
+  // title accent — one accent span in the semantic teal gradient, never brand sky
+  const accent = section.locator('[data-title-accent]');
+  await expect(accent).toBeVisible();
+  const accentStyle = await accent.getAttribute('style');
+  expect(accentStyle).toContain('#2dd4bf');
+  expect(accentStyle).not.toContain('#38bdf8');
+
+  // the declaration snippet — verbatim writeMode shapes from production entities
+  const pre = section.locator('[data-writemode-pre]');
+  await expect(pre).toContainText('writeMode: "once"');
+  await expect(pre).toContainText('writeMode: "only"');
+  await expect(pre).toContainText('@FieldSecured');
+
+  // facts — the honest claims, never invented numbers
+  const facts = (await section.locator('.proof-fact').allTextContents()).join(' | ');
+  expect(facts).toContain('once');
+  expect(facts).toContain('only');
+  expect(facts).toMatch(/never readable|never leaves/i);
+  expect(facts).toMatch(/fact-of-change|fact of change/i);
+  expect(facts).toContain('writeOnly');
+
+  // preview — the write-only shield (censored, version-history surface) and the
+  // frozen once-field (form surface) are both visible end-user artifacts
+  await expect(section.locator('[data-writemode-shield]')).toBeVisible();
+  await expect(section.locator('[data-writemode-frozen]')).toBeVisible();
+
+  // Italian — same contract, never drifted copy
+  await page.goto(`${BASE}/it/preview/dev-c/`);
+  const itSection = page.locator('section[data-writemode-proof]');
+  await expect(itSection).toBeVisible();
+  const itPre = itSection.locator('[data-writemode-pre]');
+  await expect(itPre).toContainText('writeMode: "once"');
+  await expect(itPre).toContainText('writeMode: "only"');
+  const itFacts = (await itSection.locator('.proof-fact').allTextContents()).join(' | ');
+  expect(itFacts).toContain('once');
+  expect(itFacts).toContain('only');
+  await expect(itSection.locator('[data-writemode-shield]')).toBeVisible();
+  await expect(itSection.locator('[data-writemode-frozen]')).toBeVisible();
 });
