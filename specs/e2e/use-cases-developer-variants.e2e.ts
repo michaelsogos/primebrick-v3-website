@@ -1480,15 +1480,15 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
 test('dev-c — proof section order: errors after events, caching right after behaviors (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const order = await page.evaluate(() => {
-    const attrs = ['data-zero-gen-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof', 'data-s3-proof'];
-    const names = ['zeroGen', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode', 's3'];
+    const attrs = ['data-zero-gen-proof', 'data-entity-fe-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof', 'data-s3-proof'];
+    const names = ['zeroGen', 'entityFe', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode', 's3'];
     const found: string[] = [];
     document.querySelectorAll(attrs.map((a) => `[${a}]`).join(',')).forEach((el) => {
       attrs.forEach((a, i) => { if (el.hasAttribute(a)) found.push(names[i]); });
     });
     return found;
   });
-  expect(order).toEqual(['zeroGen', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode', 's3']);
+  expect(order).toEqual(['zeroGen', 'entityFe', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode', 's3']);
 });
 
 test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabricated numbers', async ({ page }) => {
@@ -1758,5 +1758,47 @@ test('dev-c — trademark compliance: first mentions carry the correct mark, nev
 
     // never bare-then-marked duplication: no name may appear with the mark twice
     // and bare-marked mixes are impossible by the count assertions above.
+  }
+});
+test('dev-c — entity-FE umbrella proof: one class, the whole app — zero frontend lines for standard pages (user 2026-12-16)', async ({ page }) => {
+  for (const loc of ['en', 'it']) {
+    await page.goto(`${BASE}/${loc}/preview/dev-c/`);
+    const section = page.locator('section[data-entity-fe-proof]');
+    await expect(section).toBeVisible();
+
+    // title carries the accent phrase in the fuchsia gradient
+    const title = await section.locator('h2').textContent();
+    if (loc === 'en') {
+      expect(title).toContain('The whole app.');
+    } else {
+      expect(title).toContain("Tutta l’app.");
+    }
+
+    // DA COSI snippet — verbatim from production crm customer_entity.ts
+    const pre = await section.locator('pre').first().textContent();
+    expect(pre).toContain('@Entity("customers")');
+    expect(pre).toContain('CUST-{seq:5}');
+    expect(pre).toContain('@IanaOf("onboarding_at")');
+    expect(pre).toContain('writeMode: "once"');
+
+    // facts: exactly 6, evidence claims present, no fabricated percentages
+    const facts = await section.locator('.proof-fact').allTextContents();
+    expect(facts.length).toBe(6);
+    for (const ftxt of facts) expect(ftxt).not.toMatch(/[0-9]+%/);
+    const factsJoined = facts.join(' ');
+    expect(factsJoined).toContain('served-but-invisible');
+    expect(factsJoined).toContain('entityPaths');
+    expect(factsJoined).toContain('DictEntityBase');
+    expect(factsJoined).toContain('sha256');
+
+    // A COSI preview — the host app composite proof
+    const preview = section.locator('[data-entity-fe-preview]');
+    await expect(preview).toBeVisible();
+    const previewText = await preview.textContent();
+    expect(previewText).toContain('Customers');
+    expect(previewText).toContain('CUST-00042');
+    for (const kind of ['list', 'create', 'detail', 'dict']) {
+      await expect(preview.locator(`[data-kind-chip="${kind}"]`)).toBeVisible();
+    }
   }
 });
