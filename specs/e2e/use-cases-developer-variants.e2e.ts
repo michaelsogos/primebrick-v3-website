@@ -1480,15 +1480,15 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
 test('dev-c — proof section order: errors after events, caching right after behaviors (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const order = await page.evaluate(() => {
-    const attrs = ['data-zero-gen-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof'];
-    const names = ['zeroGen', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode'];
+    const attrs = ['data-zero-gen-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof', 'data-s3-proof'];
+    const names = ['zeroGen', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode', 's3'];
     const found: string[] = [];
     document.querySelectorAll(attrs.map((a) => `[${a}]`).join(',')).forEach((el) => {
       attrs.forEach((a, i) => { if (el.hasAttribute(a)) found.push(names[i]); });
     });
     return found;
   });
-  expect(order).toEqual(['zeroGen', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode']);
+  expect(order).toEqual(['zeroGen', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode', 's3']);
 });
 
 test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabricated numbers', async ({ page }) => {
@@ -1668,4 +1668,53 @@ test('dev-c — writeMode proof section: one enum, never-read honesty, verbatim 
   expect(itFacts).toContain('only');
   await expect(itSection.locator('[data-writemode-shield]')).toBeVisible();
   await expect(itSection.locator('[data-writemode-frozen]')).toBeVisible();
+});
+test('dev-c — S3 object storage proof section: standard SDK verbatim, scan gate honesty, explorer skeleton preview (user 2026-12-16)', async ({ page }) => {
+  // evidence bindings: arch-object-storage resume snapshot (S3 v1 COMPLETE green
+  // 3/3 on the real stack), security model ratifica (private-perimeter doctrine),
+  // mission binding (bytes never in PG, SeaweedFS Apache-2.0 — verified live in
+  // storage/src/index.ts:92-94), spec object-storage-s4-4 verbatim AWS SDK usage,
+  // scan gate structurally impossible to bypass. Copy must claim the GATE, never
+  // the unimplemented ClamAV L3 antivirus layer.
+  await page.goto(`${BASE}/en/preview/dev-c/`);
+  const section = page.locator('section[data-s3-proof]');
+  await expect(section).toBeVisible();
+
+  // title accent — semantic lime gradient, never brand sky
+  const accent = section.locator('[data-title-accent]');
+  await expect(accent).toBeVisible();
+  const accentStyle = await accent.getAttribute('style');
+  expect(accentStyle).toContain('#a3e635');
+  expect(accentStyle).not.toContain('#38bdf8');
+  await expect(accent).toContainText('S3');
+
+  // the DA COSI snippet — verbatim standard AWS SDK usage, nothing proprietary
+  const pre = section.locator('[data-s3-pre]');
+  await expect(pre).toContainText('S3Client');
+  await expect(pre).toContainText('PutObjectCommand');
+  await expect(pre).toContainText('forcePathStyle');
+
+  // facts — the honest claims only
+  const facts = (await section.locator('.proof-fact').allTextContents()).join(' | ');
+  expect(facts).toMatch(/scan gate/i);
+  expect(facts).toContain('PostgreSQL');
+  expect(facts).toMatch(/multipart/i);
+  expect(facts).toMatch(/shown once/i);
+  // never the unimplemented antivirus layer
+  expect(facts).not.toMatch(/ClamAV|antivirus/i);
+
+  // preview — the explorer skeleton: namespace tree + file rows end-user visible
+  await expect(section.locator('[data-s3-explorer]')).toBeVisible();
+  await expect(section.locator('[data-s3-tree]')).toBeVisible();
+  expect(await section.locator('[data-s3-file]').count()).toBeGreaterThanOrEqual(3);
+
+  // Italian — same contract
+  await page.goto(`${BASE}/it/preview/dev-c/`);
+  const itSection = page.locator('section[data-s3-proof]');
+  await expect(itSection).toBeVisible();
+  await expect(itSection.locator('[data-s3-pre]')).toContainText('S3Client');
+  const itFacts = (await itSection.locator('.proof-fact').allTextContents()).join(' | ');
+  expect(itFacts).toContain('PostgreSQL');
+  expect(itFacts).toMatch(/multipart/i);
+  await expect(itSection.locator('[data-s3-explorer]')).toBeVisible();
 });

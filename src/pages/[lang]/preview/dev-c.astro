@@ -15,6 +15,7 @@ import CachingProof from '../../../components/preview/caching-proof.astro';
 import OpenapiProof from '../../../components/preview/openapi-proof.astro';
 import ErrorsProof from '../../../components/preview/errors-proof.astro';
 import WritemodeProof from '../../../components/preview/writemode-proof.astro';
+import S3Proof from '../../../components/preview/s3-proof.astro';
 
 export const prerender = true;
 
@@ -388,4 +389,5 @@ const copy = iconifyAI(COPY[langCode === 'it' ? 'it' : 'en']);
   <ErrorsProof lang={langCode} />
   <MfaStepupProof lang={langCode} />
   <WritemodeProof lang={langCode} />
+  <S3Proof lang={langCode} />
 </DevVariantShell>
