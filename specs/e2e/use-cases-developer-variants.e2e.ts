@@ -1480,15 +1480,15 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
 test('dev-c — proof section order: errors after events, caching right after behaviors (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const order = await page.evaluate(() => {
-    const attrs = ['data-zero-gen-proof', 'data-entity-fe-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof', 'data-s3-proof'];
-    const names = ['zeroGen', 'entityFe', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode', 's3'];
+    const attrs = ['data-zero-gen-proof', 'data-entity-fe-proof', 'data-ref-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof', 'data-s3-proof'];
+    const names = ['zeroGen', 'entityFe', 'ref', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode', 's3'];
     const found: string[] = [];
     document.querySelectorAll(attrs.map((a) => `[${a}]`).join(',')).forEach((el) => {
       attrs.forEach((a, i) => { if (el.hasAttribute(a)) found.push(names[i]); });
     });
     return found;
   });
-  expect(order).toEqual(['zeroGen', 'entityFe', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode', 's3']);
+  expect(order).toEqual(['zeroGen', 'entityFe', 'ref', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode', 's3']);
 });
 
 test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabricated numbers', async ({ page }) => {
@@ -1824,5 +1824,54 @@ test('dev-c — entity-FE umbrella proof: one class, the whole app — zero fron
     expect(sheetText).toContain('Stark Industries');
     expect(sheetText).toContain('Europe/Rome');
     expect(sheetText).toContain('onboarding_at');
+  }
+});
+test('dev-c — ref proof: the lazy relation that always carries the display name (user 2026-12-16)', async ({ page }) => {
+  for (const loc of ['en', 'it']) {
+    await page.goto(`${BASE}/${loc}/preview/dev-c/`);
+    const section = page.locator('section[data-ref-proof]');
+    await expect(section).toBeVisible();
+
+    const title = await section.locator('h2').textContent();
+    if (loc === 'en') {
+      expect(title).toContain('always carries the display name');
+    } else {
+      expect(title).toContain('riporta sempre il display name');
+    }
+
+    // DA COSI snippet — verbatim from production crm customer_link_entity.ts
+    const pre = await section.locator('pre').first().textContent();
+    expect(pre).toContain('@Entity("customer_links")');
+    expect(pre).toContain('@Relation');
+    expect(pre).toContain('@Ref("customer")');
+    expect(pre).toContain('@Ref("customer_link_type")');
+    expect(pre).toContain('parent_customer_uuid');
+
+    // facts: exactly 6, evidence tokens present in both languages, no fabricated %
+    const facts = await section.locator('.proof-fact').allTextContents();
+    expect(facts.length).toBe(6);
+    for (const ftxt of facts) expect(ftxt).not.toMatch(/[0-9]+%/);
+    const factsJoined = facts.join(' ');
+    expect(factsJoined).toContain('LEFT JOIN');
+    expect(factsJoined).toContain('type:"ref"');
+    expect(factsJoined).toContain('ref_count');
+    expect(factsJoined).toContain('system:<code>');
+
+    // A COSI preview — the relational list: names everywhere, zero keys
+    const preview = section.locator('[data-ref-preview]');
+    await expect(preview).toBeVisible();
+    const previewText = await preview.textContent();
+    expect(previewText).toContain('Acme Corporation');
+    expect(previewText).toContain('Globex SPA');
+    expect(previewText).toContain('subsidiary');
+    // ref cells are rendered as links — the drill-through affordance
+    const links = preview.locator('[data-ref-link]');
+    expect(await links.count()).toBeGreaterThanOrEqual(4);
+    // the punchline — the joins nobody wrote
+    if (loc === 'en') {
+      expect(previewText).toContain('0 joins written');
+    } else {
+      expect(previewText).toContain('0 join scritte');
+    }
   }
 });

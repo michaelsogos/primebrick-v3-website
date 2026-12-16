@@ -1,0 +1,157 @@
+---
+/**
+ * ref-proof.astro — the @ref dedicated proof section (epica entity->FE
+ * section 2, user-ratified 2026-12-16): one decorator on the foreign key
+ * and the two entities are connected — every read carries the target's
+ * display name, zero joins written. Title mirrors the user's own words
+ * (binding directive: no catchphrases — the content is the WOW itself).
+ * Truth receipts: dal entity-service.ts:955-993 (auto LEFT JOIN +
+ * `${col}_name` projection from target display template); dal
+ * display-template.ts:14-17,43-47 (template keys validated at
+ * construction — ValidationError, never runtime 42703); dal
+ * column-constraints.ts:349,786 (type:"ref" derives, never hand-declared);
+ * fe entity-links.ts:135-177 (drill-through detail/list + ref_count
+ * reverse); dal entity-service.ts:966 (foreign-domain honest fallback);
+ * dal display-template.ts:64-77 (secured displays compose in memory at
+ * the one decrypt edge); dal entity-base.ts:15 (system:<code> actors).
+ * Snippet verbatim from production crm customer_link_entity.ts:17-55.
+ * Placement: after entity-fe umbrella (epica contiguous block). Accent:
+ * orange #fb923c→#ea580c (delegated, user visual validation pending).
+ */
+import DocChrome from './doc-chrome.astro';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      titlePre: 'La relazione lazy che collega due entità — e ',
+      titleAccent: 'riporta sempre il display name.',
+      titlePost: '',
+      paraA: 'Un decorator sulla',
+      mono: 'foreign key',
+      paraB: 'e le due entità sono collegate: ogni lettura riporta il display name del target, ogni cella è una porta verso il target. La relazione si mantiene da sé',
+      paraC: '.',
+      byConstr: 'per costruzione',
+      winNote: '// tre ref, zero join — i nomi arrivano da soli',
+      facts: [
+        { lead: 'la join che nessuno scrive', rest: ' — ogni colonna con @Ref fa LEFT JOIN sul target nella query di lista da sola e proietta il display name accanto alla chiave, renderizzato dal display template del target. Non c’è un posto dove scrivere la join: la relazione è la dichiarazione.' },
+        { lead: 'derivato, mai dichiarato', rest: ' — il served meta porta type:"ref" perché la classe lo dice — mai un’annotazione scritta a mano che può disallinearsi. Le chiavi del template si validano a costruzione del servizio: una chiave ignota è un ValidationError di boot, mai un 42703 a runtime.' },
+        { lead: 'drill-through incluso', rest: ' — la cella è un link: alla pagina detail del target o a una lista filtrata. Al contrario, ref_count collega il padre ai suoi figli filtrati sulla riga. Il grafo di navigazione deriva dalla stessa dichiarazione.' },
+        { lead: 'onesto quando non può', rest: ' — un riferimento che attraversa un confine di dominio salta la join e ripiega sulla chiave grezza: degradato, leggibile, mai un crash. Lo schema guard stesso dice di no.' },
+        { lead: 'i nomi sigillati restano sigillati', rest: ' — quando il display name stesso è field-secured, il ciphertext non entra mai nella SQL: il nome si compone in memoria all’unico bordo di decrypt. Una relazione non diventa mai una falla.' },
+        { lead: 'anche gli attori sono riferimenti', rest: ' — le colonne audit risolvono con la stessa macchina: il trail mostra chi — un utente o un servizio system:&lt;code&gt; — mai un identificativo nudo.' },
+      ],
+      comeTitle: 'Da così …',
+      effettoTitle: '… a così',
+      winTitle: 'customer_links — list',
+      punchline: '0 join scritte',
+    }
+  : {
+      titlePre: 'The lazy relation that connects two entities — and ',
+      titleAccent: 'always carries the display name.',
+      titlePost: '',
+      paraA: 'One decorator on the',
+      mono: 'foreign key',
+      paraB: 'and the two entities are connected: every read carries the target’s display name, every cell is a doorway into the target. The relation maintains itself',
+      paraC: '.',
+      byConstr: 'by construction',
+      winNote: '// three refs, zero joins — the names arrive on their own',
+      facts: [
+        { lead: 'the join nobody writes', rest: ' — every column carrying @Ref LEFT JOINs its target in the list query on its own and projects the display name next to the key, rendered from the target’s display template. There is nowhere to write the join: the relation is the declaration.' },
+        { lead: 'derived, never declared', rest: ' — the served meta carries type:"ref" because the class says so — never a hand-written annotation that can drift. Template keys validate at service construction: an unknown key is a boot-time ValidationError, never a runtime 42703.' },
+        { lead: 'drill-through included', rest: ' — the cell is a link: to the target’s detail page or a filtered list. In reverse, ref_count links the parent to its children filtered to the row. The navigation graph derives from the same declaration.' },
+        { lead: 'honest when it cannot', rest: ' — a reference crossing a domain boundary skips the join and falls back to the raw key: degraded, legible, never a crash. The schema guard itself says no.' },
+        { lead: 'sealed names stay sealed', rest: ' — when the display name itself is field-secured, ciphertext never enters the SQL: the name composes in memory at the one decrypt edge. A relation never becomes a leak.' },
+        { lead: 'actors are references too', rest: ' — audit columns resolve through the same machinery: the trail shows who — a user or a system:&lt;code&gt; service — never a bare identifier.' },
+      ],
+      comeTitle: 'From this …',
+      effettoTitle: '… to this',
+      winTitle: 'customer_links — list',
+      punchline: '0 joins written',
+    };
+---
+
+<section data-ref-proof class="px-6 py-24">
+  <div class="mx-auto max-w-5xl">
+    <h2 data-ref-title class="text-2xl font-bold text-white sm:text-3xl">{copy.titlePre}<span data-title-accent style="background-image: linear-gradient(90deg, #fb923c, #ea580c); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}</h2>
+    <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+      <div class="min-w-0 pl-4">
+        <p class="max-w-xl text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<code class="rounded bg-slate-800 px-1 text-sky-300">{copy.mono}</code>{' '}{copy.paraB}{' '}<strong class="font-semibold text-slate-200">{copy.byConstr}</strong>{copy.paraC}</p>
+        <dl style="margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+          {copy.facts.map((fact) => (
+            <div class="proof-fact" style="border-left: 2px solid rgba(56, 189, 248, 0.35); padding-left: 0.9rem;">
+              <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em; font-family: ui-monospace, monospace;">{fact.lead}</dt>
+              <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;" set:html={fact.rest.replace(/^ — /, '')} />
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="min-w-0">
+        <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.06); padding: 0.3rem 0.8rem; font-family: ui-monospace, monospace; font-size: 11px; color: #7dd3fc;">&lt;/&gt; {copy.comeTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
+          <DocChrome path="/crm/entities/customer_link" />
+          <pre data-ref-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">"customer_links"</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">@AuditTrail</span>()</div>
+<div style="white-space: pre;"><span class="text-violet-400">@Cached</span>(<span class="text-amber-400">300_000</span>)</div>
+<div style="white-space: pre;"><span class="text-amber-300">@Relation</span>(&lbrace;</div>
+<div style="white-space: pre;">  parent_field: <span class="text-emerald-400">"parent_customer_uuid"</span>,</div>
+<div style="white-space: pre;">  child_field: <span class="text-emerald-400">"child_customer_uuid"</span>,</div>
+<div style="white-space: pre;">  type_field: <span class="text-emerald-400">"type_uuid"</span>,</div>
+<div style="white-space: pre;">&rbrace;)</div>
+<div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">CustomerLinkEntity</span></div>
+<div style="white-space: pre;">  <span class="text-violet-400">extends</span> Deletable(Auditable(EntityBase)) &lbrace;</div>
+<div style="white-space: pre;">  <span class="text-amber-300">@Ref</span>(<span class="text-emerald-400">"customer"</span>)</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span>, nullable: <span class="text-amber-400">false</span> &rbrace;)</div>
+<div style="white-space: pre;">  parent_customer_uuid!: string;</div>
+<div style="white-space: pre; margin-top: 6px;">  <span class="text-amber-300">@Ref</span>(<span class="text-emerald-400">"customer"</span>)</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span>, nullable: <span class="text-amber-400">false</span> &rbrace;)</div>
+<div style="white-space: pre;">  child_customer_uuid!: string;</div>
+<div style="white-space: pre; margin-top: 6px;">  <span class="text-amber-300">@Ref</span>(<span class="text-emerald-400">"customer_link_type"</span>)</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span>, nullable: <span class="text-amber-400">false</span> &rbrace;)</div>
+<div style="white-space: pre;">  type_uuid!: string;</div>
+<div style="white-space: pre;">&rbrace;</div>
+<div style="white-space: pre; margin-top: 6px;"><span class="text-slate-500">{copy.winNote}</span></div>
+</pre>
+        </div>
+        <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.06); padding: 0.3rem 0.8rem; font-family: ui-monospace, monospace; font-size: 11px; color: #6ee7b7;">✓ {copy.effettoTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 shadow-2xl" data-ref-preview style="position: relative; height: 210px; background: #f1f5f9;">
+          <!-- window title bar -->
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #ffffff; border-bottom: 1px solid #e2e8f0;">
+            <div style="width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(135deg, #38bdf8, #6366f1); flex-shrink: 0;"></div>
+            <span style="font-family: ui-monospace, monospace; font-size: 8.5px; font-weight: 600; color: #64748b;">{copy.winTitle}</span>
+          </div>
+          <!-- the relational list: headers carry the raw column names, cells carry names -->
+          <div style="position: absolute; top: 28px; left: 0; right: 0; bottom: 20px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;">
+            <div style="display: flex; gap: 10px; padding: 3px 6px; border-bottom: 1px solid #cbd5e1;">
+              <span style="width: 128px; font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 700; color: #94a3b8; letter-spacing: 0.03em;">parent_customer_uuid</span>
+              <span style="width: 128px; font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 700; color: #94a3b8; letter-spacing: 0.03em;">child_customer_uuid</span>
+              <span style="font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 700; color: #94a3b8; letter-spacing: 0.03em;">type_uuid</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; padding: 6px 6px; border-bottom: 1px solid #e2e8f0;">
+              <span style="width: 128px;"><span data-ref-link style="font-size: 9px; font-weight: 600; color: #0369a1; text-decoration: underline; text-underline-offset: 2px;">Acme Corporation</span></span>
+              <span style="width: 128px;"><span data-ref-link style="font-size: 9px; font-weight: 600; color: #0369a1; text-decoration: underline; text-underline-offset: 2px;">Globex SPA</span></span>
+              <span style="border-radius: 9999px; background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.4); padding: 1px 7px; font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 600; color: #6d28d9;">subsidiary</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; padding: 6px 6px; border-bottom: 1px solid #e2e8f0;">
+              <span style="width: 128px;"><span data-ref-link style="font-size: 9px; font-weight: 600; color: #0369a1; text-decoration: underline; text-underline-offset: 2px;">Globex SPA</span></span>
+              <span style="width: 128px;"><span data-ref-link style="font-size: 9px; font-weight: 600; color: #0369a1; text-decoration: underline; text-underline-offset: 2px;">Initech SRL</span></span>
+              <span style="border-radius: 9999px; background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.4); padding: 1px 7px; font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 600; color: #6d28d9;">subsidiary</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; padding: 6px 6px; border-bottom: 1px solid #e2e8f0;">
+              <span style="width: 128px;"><span data-ref-link style="font-size: 9px; font-weight: 600; color: #0369a1; text-decoration: underline; text-underline-offset: 2px;">Initech SRL</span></span>
+              <span style="width: 128px;"><span data-ref-link style="font-size: 9px; font-weight: 600; color: #0369a1; text-decoration: underline; text-underline-offset: 2px;">Mario Rossi</span><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; margin-left: 3px; vertical-align: baseline;"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+              <span style="border-radius: 9999px; background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.4); padding: 1px 7px; font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 600; color: #6d28d9;">employee</span>
+            </div>
+          </div>
+          <!-- status bar — the punchline -->
+          <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 20px; display: flex; align-items: center; justify-content: flex-end; padding: 0 12px; background: #ffffff; border-top: 1px solid #e2e8f0;">
+            <span style="font-family: ui-monospace, monospace; font-size: 8.5px; font-weight: 700; color: #ea580c; letter-spacing: 0.03em;">{copy.punchline}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
