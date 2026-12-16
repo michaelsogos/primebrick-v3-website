@@ -1800,5 +1800,29 @@ test('dev-c — entity-FE umbrella proof: one class, the whole app — zero fron
     for (const kind of ['list', 'create', 'detail', 'dict']) {
       await expect(preview.locator(`[data-kind-chip="${kind}"]`)).toBeVisible();
     }
+
+    // v2 (user 2026-12-16): the list is MEANINGFUL — real rows, text status pills
+    expect(previewText).toContain('Acme Corporation');
+    expect(previewText).toContain('Globex');
+    expect(previewText).toContain('Initech');
+    if (loc === 'en') {
+      expect(previewText).toContain('active');
+      expect(previewText).toContain('New customer');
+      expect(previewText).toContain('Save');
+    } else {
+      expect(previewText).toContain('attivo');
+      expect(previewText).toContain('Nuovo customer');
+      expect(previewText).toContain('Salva');
+    }
+
+    // v2: the create sheet overlays the list — same decl, sheet surface
+    // (EntityFormSurface.svelte:9-10 — meta.create.surface:"sheet" is real)
+    const sheet = preview.locator('[data-create-sheet]');
+    await expect(sheet).toBeVisible();
+    const sheetText = await sheet.textContent();
+    expect(sheetText).toContain('display_name');
+    expect(sheetText).toContain('Stark Industries');
+    expect(sheetText).toContain('Europe/Rome');
+    expect(sheetText).toContain('onboarding_at');
   }
 });
