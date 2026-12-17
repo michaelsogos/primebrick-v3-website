@@ -11,6 +11,9 @@
  * argv: --port <n>
  */
 import { dev } from 'astro';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const portArg = process.argv.indexOf('--port');
 const port = portArg >= 0 ? Number(process.argv[portArg + 1]) : 0;
@@ -19,10 +22,19 @@ if (!port) {
   process.exit(1);
 }
 
+// Isolated vite cacheDir — vite's optimize-deps cache (node_modules/.vite) is
+// shared by every vite process in the project root: a re-optimization from
+// ANY process invalidates the hashed dep files a running dev server holds in
+// memory, corrupting it into 500s (empirical: astro check re-optimized after
+// a vite-config change and the user's dev server died). The ephemeral server
+// must never disturb the user's server — its cache lives in tmp.
+const cacheDir = mkdtempSync(join(tmpdir(), 'primebrick-ephemeral-vite-'));
+
 const server = await dev({
   root: process.cwd(),
   server: { port, host: '127.0.0.1' },
   logLevel: 'error',
+  vite: { cacheDir },
 });
 console.log(`[ephemeral-server] booted on :${port}`);
 
