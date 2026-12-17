@@ -12,7 +12,6 @@ import { CREDITS, MARQUEE_NAMES } from '../../data/credits';
 import pkg from '../../../package.json';
 import '../../styles/global.css';
 
-const version = pkg.version;
 
 export const prerender = true;
 
@@ -26,11 +25,7 @@ const { lang } = Astro.params;
 const langCode = (lang ?? 'en') as LangCode;
 const t = translations[langCode] ?? translations.en;
 const isEn = langCode === 'en';
-const docsPath = 'https://docs.primebrick.dev';
-const contactHref = isEn ? '/en/contact/' : `/${langCode}/contact/`;
 const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
-const homeHref = isEn ? '/en/' : `/${langCode}/`;
-const thankyouHref = isEn ? '/en/thank-you/' : `/${langCode}/thank-you/`;
 
 // Localized section labels for the credits sections.
 const sectionLabels: Record<string, string> = {

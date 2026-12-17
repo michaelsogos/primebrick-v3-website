@@ -12,15 +12,15 @@ export function initShellScroll(): void {
   const track = document.getElementById('track');
   const screenMock = document.getElementById('screen-mock');
   const sidebar = document.getElementById('sidebar');
-  const sidebarGap = document.getElementById('sidebar-gap');
-  const sidebarExtracted = document.getElementById('sidebar-extracted');
-  const topbarExtracted = document.getElementById('topbar-extracted');
-  const contentExtracted = document.getElementById('content-extracted');
+  const sidebarGap = document.getElementById('sidebar-gap')!;
+  const sidebarExtracted = document.getElementById('sidebar-extracted')!;
+  const topbarExtracted = document.getElementById('topbar-extracted')!;
+  const contentExtracted = document.getElementById('content-extracted')!;
   const railFill = document.getElementById('rail-fill');
   const dotsContainer = document.getElementById('dots');
   const phaseLabel = document.getElementById('phase-label');
-  const canvas = document.getElementById('canvas');
-  const connectorsSvg = document.getElementById('connectors');
+  const canvas = document.getElementById('canvas')!;
+  const connectorsSvg = document.getElementById('connectors')!;
   if (!track || !screenMock) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -113,12 +113,12 @@ export function initShellScroll(): void {
       let targetY;
       if (a.id === 'profile') {
         // Point to the "Profilo" label area
-        const footer = document.getElementById('ex-footer');
+        const footer = document.getElementById('ex-footer')!;
         const fRect = footer.getBoundingClientRect();
         targetY = fRect.top + 15 - canvasRect.top;
       } else if (a.id === 'health') {
         // Point to the badges area
-        const footer = document.getElementById('ex-footer');
+        const footer = document.getElementById('ex-footer')!;
         const fRect = footer.getBoundingClientRect();
         targetY = fRect.bottom - 15 - canvasRect.top;
       } else {
@@ -131,7 +131,7 @@ export function initShellScroll(): void {
       // Line to left edge of extracted sidebar
       const targetX = exRect.left - canvasRect.left;
 
-      drawConnector(document.getElementById(a.lineId), document.getElementById(a.dotId), dotX, dotY, targetX, targetY);
+      drawConnector(document.getElementById(a.lineId) as SVGLineElement | null, document.getElementById(a.dotId) as SVGCircleElement | null, dotX, dotY, targetX, targetY);
     });
   }
 
@@ -139,7 +139,7 @@ export function initShellScroll(): void {
     const canvasRect = canvas.getBoundingClientRect();
     // Items that are horizontally aligned (left/right of topbar) need side connectors
     // Items below topbar need top connectors (dot on top, line goes up)
-    const sideItems = { toggle: 'right', theme: 'left' };
+    const sideItems: Record<string, string> = { toggle: 'right', theme: 'left' };
     const belowItems = ['lang', 'notif', 'ai'];
 
     TB_ANNOTS.forEach(a => {
@@ -178,13 +178,13 @@ export function initShellScroll(): void {
         targetY = tbRect.top - canvasRect.top;
       }
 
-      drawConnector(document.getElementById(a.lineId), document.getElementById(a.dotId), dotX, dotY, targetX, targetY);
+      drawConnector(document.getElementById(a.lineId) as SVGLineElement | null, document.getElementById(a.dotId) as SVGCircleElement | null, dotX, dotY, targetX, targetY);
     });
   }
 
   // ===== Annotation positioning =====
   // Per-annotation Y offsets to prevent overlap
-  const SB_ANN_OFFSETS = { org: -25, module: 0, nav: -20, profile: -20, health: 0 };
+  const SB_ANN_OFFSETS: Record<string, number> = { org: -25, module: 0, nav: -20, profile: -20, health: 0 };
 
   function positionSidebarAnnotations() {
     const canvasRect = canvas.getBoundingClientRect();
@@ -193,7 +193,7 @@ export function initShellScroll(): void {
     const gap = 30;
     const minGap = 15;
     const annH = 60;
-    const positions = [];
+    const positions: { el: HTMLElement; leftPx: number; topPx: number }[] = [];
 
     SB_ANNOTS.forEach(a => {
       const exEl = document.getElementById(a.exId);
@@ -202,10 +202,10 @@ export function initShellScroll(): void {
 
       let targetY;
       if (a.id === 'profile') {
-        const footer = document.getElementById('ex-footer');
+        const footer = document.getElementById('ex-footer')!;
         targetY = footer.getBoundingClientRect().top + 15 - canvasRect.top;
       } else if (a.id === 'health') {
-        const footer = document.getElementById('ex-footer');
+        const footer = document.getElementById('ex-footer')!;
         targetY = footer.getBoundingClientRect().bottom - 15 - canvasRect.top;
       } else {
         const exElRect = exEl.getBoundingClientRect();
@@ -253,7 +253,7 @@ export function initShellScroll(): void {
     // tz → center-to-RIGHT (near its target element)
     // lang, errors, notif, ai → right side, staggered
     // theme → RIGHT of topbar, horizontally aligned (same Y as topbar)
-    const positions = {
+    const positions: Record<string, { leftRatio: number; row: number }> = {
       toggle:  { leftRatio: -0.12, row: -1 },  // same Y as topbar, left
       search:  { leftRatio:  0.1947, row: 0.5 },
       tz:      { leftRatio:  0.7122, row: 0.5 },
@@ -290,7 +290,7 @@ export function initShellScroll(): void {
       annEl.style.left = leftPx + 'px';
       annEl.style.top = topPx + 'px';
       annEl.style.width = annWidth + 'px';
-      const card = annEl.querySelector('.ann-card');
+      const card = annEl.querySelector<HTMLElement>('.ann-card');
       if (card) card.style.width = annWidth + 'px';
     });
   }
@@ -309,9 +309,9 @@ export function initShellScroll(): void {
     // breadcrumb annotation: aligned with content area TOP edge, LEFT of content
     // bc-menu annotation: to the RIGHT of the dropdown menu, overlapping only the content area
     // page-title annotation: a bit below (aligned with title text inside, but not overlapping breadcrumb)
-    const titleEl = document.getElementById('ex-content-title');
+    const titleEl = document.getElementById('ex-content-title')!;
     const titleRect = titleEl.getBoundingClientRect();
-    const menuEl = document.getElementById('ex-content-bc-menu');
+    const menuEl = document.getElementById('ex-content-bc-menu')!;
     const menuRect = menuEl.getBoundingClientRect();
     const minGap = 15;
     let breadcrumbTop = ctTop;
@@ -320,7 +320,7 @@ export function initShellScroll(): void {
     if (titleTop < breadcrumbTop + annH + minGap) {
       titleTop = breadcrumbTop + annH + minGap;
     }
-    const positions = {
+    const positions: Record<string, number> = {
       breadcrumb: breadcrumbTop,
       'bc-menu': (menuRect.top + menuRect.height / 2) - canvasRect.top - annH / 2,
       'page-title': titleTop,
@@ -351,7 +351,7 @@ export function initShellScroll(): void {
       annEl.style.left = leftPx + 'px';
       annEl.style.top = clampedTop + 'px';
       annEl.style.width = annWidth + 'px';
-      const card = annEl.querySelector('.ann-card');
+      const card = annEl.querySelector<HTMLElement>('.ann-card');
       if (card) card.style.width = annWidth + 'px';
     });
   }
@@ -384,15 +384,15 @@ export function initShellScroll(): void {
         targetY = ctRect.top + ctRect.height / 2 - canvasRect.top;
       }
 
-      drawConnector(document.getElementById(a.lineId), document.getElementById(a.dotId), dotX, dotY, targetX, targetY);
+      drawConnector(document.getElementById(a.lineId) as SVGLineElement | null, document.getElementById(a.dotId) as SVGCircleElement | null, dotX, dotY, targetX, targetY);
     });
   }
 
   // ===== Main update loop =====
   function update() {
-    const rect = track.getBoundingClientRect();
+    const rect = track!.getBoundingClientRect();
     const vh = window.innerHeight;
-    const totalScroll = track.offsetHeight - vh;
+    const totalScroll = track!.offsetHeight - vh;
     const scrolled = Math.max(0, -rect.top);
     const progress = clamp01(scrolled / totalScroll);
 
@@ -400,7 +400,7 @@ export function initShellScroll(): void {
 
     // Fade out scroll hint as user starts scrolling (gone by 5% progress)
     const scrollHintEl = document.getElementById('scroll-hint');
-    if (scrollHintEl) scrollHintEl.style.opacity = clamp01(1 - progress / 0.05);
+    if (scrollHintEl) scrollHintEl.style.opacity = String(clamp01(1 - progress / 0.05));
 
     // Section claim: appears during sidebar extraction (phase 2) and anatomy (phase 3),
     // fades out during reassembly (phase 4)
@@ -408,7 +408,7 @@ export function initShellScroll(): void {
     if (claimEl) {
       const claimIn = smoothstep(PHASES[2].start + 0.02, PHASES[2].end, progress);
       const claimOut = smoothstep(PHASES[4].start, PHASES[4].end, progress);
-      claimEl.style.opacity = claimIn * (1 - claimOut);
+      claimEl.style.opacity = String(claimIn * (1 - claimOut));
     }
 
     // Topbar section claim: appears during topbar extraction (phase 6), fades out during reassembly (phase 7)
@@ -417,9 +417,9 @@ export function initShellScroll(): void {
     if (claimTbEl) {
       const claimTbIn = smoothstep(PHASES[6].start + 0.05, PHASES[6].start + 0.15, progress);
       const claimTbOut = smoothstep(PHASES[7].start, PHASES[7].end, progress);
-      claimTbEl.style.opacity = claimTbIn * (1 - claimTbOut);
+      claimTbEl.style.opacity = String(claimTbIn * (1 - claimTbOut));
       // Align claim bottom to mock bottom
-      const mockRectClaim = screenMock.getBoundingClientRect();
+      const mockRectClaim = screenMock!.getBoundingClientRect();
       const claimRect = claimTbEl.getBoundingClientRect();
       claimTbEl.style.top = (mockRectClaim.bottom - claimRect.height + 26) + 'px';
     }
@@ -429,14 +429,14 @@ export function initShellScroll(): void {
     if (claimContentEl) {
       const claimContentIn = smoothstep(PHASES[9].start + 0.06, PHASES[9].start + 0.10, progress);
       const claimContentOut = smoothstep(PHASES[10].start, PHASES[10].end, progress);
-      claimContentEl.style.opacity = claimContentIn * (1 - claimContentOut);
+      claimContentEl.style.opacity = String(claimContentIn * (1 - claimContentOut));
     }
 
     // Final conclusion claim: appears during phase 12, stays till end
     const claimFinalEl = document.getElementById('section-claim-final');
     if (claimFinalEl) {
       const claimFinalIn = smoothstep(PHASES[12].start, PHASES[12].end, progress);
-      claimFinalEl.style.opacity = claimFinalIn;
+      claimFinalEl.style.opacity = String(claimFinalIn);
     }
 
     // Phase tracking
@@ -481,7 +481,7 @@ export function initShellScroll(): void {
     // TranslateY: 0 → slight down during recenter → more down for topbar → back to 0 for content → 0 (return)
     const ty = (lerp(0, 5, pRecenter) + lerp(0, 18, pMoveDown)) * (1 - pRecenterContent) * returnFactor;
 
-    screenMock.style.transform = `translate(-50%, -50%) scale(${scale}) translate(${tx}%, ${ty}%)`;
+    screenMock!.style.transform = `translate(-50%, -50%) scale(${scale}) translate(${tx}%, ${ty}%)`;
 
     // ===== Topbar extraction + reassembly =====
     // Topbar slides UP out of the mock's top edge, starting from the RIGHT edge of the mock
@@ -491,7 +491,7 @@ export function initShellScroll(): void {
     const tbAmount = pTbExtract * (1 - pTbReassemble);
 
     if (topbarExtracted) {
-      const mockRect2 = screenMock.getBoundingClientRect();
+      const mockRect2 = screenMock!.getBoundingClientRect();
       const canvasRect2 = canvas.getBoundingClientRect();
       const mockTop = mockRect2.top - canvasRect2.top;
       const mockLeft = mockRect2.left - canvasRect2.left;
@@ -514,7 +514,7 @@ export function initShellScroll(): void {
       // Animate left from right-aligned to centered
       const curLeft = lerp(startLeft, endLeft, tbAmount);
 
-      topbarExtracted.style.opacity = tbAmount > 0.01 ? 1 : 0;
+      topbarExtracted.style.opacity = tbAmount > 0.01 ? '1' : '0';
       topbarExtracted.style.left = curLeft + 'px';
       topbarExtracted.style.top = curTop + 'px';
       topbarExtracted.style.width = tbWidth + 'px';
@@ -528,13 +528,13 @@ export function initShellScroll(): void {
     const pReassemble = smoothstep(PHASES[4].start, PHASES[4].end, progress);
 
     // Show gap in the screen mock's sidebar when extracting
-    sidebarGap.style.opacity = pExtract * (1 - pReassemble);
+    sidebarGap.style.opacity = String(pExtract * (1 - pReassemble));
 
     // Extracted sidebar: slides LEFT out of the screen mock's left edge
     // NO vertical movement — same Y throughout
     // NO slow fade — appears instantly when extraction starts
     const canvasH = canvas.offsetHeight;
-    const mockRect = screenMock.getBoundingClientRect();
+    const mockRect = screenMock!.getBoundingClientRect();
     const canvasRect = canvas.getBoundingClientRect();
 
     // The mock's vertical center (where the sidebar sits) — same for start and end
@@ -557,7 +557,7 @@ export function initShellScroll(): void {
 
     // Opacity: snap to 1 as soon as extraction begins (no slow fade)
     // Use a hard threshold — visible when extractAmount > 0.01
-    sidebarExtracted.style.opacity = extractAmount > 0.01 ? 1 : 0;
+    sidebarExtracted.style.opacity = extractAmount > 0.01 ? '1' : '0';
     sidebarExtracted.style.left = curLeft + 'px';
     sidebarExtracted.style.top = mockCenterY + 'px';
     // Scale matches mock at start, grows to full size as it slides out
@@ -579,7 +579,7 @@ export function initShellScroll(): void {
 
       const opacity = pSbAnnotate * (1 - pSbFadeOut);
 
-      annEl.style.opacity = opacity;
+      annEl.style.opacity = String(opacity);
       if (line) line.classList.toggle('visible', opacity > 0.5);
       if (dot) dot.classList.toggle('visible', opacity > 0.5);
     });
@@ -601,7 +601,7 @@ export function initShellScroll(): void {
       const dot = document.getElementById(a.dotId);
       if (!annEl) return;
 
-      annEl.style.opacity = tbAnnOpacity;
+      annEl.style.opacity = String(tbAnnOpacity);
       if (line) line.classList.toggle('visible', tbAnnOpacity > 0.5);
       if (dot) dot.classList.toggle('visible', tbAnnOpacity > 0.5);
     });
@@ -626,8 +626,8 @@ export function initShellScroll(): void {
     if (contentExtracted) {
       const canvasRect3 = canvas.getBoundingClientRect();
       // Get the actual content area inside the mock
-      const mockContent = screenMock.querySelector('.pb-content');
-      const contentRect = mockContent.getBoundingClientRect();
+      const mockContent = screenMock!.querySelector('.pb-content');
+      const contentRect = mockContent!.getBoundingClientRect();
 
       // Start position: exact position and size of .pb-content inside the mock
       const startLeft = contentRect.left - canvasRect3.left;
@@ -654,7 +654,7 @@ export function initShellScroll(): void {
       const curHeight = lerp(startHeight, endHeight, effZoom);
 
       const contentVisible = (effSlide > 0.01 || effZoom > 0.01);
-      contentExtracted.style.opacity = contentVisible ? 1 : 0;
+      contentExtracted.style.opacity = contentVisible ? '1' : '0';
       contentExtracted.style.left = curLeft + 'px';
       contentExtracted.style.top = curTop + 'px';
       contentExtracted.style.width = curWidth + 'px';
@@ -676,7 +676,7 @@ export function initShellScroll(): void {
       const dot = document.getElementById(a.dotId);
       if (!annEl) return;
 
-      annEl.style.opacity = pContentAnnotateVis;
+      annEl.style.opacity = String(pContentAnnotateVis);
       if (line) line.classList.toggle('visible', pContentAnnotateVis > 0.5);
       if (dot) dot.classList.toggle('visible', pContentAnnotateVis > 0.5);
     });
@@ -687,8 +687,8 @@ export function initShellScroll(): void {
     }
 
     // Update SVG size
-    connectorsSvg.setAttribute('width', canvas.offsetWidth);
-    connectorsSvg.setAttribute('height', canvas.offsetHeight);
+    connectorsSvg.setAttribute('width', String(canvas.offsetWidth));
+    connectorsSvg.setAttribute('height', String(canvas.offsetHeight));
 
     ticking = false;
   }

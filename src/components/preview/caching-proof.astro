@@ -1,0 +1,152 @@
+---
+/**
+ * caching-proof.astro — the WOW caching proof section (topic #5,
+ * user-ratified narrative 2026-12-15): caching is SERVER SIDE — the
+ * whole backend structure benefits, never a frontend trick. Truth
+ * receipts: sdk/src/cache/cached-repository.ts:14-36 (DB-first writes,
+ * invalidation after commit, reads fall through on ANY cache failure),
+ * cache-decorators.ts:11-27 (@Cached(ttl?)/@CacheKey verbatim usage),
+ * etag.ts:30-33 (computeVersionETag — the Auditable version field
+ * becomes the ETag), be-v3/src/db/dal-gateway.ts (server-side graft
+ * point). NO fabricated benchmark numbers anywhere — the honest claim
+ * is mechanical: every hit is a query the DB never executes. Fourth
+ * proof section — the payoff of the zero-gen/behaviors/events arc.
+ * Same ratified twin layout + hybrid fanout grammar.
+ */
+import DocChrome from './doc-chrome.astro';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      titlePre: 'La ',
+      titleAccent: 'cache',
+      titlePost: ' che abiliti. E mai più stale nei client.',
+      paraA: 'Ogni entità può essere cached senza interventi dev: una parola nella',
+      paraB: 'e la piattaforma applica il cache-aside da manuale — server-side, dove ne beneficia tutta la struttura backend,',
+      paraC: '. Non è una feature spuntata da una checklist: è implementata come deve essere. E alla peggio un refresh del browser è sempre il rimedio funzionante — la fonte di verità resta il database, mai la cache.',
+      mono: 'firma',
+      byConstr: 'per costruzione',
+      winNoteA: '// ← una riga: cache server-side, best practice incluse',
+      winNoteB: '// ← nessun TTL: dato immutabile, mai stale',
+      facts: [
+        { lead: 'DB-first', rest: ' — ogni write va al database prima; l’invalidazione parte dopo il commit riuscito: la corsa non esiste per costruzione.' },
+        { lead: 'Redis® giù', rest: ' — la lettura cade al DB e il caller non vede mai un errore di cache: può solo accelerare, mai corrompere.' },
+        { lead: 'ogni hit', rest: ' — è una query che il DB non esegue: config, traduzioni, preferenze — i dati più letti sono quelli a cardinalità bassa e hit rate altissimo.' },
+        { lead: 'TTL', rest: ' — dato immutabile: nessuna scadenza; dato mutabile: il TTL dichiara il massimo ritardo possibile. La cache confessa il suo bound, mai lo nasconde.' },
+        { lead: 'version', rest: ' — il campo nato dal mixin Auditable diventa l’ETag: la stessa dichiarazione paga due volte.' },
+      ],
+      comeTitle: 'Da così …',
+      effettoTitle: '… a così',
+      srcTitle: '@Cached nella firma',
+      srcNote: 'la cache che dichiari',
+      midTitle: 'il wrapper di piattaforma',
+      midNote: 'cache-aside, una volta sola',
+      t1: 'write db-first', t1n: 'invalidate dopo',
+      t2: 'read hit', t2n: 'zero query al db',
+      t3: 'redis giù', t3n: 'cade al db',
+    }
+  : {
+      titlePre: 'The ',
+      titleAccent: 'cache',
+      titlePost: ' you just enable. And never stale in clients again.',
+      paraA: 'Every entity can be cached with zero dev effort: one word in the',
+      paraB: 'and the platform applies textbook cache-aside — server-side, where the whole backend structure benefits,',
+      paraC: '. Not a checkbox feature: it is implemented the way it must be. And if anything ever went wrong, a browser refresh is always the working remedy — the source of truth stays the database, never the cache.',
+      mono: 'signature',
+      byConstr: 'by construction',
+      winNoteA: '// ← one line: server-side cache, best practices included',
+      winNoteB: '// ← no TTL: immutable data, never stale',
+      facts: [
+        { lead: 'DB-first', rest: ' — every write hits the database first; invalidation starts after the successful commit: the race does not exist by construction.' },
+        { lead: 'Redis® down', rest: ' — the read falls through to the DB and the caller never sees a cache error: it can only accelerate, never corrupt.' },
+        { lead: 'every hit', rest: ' — is a query the DB never executes: config, translations, preferences — the most-read data is the low-cardinality, high hit-rate kind.' },
+        { lead: 'TTL', rest: ' — immutable data: no expiry; mutable data: the TTL declares the maximum possible lag. The cache confesses its bound, never hides it.' },
+        { lead: 'version', rest: ' — the field born from the Auditable mixin becomes the ETag: the same declaration pays twice.' },
+      ],
+      comeTitle: 'From this …',
+      effettoTitle: '… to this',
+      srcTitle: '@Cached in the signature',
+      srcNote: 'the cache you declare',
+      midTitle: 'the platform wrapper',
+      midNote: 'cache-aside, written once',
+      t1: 'write db-first', t1n: 'invalidate after',
+      t2: 'read hit', t2n: 'zero db queries',
+      t3: 'redis down', t3n: 'falls to the db',
+    };
+---
+
+<section data-caching-proof class="px-6 py-24">
+  <div class="mx-auto max-w-5xl">
+    <h2 data-caching-title class="text-2xl font-bold text-white sm:text-3xl">{copy.titlePre}<span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}</h2>
+    <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+      <div class="min-w-0 pl-4">
+        <p class="max-w-xl text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<strong class="text-slate-200">{copy.mono}</strong>{' '}{copy.paraB}{' '}<strong class="text-slate-200">{copy.byConstr}</strong>{copy.paraC}</p>
+        <dl style="margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+          {copy.facts.map((fact) => (
+            <div class="proof-fact" style="border-left: 2px solid rgba(56, 189, 248, 0.35); padding-left: 0.9rem;">
+              <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em; font-family: ui-monospace, monospace;">{fact.lead}</dt>
+              <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;" set:html={fact.rest.replace(/^ — /, '')} />
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="min-w-0">
+        <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #7dd3fc;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
+          <DocChrome path="/sdk/dev/caching" />
+          <pre data-caching-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">"customer"</span>)</div>
+<div style="white-space: pre;"><span class="text-amber-300">@Cached</span>(<span class="text-amber-400">300_000</span>)  <span class="text-slate-500">&#32;{copy.winNoteA}</span></div>
+<div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">CustomerEntity</span> <span class="text-violet-400">extends</span></div>
+<div style="white-space: pre;">  <span class="text-amber-300">Deletable</span>(<span class="text-amber-300">Auditable</span>(EntityBase)) &lbrace;</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Key</span>() <span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span> &rbrace;) uuid!: UUID;</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; length: <span class="text-amber-400">200</span> &rbrace;) display_name!: string;</div>
+<div style="white-space: pre;">&rbrace;</div>
+<div style="white-space: pre; margin-top: 8px;"><span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">"idp_code_map"</span>)</div>
+<div style="white-space: pre;"><span class="text-amber-300">@Cached</span>()  <span class="text-slate-500">&#32;{copy.winNoteB}</span></div>
+<div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">IdpCodeMapEntity</span> &lbrace;</div>
+<div style="white-space: pre;">  <span class="text-amber-300">@CacheKey</span>() idp_code!: string;</div>
+<div style="white-space: pre;">&rbrace;</div>
+</pre>
+        </div>
+        <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
+        <div class="mt-3" data-caching-flow style="position: relative; padding: 4px 0 96px;">
+          <div style="display: flex; align-items: center;">
+            <div data-flow-node data-flow-bg="uniform" style="flex-shrink: 0; display: flex; align-items: center; gap: 8px; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #7dd3fc, #6366f1) border-box; border-radius: 10px; padding: 6px 8px; font-family: ui-monospace, monospace; font-size: 9px; color: #f1f5f9;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><span style="display: flex; flex-direction: column;"><span data-flow-main style="font-weight: 700;">{copy.srcTitle}</span><span data-flow-note style="color: #94a3b8; font-size: 8.5px; margin-top: 1px;">{copy.srcNote}</span></span></div>
+            <div data-flow-arrow style="flex-shrink: 0; display: flex; align-items: center; width: 13px;"><div style="width: 6px; height: 3px; background: #6366f1;"></div><div style="width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 8px solid #6366f1;"></div></div>
+            <div data-flow-node data-flow-bg="uniform" style="position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 8px; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #a78bfa, #9333ea) border-box; border-radius: 10px; padding: 6px 8px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+              <div>
+                <div data-flow-main style="font-family: ui-monospace, monospace; font-size: 9px; color: #ede9fe; font-weight: 700;">{copy.midTitle}</div>
+                <div data-flow-note style="font-family: ui-monospace, monospace; font-size: 8.5px; color: #b8b3d9; margin-top: 1px;">{copy.midNote}</div>
+              </div>
+              <div data-flow-fanout style="position: absolute; left: 50%; transform: translateX(-50%); top: 100%; width: 300px; height: 0;">
+                <div data-flow-arrow style="position: absolute; left: 148.5px; top: 0; width: 3px; height: 14px; background: #818cf8;"></div>
+                <div style="position: absolute; top: 14px; left: 50px; width: 200px; height: 3px; background: #818cf8;"></div>
+                {[50, 150, 250].map((x) => (
+                  <div data-flow-drop style={`position: absolute; top: 17px; left: ${x - 1.5}px; width: 3px; display: flex; flex-direction: column; align-items: center;`}>
+                    <div style="width: 3px; height: 9px; background: #818cf8;"></div>
+                    <div style="width: 0; height: 0; margin-left: -4px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid #818cf8; transform: translateX(4px);"></div>
+                  </div>
+                ))}
+                <div style="position: absolute; top: 34px; left: 0; width: 300px; display: flex;">
+                  {[copy.t1, copy.t2, copy.t3].map((t, i) => (
+                    <div style="width: 100px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding: 0 3px; box-sizing: border-box;">
+                      <div data-flow-target data-flow-bg="uniform" style="width: 100%; box-sizing: border-box; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #38bdf8, #2563eb) border-box; border-radius: 10px; padding: 5px 4px; text-align: center;">
+                        <div data-flow-main style="font-family: ui-monospace, monospace; font-size: 9px; color: #e0f2fe; font-weight: 700;">{t}</div>
+                        <div data-flow-note style="font-family: ui-monospace, monospace; font-size: 8px; color: #9fc5b8; margin-top: 1px;">{[copy.t1n, copy.t2n, copy.t3n][i]}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

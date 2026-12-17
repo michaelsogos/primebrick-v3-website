@@ -93,6 +93,20 @@ const inv = t.investors;
             <p class="mt-3 text-slate-400">{inv.problem.legacyBody}</p>
           </div>
         </div>
+        <div class="mx-auto mt-8 max-w-3xl">
+          <p class="mb-3 text-center text-xs font-semibold uppercase tracking-widest text-slate-500">{inv.sources.title}</p>
+          <div class="space-y-4">
+            {inv.sources.items.map((item) => (
+              <details class="group rounded-xl border border-slate-800/50 bg-slate-900/30 p-5 backdrop-blur-sm">
+                <summary class="cursor-pointer list-none text-sm font-semibold text-white">
+                  {item.question}
+                  <span class="float-right text-slate-500 group-open:rotate-180 transition-transform"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <p class="mt-3 text-sm text-slate-400" set:html={item.answer} />
+              </details>
+            ))}
+          </div>
+        </div>
         <p class="mx-auto mt-10 max-w-3xl text-center text-lg font-medium text-slate-300">{inv.problem.punchline}</p>
       </div>
     </section>

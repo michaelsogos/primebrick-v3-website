@@ -1,0 +1,173 @@
+---
+/**
+ * zero-gen-proof.astro — the WOW zero-generation proof section (topic #1,
+ * user pick 2026-12-15): ONE class declaration — every surface derives at
+ * runtime (CRUD API, OpenAPI, admin UI, audit). No scaffolding command
+ * exists anywhere (grep-verified 2026-12-15: zero codegen tooling in any
+ * package.json). The window shows what the dev actually writes — the entity
+ * declaration and the route facade declaration (verbatim pattern from
+ * boilerplate/src/service-routes.ts + domain/entities/). The flow fans out:
+ * one class → runtime derivation → four derived surfaces. First proof
+ * section of the page (before MFA) — same ratified twin layout.
+ */
+import DocChrome from './doc-chrome.astro';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      titlePre: 'Una ',
+      titleAccent: 'classe entità',
+      titlePost: ' per domarli tutti.',
+      verse: '«Una Classe per domarli, un Facade per trovarli, una Entità per ghermirli e nei Metadata incatenarli»',
+      paraA: 'Dichiari l’entità una volta — la',
+      paraB: 'porta tutto: campi, chiavi, comportamenti. A runtime derivano CRUD API, spec OpenAPI™, admin UI e audit trail — non esiste un comando di generazione perché non esiste niente da generare. Il disallineamento è impossibile',
+      paraC: ': la spec è una proiezione delle route, non un file che mantieni.',
+      mono: 'metadata',
+      byConstr: 'per costruzione',
+      winNote: '// ← una riga: CRUD + OpenAPI + meta',
+      facts: [
+        { lead: 'makeServiceRoutes', rest: ' — una dichiarazione produce sia le route sia openapi.json: una route non documentata (o viceversa) è impossibile per costruzione.' },
+        { lead: 'Deletable(Auditable(EntityBase))', rest: ' — soft-delete, audit e timestamp compongono nella firma della classe: una riga da leggere, zero boilerplate.' },
+        { lead: 'zero scaffold', rest: ' — in nessun repo esiste un generatore: niente file generati, niente da rigenerare, niente merge su codice che non hai scritto.' },
+        { lead: 'admin UI meta-driven', rest: ' — il frontend consuma la /meta dell’entità: nessuna schermata CRUD scritta a mano.' },
+        { lead: 'audit insert-only', rest: ' — derivato dalla composizione, non scritto: nessun code path nell’entity layer può riscrivere la storia.' },
+      ],
+      comeTitle: 'Da così …',
+      effettoTitle: '… a così',
+      srcTitle: 'customer.entity.ts',
+      srcNote: 'la tua unica scrittura',
+      midTitle: 'la derivazione runtime',
+      midNote: 'dalla stessa metadata',
+      t1: 'CRUD API', t1n: 'gli endpoint',
+      t2: 'OpenAPI spec', t2n: 'sempre vera',
+      t3: 'Admin UI', t3n: 'meta-driven',
+      t4: 'audit trail', t4n: 'insert-only',
+    }
+  : {
+      titlePre: 'One ',
+      titleAccent: 'entity class',
+      titlePost: ' to rule them all.',
+      verse: '«One Class to rule them all, one Facade to find them, one Entity to bring them all, and in the Metadata bind them»',
+      paraA: 'You declare the entity once — the',
+      paraB: 'carries everything: fields, keys, behaviors. At runtime the CRUD API, the OpenAPI™ spec, the admin UI and the audit trail derive — there is no generation command because there is nothing to generate. Drift is impossible',
+      paraC: ': the spec is a projection of the routes, not a file you maintain.',
+      mono: 'metadata',
+      byConstr: 'by construction',
+      winNote: '// ← one line: CRUD + OpenAPI + meta',
+      facts: [
+        { lead: 'makeServiceRoutes', rest: ' — one declaration produces both the routers and openapi.json: an undocumented route (or vice versa) is impossible by construction.' },
+        { lead: 'Deletable(Auditable(EntityBase))', rest: ' — soft-delete, audit and timestamps compose in the class signature: one line to read, zero boilerplate.' },
+        { lead: 'zero scaffold', rest: ' — no repo carries a generator: no generated files, nothing to regenerate, no merges over code you never wrote.' },
+        { lead: 'meta-driven admin UI', rest: ' — the frontend consumes the entity /meta: no hand-written CRUD screens.' },
+        { lead: 'insert-only audit', rest: ' — derived from composition, not written: no code path in the entity layer can rewrite history.' },
+      ],
+      comeTitle: 'From this …',
+      effettoTitle: '… to this',
+      srcTitle: 'customer.entity.ts',
+      srcNote: 'your only writing',
+      midTitle: 'the runtime derivation',
+      midNote: 'from the same metadata',
+      t1: 'CRUD API', t1n: 'the endpoints',
+      t2: 'OpenAPI spec', t2n: 'always true',
+      t3: 'Admin UI', t3n: 'meta-driven',
+      t4: 'audit trail', t4n: 'insert-only',
+    };
+---
+
+<section data-zero-gen-proof class="px-6 py-24">
+  <div class="mx-auto max-w-5xl">
+    <h2 data-zero-gen-title class="text-2xl font-bold text-white sm:text-3xl">{copy.titlePre}<span data-title-accent style="background-image: linear-gradient(90deg, #34d399, #10b981); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}</h2>
+    <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+      <div class="min-w-0 pl-4">
+        <p class="max-w-xl text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<strong class="text-slate-200">{copy.mono}</strong>{' '}{copy.paraB}{' '}<strong class="text-slate-200">{copy.byConstr}</strong>{copy.paraC}</p>
+        <p class="max-w-xl text-sm leading-relaxed" style="margin-top: 1rem; color: #a5b4fc; font-style: italic; border-left: 3px solid #6366f1; padding-left: 0.9rem;">{copy.verse}</p>
+        <dl style="margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+          {copy.facts.map((fact) => (
+            <div class="proof-fact" style="border-left: 2px solid rgba(56, 189, 248, 0.35); padding-left: 0.9rem;">
+              <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em; font-family: ui-monospace, monospace;">{fact.lead}</dt>
+              <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;" set:html={fact.rest.replace(/^ — /, '')} />
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div>
+        <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #7dd3fc;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
+          <DocChrome path="/sdk/dev/service-routes" />
+          <pre data-zero-gen-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">"customer"</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">CustomerEntity</span> <span class="text-violet-400">extends</span> <span class="text-amber-300">Deletable</span>(<span class="text-amber-300">Auditable</span>(EntityBase)) &lbrace;</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Key</span>() <span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span> &rbrace;) uuid!: UUID;</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; length: <span class="text-amber-400">200</span>, nullable: <span class="text-amber-400">false</span> &rbrace;) display_name!: string;</div>
+<div style="white-space: pre;">&rbrace;</div>
+<div style="white-space: pre; margin-top: 8px;"><span class="text-violet-400">export const</span> customerEntityDecls: <span class="text-sky-300">EntityRouteDecl</span>[] = [&lbrace;</div>
+<div style="white-space: pre;">  entityName: <span class="text-emerald-400">"customer"</span>,</div>
+<div style="white-space: pre;">  service: <span class="text-violet-400">new</span> <span class="text-amber-300">CustomersService</span>(),</div>
+<div style="white-space: pre;">  meta: customerMeta,</div>
+<div style="white-space: pre;">  permissions: &lbrace; create: writePerms, update: writePerms, &hellip; &rbrace;,</div>
+<div style="white-space: pre;">&rbrace;];</div>
+<div style="white-space: pre; margin-top: 8px;"><span class="text-violet-400">export const</span> routeHandler = <span class="text-amber-300">makeServiceRoutes</span>(&lbrace;</div>
+<div style="white-space: pre;">  entities: customerEntityDecls,  <span class="text-slate-500">&#32;{copy.winNote}</span></div>
+<div style="white-space: pre;">&rbrace;);</div>
+</pre>
+        </div>
+        <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
+        <div class="mt-3" data-zero-gen-flow style="display: flex; flex-direction: column; gap: 0; padding: 4px 0 2px;">
+          <div data-flow-node data-flow-bg="uniform" style="align-self: center; display: flex; align-items: center; gap: 8px; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #7dd3fc, #6366f1) border-box; border-radius: 10px; padding: 9px 16px; font-family: ui-monospace, monospace; font-size: 11px; color: #f1f5f9;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><span style="display: flex; flex-direction: column;"><span data-flow-main style="font-weight: 700;">{copy.srcTitle}</span><span data-flow-note style="color: #94a3b8; font-size: 9.5px; margin-top: 1px;">{copy.srcNote}</span></span></div>
+          <div data-flow-arrow style="display: flex; flex-direction: column; align-items: center; align-self: center; width: 14px;"><div style="width: 3px; height: 22px; background: #6366f1;"></div><div style="width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid #6366f1;"></div></div>
+          <div data-flow-node data-flow-bg="uniform" style="align-self: center; display: flex; align-items: center; gap: 8px; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #a78bfa, #9333ea) border-box; border-radius: 10px; padding: 9px 16px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <div>
+              <div data-flow-main style="font-family: ui-monospace, monospace; font-size: 11px; color: #ede9fe; font-weight: 700;">{copy.midTitle}</div>
+              <div data-flow-note style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #b8b3d9; margin-top: 2px;">{copy.midNote}</div>
+            </div>
+          </div>
+          <div data-flow-junction data-flow-arrow style="position: relative; height: 32px; margin-top: 0;">
+            <div style="position: absolute; left: 50%; margin-left: -1.5px; top: 0; width: 3px; height: 9px; background: #818cf8;"></div>
+            <div style="position: absolute; top: 9px; height: 3px; left: calc(12.5% - 3px); right: calc(12.5% - 3px); background: #818cf8;"></div>
+            <div data-flow-drop style="position: absolute; top: 12px; left: calc(12.5% - 4.5px); width: 3px; display: flex; flex-direction: column; align-items: center;">
+              <div style="width: 3px; height: 11px; background: #818cf8;"></div>
+              <div style="width: 0; height: 0; margin-left: -5.5px; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid #818cf8; transform: translateX(5.5px);"></div>
+            </div>
+            <div data-flow-drop style="position: absolute; top: 12px; left: calc(37.5% - 4.5px); width: 3px; display: flex; flex-direction: column; align-items: center;">
+              <div style="width: 3px; height: 11px; background: #818cf8;"></div>
+              <div style="width: 0; height: 0; margin-left: -5.5px; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid #818cf8; transform: translateX(5.5px);"></div>
+            </div>
+            <div data-flow-drop style="position: absolute; top: 12px; left: calc(62.5% - 4.5px); width: 3px; display: flex; flex-direction: column; align-items: center;">
+              <div style="width: 3px; height: 11px; background: #818cf8;"></div>
+              <div style="width: 0; height: 0; margin-left: -5.5px; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid #818cf8; transform: translateX(5.5px);"></div>
+            </div>
+            <div data-flow-drop style="position: absolute; top: 12px; left: calc(87.5% - 4.5px); width: 3px; display: flex; flex-direction: column; align-items: center;">
+              <div style="width: 3px; height: 11px; background: #818cf8;"></div>
+              <div style="width: 0; height: 0; margin-left: -5.5px; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid #818cf8; transform: translateX(5.5px);"></div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            {[copy.t1, copy.t2, copy.t3, copy.t4].map((t, i) => (
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                <div data-flow-target data-flow-bg="uniform" style="align-self: stretch; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #38bdf8, #2563eb) border-box; border-radius: 10px; padding: 8px 6px; text-align: center;">
+                  <div data-flow-main style="font-family: ui-monospace, monospace; font-size: 9.5px; color: #e0f2fe; font-weight: 700;">{t}</div>
+                  <div data-flow-note style="font-family: ui-monospace, monospace; font-size: 8.5px; color: #9fc5b8; margin-top: 2px;">{[copy.t1n, copy.t2n, copy.t3n, copy.t4n][i]}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proof-grid {
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 1024px) {
+    .proof-grid {
+      grid-template-columns: 11fr 9fr;
+    }
+  }
+</style>

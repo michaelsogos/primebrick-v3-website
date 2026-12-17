@@ -1,0 +1,252 @@
+---
+/**
+ * entity-fe-proof.astro — the entity→FE umbrella proof section (epica
+ * entity→FE, composition user-ratified 2026-12-16): one class declaration
+ * in the microservice and the routes, nav leaves and list/detail/create/
+ * dict pages already exist — host-rendered from the same meta, zero lines
+ * of frontend in the module. Truth receipts (TIC census, plan commit
+ * 4c3263b): fe [...path]/+page.svelte:1-18,104-121 (archetype pages
+ * host-rendered, remote chunks the escape hatch); sdk derive-entity-nav.ts
+ * :1-43 (derivation total/unconditional — never served-but-invisible);
+ * sdk nav-declaration.ts:41,56-63,8-33 (PAGE_ROUTE_KINDS closed set,
+ * entityPaths only constructor, R1-R5 enrollment validation) and :88-100
+ * (page_props.form closed-set placement, fail on drift); fe
+ * entity-list-pages.md:12-36 (list machinery meta-driven); fe
+ * remote-loader.ts:11-19 (sha256 integrity + vendor manifest); dal
+ * dict-entity-base.ts:14-49 (one-line dict). Snippet verbatim from
+ * production crm customer_entity.ts:36-93. Placement: right after
+ * zero-gen (user ratified). Accent: fuchsia #e879f9→#c026d3 (delegated,
+ * user visual validation pending — emerald/violet/amber/blue/red/teal/
+ * lime taken, sky/cyan brand-adjacent banned).
+ */
+import DocChrome from './doc-chrome.astro';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      titlePre: 'Una classe. ',
+      titleAccent: "Tutta l’app.",
+      titlePost: ' — la dichiari una volta, le pagine esistono già.',
+      paraA: 'Dichiari la',
+      mono: 'entity',
+      paraB: 'una volta sola nel microservizio: rotte API, voci di navigazione e le pagine list, detail, create e dict esistono già — renderizzate dall’host dalla stessa meta. La prima riga di frontend che scrivi è quella che volevi davvero custom',
+      paraC: '.',
+      byConstr: 'per costruzione',
+      winNote: '// rotte, nav e pagine derivano da questa classe',
+      facts: [
+        { lead: 'mai invisibile', rest: ' — la nav deriva dalla stessa dichiarazione che costruisce le rotte, totale e incondizionata: una entity non può più essere served-but-invisible. Una leaf scritta a mano porta solo cosmetica — icona, ordine — mai soppressione.' },
+        { lead: 'path computati', rest: ' — list/detail/create/page/dict è un closed set e entityPaths() è l’unico costruttore: i moduli computano, non scrivono letterali. Una dichiarazione malformed viene rifiutata a enrollment — prima di avvelenare il census.' },
+        { lead: 'la lista c’è già', rest: ' — search con debounce, sorting, filtri, paginazione, persistence delle colonne, sync real-time, errori RFC 7807: ogni lista parla la stessa lingua perché l’host la renderizza una volta sola per ogni entity.' },
+        { lead: 'form per placement', rest: ' — page_props.form è una placement list closed-set: l’host risolve ogni chiave contro la meta.columns servita e si rifiuta se è disallineata — una chiave sbagliata è un errore di boot, mai un campo che manca in silenzio.' },
+        { lead: 'i dict si piazzano da soli', rest: ' — extends DictEntityBase è una riga: la leaf atterra in settings/enumerators da sola, con inline editing e riordino fuori dalla scatola.' },
+        { lead: 'custom è l’eccezione', rest: ' — una pagina bespoke è un remote chunk con integrity sha256 e vendor-manifest: l’escape hatch in cui entri per scelta, mai il pedaggio che paghi per lo standard.' },
+      ],
+      comeTitle: 'Da così …',
+      effettoTitle: '… a così',
+      zeroLines: '0 righe di frontend',
+      navGroup: 'CRM',
+      colCode: 'code',
+      colName: 'display_name',
+      colStatus: 'status',
+      sheetTitle: 'Nuovo customer',
+      cancel: 'Annulla',
+      save: 'Salva',
+      statusActive: 'attivo',
+      statusDraft: 'bozza',
+    }
+  : {
+      titlePre: 'One class. ',
+      titleAccent: 'The whole app.',
+      titlePost: ' — declare it once, the pages already exist.',
+      paraA: 'You declare the',
+      mono: 'entity',
+      paraB: 'once in the microservice: API routes, navigation leaves and the list, detail, create and dict pages already exist — rendered by the host from the same meta. The first line of frontend you write is the one you actually wanted custom',
+      paraC: '.',
+      byConstr: 'by construction',
+      winNote: '// routes, nav and pages derive from this class',
+      facts: [
+        { lead: 'never invisible', rest: ' — the nav derives from the same declaration that builds the routes, total and unconditional: an entity can never be served-but-invisible again. A hand-authored leaf only carries cosmetics — icon, order — never suppression.' },
+        { lead: 'computed paths', rest: ' — list/detail/create/page/dict is a closed set and entityPaths() is the only constructor: modules compute, they never write literals. A malformed declaration is rejected at enrollment — before it can poison the census.' },
+        { lead: 'the list is already there', rest: ' — search with debounce, sorting, filters, pagination, column persistence, real-time sync, RFC 7807 errors: every list speaks the same language because the host renders it once for every entity.' },
+        { lead: 'forms by placement', rest: ' — page_props.form is a closed-set placement list: the host resolves every key against the served meta.columns and fails on drift — a wrong key is a boot error, never a silently missing field.' },
+        { lead: 'dicts place themselves', rest: ' — extends DictEntityBase is one line: the leaf lands in settings/enumerators on its own, with inline editing and reorder out of the box.' },
+        { lead: 'custom is the exception', rest: ' — a bespoke page is a remote chunk with sha256 integrity and vendor-manifest checks: the escape hatch you opt into, never the toll you pay for standard.' },
+      ],
+      comeTitle: 'From this …',
+      effettoTitle: '… to this',
+      zeroLines: '0 lines of frontend',
+      navGroup: 'CRM',
+      colCode: 'code',
+      colName: 'display_name',
+      colStatus: 'status',
+      sheetTitle: 'New customer',
+      cancel: 'Cancel',
+      save: 'Save',
+      statusActive: 'active',
+      statusDraft: 'draft',
+    };
+---
+
+<section data-entity-fe-proof class="px-6 py-24">
+  <div class="mx-auto max-w-5xl">
+    <h2 data-entity-fe-title class="text-2xl font-bold text-white sm:text-3xl">{copy.titlePre}<span data-title-accent style="background-image: linear-gradient(90deg, #e879f9, #c026d3); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}</h2>
+    <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+      <div class="min-w-0 pl-4">
+        <p class="max-w-xl text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<code class="rounded bg-slate-800 px-1 text-sky-300">{copy.mono}</code>{' '}{copy.paraB}{' '}<strong class="font-semibold text-slate-200">{copy.byConstr}</strong>{copy.paraC}</p>
+        <dl style="margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+          {copy.facts.map((fact) => (
+            <div class="proof-fact" style="border-left: 2px solid rgba(56, 189, 248, 0.35); padding-left: 0.9rem;">
+              <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em; font-family: ui-monospace, monospace;">{fact.lead}</dt>
+              <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;" set:html={fact.rest.replace(/^ — /, '')} />
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="min-w-0">
+        <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.06); padding: 0.3rem 0.8rem; font-family: ui-monospace, monospace; font-size: 11px; color: #7dd3fc;">&lt;/&gt; {copy.comeTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
+          <DocChrome path="/crm/entities/customer" />
+          <pre data-entity-fe-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">"customers"</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">@AuditTrail</span>()</div>
+<div style="white-space: pre;"><span class="text-violet-400">@Cached</span>(<span class="text-amber-400">300_000</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">CustomerEntity</span></div>
+<div style="white-space: pre;">  <span class="text-violet-400">extends</span> Clonable(Deletable(Auditable(EntityBase))) &lbrace;</div>
+<div style="white-space: pre;">  <span class="text-amber-300">@Key</span>()</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span> &rbrace;)</div>
+<div style="white-space: pre;">  uuid: UUID;</div>
+<div style="white-space: pre; margin-top: 6px;">  <span class="text-amber-300">@Unique</span>()</div>
+<div style="white-space: pre;">  <span class="text-amber-300">@SequenceField</span>(&lbrace; pattern: <span class="text-emerald-400">"CUST-&lbrace;seq:5&rbrace;"</span>, step: <span class="text-amber-400">1n</span>, start: <span class="text-amber-400">1n</span> &rbrace;)</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; length: <span class="text-amber-400">20</span>, nullable: <span class="text-amber-400">false</span> &rbrace;)</div>
+<div style="white-space: pre;">  code: string;</div>
+<div style="white-space: pre; margin-top: 6px;">  <span class="text-violet-400">@Column</span>(&lbrace; nullable: <span class="text-amber-400">true</span>, jsType: <span class="text-emerald-400">"instant"</span>, writeMode: <span class="text-emerald-400">"once"</span> &rbrace;)</div>
+<div style="white-space: pre;">  onboarding_at?: Date;</div>
+<div style="white-space: pre; margin-top: 6px;">  <span class="text-amber-300">@IanaOf</span>(<span class="text-emerald-400">"onboarding_at"</span>)</div>
+<div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; length: <span class="text-amber-400">100</span>, nullable: <span class="text-amber-400">true</span>, writeMode: <span class="text-emerald-400">"once"</span> &rbrace;)</div>
+<div style="white-space: pre;">  onboarding_time_zone?: string;</div>
+<div style="white-space: pre;">&rbrace;</div>
+<div style="white-space: pre; margin-top: 6px;"><span class="text-slate-500">{copy.winNote}</span></div>
+</pre>
+        </div>
+        <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.06); padding: 0.3rem 0.8rem; font-family: ui-monospace, monospace; font-size: 11px; color: #6ee7b7;">✓ {copy.effettoTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 shadow-2xl" data-entity-fe-preview style="position: relative; height: 320px; background: #f1f5f9;">
+          <!-- topbar — light app chrome -->
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #ffffff; border-bottom: 1px solid #e2e8f0; z-index: 2;">
+            <div style="width: 18px; height: 18px; border-radius: 5px; background: linear-gradient(135deg, #38bdf8, #6366f1); flex-shrink: 0;"></div>
+            <div style="width: 64px; height: 7px; border-radius: 4px; background: #cbd5e1;"></div>
+            <div style="width: 44px; height: 7px; border-radius: 4px; background: #e2e8f0;"></div>
+            <div style="flex: 1;"></div>
+            <div style="width: 15px; height: 15px; border-radius: 4px; background: #e2e8f0;"></div>
+            <div style="width: 15px; height: 15px; border-radius: 4px; background: #e2e8f0;"></div>
+          </div>
+          <!-- sidebar — the derived nav leaf -->
+          <div style="position: absolute; top: 34px; left: 0; bottom: 20px; width: 88px; background: #ffffff; border-right: 1px solid #e2e8f0; padding: 10px 8px; display: flex; flex-direction: column; gap: 7px;">
+            <div style="display: flex; align-items: center; gap: 5px;">
+              <div style="width: 8px; height: 8px; border-radius: 2px; background: #94a3b8;"></div>
+              <span style="font-family: ui-monospace, monospace; font-size: 8.5px; font-weight: 700; color: #475569; letter-spacing: 0.04em;">{copy.navGroup}</span>
+            </div>
+            <div style="margin-left: 6px; border-radius: 5px; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.4); padding: 4px 7px;">
+              <span style="font-family: ui-monospace, monospace; font-size: 9px; font-weight: 700; color: #0369a1;">Customers</span>
+            </div>
+            <div style="margin-left: 6px; width: 70%; height: 7px; border-radius: 3px; background: #e2e8f0;"></div>
+            <div style="margin-left: 6px; width: 55%; height: 7px; border-radius: 3px; background: #e2e8f0;"></div>
+            <div style="margin-top: 4px; display: flex; align-items: center; gap: 5px;">
+              <div style="width: 8px; height: 8px; border-radius: 2px; background: #cbd5e1;"></div>
+              <div style="width: 60%; height: 7px; border-radius: 3px; background: #e2e8f0;"></div>
+            </div>
+            <div style="flex: 1;"></div>
+            <div style="border-top: 1px solid #e2e8f0; padding-top: 6px;">
+              <div style="width: 80%; height: 7px; border-radius: 3px; background: #e2e8f0;"></div>
+            </div>
+          </div>
+          <!-- content — the host-rendered list archetype -->
+          <div style="position: absolute; top: 34px; left: 88px; right: 0; bottom: 20px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 9px;">
+            <!-- toolbar -->
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div style="width: 96px; height: 20px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; display: flex; align-items: center; padding: 0 8px;">
+                <div style="width: 60%; height: 6px; border-radius: 3px; background: #e2e8f0;"></div>
+              </div>
+              <div style="width: 40px; height: 20px; border-radius: 6px; border: 1px solid #e2e8f0; background: #f8fafc;"></div>
+              <div style="flex: 1;"></div>
+              <div style="height: 20px; border-radius: 6px; background: #0284c7; padding: 0 10px; display: flex; align-items: center;">
+                <div style="width: 34px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.85);"></div>
+              </div>
+            </div>
+            <!-- table header -->
+            <div style="display: flex; gap: 6px; padding: 4px 6px; border-bottom: 1px solid #cbd5e1;">
+              <span style="width: 52px; flex-shrink: 0; font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 700; color: #64748b; letter-spacing: 0.04em;">{copy.colCode}</span>
+              <span style="width: 64px; flex-shrink: 0; font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 700; color: #64748b; letter-spacing: 0.04em;">{copy.colName}</span>
+              <span style="font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 700; color: #64748b; letter-spacing: 0.04em;">{copy.colStatus}</span>
+            </div>
+            <!-- rows — meaningful data, the way the user actually sees it -->
+            <div style="display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-bottom: 1px solid #e2e8f0;">
+              <span style="width: 52px; flex-shrink: 0; font-family: ui-monospace, monospace; font-size: 8px; font-weight: 600; color: #0f172a; white-space: nowrap;">CUST-00042</span>
+              <span style="width: 64px; flex-shrink: 0; font-size: 8px; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Acme Corporation</span>
+              <span style="border-radius: 9999px; background: rgba(52,211,153,0.15); border: 1px solid rgba(52,211,153,0.5); padding: 1px 6px; font-size: 7px; font-weight: 600; color: #047857; white-space: nowrap;">{copy.statusActive}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-bottom: 1px solid #e2e8f0;">
+              <span style="width: 52px; flex-shrink: 0; font-family: ui-monospace, monospace; font-size: 8px; font-weight: 600; color: #0f172a; white-space: nowrap;">CUST-00043</span>
+              <span style="width: 64px; flex-shrink: 0; font-size: 8px; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Globex SPA</span>
+              <span style="border-radius: 9999px; background: rgba(52,211,153,0.15); border: 1px solid rgba(52,211,153,0.5); padding: 1px 6px; font-size: 7px; font-weight: 600; color: #047857; white-space: nowrap;">{copy.statusActive}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-bottom: 1px solid #e2e8f0;">
+              <span style="width: 52px; flex-shrink: 0; font-family: ui-monospace, monospace; font-size: 8px; font-weight: 600; color: #0f172a; white-space: nowrap;">CUST-00044</span>
+              <span style="width: 64px; flex-shrink: 0; font-size: 8px; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Initech SRL</span>
+              <span style="border-radius: 9999px; background: rgba(251,191,36,0.15); border: 1px solid rgba(251,191,36,0.55); padding: 1px 6px; font-size: 7px; font-weight: 600; color: #b45309; white-space: nowrap;">{copy.statusDraft}</span>
+            </div>
+            <div style="flex: 1;"></div>
+            <!-- kind chips — the pages that exist by construction -->
+            <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap; padding-right: 150px;">
+              <span data-kind-chip="list" style="display: inline-flex; align-items: center; gap: 4px; border-radius: 9999px; border: 1px solid rgba(2,132,199,0.4); background: rgba(2,132,199,0.08); padding: 3px 8px; font-family: ui-monospace, monospace; font-size: 8.5px; font-weight: 600; color: #0369a1;">✓ list</span>
+              <span data-kind-chip="create" style="display: inline-flex; align-items: center; gap: 4px; border-radius: 9999px; border: 1px solid rgba(2,132,199,0.4); background: rgba(2,132,199,0.08); padding: 3px 8px; font-family: ui-monospace, monospace; font-size: 8.5px; font-weight: 600; color: #0369a1;">✓ create</span>
+              <span data-kind-chip="detail" style="display: inline-flex; align-items: center; gap: 4px; border-radius: 9999px; border: 1px solid rgba(2,132,199,0.4); background: rgba(2,132,199,0.08); padding: 3px 8px; font-family: ui-monospace, monospace; font-size: 8.5px; font-weight: 600; color: #0369a1;">✓ detail</span>
+              <span data-kind-chip="dict" style="display: inline-flex; align-items: center; gap: 4px; border-radius: 9999px; border: 1px solid rgba(2,132,199,0.4); background: rgba(2,132,199,0.08); padding: 3px 8px; font-family: ui-monospace, monospace; font-size: 8.5px; font-weight: 600; color: #0369a1;">✓ dict</span>
+            </div>
+          </div>
+          <!-- backdrop — the sheet dims the list behind it -->
+          <div style="position: absolute; top: 34px; left: 88px; right: 0; bottom: 20px; background: rgba(15,23,42,0.10); z-index: 1;"></div>
+          <!-- create sheet — same decl, sheet surface (meta.create.surface sheet) -->
+          <div data-create-sheet style="position: absolute; top: 34px; right: 0; bottom: 20px; width: 150px; background: #ffffff; border-left: 1px solid #e2e8f0; box-shadow: -8px 0 18px rgba(15,23,42,0.14); z-index: 2; display: flex; flex-direction: column;">
+            <div style="display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid #e2e8f0;">
+              <span style="flex: 1; font-size: 9px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{copy.sheetTitle}</span>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </div>
+            <div style="flex: 1; padding: 9px 10px; display: flex; flex-direction: column; gap: 9px; overflow: hidden;">
+              <div>
+                <div style="font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 600; color: #475569; margin-bottom: 3px;">display_name</div>
+                <div style="border: 1px solid #cbd5e1; border-radius: 5px; background: #ffffff; padding: 4px 6px;">
+                  <span style="font-size: 8px; color: #0f172a; white-space: nowrap;">Stark Industries</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 600; color: #475569; margin-bottom: 3px;">onboarding_at</div>
+                <div style="border: 1px solid #e2e8f0; border-radius: 5px; background: #ffffff; padding: 4px 6px; display: flex; align-items: center; gap: 4px;">
+                  <div style="width: 55%; height: 6px; border-radius: 3px; background: #e2e8f0;"></div>
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" style="margin-left: auto;"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+                </div>
+              </div>
+              <div>
+                <div style="font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 600; color: #475569; margin-bottom: 3px;">onboarding_time_zone</div>
+                <div style="border: 1px solid #cbd5e1; border-radius: 5px; background: #ffffff; padding: 4px 6px; display: flex; align-items: center;">
+                  <span style="font-size: 8px; color: #0f172a;">Europe/Rome</span>
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" style="margin-left: auto;"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 8px 10px; border-top: 1px solid #e2e8f0;">
+              <span style="border: 1px solid #cbd5e1; border-radius: 5px; padding: 3px 8px; font-size: 8px; font-weight: 600; color: #475569;">{copy.cancel}</span>
+              <span style="border-radius: 5px; background: #0284c7; padding: 3px 9px; font-size: 8px; font-weight: 700; color: #ffffff;">{copy.save}</span>
+            </div>
+          </div>
+          <!-- status bar — the punchline, zero overlap by construction -->
+          <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 20px; display: flex; align-items: center; justify-content: flex-end; padding: 0 12px; background: #ffffff; border-top: 1px solid #e2e8f0; z-index: 2;">
+            <span style="font-family: ui-monospace, monospace; font-size: 8.5px; font-weight: 700; color: #a21caf; letter-spacing: 0.03em;">{copy.zeroLines}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

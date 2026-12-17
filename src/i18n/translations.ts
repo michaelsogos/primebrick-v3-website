@@ -16,20 +16,62 @@ export type LangCode = (typeof LANGUAGES)[number]['code'];
 
 export const translations = {
   en: {
+    thesis: { line1: 'The back office is already built.', line2: 'You build only your business.' },
+    story: {
+      tourLink: 'See it live in the tour',
+      frames: [
+        { kicker: 'Modularity', title: 'The shell assembles itself around your bricks', text: 'Navigation derives from module metadata — add a brick and the shell grows with it. No menu wiring, ever.' },
+        { kicker: 'Daily workflow', title: 'Your data, workable from day one', text: 'Search, filter, sort, bulk actions, view modes — the daily tools, finished before you start.' },
+        { kicker: 'Governed AI', title: 'AI inside the product, not beside it', text: 'The agent works through governed APIs — every plan reviewed before execution, every action audited, nothing silent.' },
+        { kicker: 'Audit & evidence', title: 'Every action leaves evidence', text: 'Versioned records and a frozen audit trail — compliance you can show, not just claim.' },
+        { kicker: 'Portability', title: 'Your data leaves when you say so', text: 'Exports in open formats, permission-checked — no lock-in, ever.' },
+      ],
+    },
+    vp: {
+      badge: 'Why it compounds',
+      title: 'The details that pay off every day',
+      text: 'Architectural decisions you benefit from every day you operate — not promises you’ll get around to someday (low priority).',
+      cards: [
+        { title: 'Portable identity — UUID v7', text: 'Every record carries a time-ordered UUIDv7. Export it, move it, promote it across environments — identity never depends on one database’s internal sequence.' },
+        { title: 'Navigation is derived, never wired', text: 'Declare a reference once in metadata. Every cell drills through to the record; every record links back to its filtered lists — zero hand-wired links.' },
+        { title: 'One metadata contract', text: 'Declare a field once — it exists correctly in schema, API, forms, lists, filters and translations. Enforced by the toolchain, not by conventions.' },
+        { title: 'Closed contracts, lint-enforced', text: 'Extension points are closed contracts enforced at lint time — what violates the architecture does not compile, does not ship, does not silently rot.' },
+        { title: 'Timezones per record', text: 'Every datetime carries the timezone of its business context — a deadline in Tokyo and one in New York read correctly for whoever looks, wherever the server runs.' },
+        { title: 'Six languages, managed in-product', text: 'UI and business-data translations edited where your users already work — localization is daily operations, not a release train.' },
+      ],
+    },
+    aiNative: {
+      badge: 'AI-native, end to end',
+      title: 'AI is not a feature. It’s the operating model.',
+      text: 'In PrimeBrick, AI works on both sides of the glass: your users query live business data in plain language, your builders ship through agents that follow the same architecture — and everything stays governed, audited, permissioned.',
+      cards: [
+        { title: 'For your users', text: 'Every app ships with a governed AI chat over live business data — answers filtered by the same row-level permissions as the UI. No exports, no shadow BI, no copy-paste into external tools.' },
+        { title: 'For your builders', text: 'AI agents build features inside the platform’s own contracts — closed and lint-enforced, so generated code is correct by construction and reviews like a colleague’s work.' },
+        { title: 'For your operations', text: 'Agents act through the same governed APIs your users do — every action audited and attributed to a principal. AI you can actually answer for, in front of a customer or an auditor.' },
+      ],
+    },
+    gdpr: {
+      badge: 'GDPR — Privacy-positive engineering',
+      title: 'Erasure-ready. Audit-proof. By construction.',
+      text: 'Most platforms treat privacy as policy documents. PrimeBrick builds it into the data architecture — the hard part is not deleting data, it is staying accountable and compliant while doing it. Every card below cites the legal ground it stands on.',
+      cards: [
+        { title: 'Frozen attribution', cite: 'Art. 17(3) GDPR · art. 2220 c.c.', text: 'Every business record carries its author’s name frozen at write time. The audit trail never depends on a profile surviving — attribution is part of the record, not a lookup.' },
+        { title: 'Erasure without amnesia', cite: 'Art. 17 GDPR · Art. 5(1)(c) data minimization', text: 'Personal data is architecturally separable from operational attribution: erasing a person never degrades the audit trail, and keeping the audit trail never requires keeping the person.' },
+        { title: 'Retention that enforces itself', cite: 'Art. 5(1)(e) GDPR storage limitation', text: 'Audit history is automatically partitioned and dropped after 12 months by the database itself — shipped today, not on the roadmap. Retention is infrastructure, not a policy promise.' },
+        { title: 'Lawful by design', cite: 'CJEU C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'Operational attribution is the byproduct of a work tool, not employee surveillance — the distinction courts actually draw. PrimeBrick records authorship of business records, never activity timelines.' },
+      ],
+    },
     nav: { home: 'Home', features: 'Features', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'MIT License', contact: 'Contact', thankyou: 'Thank You', virtualTour: 'Virtual Tour', useCases: 'Use Cases', investors: 'Investors' },
     hero: {
       badge: 'MIT Licensed • Open Source • Multi-Cloud',
       headlineSegments: [
         { text: 'The opinionated ' },
-        { accentText: 'backoffice' },
-        { text: ' ' },
-        { strike: 'framework', replacement: 'platform' },
+        { accentText: 'backoffice platform' },
         { text: ' for' },
       ],
       headline: 'The definitive backoffice platform',
       subheadline: 'Primebrick v3 is an open-source platform that defines infrastructure, architecture, and coding rules according to best practices. MIT license: use it in commercial projects, no strings attached.',
       ctaGithub: 'See on GitHub®',
-      ctaArchitecture: 'Discover the architecture',
       rotatingPhrases: [
         'serious builders, software architects, visionary CTOs',
         'visionary entrepreneurs who start from scratch and want fast time-to-market',
@@ -42,13 +84,14 @@ export const translations = {
         'solution architects who refuse to reinvent the wheel every sprint',
         'engineers who treat technical debt as a bug, not a feature',
         'founders who want a truly royalty-free solution for their business',
-        'SOC teams building serious software with serious rules, regardless of competence',
+        'SOC teams governing and observing serious software with serious rules, regardless of competence',
       ],
     },
     stats: { license: 'MIT License', deploy: '6+ Deploy targets', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, truly.',
-      text: 'Your infrastructure, your rules. No vendor lock-in: Primebrick runs identically from your laptop to the enterprise datacenter, from K8s cluster to the public cloud closest to your users.',
+      badge: 'Deploy anywhere',
+      text: 'Your infrastructure, your rules. No vendor lock-in: Primebrick runs identically from your laptop to the enterprise datacenter, from K8s cluster to the public cloud closest to your users. Every infrastructure piece is replaceable — your PostgreSQL, your cache, your object storage, your identity provider, your key manager. The platform adapts to what you already own.',
       labels: [
         { title: 'Self-hosted', text: 'Run on your own infrastructure' },
         { title: 'Cloud-hosted', text: 'Deploy to any public cloud' },
@@ -69,18 +112,17 @@ export const translations = {
     postgres: {
       badge: 'DB + Vector Server',
       title: 'PostgreSQL®: your database AND your vector server.',
-      text: 'Primebrick uses PostgreSQL® not just as a database, but as a vector server for generative AI. No separate vector database to manage. More database support coming soon.',
-      codeTitle: 'Vector similarity search',
-      codeLines: [
-        { prompt: '-- Find similar customers using vector embeddings', color: 'comment' },
-        { prompt: 'SELECT name, email,', color: 'normal' },
-        { prompt: '  embedding <=> $1 AS distance', color: 'keyword' },
-        { prompt: 'FROM customers', color: 'normal' },
-        { prompt: 'WHERE status = \'active\'', color: 'string' },
-        { prompt: 'ORDER BY embedding <=> $1', color: 'keyword' },
-        { prompt: 'LIMIT 5;', color: 'normal' },
-      ],
+      text: 'Primebrick uses PostgreSQL® not just as a database, but as a vector server for generative AI. No separate vector database to manage.',
       moreDbs: 'More database support coming soon',
+      features: [
+        { title: 'UUIDv7 keys', text: 'Time-ordered, index-friendly identifiers generated natively by the platform. Sequential inserts keep B-trees hot — no random-write fragmentation, no sequence contention.' },
+        { title: 'pgvector inside', text: 'Embeddings live next to your rows — vector(N) columns with native similarity operators. No separate vector database to manage, no sync drift.' },
+        { title: 'JSONB documents', text: 'Semi-structured payloads without schema gymnastics — indexed, queryable JSON beside full relational rigor.' },
+        { title: 'Full-text search', text: 'tsvector brings real text search into the same engine — stemming, ranking and language awareness, no external search cluster.' },
+        { title: 'The full type vocabulary', text: 'Arrays, timestamptz, numeric, inet, citext — a closed PostgreSQL type vocabulary, enforced at compile time. The type you declare is the type the database gets.' },
+      ],
+      byoLabel: 'Bring your own PostgreSQL',
+      byoText: 'Runs on any PostgreSQL — your managed instance on Azure, RDS, or Cloud SQL, or the one bundled with the platform.',
     },
     collaboration: {
       badge: 'Real-Time Collaboration',
@@ -91,9 +133,9 @@ export const translations = {
         { title: 'Field-level merge', text: 'When a colleague saves, their changes merge into your form field by field. Untouched fields update silently with a transient green badge. No full-page reload.' },
         { title: 'Conflict resolution', text: 'Both editing the same field? The conflict panel shows your value, their value, and the original — side by side. Pick which wins, field by field.' },
         { title: 'Optimistic locking', text: 'State-of-the-art optimistic concurrency built in. No more silent overwrites, no more lost data — just safe, conflict-free saves.' },
+        { title: 'Real-time transport included', text: 'SSE + Redis® + NATS™ power the collaboration fabric. It works on HTTP/1.1 or HTTP/2 — no WebSocket-only requirement, no extra infrastructure to design.' },
+        { title: 'One decorator to enable it', text: 'Sync is not a separate integration project. One decorator enables collaboration on an entity — zero config, ready from minute one.' },
       ],
-      techNote: 'Real-time stack: SSE + Redis® + NATS™ · Works on HTTP/1.1 or HTTP/2',
-      autoEnabled: 'One decorator to sync them all — zero config, ready from minute one',
     },
     enterprise: {
       badge: 'Enterprise-Ready',
@@ -105,6 +147,8 @@ export const translations = {
         { title: 'Multi-instance ready', text: 'Redis® is the shared cache. Pod #1 invalidates a key, pod #2 sees the miss and re-hydrates from PostgreSQL®. No NATS™ broadcaster needed. Scale the BE horizontally behind any LB — Docker®, K8s, Swarm, Azure® Container Apps, Cloud Run.' },
         { title: 'Zero vendor lock-in on cache too', text: 'Redis® is the only cache implementation shipped today, but the CachePort interface is open. Implement your own cache port for Memcached™, DragonflyDB™, or any KV store — no SDK changes needed.' },
       ],
+      byoLabel: 'Bring your own cache',
+      byoText: 'The cache layer speaks the Redis protocol — swap in Valkey, Azure Cache for Redis, ElastiCache, or your own on-premise cluster at any time.',
     },
     ai: {
       badge: 'AI Chat — Private by design',
@@ -140,7 +184,7 @@ export const translations = {
       ],
     },
     bricks: {
-      title: 'Everything you need. Nothing you don\'t.',
+      title: 'The foundations are already built.',
       text: 'We made the hard decisions once, so your teams don\'t make them every sprint. Every brick is tested, integrated, and documented.',
       cards: [
         { label: '/ AUTH', title: 'Identity & RBAC', text: 'OIDC, role management, granular schema-level permissions.' },
@@ -200,7 +244,7 @@ export const translations = {
     security: {
       badge: 'Enforced Security',
       title: 'Passkeys, WebAuthn & MFA. Built in, not bolted on.',
-      text: 'Primebrick enforces modern authentication best practices. Passkey support via WebAuthn means users authenticate with Windows Hello™, Face ID™, or Touch ID™ — no passwords to phish, no OTP codes to intercept. Multi-factor authentication is integrated at the identity layer, not added as an afterthought.',
+      text: 'Primebrick enforces modern authentication best practices. Passkey support via WebAuthn means users authenticate with Windows Hello™, Face ID™, or Touch ID™ — no passwords to phish, no OTP codes to intercept. Multi-factor authentication is integrated at the identity layer, not added as an afterthought. Passkeys are phishing-resistant MFA at the Optimal tier of the CISA Zero Trust Maturity Model v2.0 — aligned with EU NIS2 Art. 21(2) and ISO/IEC 27001:2022 A.8.5.',
       cards: [
         { title: 'Passkeys (WebAuthn)', text: 'FIDO2/WebAuthn passkey authentication. Phishing-resistant by design — no shared secrets, no replay attacks.' },
         { title: 'Windows Hello™', text: 'Biometric and PIN authentication on Windows 10/11 via Windows Hello™. No password required.' },
@@ -222,7 +266,7 @@ export const translations = {
     securityCompliance: {
       badge: 'Security Compliance',
       title: 'ISO 27001 & NIS2. Scanned, not self-reported.',
-      text: 'An automated compliance scanner reads the Primebrick source code on every build and maps security controls to ISO 27001 Annex A, NIS2 Article 21(2), and OWASP Top 10 — with file:line evidence for each control. No manual questionnaires, no self-assessment spreadsheets. Download the full report as PDF and see exactly what is compliant, what is partial, and where the evidence lives.',
+      text: 'An automated compliance scanner reads the Primebrick source code on every build and maps security controls to ISO 27001 Annex A, NIS2 Article 21(2), and OWASP Top 10 — with file:line evidence for each control. No manual questionnaires, no self-assessment spreadsheets. Download the full report as PDF and see exactly what is compliant, what is partial, and where the evidence lives. Already have an identity provider? Authentication federates upstream to Microsoft Entra, Keycloak, or any OIDC provider — your users keep their existing login.',
       cards: [
         { title: 'ISO 27001 Annex A', text: '17 controls mapped to Annex A (A.5, A.6, A.8) with evidence: RBAC, audit trail, encryption, access control, and more.' },
         { title: 'NIS2 Article 21(2)', text: 'All 10 mandatory security measures covered: incident management, business continuity, supply chain security, cryptography.' },
@@ -253,17 +297,111 @@ export const translations = {
       text: 'MIT license, open and inspectable code, deploy where you decide. Reduce time-to-market and technical debt from minute zero. No vendor lock-in, no contractual surprises.',
       bullets: ['Free commercial use (MIT)', 'Host it where needed: cloud or on-prem', 'Verifiable standards, not promises'],
     },
+    fle: {
+      badge: 'Field-Level Encryption',
+      title: 'Encrypted per record. Erased by destroying a key — even in backups.',
+      text: 'Sensitive fields are encrypted per record with a dedicated key per subject, wrapped by a root key that lives in a custody service — never in the database. Privacy here is not a policy document: it is how the bytes are written. Field security is not only GDPR: every card cites the security standard — ISO/IEC 27002, NIST, FIPS, PCI-DSS — or the legal ground it stands on.',
+      cards: [
+        { title: 'Included. For real.', cite: 'ISO/IEC 27002 A.8.27 · platform-native', text: 'Declare a field as secured in the entity class and everything else — storage, keys, masking, erasure — is wired by construction. Nothing to buy, nothing to bolt on.' },
+        { title: 'Erased even in the backups', cite: 'Art. 17 GDPR · NIST SP 800-57 key management · NIST SP 800-88 cryptographic erase', text: 'No one can physically delete rows inside backups already written. Crypto-shredding answers it: destroy the subject key and every ciphertext — live rows, backups, replicas, logs — becomes permanently unreadable, untouched.' },
+        { title: 'Security and GDPR, one mechanism', cite: 'Art. 32(1)(a) · Art. 25 GDPR · ISO/IEC 27002 A.8.24', text: 'Encryption is not a security feature with a privacy bolt-on: the same mechanism that protects the data is the one that makes erasure real. One engineering decision, two obligations satisfied.' },
+        { title: 'Never exposed without permission', cite: 'RBAC-gated reads · ISO/IEC 27002 A.8.3 · PCI-DSS Req. 7', text: 'A secured field decrypts only when the reader’s permissions explicitly allow it — everyone else sees a mask, never the value. Not in the UI, not in the API, not in exports.' },
+        { title: 'Zero performance cost', cite: 'hot-tier in-memory index', text: 'Queryable encrypted fields ride an in-memory index inside the owning process — exact match, LIKE and sorting at full speed. Cold fields stay display-only, honest by construction.' },
+        { title: 'Plaintext never touches disk', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'The database only ever stores ciphertext. Sealing happens in memory before the write, opening in memory after the read — there is no disk surface where plaintext exists.' },
+      ],
+    },
+    kms: {
+      badge: 'Key Management Service',
+      title: 'Key custody that costs nothing in steady state — the service is almost always off.',
+      text: 'Every secret in the platform converges into one custody service: keys are generated, wrapped and rotated there — and everywhere else only ciphertext exists. The root key never touches the database: it lives in the memory of the service mesh, reconstructable only through the recovery ceremony. The lifecycle follows NIST SP 800-57 key management. Bring your own when you need it: the key-custody port is designed for Azure Key Vault, Google Cloud KMS, or any Vault-compatible service.',
+      cards: [
+        {
+          title: 'Integrated. Nearly a product of its own.',
+          cite: 'platform-native',
+          text: 'Not a Vault license, not a cloud KMS bill, not an external dependency to operate. Key custody is platform code — deployed with everything else, versioned with everything else.',
+        },
+        {
+          title: 'Almost always off. Zero steady-state cost.',
+          cite: 'scale-to-zero control plane',
+          text: 'Cryptography runs locally in each service’s memory, so the KMS is control-plane only. It wakes on demand — generation, rotation, ceremony — through the mesh, then goes back to sleep. External KMSs bill you always-on; this one is off.',
+        },
+        {
+          title: 'The root key never touches the database',
+          cite: 'NIST SP 800-57 key management',
+          text: 'The database only ever holds wrapped keys. The root lives in the mesh’s RAM — a backup or database theft yields ciphertext and envelopes, never the means to open them.',
+        },
+        {
+          title: 'Recovery is a ceremony, not a panic',
+          cite: 'audited recovery ceremony',
+          text: 'The recovery passphrase is shown once, then forgotten by the system forever. Losing it is not data loss: while the mesh lives you rotate — new root, re-wrap, reseed. Every ceremony is audited.',
+        },
+        {
+          title: 'Every secret converges here',
+          cite: 'custody unification',
+          text: 'Signing keys, fabric secrets, service credentials — one custody, one lifecycle, one audit trail. Services bootstrap against it for free through their fabric identity.',
+        },
+        {
+          title: 'Nothing hardcoded, anywhere',
+          cite: 'zero hardcoded secrets',
+          text: 'No secret lives in source code, config files or environment defaults. What the platform needs sealed is sealed by construction — the hardcoded-key era is retired at the root.',
+        },
+        {
+          title: 'Never retrievable. Not even by admins.',
+          cite: 'ISO/IEC 27002:2022 5.17 · NIST SP 800-53 IA-5 · OWASP Secrets Management · Art. 32 + 5(2) GDPR',
+          text: 'Platform services consume secrets through automated delivery — no human role ever reads them. Managing a secret means rotating, revoking or expiring it, never revealing it: administration and content are separated by design, and every significant event is audit-recorded. A compromised admin account never becomes access to tenant data.',
+        },
+      ],
+    },
+    s3: {
+      badge: 'Integrated Object Storage',
+      title: 'S3-compatible object storage — inside the platform, not next to it.',
+      text: 'Files, exports, assets and attachments live in a cluster-grade object store that ships with PrimeBrick: metadata stays transactional in PostgreSQL, bytes stay out of it. Standard S3 tools and SDKs simply work — and every byte passes through the platform’s perimeter, never around it. Already invested in AWS S3? The standard API means your buckets, tooling, and SDKs interoperate — data moves freely in both directions, never locked in.',
+      cards: [
+        {
+          title: 'Speaks S3, really',
+          cite: 'S3-compatible API',
+          text: 'Point standard S3 clients and SDKs at it and they work — buckets and objects through the real API. No proprietary SDK to learn, no migration trap.',
+        },
+        {
+          title: 'Cluster-grade from day one',
+          cite: 'SeaweedFS · Raft replication',
+          text: 'Not a single-node toy that becomes a migration project: the store is clustered SeaweedFS — Raft master consensus, volume replication, horizontal scale. It starts small and grows with you.',
+        },
+        {
+          title: 'Bytes never touch PostgreSQL',
+          cite: 'architectural invariant',
+          text: 'PostgreSQL holds metadata — names, versions, permissions, scan state — transactional and searchable. Bytes live in the object layer. Your database stays fast, small and backup-friendly.',
+        },
+        {
+          title: 'Every upload is scanned',
+          cite: 'ClamAV · hash reputation',
+          text: 'Files pass asynchronous malware scanning before they can serve: hash reputation first, ClamAV deep scan after — infected goes to quarantine and admins get notified. The scanner itself is ephemeral: it exists only when there is work.',
+        },
+        {
+          title: 'Behind the platform shield',
+          cite: 'RBAC-gated proxy',
+          text: 'No direct exposure, ever. Reads and writes pass through the backend proxy where permissions are enforced — downloads use short-lived, single-use tickets. Anonymous internet sees only what you explicitly publish.',
+        },
+        {
+          title: 'Managed from the backoffice',
+          cite: 'backoffice-native',
+          text: 'Namespaces, lifecycle rules and notification policies are governed from the same admin UI as everything else — permissioned and audited. Storage is not an ops side quest.',
+        },
+      ],
+    },
     openSource: {
       title: 'Open source. Even for commercial use.',
       text: 'Primebrick v3 is released under the MIT license: you can use, modify, redistribute, and integrate it in commercial products without royalties. Code is public on GitHub®, design decisions are documented, contributions are welcome.',
       githubLink: 'GitHub® repository',
       licenseLink: 'License text',
+      heartLink: 'Our thanks to open source',
     },
     finalCta: {
-      title: 'Build your next backoffice with the right rules.',
+      title: 'Have you ever seen a backoffice like this? No, seriously — does it exist?',
       text: 'Clone the repo, follow the quick-start, and you\'re in production with an architecture your future developers will thank you for choosing.',
       ctaGithub: 'Start on GitHub®',
-      ctaDocs: 'Read the architecture',
+      ctaDocs: 'Read the documentation',
+      ctaContact: 'Get in touch',
     },
     footer: { copyright: 'Primebrick. MIT License.', company: 'Company', resources: 'Resources', allUseCases: 'All Use Cases' },
     banner: { text: "We're raising our seed round — investors, talk to us" },
@@ -284,6 +422,27 @@ export const translations = {
         legacyTitle: 'The Legacy Tax',
         legacyBody: 'Enterprises run on systems nobody dares to touch. The knowledge of why they work leaves with the people who wrote them — and every rewrite starts again from zero.',
         punchline: 'The industry treats software knowledge as a byproduct. We treat it as the product.',
+      },
+      sources: {
+        title: 'Sources & methodology',
+        items: [
+          {
+            question: 'Is €20k a realistic MVP budget?',
+            answer: `It is a market-grounded baseline, not a universal quote. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://clutch.co/directory/mobile-application-developers/pricing">Clutch’s 2026 app-development pricing guide</a> — a neutral marketplace using reviewed project data — puts most projects in the $10k–$49,999 band. A lean validation MVP can sit in the lower half of that range; complex products cost more.`,
+          },
+          {
+            question: 'Why do successful MVPs so often need a rebuild?',
+            answer: `Because speed is often bought with technical debt. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://research.chalmers.se/en/publication/507561">Besker et al., IEEE ICSME 2018</a> show that startups intentionally accumulate debt to reach the market; a <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://link.springer.com/10.1007/978-3-030-91452-3_18">growth-phase startup study</a> links that debt to later technology pivoting. This is a risk pattern, not a law: good architecture can avoid it.`,
+          },
+          {
+            question: 'Where does the €100k rebuild figure come from?',
+            answer: `It is the high-side scenario of rebuilding the real product, not the MVP again. Clutch’s data puts the average app project at $90,780 — already near a €100k budget. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://ora.ox.ac.uk/objects/uuid:a6ea9269-366c-4c7a-8b05-782f5fa3b0d2">Flyvbjerg et al.’s 5,392-project study</a> found mean IT cost overruns of 1.8× with a fat tail. €20k + €100k = €120k is therefore an evidence-grounded stress case, not a statistical average.`,
+          },
+          {
+            question: 'Why call it a tax rather than a one-off cost?',
+            answer: `Because the same debt keeps consuming engineering capacity before the rebuild even starts. Stripe’s <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://stripe.com/files/reports/the-developer-coefficient.pdf">Developer Coefficient</a> reports 13.5 hours/week on technical debt plus 3.8 on bad code in a 41.1-hour week — about 42%. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://www.sonarsource.com/resources/developer-survey-report-2026/">Sonar’s 2026 survey</a> still finds roughly 23–25% of developer time going to toil, including technical debt and legacy debugging.`,
+          },
+        ],
       },
       answer: {
         title: 'The answer — a platform where knowledge compounds',
@@ -445,21 +604,62 @@ export const translations = {
   },
 
   it: {
+    thesis: { line1: 'Il backoffice è già costruito.', line2: 'Tu costruisci solo il tuo business.' },
+    story: {
+      tourLink: 'Vedilo dal vivo nel tour',
+      frames: [
+        { kicker: 'Modularità', title: 'La shell si assembla attorno ai tuoi brick', text: 'La navigazione deriva dai metadati dei moduli — aggiungi un brick e la shell cresce con lui. Zero menu cablati, mai.' },
+        { kicker: 'Lavoro quotidiano', title: 'I tuoi dati, lavorabili dal primo giorno', text: 'Ricerca, filtri, ordinamento, azioni bulk, viste — gli strumenti di ogni giorno, finiti prima che inizi.' },
+        { kicker: 'AI governata', title: 'L’AI dentro il prodotto, non accanto', text: 'L’agente lavora tramite API governate — ogni piano revisionato prima dell’esecuzione, ogni azione auditata, niente di silenzioso.' },
+        { kicker: 'Audit ed evidenza', title: 'Ogni azione lascia evidenza', text: 'Record versionati e audit trail congelato — compliance che mostri, non solo dichiari.' },
+        { kicker: 'Portabilità', title: 'I tuoi dati escono quando lo decidi tu', text: 'Export in formati aperti, controllati dai permessi — nessun lock-in, mai.' },
+      ],
+    },
+    vp: {
+      badge: 'Perché conviene',
+      title: 'I dettagli che ripagano ogni giorno',
+      text: 'Decisioni architetturali da cui benefici ogni giorno di operatività — non promesse che un giorno (a bassa priorità) affronterai.',
+      cards: [
+        { title: 'Identità portabile — UUID v7', text: 'Ogni record porta un UUIDv7 time-ordered. Esportalo, spostalo, promuovilo tra ambienti — l’identità non dipende mai dalla sequenza interna di un database.' },
+        { title: 'Navigazione derivata, mai cablata', text: 'Dichiari un riferimento una volta nei metadati. Ogni cella apre il record; ogni record linka le sue liste filtrate — zero link cablati a mano.' },
+        { title: 'Un solo contratto di metadati', text: 'Dichiari un campo una volta — esiste correttamente in schema, API, form, liste, filtri e traduzioni. Imposto dalla toolchain, non da convenzioni.' },
+        { title: 'Contratti chiusi, lint-enforced', text: 'I punti di estensione sono contratti chiusi imposti a lint time — ciò che viola l’architettura non compila, non parte, non marcisce in silenzio.' },
+        { title: 'Fusi orari per record', text: 'Ogni datetime porta il fuso del suo contesto di business — una scadenza a Tokyo e una a New York si leggono corrette per chiunque, ovunque giri il server.' },
+        { title: 'Sei lingue, gestite nel prodotto', text: 'Traduzioni di UI e dati di business modificate dove i tuoi utenti già lavorano — la localizzazione è operatività quotidiana, non un treno di release.' },
+      ],
+    },
+    aiNative: {
+      badge: 'AI nativa, end to end',
+      title: 'L’AI non è una feature. È il modello operativo.',
+      text: 'In PrimeBrick l’AI lavora su entrambi i lati del vetro: i tuoi utenti interrogano i dati di business live in linguaggio naturale, i tuoi builder rilasciano tramite agenti che seguono la stessa architettura — e tutto resta governato, auditato, autorizzato.',
+      cards: [
+        { title: 'Per i tuoi utenti', text: 'Ogni app include una chat AI governata sui dati di business live — risposte filtrate dalle stesse permission row-level della UI. Niente export, niente shadow BI, niente copia-incolla in strumenti esterni.' },
+        { title: 'Per i tuoi builder', text: 'Gli agenti AI costruiscono feature dentro i contratti della piattaforma — chiusi e lint-enforced, così il codice generato è corretto per costruzione e si revisiona come quello di un collega.' },
+        { title: 'Per le tue operations', text: 'Gli agenti agiscono tramite le stesse API governate dei tuoi utenti — ogni azione auditata e attribuita a un principal. Un’AI di cui puoi davvero rispondere, davanti a un cliente o a un auditor.' },
+      ],
+    },
+    gdpr: {
+      badge: 'GDPR — Ingegneria privacy-positive',
+      title: 'Cancellazione vera. Audit intatto. Per costruzione.',
+      text: 'Molte piattaforme trattano la privacy come documenti di policy. PrimeBrick la costruisce nell’architettura dei dati — la parte difficile non è cancellare, è restare accountable e compliant mentre lo fai. Ogni card cita il fondamento legale su cui poggia.',
+      cards: [
+        { title: 'Attribuzione congelata', cite: 'Art. 17(3) GDPR · art. 2220 c.c.', text: 'Ogni record di business porta il nome del suo autore congelato al momento della scrittura. L’audit trail non dipende mai dalla sopravvivenza di un profilo — l’attribuzione è parte del record, non una lookup.' },
+        { title: 'Cancellazione senza amnesia', cite: 'Art. 17 GDPR · Art. 5(1)(c) minimizzazione', text: 'I dati personali sono architetturalmente separabili dall’attribuzione operativa: cancellare una persona non degrada mai l’audit trail, e conservare l’audit trail non richiede mai di conservare la persona.' },
+        { title: 'Retention che si auto-impone', cite: 'Art. 5(1)(e) GDPR limitazione della conservazione', text: 'Lo storico audit è partizionato automaticamente ed eliminato dopo 12 mesi dal database stesso — già in produzione, non in roadmap. La retention è infrastruttura, non una promessa di policy.' },
+        { title: 'Lecito per design', cite: 'CGUE C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'L’attribuzione operativa è il sottoprodotto di uno strumento di lavoro, non sorveglianza dei dipendenti — la distinzione che le corti tracciano davvero. PrimeBrick registra la paternità dei record di business, mai timeline di attività.' },
+      ],
+    },
     nav: { home: 'Home', features: 'Funzionalità', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'Licenza MIT', contact: 'Contatti', thankyou: 'Grazie', virtualTour: 'Tour Virtuale', useCases: 'Casi d\'Uso', investors: 'Investitori' },
     hero: {
       badge: 'Licenza MIT • Open Source • Multi-Cloud',
       headlineSegments: [
-        { strike: 'Il framework', replacement: 'La piattaforma' },
-        { text: ' ' },
-        { accentText: 'backoffice' },
-        { text: ' ' },
-        { strike: 'opinionato', replacement: 'opinionata' },
-        { text: ' per' },
+        { text: 'La ' },
+        { accentText: 'piattaforma backoffice' },
+        { text: ' opinionata per' },
       ],
       headline: 'La piattaforma backoffice definitiva',
       subheadline: 'Primebrick v3 è una piattaforma open-source che definisce infrastruttura, architettura e regole di codifica secondo le best practice. Licenza MIT: usalo in progetti commerciali, senza vincoli.',
       ctaGithub: 'Vedi su GitHub®',
-      ctaArchitecture: 'Scopri l\'architettura',
       rotatingPhrases: [
         'builder seri, architetti software, CTO visionari',
         'imprenditori visionari che partono da zero e vogliono un time-to-market rapido',
@@ -472,13 +672,14 @@ export const translations = {
         'solution architect che si rifiutano di reinventare la ruota a ogni sprint',
         'ingegneri che trattano il debito tecnico come un bug, non una feature',
         'founder che vogliono una soluzione davvero royalty-free per il loro business',
-        'team SOC che costruiscono software serio con regole serie, a prescindere dalla competenza',
+        'team SOC che governano e osservano software serio con regole serie, a prescindere dalla competenza',
       ],
     },
     stats: { license: 'Licenza MIT', deploy: '6+ destinazioni', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, davvero.',
-      text: 'La tua infrastruttura, le tue regole. Nessun vendor lock-in: Primebrick gira identico dal tuo laptop al datacenter aziendale, dal cluster K8s al cloud pubblico più vicino ai tuoi utenti.',
+      badge: 'Deploy ovunque',
+      text: 'La tua infrastruttura, le tue regole. Nessun vendor lock-in: Primebrick gira identico dal tuo laptop al datacenter aziendale, dal cluster K8s al cloud pubblico più vicino ai tuoi utenti. Ogni pezzo di infrastruttura è sostituibile — il tuo PostgreSQL, la tua cache, il tuo object storage, il tuo identity provider, il tuo key manager. La piattaforma si adatta a ciò che possiedi già.',
       labels: [
         { title: 'Self-hosted', text: 'Esegui sulla tua infrastruttura' },
         { title: 'Cloud-hosted', text: 'Deploy su qualsiasi cloud pubblico' },
@@ -499,18 +700,17 @@ export const translations = {
     postgres: {
       badge: 'DB + Vector Server',
       title: 'PostgreSQL®: il tuo database E il tuo vector server.',
-      text: 'Primebrick usa PostgreSQL® non solo come database, ma come vector server per l\'AI generativa. Nessun database vettoriale separato da gestire. Presto supporto per altri database.',
-      codeTitle: 'Ricerca di similarità vettoriale',
-      codeLines: [
-        { prompt: '-- Trova clienti simili usando embeddings vettoriali', color: 'comment' },
-        { prompt: 'SELECT name, email,', color: 'normal' },
-        { prompt: '  embedding <=> $1 AS distance', color: 'keyword' },
-        { prompt: 'FROM customers', color: 'normal' },
-        { prompt: 'WHERE status = \'active\'', color: 'string' },
-        { prompt: 'ORDER BY embedding <=> $1', color: 'keyword' },
-        { prompt: 'LIMIT 5;', color: 'normal' },
-      ],
+      text: 'Primebrick usa PostgreSQL® non solo come database, ma come vector server per l\'AI generativa. Nessun database vettoriale separato da gestire.',
       moreDbs: 'Presto supporto per altri database',
+      features: [
+        { title: 'Chiavi UUIDv7', text: 'Identificatori ordinati nel tempo e amici degli indici, generati nativamente dalla piattaforma. Insert sequenziali tengono i B-tree caldi — niente frammentazione da scritture casuali, niente contesa sulle sequence.' },
+        { title: 'pgvector dentro', text: 'Gli embedding vivono accanto alle tue righe — colonne vector(N) con operatori di similarità nativi. Nessun database vettoriale separato da gestire, nessun drift di sincronizzazione.' },
+        { title: 'Documenti JSONB', text: 'Payload semi-strutturati senza acrobazie di schema — JSON indicizzato e interrogabile accanto al rigore relazionale pieno.' },
+        { title: 'Ricerca full-text', text: 'tsvector porta la ricerca testuale vera nello stesso engine — stemming, ranking e consapevolezza della lingua, nessun cluster di ricerca esterno.' },
+        { title: 'Il vocabolario di tipi completo', text: 'Array, timestamptz, numeric, inet, citext — un vocabolario chiuso di tipi PostgreSQL, enforced a compile time. Il tipo che dichiari è il tipo che il database riceve.' },
+      ],
+      byoLabel: 'Porta il tuo PostgreSQL',
+      byoText: 'Gira su qualsiasi PostgreSQL — la tua istanza managed su Azure, RDS o Cloud SQL, oppure quella bundled con la piattaforma.',
     },
     collaboration: {
       badge: 'Collaborazione Real-Time',
@@ -521,9 +721,9 @@ export const translations = {
         { title: 'Merge a livello di campo', text: 'Quando un collega salva, le sue modifiche si uniscono al tuo form campo per campo. I campi non toccati si aggiornano silenziosamente con un badge verde temporaneo. Nessun reload della pagina.' },
         { title: 'Risoluzione conflitti', text: 'Entrambi state modificando lo stesso campo? Il pannello di conflitto mostra il tuo valore, il suo e l\u2019originale — affiancati. Scegli quale vince, campo per campo.' },
         { title: 'Locking ottimistico', text: 'Concorrenza ottimistica state-of-the-art integrata. Niente più sovrascritture silenziose, niente più dati persi — solo salvataggi sicuri e senza conflitti.' },
+        { title: 'Trasporto real-time incluso', text: 'SSE + Redis® + NATS™ alimentano il tessuto collaborativo. Funziona su HTTP/1.1 o HTTP/2 — nessun requisito WebSocket-only, nessuna infrastruttura extra da progettare.' },
+        { title: 'Un decorator per attivarla', text: 'La sincronizzazione non è un progetto di integrazione separato. Un decorator abilita la collaborazione su un\'entità — zero config, pronta dal primo minuto.' },
       ],
-      techNote: 'Stack real-time: SSE + Redis® + NATS™ · Funziona su HTTP/1.1 o HTTP/2',
-      autoEnabled: 'Un decorator per sincronizzarli tutti — zero config, pronto dal primo minuto',
     },
     enterprise: {
       badge: 'Pronto per l\'Enterprise',
@@ -535,6 +735,8 @@ export const translations = {
         { title: 'Pronto per multi-istanza', text: 'Redis® è la cache condivisa. Il pod #1 invalida una chiave, il pod #2 vede il miss e re-idrata da PostgreSQL®. Nessun broadcaster NATS™ necessario. Scala il BE orizzontalmente dietro qualsiasi LB — Docker®, K8s, Swarm, Azure® Container Apps, Cloud Run.' },
         { title: 'Zero vendor lock-in anche sulla cache', text: 'Redis® è l\'unica implementazione di cache fornita oggi, ma l\'interfaccia CachePort è aperta. Implementa la tua cache port per Memcached™, DragonflyDB™ o qualsiasi KV store — nessuna modifica all\'SDK necessaria.' },
       ],
+      byoLabel: 'Porta la tua cache',
+      byoText: 'Il layer di cache parla il protocollo Redis — sostituisci con Valkey, Azure Cache for Redis, ElastiCache o il tuo cluster on-premise in qualsiasi momento.',
     },
     ai: {
       badge: 'AI Chat — Privato per design',
@@ -570,11 +772,11 @@ export const translations = {
       ],
     },
     bricks: {
-      title: 'Tutto ciò che serve. Niente di più.',
+      title: 'Le fondamenta sono già costruite.',
       text: 'Abbiamo preso le decisioni difficili una volta, così i tuoi team non le prendono ogni sprint. Ogni brick è testato, integrato e documentato.',
       cards: [
         { label: '/ AUTH', title: 'Identità & RBAC', text: 'OIDC, gestione ruoli, permessi granulari a livello di schema.' },
-        { label: '/ DATA', title: 'Layer di persistenza', text: 'PostgreSQL®: server DB AND server vector per AI generativa. Soft-delete, campi di audit, operazioni bulk.' },
+        { label: '/ DATA', title: 'Layer di persistenza', text: 'PostgreSQL®: server DB E server vector per AI generativa. Soft-delete, campi di audit, operazioni bulk.' },
         { label: '/ UI', title: 'Motore backoffice', text: 'CRUD, tabelle, form, filtri generati dagli schemi di dominio.' },
         { label: '/ OBS', title: 'Osservabilità completa', text: 'OpenTelemetry integrato, tracing, metriche, log correlati.' },
         { label: '/ MULTI', title: 'Multi-tenant ready', text: 'Isolamento logico e fisico per migliaia di organizzazioni.' },
@@ -630,7 +832,7 @@ export const translations = {
     security: {
       badge: 'Sicurezza applicata',
       title: 'Passkeys, WebAuthn & MFA. Integrati, non aggiunti.',
-      text: 'Primebrick applica le migliori pratiche moderne di autenticazione. Il supporto Passkey via WebAuthn significa che gli utenti si autenticano con Windows Hello™, Face ID™, o Touch ID™ — nessuna password da phishare, nessun codice OTP da intercettare. L\'autenticazione multi-fattore è integrata al livello di identità, non aggiunta come ripensamento.',
+      text: 'Primebrick applica le migliori pratiche moderne di autenticazione. Il supporto Passkey via WebAuthn significa che gli utenti si autenticano con Windows Hello™, Face ID™, o Touch ID™ — nessuna password da phishare, nessun codice OTP da intercettare. L\'autenticazione multi-fattore è integrata al livello di identità, non aggiunta come ripensamento. Le passkey sono MFA phishing-resistant al livello Optimal del CISA Zero Trust Maturity Model v2.0 — allineate con la direttiva EU NIS2 Art. 21(2) e ISO/IEC 27001:2022 A.8.5.',
       cards: [
         { title: 'Passkeys (WebAuthn)', text: 'Autenticazione passkey FIDO2/WebAuthn. Resistente al phishing per design — nessun segreto condiviso, nessun attacco di replay.' },
         { title: 'Windows Hello™', text: 'Autenticazione biometrica e PIN su Windows 10/11 via Windows Hello™. Nessuna password richiesta.' },
@@ -652,7 +854,7 @@ export const translations = {
     securityCompliance: {
       badge: 'Conformità Sicurezza',
       title: 'ISO 27001 e NIS2. Scansionato, non auto-dichiarato.',
-      text: 'Uno scanner di conformità automatizzato legge il codice sorgente di Primebrick ad ogni build e mappa i controlli di sicurezza a ISO 27001 Allegato A, NIS2 Articolo 21(2) e OWASP Top 10 — con evidenza file:riga per ogni controllo. Nessun questionario manuale, nessun foglio di calcolo. Scarica il report completo in PDF e vedi esattamente cosa è conforme, cosa è parziale, e dove vive l\'evidenza.',
+      text: 'Uno scanner di conformità automatizzato legge il codice sorgente di Primebrick ad ogni build e mappa i controlli di sicurezza a ISO 27001 Allegato A, NIS2 Articolo 21(2) e OWASP Top 10 — con evidenza file:riga per ogni controllo. Nessun questionario manuale, nessun foglio di calcolo. Scarica il report completo in PDF e vedi esattamente cosa è conforme, cosa è parziale, e dove vive l\'evidenza. Hai già un identity provider? L\'autenticazione si federa a monte con Microsoft Entra, Keycloak o qualsiasi provider OIDC — i tuoi utenti mantengono il login esistente.',
       cards: [
         { title: 'ISO 27001 Allegato A', text: '17 controlli mappati all\'Allegato A (A.5, A.6, A.8) con evidenza: RBAC, audit trail, crittografia, controllo accessi.' },
         { title: 'NIS2 Articolo 21(2)', text: 'Tutte le 10 misure di sicurezza obbligatorie coperte: gestione incidenti, continuità aziendale, sicurezza supply chain.' },
@@ -683,17 +885,111 @@ export const translations = {
       text: 'Licenza MIT, codice aperto e ispezionabile, deploy dove decidi tu. Riduci il time-to-market e il debito tecnico dal minuto zero. Nessun vendor lock-in, nessuna sorpresa contrattuale.',
       bullets: ['Uso commerciale gratuito (MIT)', 'Host dove serve: cloud o on-prem', 'Standard verificabili, non promesse'],
     },
+    fle: {
+      badge: 'Field-Level Encryption',
+      title: 'Cifrato per record. Cancellato distruggendo una chiave — anche nei backup.',
+      text: 'I campi sensibili sono cifrati per record con una chiave dedicata per soggetto, wrappata da una root key che vive in un servizio di custody — mai nel database. La privacy qui non è un documento di policy: è come vengono scritti i byte. La field security non è solo GDPR: ogni card cita lo standard di sicurezza — ISO/IEC 27002, NIST, FIPS, PCI-DSS — o il fondamento legale su cui poggia.',
+      cards: [
+        { title: 'Inclusa. Per davvero.', cite: 'ISO/IEC 27002 A.8.27 · platform-native', text: 'Dichiari un campo secured nella entity class e tutto il resto — storage, chiavi, mascheramento, cancellazione — è cablato per costruzione. Niente da comprare, niente da imbullonare.' },
+        { title: 'Cancellato anche nei backup', cite: 'Art. 17 GDPR · NIST SP 800-57 key management · NIST SP 800-88 cryptographic erase', text: 'Nessuno può cancellare fisicamente righe dentro backup già scritti. Il crypto-shredding risponde: distruggi la chiave del soggetto e ogni ciphertext — righe live, backup, repliche, log — diventa permanentemente illeggibile, senza toccare nulla.' },
+        { title: 'Sicurezza e GDPR, un meccanismo', cite: 'Art. 32(1)(a) · Art. 25 GDPR · ISO/IEC 27002 A.8.24', text: 'La cifratura non è una feature di sicurezza con un bolt-on privacy: lo stesso meccanismo che protegge il dato è quello che rende la cancellazione vera. Una decisione di ingegneria, due obblighi soddisfatti.' },
+        { title: 'Mai esposto senza permesso', cite: 'letture RBAC-gated · ISO/IEC 27002 A.8.3 · PCI-DSS Req. 7', text: 'Un campo secured si decifra solo quando i permessi di chi legge lo permettono esplicitamente — tutti gli altri vedono una maschera, mai il valore. Né nella UI, né nelle API, né negli export.' },
+        { title: 'Zero costo di performance', cite: 'hot-tier in-memory index', text: 'I campi cifrati queryable viaggiano su un indice in-memory nel processo owner — exact match, LIKE e ordinamento a piena velocità. I campi cold restano display-only, onesti per costruzione.' },
+        { title: 'Il plaintext non tocca mai disco', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'Il database conserva solo ciphertext. Il sealing avviene in memoria prima della scrittura, l’apertura in memoria dopo la lettura — non esiste una superficie disco dove il plaintext esista.' },
+      ],
+    },
+    kms: {
+      badge: 'Key Management Service',
+      title: 'Custodia delle chiavi a costo zero in steady state — il servizio è quasi sempre spento.',
+      text: 'Ogni secret della piattaforma converge in un unico custody service: le chiavi sono generate, wrappate e ruotate lì — e ovunque altro esiste solo ciphertext. La root key non tocca mai il database: vive nella memoria del mesh dei servizi, ricostruibile solo tramite la cerimonia di recovery. Il ciclo di vita segue NIST SP 800-57 key management. Porta il tuo quando serve: la porta di custodia delle chiavi è progettata per Azure Key Vault, Google Cloud KMS o qualsiasi servizio Vault-compatible.',
+      cards: [
+        {
+          title: 'Integrato. Quasi un prodotto a sé.',
+          cite: 'platform-native',
+          text: 'Niente licenza Vault, niente bolletta cloud KMS, nessuna dipendenza esterna da operare. La custodia delle chiavi è codice della piattaforma — deployata con tutto il resto, versionata con tutto il resto.',
+        },
+        {
+          title: 'Quasi sempre spento. Costo zero in steady state.',
+          cite: 'scale-to-zero control plane',
+          text: 'La crittografia opera localmente nella memoria di ogni servizio, quindi il KMS è solo control-plane. Si sveglia on demand — generazione, rotazione, cerimonia — tramite la mesh, poi torna a dormire. I KMS esterni ti fatturano always-on; questo è spento.',
+        },
+        {
+          title: 'La root key non tocca mai il database',
+          cite: 'NIST SP 800-57 key management',
+          text: 'Il database contiene solo chiavi wrappate. La root vive nella RAM della mesh — un backup o un furto del database produce ciphertext e envelope, mai i mezzi per aprirli.',
+        },
+        {
+          title: 'Il recovery è una cerimonia, non un panico',
+          cite: 'audited recovery ceremony',
+          text: 'La passphrase di recovery è mostrata una volta, poi dimenticata dal sistema per sempre. Perderla non è data loss: finché la mesh vive si ruota — nuova root, re-wrap, reseed. Ogni cerimonia è auditata.',
+        },
+        {
+          title: 'Ogni secret converge qui',
+          cite: 'custody unification',
+          text: 'Signing key, secret del fabric, credenziali dei servizi — una custodia, un ciclo di vita, un audit trail. I servizi fanno bootstrap contro di esso gratis tramite la loro fabric identity.',
+        },
+        {
+          title: 'Niente di hardcoded, da nessuna parte',
+          cite: 'zero hardcoded secrets',
+          text: 'Nessun secret vive nel codice sorgente, nei file di config o nei default di ambiente. Ciò che la piattaforma deve sigillare è sigillato per costruzione — l’era delle chiavi hardcoded è pensionata alla radice.',
+        },
+        {
+          title: 'Mai recuperabili. Nemmeno dagli admin.',
+          cite: 'ISO/IEC 27002:2022 5.17 · NIST SP 800-53 IA-5 · OWASP Secrets Management · Art. 32 + 5(2) GDPR',
+          text: 'I servizi della piattaforma consumano i secret tramite consegna automatizzata — nessun ruolo umano li legge mai. Gestire un secret significa ruotarlo, revocarlo o farlo scadere, mai rivelarlo: amministrazione e contenuto sono separati per design, e ogni evento significativo è registrato in audit. Un account admin compromesso non diventa mai accesso ai dati dei tenant.',
+        },
+      ],
+    },
+    s3: {
+      badge: 'Object Storage Integrato',
+      title: 'Object storage S3-compatible — dentro la piattaforma, non accanto.',
+      text: 'File, export, asset e allegati vivono in un object store cluster-grade shipped con PrimeBrick: i metadati restano transazionali in PostgreSQL, i byte ne restano fuori. Tool e SDK S3 standard funzionano e basta — e ogni byte passa attraverso il perimetro della piattaforma, mai intorno. Hai già investito in AWS S3? L\'API standard significa che bucket, tooling e SDK interoperano — i dati si muovono liberamente in entrambe le direzioni, mai lock-in.',
+      cards: [
+        {
+          title: 'Parla S3, davvero',
+          cite: 'S3-compatible API',
+          text: 'Punta client e SDK S3 standard e funzionano — bucket e object attraverso la vera API. Nessun SDK proprietario da imparare, nessuna trappola di migrazione.',
+        },
+        {
+          title: 'Cluster-grade dal giorno uno',
+          cite: 'SeaweedFS · Raft replication',
+          text: 'Non un giocattolo single-node che diventa un progetto di migrazione: lo store è SeaweedFS clusterizzato — consenso Raft dei master, replicazione dei volumi, scala orizzontale. Parte piccolo e cresce con te.',
+        },
+        {
+          title: 'I byte non toccano mai PostgreSQL',
+          cite: 'architectural invariant',
+          text: 'PostgreSQL contiene i metadati — nomi, versioni, permessi, stato di scan — transazionali e ricercabili. I byte vivono nel layer object. Il tuo database resta veloce, piccolo e backup-friendly.',
+        },
+        {
+          title: 'Ogni upload è scansionato',
+          cite: 'ClamAV · hash reputation',
+          text: 'I file passano la scansione malware asincrona prima di poter servire: prima la hash reputation, poi la deep scan ClamAV — l’infetto va in quarantena e gli admin sono notificati. Lo scanner stesso è effimero: esiste solo quando c’è lavoro.',
+        },
+        {
+          title: 'Dietro lo shield della piattaforma',
+          cite: 'RBAC-gated proxy',
+          text: 'Nessuna esposizione diretta, mai. Letture e scritture passano dal proxy backend dove i permessi sono enforced — i download usano ticket short-lived a uso singolo. Internet anonimo vede solo ciò che pubblichi esplicitamente.',
+        },
+        {
+          title: 'Gestito dal backoffice',
+          cite: 'backoffice-native',
+          text: 'Namespace, regole di lifecycle e policy di notifica sono governate dalla stessa admin UI di tutto il resto — permissioned e auditate. Lo storage non è un side quest ops.',
+        },
+      ],
+    },
     openSource: {
       title: 'Open source. Anche per uso commerciale.',
       text: 'Primebrick v3 è rilasciato sotto licenza MIT: puoi usare, modificare, ridistribuire e integrare in prodotti commerciali senza royalty. Il codice è pubblico su GitHub®, le decisioni di design sono documentate, i contributi sono benvenuti.',
       githubLink: 'Repository GitHub®',
       licenseLink: 'Testo della licenza',
+      heartLink: 'Il nostro grazie all\'open source',
     },
     finalCta: {
-      title: 'Costruisci il tuo prossimo backoffice con le regole giuste.',
+      title: 'Hai mai visto un backoffice così? No, sul serio, esiste ?',
       text: 'Clona il repo, segui il quick-start, e sei in produzione con un\'architettura per cui i tuoi futuri sviluppatori ti ringrazieranno.',
       ctaGithub: 'Inizia su GitHub®',
-      ctaDocs: 'Leggi l\'architettura',
+      ctaDocs: 'Leggi la Documentazione',
+      ctaContact: 'Contattaci',
     },
     footer: { copyright: 'Primebrick. Licenza MIT.', company: 'Azienda', resources: 'Risorse', allUseCases: 'Tutti i Casi d\'Uso' },
     banner: { text: 'Stiamo raccogliendo il nostro seed round — investitori, parliamone' },
@@ -714,6 +1010,27 @@ export const translations = {
         legacyTitle: 'La Legacy Tax',
         legacyBody: 'Le aziende girano su sistemi che nessuno osa toccare. La conoscenza del perché funzionano se ne va con chi li ha scritti — e ogni riscrittura riparte da zero.',
         punchline: "L'industria tratta la conoscenza del software come un sottoprodotto. Noi la trattiamo come il prodotto.",
+      },
+      sources: {
+        title: 'Fonti e metodologia',
+        items: [
+          {
+            question: '€20k sono un budget realistico per un MVP?',
+            answer: `È una baseline di mercato, non un preventivo universale. La <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://clutch.co/directory/mobile-application-developers/pricing">guida 2026 ai prezzi di sviluppo app di Clutch</a> — marketplace neutrale basato su progetti recensiti — colloca la maggior parte dei progetti nella fascia $10k–$49.999. Un MVP di validazione snello può stare nella metà bassa; i prodotti complessi costano di più.`,
+          },
+          {
+            question: 'Perché gli MVP di successo devono spesso essere ricostruiti?',
+            answer: `Perché la velocità è spesso comprata con debito tecnico. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://research.chalmers.se/en/publication/507561">Besker et al., IEEE ICSME 2018</a> mostrano che le startup accumulano intenzionalmente debito per arrivare sul mercato; uno <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://link.springer.com/10.1007/978-3-030-91452-3_18">studio sulle startup in fase di crescita</a> collega quel debito a successivi pivot tecnologici. È un pattern di rischio, non una legge: una buona architettura può evitarlo.`,
+          },
+          {
+            question: 'Da dove viene la cifra di €100k per la ricostruzione?',
+            answer: `È lo scenario alto della ricostruzione del prodotto reale, non di un secondo MVP. I dati Clutch indicano un costo medio per progetto app di $90.780 — già vicino a un budget da €100k. Lo <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://ora.ox.ac.uk/objects/uuid:a6ea9269-366c-4c7a-8b05-782f5fa3b0d2">studio Flyvbjerg et al. su 5.392 progetti</a> ha trovato sforamenti medi di costo IT pari a 1,8× con una coda pesante. €20k + €100k = €120k è quindi uno stress case fondato su evidenze, non una media statistica.`,
+          },
+          {
+            question: 'Perché chiamarla tassa e non costo una tantum?',
+            answer: `Perché lo stesso debito continua a consumare capacità ingegneristica prima ancora della ricostruzione. Il <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://stripe.com/files/reports/the-developer-coefficient.pdf">Developer Coefficient</a> di Stripe riporta 13,5 ore/settimana sul debito tecnico più 3,8 sul bad code in una settimana da 41,1 ore — circa il 42%. Il <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://www.sonarsource.com/resources/developer-survey-report-2026/">survey 2026 di Sonar</a> trova ancora circa il 23–25% del tempo sviluppatore in toil, inclusi debito tecnico e debugging legacy.`,
+          },
+        ],
       },
       answer: {
         title: 'La risposta — una piattaforma dove la conoscenza si accumula',
@@ -875,21 +1192,62 @@ export const translations = {
   },
 
   de: {
+    thesis: { line1: 'Das Backoffice ist bereits gebaut.', line2: 'Du baust nur noch dein Business.' },
+    story: {
+      tourLink: 'Live in der Tour ansehen',
+      frames: [
+        { kicker: 'Modularität', title: 'Die Shell assembliert sich um deine Bricks', text: 'Navigation leitet sich aus Modul-Metadaten ab — füge einen Brick hinzu und die Shell wächst mit. Nie Menü-Verdrahtung.' },
+        { kicker: 'Täglicher Workflow', title: 'Deine Daten, ab Tag eins nutzbar', text: 'Suche, Filter, Sortierung, Bulk-Aktionen, Ansichten — die täglichen Werkzeuge, fertig bevor du anfängst.' },
+        { kicker: 'KI unter Governance', title: 'KI im Produkt, nicht daneben', text: 'Der Agent arbeitet über APIs unter Governance — jeder Plan vor Ausführung reviewt, jede Aktion auditiert, nichts im Verborgenen.' },
+        { kicker: 'Audit & Evidenz', title: 'Jede Aktion hinterlässt Evidenz', text: 'Versionierte Datensätze und ein eingefrorener Audit-Trail — Compliance, die du zeigen kannst, nicht nur behauptest.' },
+        { kicker: 'Portabilität', title: 'Deine Daten gehen, wenn du es sagst', text: 'Exports in offenen Formaten, berechtigungsgeprüft — kein Lock-in, niemals.' },
+      ],
+    },
+    vp: {
+      badge: 'Warum es sich lohnt',
+      title: 'Die Details, die sich jeden Tag auszahlen',
+      text: 'Architektonische Entscheidungen, von denen du jeden Betriebstag profitierst — keine Versprechen, die du irgendwann (mit niedriger Priorität) angehst.',
+      cards: [
+        { title: 'Portable Identität — UUID v7', text: 'Jeder Datensatz trägt eine zeitgeordnete UUIDv7. Exportiere sie, verschiebe sie, überführe sie zwischen Umgebungen — die Identität hängt nie von der internen Sequenz einer Datenbank ab.' },
+        { title: 'Navigation ist abgeleitet, nie verdrahtet', text: 'Deklariere eine Referenz einmal in den Metadaten. Jede Zelle drillt zum Datensatz durch; jeder Datensatz verlinkt zurück auf seine gefilterten Listen — null handverdrahtete Links.' },
+        { title: 'Ein Metadaten-Vertrag', text: 'Deklariere ein Feld einmal — es existiert korrekt in Schema, API, Formularen, Listen, Filtern und Übersetzungen. Durchgesetzt von der Toolchain, nicht von Konventionen.' },
+        { title: 'Geschlossene Verträge, lint-enforced', text: 'Erweiterungspunkte sind geschlossene Verträge, die zur Lint-Zeit durchgesetzt werden — was die Architektur verletzt, kompiliert nicht, shippt nicht, verrottet nicht lautlos.' },
+        { title: 'Zeitzonen pro Datensatz', text: 'Jeder Datetime trägt die Zeitzone seines Geschäftskontexts — eine Frist in Tokio und eine in New York lesen sich korrekt für alle, egal wo der Server läuft.' },
+        { title: 'Sechs Sprachen, im Produkt gepflegt', text: 'UI- und Geschäftsdaten-Übersetzungen dort bearbeitet, wo deine Nutzer bereits arbeiten — Lokalisierung ist täglicher Betrieb, kein Release-Zug.' },
+      ],
+    },
+    aiNative: {
+      badge: 'KI-native, durchgängig',
+      title: 'KI ist kein Feature. Sie ist das Betriebsmodell.',
+      text: 'In PrimeBrick arbeitet die KI auf beiden Seiten der Scheibe: deine Nutzer fragen live Geschäftsdaten in natürlicher Sprache ab, deine Builder shippen über Agenten, die derselben Architektur folgen — und alles bleibt unter Governance, auditiert, berechtigt.',
+      cards: [
+        { title: 'Für deine Nutzer', text: 'Jede App shippt mit einem KI-Chat unter Governance über live Geschäftsdaten — Antworten gefiltert von denselben Row-Level-Berechtigungen wie die UI. Keine Exports, kein Shadow-BI, kein Copy-Paste in externe Tools.' },
+        { title: 'Für deine Builder', text: 'KI-Agenten bauen Features innerhalb der Plattform-Verträge — geschlossen und lint-enforced, sodass generierter Code korrekt by construction ist und sich reviewt wie die Arbeit eines Kollegen.' },
+        { title: 'Für deine Operations', text: 'Agenten handeln unter Governance über dieselben APIs wie deine Nutzer — jede Aktion auditiert und einem Principal zugeordnet. KI, für die du wirklich Rechenschaft ablegen kannst — vor einem Kunden oder einem Auditor.' },
+      ],
+    },
+    gdpr: {
+      badge: 'DSGVO — Privacy-positives Engineering',
+      title: 'Löschbereit. Audit-sicher. Per Konstruktion.',
+      text: 'Die meisten Plattformen behandeln Datenschutz als Policy-Dokumente. PrimeBrick baut ihn in die Datenarchitektur — das Schwierige ist nicht das Löschen, sondern accountable und compliant zu bleiben, während man es tut. Jede Karte zitiert die Rechtsgrundlage, auf der sie steht.',
+      cards: [
+        { title: 'Eingefrorene Zurechnung', cite: 'Art. 17(3) DSGVO · art. 2220 c.c.', text: 'Jeder Geschäftsdatensatz trägt den Namen seines Autors, eingefroren zum Schreibzeitpunkt. Der Audit-Trail hängt nie vom Überleben eines Profils ab — Zurechnung ist Teil des Datensatzes, kein Lookup.' },
+        { title: 'Löschung ohne Amnesie', cite: 'Art. 17 DSGVO · Art. 5(1)(c) Datenminimierung', text: 'Personenbezogene Daten sind architektonisch von der operativen Zurechnung trennbar: Eine Person zu löschen degradiert nie den Audit-Trail, und den Audit-Trail zu behalten erfordert nie, die Person zu behalten.' },
+        { title: 'Aufbewahrung, die sich selbst durchsetzt', cite: 'Art. 5(1)(e) DSGVO Speicherbegrenzung', text: 'Die Audit-Historie wird automatisch partitioniert und nach 12 Monaten von der Datenbank selbst gelöscht — heute bereits in Produktion, nicht in der Roadmap. Aufbewahrung ist Infrastruktur, kein Policy-Versprechen.' },
+        { title: 'Rechtmäßig by design', cite: 'EuGH C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'Operative Zurechnung ist das Nebenprodukt eines Arbeitswerkzeugs, nicht Mitarbeiterüberwachung — die Unterscheidung, die Gerichte wirklich ziehen. PrimeBrick zeichnet die Urheberschaft von Geschäftsdatensätzen auf, nie Aktivitäts-Timelines.' },
+      ],
+    },
     nav: { home: 'Startseite', features: 'Funktionen', docs: 'Doku', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'MIT-Lizenz', contact: 'Kontakt', thankyou: 'Danke', virtualTour: 'Virtuelle Tour', useCases: 'Anwendungsfälle', investors: 'Investoren' },
     hero: {
       badge: 'MIT-Lizenziert • Open Source • Multi-Cloud',
       headlineSegments: [
-        { strike: 'Das', replacement: 'Die' },
-        { text: ' Opinionated ' },
-        { accentText: 'Backoffice' },
-        { text: '-' },
-        { strike: 'Framework', replacement: 'Plattform' },
+        { text: 'Die opinionated ' },
+        { accentText: 'Backoffice-Plattform' },
         { text: ' für' },
       ],
       headline: 'Die definitive Backoffice-Plattform',
       subheadline: 'Primebrick v3 ist eine Open-Source-Plattform, die Infrastruktur, Architektur und Codierungsregeln nach Best Practices definiert. MIT-Lizenz: kommerzielle Nutzung ohne Einschränkungen.',
       ctaGithub: 'Auf GitHub® ansehen',
-      ctaArchitecture: 'Architektur entdecken',
       rotatingPhrases: [
         'seriöse Builder, Softwarearchitekten, visionäre CTOs',
         'visionäre Unternehmer, die bei null anfangen und schnelle Time-to-Market wollen',
@@ -902,13 +1260,14 @@ export const translations = {
         'Solution Architects, die sich weigern, das Rad in jedem Sprint neu zu erfinden',
         'Ingenieure, die technische Schulden als Bug behandeln, nicht als Feature',
         'Gründer, die eine wirklich lizenzfreie Lösung für ihr Geschäft wollen',
-        'SOC-Teams, die ernsthafte Software mit ernsthaften Regeln bauen, unabhängig von der Kompetenz',
+        'SOC-Teams, die ernsthafte Software mit ernsthaften Regeln steuern und überwachen, unabhängig von der Kompetenz',
       ],
     },
     stats: { license: 'MIT-Lizenz', deploy: '6+ Deploy-Ziele', lockin: 'Zero Vendor Lock-in' },
     multicloud: {
       title: 'Multi-cloud, wirklich.',
-      text: 'Ihre Infrastruktur, Ihre Regeln. Kein Vendor Lock-in: Primebrick läuft identisch vom Laptop bis zum Enterprise-Rechenzentrum, vom K8s-Cluster zur öffentlichen Cloud.',
+      badge: 'Überall deploybar',
+      text: 'Ihre Infrastruktur, Ihre Regeln. Kein Vendor Lock-in: Primebrick läuft identisch vom Laptop bis zum Enterprise-Rechenzentrum, vom K8s-Cluster zur öffentlichen Cloud. Jedes Infrastrukturteil ist austauschbar — Ihr PostgreSQL, Ihr Cache, Ihr Object Storage, Ihr Identity-Provider, Ihr Key Manager. Die Plattform passt sich dem an, was Sie bereits besitzen.',
       labels: [
         { title: 'Self-hosted', text: 'Auf eigener Infrastruktur ausführen' },
         { title: 'Cloud-hosted', text: 'In jeder öffentlichen Cloud deployen' },
@@ -929,18 +1288,17 @@ export const translations = {
     postgres: {
       badge: 'DB + Vector Server',
       title: 'PostgreSQL®: Ihre Datenbank UND Ihr Vektorserver.',
-      text: 'Primebrick nutzt PostgreSQL® nicht nur als Datenbank, sondern als Vektorserver für generative KI. Keine separate Vektordatenbank zu verwalten. Weitere Datenbank-Unterstützung folgt bald.',
-      codeTitle: 'Vektor-Ähnlichkeitssuche',
-      codeLines: [
-        { prompt: '-- Ähnliche Kunden über Vektor-Embeddings finden', color: 'comment' },
-        { prompt: 'SELECT name, email,', color: 'normal' },
-        { prompt: '  embedding <=> $1 AS distance', color: 'keyword' },
-        { prompt: 'FROM customers', color: 'normal' },
-        { prompt: 'WHERE status = \'active\'', color: 'string' },
-        { prompt: 'ORDER BY embedding <=> $1', color: 'keyword' },
-        { prompt: 'LIMIT 5;', color: 'normal' },
-      ],
+      text: 'Primebrick nutzt PostgreSQL® nicht nur als Datenbank, sondern als Vektorserver für generative KI. Keine separate Vektordatenbank zu verwalten.',
       moreDbs: 'Weitere Datenbank-Unterstützung folgt bald',
+      features: [
+        { title: 'UUIDv7-Schlüssel', text: 'Zeitlich geordnete, indexfreundliche Identifikatoren, nativ von der Plattform generiert. Sequenzielle Inserts halten B-Trees heiß — keine Fragmentierung durch Zufallsschreibungen, keine Sequence-Konflikte.' },
+        { title: 'pgvector integriert', text: 'Embeddings leben neben Ihren Zeilen — vector(N)-Spalten mit nativen Ähnlichkeitsoperatoren. Keine separate Vektordatenbank zu verwalten, kein Sync-Drift.' },
+        { title: 'JSONB-Dokumente', text: 'Semi-strukturierte Payloads ohne Schema-Akrobatik — indexiertes, abfragbares JSON neben voller relationaler Strenge.' },
+        { title: 'Volltextsuche', text: 'tsvector bringt echte Textsuche in dieselbe Engine — Stemming, Ranking und Sprachbewusstsein, kein externer Suchcluster.' },
+        { title: 'Das volle Typvokabular', text: 'Arrays, timestamptz, numeric, inet, citext — ein geschlossenes PostgreSQL-Typvokabular, zur Compilezeit erzwungen. Der deklarierte Typ ist der Typ, den die Datenbank bekommt.' },
+      ],
+      byoLabel: 'Bringen Sie Ihr eigenes PostgreSQL mit',
+      byoText: 'Läuft auf jedem PostgreSQL — Ihrer verwalteten Instanz auf Azure, RDS oder Cloud SQL oder der mit der Plattform gebundelten.',
     },
     collaboration: {
       badge: 'Echtzeit-Kollaboration',
@@ -951,9 +1309,9 @@ export const translations = {
         { title: 'Zusammenführung auf Feldebene', text: 'Wenn ein Kollege speichert, werden seine Änderungen Feld für Feld in Ihr Formular eingemischt. Unberührte Felder aktualisieren sich still mit einem temporären grünen Badge. Kein Neuladen der Seite.' },
         { title: 'Konfliktlösung', text: 'Beide bearbeiten dasselbe Feld? Das Konflikt-Panel zeigt Ihren Wert, seinen Wert und das Original — Seite an Seite. Wählen Sie, welcher gewinnt, Feld für Feld.' },
         { title: 'Optimistisches Locking', text: 'State-of-the-art optimistische Nebenläufigkeit eingebaut. Keine stillen Überschreibungen mehr, keine verlorenen Daten mehr — nur sichere, konfliktfreie Speicherungen.' },
+        { title: 'Echtzeit-Transport inklusive', text: 'SSE + Redis® + NATS™ bilden das Kollaborations-Fabric. Es funktioniert über HTTP/1.1 oder HTTP/2 — keine WebSocket-only-Voraussetzung, keine zusätzliche Infrastruktur zu entwerfen.' },
+        { title: 'Ein Decorator zur Aktivierung', text: 'Synchronisierung ist kein separates Integrationsprojekt. Ein Decorator aktiviert Zusammenarbeit für eine Entität — ohne Konfiguration, ab Minute eins bereit.' },
       ],
-      techNote: 'Echtzeit-Stack: SSE + Redis® + NATS™ · Funktioniert auf HTTP/1.1 oder HTTP/2',
-      autoEnabled: 'Ein Decorator, um sie alle zu synchronisieren — zero Config, ab Minute eins bereit',
     },
     enterprise: {
       badge: 'Enterprise-Tauglich',
@@ -965,6 +1323,8 @@ export const translations = {
         { title: 'Multi-Instanz-fähig', text: 'Redis® ist der gemeinsame Cache. Pod #1 invalidiert einen Key, Pod #2 sieht den Miss und rehydriert von PostgreSQL®. Kein NATS™-Broadcaster nötig. Skalieren Sie das BE horizontal hinter jedem LB — Docker®, K8s, Swarm, Azure® Container Apps, Cloud Run.' },
         { title: 'Zero Vendor Lock-in auch beim Cache', text: 'Redis® ist heute die einzige mitgelieferte Cache-Implementierung, aber das CachePort-Interface ist offen. Implementieren Sie Ihren eigenen Cache-Port für Memcached™, DragonflyDB™ oder jeden KV-Store — keine SDK-Änderungen nötig.' },
       ],
+      byoLabel: 'Bringen Sie Ihren eigenen Cache mit',
+      byoText: 'Der Cache-Layer spricht das Redis-Protokoll — jederzeit austauschbar gegen Valkey, Azure Cache for Redis, ElastiCache oder Ihren eigenen On-Premise-Cluster.',
     },
     ai: {
       badge: 'AI Chat — Private by design',
@@ -974,7 +1334,7 @@ export const translations = {
         { title: 'Integriert & Privat', text: 'AI Chat lebt in Ihrem Backoffice. Prompts, Antworten und Konversationen verlassen nie Ihre Infrastruktur. Das LLM läuft als lokaler Container — standardmäßig keine Cloud-Aufrufe.' },
         { title: 'Qwen3™ — Apache 2.0', text: 'Standardmodell: Qwen3™-4B-Instruct-2507, lizenziert unter Apache 2.0. Läuft auf CPU mit ~2,5 GB RAM. Keine GPU erforderlich, keine kommerziellen Lizenzen, kein Vendor-Lock-in.' },
         { title: 'OpenAI®-compatible', text: 'Die Runtime stellt eine OpenAI®-compatible API bereit. Wechseln Sie zu OpenAI®, Anthropic™, Zhipu™ GLM™, DeepSeek™, Groq™ oder jedem compatible Provider, indem Sie einen Config-Schlüssel ändern. Ihr Code bleibt derselbe.' },
-        { title: 'Compliance-bereit', text: 'All-Apache-2.0-Stack (mistral.rs™, Qwen3™, Vercel AI SDK™, pgvector™). Air-gapped-Deployment unterstützt. GDPR-aligned: keine Datenübertragung an LLM-Provider von Drittanbietern. Geeignet für regulierte Branchen.' },
+        { title: 'Compliance-bereit', text: 'All-Apache-2.0-Stack (mistral.rs™, Qwen3™, Vercel KI SDK™, pgvector™). Air-gapped-Deployment unterstützt. DSGVO-aligned: keine Datenübertragung an LLM-Provider von Drittanbietern. Geeignet für regulierte Branchen.' },
       ],
       privacyNote: 'Keine Daten verlassen Ihre Infrastruktur. Die Standardkonfiguration läuft zu 100% On-Premise. Cloud-LLM ist optional und Opt-in — Sie konfigurieren sie explizit, wenn Sie sie wollen.',
       privacyBadge: 'Keine Daten verlassen Ihre Infrastruktur',
@@ -1000,7 +1360,7 @@ export const translations = {
       ],
     },
     bricks: {
-      title: 'Alles was Sie brauchen. Nichts, was Sie nicht brauchen.',
+      title: 'Das Fundament ist bereits gelegt.',
       text: 'Wir haben die schweren Entscheidungen einmal getroffen, damit Ihre Teams sie nicht jeden Sprint treffen. Jeder Baustein ist getestet, integriert und dokumentiert.',
       cards: [
         { label: '/ AUTH', title: 'Identität & RBAC', text: 'OIDC, Rollenverwaltung, granulare Berechtigungen auf Schema-Ebene.' },
@@ -1029,9 +1389,9 @@ export const translations = {
       text: 'Vom Browser zur Datenbank — klare Ports, Protokolle und Datenfluss. Dockerisiert für lokale Entwicklung, Terraform®-bereit für Produktion.',
     },
     knowledgePipeline: {
-      badge: 'AI Knowledge-Pipeline',
+      badge: 'KI Knowledge-Pipeline',
       title: 'Von MDX-Docs zu RAG — end to end.',
-      text: 'Docs werden als MDX in jedem Repo geschrieben, von CI synchronisiert, lokal mit Transformers.js™ eingebettet und in pgvector™ gespeichert. Der AI-Microservice ruft Kontext ab und sendet Prompts an einen separaten LLM-Container — standardmäßig keine Cloud-Aufrufe.',
+      text: 'Docs werden als MDX in jedem Repo geschrieben, von CI synchronisiert, lokal mit Transformers.js™ eingebettet und in pgvector™ gespeichert. Der KI-Microservice ruft Kontext ab und sendet Prompts an einen separaten LLM-Container — standardmäßig keine Cloud-Aufrufe.',
     },
     architecture: {
       badge: 'Architektur',
@@ -1060,7 +1420,7 @@ export const translations = {
     security: {
       badge: 'Durchgesetzte Sicherheit',
       title: 'Passkeys, WebAuthn & MFA. Integriert, nicht aufgesetzt.',
-      text: 'Primebrick setzt moderne Best Practices der Authentifizierung durch. Passkey-Unterstützung via WebAuthn bedeutet, dass Benutzer sich mit Windows Hello™, Face ID™ oder Touch ID™ authentifizieren — keine Passwörter zu phishen, keine OTP-Codes abzufangen. Multi-Faktor-Authentifizierung ist auf der Identitätsebene integriert, nicht nachträglich hinzugefügt.',
+      text: 'Primebrick setzt moderne Best Practices der Authentifizierung durch. Passkey-Unterstützung via WebAuthn bedeutet, dass Benutzer sich mit Windows Hello™, Face ID™ oder Touch ID™ authentifizieren — keine Passwörter zu phishen, keine OTP-Codes abzufangen. Multi-Faktor-Authentifizierung ist auf der Identitätsebene integriert, nicht nachträglich hinzugefügt. Passkeys sind phishing-resistant MFA im Optimal-Tier des CISA Zero Trust Maturity Model v2.0 — ausgerichtet auf EU NIS2 Art. 21(2) und ISO/IEC 27001:2022 A.8.5.',
       cards: [
         { title: 'Passkeys (WebAuthn)', text: 'FIDO2/WebAuthn-Passkey-Authentifizierung. Phishing-resistent per Design — keine gemeinsamen Geheimnisse, keine Replay-Angriffe.' },
         { title: 'Windows Hello™', text: 'Biometrische und PIN-Authentifizierung auf Windows 10/11 via Windows Hello™. Kein Passwort erforderlich.' },
@@ -1082,7 +1442,7 @@ export const translations = {
     securityCompliance: {
       badge: 'Sicherheits-Compliance',
       title: 'ISO 27001 & NIS2. Gescannt, nicht selbst gemeldet.',
-      text: 'Ein automatisierter Compliance-Scanner liest den Primebrick-Quellcode bei jedem Build und ordnet Sicherheitskontrollen ISO 27001 Anhang A, NIS2 Artikel 21(2) und OWASP Top 10 zu — mit Datei:Zeile-Evidenz für jede Kontrolle. Keine manuellen Fragebögen, keine Tabellen. Laden Sie den vollständigen Bericht als PDF herunter.',
+      text: 'Ein automatisierter Compliance-Scanner liest den Primebrick-Quellcode bei jedem Build und ordnet Sicherheitskontrollen ISO 27001 Anhang A, NIS2 Artikel 21(2) und OWASP Top 10 zu — mit Datei:Zeile-Evidenz für jede Kontrolle. Keine manuellen Fragebögen, keine Tabellen. Laden Sie den vollständigen Bericht als PDF herunter. Sie haben bereits einen Identity-Provider? Die Authentifizierung föderiert upstream zu Microsoft Entra, Keycloak oder jedem OIDC-Provider — Ihre Nutzer behalten ihren bestehenden Login.',
       cards: [
         { title: 'ISO 27001 Anhang A', text: '17 Kontrollen zugeordnet zu Anhang A (A.5, A.6, A.8) mit Evidenz: RBAC, Audit-Trail, Verschlüsselung, Zugriffskontrolle.' },
         { title: 'NIS2 Artikel 21(2)', text: 'Alle 10 obligatorischen Sicherheitsmaßnahmen abgedeckt: Incident Management, Business Continuity, Supply Chain Security.' },
@@ -1092,16 +1452,16 @@ export const translations = {
       cta: { label: 'Compliance-Bericht ansehen', href: 'https://docs.primebrick.dev/getting-started/compliance-assessment' },
     },
     dataPrivacy: {
-      badge: 'GDPR & CCPA',
+      badge: 'DSGVO & CCPA',
       title: 'Privacy by Design. Mit Evidenz.',
-      text: 'Primebrick implementiert GDPR- und CCPA-Anforderungen auf Code-Ebene: Multi-Tenant-Datenisolation, Soft-Delete mit Wiederherstellung, Audit-Trails für Artikel 30, Datenminimierung durch Feld-Level-Zugriffskontrolle. Der automatisierte Scanner verifiziert diese Kontrollen gegen den tatsächlichen Quellcode.',
+      text: 'Primebrick implementiert DSGVO- und CCPA-Anforderungen auf Code-Ebene: Multi-Tenant-Datenisolation, Soft-Delete mit Wiederherstellung, Audit-Trails für Artikel 30, Datenminimierung durch Feld-Level-Zugriffskontrolle. Der automatisierte Scanner verifiziert diese Kontrollen gegen den tatsächlichen Quellcode.',
       cards: [
-        { title: 'GDPR Artikel 32', text: 'Sicherheit der Verarbeitung: Verschlüsselung, Multi-Tenant-Isolation, Audit-Trails. Verifiziert durch Code-Pattern-Scanning.' },
-        { title: 'GDPR Artikel 17', text: 'Recht auf Löschung: Soft-Delete mit deleted_at-Spalte und Wiederherstellungsfunktion. Daten sind wiederherstellbar.' },
+        { title: 'DSGVO Artikel 32', text: 'Sicherheit der Verarbeitung: Verschlüsselung, Multi-Tenant-Isolation, Audit-Trails. Verifiziert durch Code-Pattern-Scanning.' },
+        { title: 'DSGVO Artikel 17', text: 'Recht auf Löschung: Soft-Delete mit deleted_at-Spalte und Wiederherstellungsfunktion. Daten sind wiederherstellbar.' },
         { title: 'CCPA §1798.150', text: 'Verbraucherdatenschutz: Zugriffskontrollen, Audit-Trails und Datenminimierung zugeordnet zum California Consumer Privacy Act.' },
-        { title: 'Artikel 30 Aufzeichnungen', text: 'Automatisierte Audit-Trail-Protokollierung erfüllt GDPR Artikel 30 Anforderungen. Jede CRUD-Operation wird protokolliert.' },
+        { title: 'Artikel 30 Aufzeichnungen', text: 'Automatisierte Audit-Trail-Protokollierung erfüllt DSGVO Artikel 30 Anforderungen. Jede CRUD-Operation wird protokolliert.' },
       ],
-      cta: { label: 'GDPR & CCPA Bewertung ansehen', href: 'https://docs.primebrick.dev/getting-started/compliance-assessment' },
+      cta: { label: 'DSGVO & CCPA Bewertung ansehen', href: 'https://docs.primebrick.dev/getting-started/compliance-assessment' },
     },
     forDevs: {
       title: 'Weniger Boilerplate, mehr Wert.',
@@ -1113,17 +1473,111 @@ export const translations = {
       text: 'MIT-Lizenz, offener und prüfbarer Code, deploy wo Sie entscheiden. Reduzieren Sie Time-to-Market und technische Schulden ab Minute Null. Kein Vendor Lock-in, keine vertraglichen Überraschungen.',
       bullets: ['Kostenlose kommerzielle Nutzung (MIT)', 'Hosten wo nötig: Cloud oder On-prem', 'Überprüfbare Standards, keine Versprechen'],
     },
+    fle: {
+      badge: 'Field-Level Encryption',
+      title: 'Pro Record verschlüsselt. Gelöscht durch Schlüsselvernichtung — selbst in Backups.',
+      text: 'Sensible Felder werden pro Record mit einem eigenen Schlüssel pro Subjekt verschlüsselt, gewrappt von einem Root-Key in einem Custody-Service — niemals in der Datenbank. Privacy ist hier kein Policy-Dokument: sie ist, wie die Bytes geschrieben werden. Field-Security ist nicht nur DSGVO: jede Karte zitiert den Security-Standard — ISO/IEC 27002, NIST, FIPS, PCI-DSS — oder den Rechtsgrund, auf dem sie steht.',
+      cards: [
+        { title: 'Inklusive. Wirklich.', cite: 'ISO/IEC 27002 A.8.27 · plattform-nativ', text: 'Deklariere ein Feld als secured in der Entity-Klasse und alles andere — Storage, Schlüssel, Maskierung, Löschung — ist per Konstruktion verdrahtet. Nichts zu kaufen, nichts anzuflanschen.' },
+        { title: 'Selbst in den Backups gelöscht', cite: 'Art. 17 DSGVO · NIST SP 800-57 key management · NIST SP 800-88 Cryptographic Erase', text: 'Niemand kann Zeilen in bereits geschriebenen Backups physisch löschen. Crypto-Shredding antwortet: vernichte den Subjekt-Schlüssel und jedes Ciphertext — Live-Zeilen, Backups, Repliken, Logs — wird permanent unlesbar, unberührt.' },
+        { title: 'Security und DSGVO, ein Mechanismus', cite: 'Art. 32(1)(a) · Art. 25 DSGVO · ISO/IEC 27002 A.8.24', text: 'Verschlüsselung ist kein Security-Feature mit Privacy-Bolt-on: derselbe Mechanismus, der die Daten schützt, macht die Löschung real. Eine Ingenieursentscheidung, zwei Pflichten erfüllt.' },
+        { title: 'Nie ohne Berechtigung exponiert', cite: 'RBAC-gated reads · ISO/IEC 27002 A.8.3 · PCI-DSS Req. 7', text: 'Ein Secured-Feld entschlüsselt nur, wenn die Berechtigungen des Lesers es explizit erlauben — alle anderen sehen eine Maske, nie den Wert. Weder in der UI noch in der API noch in Exports.' },
+        { title: 'Null Performance-Kosten', cite: 'Hot-Tier-In-Memory-Index', text: 'Abfragbare verschlüsselte Felder reiten auf einem In-Memory-Index im Owner-Prozess — Exact-Match, LIKE und Sortierung mit voller Geschwindigkeit. Cold-Felder bleiben display-only, ehrlich per Konstruktion.' },
+        { title: 'Plaintext berührt nie die Disk', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'Die Datenbank speichert ausschließlich Ciphertext. Sealing geschieht im Speicher vor dem Schreiben, Öffnen im Speicher nach dem Lesen — es gibt keine Disk-Oberfläche, auf der Plaintext existiert.' },
+      ],
+    },
+    kms: {
+      badge: 'Key Management Service',
+      title: 'Schlüsselverwahrung zum Nulltarif im Steady State — der Service ist fast immer aus.',
+      text: 'Jedes Secret der Plattform konvergiert in einen Custody-Service: Schlüssel werden dort generiert, gewrappt und rotiert — und überall sonst existiert nur Ciphertext. Der Root-Key berührt nie die Datenbank: er lebt im Speicher der Service-Mesh, rekonstruierbar nur durch die Recovery-Zeremonie. Der Lebenszyklus folgt NIST SP 800-57 Key Management. Bringen Sie bei Bedarf Ihren eigenen mit: Die Schlüsselverwahrungs-Schnittstelle ist für Azure Key Vault, Google Cloud KMS oder jeden Vault-kompatiblen Dienst ausgelegt.',
+      cards: [
+        {
+          title: 'Integriert. Beinahe ein Produkt für sich.',
+          cite: 'platform-native',
+          text: 'Keine Vault-Lizenz, keine Cloud-KMS-Rechnung, keine externe Abhängigkeit zum Betreiben. Schlüsselverwahrung ist Plattform-Code — mit allem anderen deployt, mit allem anderen versioniert.',
+        },
+        {
+          title: 'Fast immer aus. Null Kosten im Steady State.',
+          cite: 'scale-to-zero control plane',
+          text: 'Kryptographie läuft lokal im Speicher jedes Services, der KMS ist daher nur Control-Plane. Er wacht on demand auf — Generation, Rotation, Zeremonie — durch die Mesh und schläft wieder ein. Externe KMSs stellen Always-on in Rechnung; dieser ist aus.',
+        },
+        {
+          title: 'Der Root-Key berührt nie die Datenbank',
+          cite: 'NIST SP 800-57 key management',
+          text: 'Die Datenbank hält ausschließlich gewrappte Schlüssel. Der Root lebt im RAM der Mesh — ein Backup oder Datenbankdiebstahl ergibt Ciphertext und Envelopes, nie die Mittel sie zu öffnen.',
+        },
+        {
+          title: 'Recovery ist eine Zeremonie, keine Panik',
+          cite: 'audited recovery ceremony',
+          text: 'Die Recovery-Passphrase wird einmal gezeigt und dann für immer vom System vergessen. Sie zu verlieren ist kein Datenverlust: solange die Mesh lebt, rotiert man — neuer Root, Re-Wrap, Reseed. Jede Zeremonie ist auditiert.',
+        },
+        {
+          title: 'Jedes Secret konvergiert hier',
+          cite: 'custody unification',
+          text: 'Signing Keys, Fabric-Secrets, Service-Credentials — eine Verwahrung, ein Lebenszyklus, ein Audit-Trail. Services bootstrappen gratis dagegen durch ihre Fabric-Identität.',
+        },
+        {
+          title: 'Nichts hardcodiert, nirgendwo',
+          cite: 'zero hardcoded secrets',
+          text: 'Kein Secret lebt in Source-Code, Config-Dateien oder Environment-Defaults. Was die Plattform versiegelt braucht, ist per Konstruktion versiegelt — die Ära hardcodierter Schlüssel ist an der Wurzel pensioniert.',
+        },
+        {
+          title: 'Nie abrufbar. Nicht einmal durch Admins.',
+          cite: 'ISO/IEC 27002:2022 5.17 · NIST SP 800-53 IA-5 · OWASP Secrets Management · Art. 32 + 5(2) DSGVO',
+          text: 'Plattform-Services konsumieren Secrets durch automatisierte Zustellung — keine menschliche Rolle liest sie jemals. Ein Secret zu verwalten bedeutet, es zu rotieren, zu widerrufen oder ablaufen zu lassen — niemals es offenzulegen: Verwaltung und Inhalt sind per Design getrennt, und jedes signifikante Ereignis wird audit-festgehalten. Ein kompromittierter Admin-Account wird niemals zum Zugriff auf Tenant-Daten.',
+        },
+      ],
+    },
+    s3: {
+      badge: 'Integrierter Object Storage',
+      title: 'S3-kompatibler Object Storage — in der Plattform, nicht daneben.',
+      text: 'Dateien, Exports, Assets und Anhänge leben in einem Cluster-grade Object Store, der mit PrimeBrick shipped: Metadaten bleiben transaktional in PostgreSQL, Bytes bleiben draußen. Standard-S3-Tools und SDKs funktionieren einfach — und jedes Byte passiert den Perimeter der Plattform, nie außenherum. Bereits in AWS S3 investiert? Die Standard-API bedeutet, dass Buckets, Tooling und SDKs interoperieren — Daten bewegen sich frei in beide Richtungen, niemals Lock-in.',
+      cards: [
+        {
+          title: 'Spricht wirklich S3',
+          cite: 'S3-compatible API',
+          text: 'Standard-S3-Clients und SDKs darauf richten und sie funktionieren — Buckets und Objekte über die echte API. Kein proprietäres SDK zu lernen, keine Migrationsfalle.',
+        },
+        {
+          title: 'Cluster-grade ab Tag eins',
+          cite: 'SeaweedFS · Raft replication',
+          text: 'Kein Single-Node-Spielzeug, das zum Migrationsprojekt wird: der Store ist geclustertes SeaweedFS — Raft-Master-Konsens, Volume-Replikation, horizontale Skalierung. Startet klein und wächst mit.',
+        },
+        {
+          title: 'Bytes berühren nie PostgreSQL',
+          cite: 'architectural invariant',
+          text: 'PostgreSQL hält Metadaten — Namen, Versionen, Berechtigungen, Scan-Status — transaktional und durchsuchbar. Bytes leben im Object-Layer. Die Datenbank bleibt schnell, klein und backup-freundlich.',
+        },
+        {
+          title: 'Jeder Upload wird gescannt',
+          cite: 'ClamAV · hash reputation',
+          text: 'Dateien durchlaufen asynchrones Malware-Scanning bevor sie servieren können: erst Hash-Reputation, dann ClamAV-Deep-Scan — Infiziertes geht in Quarantäne und Admins werden benachrichtigt. Der Scanner selbst ist ephemer: er existiert nur bei Arbeit.',
+        },
+        {
+          title: 'Hinter dem Plattform-Shield',
+          cite: 'RBAC-gated proxy',
+          text: 'Nie direkte Exposition. Lese- und Schreibzugriffe laufen über den Backend-Proxy, wo Berechtigungen enforced werden — Downloads nutzen kurzlebige Single-Use-Tickets. Das anonyme Internet sieht nur, was du explizit publizierst.',
+        },
+        {
+          title: 'Aus dem Backoffice verwaltet',
+          cite: 'backoffice-native',
+          text: 'Namespaces, Lifecycle-Regeln und Notification-Policies werden wie alles andere über dieselbe Admin-UI verwaltet — berechtigt und auditiert. Storage ist kein Ops-Nebenquest.',
+        },
+      ],
+    },
     openSource: {
       title: 'Open Source. Auch für kommerzielle Nutzung.',
       text: 'Primebrick v3 ist unter der MIT-Lizenz veröffentlicht: verwenden, ändern, weiterverbreiten und in kommerziellen Produkten integrieren ohne Lizenzgebühren. Code ist öffentlich auf GitHub®.',
       githubLink: 'GitHub®-Repository',
       licenseLink: 'Lizenztext',
+      heartLink: 'Unser Dank an Open Source',
     },
     finalCta: {
-      title: 'Bauen Sie Ihr nächstes Backoffice mit den richtigen Regeln.',
+      title: 'Haben Sie schon einmal ein Backoffice wie dieses gesehen? Nein, im Ernst — existiert es?',
       text: 'Repo klonen, Quick-Start folgen, und Sie sind in Produktion mit einer Architektur, für die Ihre zukünftigen Entwickler dankbar sein werden.',
       ctaGithub: 'Auf GitHub® starten',
-      ctaDocs: 'Architektur lesen',
+      ctaDocs: 'Dokumentation lesen',
+      ctaContact: 'Kontaktiere uns',
     },
     footer: { copyright: 'Primebrick. MIT-Lizenz.', company: 'Unternehmen', resources: 'Ressourcen', allUseCases: 'Alle Anwendungsfälle' },
     banner: { text: 'Wir sammeln unsere Seed-Runde — Investoren, sprechen Sie mit uns' },
@@ -1145,13 +1599,34 @@ export const translations = {
         legacyBody: 'Unternehmen laufen auf Systemen, die niemand anzufassen wagt. Das Wissen, warum sie funktionieren, geht mit denen, die sie geschrieben haben — und jede Neuentwicklung beginnt wieder bei null.',
         punchline: 'Die Branche behandelt Software-Wissen als Nebenprodukt. Wir behandeln es als das Produkt.',
       },
+      sources: {
+        title: 'Quellen & Methodik',
+        items: [
+          {
+            question: 'Sind 20k€ ein realistisches MVP-Budget?',
+            answer: `Es ist eine marktgestützte Baseline, kein universelles Angebot. Der <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://clutch.co/directory/mobile-application-developers/pricing">Clutch-Preisguide 2026 für App-Entwicklung</a> — ein neutrales Marktplatz-Verzeichnis mit Daten aus verifizierten Projekten — ordnet die meisten Projekte in der Bandbreite von $10k–$49.999 ein. Ein schlankes Validierungs-MVP kann in der unteren Hälfte liegen; komplexe Produkte kosten mehr.`,
+          },
+          {
+            question: 'Warum müssen erfolgreiche MVPs so oft neu gebaut werden?',
+            answer: `Weil Geschwindigkeit oft mit technischen Schulden erkauft wird. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://research.chalmers.se/en/publication/507561">Besker et al., IEEE ICSME 2018</a> zeigen, dass Startups absichtlich Schulden aufbauen, um den Markt zu erreichen; eine <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://link.springer.com/10.1007/978-3-030-91452-3_18">Studie von Startups in der Wachstumsphase</a> verbindet diese Schulden mit späterem technologischem Pivoting. Das ist ein Risikomuster, kein Gesetz: gute Architektur kann es vermeiden.`,
+          },
+          {
+            question: 'Woher kommt die Zahl von 100k€ für den Neuaufbau?',
+            answer: `Sie ist das High-End-Szenario für den Bau des echten Produkts, nicht eines zweiten MVP. Clutch beziffert die durchschnittlichen Projektkosten einer App auf $90.780 — bereits nahe einem Budget von 100k€. Die <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://ora.ox.ac.uk/objects/uuid:a6ea9269-366c-4c7a-8b05-782f5fa3b0d2">Flyvbjerg-Studie mit 5.392 Projekten</a> fand mittlere IT-Kostenüberschreitungen von 1,8× mit einem Fat Tail. 20k€ + 100k€ = 120k€ ist daher ein evidenzgestützter Stressfall, kein statistischer Durchschnitt.`,
+          },
+          {
+            question: 'Warum nennen wir es eine Steuer und nicht einen einmaligen Aufwand?',
+            answer: `Weil dieselben Schulden schon vor dem Neuaufbau Engineering-Kapazität verbrauchen. Stripes <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://stripe.com/files/reports/the-developer-coefficient.pdf">Developer Coefficient</a> berichtet 13,5 Stunden/Woche für technische Schulden plus 3,8 für schlechten Code in einer 41,1-Stunden-Woche — etwa 42%. Die <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://www.sonarsource.com/resources/developer-survey-report-2026/">Sonar-Umfrage 2026</a> findet weiterhin rund 23–25% der Entwicklerzeit für Toil, einschließlich technischer Schulden und Legacy-Debugging.`,
+          },
+        ],
+      },
       answer: {
         title: 'Die Antwort — eine Plattform, auf der Wissen wächst',
-        body: 'PrimeBrick ist eine Open-Source-Plattform (MIT), auf der Geschäftsfähigkeiten als Bricks gebaut werden: atomare, wiederverwendbare, versionierbare Software-Assets. Auth, RBAC, Audit und AI sind eingebaut — und kein Lock-in: Alles ist Code, den Sie besitzen.',
+        body: 'PrimeBrick ist eine Open-Source-Plattform (MIT), auf der Geschäftsfähigkeiten als Bricks gebaut werden: atomare, wiederverwendbare, versionierbare Software-Assets. Auth, RBAC, Audit und KI sind eingebaut — und kein Lock-in: Alles ist Code, den Sie besitzen.',
         items: [
           { title: 'Der Brick', body: 'Die atomare Einheit wiederverwendbarer Geschäftsfähigkeit — verpacktes Wissen, nicht verpackter Boilerplate.' },
           { title: 'Open Source, MIT', body: 'Kein Lock-in, keine Lizenzgebühren. Die Plattform ist ein Commons; der Wert liegt in dem, was darauf gebaut wird.' },
-          { title: 'Alles eingebaut', body: 'Auth, RBAC, Audit, AI-Unterstützung — die Infrastruktur, die jede Business-App neu baut, einmal gelöst.' },
+          { title: 'Alles eingebaut', body: 'Auth, RBAC, Audit, KI-Unterstützung — die Infrastruktur, die jede Business-App neu baut, einmal gelöst.' },
         ],
       },
       economy: {
@@ -1166,9 +1641,9 @@ export const translations = {
       },
       whyNow: {
         title: 'Warum jetzt',
-        body: 'AI und Cloud commoditisieren die Produktion von Code. Wenn jeder Software produzieren kann, verschiebt sich der dauerhafte Vorteil zu dem, der wiederverwendbares Geschäftswissen besitzt. Die fehlende Schicht zwischen Low-Level-Frameworks und echten Geschäftsanwendungen ist genau dort, wo PrimeBrick sitzt.',
+        body: 'KI und Cloud commoditisieren die Produktion von Code. Wenn jeder Software produzieren kann, verschiebt sich der dauerhafte Vorteil zu dem, der wiederverwendbares Geschäftswissen besitzt. Die fehlende Schicht zwischen Low-Level-Frameworks und echten Geschäftsanwendungen ist genau dort, wo PrimeBrick sitzt.',
         items: [
-          'AI schreibt Code — aber nicht das Wissen, was man bauen soll. Dieses Wissen ist das Asset.',
+          'KI schreibt Code — aber nicht das Wissen, was man bauen soll. Dieses Wissen ist das Asset.',
           'Unternehmen schreiben ihre Legacy-Systeme jetzt neu; wer dieses Wissen erfasst, gewinnt das nächste Jahrzehnt.',
           'Open-Source-Distribution erlaubt einem kleinen Team, eine Plattformschicht zu besetzen, die einst Hunderte erforderte.',
         ],
@@ -1294,7 +1769,7 @@ export const translations = {
         shell:    { title: 'Die Shell',               desc: 'Anatomie der App-Shell: Org- & Modul-Umschalter, dynamische Sidebar-Nav aus /meta, Command-Palette, IANA-Zeitzone, Theme-Umschalter, Health-Badge.', megaDesc: 'Die Shell, die jeden Brick umhüllt.' },
         entities: { title: 'Entitätslisten-Tabelle',  desc: 'Das Aushängeschild: Suche, erweiterte Filter, IANA-Datetime-Umschalter, Spaltenwähler, fixierte Spalten, Auswahl, Massenaktionen, Exporte, CRUD, Vorschau.', megaDesc: 'Suchen, filtern, bearbeiten, exportieren.' },
         exports:  { title: 'Exporte',                 desc: 'XLSX-, CSV-, HTML-, PDF- und E-Mail-optimierte Exporte mit Live-Vorschau-Dock und Scope-Auswahl.', megaDesc: 'XLSX, CSV, PDF, E-Mail.' },
-        aiChat:   { title: 'E2E-verschlüsselte AI Chat — Private by Design', desc: 'Im Backoffice integrierter AI-Assistent mit SSE-Streaming, RAG-Zitaten und clientseitigen Tool-Aufrufen. LLM läuft lokal — keine Daten verlassen Ihre Infra.', megaDesc: 'Private AI, lokales LLM.' },
+        aiChat:   { title: 'E2E-verschlüsselte AI Chat — Private by Design', desc: 'Im Backoffice integrierter KI-Assistent mit SSE-Streaming, RAG-Zitaten und clientseitigen Tool-Aufrufen. LLM läuft lokal — keine Daten verlassen Ihre Infra.', megaDesc: 'Private KI, lokales LLM.' },
         security: { title: 'Sicherheit & Step-Up',    desc: 'Passkey/WebAuthn-Registrierung & Login mit biometrischen Zeremonien, plus MFA-Step-Up-Modal für kritische Aktionen.', megaDesc: 'Passkeys, MFA, Step-Up.' },
         versions: { title: 'Versionsverlauf & Fehler', desc: 'Audit-Zeitleiste mit Aktions-Icons und Feld-level-Diffs, plus zentralisiertes Fehler-Panel mit nach Auswirkung farbigen Event-Karten.', megaDesc: 'Audit-Trail + Fehler-Panel.' },
         modules:  { title: 'Modulare Bricks',         desc: 'Modulliste mit Health-Status, dynamischen Einstellungen aus config_entries und selbst-registrierenden Microservices, entdeckt via /meta.', megaDesc: 'Selbst-registrierende Module.' },
@@ -1305,19 +1780,62 @@ export const translations = {
   },
 
   es: {
+    thesis: { line1: 'El back office ya está construido.', line2: 'Tú construyes solo tu negocio.' },
+    story: {
+      tourLink: 'Verlo en vivo en el tour',
+      frames: [
+        { kicker: 'Modularidad', title: 'La shell se ensambla alrededor de tus bricks', text: 'La navegación se deriva de los metadatos de los módulos — añade un brick y la shell crece con él. Cero menús cableados, nunca.' },
+        { kicker: 'Trabajo diario', title: 'Tus datos, utilizables desde el día uno', text: 'Búsqueda, filtros, ordenación, acciones bulk, vistas — las herramientas de cada día, terminadas antes de que empieces.' },
+        { kicker: 'IA gobernada', title: 'La IA dentro del producto, no al lado', text: 'El agente trabaja mediante APIs gobernadas — cada plan revisado antes de la ejecución, cada acción auditada, nada en silencio.' },
+        { kicker: 'Auditoría y evidencia', title: 'Cada acción deja evidencia', text: 'Registros versionados y un audit trail congelado — compliance que puedes mostrar, no solo declarar.' },
+        { kicker: 'Portabilidad', title: 'Tus datos salen cuando tú lo decides', text: 'Exports en formatos abiertos, controlados por permisos — sin lock-in, nunca.' },
+      ],
+    },
+    vp: {
+      badge: 'Por qué conviene',
+      title: 'Los detalles que rinden cada día',
+      text: 'Decisiones arquitectónicas de las que te beneficias cada día de operación — no promesas que algún día (con baja prioridad) abordarás.',
+      cards: [
+        { title: 'Identidad portable — UUID v7', text: 'Cada registro lleva un UUIDv7 ordenado en el tiempo. Expórtalo, muévelo, promuévelo entre entornos — la identidad nunca depende de la secuencia interna de una base de datos.' },
+        { title: 'La navegación se deriva, nunca se cablea', text: 'Declara una referencia una vez en los metadatos. Cada celda profundiza hasta el registro; cada registro enlaza de vuelta a sus listas filtradas — cero enlaces cableados a mano.' },
+        { title: 'Un solo contrato de metadatos', text: 'Declara un campo una vez — existe correctamente en esquema, API, formularios, listas, filtros y traducciones. Impuesto por la toolchain, no por convenciones.' },
+        { title: 'Contratos cerrados, lint-enforced', text: 'Los puntos de extensión son contratos cerrados impuestos en tiempo de lint — lo que viola la arquitectura no compila, no se despliega, no se pudre en silencio.' },
+        { title: 'Zonas horarias por registro', text: 'Cada datetime lleva la zona horaria de su contexto de negocio — un plazo en Tokio y uno en Nueva York se leen correctamente para quien mire, donde sea que corra el servidor.' },
+        { title: 'Seis idiomas, gestionados en el producto', text: 'Traducciones de UI y datos de negocio editadas donde tus usuarios ya trabajan — la localización es operación diaria, no un tren de release.' },
+      ],
+    },
+    aiNative: {
+      badge: 'IA nativa, end to end',
+      title: 'La IA no es una feature. Es el modelo operativo.',
+      text: 'En PrimeBrick, la IA trabaja en ambos lados del cristal: tus usuarios consultan datos de negocio en vivo en lenguaje natural, tus builders despliegan mediante agentes que siguen la misma arquitectura — y todo permanece gobernado, auditado, autorizado.',
+      cards: [
+        { title: 'Para tus usuarios', text: 'Cada app se entrega con un chat de IA gobernado sobre datos de negocio en vivo — respuestas filtradas por los mismos permisos row-level que la UI. Sin exports, sin shadow BI, sin copiar-pegar en herramientas externas.' },
+        { title: 'Para tus builders', text: 'Los agentes de IA construyen features dentro de los contratos de la plataforma — cerrados y lint-enforced, así que el código generado es correcto por construcción y se revisa como el trabajo de un colega.' },
+        { title: 'Para tus operations', text: 'Los agentes actúan mediante las mismas APIs gobernadas que tus usuarios — cada acción auditada y atribuida a un principal. Una IA de la que realmente puedes responder, frente a un cliente o un auditor.' },
+      ],
+    },
+    gdpr: {
+      badge: 'RGPD — Ingeniería privacy-positive',
+      title: 'Borrado real. Auditoría intacta. Por construcción.',
+      text: 'La mayoría de las plataformas tratan la privacidad como documentos de política. PrimeBrick la construye en la arquitectura de datos — la parte difícil no es borrar, es seguir siendo accountable y compliant mientras lo haces. Cada tarjeta cita el fundamento legal sobre el que se apoya.',
+      cards: [
+        { title: 'Atribución congelada', cite: 'Art. 17(3) RGPD · art. 2220 c.c.', text: 'Cada registro de negocio lleva el nombre de su autor congelado al momento de la escritura. El audit trail nunca depende de la supervivencia de un perfil — la atribución es parte del registro, no una lookup.' },
+        { title: 'Borrado sin amnesia', cite: 'Art. 17 RGPD · Art. 5(1)(c) minimización', text: 'Los datos personales son arquitectónicamente separables de la atribución operativa: borrar a una persona nunca degrada el audit trail, y conservar el audit trail nunca requiere conservar a la persona.' },
+        { title: 'Retención que se autoimpone', cite: 'Art. 5(1)(e) RGPD limitación de conservación', text: 'El historial de auditoría se particiona automáticamente y se elimina después de 12 meses por la propia base de datos — ya en producción, no en la roadmap. La retención es infraestructura, no una promesa de política.' },
+        { title: 'Lícito por diseño', cite: 'TJUE C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'La atribución operativa es el subproducto de una herramienta de trabajo, no vigilancia de empleados — la distinción que los tribunales realmente trazan. PrimeBrick registra la autoría de los registros de negocio, nunca timelines de actividad.' },
+      ],
+    },
     nav: { home: 'Inicio', features: 'Características', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'Licencia MIT', contact: 'Contacto', thankyou: 'Gracias', virtualTour: 'Tour Virtual', useCases: 'Casos de Uso', investors: 'Inversores' },
     hero: {
       badge: 'Licencia MIT • Open Source • Multi-Cloud',
       headlineSegments: [
-        { strike: 'El framework', replacement: 'La plataforma' },
-        { text: ' ' },
-        { accentText: 'backoffice' },
+        { text: 'La ' },
+        { accentText: 'plataforma backoffice' },
         { text: ' opinionated para' },
       ],
       headline: 'La plataforma backoffice definitiva',
       subheadline: 'Primebrick v3 es una plataforma open-source que define infraestructura, arquitectura y reglas de codificación según las mejores prácticas. Licencia MIT: úsalo en proyectos comerciales sin ataduras.',
       ctaGithub: 'Ver en GitHub®',
-      ctaArchitecture: 'Descubre la arquitectura',
       rotatingPhrases: [
         'builders serios, arquitectos de software, CTOs visionarios',
         'emprendedores visionarios que empiezan desde cero y quieren un time-to-market rápido',
@@ -1330,13 +1848,14 @@ export const translations = {
         'solution architects que se niegan a reinventar la rueda en cada sprint',
         'ingenieros que tratan la deuda técnica como un bug, no como una feature',
         'fundadores que quieren una solución realmente royalty-free para su negocio',
-        'equipos SOC que construyen software serio con reglas serias, sin importar la competencia',
+        'equipos SOC que gobiernan y observan software serio con reglas serias, sin importar la competencia',
       ],
     },
     stats: { license: 'Licencia MIT', deploy: '6+ destinos', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, de verdad.',
-      text: 'Tu infraestructura, tus reglas. Sin vendor lock-in: Primebrick funciona igual desde tu laptop hasta el datacenter empresarial, del cluster K8s a la nube pública más cercana.',
+      badge: 'Deploy en cualquier lugar',
+      text: 'Tu infraestructura, tus reglas. Sin vendor lock-in: Primebrick funciona igual desde tu laptop hasta el datacenter empresarial, del cluster K8s a la nube pública más cercana. Cada pieza de infraestructura es reemplazable — tu PostgreSQL, tu caché, tu object storage, tu proveedor de identidad, tu gestor de claves. La plataforma se adapta a lo que ya posees.',
       labels: [
         { title: 'Self-hosted', text: 'Ejecuta en tu propia infraestructura' },
         { title: 'Cloud-hosted', text: 'Despliega en cualquier nube pública' },
@@ -1357,18 +1876,17 @@ export const translations = {
     postgres: {
       badge: 'DB + Vector Server',
       title: 'PostgreSQL®: tu base de datos Y tu servidor vectorial.',
-      text: 'Primebrick usa PostgreSQL® no solo como base de datos, sino como servidor vectorial para IA generativa. Sin base de datos vectorial separada que gestionar. Pronto más soporte de bases de datos.',
-      codeTitle: 'Búsqueda de similitud vectorial',
-      codeLines: [
-        { prompt: '-- Encuentra clientes similares usando embeddings vectoriales', color: 'comment' },
-        { prompt: 'SELECT name, email,', color: 'normal' },
-        { prompt: '  embedding <=> $1 AS distance', color: 'keyword' },
-        { prompt: 'FROM customers', color: 'normal' },
-        { prompt: 'WHERE status = \'active\'', color: 'string' },
-        { prompt: 'ORDER BY embedding <=> $1', color: 'keyword' },
-        { prompt: 'LIMIT 5;', color: 'normal' },
-      ],
+      text: 'Primebrick usa PostgreSQL® no solo como base de datos, sino como servidor vectorial para IA generativa. Sin base de datos vectorial separada que gestionar.',
       moreDbs: 'Pronto más soporte de bases de datos',
+      features: [
+        { title: 'Claves UUIDv7', text: 'Identificadores ordenados en el tiempo y amigables con los índices, generados nativamente por la plataforma. Inserts secuenciales mantienen los B-trees calientes — sin fragmentación por escrituras aleatorias, sin contención de secuencias.' },
+        { title: 'pgvector integrado', text: 'Los embeddings viven junto a tus filas — columnas vector(N) con operadores de similitud nativos. Sin base de datos vectorial separada que gestionar, sin drift de sincronización.' },
+        { title: 'Documentos JSONB', text: 'Payloads semi-estructurados sin acrobacias de esquema — JSON indexado y consultable junto al rigor relacional completo.' },
+        { title: 'Búsqueda full-text', text: 'tsvector lleva la búsqueda textual real al mismo motor — stemming, ranking y conciencia de idioma, sin cluster de búsqueda externo.' },
+        { title: 'El vocabulario de tipos completo', text: 'Arrays, timestamptz, numeric, inet, citext — un vocabulario cerrado de tipos PostgreSQL, enforceado en compile time. El tipo que declaras es el tipo que la base de datos recibe.' },
+      ],
+      byoLabel: 'Trae tu propio PostgreSQL',
+      byoText: 'Funciona sobre cualquier PostgreSQL — tu instancia gestionada en Azure, RDS o Cloud SQL, o la incluida con la plataforma.',
     },
     collaboration: {
       badge: 'Colaboración en Tiempo Real',
@@ -1379,9 +1897,9 @@ export const translations = {
         { title: 'Combinación a nivel de campo', text: 'Cuando un colega guarda, sus cambios se combinan en su formulario campo por campo. Los campos no tocados se actualizan silenciosamente con un badge verde temporal. Sin recarga de página.' },
         { title: 'Resolución de conflictos', text: '¿Ambos editando el mismo campo? El panel de conflictos muestra su valor, el suyo y el original — lado a lado. Elija cuál gana, campo por campo.' },
         { title: 'Bloqueo optimista', text: 'Concurrencia optimista state-of-the-art integrada. No más sobrescrituras silenciosas, no más datos perdidos — solo guardados seguros y sin conflictos.' },
+        { title: 'Transporte en tiempo real incluido', text: 'SSE + Redis® + NATS™ alimentan la capa colaborativa. Funciona sobre HTTP/1.1 o HTTP/2 — sin requisito WebSocket-only, sin infraestructura extra que diseñar.' },
+        { title: 'Un decorator para activarla', text: 'La sincronización no es un proyecto de integración separado. Un decorator activa la colaboración en una entidad — zero config, lista desde el minuto uno.' },
       ],
-      techNote: 'Stack en tiempo real: SSE + Redis® + NATS™ · Funciona en HTTP/1.1 o HTTP/2',
-      autoEnabled: 'Un decorator para sincronizarlos todos — zero config, listo desde el minuto uno',
     },
     enterprise: {
       badge: 'Listo para Enterprise',
@@ -1393,6 +1911,8 @@ export const translations = {
         { title: 'Listo para multi-instancia', text: 'Redis® es la caché compartida. El pod #1 invalida una clave, el pod #2 ve el miss y re-hidrata desde PostgreSQL®. No se necesita broadcaster NATS™. Escala el BE horizontalmente detrás de cualquier LB — Docker®, K8s, Swarm, Azure® Container Apps, Cloud Run.' },
         { title: 'Cero vendor lock-in también en caché', text: 'Redis® es la única implementación de caché entregada hoy, pero la interfaz CachePort es abierta. Implementa tu propio cache port para Memcached™, DragonflyDB™ o cualquier KV store — sin cambios en el SDK.' },
       ],
+      byoLabel: 'Trae tu propia caché',
+      byoText: 'La capa de caché habla el protocolo Redis — sustitúyela por Valkey, Azure Cache for Redis, ElastiCache o tu propio cluster on-premise en cualquier momento.',
     },
     ai: {
       badge: 'AI Chat — Privado por diseño',
@@ -1402,7 +1922,7 @@ export const translations = {
         { title: 'Integrado y Privado', text: 'AI Chat vive dentro de tu backoffice. Los prompts, las respuestas y las conversaciones nunca salen de tu infraestructura. El LLM se ejecuta como contenedor local — cero llamadas a la nube por defecto.' },
         { title: 'Qwen3™ — Apache 2.0', text: 'Modelo por defecto: Qwen3™-4B-Instruct-2507, licenciado bajo Apache 2.0. Se ejecuta en CPU con ~2,5GB RAM. No se requiere GPU, sin licencias comerciales, sin vendor lock-in.' },
         { title: 'OpenAI®-compatible', text: 'El runtime expone una API OpenAI®-compatible. Cambia a OpenAI®, Anthropic™, Zhipu™ GLM™, DeepSeek™, Groq™ o cualquier provider compatible cambiando una clave de config. Tu código no cambia.' },
-        { title: 'Listo para compliance', text: 'Stack todo Apache-2.0 (mistral.rs™, Qwen3™, Vercel AI SDK™, pgvector™). Despliegue air-gapped soportado. GDPR-aligned: sin transferencia de datos a proveedores LLM de terceros. Adecuado para sectores regulados.' },
+        { title: 'Listo para compliance', text: 'Stack todo Apache-2.0 (mistral.rs™, Qwen3™, Vercel AI SDK™, pgvector™). Despliegue air-gapped soportado. RGPD-aligned: sin transferencia de datos a proveedores LLM de terceros. Adecuado para sectores regulados.' },
       ],
       privacyNote: 'Ningún dato sale de tu infraestructura. La configuración por defecto se ejecuta 100% on-premise. El LLM en la nube es opcional y opt-in — lo configuras explícitamente solo si lo quieres.',
       privacyBadge: 'Ningún dato sale de tu infraestructura',
@@ -1428,11 +1948,11 @@ export const translations = {
       ],
     },
     bricks: {
-      title: 'Todo lo que necesitas. Nada que no.',
+      title: 'Los cimientos ya están construidos.',
       text: 'Tomamos las decisiones difíciles una vez, para que tus equipos no las tomen cada sprint. Cada brick está testado, integrado y documentado.',
       cards: [
         { label: '/ AUTH', title: 'Identidad & RBAC', text: 'OIDC, gestión de roles, permisos granulares a nivel de schema.' },
-        { label: '/ DATA', title: 'Capa de persistencia', text: 'PostgreSQL®: servidor BD AND servidor vector para IA generativa. Soft-delete, campos de auditoría, operaciones bulk.' },
+        { label: '/ DATA', title: 'Capa de persistencia', text: 'PostgreSQL®: servidor BD Y servidor vector para IA generativa. Soft-delete, campos de auditoría, operaciones bulk.' },
         { label: '/ UI', title: 'Motor de backoffice', text: 'CRUD, tablas, formularios, filtros generados desde schemas de dominio.' },
         { label: '/ OBS', title: 'Observabilidad completa', text: 'OpenTelemetry integrado, tracing, métricas, logs correlacionados.' },
         { label: '/ MULTI', title: 'Multi-tenant ready', text: 'Aislamiento lógico y físico para miles de organizaciones.' },
@@ -1488,7 +2008,7 @@ export const translations = {
     security: {
       badge: 'Seguridad aplicada',
       title: 'Passkeys, WebAuthn & MFA. Integrados, no añadidos.',
-      text: 'Primebrick aplica las mejores prácticas modernas de autenticación. El soporte de Passkey vía WebAuthn significa que los usuarios se autentican con Windows Hello™, Face ID™, o Touch ID™ — sin contraseñas que phishar, sin códigos OTP que interceptar. La autenticación multi-factor está integrada en la capa de identidad, no añadida como ocurrencia tardía.',
+      text: 'Primebrick aplica las mejores prácticas modernas de autenticación. El soporte de Passkey vía WebAuthn significa que los usuarios se autentican con Windows Hello™, Face ID™, o Touch ID™ — sin contraseñas que phishar, sin códigos OTP que interceptar. La autenticación multi-factor está integrada en la capa de identidad, no añadida como ocurrencia tardía. Las passkey son MFA phishing-resistant en el nivel Optimal del CISA Zero Trust Maturity Model v2.0 — alineadas con EU NIS2 Art. 21(2) e ISO/IEC 27001:2022 A.8.5.',
       cards: [
         { title: 'Passkeys (WebAuthn)', text: 'Autenticación passkey FIDO2/WebAuthn. Resistente al phishing por diseño — sin secretos compartidos, sin ataques de replay.' },
         { title: 'Windows Hello™', text: 'Autenticación biométrica y PIN en Windows 10/11 vía Windows Hello™. Sin contraseña requerida.' },
@@ -1510,7 +2030,7 @@ export const translations = {
     securityCompliance: {
       badge: 'Cumplimiento de Seguridad',
       title: 'ISO 27001 y NIS2. Escaneado, no auto-reportado.',
-      text: 'Un escáner de cumplimiento automatizado lee el código fuente de Primebrick en cada build y mapea los controles de seguridad a ISO 27001 Anexo A, NIS2 Artículo 21(2) y OWASP Top 10 — con evidencia archivo:línea para cada control. Sin cuestionarios manuales. Descarga el reporte completo en PDF.',
+      text: 'Un escáner de cumplimiento automatizado lee el código fuente de Primebrick en cada build y mapea los controles de seguridad a ISO 27001 Anexo A, NIS2 Artículo 21(2) y OWASP Top 10 — con evidencia archivo:línea para cada control. Sin cuestionarios manuales. Descarga el reporte completo en PDF. ¿Ya tienes un proveedor de identidad? La autenticación federa upstream a Microsoft Entra, Keycloak o cualquier proveedor OIDC — tus usuarios conservan su login actual.',
       cards: [
         { title: 'ISO 27001 Anexo A', text: '17 controles mapeados al Anexo A (A.5, A.6, A.8) con evidencia: RBAC, audit trail, cifrado, control de acceso.' },
         { title: 'NIS2 Artículo 21(2)', text: 'Las 10 medidas de seguridad obligatorias cubiertas: gestión de incidentes, continuidad de negocio, seguridad de cadena de suministro.' },
@@ -1520,16 +2040,16 @@ export const translations = {
       cta: { label: 'Ver reporte de cumplimiento', href: 'https://docs.primebrick.dev/getting-started/compliance-assessment' },
     },
     dataPrivacy: {
-      badge: 'GDPR y CCPA',
+      badge: 'RGPD y CCPA',
       title: 'Privacy by design. Con evidencia.',
-      text: 'Primebrick implementa los requisitos GDPR y CCPA a nivel de código: aislamiento de datos multi-tenant, soft-delete con recuperación, audit trails para Artículo 30, minimización de datos mediante control de acceso a nivel campo. El escáner automatizado verifica estos controles contra el código fuente real.',
+      text: 'Primebrick implementa los requisitos RGPD y CCPA a nivel de código: aislamiento de datos multi-tenant, soft-delete con recuperación, audit trails para Artículo 30, minimización de datos mediante control de acceso a nivel campo. El escáner automatizado verifica estos controles contra el código fuente real.',
       cards: [
-        { title: 'GDPR Artículo 32', text: 'Seguridad del tratamiento: cifrado en tránsito, aislamiento multi-tenant, audit trails. Verificado por escaneo de código.' },
-        { title: 'GDPR Artículo 17', text: 'Derecho al borrado: soft-delete con columna deleted_at y capacidad de restauración. Los datos son recuperables.' },
+        { title: 'RGPD Artículo 32', text: 'Seguridad del tratamiento: cifrado en tránsito, aislamiento multi-tenant, audit trails. Verificado por escaneo de código.' },
+        { title: 'RGPD Artículo 17', text: 'Derecho al borrado: soft-delete con columna deleted_at y capacidad de restauración. Los datos son recuperables.' },
         { title: 'CCPA §1798.150', text: 'Protección de datos del consumidor: controles de acceso, audit trails y minimización de datos mapeados al California Consumer Privacy Act.' },
-        { title: 'Registros Artículo 30', text: 'Audit trail automatizado satisface los requisitos GDPR Artículo 30 de registro del tratamiento. Cada operación CRUD es registrada.' },
+        { title: 'Registros Artículo 30', text: 'Audit trail automatizado satisface los requisitos RGPD Artículo 30 de registro del tratamiento. Cada operación CRUD es registrada.' },
       ],
-      cta: { label: 'Ver evaluación GDPR y CCPA', href: 'https://docs.primebrick.dev/getting-started/compliance-assessment' },
+      cta: { label: 'Ver evaluación RGPD y CCPA', href: 'https://docs.primebrick.dev/getting-started/compliance-assessment' },
     },
     forDevs: {
       title: 'Menos boilerplate, más valor.',
@@ -1541,17 +2061,111 @@ export const translations = {
       text: 'Licencia MIT, código abierto e inspeccionable, deploy donde decidas. Reduce el time-to-market y la deuda técnica desde el minuto cero. Sin vendor lock-in, sin sorpresas contractuales.',
       bullets: ['Uso comercial gratuito (MIT)', 'Hóstalo donde necesites: cloud o on-prem', 'Estándares verificables, no promesas'],
     },
+    fle: {
+      badge: 'Field-Level Encryption',
+      title: 'Cifrado por registro. Borrado destruyendo una clave — incluso en los backups.',
+      text: 'Los campos sensibles se cifran por registro con una clave dedicada por sujeto, envuelta por una root key que vive en un servicio de custodia — nunca en la base de datos. La privacidad aquí no es un documento de policy: es cómo se escriben los bytes. La field security no es solo RGPD: cada tarjeta cita el estándar de seguridad — ISO/IEC 27002, NIST, FIPS, PCI-DSS — o el fundamento legal sobre el que se apoya.',
+      cards: [
+        { title: 'Incluida. De verdad.', cite: 'ISO/IEC 27002 A.8.27 · platform-native', text: 'Declaras un campo como secured en la entity class y todo lo demás — storage, claves, enmascaramiento, borrado — queda cableado por construcción. Nada que comprar, nada que atornillar.' },
+        { title: 'Borrado incluso en los backups', cite: 'Art. 17 RGPD · NIST SP 800-57 key management · NIST SP 800-88 cryptographic erase', text: 'Nadie puede borrar físicamente filas dentro de backups ya escritos. El crypto-shredding responde: destruye la clave del sujeto y cada ciphertext — filas live, backups, réplicas, logs — se vuelve permanentemente ilegible, sin tocar nada.' },
+        { title: 'Seguridad y RGPD, un mecanismo', cite: 'Art. 32(1)(a) · Art. 25 RGPD · ISO/IEC 27002 A.8.24', text: 'El cifrado no es una feature de seguridad con un bolt-on de privacidad: el mismo mecanismo que protege el dato es el que hace real el borrado. Una decisión de ingeniería, dos obligaciones satisfechas.' },
+        { title: 'Nunca expuesto sin permiso', cite: 'lecturas RBAC-gated · ISO/IEC 27002 A.8.3 · PCI-DSS Req. 7', text: 'Un campo secured se descifra solo cuando los permisos del lector lo permiten explícitamente — todos los demás ven una máscara, nunca el valor. Ni en la UI, ni en la API, ni en los exports.' },
+        { title: 'Coste cero de performance', cite: 'hot-tier in-memory index', text: 'Los campos cifrados queryable viajan sobre un índice in-memory en el proceso owner — exact match, LIKE y ordenación a plena velocidad. Los campos cold quedan display-only, honestos por construcción.' },
+        { title: 'El plaintext nunca toca disco', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'La base de datos solo almacena ciphertext. El sealing ocurre en memoria antes de la escritura, la apertura en memoria después de la lectura — no existe una superficie de disco donde el plaintext exista.' },
+      ],
+    },
+    kms: {
+      badge: 'Key Management Service',
+      title: 'Custodia de claves a coste cero en steady state — el servicio está casi siempre apagado.',
+      text: 'Cada secret de la plataforma converge en un único custody service: las claves se generan, wrappean y rotan allí — y en todas partes solo existe ciphertext. La root key nunca toca la base de datos: vive en la memoria del mesh de servicios, reconstruible solo mediante la ceremonia de recovery. El ciclo de vida sigue NIST SP 800-57 key management. Trae el tuyo cuando lo necesites: el puerto de custodia de claves está diseñado para Azure Key Vault, Google Cloud KMS o cualquier servicio compatible con Vault.',
+      cards: [
+        {
+          title: 'Integrado. Casi un producto en sí mismo.',
+          cite: 'platform-native',
+          text: 'Ni licencia Vault, ni factura cloud KMS, ni dependencia externa que operar. La custodia de claves es código de la plataforma — desplegada con todo lo demás, versionada con todo lo demás.',
+        },
+        {
+          title: 'Casi siempre apagado. Coste cero en steady state.',
+          cite: 'scale-to-zero control plane',
+          text: 'La criptografía opera localmente en la memoria de cada servicio, así que el KMS es solo control-plane. Despierta on demand — generación, rotación, ceremonia — a través del mesh, y vuelve a dormir. Los KMS externos te facturan always-on; este está apagado.',
+        },
+        {
+          title: 'La root key nunca toca la base de datos',
+          cite: 'NIST SP 800-57 key management',
+          text: 'La base de datos solo contiene claves wrappeadas. La root vive en la RAM del mesh — un backup o robo de la base de datos produce ciphertext y envelopes, nunca los medios para abrirlos.',
+        },
+        {
+          title: 'El recovery es una ceremonia, no un pánico',
+          cite: 'audited recovery ceremony',
+          text: 'La passphrase de recovery se muestra una vez y luego el sistema la olvida para siempre. Perderla no es data loss: mientras el mesh vive se rota — nueva root, re-wrap, reseed. Cada ceremonia es auditada.',
+        },
+        {
+          title: 'Cada secret converge aquí',
+          cite: 'custody unification',
+          text: 'Signing keys, secrets del fabric, credenciales de servicios — una custodia, un ciclo de vida, un audit trail. Los servicios hacen bootstrap contra él gratis mediante su fabric identity.',
+        },
+        {
+          title: 'Nada hardcoded, en ninguna parte',
+          cite: 'zero hardcoded secrets',
+          text: 'Ningún secret vive en el código fuente, archivos de config o defaults de entorno. Lo que la plataforma necesita sellado está sellado por construcción — la era de las claves hardcoded está retirada en la raíz.',
+        },
+        {
+          title: 'Nunca recuperables. Ni siquiera por los admins.',
+          cite: 'ISO/IEC 27002:2022 5.17 · NIST SP 800-53 IA-5 · OWASP Secrets Management · Art. 32 + 5(2) RGPD',
+          text: 'Los servicios de la plataforma consumen secrets mediante entrega automatizada — ningún rol humano los lee jamás. Gestionar un secret significa rotarlo, revocarlo o dejarlo expirar, nunca revelarlo: administración y contenido están separados por diseño, y cada evento significativo queda registrado en audit. Una cuenta de admin comprometida nunca se convierte en acceso a los datos de los tenants.',
+        },
+      ],
+    },
+    s3: {
+      badge: 'Object Storage Integrado',
+      title: 'Object storage S3-compatible — dentro de la plataforma, no al lado.',
+      text: 'Archivos, exports, assets y adjuntos viven en un object store cluster-grade shipped con PrimeBrick: los metadatos permanecen transaccionales en PostgreSQL, los bytes fuera. Tools y SDKs S3 estándar simplemente funcionan — y cada byte pasa por el perímetro de la plataforma, nunca alrededor. ¿Ya invertiste en AWS S3? La API estándar significa que buckets, tooling y SDKs interoperan — los datos se mueven libremente en ambas direcciones, nunca lock-in.',
+      cards: [
+        {
+          title: 'Habla S3, de verdad',
+          cite: 'S3-compatible API',
+          text: 'Apunta clientes y SDKs S3 estándar y funcionan — buckets y objects a través de la API real. Ningún SDK propietario que aprender, ninguna trampa de migración.',
+        },
+        {
+          title: 'Cluster-grade desde el día uno',
+          cite: 'SeaweedFS · Raft replication',
+          text: 'No un juguete single-node que se convierte en proyecto de migración: el store es SeaweedFS clusterizado — consenso Raft de masters, replicación de volúmenes, escala horizontal. Empieza pequeño y crece contigo.',
+        },
+        {
+          title: 'Los bytes nunca tocan PostgreSQL',
+          cite: 'architectural invariant',
+          text: 'PostgreSQL contiene metadatos — nombres, versiones, permisos, estado de scan — transaccionales y buscables. Los bytes viven en la capa object. Tu base de datos permanece rápida, pequeña y backup-friendly.',
+        },
+        {
+          title: 'Cada upload es escaneado',
+          cite: 'ClamAV · hash reputation',
+          text: 'Los archivos pasan escaneo malware asíncrono antes de poder servir: primero hash reputation, luego deep scan ClamAV — el infectado va a cuarentena y los admins son notificados. El scanner mismo es efímero: existe solo cuando hay trabajo.',
+        },
+        {
+          title: 'Detrás del shield de la plataforma',
+          cite: 'RBAC-gated proxy',
+          text: 'Nunca exposición directa. Lecturas y escrituras pasan por el proxy backend donde los permisos son enforced — las descargas usan tickets short-lived de uso único. Internet anónimo ve solo lo que publicas explícitamente.',
+        },
+        {
+          title: 'Gestionado desde el backoffice',
+          cite: 'backoffice-native',
+          text: 'Namespaces, reglas de lifecycle y políticas de notificación se gobiernan desde la misma admin UI que todo lo demás — permissioned y auditadas. El storage no es un side quest de ops.',
+        },
+      ],
+    },
     openSource: {
       title: 'Open source. También para uso comercial.',
       text: 'Primebrick v3 se publica bajo licencia MIT: puedes usar, modificar, redistribuir e integrar en productos comerciales sin regalías. El código es público en GitHub®.',
       githubLink: 'Repositorio GitHub®',
       licenseLink: 'Texto de la licencia',
+      heartLink: 'Nuestro agradecimiento al open source',
     },
     finalCta: {
-      title: 'Construye tu próximo backoffice con las reglas correctas.',
+      title: '¿Has visto alguna vez un backoffice así? No, en serio: ¿existe?',
       text: 'Clona el repo, sigue el quick-start, y estás en producción con una arquitectura por la que tus futuros desarrolladores te agradecerán.',
       ctaGithub: 'Empezar en GitHub®',
-      ctaDocs: 'Leer la arquitectura',
+      ctaDocs: 'Leer la documentación',
+      ctaContact: 'Contáctanos',
     },
     footer: { copyright: 'Primebrick. Licencia MIT.', company: 'Empresa', resources: 'Recursos', allUseCases: 'Todos los Casos de Uso' },
     banner: { text: 'Estamos levantando nuestra ronda seed — inversores, hablemos' },
@@ -1572,6 +2186,27 @@ export const translations = {
         legacyTitle: 'La Legacy Tax',
         legacyBody: 'Las empresas funcionan sobre sistemas que nadie se atreve a tocar. El conocimiento de por qué funcionan se va con quienes los escribieron — y cada reescritura empieza de cero.',
         punchline: 'La industria trata el conocimiento de software como un subproducto. Nosotros lo tratamos como el producto.',
+      },
+      sources: {
+        title: 'Fuentes y metodología',
+        items: [
+          {
+            question: '¿Son 20k€ un presupuesto realista para un MVP?',
+            answer: `Es una referencia de mercado, no un presupuesto universal. La <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://clutch.co/directory/mobile-application-developers/pricing">guía 2026 de precios de desarrollo de apps de Clutch</a> — un marketplace neutral basado en proyectos verificados — sitúa la mayoría de los proyectos entre $10k y $49.999. Un MVP de validación ligero puede quedarse en la mitad inferior; los productos complejos cuestan más.`,
+          },
+          {
+            question: '¿Por qué los MVP exitosos necesitan tan a menudo una reconstrucción?',
+            answer: `Porque la velocidad suele comprarse con deuda técnica. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://research.chalmers.se/en/publication/507561">Besker et al., IEEE ICSME 2018</a> muestran que las startups acumulan deuda intencionadamente para llegar al mercado; un <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://link.springer.com/10.1007/978-3-030-91452-3_18">estudio de startups en fase de crecimiento</a> relaciona esa deuda con pivotes tecnológicos posteriores. Es un patrón de riesgo, no una ley: una buena arquitectura puede evitarlo.`,
+          },
+          {
+            question: '¿De dónde sale la cifra de 100k€ para reconstruir?',
+            answer: `Es el escenario alto de reconstruir el producto real, no un segundo MVP. Los datos de Clutch sitúan el proyecto medio de app en $90.780 — ya cerca de un presupuesto de 100k€. El <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://ora.ox.ac.uk/objects/uuid:a6ea9269-366c-4c7a-8b05-782f5fa3b0d2">estudio de Flyvbjerg et al. sobre 5.392 proyectos</a> encontró sobrecostes medios de TI de 1,8× con una cola pesada. 20k€ + 100k€ = 120k€ es, por tanto, un caso de estrés basado en evidencia, no una media estadística.`,
+          },
+          {
+            question: '¿Por qué llamarla impuesto y no coste puntual?',
+            answer: `Porque la misma deuda sigue consumiendo capacidad de ingeniería antes incluso de la reconstrucción. El <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://stripe.com/files/reports/the-developer-coefficient.pdf">Developer Coefficient</a> de Stripe reporta 13,5 horas/semana en deuda técnica más 3,8 en código defectuoso dentro de una semana de 41,1 horas — alrededor del 42%. La <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://www.sonarsource.com/resources/developer-survey-report-2026/">encuesta Sonar 2026</a> sigue encontrando aproximadamente un 23–25% del tiempo de desarrollo dedicado a toil, incluidos deuda técnica y depuración legacy.`,
+          },
+        ],
       },
       answer: {
         title: 'La respuesta — una plataforma donde el conocimiento se acumula',
@@ -1733,19 +2368,62 @@ export const translations = {
   },
 
   pt: {
+    thesis: { line1: 'O back office já está construído.', line2: 'Você constrói apenas o seu negócio.' },
+    story: {
+      tourLink: 'Veja ao vivo no tour',
+      frames: [
+        { kicker: 'Modularidade', title: 'A shell se monta ao redor dos seus bricks', text: 'A navegação deriva dos metadados dos módulos — adicione um brick e a shell cresce com ele. Zero menus feitos à mão, nunca.' },
+        { kicker: 'Trabalho diário', title: 'Seus dados, utilizáveis desde o primeiro dia', text: 'Busca, filtros, ordenação, ações em massa, visões — as ferramentas de todo dia, prontas antes de você começar.' },
+        { kicker: 'IA governada', title: 'A IA dentro do produto, não ao lado', text: 'O agente trabalha através de APIs governadas — cada plano revisado antes da execução, cada ação auditada, nada em silêncio.' },
+        { kicker: 'Auditoria e evidência', title: 'Cada ação deixa evidência', text: 'Registros versionados e um audit trail congelado — compliance que você mostra, não apenas declara.' },
+        { kicker: 'Portabilidade', title: 'Seus dados saem quando você decide', text: 'Exports em formatos abertos, controlados por permissões — sem lock-in, nunca.' },
+      ],
+    },
+    vp: {
+      badge: 'Por que compensa',
+      title: 'Os detalhes que rendem todos os dias',
+      text: 'Decisões arquiteturais das quais você se beneficia a cada dia de operação — não promessas que um dia (com baixa prioridade) você enfrentará.',
+      cards: [
+        { title: 'Identidade portátil — UUID v7', text: 'Cada registro carrega um UUIDv7 ordenado no tempo. Exporte-o, mova-o, promova-o entre ambientes — a identidade nunca depende da sequência interna de um banco de dados.' },
+        { title: 'Navegação é derivada, nunca ligada à mão', text: 'Declare uma referência uma vez nos metadados. Cada célula navega até o registro; cada registro aponta de volta para suas listas filtradas — zero links feitos à mão.' },
+        { title: 'Um só contrato de metadados', text: 'Declare um campo uma vez — ele existe corretamente no schema, API, formulários, listas, filtros e traduções. Imposto pela toolchain, não por convenções.' },
+        { title: 'Contratos fechados, lint-enforced', text: 'Os pontos de extensão são contratos fechados impostos em tempo de lint — o que viola a arquitetura não compila, não vai para produção, não apodrece em silêncio.' },
+        { title: 'Fusos horários por registro', text: 'Cada datetime carrega o fuso do seu contexto de negócio — um prazo em Tóquio e um em Nova York são lidos corretamente por qualquer pessoa, onde quer que o servidor rode.' },
+        { title: 'Seis idiomas, gerenciados no produto', text: 'Traduções de UI e de dados de negócio editadas onde seus usuários já trabalham — localização é operação diária, não um trem de release.' },
+      ],
+    },
+    aiNative: {
+      badge: 'IA nativa, end to end',
+      title: 'A IA não é uma feature. É o modelo operacional.',
+      text: 'No PrimeBrick, a IA trabalha dos dois lados do vidro: seus usuários consultam dados de negócio ao vivo em linguagem natural, seus builders entregam através de agentes que seguem a mesma arquitetura — e tudo permanece governado, auditado, autorizado.',
+      cards: [
+        { title: 'Para seus usuários', text: 'Todo app entrega um chat de IA governado sobre dados de negócio ao vivo — respostas filtradas pelas mesmas permissões row-level da UI. Sem exports, sem shadow BI, sem copiar-colar em ferramentas externas.' },
+        { title: 'Para seus builders', text: 'Agentes de IA constroem features dentro dos contratos da plataforma — fechados e lint-enforced, então o código gerado é correto por construção e se revisa como o trabalho de um colega.' },
+        { title: 'Para suas operations', text: 'Os agentes atuam através das mesmas APIs governadas dos seus usuários — cada ação auditada e atribuída a um principal. Uma IA pela qual você pode realmente responder, diante de um cliente ou de um auditor.' },
+      ],
+    },
+    gdpr: {
+      badge: 'RGPD — Engenharia privacy-positive',
+      title: 'Apagamento real. Auditoria intacta. Por construção.',
+      text: 'A maioria das plataformas trata privacidade como documentos de política. O PrimeBrick a constrói na arquitetura de dados — a parte difícil não é apagar, é continuar accountable e compliant enquanto se faz isso. Cada card cita o fundamento legal em que se apoia.',
+      cards: [
+        { title: 'Atribuição congelada', cite: 'Art. 17(3) RGPD · art. 2220 c.c.', text: 'Cada registro de negócio carrega o nome do seu autor congelado no momento da escrita. O audit trail nunca depende da sobrevivência de um perfil — a atribuição é parte do registro, não uma lookup.' },
+        { title: 'Apagamento sem amnesia', cite: 'Art. 17 RGPD · Art. 5(1)(c) minimização', text: 'Dados pessoais são arquiteturalmente separáveis da atribuição operacional: apagar uma pessoa nunca degrada o audit trail, e manter o audit trail nunca exige manter a pessoa.' },
+        { title: 'Retenção que se autoimpõe', cite: 'Art. 5(1)(e) RGPD limitação de conservação', text: 'O histórico de auditoria é particionado automaticamente e eliminado após 12 meses pelo próprio banco de dados — já em produção, não no roadmap. Retenção é infraestrutura, não uma promessa de política.' },
+        { title: 'Lícito por design', cite: 'TJUE C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'A atribuição operacional é o subproduto de uma ferramenta de trabalho, não vigilância de empregados — a distinção que os tribunais realmente traçam. O PrimeBrick registra a autoria dos registros de negócio, nunca timelines de atividade.' },
+      ],
+    },
     nav: { home: 'Início', features: 'Funcionalidades', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'Licença MIT', contact: 'Contato', thankyou: 'Obrigado', virtualTour: 'Tour Virtual', useCases: 'Casos de Uso', investors: 'Investidores' },
     hero: {
       badge: 'Licença MIT • Open Source • Multi-Cloud',
       headlineSegments: [
-        { strike: 'O framework', replacement: 'A plataforma' },
-        { text: ' ' },
-        { accentText: 'backoffice' },
+        { text: 'A ' },
+        { accentText: 'plataforma backoffice' },
         { text: ' opinionated para' },
       ],
       headline: 'A plataforma backoffice definitiva',
       subheadline: 'Primebrick v3 é uma plataforma open-source que define infraestrutura, arquitetura e regras de codificação segundo as melhores práticas. Licença MIT: use em projetos comerciais, sem amarras.',
       ctaGithub: 'Ver no GitHub®',
-      ctaArchitecture: 'Descobrir a arquitetura',
       rotatingPhrases: [
         'builders sérios, arquitetos de software, CTOs visionários',
         'empreendedores visionários que começam do zero e querem um time-to-market rápido',
@@ -1758,45 +2436,45 @@ export const translations = {
         'solution architects que se recusam a reinventar a roda a cada sprint',
         'engenheiros que tratam dívida técnica como um bug, não como uma feature',
         'fundadores que querem uma solução verdadeiramente royalty-free para o seu negócio',
-        'equipes SOC que constroem software sério com regras sérias, independentemente da competência',
+        'equipes SOC que governam e observam software sério com regras sérias, independentemente da competência',
       ],
     },
     stats: { license: 'Licença MIT', deploy: '6+ destinos', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, a sério.',
-      text: 'A sua infrastrutura, as suas regras. Sem vendor lock-in: Primebrick corre igual do laptop ao datacenter empresarial, do cluster K8s à nuvem pública mais próxima dos utilizadores.',
+      badge: 'Deploy em qualquer lugar',
+      text: 'A sua infrastrutura, as suas regras. Sem vendor lock-in: Primebrick corre igual do laptop ao datacenter empresarial, do cluster K8s à nuvem pública mais próxima dos utilizadores. Cada peça de infraestrutura é substituível — seu PostgreSQL, seu cache, seu object storage, seu provedor de identidade, seu gerenciador de chaves. A plataforma se adapta ao que você já possui.',
       labels: [
-        { title: 'Self-hosted', text: 'Executa na tua própria infraestrutura' },
+        { title: 'Self-hosted', text: 'Executa na sua própria infraestrutura' },
         { title: 'Cloud-hosted', text: 'Deploy em qualquer nuvem pública' },
         { title: 'On-Premise', text: 'Deploy no datacenter empresarial' },
       ],
     },
     frontend: {
       badge: 'Design-Free',
-      title: 'O teu frontend. Os teus componentes. As nossas convenções.',
+      title: 'O seu frontend. Os seus componentes. As nossas convenções.',
       text: 'Primebrick é opinionated sobre arquitetura mas design-free sobre UI. Usa qualquer biblioteca de componentes — vanilla, Svelte™, ou a nossa própria Primebrick UI Library. A arquitetura de micro-frontend permite-te construir qualquer página com qualquer componente, enquanto o framework aplica as melhores práticas.',
       cards: [
         { title: 'Tudo é uma entidade', text: 'Definições, configurações, metadados — tudo entidades. Os mesmos padrões CRUD, RBAC e validação aplicam-se em todo o lado.' },
         { title: 'Opinionated mas design-free', text: 'Melhores práticas aplicadas pelo framework. Mas tu escolhes a UI: HTML vanilla, Svelte™, ou a nossa Primebrick UI Library.' },
-        { title: 'Primebrick UI Library', text: 'A nossa própria biblioteca de componentes com melhores práticas integradas. Usa-a diretamente ou como referência para os teus componentes.' },
+        { title: 'Primebrick UI Library', text: 'A nossa própria biblioteca de componentes com melhores práticas integradas. Usa-a diretamente ou como referência para os seus componentes.' },
         { title: 'Arquitetura de micro-frontend', text: 'Como microserviços, mas para o frontend. Cada página é independente, deployable, e pode usar stacks de componentes diferentes.' },
       ],
     },
     postgres: {
       badge: 'DB + Vector Server',
-      title: 'PostgreSQL®: a tua base de dados E o teu servidor vectorial.',
-      text: 'Primebrick usa PostgreSQL® não apenas como base de dados, mas como servidor vectorial para IA generativa. Sem base de dados vectorial separada para gerir. Em breve mais suporte de bases de dados.',
-      codeTitle: 'Pesquisa de similaridade vectorial',
-      codeLines: [
-        { prompt: '-- Encontrar clientes similares usando embeddings vectoriais', color: 'comment' },
-        { prompt: 'SELECT name, email,', color: 'normal' },
-        { prompt: '  embedding <=> $1 AS distance', color: 'keyword' },
-        { prompt: 'FROM customers', color: 'normal' },
-        { prompt: 'WHERE status = \'active\'', color: 'string' },
-        { prompt: 'ORDER BY embedding <=> $1', color: 'keyword' },
-        { prompt: 'LIMIT 5;', color: 'normal' },
-      ],
+      title: 'PostgreSQL®: a sua base de dados E o seu servidor vectorial.',
+      text: 'Primebrick usa PostgreSQL® não apenas como base de dados, mas como servidor vectorial para IA generativa. Sem base de dados vectorial separada para gerir.',
       moreDbs: 'Em breve mais suporte de bases de dados',
+      features: [
+        { title: 'Chaves UUIDv7', text: 'Identificadores ordenados no tempo e amigáveis aos índices, gerados nativamente pela plataforma. Inserts sequenciais mantêm as B-trees quentes — sem fragmentação por escritas aleatórias, sem contenção de sequences.' },
+        { title: 'pgvector integrado', text: 'Os embeddings vivem ao lado das suas linhas — colunas vector(N) com operadores de similaridade nativos. Sem base de dados vetorial separada para gerir, sem drift de sincronização.' },
+        { title: 'Documentos JSONB', text: 'Payloads semi-estruturados sem acrobacias de schema — JSON indexado e consultável ao lado do rigor relacional completo.' },
+        { title: 'Pesquisa full-text', text: 'tsvector traz pesquisa textual real para o mesmo motor — stemming, ranking e consciência de idioma, sem cluster de pesquisa externo.' },
+        { title: 'O vocabulário de tipos completo', text: 'Arrays, timestamptz, numeric, inet, citext — um vocabulário fechado de tipos PostgreSQL, enforced em compile time. O tipo que declara é o tipo que a base de dados recebe.' },
+      ],
+      byoLabel: 'Traga seu próprio PostgreSQL',
+      byoText: 'Roda em qualquer PostgreSQL — sua instância gerenciada no Azure, RDS ou Cloud SQL, ou a incluída na plataforma.',
     },
     collaboration: {
       badge: 'Colaboração em Tempo Real',
@@ -1807,9 +2485,9 @@ export const translations = {
         { title: 'Combinação a nível de campo', text: 'Quando um colega guarda, as suas alterações combinam-se no seu formulário campo por campo. Os campos não tocados atualizam-se silenciosamente com um badge verde temporário. Sem recarga de página.' },
         { title: 'Resolução de conflitos', text: 'Ambos a editar o mesmo campo? O painel de conflitos mostra o seu valor, o dele e o original — lado a lado. Escolha qual ganha, campo por campo.' },
         { title: 'Bloqueio otimista', text: 'Concorrência otimista state-of-the-art integrada. Chega de sobrescritas silenciosas, chega de dados perdidos — apenas guardas seguros e sem conflitos.' },
+        { title: 'Transporte em tempo real incluído', text: 'SSE + Redis® + NATS™ alimentam a camada colaborativa. Funciona sobre HTTP/1.1 ou HTTP/2 — sem requisito WebSocket-only, sem infraestrutura extra para desenhar.' },
+        { title: 'Um decorator para ativá-la', text: 'A sincronização não é um projeto de integração separado. Um decorator ativa a colaboração em uma entidade — zero config, pronta desde o primeiro minuto.' },
       ],
-      techNote: 'Stack em tempo real: SSE + Redis® + NATS™ · Funciona em HTTP/1.1 ou HTTP/2',
-      autoEnabled: 'Um decorator para sincronizar todos — zero config, pronto desde o primeiro minuto',
     },
     enterprise: {
       badge: 'Pronto para Enterprise',
@@ -1821,25 +2499,27 @@ export const translations = {
         { title: 'Pronto para multi-instância', text: 'Redis® é o cache compartilhado. O pod #1 invalida uma chave, o pod #2 vê o miss e re-hidrata do PostgreSQL®. Sem broadcaster NATS™ necessário. Escale o BE horizontalmente atrás de qualquer LB — Docker®, K8s, Swarm, Azure® Container Apps, Cloud Run.' },
         { title: 'Zero vendor lock-in também no cache', text: 'Redis® é a única implementação de cache entregue hoje, mas a interface CachePort é aberta. Implemente seu próprio cache port para Memcached™, DragonflyDB™ ou qualquer KV store — sem mudanças no SDK.' },
       ],
+      byoLabel: 'Traga seu próprio cache',
+      byoText: 'A camada de cache fala o protocolo Redis — troque por Valkey, Azure Cache for Redis, ElastiCache ou seu próprio cluster on-premise a qualquer momento.',
     },
     ai: {
       badge: 'AI Chat — Privado por design',
-      title: 'Um assistente de IA que conhece o teu domínio. E nunca sai da tua infraestrutura.',
-      text: 'O Primebrick AI Chat está integrado no backoffice, não sobreposto. O LLM corre como um contentor local, a base de conhecimento vive no teu PostgreSQL®, as conversas ficam na tua base de dados. Zero chamadas para LLM na nuvem por defeito — a privacidade é o padrão, não uma opção.',
+      title: 'Um assistente de IA que conhece o seu domínio. E nunca sai da sua infraestrutura.',
+      text: 'O Primebrick AI Chat está integrado no backoffice, não sobreposto. O LLM corre como um contentor local, a base de conhecimento vive no seu PostgreSQL®, as conversas ficam na sua base de dados. Zero chamadas para LLM na nuvem por defeito — a privacidade é o padrão, não uma opção.',
       cards: [
-        { title: 'Integrado e Privado', text: 'O AI Chat vive dentro do teu backoffice. Os prompts, as respostas e as conversas nunca saem da tua infraestrutura. O LLM corre como contentor local — zero chamadas à nuvem por defeito.' },
+        { title: 'Integrado e Privado', text: 'O AI Chat vive dentro do seu backoffice. Os prompts, as respostas e as conversas nunca saem da sua infraestrutura. O LLM corre como contentor local — zero chamadas à nuvem por defeito.' },
         { title: 'Qwen3™ — Apache 2.0', text: 'Modelo padrão: Qwen3™-4B-Instruct-2507, licenciado sob Apache 2.0. Corre em CPU com ~2,5GB RAM. Sem GPU necessário, sem licenças comerciais, sem vendor lock-in.' },
-        { title: 'OpenAI®-compatible', text: 'O runtime expõe uma API OpenAI®-compatible. Muda para OpenAI®, Anthropic™, Zhipu™ GLM™, DeepSeek™, Groq™ ou qualquer provider compatible alterando uma chave de config. O teu código não muda.' },
-        { title: 'Pronto para compliance', text: 'Stack todo Apache-2.0 (mistral.rs™, Qwen3™, Vercel AI SDK™, pgvector™). Deployment air-gapped suportado. GDPR-aligned: sem transferência de dados para providers LLM de terceiros. Adequado para setores regulados.' },
+        { title: 'OpenAI®-compatible', text: 'O runtime expõe uma API OpenAI®-compatible. Muda para OpenAI®, Anthropic™, Zhipu™ GLM™, DeepSeek™, Groq™ ou qualquer provider compatible alterando uma chave de config. O seu código não muda.' },
+        { title: 'Pronto para compliance', text: 'Stack todo Apache-2.0 (mistral.rs™, Qwen3™, Vercel AI SDK™, pgvector™). Deployment air-gapped suportado. RGPD-aligned: sem transferência de dados para providers LLM de terceiros. Adequado para setores regulados.' },
       ],
-      privacyNote: 'Nenhum dado sai da tua infraestrutura. A configuração padrão corre 100% on-premise. O LLM na nuvem é opcional e opt-in — configuras-o explicitamente apenas se o quiseres.',
-      privacyBadge: 'Nenhum dado sai da tua infraestrutura',
+      privacyNote: 'Nenhum dado sai da sua infraestrutura. A configuração padrão corre 100% on-premise. O LLM na nuvem é opcional e opt-in — configuras-o explicitamente apenas se o quiseres.',
+      privacyBadge: 'Nenhum dado sai da sua infraestrutura',
       modelNote: 'Powered by Qwen3™-4B-Instruct-2507 · Apache 2.0 · mistral.rs™ · OpenAI®-compatible',
     },
     agentic: {
       badge: 'Desenvolvimento Agentic',
       title: 'Duas formas de construir. Ambas first-class.',
-      text: 'Primebrick suporta todo o espetro de fluxos de desenvolvimento. Usa o teu IDE preferido para codificação profunda e hands-on. Ou deixa que os agentes IA construam funcionalidades diretamente da app web — sem ambiente local.',
+      text: 'Primebrick suporta todo o espetro de fluxos de desenvolvimento. Usa o seu IDE preferido para codificação profunda e hands-on. Ou deixa que os agentes IA construam funcionalidades diretamente da app web — sem ambiente local.',
       cards: [
         { title: 'Modo IDE', subtitle: 'VS Code, Cursor, Windsurf', text: 'Clona, executa localmente, depura com breakpoints, controlo total. A experiência de desenvolvedor tradicional com todas as convenções do framework aplicadas pelo tooling.' },
         { title: 'Modo Agentic', subtitle: 'Agentes IA no navegador', text: 'Descreve o que queres, aprova o plano, e os agentes IA constroem-no diretamente na app web. Sem setup local, sem config de ambiente. Da ideia à funcionalidade deployada sem sair do navegador.' },
@@ -1856,11 +2536,11 @@ export const translations = {
       ],
     },
     bricks: {
-      title: 'Tudo o que precisa. Nada que não.',
+      title: 'As fundações já estão construídas.',
       text: 'Tomámos as decisões difíceis uma vez, para que as suas equipas não as tomem a cada sprint. Cada brick é testado, integrado e documentado.',
       cards: [
         { label: '/ AUTH', title: 'Identidade & RBAC', text: 'OIDC, gestão de roles, permissões granulares ao nível de schema.' },
-        { label: '/ DATA', title: 'Camada de persistência', text: 'PostgreSQL®: servidor BD AND servidor vector para IA generativa. Soft-delete, campos de auditoria, operações bulk.' },
+        { label: '/ DATA', title: 'Camada de persistência', text: 'PostgreSQL®: servidor BD E servidor vector para IA generativa. Soft-delete, campos de auditoria, operações bulk.' },
         { label: '/ UI', title: 'Motor de backoffice', text: 'CRUD, tabelas, formulários, filtros gerados a partir de schemas de domínio.' },
         { label: '/ OBS', title: 'Observabilidade completa', text: 'OpenTelemetry integrado, tracing, métricas, logs correlacionados.' },
         { label: '/ MULTI', title: 'Multi-tenant ready', text: 'Isolamento lógico e físico para milhares de organizações.' },
@@ -1904,7 +2584,7 @@ export const translations = {
     accessibility: {
       badge: 'Acessibilidade',
       title: 'WCAG, VPAT & ARIA. Testado, não prometido.',
-      text: 'Primebrick é construído acessibilidade-primeiro. A auditoria automatizada WCAG 2.x + ARIA é executada em cada rota via axe-core. Um relatório de conformidade VPAT 2.5 INT descarregável cobre WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508, e EN 301 549 — para que a tua equipa de conformidade tenha evidência real, não afirmações de marketing.',
+      text: 'Primebrick é construído acessibilidade-primeiro. A auditoria automatizada WCAG 2.x + ARIA é executada em cada rota via axe-core. Um relatório de conformidade VPAT 2.5 INT descarregável cobre WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508, e EN 301 549 — para que a sua equipa de conformidade tenha evidência real, não afirmações de marketing.',
       cards: [
         { title: 'WCAG 2.2 A/AA/AAA', text: 'Scans axe-core automatizados em cada rota, cada build. Critérios de sucesso nível A, AA e AAA testados continuamente.' },
         { title: 'Relatório VPAT 2.5 INT', text: 'Voluntary Product Accessibility Template descarregável que cobre WCAG, Section 508, e EN 301 549. Gerado a partir de dados de scan reais.' },
@@ -1916,7 +2596,7 @@ export const translations = {
     security: {
       badge: 'Segurança aplicada',
       title: 'Passkeys, WebAuthn & MFA. Integrados, não adicionados.',
-      text: 'Primebrick aplica as melhores práticas modernas de autenticação. O suporte Passkey via WebAuthn significa que os utilizadores autenticam-se com Windows Hello™, Face ID™, ou Touch ID™ — sem palavras-passe para phishar, sem códigos OTP para intercetar. A autenticação multi-fator está integrada na camada de identidade, não adicionada como reflexão tardia.',
+      text: 'Primebrick aplica as melhores práticas modernas de autenticação. O suporte Passkey via WebAuthn significa que os utilizadores autenticam-se com Windows Hello™, Face ID™, ou Touch ID™ — sem palavras-passe para phishar, sem códigos OTP para intercetar. A autenticação multi-fator está integrada na camada de identidade, não adicionada como reflexão tardia. As passkeys são MFA phishing-resistant no nível Optimal do CISA Zero Trust Maturity Model v2.0 — alinhadas com EU NIS2 Art. 21(2) e ISO/IEC 27001:2022 A.8.5.',
       cards: [
         { title: 'Passkeys (WebAuthn)', text: 'Autenticação passkey FIDO2/WebAuthn. Resistente a phishing por design — sem segredos partilhados, sem ataques de replay.' },
         { title: 'Windows Hello™', text: 'Autenticação biométrica e PIN no Windows 10/11 via Windows Hello™. Sem palavra-passe necessária.' },
@@ -1938,26 +2618,26 @@ export const translations = {
     securityCompliance: {
       badge: 'Conformidade de Segurança',
       title: 'ISO 27001 e NIS2. Analisado, não auto-reportado.',
-      text: 'Um scanner de conformidade automatizado lê o código-fonte do Primebrick em cada build e mapeia os controlos de segurança para ISO 27001 Anexo A, NIS2 Artigo 21(2) e OWASP Top 10 — com evidência ficheiro:linha para cada controlo. Sem questionários manuais. Descarrega o relatório completo em PDF.',
+      text: 'Um scanner de conformidade automatizado lê o código-fonte do Primebrick em cada build e mapeia os controlos de segurança para ISO 27001 Anexo A, NIS2 Artigo 21(2) e OWASP Top 10 — com evidência ficheiro:linha para cada controlo. Sem questionários manuais. Descarrega o relatório completo em PDF. Já tem um provedor de identidade? A autenticação federa upstream para Microsoft Entra, Keycloak ou qualquer provedor OIDC — seus usuários mantêm o login existente.',
       cards: [
         { title: 'ISO 27001 Anexo A', text: '17 controlos mapeados ao Anexo A (A.5, A.6, A.8) com evidência: RBAC, audit trail, encriptação, controlo de acesso.' },
         { title: 'NIS2 Artigo 21(2)', text: 'As 10 medidas de segurança obrigatórias cobertas: gestão de incidentes, continuidade de negócio, segurança da cadeia de fornecimento.' },
         { title: 'OWASP Top 10', text: 'Injection, falhas de autenticação, falhas criptográficas, misconfiguration — mapeados a padrões de código reais com evidência.' },
-        { title: 'Relatório PDF descarregável', text: 'Relatório de conformidade completo gerado como PDF em cada build. Entrega-o aos teus auditores ou equipa de compliance.' },
+        { title: 'Relatório PDF descarregável', text: 'Relatório de conformidade completo gerado como PDF em cada build. Entrega-o aos seus auditores ou equipa de compliance.' },
       ],
       cta: { label: 'Ver relatório de conformidade', href: 'https://docs.primebrick.dev/getting-started/compliance-assessment' },
     },
     dataPrivacy: {
-      badge: 'GDPR e CCPA',
+      badge: 'RGPD e CCPA',
       title: 'Privacy by design. Com evidência.',
-      text: 'Primebrick implementa os requisitos GDPR e CCPA ao nível do código: isolamento de dados multi-tenant, soft-delete com recuperação, audit trails para Artigo 30, minimização de dados através de controlo de acesso ao nível campo. O scanner automatizado verifica estes controlos contra o código-fonte real.',
+      text: 'Primebrick implementa os requisitos RGPD e CCPA ao nível do código: isolamento de dados multi-tenant, soft-delete com recuperação, audit trails para Artigo 30, minimização de dados através de controlo de acesso ao nível campo. O scanner automatizado verifica estes controlos contra o código-fonte real.',
       cards: [
-        { title: 'GDPR Artigo 32', text: 'Segurança do tratamento: encriptação em trânsito, isolamento multi-tenant, audit trails. Verificado por análise de código.' },
-        { title: 'GDPR Artigo 17', text: 'Direito ao apagamento: soft-delete com coluna deleted_at e capacidade de restauro. Os dados são recuperáveis.' },
+        { title: 'RGPD Artigo 32', text: 'Segurança do tratamento: encriptação em trânsito, isolamento multi-tenant, audit trails. Verificado por análise de código.' },
+        { title: 'RGPD Artigo 17', text: 'Direito ao apagamento: soft-delete com coluna deleted_at e capacidade de restauro. Os dados são recuperáveis.' },
         { title: 'CCPA §1798.150', text: 'Proteção de dados do consumidor: controlos de acesso, audit trails e minimização de dados mapeados ao California Consumer Privacy Act.' },
-        { title: 'Registos Artigo 30', text: 'Audit trail automatizado satisfaz os requisitos GDPR Artigo 30 de registo do tratamento. Cada operação CRUD é registada.' },
+        { title: 'Registos Artigo 30', text: 'Audit trail automatizado satisfaz os requisitos RGPD Artigo 30 de registo do tratamento. Cada operação CRUD é registada.' },
       ],
-      cta: { label: 'Ver avaliação GDPR e CCPA', href: 'https://docs.primebrick.dev/getting-started/compliance-assessment' },
+      cta: { label: 'Ver avaliação RGPD e CCPA', href: 'https://docs.primebrick.dev/getting-started/compliance-assessment' },
     },
     forDevs: {
       title: 'Menos boilerplate, mais valor.',
@@ -1969,17 +2649,111 @@ export const translations = {
       text: 'Licença MIT, código aberto e inspeccionável, deploy onde decides. Reduz o time-to-market e a dívida técnica desde o minuto zero. Sem vendor lock-in, sem surpresas contratuais.',
       bullets: ['Uso comercial gratuito (MIT)', 'Hospeda onde precisar: cloud ou on-prem', 'Padrões verificáveis, não promessas'],
     },
+    fle: {
+      badge: 'Field-Level Encryption',
+      title: 'Criptografado por registro. Apagado destruindo uma chave — até nos backups.',
+      text: 'Os campos sensíveis são criptografados por registro com uma chave dedicada por sujeito, wrapped por uma root key que vive num serviço de custody — nunca no banco de dados. A privacidade aqui não é um documento de policy: é como os bytes são escritos. A field security não é só RGPD: cada card cita o padrão de segurança — ISO/IEC 27002, NIST, FIPS, PCI-DSS — ou o fundamento legal em que se apoia.',
+      cards: [
+        { title: 'Incluída. De verdade.', cite: 'ISO/IEC 27002 A.8.27 · platform-native', text: 'Você declara um campo como secured na entity class e todo o resto — storage, chaves, mascaramento, apagamento — é cablado por construção. Nada para comprar, nada para parafusar.' },
+        { title: 'Apagado até nos backups', cite: 'Art. 17 RGPD · NIST SP 800-57 key management · NIST SP 800-88 cryptographic erase', text: 'Ninguém pode apagar fisicamente linhas dentro de backups já escritos. O crypto-shredding responde: destrua a chave do sujeito e todo ciphertext — linhas live, backups, réplicas, logs — torna-se permanentemente ilegível, sem tocar em nada.' },
+        { title: 'Segurança e RGPD, um mecanismo', cite: 'Art. 32(1)(a) · Art. 25 RGPD · ISO/IEC 27002 A.8.24', text: 'A criptografia não é uma feature de segurança com um bolt-on de privacidade: o mesmo mecanismo que protege o dado é o que torna o apagamento real. Uma decisão de engenharia, duas obrigações satisfeitas.' },
+        { title: 'Nunca exposto sem permissão', cite: 'leituras RBAC-gated · ISO/IEC 27002 A.8.3 · PCI-DSS Req. 7', text: 'Um campo secured é decriptado apenas quando as permissões de quem lê permitem explicitamente — todos os outros veem uma máscara, nunca o valor. Nem na UI, nem na API, nem nos exports.' },
+        { title: 'Custo zero de performance', cite: 'hot-tier in-memory index', text: 'Os campos criptografados queryable trafegam num índice in-memory no processo owner — exact match, LIKE e ordenação em plena velocidade. Os campos cold ficam display-only, honestos por construção.' },
+        { title: 'O plaintext nunca toca o disco', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'O banco de dados armazena apenas ciphertext. O sealing acontece em memória antes da escrita, a abertura em memória após a leitura — não existe uma superfície de disco onde o plaintext exista.' },
+      ],
+    },
+    kms: {
+      badge: 'Key Management Service',
+      title: 'Custódia de chaves a custo zero em steady state — o serviço está quase sempre desligado.',
+      text: 'Cada secret da plataforma converge num único custody service: as chaves são geradas, wrappadas e rotacionadas lá — e em todo o resto só existe ciphertext. A root key nunca toca o banco de dados: vive na memória da mesh de serviços, reconstruível apenas através da cerimônia de recovery. O ciclo de vida segue NIST SP 800-57 key management. Traga o seu quando precisar: a porta de custódia de chaves foi projetada para Azure Key Vault, Google Cloud KMS ou qualquer serviço compatível com Vault.',
+      cards: [
+        {
+          title: 'Integrado. Quase um produto em si.',
+          cite: 'platform-native',
+          text: 'Sem licença Vault, sem fatura cloud KMS, sem dependência externa para operar. A custódia de chaves é código da plataforma — deployada com todo o resto, versionada com todo o resto.',
+        },
+        {
+          title: 'Quase sempre desligado. Custo zero em steady state.',
+          cite: 'scale-to-zero control plane',
+          text: 'A criptografia opera localmente na memória de cada serviço, então o KMS é apenas control-plane. Acorda on demand — geração, rotação, cerimônia — através da mesh, e volta a dormir. KMSs externos cobram always-on; este está desligado.',
+        },
+        {
+          title: 'A root key nunca toca o banco de dados',
+          cite: 'NIST SP 800-57 key management',
+          text: 'O banco de dados só contém chaves wrappadas. A root vive na RAM da mesh — um backup ou roubo do banco produz ciphertext e envelopes, nunca os meios de abri-los.',
+        },
+        {
+          title: 'O recovery é uma cerimônia, não um pânico',
+          cite: 'audited recovery ceremony',
+          text: 'A passphrase de recovery é mostrada uma vez e depois esquecida pelo sistema para sempre. Perdê-la não é data loss: enquanto a mesh vive você rotaciona — nova root, re-wrap, reseed. Cada cerimônia é auditada.',
+        },
+        {
+          title: 'Cada secret converge aqui',
+          cite: 'custody unification',
+          text: 'Signing keys, secrets do fabric, credenciais de serviços — uma custódia, um ciclo de vida, um audit trail. Os serviços fazem bootstrap contra ele de graça através da sua fabric identity.',
+        },
+        {
+          title: 'Nada hardcoded, em lugar nenhum',
+          cite: 'zero hardcoded secrets',
+          text: 'Nenhum secret vive em código-fonte, arquivos de config ou defaults de ambiente. O que a plataforma precisa selado está selado por construção — a era das chaves hardcoded está aposentada na raiz.',
+        },
+        {
+          title: 'Nunca recuperáveis. Nem sequer pelos admins.',
+          cite: 'ISO/IEC 27002:2022 5.17 · NIST SP 800-53 IA-5 · OWASP Secrets Management · Art. 32 + 5(2) RGPD',
+          text: 'Os serviços da plataforma consomem secrets através de entrega automatizada — nenhum papel humano os lê jamais. Gerir um secret significa rotacioná-lo, revogá-lo ou deixá-lo expirar, nunca revelá-lo: administração e conteúdo são separados por design, e cada evento significativo é registado em audit. Uma conta de admin comprometida nunca se torna acesso aos dados dos tenants.',
+        },
+      ],
+    },
+    s3: {
+      badge: 'Object Storage Integrado',
+      title: 'Object storage S3-compatible — dentro da plataforma, não ao lado.',
+      text: 'Arquivos, exports, assets e anexos vivem num object store cluster-grade shipped com o PrimeBrick: os metadados ficam transacionais no PostgreSQL, os bytes fora dele. Tools e SDKs S3 padrão simplesmente funcionam — e cada byte passa pelo perímetro da plataforma, nunca ao redor. Já investiu em AWS S3? A API padrão significa que buckets, ferramentas e SDKs interoperam — os dados se movem livremente em ambas as direções, nunca lock-in.',
+      cards: [
+        {
+          title: 'Fala S3, de verdade',
+          cite: 'S3-compatible API',
+          text: 'Aponte clientes e SDKs S3 padrão e eles funcionam — buckets e objects através da API real. Nenhum SDK proprietário para aprender, nenhuma armadilha de migração.',
+        },
+        {
+          title: 'Cluster-grade desde o dia um',
+          cite: 'SeaweedFS · Raft replication',
+          text: 'Não um brinquedo single-node que vira projeto de migração: o store é SeaweedFS clusterizado — consenso Raft dos masters, replicação de volumes, escala horizontal. Começa pequeno e cresce com você.',
+        },
+        {
+          title: 'Os bytes nunca tocam o PostgreSQL',
+          cite: 'architectural invariant',
+          text: 'O PostgreSQL contém metadados — nomes, versões, permissões, estado de scan — transacionais e pesquisáveis. Os bytes vivem na camada object. Seu banco fica rápido, pequeno e backup-friendly.',
+        },
+        {
+          title: 'Cada upload é escaneado',
+          cite: 'ClamAV · hash reputation',
+          text: 'Os arquivos passam por escaneamento malware assíncrono antes de poderem servir: primeiro hash reputation, depois deep scan ClamAV — o infectado vai para quarentena e os admins são notificados. O scanner em si é efêmero: existe só quando há trabalho.',
+        },
+        {
+          title: 'Atrás do shield da plataforma',
+          cite: 'RBAC-gated proxy',
+          text: 'Nunca exposição direta. Leituras e escritas passam pelo proxy backend onde as permissões são enforced — downloads usam tickets short-lived de uso único. A internet anônima vê só o que você publica explicitamente.',
+        },
+        {
+          title: 'Gerenciado pelo backoffice',
+          cite: 'backoffice-native',
+          text: 'Namespaces, regras de lifecycle e políticas de notificação são governadas pela mesma admin UI de todo o resto — permissionadas e auditadas. Storage não é um side quest de ops.',
+        },
+      ],
+    },
     openSource: {
       title: 'Open source. Mesmo para uso comercial.',
       text: 'Primebrick v3 é publicado sob licença MIT: podes usar, modificar, redistribuir e integrar em produtos comerciais sem royalties. O código é público no GitHub®.',
       githubLink: 'Repositório GitHub®',
       licenseLink: 'Texto da licença',
+      heartLink: 'O nosso agradecimento ao open source',
     },
     finalCta: {
-      title: 'Constrói o teu próximo backoffice com as regras certas.',
-      text: 'Clona o repo, segue o quick-start, e estás em produção com uma arquitetura pela qual os teus futuros desenvolvedores te agradecerão.',
+      title: 'Já viste um backoffice assim? Não, a sério: existe?',
+      text: 'Clona o repo, segue o quick-start, e estás em produção com uma arquitetura pela qual os seus futuros desenvolvedores te agradecerão.',
       ctaGithub: 'Começar no GitHub®',
-      ctaDocs: 'Ler a arquitetura',
+      ctaDocs: 'Ler a documentação',
+      ctaContact: 'Contacta-nos',
     },
     footer: { copyright: 'Primebrick. Licença MIT.', company: 'Empresa', resources: 'Recursos', allUseCases: 'Todos os Casos de Uso' },
     banner: { text: 'Estamos levantando nossa ronda seed — investidores, fale conosco' },
@@ -2000,6 +2774,27 @@ export const translations = {
         legacyTitle: 'A Legacy Tax',
         legacyBody: 'Empresas rodam sobre sistemas que ninguém ousa tocar. O conhecimento de por que funcionam vai embora com quem os escreveu — e toda reescrita começa do zero.',
         punchline: 'A indústria trata o conhecimento de software como subproduto. Nós o tratamos como o produto.',
+      },
+      sources: {
+        title: 'Fontes e metodologia',
+        items: [
+          {
+            question: '20k€ são um orçamento realista para um MVP?',
+            answer: `É uma referência de mercado, não um orçamento universal. O <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://clutch.co/directory/mobile-application-developers/pricing">guia 2026 de preços de desenvolvimento de apps da Clutch</a> — um marketplace neutro baseado em projetos verificados — coloca a maioria dos projetos na faixa de $10k–$49.999. Um MVP enxuto de validação pode ficar na metade inferior; produtos complexos custam mais.`,
+          },
+          {
+            question: 'Por que MVPs bem-sucedidos precisam tão frequentemente de reconstrução?',
+            answer: `Porque velocidade é frequentemente comprada com dívida técnica. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://research.chalmers.se/en/publication/507561">Besker et al., IEEE ICSME 2018</a> mostram que startups acumulam dívida intencionalmente para chegar ao mercado; um <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://link.springer.com/10.1007/978-3-030-91452-3_18">estudo de startups em fase de crescimento</a> liga essa dívida a pivôs tecnológicos posteriores. É um padrão de risco, não uma lei: boa arquitetura pode evitá-lo.`,
+          },
+          {
+            question: 'De onde vem o valor de 100k€ para reconstruir?',
+            answer: `É o cenário alto de reconstruir o produto real, não um segundo MVP. Os dados da Clutch colocam o projeto médio de app em $90.780 — já perto de um orçamento de 100k€. O <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://ora.ox.ac.uk/objects/uuid:a6ea9269-366c-4c7a-8b05-782f5fa3b0d2">estudo de Flyvbjerg et al. com 5.392 projetos</a> encontrou estouros médios de custo de TI de 1,8× com cauda pesada. 20k€ + 100k€ = 120k€ é, portanto, um caso de estresse baseado em evidência, não uma média estatística.`,
+          },
+          {
+            question: 'Por que chamá-la de imposto e não de custo pontual?',
+            answer: `Porque a mesma dívida continua consumindo capacidade de engenharia antes mesmo da reconstrução. O <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://stripe.com/files/reports/the-developer-coefficient.pdf">Developer Coefficient</a> da Stripe reporta 13,5 horas/semana em dívida técnica mais 3,8 em código ruim dentro de uma semana de 41,1 horas — cerca de 42%. A <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://www.sonarsource.com/resources/developer-survey-report-2026/">pesquisa Sonar 2026</a> ainda encontra aproximadamente 23–25% do tempo de desenvolvimento em toil, incluindo dívida técnica e depuração legacy.`,
+          },
+        ],
       },
       answer: {
         title: 'A resposta — uma plataforma onde o conhecimento se acumula',
@@ -2161,19 +2956,62 @@ export const translations = {
   },
 
   fr: {
+    thesis: { line1: 'Le back office est déjà construit.', line2: 'Vous ne construisez que votre métier.' },
+    story: {
+      tourLink: 'Voir en direct dans le tour',
+      frames: [
+        { kicker: 'Modularité', title: 'La shell s’assemble autour de vos bricks', text: 'La navigation dérive des métadonnées des modules — ajoutez un brick et la shell grandit avec lui. Zéro menu câblé, jamais.' },
+        { kicker: 'Travail quotidien', title: 'Vos données, exploitables dès le premier jour', text: 'Recherche, filtres, tri, actions en masse, vues — les outils de tous les jours, finis avant que vous commenciez.' },
+        { kicker: 'IA gouvernée', title: 'L’IA dans le produit, pas à côté', text: 'L’agent travaille via des API gouvernées — chaque plan revu avant exécution, chaque action auditée, rien en silence.' },
+        { kicker: 'Audit et preuve', title: 'Chaque action laisse une preuve', text: 'Enregistrements versionnés et audit trail figé — une compliance que vous montrez, pas seulement déclarez.' },
+        { kicker: 'Portabilité', title: 'Vos données partent quand vous le décidez', text: 'Exports en formats ouverts, contrôlés par les permissions — aucun lock-in, jamais.' },
+      ],
+    },
+    vp: {
+      badge: 'Pourquoi ça paie',
+      title: 'Les détails qui paient chaque jour',
+      text: 'Des décisions architecturales dont vous bénéficiez chaque jour d’exploitation — pas des promesses qu’un jour (basse priorité) vous traiterez.',
+      cards: [
+        { title: 'Identité portable — UUID v7', text: 'Chaque enregistrement porte un UUIDv7 ordonné dans le temps. Exportez-le, déplacez-le, promouvez-le entre environnements — l’identité ne dépend jamais de la séquence interne d’une base de données.' },
+        { title: 'La navigation est dérivée, jamais câblée', text: 'Déclarez une référence une fois dans les métadonnées. Chaque cellule mène jusqu’à l’enregistrement ; chaque enregistrement relie ses listes filtrées — zéro lien câblé à la main.' },
+        { title: 'Un seul contrat de métadonnées', text: 'Déclarez un champ une fois — il existe correctement dans le schéma, l’API, les formulaires, les listes, les filtres et les traductions. Imposé par la toolchain, pas par les conventions.' },
+        { title: 'Contrats fermés, lint-enforced', text: 'Les points d’extension sont des contrats fermés imposés au lint time — ce qui viole l’architecture ne compile pas, ne part pas en production, ne pourrit pas en silence.' },
+        { title: 'Fuseaux horaires par enregistrement', text: 'Chaque datetime porte le fuseau de son contexte métier — une échéance à Tokyo et une à New York se lisent correctement pour quiconque regarde, où que tourne le serveur.' },
+        { title: 'Six langues, gérées dans le produit', text: 'Traductions de l’UI et des données métier éditées là où vos utilisateurs travaillent déjà — la localisation est une opération quotidienne, pas un train de release.' },
+      ],
+    },
+    aiNative: {
+      badge: 'IA native, end to end',
+      title: 'L’IA n’est pas une feature. C’est le modèle opérationnel.',
+      text: 'Dans PrimeBrick, l’IA travaille des deux côtés de la vitre : vos utilisateurs interrogent les données métier en direct en langage naturel, vos builders livrent via des agents qui suivent la même architecture — et tout reste gouverné, audité, autorisé.',
+      cards: [
+        { title: 'Pour vos utilisateurs', text: 'Chaque app embarque un chat IA gouverné sur les données métier en direct — réponses filtrées par les mêmes permissions row-level que l’UI. Pas d’exports, pas de shadow BI, pas de copier-coller vers des outils externes.' },
+        { title: 'Pour vos builders', text: 'Les agents IA construisent des features dans les contrats de la plateforme — fermés et lint-enforced, donc le code généré est correct par construction et se relit comme le travail d’un collègue.' },
+        { title: 'Pour vos operations', text: 'Les agents agissent via les mêmes API gouvernées que vos utilisateurs — chaque action auditée et attribuée à un principal. Une IA dont vous pouvez vraiment répondre, devant un client ou un auditeur.' },
+      ],
+    },
+    gdpr: {
+      badge: 'RGPD — Ingénierie privacy-positive',
+      title: 'Effacement réel. Audit intact. Par construction.',
+      text: 'La plupart des plateformes traitent la vie privée comme des documents de policy. PrimeBrick la construit dans l’architecture des données — le difficile n’est pas d’effacer, c’est de rester accountable et compliant en le faisant. Chaque carte cite le fondement légal sur lequel elle repose.',
+      cards: [
+        { title: 'Attribution figée', cite: 'Art. 17(3) RGPD · art. 2220 c.c.', text: 'Chaque enregistrement métier porte le nom de son auteur figé au moment de l’écriture. L’audit trail ne dépend jamais de la survie d’un profil — l’attribution fait partie de l’enregistrement, pas une lookup.' },
+        { title: 'Effacement sans amnésie', cite: 'Art. 17 RGPD · Art. 5(1)(c) minimisation', text: 'Les données personnelles sont architecturalement séparables de l’attribution opérationnelle : effacer une personne ne dégrade jamais l’audit trail, et conserver l’audit trail n’exige jamais de conserver la personne.' },
+        { title: 'Rétention qui s’auto-impose', cite: 'Art. 5(1)(e) RGPD limitation de conservation', text: 'L’historique d’audit est partitionné automatiquement et supprimé après 12 mois par la base de données elle-même — déjà en production, pas dans la roadmap. La rétention est de l’infrastructure, pas une promesse de policy.' },
+        { title: 'Licite par design', cite: 'CJUE C-484/24 · Statuto art. 4 (l. 300/1970)', text: 'L’attribution opérationnelle est le sous-produit d’un outil de travail, pas la surveillance des employés — la distinction que les tribunaux tracent vraiment. PrimeBrick enregistre la paternité des enregistrements métier, jamais les timelines d’activité.' },
+      ],
+    },
     nav: { home: 'Accueil', features: 'Fonctionnalités', docs: 'Docs', apiCatalog: 'API Catalog', github: 'GitHub®', license: 'Licence MIT', contact: 'Contact', thankyou: 'Merci', virtualTour: 'Tour Virtuel', useCases: 'Cas d\'Usage', investors: 'Investisseurs' },
     hero: {
       badge: 'Licence MIT • Open Source • Multi-Cloud',
       headlineSegments: [
-        { strike: 'Le framework', replacement: 'La plateforme' },
-        { text: ' ' },
-        { accentText: 'backoffice' },
+        { text: 'La ' },
+        { accentText: 'plateforme backoffice' },
         { text: ' opinionated pour' },
       ],
       headline: 'La plateforme backoffice définitive',
       subheadline: 'Primebrick v3 est une plateforme open-source qui définit l\'infrastructure, l\'architecture et les règles de codage selon les meilleures pratiques. Licence MIT : utilisation commerciale sans contraintes.',
       ctaGithub: 'Voir sur GitHub®',
-      ctaArchitecture: 'Découvrir l\'architecture',
       rotatingPhrases: [
         'builders sérieux, architectes logiciels, CTO visionnaires',
         'entrepreneurs visionnaires qui partent de zéro et veulent un time-to-market rapide',
@@ -2186,13 +3024,14 @@ export const translations = {
         'solution architects qui refusent de réinventer la roue à chaque sprint',
         'ingénieurs qui traitent la dette technique comme un bug, pas comme une feature',
         'fondateurs qui veulent une solution vraiment royalty-free pour leur business',
-        'équipes SOC qui construisent des logiciels sérieux avec des règles sérieuses, quelle que soit la compétence',
+        'équipes SOC qui gouvernent et surveillent des logiciels sérieux avec des règles sérieuses, quelle que soit la compétence',
       ],
     },
     stats: { license: 'Licence MIT', deploy: '6+ cibles', lockin: 'Zero vendor lock-in' },
     multicloud: {
       title: 'Multi-cloud, vraiment.',
-      text: 'Votre infrastructure, vos règles. Pas de vendor lock-in : Primebrick fonctionne identiquement de votre laptop au datacenter d\'entreprise, du cluster K8s au cloud public le plus proche.',
+      badge: 'Déploiement partout',
+      text: 'Votre infrastructure, vos règles. Pas de vendor lock-in : Primebrick fonctionne identiquement de votre laptop au datacenter d\'entreprise, du cluster K8s au cloud public le plus proche. Chaque pièce d\'infrastructure est remplaçable — votre PostgreSQL, votre cache, votre object storage, votre fournisseur d\'identité, votre gestionnaire de clés. La plateforme s\'adapte à ce que vous possédez déjà.',
       labels: [
         { title: 'Self-hosted', text: 'Exécutez sur votre propre infrastructure' },
         { title: 'Cloud-hosted', text: 'Déployez sur n\'importe quel cloud public' },
@@ -2213,18 +3052,17 @@ export const translations = {
     postgres: {
       badge: 'DB + Vector Server',
       title: 'PostgreSQL® : votre base de données ET votre serveur vectoriel.',
-      text: 'Primebrick utilise PostgreSQL® non seulement comme base de données, mais comme serveur vectoriel pour l\'IA générative. Pas de base de données vectorielle séparée à gérer. Bientôt plus de support de bases de données.',
-      codeTitle: 'Recherche de similarité vectorielle',
-      codeLines: [
-        { prompt: '-- Trouver des clients similaires via des embeddings vectoriels', color: 'comment' },
-        { prompt: 'SELECT name, email,', color: 'normal' },
-        { prompt: '  embedding <=> $1 AS distance', color: 'keyword' },
-        { prompt: 'FROM customers', color: 'normal' },
-        { prompt: 'WHERE status = \'active\'', color: 'string' },
-        { prompt: 'ORDER BY embedding <=> $1', color: 'keyword' },
-        { prompt: 'LIMIT 5;', color: 'normal' },
-      ],
+      text: 'Primebrick utilise PostgreSQL® non seulement comme base de données, mais comme serveur vectoriel pour l\'IA générative. Pas de base de données vectorielle séparée à gérer.',
       moreDbs: 'Bientôt plus de support de bases de données',
+      features: [
+        { title: 'Clés UUIDv7', text: 'Identifiants ordonnés dans le temps et amis des index, générés nativement par la plateforme. Les inserts séquentiels gardent les B-trees chauds — pas de fragmentation par écritures aléatoires, pas de contention de séquences.' },
+        { title: 'pgvector intégré', text: 'Les embeddings vivent à côté de vos lignes — colonnes vector(N) avec opérateurs de similarité natifs. Pas de base vectorielle séparée à gérer, pas de drift de synchronisation.' },
+        { title: 'Documents JSONB', text: 'Payloads semi-structurés sans acrobaties de schéma — JSON indexé et requêtable aux côtés de la rigueur relationnelle pleine.' },
+        { title: 'Recherche full-text', text: 'tsvector apporte la vraie recherche textuelle dans le même moteur — stemming, ranking et conscience de la langue, sans cluster de recherche externe.' },
+        { title: 'Le vocabulaire de types complet', text: 'Arrays, timestamptz, numeric, inet, citext — un vocabulaire fermé de types PostgreSQL, enforced à la compilation. Le type déclaré est le type que la base de données reçoit.' },
+      ],
+      byoLabel: 'Apportez votre propre PostgreSQL',
+      byoText: 'Fonctionne sur tout PostgreSQL — votre instance managée sur Azure, RDS ou Cloud SQL, ou celle fournie avec la plateforme.',
     },
     collaboration: {
       badge: 'Collaboration en Temps Réel',
@@ -2235,9 +3073,9 @@ export const translations = {
         { title: 'Fusion au niveau du champ', text: 'Quand un collègue sauvegarde, ses changements se fusionnent dans votre formulaire champ par champ. Les champs non touchés se mettent à jour silencieusement avec un badge vert temporaire. Sans rechargement de page.' },
         { title: 'Résolution de conflits', text: 'Vous éditez tous les deux le même champ ? Le panneau de conflits affiche votre valeur, la sienne et l\'original — côte à côte. Choisissez laquelle gagne, champ par champ.' },
         { title: 'Verrouillage optimiste', text: 'Concurrence optimiste state-of-the-art intégrée. Plus d\'écrasements silencieux, plus de données perdues — juste des sauvegardes sûres et sans conflit.' },
+        { title: 'Transport temps réel inclus', text: 'SSE + Redis® + NATS™ alimentent la couche collaborative. Fonctionne sur HTTP/1.1 ou HTTP/2 — sans exigence WebSocket-only, sans infrastructure supplémentaire à concevoir.' },
+        { title: 'Un decorator pour l\'activer', text: 'La synchronisation n\'est pas un projet d\'intégration séparé. Un decorator active la collaboration sur une entité — zero config, prête dès la première minute.' },
       ],
-      techNote: 'Stack temps réel : SSE + Redis® + NATS™ · Fonctionne sur HTTP/1.1 ou HTTP/2',
-      autoEnabled: 'Un decorator pour les synchroniser tous — zero config, prêt dès la première minute',
     },
     enterprise: {
       badge: 'Prêt pour l\'Enterprise',
@@ -2249,6 +3087,8 @@ export const translations = {
         { title: 'Prêt pour multi-instance', text: 'Redis® est le cache partagé. Le pod #1 invalide une clé, le pod #2 voit le miss et ré-hydrate depuis PostgreSQL®. Aucun broadcaster NATS™ nécessaire. Faites évoluer le BE horizontalement derrière n\'importe quel LB — Docker®, K8s, Swarm, Azure® Container Apps, Cloud Run.' },
         { title: 'Zéro vendor lock-in aussi sur le cache', text: 'Redis® est la seule implémentation de cache livrée aujourd\'hui, mais l\'interface CachePort est ouverte. Implémentez votre propre cache port pour Memcached™, DragonflyDB™ ou n\'importe quel KV store — aucune modification du SDK nécessaire.' },
       ],
+      byoLabel: 'Apportez votre propre cache',
+      byoText: 'La couche de cache parle le protocole Redis — remplacez-la par Valkey, Azure Cache for Redis, ElastiCache ou votre propre cluster on-premise à tout moment.',
     },
     ai: {
       badge: 'AI Chat — Privé par design',
@@ -2258,7 +3098,7 @@ export const translations = {
         { title: 'Intégré et Privé', text: 'AI Chat vit dans votre backoffice. Les prompts, les réponses et les conversations ne quittent jamais votre infrastructure. Le LLM s\'exécute comme conteneur local — zéro appel cloud par défaut.' },
         { title: 'Qwen3™ — Apache 2.0', text: 'Modèle par défaut : Qwen3™-4B-Instruct-2507, sous licence Apache 2.0. S\'exécute sur CPU avec ~2,5 Go de RAM. Aucun GPU requis, aucune licence commerciale, aucun vendor lock-in.' },
         { title: 'OpenAI®-compatible', text: 'Le runtime expose une API OpenAI®-compatible. Passez à OpenAI®, Anthropic™, Zhipu™ GLM™, DeepSeek™, Groq™ ou tout provider compatible en changeant une clé de config. Votre code ne change pas.' },
-        { title: 'Prêt pour la conformité', text: 'Stack tout Apache-2.0 (mistral.rs™, Qwen3™, Vercel AI SDK™, pgvector™). Déploiement air-gapped pris en charge. GDPR-aligned : aucun transfert de données vers des providers LLM tiers. Adapté aux secteurs régulés.' },
+        { title: 'Prêt pour la conformité', text: 'Stack tout Apache-2.0 (mistral.rs™, Qwen3™, Vercel AI SDK™, pgvector™). Déploiement air-gapped pris en charge. RGPD-aligned : aucun transfert de données vers des providers LLM tiers. Adapté aux secteurs régulés.' },
       ],
       privacyNote: 'Aucune donnée ne quitte votre infrastructure. La configuration par défaut s\'exécute 100% on-premise. Le LLM cloud est optionnel et opt-in — vous le configurez explicitement uniquement si vous le souhaitez.',
       privacyBadge: 'Aucune donnée ne quitte votre infrastructure',
@@ -2284,7 +3124,7 @@ export const translations = {
       ],
     },
     bricks: {
-      title: 'Tout ce dont vous avez besoin. Rien de superflu.',
+      title: 'Les fondations sont déjà construites.',
       text: 'Nous avons pris les décisions difficiles une fois, pour que vos équipes ne les prennent pas à chaque sprint. Chaque brique est testée, intégrée et documentée.',
       cards: [
         { label: '/ AUTH', title: 'Identité & RBAC', text: 'OIDC, gestion des rôles, permissions granulaires au niveau schema.' },
@@ -2344,7 +3184,7 @@ export const translations = {
     security: {
       badge: 'Sécurité appliquée',
       title: 'Passkeys, WebAuthn & MFA. Intégrés, non ajoutés.',
-      text: 'Primebrick applique les meilleures pratiques modernes d\'authentification. Le support Passkey via WebAuthn signifie que les utilisateurs s\'authentifient avec Windows Hello™, Face ID™, ou Touch ID™ — aucun mot de passe à phisher, aucun code OTP à intercepter. L\'authentification multi-facteurs est intégrée au niveau de l\'identité, pas ajoutée comme réflexion tardive.',
+      text: 'Primebrick applique les meilleures pratiques modernes d\'authentification. Le support Passkey via WebAuthn signifie que les utilisateurs s\'authentifient avec Windows Hello™, Face ID™, ou Touch ID™ — aucun mot de passe à phisher, aucun code OTP à intercepter. L\'authentification multi-facteurs est intégrée au niveau de l\'identité, pas ajoutée comme réflexion tardive. Les passkeys sont une MFA phishing-resistant au niveau Optimal du CISA Zero Trust Maturity Model v2.0 — alignées avec EU NIS2 Art. 21(2) et ISO/IEC 27001:2022 A.8.5.',
       cards: [
         { title: 'Passkeys (WebAuthn)', text: 'Authentification passkey FIDO2/WebAuthn. Résistant au phishing par conception — aucun secret partagé, aucune attaque par rejeu.' },
         { title: 'Windows Hello™', text: 'Authentification biométrique et par code PIN sur Windows 10/11 via Windows Hello™. Aucun mot de passe requis.' },
@@ -2366,7 +3206,7 @@ export const translations = {
     securityCompliance: {
       badge: 'Conformité Sécurité',
       title: 'ISO 27001 et NIS2. Scanné, pas auto-déclaré.',
-      text: 'Un scanner de conformité automatisé lit le code source de Primebrick à chaque build et mappe les contrôles de sécurité vers ISO 27001 Annexe A, NIS2 Article 21(2) et OWASP Top 10 — avec preuve fichier:ligne pour chaque contrôle. Pas de questionnaires manuels. Téléchargez le rapport complet en PDF.',
+      text: 'Un scanner de conformité automatisé lit le code source de Primebrick à chaque build et mappe les contrôles de sécurité vers ISO 27001 Annexe A, NIS2 Article 21(2) et OWASP Top 10 — avec preuve fichier:ligne pour chaque contrôle. Pas de questionnaires manuels. Téléchargez le rapport complet en PDF. Vous avez déjà un fournisseur d\'identité ? L\'authentification fédère en amont vers Microsoft Entra, Keycloak ou tout fournisseur OIDC — vos utilisateurs conservent leur login existant.',
       cards: [
         { title: 'ISO 27001 Annexe A', text: '17 contrôles mappés à l\'Annexe A (A.5, A.6, A.8) avec preuves : RBAC, audit trail, chiffrement, contrôle d\'accès.' },
         { title: 'NIS2 Article 21(2)', text: 'Les 10 mesures de sécurité obligatoires couvertes : gestion d\'incidents, continuité d\'activité, sécurité de la chaîne d\'approvisionnement.' },
@@ -2376,16 +3216,16 @@ export const translations = {
       cta: { label: 'Voir le rapport de conformité', href: 'https://docs.primebrick.dev/getting-started/compliance-assessment' },
     },
     dataPrivacy: {
-      badge: 'GDPR et CCPA',
+      badge: 'RGPD et CCPA',
       title: 'Privacy by design. Avec preuves.',
-      text: 'Primebrick implémente les exigences GDPR et CCPA au niveau du code : isolation des données multi-tenant, soft-delete avec récupération, audit trails pour l\'Article 30, minimisation des données via contrôle d\'accès au niveau champ. Le scanner automatisé vérifie ces contrôles contre le code source réel.',
+      text: 'Primebrick implémente les exigences RGPD et CCPA au niveau du code : isolation des données multi-tenant, soft-delete avec récupération, audit trails pour l\'Article 30, minimisation des données via contrôle d\'accès au niveau champ. Le scanner automatisé vérifie ces contrôles contre le code source réel.',
       cards: [
-        { title: 'GDPR Article 32', text: 'Sécurité du traitement : chiffrement en transit, isolation multi-tenant, audit trails. Vérifié par analyse de code.' },
-        { title: 'GDPR Article 17', text: 'Droit à l\'effacement : soft-delete avec colonne deleted_at et capacité de restauration. Les données sont récupérables.' },
+        { title: 'RGPD Article 32', text: 'Sécurité du traitement : chiffrement en transit, isolation multi-tenant, audit trails. Vérifié par analyse de code.' },
+        { title: 'RGPD Article 17', text: 'Droit à l\'effacement : soft-delete avec colonne deleted_at et capacité de restauration. Les données sont récupérables.' },
         { title: 'CCPA §1798.150', text: 'Protection des données consommateurs : contrôles d\'accès, audit trails et minimisation des données mappés au California Consumer Privacy Act.' },
-        { title: 'Registres Article 30', text: 'Audit trail automatisé satisfait aux exigences GDPR Article 30 d\'enregistrement du traitement. Chaque opération CRUD est journalisée.' },
+        { title: 'Registres Article 30', text: 'Audit trail automatisé satisfait aux exigences RGPD Article 30 d\'enregistrement du traitement. Chaque opération CRUD est journalisée.' },
       ],
-      cta: { label: 'Voir l\'évaluation GDPR et CCPA', href: 'https://docs.primebrick.dev/getting-started/compliance-assessment' },
+      cta: { label: 'Voir l\'évaluation RGPD et CCPA', href: 'https://docs.primebrick.dev/getting-started/compliance-assessment' },
     },
     forDevs: {
       title: 'Moins de boilerplate, plus de valeur.',
@@ -2397,17 +3237,111 @@ export const translations = {
       text: 'Licence MIT, code ouvert et inspectable, déployez où vous décidez. Réduisez le time-to-market et la dette technique dès la minute zéro. Pas de vendor lock-in, pas de surprises contractuelles.',
       bullets: ['Usage commercial gratuit (MIT)', 'Hébergez où nécessaire : cloud ou on-prem', 'Standards vérifiables, pas des promesses'],
     },
+    fle: {
+      badge: 'Field-Level Encryption',
+      title: 'Chiffré par enregistrement. Effacé en détruisant une clé — même dans les sauvegardes.',
+      text: 'Les champs sensibles sont chiffrés par enregistrement avec une clé dédiée par sujet, wrappée par une root key qui vit dans un service de custody — jamais dans la base de données. La privacy ici n’est pas un document de policy : c’est la façon dont les bytes sont écrits. La field security n’est pas seulement RGPD : chaque carte cite le standard de sécurité — ISO/IEC 27002, NIST, FIPS, PCI-DSS — ou le fondement légal sur lequel elle repose.',
+      cards: [
+        { title: 'Incluse. Pour de vrai.', cite: 'ISO/IEC 27002 A.8.27 · platform-native', text: 'Déclarez un champ comme secured dans la entity class et tout le reste — storage, clés, masquage, effacement — est câblé par construction. Rien à acheter, rien à boulonner.' },
+        { title: 'Effacé même dans les sauvegardes', cite: 'Art. 17 RGPD · NIST SP 800-57 key management · NIST SP 800-88 cryptographic erase', text: 'Personne ne peut physiquement supprimer des lignes dans des sauvegardes déjà écrites. Le crypto-shredding répond : détruisez la clé du sujet et chaque ciphertext — lignes live, sauvegardes, réplicas, logs — devient définitivement illisible, sans rien toucher.' },
+        { title: 'Sécurité et RGPD, un mécanisme', cite: 'Art. 32(1)(a) · Art. 25 RGPD · ISO/IEC 27002 A.8.24', text: 'Le chiffrement n’est pas une feature de sécurité avec un bolt-on privacy : le même mécanisme qui protège la donnée est celui qui rend l’effacement réel. Une décision d’ingénierie, deux obligations satisfaites.' },
+        { title: 'Jamais exposé sans permission', cite: 'lectures RBAC-gated · ISO/IEC 27002 A.8.3 · PCI-DSS Req. 7', text: 'Un champ secured se déchiffre uniquement quand les permissions du lecteur l’autorisent explicitement — tous les autres voient un masque, jamais la valeur. Ni dans la UI, ni dans l’API, ni dans les exports.' },
+        { title: 'Coût zéro de performance', cite: 'hot-tier in-memory index', text: 'Les champs chiffrés queryable voyagent sur un index in-memory dans le processus owner — exact match, LIKE et tri à pleine vitesse. Les champs cold restent display-only, honnêtes par construction.' },
+        { title: 'Le plaintext ne touche jamais le disque', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'La base de données ne stocke que du ciphertext. Le sealing a lieu en mémoire avant l’écriture, l’ouverture en mémoire après la lecture — il n’existe aucune surface disque où le plaintext existe.' },
+      ],
+    },
+    kms: {
+      badge: 'Key Management Service',
+      title: 'Garde des clés à coût zéro en steady state — le service est presque toujours éteint.',
+      text: 'Chaque secret de la plateforme converge dans un unique custody service : les clés y sont générées, wrappées et rotatées — et partout ailleurs il n’existe que du ciphertext. La root key ne touche jamais la base de données : elle vit dans la mémoire du mesh de services, reconstructible uniquement par la cérémonie de recovery. Le cycle de vie suit NIST SP 800-57 key management. Apportez le vôtre si besoin : le port de conservation des clés est conçu pour Azure Key Vault, Google Cloud KMS ou tout service compatible Vault.',
+      cards: [
+        {
+          title: 'Intégré. Presque un produit à part entière.',
+          cite: 'platform-native',
+          text: 'Ni licence Vault, ni facture cloud KMS, ni dépendance externe à opérer. La garde des clés est du code plateforme — déployée avec tout le reste, versionnée avec tout le reste.',
+        },
+        {
+          title: 'Presque toujours éteint. Coût zéro en steady state.',
+          cite: 'scale-to-zero control plane',
+          text: 'La cryptographie opère localement dans la mémoire de chaque service, donc le KMS n’est que control-plane. Il se réveille on demand — génération, rotation, cérémonie — via le mesh, puis se rendort. Les KMS externes facturent l’always-on ; celui-ci est éteint.',
+        },
+        {
+          title: 'La root key ne touche jamais la base de données',
+          cite: 'NIST SP 800-57 key management',
+          text: 'La base de données ne contient que des clés wrappées. La root vit dans la RAM du mesh — un backup ou un vol de la base produit du ciphertext et des envelopes, jamais les moyens de les ouvrir.',
+        },
+        {
+          title: 'Le recovery est une cérémonie, pas une panique',
+          cite: 'audited recovery ceremony',
+          text: 'La passphrase de recovery est montrée une fois, puis oubliée par le système pour toujours. La perdre n’est pas une data loss : tant que le mesh vit on rotate — nouvelle root, re-wrap, reseed. Chaque cérémonie est auditée.',
+        },
+        {
+          title: 'Chaque secret converge ici',
+          cite: 'custody unification',
+          text: 'Signing keys, secrets du fabric, credentials de services — une garde, un cycle de vie, un audit trail. Les services bootstrapent contre lui gratuitement via leur fabric identity.',
+        },
+        {
+          title: 'Rien de hardcodé, nulle part',
+          cite: 'zero hardcoded secrets',
+          text: 'Aucun secret ne vit dans le code source, les fichiers de config ou les defaults d’environnement. Ce que la plateforme doit sceller est scellé par construction — l’ère des clés hardcodées est retirée à la racine.',
+        },
+        {
+          title: 'Jamais récupérables. Pas même par les admins.',
+          cite: 'ISO/IEC 27002:2022 5.17 · NIST SP 800-53 IA-5 · OWASP Secrets Management · Art. 32 + 5(2) RGPD',
+          text: 'Les services de la plateforme consomment les secrets par livraison automatisée — aucun rôle humain ne les lit jamais. Gérer un secret signifie effectuer sa rotation, sa révocation ou son expiration — jamais sa révélation : administration et contenu sont séparés par design, et chaque événement significatif est enregistré en audit. Un compte admin compromis ne devient jamais un accès aux données des tenants.',
+        },
+      ],
+    },
+    s3: {
+      badge: 'Object Storage Intégré',
+      title: 'Object storage S3-compatible — dans la plateforme, pas à côté.',
+      text: 'Fichiers, exports, assets et pièces jointes vivent dans un object store cluster-grade shipped avec PrimeBrick : les métadonnées restent transactionnelles dans PostgreSQL, les bytes en dehors. Les tools et SDKs S3 standard fonctionnent simplement — et chaque byte passe par le périmètre de la plateforme, jamais autour. Déjà investi dans AWS S3 ? L\'API standard signifie que buckets, outils et SDK interopèrent — les données circulent librement dans les deux sens, jamais de lock-in.',
+      cards: [
+        {
+          title: 'Parle vraiment S3',
+          cite: 'S3-compatible API',
+          text: 'Pointez les clients et SDKs S3 standard et ils fonctionnent — buckets et objects via la vraie API. Aucun SDK propriétaire à apprendre, aucun piège de migration.',
+        },
+        {
+          title: 'Cluster-grade dès le premier jour',
+          cite: 'SeaweedFS · Raft replication',
+          text: 'Pas un jouet single-node qui devient un projet de migration : le store est du SeaweedFS clusterisé — consensus Raft des masters, réplication des volumes, scale horizontal. Commence petit et grandit avec vous.',
+        },
+        {
+          title: 'Les bytes ne touchent jamais PostgreSQL',
+          cite: 'architectural invariant',
+          text: 'PostgreSQL contient les métadonnées — noms, versions, permissions, état de scan — transactionnelles et recherchables. Les bytes vivent dans la couche object. Votre base reste rapide, petite et backup-friendly.',
+        },
+        {
+          title: 'Chaque upload est scanné',
+          cite: 'ClamAV · hash reputation',
+          text: 'Les fichiers passent un scan malware asynchrone avant de pouvoir servir : d’abord la hash reputation, puis le deep scan ClamAV — l’infecté va en quarantaine et les admins sont notifiés. Le scanner lui-même est éphémère : il n’existe que quand il y a du travail.',
+        },
+        {
+          title: 'Derrière le shield de la plateforme',
+          cite: 'RBAC-gated proxy',
+          text: 'Jamais d’exposition directe. Lectures et écritures passent par le proxy backend où les permissions sont enforced — les downloads utilisent des tickets short-lived à usage unique. L’internet anonyme ne voit que ce que vous publiez explicitement.',
+        },
+        {
+          title: 'Géré depuis le backoffice',
+          cite: 'backoffice-native',
+          text: 'Namespaces, règles de lifecycle et politiques de notification sont gouvernées depuis la même admin UI que tout le reste — permissionnées et auditées. Le storage n’est pas une quête secondaire ops.',
+        },
+      ],
+    },
     openSource: {
       title: 'Open source. Même pour un usage commercial.',
       text: 'Primebrick v3 est publié sous licence MIT : vous pouvez utiliser, modifier, redistribuer et intégrer dans des produits commerciaux sans redevances. Le code est public sur GitHub®.',
       githubLink: 'Dépôt GitHub®',
       licenseLink: 'Texte de la licence',
+      heartLink: 'Nos remerciements à l\'open source',
     },
     finalCta: {
-      title: 'Construisez votre prochain backoffice avec les bonnes règles.',
+      title: 'Avez-vous déjà vu un backoffice pareil ? Non, sérieusement : existe-t-il ?',
       text: 'Clonez le repo, suivez le quick-start, et vous êtes en production avec une architecture dont vos futurs développeurs vous remercieront.',
       ctaGithub: 'Commencer sur GitHub®',
-      ctaDocs: 'Lire l\'architecture',
+      ctaDocs: 'Lire la documentation',
+      ctaContact: 'Contacte-nous',
     },
     footer: { copyright: 'Primebrick. Licence MIT.', company: 'Entreprise', resources: 'Ressources', allUseCases: 'Tous les Cas d\'Usage' },
     banner: { text: 'Nous levons notre seed round — investisseurs, parlons-en' },
@@ -2428,6 +3362,27 @@ export const translations = {
         legacyTitle: 'La Legacy Tax',
         legacyBody: 'Les entreprises tournent sur des systèmes que personne n\'ose toucher. La connaissance de pourquoi ils fonctionnent part avec ceux qui les ont écrits — et chaque réécriture repart de zéro.',
         punchline: 'L\'industrie traite la connaissance logicielle comme un sous-produit. Nous la traitons comme le produit.',
+      },
+      sources: {
+        title: 'Sources et méthodologie',
+        items: [
+          {
+            question: '20k€ sont-ils un budget MVP réaliste ?',
+            answer: `C’est une référence de marché, pas un devis universel. Le <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://clutch.co/directory/mobile-application-developers/pricing">guide 2026 des prix du développement d’applications de Clutch</a> — une place de marché neutre fondée sur des projets vérifiés — situe la plupart des projets dans la fourchette $10k–$49 999. Un MVP de validation lean peut se placer dans la moitié basse ; les produits complexes coûtent plus cher.`,
+          },
+          {
+            question: 'Pourquoi les MVP qui réussissent doivent-ils si souvent être reconstruits ?',
+            answer: `Parce que la vitesse est souvent achetée avec de la dette technique. <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://research.chalmers.se/en/publication/507561">Besker et al., IEEE ICSME 2018</a> montrent que les startups accumulent intentionnellement de la dette pour atteindre le marché ; une <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://link.springer.com/10.1007/978-3-030-91452-3_18">étude de startups en phase de croissance</a> relie cette dette à des pivots technologiques ultérieurs. C’est un schéma de risque, pas une loi : une bonne architecture peut l’éviter.`,
+          },
+          {
+            question: 'D’où vient le chiffre de 100k€ pour la reconstruction ?',
+            answer: `C’est le scénario haut de reconstruction du produit réel, pas d’un second MVP. Les données Clutch placent le projet applicatif moyen à $90 780 — déjà proche d’un budget de 100k€. L’<a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://ora.ox.ac.uk/objects/uuid:a6ea9269-366c-4c7a-8b05-782f5fa3b0d2">étude Flyvbjerg et al. sur 5 392 projets</a> a mesuré des dépassements moyens de coût informatique de 1,8× avec une queue épaisse. 20k€ + 100k€ = 120k€ est donc un cas de stress fondé sur des preuves, pas une moyenne statistique.`,
+          },
+          {
+            question: 'Pourquoi parler de taxe plutôt que de coût ponctuel ?',
+            answer: `Parce que la même dette continue de consommer de la capacité d’ingénierie avant même la reconstruction. Le <a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://stripe.com/files/reports/the-developer-coefficient.pdf">Developer Coefficient</a> de Stripe rapporte 13,5 heures/semaine consacrées à la dette technique plus 3,8 au mauvais code dans une semaine de 41,1 heures — environ 42%. L’<a class="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://www.sonarsource.com/resources/developer-survey-report-2026/">enquête Sonar 2026</a> trouve encore environ 23–25% du temps développeur dans le toil, y compris dette technique et débogage legacy.`,
+          },
+        ],
       },
       answer: {
         title: 'La réponse — une plateforme où la connaissance se cumule',

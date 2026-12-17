@@ -53,11 +53,35 @@ The site serves two purposes:
 | Install | `pnpm install` |
 | Dev | `pnpm run dev` (port 4321) |
 | Build | `pnpm run build` |
+| Typecheck gate | `pnpm run check` |
+| Vitest specs | `pnpm run test:static` |
+| Full test gate chain | `pnpm run test` |
+| Browser E2E specs | `pnpm run test:e2e` |
 | Full build (install + build) | `pnpm run build:full` |
 | Preview | `pnpm run preview` |
-| Deploy | `pnpm run build && npx wrangler deploy` |
+| Deploy | `pnpm run deploy` |
 | Sync in-repo docs | `node scripts/sync-repo-docs.mjs` |
 | Sync DeepWiki | `DEVIN_API_KEY=xxx node scripts/sync-deepwiki.mjs` |
+
+## Verification lifecycle chain
+
+The quality gates are lifecycle-chained in `package.json`; they are construction
+of the pipeline, not optional commands. See
+[docs/ai/enforcement-over-verification.md](./docs/ai/enforcement-over-verification.md).
+
+- `pnpm run dev` first runs `predev` → `pnpm run check`.
+- `pnpm run build` first runs `prebuild` → `pnpm run check && pnpm run test:static`;
+  after `astro build` it runs `postbuild` → `node scripts/check-orphans.mjs`.
+- `pnpm run test` first runs the typecheck gate, then `vitest run`. `test:static`
+  exists as the recursion-free Vitest entry used by the lifecycle.
+- `pnpm run build:full` and `pnpm run deploy` route through `pnpm run build`,
+  so Cloudflare® production builds and manual deploys inherit the same gates.
+- `pnpm run test:e2e` is the browser second net and requires the app to be
+  reachable; it is not chained into build because E2E is verification, never
+  enforcement.
+
+Do not bypass the lifecycle by invoking `astro build` directly. If a gate fails,
+fix the cause; never skip the gate.
 
 ## Cloudflare® Workers build command
 
@@ -68,7 +92,7 @@ wrapped script:
 pnpm run build:full
 ```
 
-`build:full` is defined in `package.json` and runs `pnpm install && astro build`.
+`build:full` is defined in `package.json` and runs `pnpm install && pnpm run build`.
 **Do NOT** paste the concatenated chain into the Cloudflare® dashboard — keep the
 build command as `pnpm run build:full` so the chain is maintained in
 `package.json` (editable by dev/AI) rather than in the dashboard.

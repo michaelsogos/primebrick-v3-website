@@ -1,0 +1,59 @@
+---
+import { translations, type LangCode } from '../../i18n/translations';
+import GitHubCTAButton from '../svelte/GitHubCTAButton.svelte';
+
+interface Props {
+  currentLang: LangCode;
+  title?: string;
+  text?: string;
+}
+
+const { currentLang, title, text } = Astro.props;
+
+const langCode = currentLang;
+const t = translations[langCode] ?? translations.en;
+const isEn = langCode === 'en';
+const contactHref = isEn ? '/en/contact/' : `/${langCode}/contact/`;
+const docsPath = 'https://docs.primebrick.dev';
+const ctaTitle = title ?? t.finalCta.title;
+const ctaText = text ?? t.finalCta.text;
+---
+
+<section data-final-cta class="relative z-10 px-6 py-32">
+  <div class="mx-auto max-w-3xl text-center">
+    <div class="relative rounded-3xl border border-slate-800/50 bg-gradient-to-b from-slate-900/50 to-slate-950/50 p-12 backdrop-blur-sm">
+      <div class="absolute inset-0 -z-10 rounded-3xl bg-gradient-to-r from-sky-500/5 to-indigo-500/5 blur-2xl"></div>
+      <h2 class="text-3xl font-bold text-white sm:text-4xl">{ctaTitle}</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{ctaText}</p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <span data-final-cta-github class="inline-flex">
+          <GitHubCTAButton client:load label={t.finalCta.ctaGithub} />
+        </span>
+        <a
+          data-final-cta-docs
+          href={docsPath}
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neutral-100 to-neutral-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:from-white hover:to-neutral-300 hover:scale-105"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+          {t.finalCta.ctaDocs}
+        </a>
+        <a
+          data-final-cta-contact
+          href={contactHref}
+          class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/50 px-7 py-3.5 text-sm font-semibold text-slate-200 backdrop-blur-sm transition-all hover:border-sky-500 hover:text-sky-400 hover:scale-105"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          {t.finalCta.ctaContact}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
