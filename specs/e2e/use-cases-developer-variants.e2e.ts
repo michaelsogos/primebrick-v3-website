@@ -1480,15 +1480,15 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
 test('dev-c — proof section order: errors after events, caching right after behaviors (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const order = await page.evaluate(() => {
-    const attrs = ['data-zero-gen-proof', 'data-entity-fe-proof', 'data-ref-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof', 'data-s3-proof'];
-    const names = ['zeroGen', 'entityFe', 'ref', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode', 's3'];
+    const attrs = ['data-zero-gen-proof', 'data-entity-fe-proof', 'data-relatability-proof', 'data-ref-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof', 'data-s3-proof'];
+    const names = ['zeroGen', 'entityFe', 'relatability', 'ref', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode', 's3'];
     const found: string[] = [];
     document.querySelectorAll(attrs.map((a) => `[${a}]`).join(',')).forEach((el) => {
       attrs.forEach((a, i) => { if (el.hasAttribute(a)) found.push(names[i]); });
     });
     return found;
   });
-  expect(order).toEqual(['zeroGen', 'entityFe', 'ref', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode', 's3']);
+  expect(order).toEqual(['zeroGen', 'entityFe', 'relatability', 'ref', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode', 's3']);
 });
 
 test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabricated numbers', async ({ page }) => {
@@ -1847,16 +1847,13 @@ test('dev-c — ref proof: the lazy relation that always carries the display nam
     expect(pre).toContain('@Ref("customer_link_type")');
     expect(pre).toContain('parent_customer_uuid');
 
-    // facts: exactly 7 — the lazy/physical doctrine FIRST (user 2026-12-16:
-    // constraints are a business decision, never cascade-blind schema perfection)
+    // facts: exactly 6 — the lazy/physical doctrine lives in the relatability
+    // cappello section (epica restructure ratified 2026-12-16, never duplicated)
     const facts = await section.locator('.proof-fact').allTextContents();
-    expect(facts.length).toBe(7);
+    expect(facts.length).toBe(6);
     for (const ftxt of facts) expect(ftxt).not.toMatch(/[0-9]+%/);
-    expect(facts[0]).toContain('@ForeignKey');
-    expect(facts[0]).toContain('CASCADE');
-    expect(facts[0]).toContain('RESTRICT');
-    expect(facts[0]).toContain('lazy');
     const factsJoined = facts.join(' ');
+    expect(factsJoined).not.toContain('@ForeignKey');
     expect(factsJoined).toContain('LEFT JOIN');
     expect(factsJoined).toContain('type:"ref"');
     expect(factsJoined).toContain('ref_count');
@@ -1878,5 +1875,47 @@ test('dev-c — ref proof: the lazy relation that always carries the display nam
     } else {
       expect(previewText).toContain('0 join scritte');
     }
+  }
+});
+test('dev-c — relatability proof: lazy by default, physical constraints by business decision (user 2026-12-16)', async ({ page }) => {
+  for (const loc of ['en', 'it']) {
+    await page.goto(`${BASE}/${loc}/preview/dev-c/`);
+    const section = page.locator('section[data-relatability-proof]');
+    await expect(section).toBeVisible();
+
+    const title = await section.locator('h2').textContent();
+    if (loc === 'en') {
+      expect(title).toContain('Physical constraints by business decision');
+    } else {
+      expect(title).toContain('Constraint fisiche per decisione di business');
+    }
+
+    // DA COSI — the two decorators confronted + the verbatim emitted SQL
+    const pre = await section.locator('pre').first().textContent();
+    expect(pre).toContain('@Ref("customer")');
+    expect(pre).toContain('@ForeignKey(() => CustomerEntity)');
+    expect(pre).toContain('CONSTRAINT');
+    expect(pre).toContain('ON DELETE RESTRICT');
+
+    // facts: exactly 6, doctrine tokens present in both languages, no fabricated %
+    const facts = await section.locator('.proof-fact').allTextContents();
+    expect(facts.length).toBe(6);
+    for (const ftxt of facts) expect(ftxt).not.toMatch(/[0-9]+%/);
+    expect(facts[0]).toContain('lazy');
+    const factsJoined = facts.join(' ');
+    expect(factsJoined).toContain('@ForeignKey');
+    expect(factsJoined).toContain('RESTRICT');
+    expect(factsJoined).toContain('REVIEW');
+    expect(factsJoined).toContain('@PartitionChildOf');
+
+    // A COSI preview — same relation, two physics: dashed lazy vs solid physical
+    const preview = section.locator('[data-relatability-preview]');
+    await expect(preview).toBeVisible();
+    const previewText = await preview.textContent();
+    expect(previewText).toContain('customers');
+    expect(previewText).toContain('customer_links');
+    expect(previewText).toContain('ON DELETE RESTRICT');
+    await expect(preview.locator('[data-lazy-link]')).toBeVisible();
+    await expect(preview.locator('[data-physical-link]')).toBeVisible();
   }
 });

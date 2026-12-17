@@ -11,6 +11,7 @@ import MfaStepupProof from '../../../components/preview/mfa-stepup-proof.astro';
 import EventsProof from '../../../components/preview/events-proof.astro';
 import ZeroGenProof from '../../../components/preview/zero-gen-proof.astro';
 import EntityFeProof from '../../../components/preview/entity-fe-proof.astro';
+import RelatabilityProof from '../../../components/preview/relatability-proof.astro';
 import RefProof from '../../../components/preview/ref-proof.astro';
 import BehaviorsProof from '../../../components/preview/behaviors-proof.astro';
 import CachingProof from '../../../components/preview/caching-proof.astro';
@@ -385,6 +386,7 @@ const copy = iconifyAI(COPY[langCode === 'it' ? 'it' : 'en']);
 <DevVariantShell lang={langCode} copy={copy}>
   <ZeroGenProof lang={langCode} />
 <EntityFeProof lang={langCode} />
+<RelatabilityProof lang={langCode} />
 <RefProof lang={langCode} />
   <BehaviorsProof lang={langCode} />
   <CachingProof lang={langCode} />
