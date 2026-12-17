@@ -1847,10 +1847,15 @@ test('dev-c — ref proof: the lazy relation that always carries the display nam
     expect(pre).toContain('@Ref("customer_link_type")');
     expect(pre).toContain('parent_customer_uuid');
 
-    // facts: exactly 6, evidence tokens present in both languages, no fabricated %
+    // facts: exactly 7 — the lazy/physical doctrine FIRST (user 2026-12-16:
+    // constraints are a business decision, never cascade-blind schema perfection)
     const facts = await section.locator('.proof-fact').allTextContents();
-    expect(facts.length).toBe(6);
+    expect(facts.length).toBe(7);
     for (const ftxt of facts) expect(ftxt).not.toMatch(/[0-9]+%/);
+    expect(facts[0]).toContain('@ForeignKey');
+    expect(facts[0]).toContain('CASCADE');
+    expect(facts[0]).toContain('RESTRICT');
+    expect(facts[0]).toContain('lazy');
     const factsJoined = facts.join(' ');
     expect(factsJoined).toContain('LEFT JOIN');
     expect(factsJoined).toContain('type:"ref"');

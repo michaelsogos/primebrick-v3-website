@@ -36,6 +36,7 @@ const copy = it
       byConstr: 'per costruzione',
       winNote: '// tre ref, zero join — i nomi arrivano da soli',
       facts: [
+        { lead: 'lazy per default voluto, fisico per decisione', rest: ' — un riferimento è logico per default deliberato: nessuna constraint FK nasce, gli orfani sono preferiti alle cascade-delete. Quando la regola è business vero, @ForeignKey emette la constraint fisica — e anche lì il default è ON DELETE RESTRICT. Una constraint è una regola di business, mai il modo di costruire lo schema relazionale perfetto che ignora cosa significa CASCADE.' },
         { lead: 'la join che nessuno scrive', rest: ' — ogni colonna con @Ref fa LEFT JOIN sul target nella query di lista da sola e proietta il display name accanto alla chiave, renderizzato dal display template del target. Non c’è un posto dove scrivere la join: la relazione è la dichiarazione.' },
         { lead: 'derivato, mai dichiarato', rest: ' — il served meta porta type:"ref" perché la classe lo dice — mai un’annotazione scritta a mano che può disallinearsi. Le chiavi del template si validano a costruzione del servizio: una chiave ignota è un ValidationError di boot, mai un 42703 a runtime.' },
         { lead: 'drill-through incluso', rest: ' — la cella è un link: alla pagina detail del target o a una lista filtrata. Al contrario, ref_count collega il padre ai suoi figli filtrati sulla riga. Il grafo di navigazione deriva dalla stessa dichiarazione.' },
@@ -59,6 +60,7 @@ const copy = it
       byConstr: 'by construction',
       winNote: '// three refs, zero joins — the names arrive on their own',
       facts: [
+        { lead: 'lazy by deliberate default, physical by decision', rest: ' — a reference is logical by deliberate default: no FK constraint is born, orphans are preferred over cascade-deletes. When the rule is real business, @ForeignKey emits the physical constraint — and even there the default is ON DELETE RESTRICT. A constraint is a business rule, never a way to build the perfect relational schema that ignores what CASCADE means.' },
         { lead: 'the join nobody writes', rest: ' — every column carrying @Ref LEFT JOINs its target in the list query on its own and projects the display name next to the key, rendered from the target’s display template. There is nowhere to write the join: the relation is the declaration.' },
         { lead: 'derived, never declared', rest: ' — the served meta carries type:"ref" because the class says so — never a hand-written annotation that can drift. Template keys validate at service construction: an unknown key is a boot-time ValidationError, never a runtime 42703.' },
         { lead: 'drill-through included', rest: ' — the cell is a link: to the target’s detail page or a filtered list. In reverse, ref_count links the parent to its children filtered to the row. The navigation graph derives from the same declaration.' },
