@@ -6,7 +6,7 @@
 
 export const prerender = false;
 
-import { verifyAccessToken } from '../../../../lib/investors/token';
+import { verifyAccessToken, resolveInvestorsHmacSecret } from '../../../../lib/investors/token';
 import { INVESTOR_CATALOG, BUNDLE_KEY } from '../../../../lib/investors/catalog';
 
 const ALLOWED_KEYS = new Set([...INVESTOR_CATALOG.map((d) => d.key), BUNDLE_KEY]);
@@ -31,7 +31,7 @@ export async function GET({ params, request }: { params: { key?: string }; reque
     let bucket: any;
     try {
       const { env } = await import('cloudflare:workers');
-      hmacSecret = env.INVESTORS_HMAC_SECRET as string | undefined;
+      hmacSecret = resolveInvestorsHmacSecret(env.INVESTORS_HMAC_SECRET, import.meta.env.DEV);
       bucket = env.INVESTOR_DOCS;
     } catch {
       return json({ error: 'server_misconfigured' }, 500);
