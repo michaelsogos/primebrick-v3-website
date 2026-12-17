@@ -8,7 +8,8 @@
 
 export const prerender = false;
 
-import { signAccessToken } from '../../../lib/investors/token';
+import { signAccessToken, resolveInvestorsHmacSecret } from '../../../lib/investors/token';
+import { resolveDevSecret, LOCAL_DEV_TURNSTILE_TEST_SECRET, LOCAL_DEV_BREVO_DUMMY_KEY } from '../../../lib/investors/secrets';
 import { classifyEmail } from '../../../lib/investors/biz-email';
 import { renderMagicLinkEmail, renderLeadNotification, type MailLang } from '../../../lib/investors/emails';
 
@@ -94,9 +95,9 @@ export async function POST({ request }: { request: Request }): Promise<Response>
 
     // 3. Secrets
     const { env } = await import('cloudflare:workers');
-    const turnstileSecret = env.TURNSTILE_SECRET_KEY as string | undefined;
-    const brevoKey = env.BREVO_API_KEY as string | undefined;
-    const hmacSecret = env.INVESTORS_HMAC_SECRET as string | undefined;
+    const turnstileSecret = resolveDevSecret(env.TURNSTILE_SECRET_KEY, import.meta.env.DEV, LOCAL_DEV_TURNSTILE_TEST_SECRET);
+    const brevoKey = resolveDevSecret(env.BREVO_API_KEY, import.meta.env.DEV, LOCAL_DEV_BREVO_DUMMY_KEY);
+    const hmacSecret = resolveInvestorsHmacSecret(env.INVESTORS_HMAC_SECRET, import.meta.env.DEV);
 
     if (!turnstileSecret || !brevoKey || !hmacSecret) {
       console.error('investors access-request: missing secret(s)',

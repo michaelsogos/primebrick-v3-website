@@ -20,6 +20,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import { writeFileSync, rmSync } from 'node:fs';
 import { endpointFilePath } from './base-url.mjs';
+import { seedInvestorDocs } from './seed-investor-docs.mjs';
 
 const DEV_DEFAULT = 'http://localhost:4321';
 const BOOT_TIMEOUT_MS = 120000;
@@ -98,6 +99,17 @@ export default async function setup() {
     suppressStaleEndpointFile();
     console.log(`[server-harness] BASE_URL externally set → ${explicit} — nothing booted`);
     return () => {};
+  }
+
+  // Hermeticity seeding — the investor-docs R2 objects are confidential and
+  // never committed: a fresh machine (CI, a new developer) emulates an empty
+  // bucket. Seeding fills ABSENCE ONLY with format-valid placeholders —
+  // machines carrying the real documents are never overwritten. Runs in every
+  // mode where the suite talks to a local dev/emulated server; the explicit-
+  // override path owns its own world and is never touched.
+  const seeded = await seedInvestorDocs();
+  if (seeded.seeded.length > 0) {
+    console.log(`[server-harness] investor docs seeded into the emulated bucket (${seeded.seeded.length} objects absent, format-valid placeholders)`);
   }
 
   // Path 2 — reuse a live dev server, never disturb it.

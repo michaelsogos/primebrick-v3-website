@@ -15,6 +15,28 @@ export interface AccessTokenPayload {
   l?: string;
 }
 
+/**
+ * The documented local-dev dummy secret — never a production value, public
+ * by design (it is test scaffolding, not a credential). ONE source of truth:
+ * endpoints resolve it through the resolver below in dev mode, specs import
+ * it to sign — drift between the two sides is impossible by construction.
+ * Hermeticity contract (bugfix-website-verification-chain.md Part I-ter):
+ * `.dev.vars` is gitignored — machine-local — so behavior must never depend
+ * on it existing. In production the env binding is mandatory and nothing
+ * falls back.
+ */
+export const LOCAL_DEV_INVESTORS_HMAC_SECRET = 'local-dev-only-hmac-secret-not-for-production-use-32bytes';
+
+/** Single resolution point for the investors HMAC secret:
+ *  a real env value always wins (production and real overrides); in dev
+ *  (the astro dev server — local or the ephemeral CI harness, never the
+ *  production worker build) absence falls back to the documented dummy;
+ *  in production absence yields undefined and the endpoints fail closed. */
+export function resolveInvestorsHmacSecret(envValue: unknown, isDev: boolean): string | undefined {
+  if (typeof envValue === 'string' && envValue.length > 0) return envValue;
+  return isDev ? LOCAL_DEV_INVESTORS_HMAC_SECRET : undefined;
+}
+
 function b64urlEncode(bytes: Uint8Array): string {
   let bin = '';
   for (const b of bytes) bin += String.fromCharCode(b);
