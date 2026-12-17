@@ -22,8 +22,7 @@ interface Props { lang: string }
 const { lang } = Astro.props;
 const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titlePre: 'Relazioni lazy per default. ',
       titleAccent: 'Constraint fisiche per decisione di business.',
       titlePost: '',
@@ -48,8 +47,9 @@ const copy = it
       lazyCaption: 'niente in PG — solo logica',
       physCaption: 'una constraint — scelta',
       punchline: 'una regola che non scegli non esiste',
-    }
-  : {
+    };
+
+const enCopy = {
       titlePre: 'Lazy relations by default. ',
       titleAccent: 'Physical constraints by business decision.',
       titlePost: '',
@@ -75,6 +75,119 @@ const copy = it
       physCaption: 'one constraint — chosen',
       punchline: 'a rule you did not choose cannot exist',
     };
+
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titlePre: 'Lazy Relations by default. ',
+      titleAccent: 'Physische Constraints per Business-Entscheidung.',
+      titlePost: '',
+      paraA: 'Zwei Decorators, eine bewusste',
+      mono: 'Trennung',
+      paraB: ': @Ref deklariert die logische Relation — Display, Navigation, Drill-through; @ForeignKey deklariert die physische Regel — eine echte SQL-Constraint, bewusst gewählt. Die eine entsteht nie aus der anderen',
+      paraC: '.',
+      byConstr: 'by construction',
+      noteLazy: '// — die logische Relation: Display, Navigation, null Physik',
+      notePhys: '// — die physische Regel: eine echte Constraint, bewusst gewählt',
+      noteSql: '-- in der Migration-Patch emittiert:',
+      facts: [
+        { lead: 'lazy ist der bewusste Default', rest: ' — zero @ForeignKey über alle Produktions-Entities: Orphans werden Cascade-Deletes vorgezogen, immer. Die logische Wahl ist kein Mangel — sie ist die Doktrin.' },
+        { lead: 'die Constraint ist Business', rest: ' — wenn die Regel echtes Business ist, deklariert @ForeignKey sie explizit und die Migration emittiert die echte SQL-Constraint. Eine Regel, die du nicht gewählt hast, kann nicht existieren.' },
+        { lead: 'RESTRICT selbst im Physischen', rest: ' — der Zero-Option-Pfad von @ForeignKey ist ON DELETE RESTRICT / ON UPDATE NO ACTION — „the safest behavior“, verbatim aus dem Contract. Selbst die physische Wahl macht Cascade nie zufällig.' },
+        { lead: 'totale Trennung', rest: ' — aus @Ref entsteht nie etwas Physisches: die logische Relation materialisiert sich nie still in eine Constraint. Und die physische Welt ist governed: eine handgeschriebene DB-FK taucht als REVIEW in der Patch auf, nie still gedroppt.' },
+        { lead: 'Physik ist enforced', rest: ' — ein partitionierter Parent kann keine plain FK hosten: Meta-Validation wirft bei Konstruktion und zeigt auf @PartitionChildOf. Die unmögliche Form erreicht die Datenbank nie.' },
+        { lead: 'Constraints reisen in Patches', rest: ' — die physische Constraint wird in den Migrations-Diff als echtes SQL mit abgeleitetem Namen emittiert: versioniert, reviewbar, nie ein Runtime-Side-Effect.' },
+      ],
+      comeTitle: 'Von hier …',
+      effettoTitle: '… bis hier',
+      lazyCaption: 'nichts in PG — nur Logik',
+      physCaption: 'eine Constraint — gewählt',
+      punchline: 'eine Regel, die du nicht wählst, existiert nicht',
+    },
+  es: {
+      titlePre: 'Relaciones lazy por defecto. ',
+      titleAccent: 'Constraints físicas por decisión de negocio.',
+      titlePost: '',
+      paraA: 'Dos decoradores, una',
+      mono: 'separación deliberada',
+      paraB: ': @Ref declara la relación lógica — display, navegación, drill-through; @ForeignKey declara la regla física — una constraint SQL real, elegida deliberadamente. Una nunca nace de la otra',
+      paraC: '.',
+      byConstr: 'por construcción',
+      noteLazy: '// — la relación lógica: display, navegación, cero física',
+      notePhys: '// — la regla física: una constraint real, elegida deliberadamente',
+      noteSql: '-- emitido en el migration patch:',
+      facts: [
+        { lead: 'lazy es el default deliberado', rest: ' — cero @ForeignKey en todas las entities de producción: los huérfanos se prefieren a los cascade-deletes, siempre. La elección lógica no es una carencia — es la doctrina.' },
+        { lead: 'la constraint es negocio', rest: ' — cuando la regla es negocio real, @ForeignKey la declara explícitamente y la migración emite la constraint SQL real. Una regla que no elegiste no puede existir.' },
+        { lead: 'RESTRICT incluso en lo físico', rest: ' — el path cero-opción de @ForeignKey es ON DELETE RESTRICT / ON UPDATE NO ACTION — «the safest behavior», verbatim del contrato. Incluso la elección física nunca hace la cascade accidental.' },
+        { lead: 'separación total', rest: ' — de @Ref nunca nace nada físico: la relación lógica nunca se materializa silenciosamente en constraint. Y el mundo físico está gobernado: una FK escrita a mano en la DB emerge como REVIEW en el patch, nunca dropped en silencio.' },
+        { lead: 'la física es enforced', rest: ' — un parent particionado no puede alojar una FK plain: la meta validation lanza en construcción y apunta a @PartitionChildOf. La forma imposible nunca llega a la base de datos.' },
+        { lead: 'las constraints viajan en patches', rest: ' — la constraint física se emite en el diff de migración como SQL real con nombre derivado: versionada, revisable, nunca un side-effect en runtime.' },
+      ],
+      comeTitle: 'De esto …',
+      effettoTitle: '… a esto',
+      lazyCaption: 'nada en PG — solo lógica',
+      physCaption: 'una constraint — elegida',
+      punchline: 'una regla que no eliges no existe',
+    },
+  pt: {
+      titlePre: 'Relações lazy por default. ',
+      titleAccent: 'Constraints físicas por decisão de negócio.',
+      titlePost: '',
+      paraA: 'Dois decoradores, uma',
+      mono: 'separação deliberada',
+      paraB: ': @Ref declara a relação lógica — display, navegação, drill-through; @ForeignKey declara a regra física — uma constraint SQL real, escolhida deliberadamente. Uma nunca nasce da outra',
+      paraC: '.',
+      byConstr: 'por construção',
+      noteLazy: '// — a relação lógica: display, navegação, zero física',
+      notePhys: '// — a regra física: uma constraint real, escolhida deliberadamente',
+      noteSql: '-- emitido no migration patch:',
+      facts: [
+        { lead: 'lazy é o default deliberado', rest: ' — zero @ForeignKey em todas as entities de produção: os órfãos são preferidos aos cascade-deletes, sempre. A escolha lógica não é uma falta — é a doutrina.' },
+        { lead: 'a constraint é negócio', rest: ' — quando a regra é negócio real, o @ForeignKey declara-a explicitamente e a migração emite a constraint SQL real. Uma regra que não escolheste não pode existir.' },
+        { lead: 'RESTRICT mesmo no físico', rest: ' — o path zero-opção de @ForeignKey é ON DELETE RESTRICT / ON UPDATE NO ACTION — «the safest behavior», verbatim do contrato. Mesmo a escolha física nunca torna a cascade acidental.' },
+        { lead: 'separação total', rest: ' — de @Ref nunca nasce nada físico: a relação lógica nunca se materializa silenciosamente em constraint. E o mundo físico é governado: uma FK escrita à mão na BD emerge como REVIEW no patch, nunca dropped em silêncio.' },
+        { lead: 'a física é enforced', rest: ' — um parent particionado não pode alojar uma FK plain: a meta validation lança na construção e aponta para @PartitionChildOf. A forma impossível nunca chega à base de dados.' },
+        { lead: 'as constraints viajam nos patches', rest: ' — a constraint física é emitida no diff de migração como SQL real com nome derivado: versionada, revista, nunca um side-effect em runtime.' },
+      ],
+      comeTitle: 'Disto …',
+      effettoTitle: '… para isto',
+      lazyCaption: 'nada no PG — só lógica',
+      physCaption: 'uma constraint — escolhida',
+      punchline: 'uma regra que não escolhes não existe',
+    },
+  fr: {
+      titlePre: 'Relations lazy par défaut. ',
+      titleAccent: 'Constraints physiques par décision métier.',
+      titlePost: '',
+      paraA: 'Deux décorateurs, une',
+      mono: 'séparation délibérée',
+      paraB: ' : @Ref déclare la relation logique — display, navigation, drill-through ; @ForeignKey déclare la règle physique — une vraie constraint SQL, choisie délibérément. L’une ne naît jamais de l’autre',
+      paraC: '.',
+      byConstr: 'by construction',
+      noteLazy: '// — la relation logique : display, navigation, zéro physique',
+      notePhys: '// — la règle physique : une vraie constraint, choisie délibérément',
+      noteSql: '-- émis dans le migration patch :',
+      facts: [
+        { lead: 'lazy est le défaut délibéré', rest: ' — zéro @ForeignKey sur toutes les entities de production : les orphelins sont préférés aux cascade-deletes, toujours. Le choix logique n’est pas un manque — c’est la doctrine.' },
+        { lead: 'la constraint est métier', rest: ' — quand la règle est vraiment métier, @ForeignKey la déclare explicitement et la migration émet la vraie constraint SQL. Une règle que tu n’as pas choisie ne peut pas exister.' },
+        { lead: 'RESTRICT même dans le physique', rest: ' — le path zéro-option de @ForeignKey est ON DELETE RESTRICT / ON UPDATE NO ACTION — «the safest behavior», verbatim du contrat. Même le choix physique ne rend jamais la cascade accidentelle.' },
+        { lead: 'séparation totale', rest: ' — de @Ref ne naît jamais rien de physique : la relation logique ne se matérialise jamais silencieusement en constraint. Et le monde physique est gouverné : une FK écrite à la main dans la DB émerge comme REVIEW dans le patch, jamais dropped en silence.' },
+        { lead: 'la physique est enforced', rest: ' — un parent partitionné ne peut pas héberger une FK plain : la meta validation lance à la construction et pointe vers @PartitionChildOf. La forme impossible n’atteint jamais la base de données.' },
+        { lead: 'les constraints voyagent dans les patches', rest: ' — la constraint physique est émise dans le diff de migration en SQL réel avec nom dérivé : versionnée, reviewable, jamais un side-effect au runtime.' },
+      ],
+      comeTitle: 'De ceci …',
+      effettoTitle: '… à cela',
+      lazyCaption: 'rien dans PG — logique seulement',
+      physCaption: 'une constraint — choisie',
+      punchline: 'une règle que tu ne choisis pas n’existe pas',
+    },
+};
+
+const copy = COPY[lang] ?? COPY.en;
 ---
 
 <section data-relatability-proof class="px-6 py-24">

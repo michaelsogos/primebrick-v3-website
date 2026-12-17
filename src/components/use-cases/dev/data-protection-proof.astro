@@ -27,8 +27,7 @@ interface Props { lang: string }
 const { lang } = Astro.props;
 const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titlePre: 'La protezione dati è una pipeline sola: ',
       titleAccent: 'cifratura per record, gate per ruolo, oblio per distruzione della chiave.',
       titlePost: '',
@@ -53,8 +52,9 @@ const copy = it
       statusValue: 'attivo',
       auditActor: 'M. Bianchi',
       punchline: 'la persona è sparita, il guscio è rimasto',
-    }
-  : {
+    };
+
+const enCopy = {
       titlePre: 'Data protection is a single pipeline: ',
       titleAccent: 'per-record encryption, per-role gate, oblivion by key destruction.',
       titlePost: '',
@@ -80,6 +80,119 @@ const copy = it
       auditActor: 'M. Bianchi',
       punchline: 'the person is gone, the shell remains',
     };
+
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titlePre: 'Datenschutz ist eine einzige Pipeline: ',
+      titleAccent: 'Verschlüsselung pro Record, Gate pro Rolle, Vergessen durch Schlüsselzerstörung.',
+      titlePost: '',
+      paraA: 'Auf dem sensiblen Feld deklarierst du',
+      mono: '@FieldSecured',
+      paraB: ' — nichts weiter. Verschlüsselung, Gate und Vergessen steigen von dieser einen Deklaration ab:',
+      byConstr: 'eine Pipeline, nie drei separate Features',
+      paraC: '.',
+      facts: [
+        { lead: 'versiegelt pro Record', rest: ' — der Wert lebt nie in der Basistabelle: er ist in der Twin-Table customers_pii mit dem Schlüssel des Records selbst versiegelt. Der Klartext existiert nicht in der Datenbank — er existiert nur im Memory, am Rand, wo er gebraucht wird.' },
+        { lead: 'das Gate ist Rolle → Feld', rest: ' — wer den Grant nicht hat, sieht das Shield-Lock statt des Werts, auf jeder Oberfläche: Liste, Form, Export, History. Das Feld existiert, die Permission entscheidet.' },
+        { lead: 'trotzdem suchbar', rest: ' — hot: true spiegelt den Wert in den RAM-Query-Index: die Fragment-Suche auf E-Mail oder USt-IdNr funktioniert auf verschlüsselten Daten, mit synchroner Post-Commit-Kohärenz. Verschlüsselung kostet nicht die Suche.' },
+        { lead: 'Eindeutigkeit ohne Index', rest: ' — @Unique() auf einem verschlüsselten Feld wird app-seitig in-lock enforced: ein physischer Index auf Ciphertext ist by construction unmöglich, und das Fiskalrecht bleibt garantiert.' },
+        { lead: 'Vergessen ist Crypto-Shredding', rest: ' — den Schlüssel des Records zu zerstören verdampft jeden secured Wert mit ihm, by construction: für immer unlesbar, Backups und Audit-History inklusive. Die Ownership-Chain entscheidet was — die Kryptographie entscheidet wie.' },
+        { lead: 'erased, nicht locked', rest: ' — nach dem Vergessen zeigt jede Oberfläche das Shield-X, für alle: es gibt nichts mehr zu erlauben. Und das Faktum überlebt: ANONYMIZE in der Version-History, wer und wann.' },
+      ],
+      comeTitle: 'Von hier …',
+      effettoTitle: '… bis hier',
+      sheetTitle: 'customer — CUST-00042',
+      anonBadge: 'anonymisiert',
+      erasedLabel: 'gelöscht',
+      statusValue: 'aktiv',
+      auditActor: 'M. Bianchi',
+      punchline: 'die Person ist weg, die Hülle ist geblieben',
+    },
+  es: {
+      titlePre: 'La protección de datos es una sola pipeline: ',
+      titleAccent: 'cifrado por record, gate por rol, olvido por destrucción de la clave.',
+      titlePost: '',
+      paraA: 'En el campo sensible declaras',
+      mono: '@FieldSecured',
+      paraB: ' — nada más. Cifrado, gate y olvido descienden de esa única declaración:',
+      byConstr: 'una pipeline, nunca tres features separadas',
+      paraC: '.',
+      facts: [
+        { lead: 'sellado por record', rest: ' — el valor nunca vive en la tabla base: se sella en la twin table customers_pii con la clave del propio record. El plaintext no existe en la base de datos — existe solo en memoria, en el borde donde se necesita.' },
+        { lead: 'el gate es rol → campo', rest: ' — quien no tiene el grant ve el shield-lock en lugar del valor, en cada superficie: lista, form, export, history. El campo existe, el permiso decide.' },
+        { lead: 'buscable de todos modos', rest: ' — hot: true refleja el valor en el RAM query index: la búsqueda por fragmento en email o NIF funciona sobre el dato cifrado, con coherencia síncrona post-commit. El cifrado no cuesta la búsqueda.' },
+        { lead: 'unicidad sin índice', rest: ' — @Unique() en un campo cifrado es enforced app-side in-lock: un índice físico sobre ciphertext es imposible por construcción, y la ley fiscal sigue garantizada.' },
+        { lead: 'el olvido es crypto-shredding', rest: ' — destruir la clave del record evapora cada valor secured con ella, por construcción: ilegible para siempre, backups y audit history incluidos. La ownership chain decide qué — la criptografía decide cómo.' },
+        { lead: 'erased, no locked', rest: ' — tras el olvido cada superficie muestra el shield-x, para todos: ya no hay nada que permitir. Y el hecho sobrevive: ANONYMIZE en version history, quién y cuándo.' },
+      ],
+      comeTitle: 'De esto …',
+      effettoTitle: '… a esto',
+      sheetTitle: 'customer — CUST-00042',
+      anonBadge: 'anonimizado',
+      erasedLabel: 'borrado',
+      statusValue: 'activo',
+      auditActor: 'M. Bianchi',
+      punchline: 'la persona se ha ido, el cascarón permanece',
+    },
+  pt: {
+      titlePre: 'A proteção de dados é uma só pipeline: ',
+      titleAccent: 'cifragem por record, gate por papel, esquecimento por destruição da chave.',
+      titlePost: '',
+      paraA: 'No campo sensível declaras',
+      mono: '@FieldSecured',
+      paraB: ' — mais nada. Cifragem, gate e esquecimento descem dessa única declaração:',
+      byConstr: 'uma pipeline, nunca três features separadas',
+      paraC: '.',
+      facts: [
+        { lead: 'selado por record', rest: ' — o valor nunca vive na tabela base: é selado na twin table customers_pii com a chave do próprio record. O plaintext não existe na base de dados — existe só em memória, no bordo onde é preciso.' },
+        { lead: 'o gate é papel → campo', rest: ' — quem não tem o grant vê o shield-lock em vez do valor, em cada superfície: lista, form, export, history. O campo existe, a permissão decide.' },
+        { lead: 'pesquisável mesmo assim', rest: ' — hot: true espelha o valor no RAM query index: a pesquisa por fragmento em email ou NIF funciona sobre o dado cifrado, com coerência síncrona post-commit. A cifragem não custa a pesquisa.' },
+        { lead: 'unicidade sem índice', rest: ' — @Unique() num campo cifrado é enforced app-side in-lock: um índice físico sobre ciphertext é impossível por construção, e a lei fiscal continua garantida.' },
+        { lead: 'o esquecimento é crypto-shredding', rest: ' — destruir a chave do record evapora cada valor secured com ela, por construção: ilegível para sempre, backups e audit history incluídos. A ownership chain decide o quê — a criptografia decide como.' },
+        { lead: 'erased, não locked', rest: ' — após o esquecimento cada superfície mostra o shield-x, para todos: já não há nada para permitir. E o facto sobrevive: ANONYMIZE no version history, quem e quando.' },
+      ],
+      comeTitle: 'Disto …',
+      effettoTitle: '… para isto',
+      sheetTitle: 'customer — CUST-00042',
+      anonBadge: 'anonimizado',
+      erasedLabel: 'apagado',
+      statusValue: 'ativo',
+      auditActor: 'M. Bianchi',
+      punchline: 'a pessoa desapareceu, a casca ficou',
+    },
+  fr: {
+      titlePre: 'La protection des données est une seule pipeline : ',
+      titleAccent: 'chiffrement par record, gate par rôle, oubli par destruction de la clé.',
+      titlePost: '',
+      paraA: 'Sur le champ sensible tu déclares',
+      mono: '@FieldSecured',
+      paraB: ' — rien d’autre. Chiffrement, gate et oubli descendent de cette unique déclaration :',
+      byConstr: 'une pipeline, jamais trois features séparées',
+      paraC: '.',
+      facts: [
+        { lead: 'scellé par record', rest: ' — la valeur ne vit jamais dans la table de base : elle est scellée dans la twin table customers_pii avec la clé du record lui-même. Le plaintext n’existe pas dans la base de données — il n’existe qu’en mémoire, au bord où il est nécessaire.' },
+        { lead: 'le gate est rôle → champ', rest: ' — qui n’a pas le grant voit le shield-lock à la place de la valeur, sur chaque surface : liste, form, export, history. Le champ existe, la permission décide.' },
+        { lead: 'cherchable quand même', rest: ' — hot: true miroite la valeur dans le RAM query index : la recherche par fragment sur email ou numéro de TVA fonctionne sur la donnée chiffrée, avec cohérence synchrone post-commit. Le chiffrement ne coûte pas la recherche.' },
+        { lead: 'unicité sans index', rest: ' — @Unique() sur un champ chiffré est enforced app-side in-lock : un index physique sur du ciphertext est impossible by construction, et la loi fiscale reste garantie.' },
+        { lead: 'l’oubli est du crypto-shredding', rest: ' — détruire la clé du record évapore chaque valeur secured avec elle, by construction : illisible pour toujours, backups et audit history inclus. L’ownership chain décide quoi — la cryptographie décide comment.' },
+        { lead: 'erased, pas locked', rest: ' — après l’oubli chaque surface montre le shield-x, pour tous : il n’y a plus rien à permettre. Et le fait survit : ANONYMIZE dans le version history, qui et quand.' },
+      ],
+      comeTitle: 'De ceci …',
+      effettoTitle: '… à cela',
+      sheetTitle: 'customer — CUST-00042',
+      anonBadge: 'anonymisé',
+      erasedLabel: 'effacé',
+      statusValue: 'actif',
+      auditActor: 'M. Bianchi',
+      punchline: 'la personne a disparu, l’enveloppe reste',
+    },
+};
+
+const copy = COPY[lang] ?? COPY.en;
 ---
 
 <section data-data-protection-proof class="px-6 py-24">
