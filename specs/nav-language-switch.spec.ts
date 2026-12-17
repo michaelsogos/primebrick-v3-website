@@ -4,6 +4,9 @@
 import { describe, it, expect } from 'vitest';
 import { buildLangPath } from '../src/i18n/lang-path';
 
+const envBase = process.env.BASE_URL;
+const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+
 describe('buildLangPath — switching language keeps the user on the same page', () => {
   it('deep persona page swaps only the language prefix', () => {
     expect(buildLangPath('/it/use-cases/visionary-entrepreneur/', 'de')).toBe('/de/use-cases/visionary-entrepreneur/');
@@ -30,7 +33,7 @@ describe('buildLangPath — switching language keeps the user on the same page',
 
 describe('nav hover buttons — pixel-perfect by construction (user directive)', () => {
   it('nav links carry transparent-always border + negative-margin compensation', async () => {
-    const res = await fetch('http://localhost:4321/en/');
+    const res = await fetch(`${BASE}/en/`);
     const html = await res.text();
     const nav = html.match(/<nav id="site-nav"[\s\S]*?<\/nav>/i);
     expect(nav, 'site nav missing').toBeTruthy();
@@ -49,7 +52,7 @@ describe('nav hover buttons — pixel-perfect by construction (user directive)',
   });
 
   it('hover button recipe covers ALL top-nav items (user directive 2 refinement)', async () => {
-    const res = await fetch('http://localhost:4321/en/');
+    const res = await fetch(`${BASE}/en/`);
     const html = await res.text();
     const nav = html.match(/<nav id="site-nav"[\s\S]*?<\/nav>/i)![0];
     // mega menu triggers render SSR — they must exist in the nav
@@ -86,7 +89,7 @@ describe('nav hover buttons — pixel-perfect by construction (user directive)',
 
 describe('nav hover buttons — investors/docs/github completion (R3-T7c, user KO)', () => {
   const navMarkup = async () => {
-    const res = await fetch('http://localhost:4321/en/investors/');
+    const res = await fetch(`${BASE}/en/investors/`);
     const html = await res.text();
     const nav = html.match(/<nav id="site-nav"[\s\S]*?<\/nav>/i);
     expect(nav, 'site nav missing').toBeTruthy();

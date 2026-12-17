@@ -190,7 +190,7 @@
     "GitHub®",
     "MIT License",
     "&copy; 2026 Primebrick. MIT License.",
-    "v3.16.0"
+    "v{version}"
   ],
   "capturedAt": "2026-12-14T00:45:21.784Z",
   "note": "re-captured 2026-12-14 after the user-approved global final CTA migration: contextual title/body preserved; legacy per-page CTA chrome intentionally replaced by GitHub/Docs/Contact"

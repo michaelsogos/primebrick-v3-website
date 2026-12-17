@@ -10,6 +10,10 @@
 // comparison share this extractor — they can never drift apart).
 export function extractVisibleText(html) {
   html = html.replace(/Generated \d{4}-\d{2}-\d{2}/g, 'Generated {date}');
+  // the footer renders the package version — volatile-per-release by design,
+  // same class as the date: the baselines pin the fragment's presence,
+  // never the exact release number (masking keeps releases baseline-stable)
+  html = html.replace(/v\d+\.\d+\.\d+/g, 'v{version}');
   let s = html.replace(/<script\b[\s\S]*?<\/script>/gi, '');
   s = s.replace(/<style\b[\s\S]*?<\/style>/gi, '');
   s = s.replace(/<!--[\s\S]*?-->/g, '');
