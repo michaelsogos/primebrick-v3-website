@@ -6,9 +6,9 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { resolveBase } from './support/base-url.mjs';
 
-const envBase = process.env.BASE_URL ?? '';
-const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+const BASE = resolveBase();
 
 async function fetchText(path: string): Promise<string> {
   const res = await fetch(`${BASE}${path}`);

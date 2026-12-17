@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'vitest';
 import { entityListTableTranslations } from '../src/i18n/entity-list-table-translations';
+import { resolveBase } from './support/base-url.mjs';
 
-const envBase = process.env.BASE_URL;
-const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+const BASE = resolveBase();
 
 type Lang = keyof typeof entityListTableTranslations;
 const langs: Lang[] = ['en', 'it', 'de', 'es', 'pt', 'fr'];

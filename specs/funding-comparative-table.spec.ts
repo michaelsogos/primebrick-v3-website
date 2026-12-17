@@ -3,9 +3,9 @@
 // two worlds as value columns — never as two separate red/green boxes.
 // Applies to EN and IT. Requires the dev server on :4321 (BASE_URL override).
 import { describe, it, expect, beforeAll } from 'vitest';
+import { resolveBase } from './support/base-url.mjs';
 
-const envBase = process.env.BASE_URL ?? '';
-const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+const BASE = resolveBase();
 
 interface Probe {
   lang: string;

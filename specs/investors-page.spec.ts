@@ -9,12 +9,12 @@
  * Run: pnpm test
  */
 import { describe, test, expect } from 'vitest';
+import { resolveBase } from './support/base-url.mjs';
 
 // Env override must be a non-empty http(s) URL — observed in the wild:
 // shells exporting BASE_URL="" produce "//en/..." fetch URLs that fail with
 // ERR_INVALID_URL for reasons invisible in test output. Validate, don't trust.
-const envBase = process.env.BASE_URL;
-const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+const BASE = resolveBase();
 
 async function getHtml(path: string): Promise<{ status: number; html: string }> {
   const res = await fetch(`${BASE}${path}`);
