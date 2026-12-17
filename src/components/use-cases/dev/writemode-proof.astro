@@ -22,8 +22,7 @@ interface Props { lang: string }
 const { lang } = Astro.props;
 const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titlePre: '',
       titleAccent: 'Write once. Write only.',
       titlePost: ' — una parola nella colonna decide chi può scrivere. E chi non potrà mai leggere.',
@@ -49,8 +48,9 @@ const copy = it
       formTitle: 'il form',
       frozenCaption: 'scritto una volta — congelato per sempre',
       frozenValue: '15 gen 2024 · 10:00',
-    }
-  : {
+    };
+
+const enCopy = {
       titlePre: '',
       titleAccent: 'Write once. Write only.',
       titlePost: ' — one word in the column decides who can write. And who can never read.',
@@ -77,6 +77,123 @@ const copy = it
       frozenCaption: 'set once — frozen forever',
       frozenValue: 'Jan 15, 2024 · 10:00',
     };
+
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titlePre: '',
+      titleAccent: 'Write once. Write only.',
+      titlePost: ' — ein Wort in der Spalte entscheidet, wer schreiben kann. Und wer nie lesen kann.',
+      paraA: 'Ein Wort im',
+      paraB: 'regiert den gesamten Write-Lifecycle einer Spalte — full ist der Default, den du nie schreibst, once friert einen Wert ab dem Moment, in dem er existiert, für immer ein, only macht einen Wert physisch unlesbar: er verlässt nie die Datenbank, auf keinem Read-Path,',
+      paraC: '. Keine Permission, die du zu verweigern vergessen hast — ein Zustand, der nicht existieren kann.',
+      mono: '@Column',
+      byConstr: 'für niemanden',
+      winNoteA: '// ← nie lesbar: aus der SQL-Projektion selbst ausgeschlossen',
+      winNoteB: '// ← einmal gesetzt, für immer eingefroren',
+      facts: [
+        { lead: 'full · once · only', rest: ' — ein Enum, nie zwei unabhängige Booleans: die widersprüchlichen Kombinationen sind by construction nicht repräsentierbar — der illegale Zustand kompiliert nicht.' },
+        { lead: 'unlesbar heißt nie', rest: ' — ein "only"-Wert ist aus der SQL-Projektion selbst ausgeschlossen: list, detail, Write-Echos, Exports — kein Grant kann existieren, nicht mal für einen Admin. Wer ihn lesen muss, nutzt eine explizite code-authored Tür, greppbar und auditierbar.' },
+        { lead: 'Fact-of-Change-Audit', rest: ' — der Audit-Trail registriert, dass der Wert sich geändert hat, nie die Werte — nicht mal verschlüsselt. Für ein never-readable Feld ist kein Viewer je legitim: es gibt nichts, das sich aufzubewahren lohnt.' },
+        { lead: 'eingefroren sobald gesetzt', rest: ' — ein "once"-Feld rendert frozen im Form ab dem Moment, in dem der persistierte Wert existiert: schreibbar solange leer, danach für immer unveränderlich — die UI ist das Faktum, keine nachträgliche Validierung.' },
+        { lead: 'writeOnly', rest: ' — das Standardwort der Industrie: OpenAPI™ und JSON Schema nutzen dasselbe Konzept. AWS™ IAM, MinIO®, Cloudflare® R2 zeigen ein Secret einmal bei der Erstellung und nie wieder — hier ist es eine Spalten-Primitiv.' },
+        { lead: 'das Shield lügt nie', rest: ' — in der Version-History ist ein Write-Only-Feld ein Single-State-Shield für jeden, immer: das Faktum der Änderung ist alles, was das Audit je zeigt.' },
+      ],
+      comeTitle: 'Von hier …',
+      effettoTitle: '… bis hier',
+      vhTitle: 'version history',
+      vhCaption: 'das Faktum der Änderung — nie die Werte',
+      formTitle: 'das Formular',
+      frozenCaption: 'einmal gesetzt — für immer eingefroren',
+      frozenValue: '15. Jan. 2024 · 10:00',
+    },
+  es: {
+      titlePre: '',
+      titleAccent: 'Write once. Write only.',
+      titlePost: ' — una palabra en la columna decide quién puede escribir. Y quién nunca podrá leer.',
+      paraA: 'Una palabra en el',
+      paraB: 'gobierna todo el ciclo de vida de escritura de una columna — full es el default que nunca escribes, once congela un valor para siempre desde el momento en que existe, only hace un valor físicamente ilegible: nunca sale de la base de datos, en ningún read path,',
+      paraC: '. No un permiso que olvidaste denegar — un estado que no puede existir.',
+      mono: '@Column',
+      byConstr: 'para nadie',
+      winNoteA: '// ← nunca legible: excluido de la proyección SQL misma',
+      winNoteB: '// ← escrito una vez, congelado para siempre',
+      facts: [
+        { lead: 'full · once · only', rest: ' — un enum, nunca dos booleanos independientes: las combinaciones contradictorias son irrepresentables por construcción — el estado ilegal no compila.' },
+        { lead: 'ilegible significa nunca', rest: ' — un valor "only" está excluido de la proyección SQL misma: list, detail, ecos de escritura, exports — ningún grant puede existir, ni siquiera para un admin. Quien deba leerlo usa una puerta explícita code-authored, greppable y auditable.' },
+        { lead: 'audit fact-of-change', rest: ' — el audit trail registra que el valor cambió, nunca los valores — ni siquiera cifrados. Para un campo never-readable ningún viewer es jamás legítimo: no hay nada que valga la pena conservar.' },
+        { lead: 'congelado una vez escrito', rest: ' — un campo "once" se renderiza frozen en el form desde el momento en que el valor persistido existe: escribible mientras está vacío, inmutable para siempre después — la UI es el hecho, no una validación añadida después.' },
+        { lead: 'writeOnly', rest: ' — la palabra estándar de la industria: OpenAPI™ y JSON Schema usan el mismo concepto. AWS™ IAM, MinIO®, Cloudflare® R2 muestran un secret una sola vez en la creación y nunca más — aquí es una primitiva de columna.' },
+        { lead: 'el shield nunca miente', rest: ' — en el version history un campo write-only es un shield de estado único para cualquiera, siempre: el hecho del cambio es todo lo que el audit muestra jamás.' },
+      ],
+      comeTitle: 'De esto …',
+      effettoTitle: '… a esto',
+      vhTitle: 'version history',
+      vhCaption: 'el hecho del cambio — nunca los valores',
+      formTitle: 'el form',
+      frozenCaption: 'escrito una vez — congelado para siempre',
+      frozenValue: '15 ene 2024 · 10:00',
+    },
+  pt: {
+      titlePre: '',
+      titleAccent: 'Write once. Write only.',
+      titlePost: ' — uma palavra na coluna decide quem pode escrever. E quem nunca poderá ler.',
+      paraA: 'Uma palavra no',
+      paraB: 'governa todo o ciclo de vida de escrita de uma coluna — full é o default que nunca escreves, once congela um valor para sempre a partir do momento em que existe, only torna um valor fisicamente ilegível: nunca sai da base de dados, em nenhum read path,',
+      paraC: '. Não uma permissão que te esqueceste de negar — um estado que não pode existir.',
+      mono: '@Column',
+      byConstr: 'para ninguém',
+      winNoteA: '// ← nunca legível: excluído da projeção SQL mesma',
+      winNoteB: '// ← escrito uma vez, congelado para sempre',
+      facts: [
+        { lead: 'full · once · only', rest: ' — um enum, nunca dois booleanos independentes: as combinações contraditórias são irrepresentáveis por construção — o estado ilegal não compila.' },
+        { lead: 'ilegível significa nunca', rest: ' — um valor "only" está excluído da projeção SQL mesma: list, detail, ecos de escrita, exports — nenhum grant pode existir, nem sequer para um admin. Quem tiver de o ler usa uma porta explícita code-authored, greppable e auditável.' },
+        { lead: 'audit fact-of-change', rest: ' — o audit trail regista que o valor mudou, nunca os valores — nem sequer cifrados. Para um campo never-readable nenhum viewer é jamais legítimo: não há nada que valha a pena conservar.' },
+        { lead: 'congelado uma vez escrito', rest: ' — um campo "once" renderiza frozen no form a partir do momento em que o valor persistido existe: escrevível enquanto vazio, imutável para sempre depois — a UI é o facto, não uma validação acrescentada depois.' },
+        { lead: 'writeOnly', rest: ' — a palavra standard da indústria: OpenAPI™ e JSON Schema usam o mesmo conceito. AWS™ IAM, MinIO®, Cloudflare® R2 mostram um secret uma só vez na criação e nunca mais — aqui é uma primitiva de coluna.' },
+        { lead: 'o shield nunca mente', rest: ' — no version history um campo write-only é um shield de estado único para qualquer um, sempre: o facto da mudança é tudo o que o audit mostra.' },
+      ],
+      comeTitle: 'Disto …',
+      effettoTitle: '… para isto',
+      vhTitle: 'version history',
+      vhCaption: 'o facto da mudança — nunca os valores',
+      formTitle: 'o form',
+      frozenCaption: 'escrito uma vez — congelado para sempre',
+      frozenValue: '15 jan 2024 · 10:00',
+    },
+  fr: {
+      titlePre: '',
+      titleAccent: 'Write once. Write only.',
+      titlePost: ' — un mot dans la colonne décide qui peut écrire. Et qui ne pourra jamais lire.',
+      paraA: 'Un mot dans la',
+      paraB: 'gouverne tout le cycle de vie en écriture d’une colonne — full est le défaut que tu n’écris jamais, once gèle une valeur pour toujours dès le moment où elle existe, only rend une valeur physiquement illisible : elle ne quitte jamais la base de données, sur aucun read path,',
+      paraC: '. Pas une permission que tu as oublié de refuser — un état qui ne peut pas exister.',
+      mono: '@Column',
+      byConstr: 'pour personne',
+      winNoteA: '// ← jamais lisible : exclu de la projection SQL elle-même',
+      winNoteB: '// ← écrit une fois, gelé pour toujours',
+      facts: [
+        { lead: 'full · once · only', rest: ' — un enum, jamais deux booléens indépendants : les combinaisons contradictoires sont irreprésentables by construction — l’état illégal ne compile pas.' },
+        { lead: 'illisible veut dire jamais', rest: ' — une valeur "only" est exclue de la projection SQL elle-même : list, detail, échos d’écriture, exports — aucun grant ne peut exister, même pas pour un admin. Qui doit la lire utilise une porte explicite code-authored, greppable et auditable.' },
+        { lead: 'audit fact-of-change', rest: ' — l’audit trail enregistre que la valeur a changé, jamais les valeurs — même pas chiffrées. Pour un champ never-readable aucun viewer n’est jamais légitime : il n’y a rien qui vaille la peine d’être conservé.' },
+        { lead: 'gelé une fois écrit', rest: ' — un champ "once" se rend frozen dans le form dès le moment où la valeur persistée existe : écrivable tant qu’il est vide, immuable pour toujours après — l’UI est le fait, pas une validation ajoutée après coup.' },
+        { lead: 'writeOnly', rest: ' — le mot standard de l’industrie : OpenAPI™ et JSON Schema utilisent le même concept. AWS™ IAM, MinIO®, Cloudflare® R2 montrent un secret une seule fois à la création et jamais plus — ici c’est une primitive de colonne.' },
+        { lead: 'le shield ne ment jamais', rest: ' — dans la version history un champ write-only est un shield à état unique pour quiconque, toujours : le fait du changement est tout ce que l’audit montre jamais.' },
+      ],
+      comeTitle: 'De ceci …',
+      effettoTitle: '… à cela',
+      vhTitle: 'version history',
+      vhCaption: 'le fait du changement — jamais les valeurs',
+      formTitle: 'le form',
+      frozenCaption: 'écrit une fois — gelé pour toujours',
+      frozenValue: '15 janv. 2024 · 10:00',
+    },
+};
+
+const copy = COPY[lang] ?? COPY.en;
 ---
 
 <section data-writemode-proof class="px-6 py-24">

@@ -27,10 +27,8 @@ import DocChrome from './doc-chrome.astro';
 
 interface Props { lang: string }
 const { lang } = Astro.props;
-const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titlePre: 'Il fuso orario è un dato del record, non del browser: ',
       titleAccent: 'istante UTC e zona IANA viaggiano in coppia.',
       titlePost: '',
@@ -57,8 +55,9 @@ const copy = it
       wireLabel: 'riga 1 sul wire',
       wireSuffix: ' — mai il browser',
       punchline: 'ogni riga porta il suo fuso',
-    }
-  : {
+    };
+
+const enCopy = {
       titlePre: 'The timezone is a fact of the record, not the browser: ',
       titleAccent: 'UTC instant and IANA zone travel as a pair.',
       titlePost: '',
@@ -86,6 +85,127 @@ const copy = it
       wireSuffix: ' — never the browser',
       punchline: 'every row carries its own zone',
     };
+
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titlePre: 'Die Zeitzone ist ein Faktum des Records, nicht des Browsers: ',
+      titleAccent: 'UTC-Instant und IANA-Zone reisen als Paar.',
+      titlePost: '',
+      paraA: 'Auf der Zonen-Spalte deklarierst du',
+      mono: '@IanaOf',
+      paraB: ' — nichts weiter. Das Instant+Zone-Paar schreibt atomar, rendert in der Record-Zone, und der Browser gelangt nie in die Daten:',
+      byConstr: 'ein Faktum des Records',
+      paraC: '.',
+      facts: [
+        { lead: 'ein Paar, ein Widget', rest: ' — der Datetime-Wheel-Picker schreibt beide Spalten atomar: den UTC-Instant in den Partner, die Zone-ID in die @IanaOf-Spalte. Es gibt keine zwei Writes zu koordinieren.' },
+        { lead: 'das Rendering ist in der Record-Zone', rest: ' — im Record-Mode zeigt die Zelle die Wall-Clock der erfassten Zone, DST inklusive, mit dem IANA-Badge sichtbar unter dem Wert. Die Zone ist Datum, und man sieht es.' },
+        { lead: 'Browser oder Record ist nur Display', rest: ' — der Viewer kann die Spalte in den Browser-Mode klappen: die Präferenz gehört dem, der schaut, das Datum bewegt sich nie. UTC on the wire, immer.' },
+        { lead: 'genau einmal erfasst', rest: ' — writeMode: "once" komponiert auf dem Paar: die Onboarding-Zone kann nicht still überschrieben werden. Ein Geburtsfaktum, keine Präferenz.' },
+        { lead: 'die Klasse besitzt das Binding', rest: ' — datetime_iana_toggle deriviert aus dem Decorator: es von Hand ins servierte Meta zu schreiben ist ein Construction-Error beim Boot, nie eine Runtime-Überraschung. Und ohne Partner ist ein Datetime schlicht UTC — nie Browser-Zone.' },
+        { lead: 'Zivildaten sind keine Instants', rest: ' — ein Geburtstag ist nicht Mitternacht-irgendwo: er zone-shiftet auf keiner Oberfläche — csv YYYY-MM-DD verbatim, xlsx face-value, html im lokalen Kalenderdatum.' },
+      ],
+      comeTitle: 'Von hier …',
+      effettoTitle: '… bis hier',
+      colCustomer: 'customer',
+      colOnboarding: 'onboarding_at',
+      row1time: '15.06.2026, 14:30',
+      row2time: '15.06.2026, 09:15',
+      row3time: '15.06.2026, 21:05',
+      wireLabel: 'Zeile 1 on the wire',
+      wireSuffix: ' — nie der Browser',
+      punchline: 'jede Zeile trägt ihre eigene Zone',
+    },
+  es: {
+      titlePre: 'La zona horaria es un dato del record, no del browser: ',
+      titleAccent: 'instante UTC y zona IANA viajan en pareja.',
+      titlePost: '',
+      paraA: 'En la columna de zona declaras',
+      mono: '@IanaOf',
+      paraB: ' — nada más. La pareja instante+zona se escribe atómica, se renderiza en la zona del record, y el browser nunca entra en el dato:',
+      byConstr: 'un dato del record',
+      paraC: '.',
+      facts: [
+        { lead: 'una pareja, un widget', rest: ' — el datetime wheel picker escribe ambas columnas atómicamente: el instante UTC en el partner, el zone id en la columna @IanaOf. No existen dos escrituras que coordinar.' },
+        { lead: 'el rendering es en la zona del record', rest: ' — en record mode la celda muestra el wall-clock de la zona capturada, DST incluido, con el badge IANA visible bajo el valor. La zona es dato, y se ve.' },
+        { lead: 'browser o record es solo display', rest: ' — el viewer puede voltear la columna a browser mode: la preferencia es de quien mira, el dato nunca se mueve. UTC en el wire, siempre.' },
+        { lead: 'capturado una sola vez', rest: ' — writeMode: "once" compone sobre la pareja: la zona del onboarding no se reescribe en silencio. Un dato de nacimiento, no una preferencia.' },
+        { lead: 'la clase posee el binding', rest: ' — datetime_iana_toggle deriva del decorador: escribirlo a mano en el meta servido es construction error en el boot, nunca una sorpresa runtime. Y sin partner, un datetime es simplemente UTC — nunca browser-zone.' },
+        { lead: 'las fechas civiles no son instantes', rest: ' — un cumpleaños no es medianoche-en-ninguna-parte: nunca hace zone-shift en ninguna superficie — csv YYYY-MM-DD verbatim, xlsx face-value, html en la fecha de calendario local.' },
+      ],
+      comeTitle: 'De esto …',
+      effettoTitle: '… a esto',
+      colCustomer: 'customer',
+      colOnboarding: 'onboarding_at',
+      row1time: '15/06/2026 14:30',
+      row2time: '15/06/2026 09:15',
+      row3time: '15/06/2026 21:05',
+      wireLabel: 'fila 1 en el wire',
+      wireSuffix: ' — nunca el browser',
+      punchline: 'cada fila lleva su propia zona',
+    },
+  pt: {
+      titlePre: 'O fuso horário é um dado do record, não do browser: ',
+      titleAccent: 'instante UTC e zona IANA viajam em par.',
+      titlePost: '',
+      paraA: 'Na coluna de zona declaras',
+      mono: '@IanaOf',
+      paraB: ' — mais nada. O par instante+zona escreve-se atomicamente, renderiza-se na zona do record, e o browser nunca entra no dado:',
+      byConstr: 'um dado do record',
+      paraC: '.',
+      facts: [
+        { lead: 'um par, um widget', rest: ' — o datetime wheel picker escreve ambas as colunas atomicamente: o instante UTC no partner, o zone id na coluna @IanaOf. Não existem duas escritas a coordenar.' },
+        { lead: 'o rendering é na zona do record', rest: ' — em record mode a célula mostra o wall-clock da zona capturada, DST incluído, com o badge IANA visível sob o valor. A zona é dado, e vê-se.' },
+        { lead: 'browser ou record é só display', rest: ' — o viewer pode virar a coluna para browser mode: a preferência é de quem olha, o dado nunca se move. UTC no wire, sempre.' },
+        { lead: 'capturado uma só vez', rest: ' — writeMode: "once" compõe sobre o par: a zona do onboarding não se reescreve em silêncio. Um dado de nascimento, não uma preferência.' },
+        { lead: 'a classe é dona do binding', rest: ' — datetime_iana_toggle deriva do decorator: escrevê-lo à mão no meta servido é construction error no boot, nunca uma surpresa runtime. E sem partner, um datetime é simplesmente UTC — nunca browser-zone.' },
+        { lead: 'as datas civis não são instantes', rest: ' — um aniversário não é meia-noite-em-lado-nenhum: nunca faz zone-shift em nenhuma superfície — csv YYYY-MM-DD verbatim, xlsx face-value, html na data de calendário local.' },
+      ],
+      comeTitle: 'Disto …',
+      effettoTitle: '… para isto',
+      colCustomer: 'customer',
+      colOnboarding: 'onboarding_at',
+      row1time: '15/06/2026 14:30',
+      row2time: '15/06/2026 09:15',
+      row3time: '15/06/2026 21:05',
+      wireLabel: 'linha 1 no wire',
+      wireSuffix: ' — nunca o browser',
+      punchline: 'cada linha carrega o seu próprio fuso',
+    },
+  fr: {
+      titlePre: 'Le fuseau horaire est une donnée du record, pas du browser : ',
+      titleAccent: 'instant UTC et zone IANA voyagent en paire.',
+      titlePost: '',
+      paraA: 'Sur la colonne de zone tu déclares',
+      mono: '@IanaOf',
+      paraB: ' — rien d’autre. La paire instant+zone s’écrit atomiquement, se rend dans la zone du record, et le browser n’entre jamais dans la donnée :',
+      byConstr: 'une donnée du record',
+      paraC: '.',
+      facts: [
+        { lead: 'une paire, un widget', rest: ' — le datetime wheel picker écrit les deux colonnes atomiquement : l’instant UTC dans le partner, le zone id dans la colonne @IanaOf. Il n’y a pas deux écritures à coordonner.' },
+        { lead: 'le rendering est dans la zone du record', rest: ' — en record mode la cellule montre le wall-clock de la zone capturée, DST inclus, avec le badge IANA visible sous la valeur. La zone est de la donnée, et ça se voit.' },
+        { lead: 'browser ou record n’est que du display', rest: ' — le viewer peut basculer la colonne en browser mode : la préférence appartient à celui qui regarde, la donnée ne bouge jamais. UTC on the wire, toujours.' },
+        { lead: 'capturé exactement une fois', rest: ' — writeMode: "once" compose sur la paire : la zone de l’onboarding ne peut pas être silencieusement réécrite. Un fait de naissance, pas une préférence.' },
+        { lead: 'la classe possède le binding', rest: ' — datetime_iana_toggle dérive du décorateur : l’écrire à la main dans le meta servi est un construction error au boot, jamais une surprise runtime. Et sans partner, un datetime est simplement UTC — jamais browser-zone.' },
+        { lead: 'les dates civiles ne sont pas des instants', rest: ' — un anniversaire n’est pas minuit-nulle-part : il ne zone-shifte jamais sur aucune surface — csv YYYY-MM-DD verbatim, xlsx face-value, html dans la date calendaire locale.' },
+      ],
+      comeTitle: 'De ceci …',
+      effettoTitle: '… à cela',
+      colCustomer: 'customer',
+      colOnboarding: 'onboarding_at',
+      row1time: '15/06/2026 14:30',
+      row2time: '15/06/2026 09:15',
+      row3time: '15/06/2026 21:05',
+      wireLabel: 'ligne 1 on the wire',
+      wireSuffix: ' — jamais le browser',
+      punchline: 'chaque ligne porte son propre fuseau',
+    },
+};
+
+const copy = COPY[lang] ?? COPY.en;
 ---
 
 <section data-iana-proof class="px-6 py-24">

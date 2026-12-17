@@ -27,10 +27,8 @@ import DocChrome from './doc-chrome.astro';
 
 interface Props { lang: string }
 const { lang } = Astro.props;
-const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titlePre: 'La cascata dei combobox si ',
       titleAccent: 'eredita dalle relazioni.',
       titlePost: '',
@@ -56,8 +54,9 @@ const copy = it
       popoverResult: 'risultato',
       autoBadge: 'auto-selezionato',
       punchline: 'la form è la validazione',
-    }
-  : {
+    };
+
+const enCopy = {
       titlePre: 'The combobox cascade is ',
       titleAccent: 'inherited from the relations.',
       titlePost: '',
@@ -84,6 +83,123 @@ const copy = it
       autoBadge: 'auto-selected',
       punchline: 'the form is the validation',
     };
+
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titlePre: 'Die Combobox-Kaskade wird ',
+      titleAccent: 'von den Relationen geerbt.',
+      titlePost: '',
+      paraA: 'Auf der Ref-Spalte deklarierst du den Pivot —',
+      mono: 'depends_on',
+      paraB: ': nichts weiter. Die Combobox-Optionen kommen server-gefiltert an, und die drei Kaskaden-Semantiken werden',
+      paraC: ' — Forms, Dicts, Inline-Editing.',
+      byConstr: 'von jeder Oberfläche geerbt',
+      noteDecl: '// — der Country-Pivot ist eine Schwester-Spalte',
+      facts: [
+        { lead: 'disabled-until-pivot', rest: ' — der Abhängige bleibt disabled, bis der Pivot einen Wert trägt: du kannst die Legal Form nicht vor dem Land wählen. Das Gate ist die Semantik, kein handgeschriebenes Disable.' },
+        { lead: 'reset-on-pivot-change', rest: ' — änderst du das Land, resettet die vorherige Wahl: ein Stale-Wert kann den Scope-Wechsel nicht überleben. Konsistenz ist enforced, nicht erhofft.' },
+        { lead: 'auto-select-single', rest: ' — wenn der Scope genau eine mögliche Option lässt, füllt sich das Feld von selbst: null Interaktionen für ein No-Choice. Bei mehreren Optionen passiert es nie — ein Multi-Option-Scope ist eine bewusste Wahl.' },
+        { lead: 'Optionen werden server-side gefiltert', rest: ' — die Query trägt filters[country]=…: die Combobox zeigt nur, was in jenem Scope wirklich existiert. Die unmögliche Option kann nicht mal gewählt werden — die Form ist die Validierung.' },
+        { lead: 'jede Oberfläche erbt', rest: ' — Create/Edit-Forms, Dict-Seiten, Inline-List-Editing: die Semantik lebt in einem Shared-Modul, nie pro Feld neu geschrieben.' },
+        { lead: 'Kaskaden komponieren', rest: ' — der Pivot kann selbst ein Ref sein (Customer → Adressen, Customer → Kontakte) und die options_source-Variante deckt DISTINCT-Kataloge ab: gleiche Deklaration, gleiche Semantiken.' },
+      ],
+      comeTitle: 'Von hier …',
+      effettoTitle: '… bis hier',
+      formTitle: 'Neuer Customer-Account',
+      disabledHint: 'wähl zuerst einen Customer',
+      popoverSearch: 'Suchen…',
+      popoverResult: 'Ergebnis',
+      autoBadge: 'auto-selektiert',
+      punchline: 'die Form ist die Validierung',
+    },
+  es: {
+      titlePre: 'La cascada de combobox se ',
+      titleAccent: 'hereda de las relaciones.',
+      titlePost: '',
+      paraA: 'En la columna ref declaras el pivot —',
+      mono: 'depends_on',
+      paraB: ': nada más. Las opciones del combobox llegan filtradas del servidor, y las tres semánticas de la cascada son',
+      paraC: ' — forms, dicts, edición inline.',
+      byConstr: 'heredadas por cada superficie',
+      noteDecl: '// — el pivot country es una columna hermana',
+      facts: [
+        { lead: 'disabled-until-pivot', rest: ' — el dependiente queda deshabilitado hasta que el pivot lleva un valor: no puedes elegir la legal form antes del país. El gate es la semántica, no un disable escrito a mano.' },
+        { lead: 'reset-on-pivot-change', rest: ' — cambias el país, la elección anterior se resetea: un valor stale no puede sobrevivir al cambio de scope. La consistencia es enforced, no esperada.' },
+        { lead: 'auto-select-single', rest: ' — cuando el scope deja exactamente una opción posible, el campo se rellena solo: cero interacciones para un no-choice. Con múltiples opciones nunca pasa — un scope multi-opción es una elección deliberada.' },
+        { lead: 'las opciones se filtran server-side', rest: ' — la query lleva filters[country]=…: el combobox solo muestra lo que realmente existe en ese scope. La opción imposible ni siquiera puede elegirse — el form es la validación.' },
+        { lead: 'cada superficie hereda', rest: ' — forms de create/edit, páginas dict, edición inline en listas: la semántica vive en un módulo compartido, nunca reescrita por campo.' },
+        { lead: 'las cascadas componen', rest: ' — el pivot puede ser a su vez un ref (customer → direcciones, customer → contactos) y la variante options_source cubre los catálogos DISTINCT: misma declaración, mismas semánticas.' },
+      ],
+      comeTitle: 'De esto …',
+      effettoTitle: '… a esto',
+      formTitle: 'Nueva customer account',
+      disabledHint: 'elige un customer primero',
+      popoverSearch: 'Buscar…',
+      popoverResult: 'resultado',
+      autoBadge: 'auto-seleccionado',
+      punchline: 'el form es la validación',
+    },
+  pt: {
+      titlePre: 'A cascata de combobox é ',
+      titleAccent: 'herdada das relações.',
+      titlePost: '',
+      paraA: 'Na coluna ref declaras o pivot —',
+      mono: 'depends_on',
+      paraB: ': mais nada. As opções do combobox chegam filtradas do servidor, e as três semânticas da cascata são',
+      paraC: ' — forms, dicts, edição inline.',
+      byConstr: 'herdadas por cada superfície',
+      noteDecl: '// — o pivot country é uma coluna irmã',
+      facts: [
+        { lead: 'disabled-until-pivot', rest: ' — o dependente fica desabilitado até o pivot ter um valor: não podes escolher a legal form antes do país. O gate é a semântica, não um disable escrito à mão.' },
+        { lead: 'reset-on-pivot-change', rest: ' — mudas o país, a escolha anterior faz reset: um valor stale não pode sobreviver à mudança de scope. A consistência é enforced, não esperada.' },
+        { lead: 'auto-select-single', rest: ' — quando o scope deixa exatamente uma opção possível, o campo preenche-se sozinho: zero interações para um no-choice. Com múltiplas opções nunca acontece — um scope multi-opção é uma escolha deliberada.' },
+        { lead: 'as opções são filtradas server-side', rest: ' — a query leva filters[country]=…: o combobox só mostra o que realmente existe naquele scope. A opção impossível nem sequer pode ser escolhida — o form é a validação.' },
+        { lead: 'cada superfície herda', rest: ' — forms de create/edit, páginas dict, edição inline nas listas: a semântica vive num módulo partilhado, nunca reescrita por campo.' },
+        { lead: 'as cascatas compõem', rest: ' — o pivot pode ser ele próprio um ref (customer → endereços, customer → contactos) e a variante options_source cobre os catálogos DISTINCT: mesma declaração, mesmas semânticas.' },
+      ],
+      comeTitle: 'Disto …',
+      effettoTitle: '… para isto',
+      formTitle: 'Novo customer account',
+      disabledHint: 'escolhe primeiro um customer',
+      popoverSearch: 'Pesquisar…',
+      popoverResult: 'resultado',
+      autoBadge: 'auto-selecionado',
+      punchline: 'o form é a validação',
+    },
+  fr: {
+      titlePre: 'La cascade des combobox est ',
+      titleAccent: 'héritée des relations.',
+      titlePost: '',
+      paraA: 'Sur la colonne ref tu déclares le pivot —',
+      mono: 'depends_on',
+      paraB: ' : rien d’autre. Les options du combobox arrivent filtrées du serveur, et les trois sémantiques de la cascade sont',
+      paraC: ' — forms, dicts, édition inline.',
+      byConstr: 'héritées par chaque surface',
+      noteDecl: '// — le pivot country est une colonne sœur',
+      facts: [
+        { lead: 'disabled-until-pivot', rest: ' — le dépendant reste désactivé tant que le pivot ne porte pas de valeur : tu ne peux pas choisir la legal form avant le pays. Le gate est la sémantique, pas un disable écrit à la main.' },
+        { lead: 'reset-on-pivot-change', rest: ' — tu changes le pays, le choix précédent se reset : une valeur stale ne peut pas survivre au changement de scope. La consistance est enforced, pas espérée.' },
+        { lead: 'auto-select-single', rest: ' — quand le scope ne laisse qu’une seule option possible, le champ se remplit tout seul : zéro interaction pour un no-choice. Avec plusieurs options ça n’arrive jamais — un scope multi-options est un choix délibéré.' },
+        { lead: 'les options sont filtrées server-side', rest: ' — la query porte filters[country]=… : le combobox ne montre que ce qui existe vraiment dans ce scope. L’option impossible ne peut même pas être choisie — le form est la validation.' },
+        { lead: 'chaque surface hérite', rest: ' — forms de create/edit, pages dict, édition inline dans les listes : la sémantique vit dans un module partagé, jamais réécrite par champ.' },
+        { lead: 'les cascades composent', rest: ' — le pivot peut être lui-même un ref (customer → adresses, customer → contacts) et la variante options_source couvre les catalogues DISTINCT : même déclaration, mêmes sémantiques.' },
+      ],
+      comeTitle: 'De ceci …',
+      effettoTitle: '… à cela',
+      formTitle: 'Nouveau customer account',
+      disabledHint: 'choisis d’abord un customer',
+      popoverSearch: 'Rechercher…',
+      popoverResult: 'résultat',
+      autoBadge: 'auto-sélectionné',
+      punchline: 'le form est la validation',
+    },
+};
+
+const copy = COPY[lang] ?? COPY.en;
 ---
 
 <section data-cascade-proof class="px-6 py-24">

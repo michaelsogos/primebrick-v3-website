@@ -23,10 +23,7 @@ import DocChrome from './doc-chrome.astro';
 
 interface Props { lang: string }
 const { lang } = Astro.props;
-const it = lang === 'it';
-
-const copy = it
-  ? {
+const itCopy = {
       titlePre: 'Una classe. ',
       titleAccent: "Tutta l’app.",
       titlePost: ' — la dichiari una volta, le pagine esistono già.',
@@ -56,8 +53,9 @@ const copy = it
       save: 'Salva',
       statusActive: 'attivo',
       statusDraft: 'bozza',
-    }
-  : {
+    };
+
+const enCopy = {
       titlePre: 'One class. ',
       titleAccent: 'The whole app.',
       titlePost: ' — declare it once, the pages already exist.',
@@ -88,6 +86,139 @@ const copy = it
       statusActive: 'active',
       statusDraft: 'draft',
     };
+
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titlePre: 'Eine Klasse. ',
+      titleAccent: 'Die ganze App.',
+      titlePost: ' — einmal deklariert, die Seiten existieren bereits.',
+      paraA: 'Du deklarierst die',
+      mono: 'entity',
+      paraB: 'einmal im Microservice: API-Routen, Navigations-Leaves und die List-, Detail-, Create- und Dict-Seiten existieren bereits — vom Host aus derselben Meta gerendert. Die erste Zeile Frontend, die du schreibst, ist die, die du wirklich custom wolltest',
+      paraC: '.',
+      byConstr: 'by construction',
+      winNote: '// Routen, Nav und Seiten derivieren aus dieser Klasse',
+      facts: [
+        { lead: 'nie unsichtbar', rest: ' — die Nav deriviert aus derselben Deklaration, die die Routen baut, total und unbedingt: eine Entity kann nie wieder served-but-invisible sein. Ein handgeschriebenes Leaf trägt nur Kosmetik — Icon, Reihenfolge — nie Suppression.' },
+        { lead: 'computierte Pfade', rest: ' — list/detail/create/page/dict ist ein Closed Set und entityPaths() der einzige Konstruktor: Module computieren, sie schreiben keine Literale. Eine malformed Deklaration wird beim Enrollment abgelehnt — bevor sie den Census vergiften kann.' },
+        { lead: 'die Liste ist schon da', rest: ' — Search mit Debounce, Sorting, Filter, Pagination, Column-Persistence, Real-time-Sync, RFC-7807-Errors: jede Liste spricht dieselbe Sprache, weil der Host sie einmal für jede Entity rendert.' },
+        { lead: 'Formulare per Placement', rest: ' — page_props.form ist eine Closed-Set-Placement-List: der Host löst jeden Key gegen die servierten meta.columns auf und verweigert bei Drift — ein falscher Key ist ein Boot-Error, nie ein still fehlendes Feld.' },
+        { lead: 'Dicts platzieren sich selbst', rest: ' — extends DictEntityBase ist eine Zeile: das Leaf landet von allein in settings/enumerators, mit Inline-Editing und Reorder out of the box.' },
+        { lead: 'custom ist die Ausnahme', rest: ' — eine Bespoke-Seite ist ein Remote-Chunk mit sha256-Integrity und Vendor-Manifest-Checks: die Escape-Hatch, in die du per Wahl eintrittst, nie der Zoll, den du für Standard zahlst.' },
+      ],
+      comeTitle: 'Von hier …',
+      effettoTitle: '… bis hier',
+      zeroLines: '0 Zeilen Frontend',
+      navGroup: 'CRM',
+      colCode: 'code',
+      colName: 'display_name',
+      colStatus: 'status',
+      sheetTitle: 'Neuer Customer',
+      cancel: 'Abbrechen',
+      save: 'Speichern',
+      statusActive: 'aktiv',
+      statusDraft: 'Entwurf',
+    },
+  es: {
+      titlePre: 'Una clase. ',
+      titleAccent: 'Toda la app.',
+      titlePost: ' — declárala una vez, las páginas ya existen.',
+      paraA: 'Declaras la',
+      mono: 'entity',
+      paraB: 'una vez en el microservicio: rutas API, hojas de navegación y las páginas list, detail, create y dict ya existen — renderizadas por el host desde la misma meta. La primera línea de frontend que escribes es la que realmente querías custom',
+      paraC: '.',
+      byConstr: 'por construcción',
+      winNote: '// rutas, nav y páginas derivan de esta clase',
+      facts: [
+        { lead: 'nunca invisible', rest: ' — la nav deriva de la misma declaración que construye las rutas, total e incondicional: una entity nunca más puede ser served-but-invisible. Una hoja escrita a mano solo lleva cosmética — icono, orden — nunca supresión.' },
+        { lead: 'paths computados', rest: ' — list/detail/create/page/dict es un closed set y entityPaths() el único constructor: los módulos computan, nunca escriben literales. Una declaración malformed se rechaza en el enrollment — antes de envenenar el census.' },
+        { lead: 'la lista ya está', rest: ' — búsqueda con debounce, sorting, filtros, paginación, persistencia de columnas, sync real-time, errores RFC 7807: cada lista habla el mismo idioma porque el host la renderiza una vez por cada entity.' },
+        { lead: 'forms por placement', rest: ' — page_props.form es una placement list closed-set: el host resuelve cada clave contra las meta.columns servidas y falla en drift — una clave equivocada es un boot error, nunca un campo que falta en silencio.' },
+        { lead: 'los dicts se colocan solos', rest: ' — extends DictEntityBase es una línea: la hoja aterriza en settings/enumerators por sí sola, con inline editing y reordenación out of the box.' },
+        { lead: 'custom es la excepción', rest: ' — una página bespoke es un remote chunk con integrity sha256 y vendor-manifest: el escape hatch en el que entras por elección, nunca el peaje que pagas por lo estándar.' },
+      ],
+      comeTitle: 'De esto …',
+      effettoTitle: '… a esto',
+      zeroLines: '0 líneas de frontend',
+      navGroup: 'CRM',
+      colCode: 'code',
+      colName: 'display_name',
+      colStatus: 'status',
+      sheetTitle: 'Nuevo customer',
+      cancel: 'Cancelar',
+      save: 'Guardar',
+      statusActive: 'activo',
+      statusDraft: 'borrador',
+    },
+  pt: {
+      titlePre: 'Uma classe. ',
+      titleAccent: 'A app toda.',
+      titlePost: ' — declara-a uma vez, as páginas já existem.',
+      paraA: 'Declaras a',
+      mono: 'entity',
+      paraB: 'uma vez no microserviço: rotas API, folhas de navegação e as páginas list, detail, create e dict já existem — renderizadas pelo host a partir da mesma meta. A primeira linha de frontend que escreves é aquela que realmente querias custom',
+      paraC: '.',
+      byConstr: 'por construção',
+      winNote: '// rotas, nav e páginas derivam desta classe',
+      facts: [
+        { lead: 'nunca invisível', rest: ' — a nav deriva da mesma declaração que constrói as rotas, total e incondicional: uma entity nunca mais pode ser served-but-invisible. Uma folha escrita à mão só carrega cosmética — ícone, ordem — nunca supressão.' },
+        { lead: 'paths computados', rest: ' — list/detail/create/page/dict é um closed set e entityPaths() o único construtor: os módulos computam, nunca escrevem literais. Uma declaração malformed é rejeitada no enrollment — antes de envenenar o census.' },
+        { lead: 'a lista já está lá', rest: ' — pesquisa com debounce, sorting, filtros, paginação, persistência de colunas, sync real-time, erros RFC 7807: cada lista fala a mesma língua porque o host a renderiza uma vez por cada entity.' },
+        { lead: 'forms por placement', rest: ' — page_props.form é uma placement list closed-set: o host resolve cada chave contra as meta.columns servidas e falha em drift — uma chave errada é um boot error, nunca um campo que falta em silêncio.' },
+        { lead: 'os dicts posicionam-se sozinhos', rest: ' — extends DictEntityBase é uma linha: a folha aterra em settings/enumerators sozinha, com inline editing e reordenação out of the box.' },
+        { lead: 'custom é a exceção', rest: ' — uma página bespoke é um remote chunk com integrity sha256 e vendor-manifest: o escape hatch em que entras por escolha, nunca a portagem que pagas pelo standard.' },
+      ],
+      comeTitle: 'Disto …',
+      effettoTitle: '… para isto',
+      zeroLines: '0 linhas de frontend',
+      navGroup: 'CRM',
+      colCode: 'code',
+      colName: 'display_name',
+      colStatus: 'status',
+      sheetTitle: 'Novo customer',
+      cancel: 'Cancelar',
+      save: 'Guardar',
+      statusActive: 'ativo',
+      statusDraft: 'rascunho',
+    },
+  fr: {
+      titlePre: 'Une classe. ',
+      titleAccent: 'Toute l’app.',
+      titlePost: ' — déclare-la une fois, les pages existent déjà.',
+      paraA: 'Tu déclares la',
+      mono: 'entity',
+      paraB: 'une fois dans le microservice : routes API, feuilles de navigation et les pages list, detail, create et dict existent déjà — rendues par l’host depuis la même meta. La première ligne de frontend que tu écris est celle que tu voulais vraiment custom',
+      paraC: '.',
+      byConstr: 'by construction',
+      winNote: '// routes, nav et pages dérivent de cette classe',
+      facts: [
+        { lead: 'jamais invisible', rest: ' — la nav dérive de la même déclaration qui construit les routes, totale et inconditionnelle : une entity ne peut plus jamais être served-but-invisible. Une feuille écrite à la main ne porte que de la cosmétique — icône, ordre — jamais de suppression.' },
+        { lead: 'paths computés', rest: ' — list/detail/create/page/dict est un closed set et entityPaths() le seul constructeur : les modules computent, jamais ils n’écrivent de littéraux. Une déclaration malformed est rejetée à l’enrollment — avant d’empoisonner le census.' },
+        { lead: 'la liste est déjà là', rest: ' — recherche avec debounce, tri, filtres, pagination, persistance des colonnes, sync real-time, erreurs RFC 7807 : chaque liste parle la même langue parce que l’host la rend une fois pour chaque entity.' },
+        { lead: 'forms par placement', rest: ' — page_props.form est une placement list closed-set : l’host résout chaque clé contre les meta.columns servies et refuse en cas de drift — une mauvaise clé est un boot error, jamais un champ silencieusement manquant.' },
+        { lead: 'les dicts se placent seuls', rest: ' — extends DictEntityBase est une ligne : la feuille atterrit dans settings/enumerators toute seule, avec inline editing et réordonnancement out of the box.' },
+        { lead: 'custom est l’exception', rest: ' — une page bespoke est un remote chunk avec integrity sha256 et vendor-manifest : l’escape hatch dans laquelle tu entres par choix, jamais le péage que tu paies pour le standard.' },
+      ],
+      comeTitle: 'De ceci …',
+      effettoTitle: '… à cela',
+      zeroLines: '0 lignes de frontend',
+      navGroup: 'CRM',
+      colCode: 'code',
+      colName: 'display_name',
+      colStatus: 'status',
+      sheetTitle: 'Nouveau customer',
+      cancel: 'Annuler',
+      save: 'Enregistrer',
+      statusActive: 'actif',
+      statusDraft: 'brouillon',
+    },
+};
+
+const copy = COPY[lang] ?? COPY.en;
 ---
 
 <section data-entity-fe-proof class="px-6 py-24">

@@ -21,8 +21,7 @@ interface Props {
 const { lang } = Astro.props;
 const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titlePre: '',
       titlePost: ' step-up incluso. Sicurezza di alto livello, nativa.',
       paraA: 'Le route distruttive passano per',
@@ -61,8 +60,9 @@ const copy = it
           body: 'Qualsiasi app authenticator — recovery code emessi all’enrollment.',
         },
       ],
-    }
-  : {
+    };
+
+const enCopy = {
       titlePre: 'Step-up ',
       titlePost: ' included. High-level security, built in.',
       paraA: 'Destructive routes pass through',
@@ -102,6 +102,175 @@ const copy = it
         },
       ],
     };
+
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titlePre: '',
+      titlePost: '-Step-up inklusive. Hochwertige Sicherheit, nativ.',
+      paraA: 'Destruktive Routen gehen durch',
+      paraB: ' — ohne gültigen Action-Token ist die Antwort',
+      paraC: ', immer. Der Token ist',
+      mono: 'single-use',
+      paraD: ', scoped auf eine einzige (Aktion, Ressource), TTL',
+      paraE:
+        ', nur nach einem frischen OTP ausgestellt. Das Frontend fängt den 403 ab, hebt die Challenge und sendet den identischen Request erneut — null State verloren.',
+      comeTitle: 'Von hier …',
+      effettoTitle: '… bis hier',
+      comeCaption:
+        'Echtes Wiring: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — gleiches Gate auf config_entries und role-mappings. Das Middleware validiert und konsumiert einen Single-Use-Token: fehlend, abgelaufen oder wiederverwendet → 403.',
+      deleteTitle: 'Organisation löschen?',
+      deleteBody: 'Diese Aktion kann nicht rückgängig gemacht werden. Die Organisation und ihre Daten werden entfernt.',
+      cancel: 'Abbrechen',
+      delete: 'Löschen',
+      otpTitle: 'Verifizierung erforderlich',
+      otpBody: 'Gib den 6-stelligen Code aus deiner Authenticator-App ein, um diese Aktion zu autorisieren.',
+      verify: 'Verifizieren',
+      facts: [
+        {
+          lead: 'Kein Faktor, keine Ausführung.',
+          body: 'Ohne enrolled Factor antwortet die Challenge 400 MFA_NO_FACTORS — das Step-up kann nicht einmal starten. Das Enrollment kann nach dem Login verschoben werden, die erste destruktive Aktion nicht.',
+        },
+        {
+          lead: 'TTL 300 Sekunden, eine Verwendung.',
+          body: 'Der Token läuft nach 5 Minuten ab und wird beim ersten Gebrauch konsumiert. Replay, Ablauf oder Fehlen — die Antwort ist immer dieselbe: 403.',
+        },
+        {
+          lead: 'Eine Aktion, eine Ressource.',
+          body: 'Scoped auf (action, resource_kind): der Delete-Org-Token kann keine Role-Mappings purgen und nichts anderes anfassen.',
+        },
+        {
+          lead: 'Standard-TOTP.',
+          body: 'Jede Authenticator-App — Recovery-Codes beim Enrollment ausgestellt.',
+        },
+      ],
+    },
+  es: {
+      titlePre: '',
+      titlePost: ' step-up incluido. Seguridad de alto nivel, nativa.',
+      paraA: 'Las rutas destructivas pasan por',
+      paraB: ' — sin un action token válido la respuesta es',
+      paraC: ', siempre. El token es',
+      mono: 'de un solo uso',
+      paraD: ', scoped en una sola (acción, recurso), TTL',
+      paraE:
+        ', emitido solo tras un OTP fresco. El frontend intercepta el 403, levanta la challenge y reemite el request idéntico — cero estado perdido.',
+      comeTitle: 'De esto …',
+      effettoTitle: '… a esto',
+      comeCaption:
+        'Wiring real: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — mismo gate en config_entries y role-mappings. El middleware valida y consume un token de un solo uso: ausente, expirado o regenerado → 403.',
+      deleteTitle: '¿Eliminar la organización?',
+      deleteBody: 'Esta acción no se puede deshacer. La organización y sus datos serán eliminados.',
+      cancel: 'Cancelar',
+      delete: 'Eliminar',
+      otpTitle: 'Verificación requerida',
+      otpBody: 'Ingresa el código de 6 dígitos de tu app authenticator para autorizar esta acción.',
+      verify: 'Verificar',
+      facts: [
+        {
+          lead: 'Sin factor, no hay ejecución.',
+          body: 'Sin un factor enrolled la challenge responde 400 MFA_NO_FACTORS — el step-up ni siquiera arranca. El enrollment se puede posponer tras el login, la primera acción destructiva no.',
+        },
+        {
+          lead: 'TTL 300 segundos, un solo uso.',
+          body: 'El token expira tras 5 minutos y se consume en el primer uso. Replay, expiración o ausencia — la respuesta es siempre la misma: 403.',
+        },
+        {
+          lead: 'Una acción, un recurso.',
+          body: 'Scoped en (action, resource_kind): el token de delete-org no puede purgar los role mappings, ni tocar nada más.',
+        },
+        {
+          lead: 'TOTP estándar.',
+          body: 'Cualquier app authenticator — recovery codes emitidos en el enrollment.',
+        },
+      ],
+    },
+  pt: {
+      titlePre: '',
+      titlePost: ' step-up incluído. Segurança de alto nível, nativa.',
+      paraA: 'As rotas destrutivas passam por',
+      paraB: ' — sem um action token válido a resposta é',
+      paraC: ', sempre. O token é',
+      mono: 'de uso único',
+      paraD: ', scoped numa só (ação, recurso), TTL',
+      paraE:
+        ', emitido apenas após um OTP fresco. O frontend intercepta o 403, levanta a challenge e reemite o request idêntico — zero estado perdido.',
+      comeTitle: 'Disto …',
+      effettoTitle: '… para isto',
+      comeCaption:
+        'Wiring real: <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — mesmo gate em config_entries e role-mappings. O middleware valida e consome um token de uso único: ausente, expirado ou regenerado → 403.',
+      deleteTitle: 'Eliminar a organização?',
+      deleteBody: 'Esta ação não pode ser anulada. A organização e os seus dados serão removidos.',
+      cancel: 'Cancelar',
+      delete: 'Eliminar',
+      otpTitle: 'Verificação necessária',
+      otpBody: 'Insere o código de 6 dígitos da tua app authenticator para autorizar esta ação.',
+      verify: 'Verificar',
+      facts: [
+        {
+          lead: 'Sem fator, não há execução.',
+          body: 'Sem um fator enrolled a challenge responde 400 MFA_NO_FACTORS — o step-up nem sequer arranca. O enrollment pode ser adiado após o login, a primeira ação destrutiva não.',
+        },
+        {
+          lead: 'TTL 300 segundos, uma só utilização.',
+          body: 'O token expira após 5 minutos e é consumido na primeira utilização. Replay, expiração ou ausência — a resposta é sempre a mesma: 403.',
+        },
+        {
+          lead: 'Uma ação, um recurso.',
+          body: 'Scoped em (action, resource_kind): o token de delete-org não pode purgar os role mappings, nem tocar em mais nada.',
+        },
+        {
+          lead: 'TOTP standard.',
+          body: 'Qualquer app authenticator — recovery codes emitidos no enrollment.',
+        },
+      ],
+    },
+  fr: {
+      titlePre: 'Step-up ',
+      titlePost: ' inclus. Sécurité de haut niveau, native.',
+      paraA: 'Les routes destructives passent par',
+      paraB: ' — sans action token valide la réponse est',
+      paraC: ', toujours. Le token est',
+      mono: 'à usage unique',
+      paraD: ', scopé sur une seule (action, ressource), TTL',
+      paraE:
+        ', émis seulement après un OTP frais. Le frontend intercepte le 403, lève la challenge et réémet la requête identique — zéro état perdu.',
+      comeTitle: 'De ceci …',
+      effettoTitle: '… à cela',
+      comeCaption:
+        'Wiring réel : <code class="rounded bg-slate-800 px-1">primebrick-be-v3/src/controllers/http/auth/organizations.router.ts:99</code> — même gate sur config_entries et role-mappings. Le middleware valide et consomme un token à usage unique : absent, expiré ou rejoué → 403.',
+      deleteTitle: 'Supprimer l’organisation ?',
+      deleteBody: 'Cette action ne peut pas être annulée. L’organisation et ses données seront supprimées.',
+      cancel: 'Annuler',
+      delete: 'Supprimer',
+      otpTitle: 'Vérification requise',
+      otpBody: 'Entre le code à 6 chiffres de ton app authenticator pour autoriser cette action.',
+      verify: 'Vérifier',
+      facts: [
+        {
+          lead: 'Pas de facteur, pas d’exécution.',
+          body: 'Sans facteur enrolled la challenge répond 400 MFA_NO_FACTORS — le step-up ne peut même pas démarrer. L’enrollment peut être reporté après le login, pas la première action destructive.',
+        },
+        {
+          lead: 'TTL 300 secondes, un seul usage.',
+          body: 'Le token expire après 5 minutes et est consommé à la première utilisation. Replay, expiration ou absence — la réponse est toujours la même : 403.',
+        },
+        {
+          lead: 'Une action, une ressource.',
+          body: 'Scopé sur (action, resource_kind) : le token de delete-org ne peut pas purger les role mappings, ni toucher quoi que ce soit d’autre.',
+        },
+        {
+          lead: 'TOTP standard.',
+          body: 'N’importe quelle app authenticator — recovery codes émis à l’enrollment.',
+        },
+      ],
+    },
+};
+
+const copy = COPY[lang] ?? COPY.en;
 ---
 
 <section class="px-6 py-24">
