@@ -11,9 +11,9 @@
 import { describe, test, expect } from 'vitest';
 import { translations, LANGUAGES } from '../src/i18n/translations';
 import { extractVisibleText } from './support/html-text.mjs';
+import { resolveBase } from './support/base-url.mjs';
 
-const envBase = process.env.BASE_URL;
-const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+const BASE = resolveBase();
 const LANGS = LANGUAGES.map((l) => l.code);
 
 type Copy = Record<string, any>;

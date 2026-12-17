@@ -4,9 +4,9 @@
 // zone is exactly docs + GitHub + language (3 items).
 
 import { describe, it, expect } from 'vitest';
+import { resolveBase } from './support/base-url.mjs';
 
-const envBase = process.env.BASE_URL;
-const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+const BASE = resolveBase();
 
 async function navHtml(lang = 'en'): Promise<string> {
   const res = await fetch(`${BASE}/${lang}/`);

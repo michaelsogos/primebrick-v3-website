@@ -3,9 +3,9 @@
 // revealed on hover, zero layout shift by construction).
 import { describe, it, expect } from 'vitest';
 import { buildLangPath } from '../src/i18n/lang-path';
+import { resolveBase } from './support/base-url.mjs';
 
-const envBase = process.env.BASE_URL;
-const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+const BASE = resolveBase();
 
 describe('buildLangPath — switching language keeps the user on the same page', () => {
   it('deep persona page swaps only the language prefix', () => {

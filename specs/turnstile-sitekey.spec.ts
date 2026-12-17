@@ -9,11 +9,11 @@
 // public-by-design, visible in page source anyway, correct in every build.
 
 import { describe, it, expect } from 'vitest';
+import { resolveBase } from './support/base-url.mjs';
 
 // hardened guard — same pattern as the sibling specs: shells exporting
 // BASE_URL="" (or otherwise malformed) must fall back to the dev default.
-const envBase = process.env.BASE_URL;
-const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+const BASE = resolveBase();
 
 const SITEKEY_SHAPE = /0x4[0-9a-zA-Z_-]{10,}/;
 

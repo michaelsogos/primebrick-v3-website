@@ -12,9 +12,9 @@
  */
 import { describe, test, expect } from 'vitest';
 import { signAccessToken } from '../src/lib/investors/token';
+import { resolveBase } from './support/base-url.mjs';
 
-const envBase = process.env.BASE_URL;
-const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+const BASE = resolveBase();
 const SECRET = process.env.INVESTORS_HMAC_SECRET || 'local-dev-only-hmac-secret-not-for-production-use-32bytes';
 const NOW = Math.floor(Date.now() / 1000);
 

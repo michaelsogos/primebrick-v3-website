@@ -17,9 +17,9 @@
  */
 import { describe, test, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { resolveBase } from './support/base-url.mjs';
 
-const envBase = process.env.BASE_URL;
-const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+const BASE = resolveBase();
 
 describe('server harness — hermetic base resolution', () => {
   test('the base URL the suite resolved actually serves the site', async () => {
@@ -59,13 +59,57 @@ describe('server harness — hermetic base resolution', () => {
   });
 });
 
+describe('server harness — endpoint handoff reaches every worker (Part I-bis)', () => {
+  // The 3.16.2 CI log verdict: env injection never materialized inside workers
+  // (205 tests hit the 4321 fallback on a booted, prewarmed ephemeral server).
+  // The handoff is a FILE — deterministic under every pool/isolate/worker
+  // semantic — never a process.env mutation whose propagation is pool-dependent.
+  test('resolution is centralized in exactly one helper', () => {
+    expect(existsSync('specs/support/base-url.mjs'), 'specs/support/base-url.mjs missing — resolution must exist exactly once').toBe(true);
+    const src = readFileSync('specs/support/base-url.mjs', 'utf8');
+    expect(src, 'helper must read the harness endpoint file — the mechanism-independent handoff').toMatch(/endpoint|tmpdir/);
+    expect(src, 'helper must honor the explicit env override first').toMatch(/process\.env\.BASE_URL/);
+    expect(src, 'helper must fall back to the dev default last').toMatch(/4321/);
+  });
+
+  test('zero spec files outside the helper carry their own env resolution', () => {
+    const offenders: string[] = [];
+    for (const f of readdirSync('specs').filter((x) => x.endsWith('.spec.ts'))) {
+      const src = readFileSync(`specs/${f}`, 'utf8');
+      if (/process\.env\.BASE_URL/.test(src)) offenders.push(f);
+    }
+    expect(offenders, `specs resolving BASE_URL privately instead of importing the helper: ${offenders.join(', ')}`).toEqual([]);
+  });
+
+  test('the harness writes the endpoint file on ephemeral boot and cleans it up', () => {
+    const src = readFileSync('specs/support/server-setup.mjs', 'utf8');
+    expect(src, 'harness must write the endpoint file — the handoff the workers actually read').toMatch(/writeFileSync|writeFile/);
+    expect(src, 'reuse mode must suppress any stale endpoint file — never shadow a healthy dev server').toMatch(/unlink|rm/);
+  });
+
+  test('when the endpoint file exists, resolution yields exactly its base — never the dev default', async () => {
+    // the behavioral end-user contract: in ephemeral mode the bytes every spec
+    // fetches come from the ephemeral server. Vacuous only in reuse mode (no
+    // file exists there BY DESIGN) — the structural pins above carry the
+    // anti-vacuity weight; this carries the runtime truth in the CI shape.
+    const { endpointFilePath } = await import('./support/base-url.mjs');
+    if (existsSync(endpointFilePath)) {
+      const endpoint = JSON.parse(readFileSync(endpointFilePath, 'utf8'));
+      const { resolveBase } = await import('./support/base-url.mjs');
+      const resolved = resolveBase();
+      expect(resolved, 'resolution must yield the harness endpoint when the file exists — the fallback is inadmissible in ephemeral mode').toBe(endpoint.base.replace(/\/$/, ''));
+      expect(resolved, 'the resolved base must never be the dev default in ephemeral mode').not.toBe('http://localhost:4321');
+    }
+  });
+});
+
 describe('server harness — no spec bypasses base resolution', () => {
   test('zero inline hardcoded dev-default fetches across all specs', () => {
     const offenders: string[] = [];
     for (const f of readdirSync('specs').filter((x) => x.endsWith('.spec.ts'))) {
       const src = readFileSync(`specs/${f}`, 'utf8');
       // inline literal bypass: a fetch whose URL is the dev-default literal — the
-      // canonical resolution reads process.env.BASE_URL first, so a literal default
+      // canonical resolution reads the env override first, so a literal default
       // can never receive the harness injection
       // escape-exact construction: the probe pattern never exists contiguously
       // in this file — a spec scanning for a literal must not match its own probe

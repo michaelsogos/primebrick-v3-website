@@ -14,9 +14,9 @@
 import { describe, test, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { extractVisibleText } from './support/html-text.mjs';
+import { resolveBase } from './support/base-url.mjs';
 
-const envBase = process.env.BASE_URL;
-const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+const BASE = resolveBase();
 const INVENTORY_PATH = 'specs/content-inventory/en.json';
 
 export const INVENTORY_ROUTES: string[] = [

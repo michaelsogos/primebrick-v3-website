@@ -12,9 +12,9 @@
  */
 import { describe, test, expect } from 'vitest';
 import { extractVisibleText } from './support/html-text.mjs';
+import { resolveBase } from './support/base-url.mjs';
 
-const envBase = process.env.BASE_URL;
-const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+const BASE = resolveBase();
 
 async function fragmentsOf(path: string): Promise<{ status: number; html: string; fragments: string[] }> {
   const res = await fetch(`${BASE}${path}`);
