@@ -76,7 +76,7 @@ const PERSONA_CLAIMS: Array<[route: string, claim: string]> = [
   ['/en/use-cases/cto/', 'Ready to de-risk your roadmap?'],
   ['/en/use-cases/solution-architect/', 'Ready to design architecture that survives?'],
   ['/en/use-cases/tech-leader/', 'Ready to enforce standards without meetings?'],
-  ['/en/use-cases/developer/', 'Ready to ship code, not ceremony?'],
+  ['/en/use-cases/developer/', 'Ready to create your first 3 pages in a few hours?'],
   ['/en/use-cases/soc-team/', 'Want the evidence package?'],
 ];
 
@@ -150,13 +150,13 @@ test('developer-only ceremony claim never leaks into generic pages', async ({ pa
   await expect(home).not.toContainText('Pronto a rilasciare codice, non cerimonie?');
 
   const developer = await expectGlobalShell(page, '/it/use-cases/developer/', 'it');
-  await expect(developer).toContainText('Pronto a rilasciare codice, non cerimonie?');
+  await expect(developer).toContainText('Pronto a creare le prime 3 pagine in poche ore?');
 });
 
-test('developer preview variants do not drift or duplicate the final CTA', async ({ page }) => {
-  const devPreview = await expectGlobalShell(page, '/en/preview/dev-a/');
-  await expect(devPreview).toContainText('Ready to write the class?');
-  await expect(devPreview).not.toContainText('Ready to ship code, not ceremony?');
+test('developer canonical page does not drift or duplicate the final CTA', async ({ page }) => {
+  const devPage = await expectGlobalShell(page, '/en/use-cases/developer/');
+  await expect(devPage).toContainText('Ready to create your first 3 pages in a few hours?');
+  await expect(devPage).not.toContainText('Ready to ship code, not ceremony?');
 });
 
 test('investors library is the single intentional exclusion while keeping the footer', async ({ page }) => {

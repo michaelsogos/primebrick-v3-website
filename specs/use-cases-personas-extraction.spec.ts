@@ -25,7 +25,7 @@ const personas: Array<{ key: string; quoteProbe: string }> = [
   { key: 'cto', quoteProbe: 'We stopped budgeting for a platform team' },
   { key: 'solution-architect', quoteProbe: 'We moved from a single VPS to multi-region' },
   { key: 'tech-leader', quoteProbe: 'Code reviews got shorter.' },
-  { key: 'developer', quoteProbe: 'I stopped writing boilerplate' },
+  { key: 'developer', quoteProbe: 'Write one class. Everything else derives.' },
   { key: 'soc-team', quoteProbe: 'We used to spend two weeks before every audit' },
 ];
 
@@ -39,7 +39,11 @@ const sharedTaglines = [
 ];
 
 describe('EN invariance — extraction must not change what English visitors read', () => {
-  for (const { key } of personas) {
+  // developer is deliberately absent: the dev-c canonization (2026-12-17) rewrote
+  // its content by ratified copy mandate — invariance against the pre-canonization
+  // rendering is meaningless by design. Byte-exactness of the canonized page is
+  // owned by use-cases-developer-canonization.spec.ts (approved-baseline fixtures).
+  for (const { key } of personas.filter((p) => p.key !== 'developer')) {
     test(`/en/use-cases/${key}/ visible text identical to pre-extraction baseline`, async () => {
       const baseline = JSON.parse(readFileSync(`specs/fixtures/persona-${key}-en-baseline.json`, 'utf8')) as {
         fragments: string[];
