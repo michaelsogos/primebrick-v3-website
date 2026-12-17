@@ -3674,7 +3674,7 @@
         "10 May 2024",
         "Primebrick",
         "Customer Export — 3 records",
-        "Generated 2026-12-15",
+        "Generated {date}",
         "Name",
         "Email",
         "Status",
