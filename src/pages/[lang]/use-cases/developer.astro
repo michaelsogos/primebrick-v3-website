@@ -1,13 +1,31 @@
 ---
-import { translations, LANGUAGES, type LangCode } from '../../../i18n/translations';
-import { getPersonasCopy, pickLang } from '../../../i18n/use-cases';
+/**
+ * Developer persona page — the canonized dev-c anatomy (copy mandate ratified
+ * in feature-website-content-review.md: the preview pipeline ended with dev-c
+ * the winner; this page IS the canonical rewrite the pipeline always required).
+ * Copy lives in the per-page module (extraction doctrine); the proof sections
+ * carry their own copy co-located per component — one file per proof, all
+ * languages together.
+ */
+import { LANGUAGES, type LangCode } from '../../../i18n/translations';
+import { pickLang } from '../../../i18n/use-cases';
 import { developerCopy } from '../../../i18n/use-cases/pages/developer';
-import { personaPageCommonCopy } from '../../../i18n/use-cases/pages/common';
-import Head from '../../../components/astro/Head.astro';
-import TopBanner from '../../../components/astro/TopBanner.astro';
-import Nav from '../../../components/astro/Nav.astro';
-import Footer from '../../../components/astro/Footer.astro';
-import '../../../styles/global.css';
+import DevVariantShell from '../../../components/use-cases/dev/dev-variant-shell.astro';
+import MfaStepupProof from '../../../components/use-cases/dev/mfa-stepup-proof.astro';
+import EventsProof from '../../../components/use-cases/dev/events-proof.astro';
+import ZeroGenProof from '../../../components/use-cases/dev/zero-gen-proof.astro';
+import EntityFeProof from '../../../components/use-cases/dev/entity-fe-proof.astro';
+import RelatabilityProof from '../../../components/use-cases/dev/relatability-proof.astro';
+import RefProof from '../../../components/use-cases/dev/ref-proof.astro';
+import CascadeProof from '../../../components/use-cases/dev/cascade-proof.astro';
+import DataProtectionProof from '../../../components/use-cases/dev/data-protection-proof.astro';
+import IanaProof from '../../../components/use-cases/dev/iana-proof.astro';
+import BehaviorsProof from '../../../components/use-cases/dev/behaviors-proof.astro';
+import CachingProof from '../../../components/use-cases/dev/caching-proof.astro';
+import OpenapiProof from '../../../components/use-cases/dev/openapi-proof.astro';
+import ErrorsProof from '../../../components/use-cases/dev/errors-proof.astro';
+import WritemodeProof from '../../../components/use-cases/dev/writemode-proof.astro';
+import S3Proof from '../../../components/use-cases/dev/s3-proof.astro';
 
 export const prerender = true;
 
@@ -19,177 +37,38 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params;
 const langCode = (lang ?? 'en') as LangCode;
-const t = translations[langCode] ?? translations.en;
-const pc = getPersonasCopy(langCode);
-const common = pickLang(personaPageCommonCopy, langCode);
-const page = pickLang(developerCopy, langCode);
-const isEn = langCode === 'en';
-const docsPath = 'https://docs.primebrick.dev';
-const contactHref = isEn ? '/en/contact/' : `/${langCode}/contact/`;
-const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
-const useCasesHref = isEn ? '/en/use-cases/' : `/${langCode}/use-cases/`;
-const nextPersonaHref = `${useCasesHref}soc-team/`;
-const prevPersonaHref = `${useCasesHref}tech-leader/`;
+
+// Gradient bot icon after every "AI" (artificial intelligence) occurrence — user 2026-12-15.
+// Lucide bot paths verbatim from fe-v3 bot-icon.svelte; stroke = primary gradient sky-400 -> indigo-400.
+const AI_BOT_SVG = '<svg data-ai-bot style="display:inline-block;vertical-align:-0.15em;height:1.05em;width:1.05em;margin-left:0.18em" viewBox="0 0 24 24" fill="none" stroke="url(#aibotg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="aibotg" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>';
+function iconifyAI<T>(value: T): T {
+  if (typeof value === 'string') return value.replace(/\bAI\b/g, 'AI' + AI_BOT_SVG) as T;
+  if (Array.isArray(value)) return value.map(iconifyAI) as T;
+  if (value && typeof value === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const k of Object.keys(value)) out[k] = iconifyAI((value as Record<string, unknown>)[k]);
+    return out as T;
+  }
+  return value;
+}
+
+const copy = iconifyAI(pickLang(developerCopy, langCode));
 ---
 
-<!doctype html>
-<html lang={langCode}>
-  <head>
-    <Head
-      lang={langCode}
-      title={page.metaTitle}
-      description={page.metaDescription}
-      pagePath="use-cases/developer"
-    />
-  </head>
-  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
-    <div class="pointer-events-none fixed inset-0 overflow-hidden">
-      <div class="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-sky-500/10 blur-[120px]"></div>
-      <div class="absolute top-1/3 -right-40 h-[400px] w-[400px] rounded-full bg-sky-500/10 blur-[100px]"></div>
-      <div class="absolute bottom-0 -left-40 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[100px]"></div>
-    </div>
-
-    <TopBanner text={t.banner.text} href={investorsHref} />
-
-    <Nav currentLang={langCode} activePersona="developer" />
-
-    <main class="relative z-10">
-      <section class="px-6 pt-20 pb-12">
-        <div class="mx-auto max-w-5xl">
-          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1.5 text-xs font-medium text-sky-300">
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
-            {page.personaBadge}
-          </div>
-          <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{pc.developer.name}</h1>
-          <p class="mt-3 text-xl font-medium text-sky-400">{page.heroTagline}</p>
-          <p class="mt-4 max-w-2xl text-lg text-slate-400">{page.heroIntro}</p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <a href={docsPath} class="rounded-xl bg-gradient-to-r from-sky-500 to-cyan-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition-all hover:scale-105" target="_blank" rel="noopener">{common.readDocs}</a>
-            <a href={contactHref} class="rounded-xl border border-slate-700 bg-slate-900/50 px-5 py-2.5 text-sm font-semibold text-slate-200 transition-all hover:border-sky-500 hover:text-sky-400">{common.getInTouch}</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="px-6 pb-16">
-        <div class="mx-auto max-w-5xl">
-          <div class="overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl backdrop-blur-sm">
-            <div class="flex items-center gap-2 border-b border-slate-800/50 px-4 py-2">
-              <div class="flex gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-red-500/70"></span><span class="h-2.5 w-2.5 rounded-full bg-yellow-500/70"></span><span class="h-2.5 w-2.5 rounded-full bg-green-500/70"></span></div>
-              <span class="ml-2 text-xs text-slate-500 font-mono">{page.codeSample.windowTitle}</span>
-            </div>
-            <pre class="p-4 text-xs font-mono leading-relaxed text-slate-300 overflow-x-auto"><span class="text-violet-400">import</span> &lbrace; Entity, Field, Auditable, Cached, RBAC &rbrace; <span class="text-violet-400">from</span> <span class="text-emerald-400">'@primebrick/sdk'</span>;
-
-<span class="text-violet-400">@Entity</span>(&lbrace; name: <span class="text-emerald-400">'customers'</span> &rbrace;)
-<span class="text-violet-400">@Auditable</span>()
-<span class="text-violet-400">@Cached</span>(&lbrace; ttl: <span class="text-amber-400">300</span> &rbrace;)
-<span class="text-violet-400">export class</span> <span class="text-sky-400">Customer</span> &lbrace;
-  <span class="text-violet-400">@Field</span>(&lbrace; type: <span class="text-emerald-400">'uuid'</span>, primary: <span class="text-amber-400">true</span> &rbrace;)
-  id<span class="text-slate-500">:</span> <span class="text-sky-400">string</span>;
-
-  <span class="text-violet-400">@Field</span>(&lbrace; type: <span class="text-emerald-400">'string'</span> &rbrace;)
-  <span class="text-violet-400">@RBAC</span>(&lbrace; read: [<span class="text-emerald-400">'admin'</span>, <span class="text-emerald-400">'sales'</span>], write: [<span class="text-emerald-400">'admin'</span>] &rbrace;)
-  name<span class="text-slate-500">:</span> <span class="text-sky-400">string</span>;
-
-  <span class="text-violet-400">@Field</span>(&lbrace; type: <span class="text-emerald-400">'email'</span>, unique: <span class="text-amber-400">true</span> &rbrace;)
-  email<span class="text-slate-500">:</span> <span class="text-sky-400">string</span>;
-&rbrace;
-
-<span class="text-slate-500">{page.codeSample.generateComment}</span>
-<span class="text-slate-500">{page.codeSample.commandComment}</span></pre>
-          </div>
-        </div>
-      </section>
-
-      <section class="px-6 py-16 border-t border-slate-800/30">
-        <div class="mx-auto max-w-5xl">
-          <h2 class="text-2xl font-bold text-white sm:text-3xl">{common.whatChangesTitle}</h2>
-          <div class="mt-10 grid gap-6 sm:grid-cols-2">
-            {page.changes.map((change) => (
-              <div class="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm">
-                <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/20 text-sky-400"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" set:html={change.icon} /></div>
-                <h3 class="text-lg font-semibold text-white">{change.title}</h3>
-                <p class="mt-2 text-sm text-slate-400" set:html={change.body} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section class="px-6 py-16 border-t border-slate-800/30">
-        <div class="mx-auto max-w-5xl">
-          <h2 class="text-2xl font-bold text-white sm:text-3xl">{page.dayInLife.title}</h2>
-          <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {page.dayInLife.steps.map((step) => (
-              <div class="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-5 backdrop-blur-sm"><div class="text-xs font-mono text-sky-400">{step.time}</div><h3 class="mt-1 text-sm font-semibold text-white">{step.title}</h3><p class="mt-1 text-xs text-slate-400">{step.body}</p></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section class="px-6 py-16 border-t border-slate-800/30">
-        <div class="mx-auto max-w-5xl">
-          <h2 class="text-2xl font-bold text-white sm:text-3xl">{page.comparison.title}</h2>
-          <div class="mt-8 overflow-hidden rounded-2xl border border-slate-800/50">
-            <div class="grid grid-cols-2 bg-slate-900/50 text-xs font-semibold text-slate-400"><div class="p-4 text-rose-400">{page.comparison.beforeLabel}</div><div class="border-l border-slate-800/50 p-4 text-sky-400">{page.comparison.withPrimebrickLabel}</div></div>
-            {page.comparison.rows.map((row, i) => (
-              <div class={i % 2 === 1 ? 'grid grid-cols-2 border-t border-slate-800/50 text-sm bg-slate-900/20' : 'grid grid-cols-2 border-t border-slate-800/50 text-sm'}><div class="p-4 text-slate-400">{row.before}</div><div class="border-l border-slate-800/50 p-4 text-slate-300">{row.withPrimebrick}</div></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section class="px-6 py-16 border-t border-slate-800/30">
-        <div class="mx-auto max-w-5xl">
-          <h2 class="text-2xl font-bold text-white sm:text-3xl">{common.capabilitiesTitle}</h2>
-          <div class="mt-6 flex flex-wrap gap-3">
-            {page.capabilities.map((capability) => (
-              <span class="rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-2 text-sm text-sky-300">{capability}</span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section class="px-6 py-16 border-t border-slate-800/30">
-        <div class="mx-auto max-w-3xl text-center">
-          <svg class="mx-auto h-10 w-10 text-sky-500/40" viewBox="0 0 24 24" fill="currentColor"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/></svg>
-          <blockquote class="mt-4 text-xl font-medium text-slate-200">{page.quote.text}</blockquote>
-          <div class="mt-4 text-sm text-slate-500">{page.quote.attribution}</div>
-        </div>
-      </section>
-
-      <section class="px-6 py-16 border-t border-slate-800/30">
-        <div class="mx-auto max-w-3xl">
-          <h2 class="text-2xl font-bold text-white sm:text-3xl">{page.faqTitle}</h2>
-          <div class="mt-8 space-y-4">
-            {page.faq.map((item) => (
-              <details class="group rounded-xl border border-slate-800/50 bg-slate-900/30 p-5 backdrop-blur-sm">
-                <summary class="cursor-pointer list-none text-sm font-semibold text-white">
-                  {item.q}
-                  <span class="float-right text-slate-500 group-open:rotate-180 transition-transform"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
-                </summary>
-                <p class="mt-3 text-sm text-slate-400">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section class="px-6 py-20 border-t border-slate-800/30">
-        <div class="mx-auto max-w-5xl">
-          <div class="grid gap-6 lg:grid-cols-2">
-            <a href={prevPersonaHref} class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-indigo-500/40 hover:bg-slate-900/50">
-              <div class="flex items-center gap-1.5 text-xs text-slate-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>{common.previousPersona}</div>
-              <div class="mt-2 flex items-center gap-3"><div class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-400"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><h3 class="text-lg font-semibold text-white">{pc['tech-leader'].name}</h3><p class="text-sm text-indigo-400">{pc['tech-leader'].tagline}</p></div></div>
-            </a>
-            <a href={nextPersonaHref} class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-rose-500/40 hover:bg-slate-900/50">
-              <div class="flex items-center gap-1.5 text-xs text-slate-500">{common.nextPersona}<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
-              <div class="mt-2 flex items-center gap-3"><div class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/20 text-rose-400"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/></svg></div><div><h3 class="text-lg font-semibold text-white">{pc['soc-team'].name}</h3><p class="text-sm text-rose-400">{pc['soc-team'].tagline}</p></div></div>
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <Footer currentLang={langCode} finalCtaTitle={page.bottomCta.title} finalCtaText={page.bottomCta.body} />
-  </body>
-</html>
+<DevVariantShell lang={langCode} copy={copy}>
+  <ZeroGenProof lang={langCode} />
+  <EntityFeProof lang={langCode} />
+  <RelatabilityProof lang={langCode} />
+  <RefProof lang={langCode} />
+  <CascadeProof lang={langCode} />
+  <DataProtectionProof lang={langCode} />
+  <IanaProof lang={langCode} />
+  <BehaviorsProof lang={langCode} />
+  <CachingProof lang={langCode} />
+  <OpenapiProof lang={langCode} />
+  <EventsProof lang={langCode} />
+  <ErrorsProof lang={langCode} />
+  <MfaStepupProof lang={langCode} />
+  <WritemodeProof lang={langCode} />
+  <S3Proof lang={langCode} />
+</DevVariantShell>

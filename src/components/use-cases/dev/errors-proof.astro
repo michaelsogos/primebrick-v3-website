@@ -15,10 +15,8 @@ import DocChrome from './doc-chrome.astro';
 
 interface Props { lang: string }
 const { lang } = Astro.props;
-const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titlePre: 'Gli ',
       titleAccent: 'errori',
       titlePost: ' sono un contratto. Anche il 401.',
@@ -35,8 +33,9 @@ const copy = it
       noteEmit: '// l’unico gesto che resta: emettere l’errore completo',
       noteCode: '// ← internal_code: machine key',
       noteRest: '// handling, trasporto e dialogo: tutto della piattaforma',
-    }
-  : {
+    };
+
+const enCopy = {
       titlePre: '',
       titleAccent: 'Errors',
       titlePost: ' are a contract. Even the 401.',
@@ -54,6 +53,87 @@ const copy = it
       noteCode: '// ← internal_code: machine key',
       noteRest: '// handling, transport and dialog: all platform-owned',
     };
+
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titlePre: '',
+      titleAccent: 'Errors',
+      titlePost: ' sind ein Contract. Sogar der 401.',
+      paraA: 'Jeder Plattform-Error ist ein RFC-7807-problem+json-Dokument: machine-readable type, title, status, detail. Der Client schaltet auf den type — nie Regex auf Freitext-Strings.',
+      facts: [
+        { lead: 'machine-readable type', rest: ' — der Client schaltet auf den type: AUTH_SIGNATURE_MISSING ist ein Vokabular-Wert, keine Nachricht zum Erraten.' },
+        { lead: 'problem+json', rest: ' — der Content-Type ist der RFC-7807-Standard: Errors stecken in jeder HTTP-Toolchain ohne Adapter.' },
+        { lead: 'detail für Menschen, type für Maschinen', rest: ' — jeder Error trägt beides: lesbar in einer Konsole, handhabbar in Code.' },
+        { lead: 'sogar der 401 ist typisiert', rest: ' — selbst Unauthentifizierte bekommen einen Contract, keinen Höflichkeits-String.' },
+        { lead: 'dieselbe Quelle wie die Routen', rest: ' — Errors entstehen aus demselben Contract, der die Requests routet: Erfolg und Misserfolg sind eine einzige Oberfläche.' },
+      ],
+      comeTitle: 'Von hier …',
+      effettoTitle: '… bis hier',
+      noteEmit: '// die einzige verbleibende Geste: den kompletten Error emittieren',
+      noteCode: '// ← internal_code: machine key',
+      noteRest: '// handling, transport und dialog: alles plattformseitig',
+    },
+  es: {
+      titlePre: 'Los ',
+      titleAccent: 'errores',
+      titlePost: ' son un contrato. Incluso el 401.',
+      paraA: 'Cada error de la plataforma es un documento RFC 7807 problem+json: type machine-readable, title, status, detail. El cliente decide sobre el type — nunca regex sobre strings libres.',
+      facts: [
+        { lead: 'type machine-readable', rest: ' — el cliente hace switch sobre el tipo: AUTH_SIGNATURE_MISSING es un valor de un vocabulario, no un mensaje que adivinar.' },
+        { lead: 'problem+json', rest: ' — el content-type es el estándar RFC 7807: los errores entran en cualquier toolchain HTTP sin adaptadores.' },
+        { lead: 'detail para el humano, type para la máquina', rest: ' — cada error lleva ambos: legible en consola, gestionable en código.' },
+        { lead: 'incluso el 401 está tipado', rest: ' — incluso quien no está autenticado recibe un contrato, no una string de cortesía.' },
+        { lead: 'misma fuente que las rutas', rest: ' — los errores nacen del mismo contrato que enruta los requests: éxito y fallo son una sola superficie.' },
+      ],
+      comeTitle: 'De esto …',
+      effettoTitle: '… a esto',
+      noteEmit: '// el único gesto que queda: emitir el error completo',
+      noteCode: '// ← internal_code: machine key',
+      noteRest: '// handling, transporte y diálogo: todo de la plataforma',
+    },
+  pt: {
+      titlePre: 'Os ',
+      titleAccent: 'erros',
+      titlePost: ' são um contrato. Até o 401.',
+      paraA: 'Cada erro da plataforma é um documento RFC 7807 problem+json: type machine-readable, title, status, detail. O cliente decide sobre o type — nunca regex sobre strings livres.',
+      facts: [
+        { lead: 'type machine-readable', rest: ' — o cliente faz switch sobre o tipo: AUTH_SIGNATURE_MISSING é um valor de um vocabulário, não uma mensagem para adivinhar.' },
+        { lead: 'problem+json', rest: ' — o content-type é o standard RFC 7807: os erros entram em qualquer toolchain HTTP sem adaptadores.' },
+        { lead: 'detail para o humano, type para a máquina', rest: ' — cada erro leva ambos: legível na consola, gerível em código.' },
+        { lead: 'até o 401 é tipado', rest: ' — até quem não está autenticado recebe um contrato, não uma string de cortesia.' },
+        { lead: 'mesma fonte das rotas', rest: ' — os erros nascem do mesmo contrato que encaminha os requests: sucesso e falha são uma só superfície.' },
+      ],
+      comeTitle: 'Disto …',
+      effettoTitle: '… para isto',
+      noteEmit: '// o único gesto que resta: emitir o erro completo',
+      noteCode: '// ← internal_code: machine key',
+      noteRest: '// handling, transporte e diálogo: tudo da plataforma',
+    },
+  fr: {
+      titlePre: 'Les ',
+      titleAccent: 'erreurs',
+      titlePost: ' sont un contrat. Même le 401.',
+      paraA: 'Chaque erreur de la plateforme est un document RFC 7807 problem+json : type machine-readable, title, status, detail. Le client décide sur le type — jamais de regex sur des strings libres.',
+      facts: [
+        { lead: 'type machine-readable', rest: ' — le client fait switch sur le type : AUTH_SIGNATURE_MISSING est une valeur d’un vocabulaire, pas un message à deviner.' },
+        { lead: 'problem+json', rest: ' — le content-type est le standard RFC 7807 : les erreurs entrent dans n’importe quelle toolchain HTTP sans adaptateurs.' },
+        { lead: 'detail pour l’humain, type pour la machine', rest: ' — chaque erreur porte les deux : lisible en console, gérable en code.' },
+        { lead: 'même le 401 est typé', rest: ' — même qui n’est pas authentifié reçoit un contrat, pas une string de courtoisie.' },
+        { lead: 'même source que les routes', rest: ' — les erreurs naissent du même contrat qui route les requêtes : succès et échec sont une seule surface.' },
+      ],
+      comeTitle: 'De ceci …',
+      effettoTitle: '… à cela',
+      noteEmit: '// le seul geste qui reste : émettre l’erreur complète',
+      noteCode: '// ← internal_code : machine key',
+      noteRest: '// handling, transport et dialogue : tout à la plateforme',
+    },
+};
+
+const copy = COPY[lang] ?? COPY.en;
 ---
 
 <section data-errors-proof class="px-6 py-24">

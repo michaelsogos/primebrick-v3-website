@@ -4,7 +4,8 @@ import { test, expect } from '@playwright/test';
  * dev-c proof-section spacing — END-USER invariant.
  *
  * What the visitor sees: the 7 consecutive proof sections of
- * /en/preview/dev-c/ (zero-gen → behaviors → caching → openapi → errors →
+ * /en/use-cases/developer/ — the canonized dev-c anatomy (previews dead,
+ * canonization 2026-12-17) — zero-gen → behaviors → caching → openapi → errors →
  * events → mfa-stepup) must breathe like the rest of the page. The shell
  * sections run on a py-16 rhythm (128px content-to-content); the proofs
  * historically had pb-16 only (64px, half rhythm); iterazione 2 2026-12-16:
@@ -17,12 +18,12 @@ import { test, expect } from '@playwright/test';
  * nextElementSibling (6 boundaries across 7 proofs) and measure pixel
  * gaps in the rendered browser.
  */
-const BASE = process.env.PREVIEW_BASE_URL ?? 'http://localhost:4321';
+const BASE = process.env.BASE_URL ?? 'http://localhost:4321';
 const MIN_GAP_PX = 180; // py-24 + py-24 = 192 nominal; tolerance for rounding (iterazione 2 — utente: piu gap ancora)
 
 test.describe('dev-c proof section spacing', () => {
   test('content-to-content gap between consecutive proofs >= 120px', async ({ page }) => {
-    await page.goto(`${BASE}/en/preview/dev-c/`, { waitUntil: 'networkidle' });
+    await page.goto(`${BASE}/en/use-cases/developer/`, { waitUntil: 'networkidle' });
 
     // Walk the proof run: zero-gen is first; each nextElementSibling is the
     // next proof section. 7 proofs → 6 boundaries.

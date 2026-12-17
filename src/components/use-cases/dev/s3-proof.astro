@@ -22,8 +22,7 @@ interface Props { lang: string }
 const { lang } = Astro.props;
 const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titlePre: '',
       titleAccent: 'S3™ object storage',
       titlePost: ' — l’API che conosci già. Il perimetro che i tuoi byte non aggirano mai.',
@@ -47,8 +46,9 @@ const copy = it
       nsCaption: 'i namespace sono dischi — governance boundary',
       explorerCaption: 'l’explorer è della piattaforma, incluso',
       newNs: 'new namespace',
-    }
-  : {
+    };
+
+const enCopy = {
       titlePre: '',
       titleAccent: 'S3™ object storage',
       titlePost: ' — the API you already know. The perimeter your bytes never bypass.',
@@ -73,6 +73,115 @@ const copy = it
       explorerCaption: 'the explorer is the platform’s, included',
       newNs: 'new namespace',
     };
+
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titlePre: '',
+      titleAccent: 'S3™ object storage',
+      titlePost: ' — die API, die du schon kennst. Der Perimeter, den deine Bytes nie umgehen.',
+      paraA: 'Richte das',
+      paraB: 'auf dein Primebrick und signierte Requests funktionieren einfach — gleicher Client, gleiche Kommandos, null Proprietäres. Aber jedes Byte reist durch den Plattform-Perimeter: Signatur verifiziert, Permission pro Operation geprüft, Scan-Gate durchquert bevor das Objekt existiert,',
+      paraC: '. Metadaten bleiben transaktional in PostgreSQL® — Bytes berühren sie nie.',
+      mono: 'AWS™ SDK',
+      byConstr: 'by construction',
+      winNoteA: '// ← das unmodifizierte AWS SDK — nichts Proprietäres zu lernen',
+      winNoteB: '// ← signiert, permission-checked, scan-gated',
+      facts: [
+        { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, dein Credential-Paar: PutObject, GetObject, multipart — der unmodifizierte Client funktioniert. Kein proprietäres SDK zu lernen, keine Migrationsfalle.' },
+        { lead: 'das Scan-Gate ist nicht umgehbar', rest: ' — keine Object-Row existiert bevor die gated write abschließt: selbst serverseitige Multipart-Assembly läuft durch dieselbe Ingest-Pipeline. Enforcement, nie eine Checkliste.' },
+        { lead: 'Bytes nie in PostgreSQL', rest: ' — Metadaten, Versionen und Ownership bleiben transaktional in PG; Bytes leben im cluster-grade Object-Store (SeaweedFS, Apache-2.0). Das WAL deiner Backups trägt nie deine Dateien.' },
+        { lead: 'einmal gezeigt, dann nie', rest: ' — Credentials sind Write-Only-Spalten: bei der Erstellung angezeigt, nie wieder lesbar — Per-Operation-Permissions auf Namespaces gescoped. Rotation ist ein Rewrite, nie ein Read-back.' },
+        { lead: 'echte Multipart-Semantik', rest: ' — parallele Parts, das 5-MiB-Minimum, serverseitige Assembly byte-exact verifiziert: die Semantik, die S3-Clients wirklich implementieren, keine Annäherung.' },
+        { lead: 'privat by design', rest: ' — ein internet-facing privates S3 ist hier illegal: der Perimeter ist dein Netzwerk, SigV4 ist Defense-in-Depth darin — nie die einzige Mauer am offenen Internet.' },
+      ],
+      comeTitle: 'Von hier …',
+      effettoTitle: '… bis hier',
+      nsCaption: 'Namespaces sind Disks — Governance-Boundary',
+      explorerCaption: 'der Explorer gehört der Plattform, inklusive',
+      newNs: 'neuer Namespace',
+    },
+  es: {
+      titlePre: '',
+      titleAccent: 'S3™ object storage',
+      titlePost: ' — la API que ya conoces. El perímetro que tus bytes nunca eluden.',
+      paraA: 'Apunta el',
+      paraB: 'a tu Primebrick y los requests firmados funcionan — mismo cliente, mismos comandos, cero propietario. Pero cada byte viaja a través del perímetro de la plataforma: firma verificada, permiso controlado por operación, scan gate atravesado antes de que el objeto exista,',
+      paraC: '. Los metadata permanecen transaccionales en PostgreSQL® — los bytes nunca lo tocan.',
+      mono: 'AWS™ SDK',
+      byConstr: 'por construcción',
+      winNoteA: '// ← el AWS SDK no modificado — nada propietario que aprender',
+      winNoteB: '// ← firmado, permission-checked, scan-gated',
+      facts: [
+        { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, tu par de credenciales: PutObject, GetObject, multipart — el cliente no modificado funciona. Ningún SDK propietario que aprender, ninguna trampa de migración.' },
+        { lead: 'el scan gate no se puede eludir', rest: ' — ninguna fila object existe antes de que la escritura gated complete: incluso el assembly multipart server-side pasa por la misma ingest pipeline. Enforcement, nunca una checklist.' },
+        { lead: 'bytes nunca en PostgreSQL', rest: ' — metadata, versiones y ownership permanecen transaccionales en PG; los bytes viven en el object store cluster-grade (SeaweedFS, Apache-2.0). El WAL de tus backups nunca transporta tus archivos.' },
+        { lead: 'mostradas una vez, luego nunca', rest: ' — las credenciales son columnas write-only: mostradas en la creación, nunca legibles de nuevo — permisos por-operación scoped en namespaces. La rotación es una reescritura, nunca una lectura.' },
+        { lead: 'semántica multipart real', rest: ' — partes en paralelo, el mínimo 5 MiB, assembly server-side verificado byte-exact: la semántica que los clientes S3 implementan de verdad, no una aproximación.' },
+        { lead: 'privado por diseño', rest: ' — un S3 privado expuesto en internet aquí es ilegal: el perímetro es tu red, SigV4 es defense-in-depth dentro de ella — nunca el único muro en el internet abierto.' },
+      ],
+      comeTitle: 'De esto …',
+      effettoTitle: '… a esto',
+      nsCaption: 'los namespaces son discos — governance boundary',
+      explorerCaption: 'el explorer es de la plataforma, incluido',
+      newNs: 'nuevo namespace',
+    },
+  pt: {
+      titlePre: '',
+      titleAccent: 'S3™ object storage',
+      titlePost: ' — a API que já conheces. O perímetro que os teus bytes nunca contornam.',
+      paraA: 'Aponta o',
+      paraB: 'ao teu Primebrick e os requests assinados funcionam — mesmo cliente, mesmos comandos, zero proprietário. Mas cada byte viaja através do perímetro da plataforma: assinatura verificada, permissão controlada por operação, scan gate atravessado antes de o objeto existir,',
+      paraC: '. Os metadata permanecem transacionais em PostgreSQL® — os bytes nunca o tocam.',
+      mono: 'AWS™ SDK',
+      byConstr: 'por construção',
+      winNoteA: '// ← o AWS SDK não modificado — nada proprietário para aprender',
+      winNoteB: '// ← assinado, permission-checked, scan-gated',
+      facts: [
+        { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, o teu par de credenciais: PutObject, GetObject, multipart — o cliente não modificado funciona. Nenhum SDK proprietário para aprender, nenhuma armadilha de migração.' },
+        { lead: 'o scan gate não se contorna', rest: ' — nenhuma linha object existe antes de a escrita gated completar: até o assembly multipart server-side passa pela mesma ingest pipeline. Enforcement, nunca uma checklist.' },
+        { lead: 'bytes nunca em PostgreSQL', rest: ' — metadata, versões e ownership permanecem transacionais em PG; os bytes vivem no object store cluster-grade (SeaweedFS, Apache-2.0). O WAL dos teus backups nunca transporta os teus ficheiros.' },
+        { lead: 'mostradas uma vez, depois nunca', rest: ' — as credenciais são colunas write-only: mostradas na criação, nunca legíveis de novo — permissões por-operação scoped em namespaces. A rotação é uma reescrita, nunca uma leitura.' },
+        { lead: 'semântica multipart real', rest: ' — partes em paralelo, o mínimo 5 MiB, assembly server-side verificado byte-exact: a semântica que os clientes S3 implementam de verdade, não uma aproximação.' },
+        { lead: 'privado por design', rest: ' — um S3 privado exposto na internet aqui é ilegal: o perímetro é a tua rede, SigV4 é defense-in-depth dentro dela — nunca o único muro na internet aberta.' },
+      ],
+      comeTitle: 'Disto …',
+      effettoTitle: '… para isto',
+      nsCaption: 'os namespaces são discos — governance boundary',
+      explorerCaption: 'o explorer é da plataforma, incluído',
+      newNs: 'novo namespace',
+    },
+  fr: {
+      titlePre: '',
+      titleAccent: 'S3™ object storage',
+      titlePost: ' — l’API que tu connais déjà. Le périmètre que tes bytes ne contournent jamais.',
+      paraA: 'Pointe',
+      paraB: 'vers ton Primebrick et les requêtes signées fonctionnent — même client, mêmes commandes, zéro propriétaire. Mais chaque byte voyage à travers le périmètre de la plateforme : signature vérifiée, permission contrôlée par opération, scan gate traversé avant que l’objet existe,',
+      paraC: '. Les metadata restent transactionnelles dans PostgreSQL® — les bytes ne la touchent jamais.',
+      mono: 'AWS™ SDK',
+      byConstr: 'by construction',
+      winNoteA: '// ← l’AWS SDK non modifié — rien de propriétaire à apprendre',
+      winNoteB: '// ← signé, permission-checked, scan-gated',
+      facts: [
+        { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, ta paire de credentials : PutObject, GetObject, multipart — le client non modifié fonctionne. Aucun SDK propriétaire à apprendre, aucun piège de migration.' },
+        { lead: 'le scan gate ne se contourne pas', rest: ' — aucune ligne object n’existe avant que la write gated se termine : même l’assembly multipart côté serveur passe par la même ingest pipeline. Enforcement, jamais une checklist.' },
+        { lead: 'bytes jamais dans PostgreSQL', rest: ' — metadata, versions et ownership restent transactionnelles dans PG ; les bytes vivent dans l’object store cluster-grade (SeaweedFS, Apache-2.0). Le WAL de tes backups ne transporte jamais tes fichiers.' },
+        { lead: 'montrées une fois, puis jamais', rest: ' — les credentials sont des colonnes write-only : affichées à la création, jamais relisibles — permissions par-opération scopées sur les namespaces. La rotation est une réécriture, jamais une relecture.' },
+        { lead: 'sémantique multipart réelle', rest: ' — parts en parallèle, le minimum 5 MiB, assembly côté serveur vérifié byte-exact : la sémantique que les clients S3 implémentent vraiment, pas une approximation.' },
+        { lead: 'privé by design', rest: ' — un S3 privé exposé sur internet est illégal ici : le périmètre est ton réseau, SigV4 est du defense-in-depth à l’intérieur — jamais le seul mur sur l’internet ouvert.' },
+      ],
+      comeTitle: 'De ceci …',
+      effettoTitle: '… à cela',
+      nsCaption: 'les namespaces sont des disques — governance boundary',
+      explorerCaption: 'l’explorer est à la plateforme, inclus',
+      newNs: 'nouveau namespace',
+    },
+};
+
+const copy = COPY[lang] ?? COPY.en;
 ---
 
 <section data-s3-proof class="px-6 py-24">

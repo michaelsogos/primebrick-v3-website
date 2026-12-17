@@ -71,9 +71,9 @@ async function waitForServer(url, timeoutMs) {
 }
 
 /**
- * The canonical surface the suite can hit: every sitemap URL (self-maintaining
- * by construction) plus the preview variants the sitemap deliberately excludes
- * (scaffolding surfaces that specs still exercise). Paths only, deduped.
+ * The canonical surface the suite can hit: every sitemap URL — self-maintaining
+ * by construction (the preview variants died at dev-c canonization 2026-12-17;
+ * nothing outside the sitemap needs warming anymore). Paths only, deduped.
  */
 async function collectWarmPaths(base) {
   const paths = new Set();
@@ -83,11 +83,6 @@ async function collectWarmPaths(base) {
     try {
       paths.add(new URL(m[1]).pathname);
     } catch {}
-  }
-  for (const lang of ['en', 'it']) {
-    for (const v of ['dev-a', 'dev-b', 'dev-c']) {
-      paths.add(`/${lang}/preview/${v}/`);
-    }
   }
   return [...paths];
 }

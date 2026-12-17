@@ -7,14 +7,14 @@ import DocChrome from './doc-chrome.astro';
  * API (verified: primebrick-us-v3/emailsender email_template_entity.ts) —
  * hardcoded here once because it is truth, not copy.
  */
-import { translations, type LangCode } from '../../i18n/translations';
-import { getPersonasCopy, pickLang } from '../../i18n/use-cases';
-import { personaPageCommonCopy } from '../../i18n/use-cases/pages/common';
-import Head from '../astro/Head.astro';
-import TopBanner from '../astro/TopBanner.astro';
-import Nav from '../astro/Nav.astro';
-import Footer from '../astro/Footer.astro';
-import '../../styles/global.css';
+import { translations, type LangCode } from '../../../i18n/translations';
+import { getPersonasCopy, pickLang } from '../../../i18n/use-cases';
+import { personaPageCommonCopy } from '../../../i18n/use-cases/pages/common';
+import Head from '../../astro/Head.astro';
+import TopBanner from '../../astro/TopBanner.astro';
+import Nav from '../../astro/Nav.astro';
+import Footer from '../../astro/Footer.astro';
+import '../../../styles/global.css';
 
 interface DevVariantCopy {
   metaTitle: string;

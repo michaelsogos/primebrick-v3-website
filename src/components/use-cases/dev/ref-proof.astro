@@ -22,10 +22,8 @@ import DocChrome from './doc-chrome.astro';
 
 interface Props { lang: string }
 const { lang } = Astro.props;
-const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titlePre: 'La relazione lazy che collega due entità — e ',
       titleAccent: 'riporta sempre il display name.',
       titlePost: '',
@@ -47,8 +45,9 @@ const copy = it
       effettoTitle: '… a così',
       winTitle: 'customer_links — list',
       punchline: '0 join scritte',
-    }
-  : {
+    };
+
+const enCopy = {
       titlePre: 'The lazy relation that connects two entities — and ',
       titleAccent: 'always carries the display name.',
       titlePost: '',
@@ -71,6 +70,107 @@ const copy = it
       winTitle: 'customer_links — list',
       punchline: '0 joins written',
     };
+
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titlePre: 'Die lazy Relation, die zwei Entities verbindet — und ',
+      titleAccent: 'immer den Display-Namen mitbringt.',
+      titlePost: '',
+      paraA: 'Ein Decorator auf dem',
+      mono: 'foreign key',
+      paraB: 'und die beiden Entities sind verbunden: jeder Read bringt den Display-Namen des Targets mit, jede Zelle ist eine Tür zum Target. Die Relation pflegt sich selbst',
+      paraC: '.',
+      byConstr: 'by construction',
+      winNote: '// drei Refs, zero Joins — die Namen kommen von selbst',
+      facts: [
+        { lead: 'der Join, den niemand schreibt', rest: ' — jede Spalte mit @Ref macht von selbst LEFT JOIN aufs Target in der List-Query und projiziert den Display-Namen neben den Key, gerendert aus dem Display-Template des Targets. Es gibt keinen Ort, den Join zu schreiben: die Relation ist die Deklaration.' },
+        { lead: 'abgeleitet, nie deklariert', rest: ' — das servierte Meta trägt type:"ref", weil die Klasse es sagt — nie eine handgeschriebene Annotation, die driften kann. Template-Keys validieren bei Service-Konstruktion: ein unbekannter Key ist ein Boot-ValidationError, nie ein 42703 zur Laufzeit.' },
+        { lead: 'Drill-through inklusive', rest: ' — die Zelle ist ein Link: zur Detail-Seite des Targets oder einer gefilterten Liste. Umgekehrt verlinkt ref_count den Parent auf seine zur Zeile gefilterten Children. Der Navigations-Graph deriviert aus derselben Deklaration.' },
+        { lead: 'ehrlich, wenn es nicht kann', rest: ' — eine Referenz, die eine Domain-Grenze kreuzt, überspringt den Join und fällt auf den rohen Key zurück: degradiert, lesbar, nie ein Crash. Der Schema-Guard selbst sagt nein.' },
+        { lead: 'versiegelte Namen bleiben versiegelt', rest: ' — wenn der Display-Name selbst field-secured ist, gelangt der Ciphertext nie in die SQL: der Name komponiert im Memory am einen Decrypt-Edge. Eine Relation wird nie ein Leck.' },
+        { lead: 'auch Aktoren sind Referenzen', rest: ' — Audit-Spalten lösen durch dieselbe Maschinerie auf: der Trail zeigt wer — ein User oder ein system:&lt;code&gt;-Service — nie ein nackter Identifier.' },
+      ],
+      comeTitle: 'Von hier …',
+      effettoTitle: '… bis hier',
+      winTitle: 'customer_links — list',
+      punchline: '0 Joins geschrieben',
+    },
+  es: {
+      titlePre: 'La relación lazy que conecta dos entidades — y ',
+      titleAccent: 'siempre trae el display name.',
+      titlePost: '',
+      paraA: 'Un decorador sobre la',
+      mono: 'foreign key',
+      paraB: 'y las dos entidades están conectadas: cada lectura trae el display name del target, cada celda es una puerta hacia el target. La relación se mantiene sola',
+      paraC: '.',
+      byConstr: 'por construcción',
+      winNote: '// tres refs, cero joins — los nombres llegan solos',
+      facts: [
+        { lead: 'el join que nadie escribe', rest: ' — cada columna con @Ref hace LEFT JOIN a su target en la query de lista por sí sola y proyecta el display name junto a la clave, renderizado del display template del target. No hay dónde escribir el join: la relación es la declaración.' },
+        { lead: 'derivado, nunca declarado', rest: ' — el meta servido lleva type:"ref" porque la clase lo dice — nunca una anotación escrita a mano que pueda driftar. Las claves del template se validan en la construcción del servicio: una clave desconocida es un ValidationError de boot, nunca un 42703 en runtime.' },
+        { lead: 'drill-through incluido', rest: ' — la celda es un link: a la página detail del target o a una lista filtrada. En reversa, ref_count enlaza el padre a sus hijos filtrados a la fila. El grafo de navegación deriva de la misma declaración.' },
+        { lead: 'honesto cuando no puede', rest: ' — una referencia que cruza un límite de dominio salta el join y recae en la clave cruda: degradado, legible, nunca un crash. El schema guard mismo dice que no.' },
+        { lead: 'los nombres sellados siguen sellados', rest: ' — cuando el display name mismo es field-secured, el ciphertext nunca entra en la SQL: el nombre se compone en memoria en el único borde de decrypt. Una relación nunca se convierte en una fuga.' },
+        { lead: 'los actores también son referencias', rest: ' — las columnas de audit resuelven con la misma maquinaria: el trail muestra quién — un usuario o un servicio system:&lt;code&gt; — nunca un identificador desnudo.' },
+      ],
+      comeTitle: 'De esto …',
+      effettoTitle: '… a esto',
+      winTitle: 'customer_links — list',
+      punchline: '0 joins escritos',
+    },
+  pt: {
+      titlePre: 'A relação lazy que liga duas entidades — e ',
+      titleAccent: 'traz sempre o display name.',
+      titlePost: '',
+      paraA: 'Um decorator na',
+      mono: 'foreign key',
+      paraB: 'e as duas entidades ficam ligadas: cada leitura traz o display name do target, cada célula é uma porta para o target. A relação mantém-se sozinha',
+      paraC: '.',
+      byConstr: 'por construção',
+      winNote: '// três refs, zero joins — os nomes chegam sozinhos',
+      facts: [
+        { lead: 'o join que ninguém escreve', rest: ' — cada coluna com @Ref faz LEFT JOIN ao seu target na query de lista sozinha e projeta o display name ao lado da chave, renderizado do display template do target. Não há onde escrever o join: a relação é a declaração.' },
+        { lead: 'derivado, nunca declarado', rest: ' — o meta servido carrega type:"ref" porque a classe o diz — nunca uma anotação escrita à mão que possa driftar. As chaves do template validam na construção do serviço: uma chave desconhecida é um ValidationError de boot, nunca um 42703 em runtime.' },
+        { lead: 'drill-through incluído', rest: ' — a célula é um link: para a página detail do target ou uma lista filtrada. Em reverso, ref_count liga o pai aos seus filhos filtrados à linha. O grafo de navegação deriva da mesma declaração.' },
+        { lead: 'honesto quando não pode', rest: ' — uma referência que atravessa uma fronteira de domínio salta o join e recai na chave crua: degradado, legível, nunca um crash. O próprio schema guard diz não.' },
+        { lead: 'os nomes selados ficam selados', rest: ' — quando o próprio display name é field-secured, o ciphertext nunca entra no SQL: o nome compõe-se em memória no único bordo de decrypt. Uma relação nunca se torna uma fuga.' },
+        { lead: 'os atores também são referências', rest: ' — as colunas de audit resolvem com a mesma maquinaria: o trail mostra quem — um utilizador ou um serviço system:&lt;code&gt; — nunca um identificador nu.' },
+      ],
+      comeTitle: 'Disto …',
+      effettoTitle: '… para isto',
+      winTitle: 'customer_links — list',
+      punchline: '0 joins escritos',
+    },
+  fr: {
+      titlePre: 'La relation lazy qui connecte deux entités — et ',
+      titleAccent: 'porte toujours le display name.',
+      titlePost: '',
+      paraA: 'Un décorateur sur la',
+      mono: 'foreign key',
+      paraB: 'et les deux entités sont connectées : chaque lecture porte le display name de la cible, chaque cellule est une porte vers la cible. La relation se maintient toute seule',
+      paraC: '.',
+      byConstr: 'by construction',
+      winNote: '// trois refs, zéro join — les noms arrivent tout seuls',
+      facts: [
+        { lead: 'le join que personne n’écrit', rest: ' — chaque colonne portant @Ref fait LEFT JOIN sur sa cible dans la query de liste toute seule et projette le display name à côté de la clé, rendu depuis le display template de la cible. Il n’y a nulle part où écrire le join : la relation est la déclaration.' },
+        { lead: 'dérivé, jamais déclaré', rest: ' — le meta servi porte type:"ref" parce que la classe le dit — jamais une annotation écrite à la main qui peut drifter. Les clés du template se valident à la construction du service : une clé inconnue est un ValidationError de boot, jamais un 42703 au runtime.' },
+        { lead: 'drill-through inclus', rest: ' — la cellule est un lien : vers la page detail de la cible ou une liste filtrée. En inverse, ref_count relie le parent à ses enfants filtrés sur la ligne. Le graphe de navigation dérive de la même déclaration.' },
+        { lead: 'honnête quand il ne peut pas', rest: ' — une référence qui traverse une frontière de domaine saute le join et retombe sur la clé brute : dégradé, lisible, jamais un crash. Le schema guard lui-même dit non.' },
+        { lead: 'les noms scellés restent scellés', rest: ' — quand le display name lui-même est field-secured, le ciphertext n’entre jamais dans le SQL : le nom se compose en mémoire à l’unique bord de decrypt. Une relation ne devient jamais une fuite.' },
+        { lead: 'les acteurs sont des références aussi', rest: ' — les colonnes d’audit résolvent par la même machinerie : le trail montre qui — un utilisateur ou un service system:&lt;code&gt; — jamais un identifiant nu.' },
+      ],
+      comeTitle: 'De ceci …',
+      effettoTitle: '… à cela',
+      winTitle: 'customer_links — list',
+      punchline: '0 joins écrits',
+    },
+};
+
+const copy = COPY[lang] ?? COPY.en;
 ---
 
 <section data-ref-proof class="px-6 py-24">

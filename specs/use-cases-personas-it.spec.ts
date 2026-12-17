@@ -60,11 +60,11 @@ const PROBES: PersonaProbe[] = [
   },
   {
     key: 'developer',
-    heroTaglineIt: 'Rilascia codice, non cerimonie.',
+    heroTaglineIt: 'Scrivi una classe. Tutto il resto deriva.',
     metaTitleIt: "PrimeBrick — Casi d'Uso: Developer",
     faqTitleIt: 'FAQ Developer',
-    enLeak: 'You write business logic. The framework handles',
-    heroTaglineEn: 'Ship code, not ceremony.',
+    enLeak: 'No scaffolding command, no generated code, nothing to regenerate',
+    heroTaglineEn: 'Write one class. Everything else derives.',
   },
   {
     key: 'soc-team',
