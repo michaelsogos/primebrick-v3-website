@@ -1480,15 +1480,15 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
 test('dev-c — proof section order: errors after events, caching right after behaviors (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const order = await page.evaluate(() => {
-    const attrs = ['data-zero-gen-proof', 'data-entity-fe-proof', 'data-relatability-proof', 'data-ref-proof', 'data-cascade-proof', 'data-data-protection-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof', 'data-s3-proof'];
-    const names = ['zeroGen', 'entityFe', 'relatability', 'ref', 'cascade', 'dataProtection', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode', 's3'];
+    const attrs = ['data-zero-gen-proof', 'data-entity-fe-proof', 'data-relatability-proof', 'data-ref-proof', 'data-cascade-proof', 'data-data-protection-proof', 'data-iana-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof', 'data-s3-proof'];
+    const names = ['zeroGen', 'entityFe', 'relatability', 'ref', 'cascade', 'dataProtection', 'iana', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode', 's3'];
     const found: string[] = [];
     document.querySelectorAll(attrs.map((a) => `[${a}]`).join(',')).forEach((el) => {
       attrs.forEach((a, i) => { if (el.hasAttribute(a)) found.push(names[i]); });
     });
     return found;
   });
-  expect(order).toEqual(['zeroGen', 'entityFe', 'relatability', 'ref', 'cascade', 'dataProtection', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode', 's3']);
+  expect(order).toEqual(['zeroGen', 'entityFe', 'relatability', 'ref', 'cascade', 'dataProtection', 'iana', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode', 's3']);
 });
 
 test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabricated numbers', async ({ page }) => {
@@ -2013,5 +2013,45 @@ test('dev-c — data-protection proof: one pipeline, per-record encryption, per-
     expect(previewText).toContain('CUST-00042');
     expect(previewText).toContain('ANONYMIZE');
     expect(await preview.locator('[data-erased-field]').count()).toBe(2);
+  }
+});
+test('dev-c — iana proof: the timezone is a fact of the record, UTC instant + IANA zone travel as a pair (user 2026-12-17)', async ({ page }) => {
+  for (const loc of ['en', 'it']) {
+    await page.goto(`${BASE}/${loc}/preview/dev-c/`);
+    const section = page.locator('section[data-iana-proof]');
+    await expect(section).toBeVisible();
+
+    const title = await section.locator('h2').textContent();
+    if (loc === 'en') {
+      expect(title).toContain('UTC instant and IANA zone travel as a pair');
+    } else {
+      expect(title).toContain('istante UTC e zona IANA viaggiano in coppia');
+    }
+
+    // DA COSI — the verbatim pair declaration
+    const pre = await section.locator('pre').first().textContent();
+    expect(pre).toContain('@IanaOf');
+    expect(pre).toContain('onboarding_at');
+    expect(pre).toContain('writeMode');
+    expect(pre).toContain('timestamptz');
+
+    // facts: exactly 6, doctrine tokens, no fabricated %
+    const facts = await section.locator('.proof-fact').allTextContents();
+    expect(facts.length).toBe(6);
+    for (const ftxt of facts) expect(ftxt).not.toMatch(/[0-9]+%/);
+    const factsJoined = facts.join(' ');
+    expect(factsJoined).toContain('UTC');
+    expect(factsJoined).toContain('wheel picker');
+    expect(factsJoined).toContain('datetime_iana_toggle');
+
+    // A COSI preview — every row carries its own zone: per-row IANA badges, wire truth UTC+zone
+    const preview = section.locator('[data-iana-preview]');
+    await expect(preview).toBeVisible();
+    expect(await preview.locator('[data-iana-badge]').count()).toBe(3);
+    const previewText = await preview.textContent();
+    expect(previewText).toContain('Europe/Rome');
+    expect(previewText).toContain('America/New_York');
+    expect(previewText).toContain('Asia/Tokyo');
+    expect(previewText).toContain('2026-06-15T12:30:00Z');
   }
 });

@@ -1,0 +1,173 @@
+---
+/**
+ * iana-proof.astro — the IANA timezone section (epica entity->FE, fifth
+ * and last act). The timezone is a fact of the record, never of the
+ * browser. Truth receipts: dal meta/entity-decorators.ts:962-978
+ * (verbatim `@IanaOf` docstring: ONE widget — the datetime wheel picker —
+ * the write carries BOTH columns atomically, the UTC instant into the
+ * partner and the zone id here; "A datetime column WITHOUT an IANA
+ * partner is simply UTC on the wire — never browser-zone"; hand-authoring
+ * the toggle is a construction error); us-v3 crm domain/entities
+ * customer_entity.ts:84-94 (verbatim production pair:
+ * `@IanaOf("onboarding_at")` + writeMode:"once" — "stored as timestamptz
+ * (UTC in PostgreSQL)... format in the creator IANA zone (incl. DST)");
+ * dal meta/column-constraints.ts:125-134,199 (the served
+ * datetime_iana_toggle derives from the class binding map); fe-v3
+ * lib/entity-list/format-datetime-iana-cell.ts:1-71 (the browser/record
+ * mode toggle is real: record mode renders in the record zone with the
+ * IANA badge visible; browser mode is a viewer preference, the data never
+ * moves); sdk export helpers.ts parseCivilDate (civil dates are never
+ * instants, never zone-shifted in any surface). Title user-ratified —
+ * mechanical statement, accent on the substantive clause. Accent:
+ * zinc/slate #e2e8f0->#94a3b8 — UTC the neutral meridian (delegated,
+ * visual validation open).
+ */
+import DocChrome from './doc-chrome.astro';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      titlePre: 'Il fuso orario è un dato del record, non del browser: ',
+      titleAccent: 'istante UTC e zona IANA viaggiano in coppia.',
+      titlePost: '',
+      paraA: 'Sulla colonna zona dichiari',
+      mono: '@IanaOf',
+      paraB: ' — nient’altro. La coppia istante+zona si scrive atomica, si renderizza nella zona del record, e il browser non entra mai nel dato:',
+      byConstr: 'un fatto del record',
+      paraC: '.',
+      facts: [
+        { lead: 'una coppia, un widget', rest: ' — il datetime wheel picker scrive entrambe le colonne atomicamente: l’istante UTC nel partner, lo zone id nella colonna @IanaOf. Non esistono due write da coordinare.' },
+        { lead: 'il rendering è nella zona del record', rest: ' — in record mode la cella mostra il wall-clock della zona catturata, DST incluso, con il badge IANA visibile sotto il valore. Il fuso è un dato, e si vede.' },
+        { lead: 'browser o record è solo display', rest: ' — il viewer può ribaltare la colonna in browser mode: la preferenza è di chi guarda, il dato non si muove mai. UTC sul wire, sempre.' },
+        { lead: 'catturato una volta sola', rest: ' — writeMode: "once" compone sulla coppia: la zona dell’onboarding non si riscrive in silenzio. Un dato di nascita, non una preferenza.' },
+        { lead: 'il binding è della classe', rest: ' — datetime_iana_toggle deriva dal decoratore: scriverlo a mano nel served meta è construction error al boot, mai una sorpresa runtime. E senza partner, un datetime è semplicemente UTC — mai browser-zone.' },
+        { lead: 'le date civili non sono istanti', rest: ' — un compleanno non è mezzanotte-da-nessuna-parte: non subisce zone-shift in nessuna superficie — csv YYYY-MM-DD verbatim, xlsx face-value, html nella data locale.' },
+      ],
+      comeTitle: 'Da così …',
+      effettoTitle: '… a così',
+      colCustomer: 'customer',
+      colOnboarding: 'onboarding_at',
+      row1time: '15/06/2026 14:30',
+      row2time: '15/06/2026 09:15',
+      row3time: '15/06/2026 21:05',
+      wireLabel: 'riga 1 sul wire',
+      wireSuffix: ' — mai il browser',
+      punchline: 'ogni riga porta il suo fuso',
+    }
+  : {
+      titlePre: 'The timezone is a fact of the record, not the browser: ',
+      titleAccent: 'UTC instant and IANA zone travel as a pair.',
+      titlePost: '',
+      paraA: 'On the zone column you declare',
+      mono: '@IanaOf',
+      paraB: ' — nothing else. The instant+zone pair writes atomically, renders in the record zone, and the browser never enters the data:',
+      byConstr: 'a fact of the record',
+      paraC: '.',
+      facts: [
+        { lead: 'one pair, one widget', rest: ' — the datetime wheel picker writes both columns atomically: the UTC instant into the partner, the zone id into the @IanaOf column. There are no two writes to coordinate.' },
+        { lead: 'rendering is in the record zone', rest: ' — in record mode the cell shows the wall clock of the captured zone, DST included, with the IANA badge visible under the value. The zone is data, and it shows.' },
+        { lead: 'browser or record is display only', rest: ' — the viewer can flip the column into browser mode: the preference belongs to whoever is looking, the data never moves. UTC on the wire, always.' },
+        { lead: 'captured exactly once', rest: ' — writeMode: "once" composes on the pair: the onboarding zone cannot be silently rewritten. A birth fact, not a preference.' },
+        { lead: 'the class owns the binding', rest: ' — datetime_iana_toggle derives from the decorator: hand-authoring it in the served meta is a construction error at boot, never a runtime surprise. And without a partner, a datetime is simply UTC — never browser-zone.' },
+        { lead: 'civil dates are not instants', rest: ' — a birthday is not midnight-anywhere: it never zone-shifts in any surface — csv YYYY-MM-DD verbatim, xlsx face-value, html in the locale calendar date.' },
+      ],
+      comeTitle: 'From this …',
+      effettoTitle: '… to this',
+      colCustomer: 'customer',
+      colOnboarding: 'onboarding_at',
+      row1time: '06/15/2026 2:30 PM',
+      row2time: '06/15/2026 9:15 AM',
+      row3time: '06/15/2026 9:05 PM',
+      wireLabel: 'row 1 on the wire',
+      wireSuffix: ' — never the browser',
+      punchline: 'every row carries its own zone',
+    };
+---
+
+<section data-iana-proof class="px-6 py-24">
+  <div class="mx-auto max-w-5xl">
+    <h2 data-iana-title class="text-2xl font-bold text-white sm:text-3xl">{copy.titlePre}<span data-title-accent style="background-image: linear-gradient(90deg, #e2e8f0, #94a3b8); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}</h2>
+    <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+      <div class="min-w-0 pl-4">
+        <p class="max-w-xl text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<code class="rounded bg-slate-800 px-1 text-sky-300">{copy.mono}</code>{copy.paraB}{' '}<strong class="font-semibold text-slate-200">{copy.byConstr}</strong>{copy.paraC}</p>
+        <dl style="margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+          {copy.facts.map((fact) => (
+            <div class="proof-fact" style="border-left: 2px solid rgba(148, 163, 184, 0.4); padding-left: 0.9rem;">
+              <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em; font-family: ui-monospace, monospace;">{fact.lead}</dt>
+              <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;" set:html={fact.rest.replace(/^ — /, '')} />
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="min-w-0">
+        <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.06); padding: 0.3rem 0.8rem; font-family: ui-monospace, monospace; font-size: 11px; color: #7dd3fc;">&lt;/&gt; {copy.comeTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
+          <DocChrome path="/crm/domain/entities/customer_entity" />
+          <pre data-iana-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-slate-500">/* onboarding instant, stored as timestamptz (UTC).</span></div>
+<div style="white-space: pre;"><span class="text-slate-500">   pair with onboarding_time_zone — the UI formats</span></div>
+<div style="white-space: pre;"><span class="text-slate-500">   in the creator IANA zone (incl. DST) */</span></div>
+<div style="white-space: pre;"><span class="text-amber-300">@Column</span>(&lbrace; nullable: <span class="text-violet-400">true</span>, jsType: <span class="text-emerald-400">"instant"</span>, writeMode: <span class="text-emerald-400">"once"</span> &rbrace;)</div>
+<div style="white-space: pre;">onboarding_at?: <span class="text-sky-300">Date</span>;</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;"><span class="text-slate-500">/* IANA zone id captured when onboarding was recorded */</span></div>
+<div style="white-space: pre;"><span class="text-amber-300">@IanaOf</span>(<span class="text-emerald-400">"onboarding_at"</span>)</div>
+<div style="white-space: pre;"><span class="text-amber-300">@Column</span>(&lbrace; length: <span class="text-emerald-400">100</span>, nullable: <span class="text-violet-400">true</span>, writeMode: <span class="text-emerald-400">"once"</span> &rbrace;)</div>
+<div style="white-space: pre;">onboarding_time_zone?: <span class="text-sky-300">string</span>;</div>
+</pre>
+        </div>
+        <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.06); padding: 0.3rem 0.8rem; font-family: ui-monospace, monospace; font-size: 11px; color: #6ee7b7;">✓ {copy.effettoTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 shadow-2xl" data-iana-preview style="position: relative; height: 198px; background: #f1f5f9;">
+          <!-- a real list fragment — every row carries its own zone, the badge makes it visible -->
+          <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 20px; display: flex; flex-direction: column;">
+            <div style="display: flex; align-items: center; padding: 6px 12px; border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
+              <span style="flex: 1; font-family: ui-monospace, monospace; font-size: 8px; font-weight: 700; color: #64748b; letter-spacing: 0.04em;">{copy.colCustomer}</span>
+              <span style="width: 150px; font-family: ui-monospace, monospace; font-size: 8px; font-weight: 700; color: #64748b; letter-spacing: 0.04em;">{copy.colOnboarding}</span>
+            </div>
+            <div style="flex: 1; padding: 4px 0; display: flex; flex-direction: column;">
+              <!-- row 1 — onboarded in Rome -->
+              <div style="display: flex; align-items: center; padding: 5px 12px; border-bottom: 1px solid #f1f5f9; background: #ffffff;">
+                <span style="flex: 1; font-size: 9.5px; color: #0f172a;">Acme Corporation</span>
+                <span style="width: 150px; display: flex; flex-direction: column; line-height: 1.2;">
+                  <span style="font-size: 9.5px; color: #0f172a; font-variant-numeric: tabular-nums;">{copy.row1time}</span>
+                  <span data-iana-badge style="align-self: flex-start; margin-top: 1px; border-radius: 9999px; background: #e2e8f0; border: 1px solid #cbd5e1; padding: 0.5px 5px; font-family: ui-monospace, monospace; font-size: 6.5px; font-weight: 700; color: #475569;">Europe/Rome</span>
+                </span>
+              </div>
+              <!-- row 2 — onboarded in New York -->
+              <div style="display: flex; align-items: center; padding: 5px 12px; border-bottom: 1px solid #f1f5f9; background: #ffffff;">
+                <span style="flex: 1; font-size: 9.5px; color: #0f172a;">Globex Inc</span>
+                <span style="width: 150px; display: flex; flex-direction: column; line-height: 1.2;">
+                  <span style="font-size: 9.5px; color: #0f172a; font-variant-numeric: tabular-nums;">{copy.row2time}</span>
+                  <span data-iana-badge style="align-self: flex-start; margin-top: 1px; border-radius: 9999px; background: #e2e8f0; border: 1px solid #cbd5e1; padding: 0.5px 5px; font-family: ui-monospace, monospace; font-size: 6.5px; font-weight: 700; color: #475569;">America/New_York</span>
+                </span>
+              </div>
+              <!-- row 3 — onboarded in Tokyo -->
+              <div style="display: flex; align-items: center; padding: 5px 12px; border-bottom: 1px solid #f1f5f9; background: #ffffff;">
+                <span style="flex: 1; font-size: 9.5px; color: #0f172a;">Yamamoto KK</span>
+                <span style="width: 150px; display: flex; flex-direction: column; line-height: 1.2;">
+                  <span style="font-size: 9.5px; color: #0f172a; font-variant-numeric: tabular-nums;">{copy.row3time}</span>
+                  <span data-iana-badge style="align-self: flex-start; margin-top: 1px; border-radius: 9999px; background: #e2e8f0; border: 1px solid #cbd5e1; padding: 0.5px 5px; font-family: ui-monospace, monospace; font-size: 6.5px; font-weight: 700; color: #475569;">Asia/Tokyo</span>
+                </span>
+              </div>
+            </div>
+            <!-- the wire truth — UTC instant + zone id, never the browser -->
+            <div style="display: flex; align-items: center; gap: 5px; padding: 4px 12px; border-top: 1px solid #e2e8f0; background: #f8fafc;">
+              <span style="font-family: ui-monospace, monospace; font-size: 7.5px; color: #64748b;">{copy.wireLabel} →</span>
+              <span style="font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 700; color: #0f172a;">2026-06-15T12:30:00Z</span>
+              <span style="font-family: ui-monospace, monospace; font-size: 7.5px; color: #64748b;">+</span>
+              <span style="font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 700; color: #475569;">"Europe/Rome"</span>
+              <span style="font-family: ui-monospace, monospace; font-size: 7.5px; color: #94a3b8;">{copy.wireSuffix}</span>
+            </div>
+          </div>
+          <!-- status bar — the punchline -->
+          <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 20px; display: flex; align-items: center; justify-content: flex-end; padding: 0 12px; background: #ffffff; border-top: 1px solid #e2e8f0;">
+            <span style="font-family: ui-monospace, monospace; font-size: 8.5px; font-weight: 700; color: #64748b; letter-spacing: 0.03em;">{copy.punchline}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
