@@ -374,7 +374,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/investors/": {
@@ -536,7 +536,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/contact/": {
@@ -627,7 +627,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/thank-you/": {
@@ -1204,7 +1204,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/use-cases/": {
@@ -1323,7 +1323,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/use-cases/visionary-entrepreneur/": {
@@ -1568,7 +1568,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/use-cases/cto/": {
@@ -1774,7 +1774,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/use-cases/solution-architect/": {
@@ -1974,7 +1974,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/use-cases/tech-leader/": {
@@ -2169,7 +2169,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/use-cases/developer/": {
@@ -2390,7 +2390,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/use-cases/soc-team/": {
@@ -2592,7 +2592,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/demo/": {
@@ -2695,7 +2695,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/demo/entity-list-table/": {
@@ -3331,7 +3331,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/demo/exports/": {
@@ -3760,7 +3760,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/demo/shell/": {
@@ -3846,7 +3846,7 @@
         "JD",
         "John Doe",
         "Online",
-        "v0.37.0",
+        "v{version}",
         "Search...",
         "Ctrl K",
         "Europe/Rome",
@@ -3888,7 +3888,7 @@
         "JD",
         "John Doe",
         "Online",
-        "v0.37.0",
+        "v{version}",
         "Organization Switcher",
         "Switch between organizations. Each has its own modules, users, and data.",
         "Module Switcher",
@@ -3999,7 +3999,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     },
     "/en/demo/versions/": {
@@ -4273,7 +4273,7 @@
         "GitHub®",
         "MIT License",
         "&copy; 2026 Primebrick. MIT License.",
-        "v3.16.0"
+        "v{version}"
       ]
     }
   }
