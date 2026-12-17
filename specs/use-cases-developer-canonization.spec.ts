@@ -56,6 +56,45 @@ const TAGLINE_PROBES: Record<string, string> = {
   fr: 'Écris une classe. Tout le reste dérive.',
 };
 
+/** Component-level translation probes — one marker per proof component per
+ *  language, proving the inline proof copy is genuinely translated and never
+ *  the silent `?? COPY.en` fallback. Markers chosen from copy unique to one
+ *  proof each (s3 / writemode / events / errors / openapi / mfa-stepup). */
+const COMPONENT_PROBES: Record<string, string[]> = {
+  de: [
+    'Der Perimeter, den deine Bytes nie umgehen',
+    'ein Wort in der Spalte entscheidet',
+    'Der einzige Events-Code, den du je schreiben wirst',
+    'Sogar der 401',
+    'kann nicht lügen',
+    'Hochwertige Sicherheit, nativ',
+  ],
+  es: [
+    'El perímetro que tus bytes nunca eluden',
+    'una palabra en la columna decide',
+    'El único código de eventos que jamás escribirás',
+    'Incluso el 401',
+    'no puede mentir',
+    'Seguridad de alto nivel, nativa',
+  ],
+  pt: [
+    'O perímetro que os teus bytes nunca contornam',
+    'uma palavra na coluna decide',
+    'O único código de eventos que alguma vez escreverás',
+    'Até o 401',
+    'não pode mentir',
+    'Segurança de alto nível, nativa',
+  ],
+  fr: [
+    'Le périmètre que tes bytes ne contournent jamais',
+    'un mot dans la colonne décide',
+    'Le seul code événements que tu écriras jamais',
+    'Même le 401',
+    'ne peut pas mentir',
+    'Sécurité de haut niveau, native',
+  ],
+};
+
 describe('canonization — de/es/pt/fr are translated, never the English fallback', () => {
   for (const lang of ['de', 'es', 'pt', 'fr']) {
     test(`/${lang}/use-cases/developer/ carries the anatomy and is not English`, async () => {
@@ -76,6 +115,12 @@ describe('canonization — de/es/pt/fr are translated, never the English fallbac
         joined,
         `${lang} hero tagline must be the translated one — positive probe, not just absence-of-English`,
       ).toContain(TAGLINE_PROBES[lang]);
+      for (const probe of COMPONENT_PROBES[lang]) {
+        expect(
+          joined,
+          `${lang} proof-component copy must be translated — missing marker: ${probe}`,
+        ).toContain(probe);
+      }
     });
   }
 });

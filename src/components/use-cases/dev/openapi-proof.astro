@@ -16,7 +16,6 @@ import DocChrome from './doc-chrome.astro';
 
 interface Props { lang: string }
 const { lang } = Astro.props;
-const it = lang === 'it';
 
 // Gradient bot icon after every "AI" (artificial intelligence) occurrence — user 2026-12-15.
 // Lucide bot paths verbatim from fe-v3 bot-icon.svelte; stroke = primary gradient sky-400 -> indigo-400.
@@ -32,8 +31,7 @@ function iconifyAI(value: any): any {
   return value;
 }
 
-const copy = iconifyAI(it
-  ? {
+const itCopy = {
       titlePre: 'La ',
       titleAccent: 'documentazione',
       titlePost: ' non può mentire. È la route table.',
@@ -54,8 +52,9 @@ const copy = iconifyAI(it
       effettoTitle: '… a così',
       declNoteCrud: '// … CRUD derivato dalle entity decl',
       declNoteRpc: '// … azioni custom, stesso contratto',
-    }
-  : {
+    };
+
+const enCopy = {
       titlePre: '',
       titleAccent: 'Documentation',
       titlePost: ' cannot lie. It is the route table.',
@@ -76,7 +75,104 @@ const copy = iconifyAI(it
       effettoTitle: '… to this',
       declNoteCrud: '// … CRUD derived from the entity decls',
       declNoteRpc: '// … custom actions, same contract',
-    });
+    };
+
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titlePre: 'Die ',
+      titleAccent: 'Dokumentation',
+      titlePost: ' kann nicht lügen. Sie ist die Route-Table.',
+      paraA: 'Die OpenAPI™-Spec ist keine Datei, die jemand aktuell hält: sie ist die serialisierte Route-Table, live serviert von demselben Prozess, der die Requests routet —',
+      paraB: '. Es gibt keine zweite Sache, die driften könnte.',
+      mono: 'eine einzige In-Memory-Quelle',
+      byConstr: 'by construction',
+      facts: [
+        { lead: 'eine Quelle', rest: ' — makeServiceRoutes emittiert Router und Spec aus derselben Deklaration: nicht zwei synchronisierte Artefakte, ein Artefakt auf zwei Arten gelesen.' },
+        { lead: 'operationId', rest: ' — aus Method+Path abgeleitet, nie handgeschrieben: selbst Operationsnamen können nicht driften.' },
+        { lead: 'live', rest: ' — /api/v1/openapi.json reflektiert, was jetzt läuft: was du liest, ist, was der Server routet, immer.' },
+        { lead: 'RFC7807', rest: ' — selbst Errors sind Contract: typisiertes problem+json mit type/title/status/detail, nie Freitext-Strings.' },
+        { lead: 'docs pack', rest: ' — die publizierte Dokumentation wird aus derselben Spec emittiert, die die Requests routet: Portal und API erzählen nie unterschiedliche Wahrheiten.' },
+        { lead: 'lebende KB', rest: ' — die generierte Dokumentation ist derselbe Korpus, den der In-Produkt-AI-Assistant in seinen Antworten zitiert: nie eine Antwort erfunden aus erfundener Dokumentation.' },
+        { lead: 'pgvector', rest: ' — Similarity-Search über den Docs-Korpus: die semantische Suche des AI-Assistants speist sich aus derselben Quelle, die du liest.' },
+      ],
+      comeTitle: 'Von hier …',
+      effettoTitle: '… bis hier',
+      declNoteCrud: '// … CRUD abgeleitet aus den Entity-Deklarationen',
+      declNoteRpc: '// … Custom-Actions, gleicher Contract',
+    },
+  es: {
+      titlePre: 'La ',
+      titleAccent: 'documentación',
+      titlePost: ' no puede mentir. Es la route table.',
+      paraA: 'La spec OpenAPI™ no es un archivo que alguien mantiene actualizado: es la route table serializada, servida live por el mismo proceso que enruta los requests —',
+      paraB: '. No existe una segunda cosa que pueda driftar.',
+      mono: 'una sola fuente en memoria',
+      byConstr: 'por construcción',
+      facts: [
+        { lead: 'una sola fuente', rest: ' — makeServiceRoutes emite routers y spec de la misma declaración: no dos artefactos sincronizados, un artefacto leído de dos maneras.' },
+        { lead: 'operationId', rest: ' — derivado de method+path, nunca escrito a mano: incluso los nombres de operaciones no pueden driftar.' },
+        { lead: 'live', rest: ' — /api/v1/openapi.json refleja lo que corre ahora: lo que lees es lo que el servidor enruta, siempre.' },
+        { lead: 'RFC7807', rest: ' — incluso los errores son contrato: problem+json tipado con type/title/status/detail, nunca strings libres.' },
+        { lead: 'docs pack', rest: ' — la documentación publicada se emite de la misma spec que enruta los requests: portal y API nunca cuentan verdades distintas.' },
+        { lead: 'KB viva', rest: ' — la documentación generada es el mismo corpus que el asistente AI en-producto cita en sus respuestas: nunca una respuesta inventada de documentación inventada.' },
+        { lead: 'pgvector', rest: ' — similarity search sobre el corpus docs: la búsqueda semántica del asistente AI se alimenta de la misma fuente que lees tú.' },
+      ],
+      comeTitle: 'De esto …',
+      effettoTitle: '… a esto',
+      declNoteCrud: '// … CRUD derivado de las entity decls',
+      declNoteRpc: '// … acciones custom, mismo contrato',
+    },
+  pt: {
+      titlePre: 'A ',
+      titleAccent: 'documentação',
+      titlePost: ' não pode mentir. É a route table.',
+      paraA: 'A spec OpenAPI™ não é um ficheiro que alguém mantém atualizado: é a route table serializada, servida live pelo mesmo processo que encaminha os requests —',
+      paraB: '. Não existe uma segunda coisa que possa driftar.',
+      mono: 'uma só fonte em memória',
+      byConstr: 'por construção',
+      facts: [
+        { lead: 'uma só fonte', rest: ' — makeServiceRoutes emite routers e spec da mesma declaração: não dois artefactos sincronizados, um artefacto lido de duas maneiras.' },
+        { lead: 'operationId', rest: ' — derivado de method+path, nunca escrito à mão: até os nomes das operações não podem driftar.' },
+        { lead: 'live', rest: ' — /api/v1/openapi.json reflete o que corre agora: o que lês é o que o servidor encaminha, sempre.' },
+        { lead: 'RFC7807', rest: ' — até os erros são contrato: problem+json tipado com type/title/status/detail, nunca strings livres.' },
+        { lead: 'docs pack', rest: ' — a documentação publicada é emitida da mesma spec que encaminha os requests: portal e API nunca contam verdades diferentes.' },
+        { lead: 'KB viva', rest: ' — a documentação gerada é o mesmo corpus que o assistente AI no produto cita nas respostas: nunca uma resposta inventada de documentação inventada.' },
+        { lead: 'pgvector', rest: ' — similarity search sobre o corpus docs: a pesquisa semântica do assistente AI alimenta-se da mesma fonte que lês tu.' },
+      ],
+      comeTitle: 'Disto …',
+      effettoTitle: '… para isto',
+      declNoteCrud: '// … CRUD derivado das entity decls',
+      declNoteRpc: '// … ações custom, mesmo contrato',
+    },
+  fr: {
+      titlePre: 'La ',
+      titleAccent: 'documentation',
+      titlePost: ' ne peut pas mentir. C’est la route table.',
+      paraA: 'La spec OpenAPI™ n’est pas un fichier que quelqu’un maintient à jour : c’est la route table sérialisée, servie live par le même processus qui route les requêtes —',
+      paraB: '. Il n’existe pas de deuxième chose qui puisse drifter.',
+      mono: 'une seule source en mémoire',
+      byConstr: 'by construction',
+      facts: [
+        { lead: 'une seule source', rest: ' — makeServiceRoutes émet routers et spec depuis la même déclaration : pas deux artefacts synchronisés, un artefact lu de deux façons.' },
+        { lead: 'operationId', rest: ' — dérivé de method+path, jamais écrit à la main : même les noms d’opérations ne peuvent pas drifter.' },
+        { lead: 'live', rest: ' — /api/v1/openapi.json reflète ce qui tourne maintenant : ce que tu lis est ce que le serveur route, toujours.' },
+        { lead: 'RFC7807', rest: ' — même les erreurs sont un contrat : problem+json typé avec type/title/status/detail, jamais de strings libres.' },
+        { lead: 'docs pack', rest: ' — la documentation publiée est émise depuis la même spec qui route les requêtes : portail et API ne racontent jamais des vérités différentes.' },
+        { lead: 'KB vivante', rest: ' — la documentation générée est le même corpus que l’assistant AI dans le produit cite dans ses réponses : jamais une réponse inventée à partir d’une documentation inventée.' },
+        { lead: 'pgvector', rest: ' — similarity search sur le corpus docs : la recherche sémantique de l’assistant AI se nourrit de la même source que celle que tu lis.' },
+      ],
+      comeTitle: 'De ceci …',
+      effettoTitle: '… à cela',
+      declNoteCrud: '// … CRUD dérivé des entity decls',
+      declNoteRpc: '// … actions custom, même contrat',
+    },
+};
+
+const copy = iconifyAI(COPY[lang] ?? COPY.en);
 
 ---
 

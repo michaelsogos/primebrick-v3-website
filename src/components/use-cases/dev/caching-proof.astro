@@ -17,10 +17,8 @@ import DocChrome from './doc-chrome.astro';
 
 interface Props { lang: string }
 const { lang } = Astro.props;
-const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titlePre: 'La ',
       titleAccent: 'cache',
       titlePost: ' che abiliti. E mai più stale nei client.',
@@ -47,8 +45,9 @@ const copy = it
       t1: 'write db-first', t1n: 'invalidate dopo',
       t2: 'read hit', t2n: 'zero query al db',
       t3: 'redis giù', t3n: 'cade al db',
-    }
-  : {
+    };
+
+const enCopy = {
       titlePre: 'The ',
       titleAccent: 'cache',
       titlePost: ' you just enable. And never stale in clients again.',
@@ -76,6 +75,127 @@ const copy = it
       t2: 'read hit', t2n: 'zero db queries',
       t3: 'redis down', t3n: 'falls to the db',
     };
+
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titlePre: 'Die ',
+      titleAccent: 'Cache',
+      titlePost: ', die du einfach aktivierst. Und nie wieder stale in Clients.',
+      paraA: 'Jede Entity kann ohne Dev-Aufwand gecacht werden: ein Wort in der',
+      paraB: 'und die Plattform wendet Cache-Aside aus dem Lehrbuch an — server-side, wo die ganze Backend-Struktur profitiert,',
+      paraC: '. Kein Checklisten-Feature: es ist implementiert, wie es sein muss. Und im schlimmsten Fall ist ein Browser-Refresh immer das funktionierende Mittel — die Source of Truth bleibt die Datenbank, nie die Cache.',
+      mono: 'Signatur',
+      byConstr: 'by construction',
+      winNoteA: '// ← eine Zeile: server-side Cache, Best Practices inklusive',
+      winNoteB: '// ← kein TTL: immutable Daten, nie stale',
+      facts: [
+        { lead: 'DB-first', rest: ' — jeder Write geht zuerst an die Datenbank; die Invalidierung startet nach dem erfolgreichen Commit: die Race existiert by construction nicht.' },
+        { lead: 'Redis® down', rest: ' — der Read fällt zur DB durch und der Caller sieht nie einen Cache-Error: sie kann nur beschleunigen, nie korrumpieren.' },
+        { lead: 'jeder Hit', rest: ' — ist eine Query, die die DB nie ausführt: Config, Übersetzungen, Präferenzen — die meistgelesenen Daten sind die mit niedriger Kardinalität und höchster Hit-Rate.' },
+        { lead: 'TTL', rest: ' — immutable Daten: kein Ablauf; mutable Daten: der TTL deklariert den maximal möglichen Lag. Die Cache gesteht ihre Bound, versteckt sie nie.' },
+        { lead: 'version', rest: ' — das aus dem Auditable-Mixin geborene Feld wird zum ETag: dieselbe Deklaration zahlt zweimal.' },
+      ],
+      comeTitle: 'Von hier …',
+      effettoTitle: '… bis hier',
+      srcTitle: '@Cached in der Signatur',
+      srcNote: 'die Cache, die du deklarierst',
+      midTitle: 'der Platform-Wrapper',
+      midNote: 'cache-aside, einmal geschrieben',
+      t1: 'write db-first', t1n: 'danach invalidieren',
+      t2: 'read hit', t2n: 'null DB-Queries',
+      t3: 'redis down', t3n: 'fällt zur DB',
+    },
+  es: {
+      titlePre: 'La ',
+      titleAccent: 'caché',
+      titlePost: ' que simplemente activas. Y nunca más stale en clientes.',
+      paraA: 'Cada entidad puede ser cacheada sin esfuerzo dev: una palabra en la',
+      paraB: 'y la plataforma aplica cache-aside de manual — server-side, donde toda la estructura backend se beneficia,',
+      paraC: '. No es una feature de checklist: está implementada como debe ser. Y en el peor caso, un refresh del browser es siempre el remedio que funciona — la fuente de verdad sigue siendo la base de datos, nunca la caché.',
+      mono: 'firma',
+      byConstr: 'por construcción',
+      winNoteA: '// ← una línea: caché server-side, best practices incluidas',
+      winNoteB: '// ← sin TTL: dato inmutable, nunca stale',
+      facts: [
+        { lead: 'DB-first', rest: ' — cada escritura va a la base de datos primero; la invalidación parte tras el commit exitoso: la carrera no existe por construcción.' },
+        { lead: 'Redis® caído', rest: ' — la lectura cae a la DB y el caller nunca ve un error de caché: solo puede acelerar, nunca corromper.' },
+        { lead: 'cada hit', rest: ' — es una query que la DB nunca ejecuta: config, traducciones, preferencias — los datos más leídos son los de cardinalidad baja y hit rate altísimo.' },
+        { lead: 'TTL', rest: ' — dato inmutable: sin expiración; dato mutable: el TTL declara el máximo retraso posible. La caché confiesa su bound, nunca lo esconde.' },
+        { lead: 'version', rest: ' — el campo nacido del mixin Auditable se convierte en el ETag: la misma declaración paga dos veces.' },
+      ],
+      comeTitle: 'De esto …',
+      effettoTitle: '… a esto',
+      srcTitle: '@Cached en la firma',
+      srcNote: 'la caché que declaras',
+      midTitle: 'el wrapper de plataforma',
+      midNote: 'cache-aside, escrito una vez',
+      t1: 'write db-first', t1n: 'invalidar después',
+      t2: 'read hit', t2n: 'cero queries al db',
+      t3: 'redis caído', t3n: 'cae al db',
+    },
+  pt: {
+      titlePre: 'A ',
+      titleAccent: 'cache',
+      titlePost: ' que simplesmente ativas. E nunca mais stale nos clientes.',
+      paraA: 'Cada entidade pode ser cacheada sem esforço dev: uma palavra na',
+      paraB: 'e a plataforma aplica cache-aside de manual — server-side, onde toda a estrutura backend beneficia,',
+      paraC: '. Não é uma feature de checklist: está implementada como deve ser. E no pior caso, um refresh do browser é sempre o remédio que funciona — a fonte de verdade continua a ser a base de dados, nunca a cache.',
+      mono: 'assinatura',
+      byConstr: 'por construção',
+      winNoteA: '// ← uma linha: cache server-side, best practices incluídas',
+      winNoteB: '// ← sem TTL: dado imutável, nunca stale',
+      facts: [
+        { lead: 'DB-first', rest: ' — cada escrita vai primeiro à base de dados; a invalidação parte após o commit bem-sucedido: a corrida não existe por construção.' },
+        { lead: 'Redis® em baixo', rest: ' — a leitura cai para a BD e o caller nunca vê um erro de cache: só pode acelerar, nunca corromper.' },
+        { lead: 'cada hit', rest: ' — é uma query que a BD nunca executa: config, traduções, preferências — os dados mais lidos são os de cardinalidade baixa e hit rate altíssimo.' },
+        { lead: 'TTL', rest: ' — dado imutável: sem expiração; dado mutável: o TTL declara o máximo atraso possível. A cache confessa o seu bound, nunca o esconde.' },
+        { lead: 'version', rest: ' — o campo nascido do mixin Auditable torna-se o ETag: a mesma declaração paga duas vezes.' },
+      ],
+      comeTitle: 'Disto …',
+      effettoTitle: '… para isto',
+      srcTitle: '@Cached na assinatura',
+      srcNote: 'a cache que declaras',
+      midTitle: 'o wrapper de plataforma',
+      midNote: 'cache-aside, escrito uma vez',
+      t1: 'write db-first', t1n: 'invalidar depois',
+      t2: 'read hit', t2n: 'zero queries à bd',
+      t3: 'redis em baixo', t3n: 'cai para a bd',
+    },
+  fr: {
+      titlePre: 'La ',
+      titleAccent: 'cache',
+      titlePost: ' que tu actives, c’est tout. Et plus jamais stale dans les clients.',
+      paraA: 'Chaque entité peut être cachée sans effort dev : un mot dans la',
+      paraB: 'et la plateforme applique le cache-aside de manuel — server-side, où toute la structure backend en profite,',
+      paraC: '. Pas une feature de checklist : elle est implémentée comme elle doit l’être. Et au pire, un refresh du browser est toujours le remède qui marche — la source de vérité reste la base de données, jamais la cache.',
+      mono: 'signature',
+      byConstr: 'by construction',
+      winNoteA: '// ← une ligne : cache server-side, best practices incluses',
+      winNoteB: '// ← pas de TTL : donnée immutable, jamais stale',
+      facts: [
+        { lead: 'DB-first', rest: ' — chaque écriture va d’abord à la base de données ; l’invalidation part après le commit réussi : la course n’existe pas by construction.' },
+        { lead: 'Redis® down', rest: ' — la lecture retombe sur la DB et le caller ne voit jamais d’erreur de cache : elle ne peut qu’accélérer, jamais corrompre.' },
+        { lead: 'chaque hit', rest: ' — est une query que la DB n’exécute jamais : config, traductions, préférences — les données les plus lues sont celles à cardinalité basse et hit rate très haut.' },
+        { lead: 'TTL', rest: ' — donnée immutable : pas d’expiration ; donnée mutable : le TTL déclare le maximum de retard possible. La cache confesse sa bound, ne la cache jamais.' },
+        { lead: 'version', rest: ' — le champ né du mixin Auditable devient l’ETag : la même déclaration paie deux fois.' },
+      ],
+      comeTitle: 'De ceci …',
+      effettoTitle: '… à cela',
+      srcTitle: '@Cached dans la signature',
+      srcNote: 'la cache que tu déclares',
+      midTitle: 'le wrapper de plateforme',
+      midNote: 'cache-aside, écrit une fois',
+      t1: 'write db-first', t1n: 'invalider après',
+      t2: 'read hit', t2n: 'zéro queries à la db',
+      t3: 'redis down', t3n: 'tombe sur la db',
+    },
+};
+
+const copy = COPY[lang] ?? COPY.en;
 ---
 
 <section data-caching-proof class="px-6 py-24">
