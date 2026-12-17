@@ -46,6 +46,16 @@ describe('canonization — the canonical page renders the approved dev-c content
   }
 });
 
+/** Positive translation probes — the hero tagline per language, byte-exact from
+ *  the canonical module. A page that falls back to English for its hero is the
+ *  fallback regression, whatever the rest of the fragments say. */
+const TAGLINE_PROBES: Record<string, string> = {
+  de: 'Schreib eine Klasse. Alles andere wird abgeleitet.',
+  es: 'Escribe una clase. Todo lo demás se deriva.',
+  pt: 'Escreve uma classe. Tudo o resto deriva.',
+  fr: 'Écris une classe. Tout le reste dérive.',
+};
+
 describe('canonization — de/es/pt/fr are translated, never the English fallback', () => {
   for (const lang of ['de', 'es', 'pt', 'fr']) {
     test(`/${lang}/use-cases/developer/ carries the anatomy and is not English`, async () => {
@@ -62,6 +72,10 @@ describe('canonization — de/es/pt/fr are translated, never the English fallbac
         fragments,
         `${lang} visible text identical to the English baseline — the fallback regression: canonization without translation is not conformance`,
       ).not.toEqual(enBaseline.fragments);
+      expect(
+        joined,
+        `${lang} hero tagline must be the translated one — positive probe, not just absence-of-English`,
+      ).toContain(TAGLINE_PROBES[lang]);
     });
   }
 });
