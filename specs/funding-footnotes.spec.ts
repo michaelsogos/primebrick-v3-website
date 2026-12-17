@@ -5,13 +5,13 @@
 // while the link carries the source. Non-competitors (OpenAI, Glassdoor,
 // Hetzner) may be named. OpenAI cost is framed as a usage assumption.
 import { describe, it, expect, beforeAll } from 'vitest';
+import { resolveBase } from './support/base-url.mjs';
 
 // Asserted against the LIVE rendered page (end-user contract), not the
 // .astro source — the copy was extracted into i18n modules in R3-T2, so
 // source-grepping would test file layout, not what the user sees.
 // Requires the dev server on http://localhost:4321 (override with BASE_URL).
-const envBase = process.env.BASE_URL ?? '';
-const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+const BASE = resolveBase();
 
 let page = '';
 let faqBlock = '';

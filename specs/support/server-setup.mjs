@@ -18,9 +18,22 @@
 
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
+import { writeFileSync, rmSync } from 'node:fs';
+import { endpointFilePath } from './base-url.mjs';
 
 const DEV_DEFAULT = 'http://localhost:4321';
 const BOOT_TIMEOUT_MS = 120000;
+
+// The endpoint file IS the handoff: the 3.16.2 CI log proved process.env
+// mutations never reliably reach spec workers (205 tests hit the 4321
+// fallback on a healthy ephemeral server). The file is deterministic under
+// every pool/isolate configuration. Reuse and explicit-override modes must
+// suppress any stale file — a leftover would shadow a healthy dev server.
+function suppressStaleEndpointFile() {
+  try {
+    rmSync(endpointFilePath, { force: true });
+  } catch {}
+}
 
 // Reuse readiness means 200, not "some response": a corrupted dev server
 // (e.g. its vite optimize-deps invalidated by another process — empirical:
@@ -82,6 +95,7 @@ export default async function setup() {
   // Path 1 — explicit external override: the caller owns the server.
   const explicit = process.env.SPECS_HARNESS_BASE_SET_EXTERNALLY === undefined && process.env.BASE_URL;
   if (explicit && /^https?:\/\//.test(explicit)) {
+    suppressStaleEndpointFile();
     console.log(`[server-harness] BASE_URL externally set → ${explicit} — nothing booted`);
     return () => {};
   }
@@ -89,6 +103,7 @@ export default async function setup() {
   // Path 2 — reuse a live dev server, never disturb it.
   const forceEphemeral = process.env.SPECS_FORCE_EPHEMERAL === '1';
   if (!forceEphemeral && (await serves(`${DEV_DEFAULT}/en/`))) {
+    suppressStaleEndpointFile();
     console.log('[server-harness] dev server already listening on 4321 → reusing, nothing booted');
     return () => {};
   }
@@ -157,9 +172,14 @@ export default async function setup() {
   console.log(`[server-harness] pre-warmed ${warmPaths.length} routes in ${((Date.now() - warmStart) / 1000).toFixed(1)}s`);
 
   process.env.BASE_URL = base;
-  console.log(`[server-harness] ephemeral server serving at ${base} — BASE_URL injected for workers`);
+  // the handoff that actually reaches workers — deterministic under every
+  // pool configuration, unlike the env mutation (kept above as belt, the
+  // file is the suspenders the resolution helper reads)
+  writeFileSync(endpointFilePath, JSON.stringify({ base, pid: child.pid, started_at: new Date().toISOString() }));
+  console.log(`[server-harness] ephemeral server serving at ${base} — endpoint file written for workers`);
 
   return async function teardown() {
+    suppressStaleEndpointFile();
     if (process.platform === 'win32') {
       // astro dev may spawn children — kill the tree
       spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });

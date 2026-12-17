@@ -3,8 +3,9 @@
 // are the byte-exact copy mandate authored in the plan; anti-leak probes assert
 // the EN canonical marketing copy must NOT leak onto localized pages.
 import { describe, it, expect, beforeAll } from 'vitest';
+import { resolveBase } from './support/base-url.mjs';
 
-const BASE = 'http://localhost:4321';
+const BASE = resolveBase();
 
 type LangSpine = {
   casesWord: string; // menu "all" label + title fragment consistency anchor

@@ -4,9 +4,9 @@
 // paragraphs); content and links are preserved. Applies to EN and IT.
 // Requires the dev server on http://localhost:4321 (override with BASE_URL).
 import { describe, it, expect, beforeAll } from 'vitest';
+import { resolveBase } from './support/base-url.mjs';
 
-const envBase = process.env.BASE_URL ?? '';
-const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+const BASE = resolveBase();
 
 function extractSourcesAnswers(html: string): string[] {
   // the sources block: details elements following the sources title marker
