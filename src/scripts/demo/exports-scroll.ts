@@ -27,7 +27,7 @@ export function initExportsScroll(): void {
     const railFill = document.getElementById('rail-fill');
     const dotsContainer = document.getElementById('dots');
     const phaseLabel = document.getElementById('phase-label');
-    const canvas = document.getElementById('canvas');
+    const canvas = document.getElementById('canvas')!;
     if (!track || !screenMock || !contentArea) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -127,9 +127,9 @@ export function initExportsScroll(): void {
 
     // ===== Main update loop =====
     function update() {
-      const rect = track.getBoundingClientRect();
+      const rect = track!.getBoundingClientRect();
       const vh = window.innerHeight;
-      const totalScroll = track.offsetHeight - vh;
+      const totalScroll = track!.offsetHeight - vh;
       const scrolled = Math.max(0, -rect.top);
       const progress = clamp01(scrolled / totalScroll);
 
@@ -163,7 +163,7 @@ export function initExportsScroll(): void {
       if (claimFinalEl) {
         const lastPh = PHASES[PHASES.length - 1];
         const lastDur = lastPh.end - lastPh.start;
-        claimFinalEl.style.opacity = smoothstep(lastPh.start + lastDur * 0.3, lastPh.start + lastDur * 0.7, progress);
+        claimFinalEl.style.opacity = String(smoothstep(lastPh.start + lastDur * 0.3, lastPh.start + lastDur * 0.7, progress));
       }
 
       // ===== Phase tracking =====
@@ -210,7 +210,7 @@ export function initExportsScroll(): void {
       // No horizontal slide — mock stays centered
       const tx = 0;
       const ty = lerp(0, 8, pShrinkFeatures) * (1 - pZoomBack);
-      screenMock.style.transform = `translate(-50%, -50%) scale(${scale}) translate(${tx}%, ${ty}%)`;
+      screenMock!.style.transform = `translate(-50%, -50%) scale(${scale}) translate(${tx}%, ${ty}%)`;
 
       // ===== Modal preview (export dialog over mock) =====
       // Phase 1: fade in after claim-1, HOLD, fade out at end of phase 1
@@ -236,12 +236,12 @@ export function initExportsScroll(): void {
       const annChoicebox = document.getElementById('ann-export-choicebox');
       const annChoiceboxRbac = document.getElementById('ann-export-choicebox-rbac');
       const annCtaReal = document.getElementById('ann-export-cta-real');
-      const lineChoicebox = document.getElementById('line-export-choicebox');
-      const dotChoicebox = document.getElementById('dot-export-choicebox');
-      const lineChoiceboxRbac = document.getElementById('line-export-choicebox-rbac');
-      const dotChoiceboxRbac = document.getElementById('dot-export-choicebox-rbac');
-      const lineCtaReal = document.getElementById('line-export-cta-real');
-      const dotCtaReal = document.getElementById('dot-export-cta-real');
+      const lineChoicebox = document.getElementById('line-export-choicebox') as SVGLineElement | null;
+      const dotChoicebox = document.getElementById('dot-export-choicebox') as SVGCircleElement | null;
+      const lineChoiceboxRbac = document.getElementById('line-export-choicebox-rbac') as SVGLineElement | null;
+      const dotChoiceboxRbac = document.getElementById('dot-export-choicebox-rbac') as SVGCircleElement | null;
+      const lineCtaReal = document.getElementById('line-export-cta-real') as SVGLineElement | null;
+      const dotCtaReal = document.getElementById('dot-export-cta-real') as SVGCircleElement | null;
 
       if (progress < ph3.start + ph3Dur * 0.40 - 0.001 || progress > ph3.end + 0.001) {
         if (annChoicebox) annChoicebox.style.opacity = '0';
@@ -290,7 +290,7 @@ export function initExportsScroll(): void {
               annChoicebox.style.left = leftPx + 'px';
               annChoicebox.style.top = topPx + 'px';
               annChoicebox.style.width = annWidth + 'px';
-              const card = annChoicebox.querySelector('.ann-card');
+              const card = annChoicebox.querySelector<HTMLElement>('.ann-card');
               if (card) card.style.width = annWidth + 'px';
               // Horizontal connector: from right-center of annotation to left of modal (same Y = label centerY)
               const dotX = leftPx + annWidth;
@@ -312,7 +312,7 @@ export function initExportsScroll(): void {
               annChoiceboxRbac.style.left = leftPx + 'px';
               annChoiceboxRbac.style.top = topPx + 'px';
               annChoiceboxRbac.style.width = annWidth + 'px';
-              const card = annChoiceboxRbac.querySelector('.ann-card');
+              const card = annChoiceboxRbac.querySelector<HTMLElement>('.ann-card');
               if (card) card.style.width = annWidth + 'px';
               // Horizontal connector: from right-center of annotation to left of modal (same Y)
               const dotX = leftPx + annWidth;
@@ -331,7 +331,7 @@ export function initExportsScroll(): void {
               annCtaReal.style.left = leftPx + 'px';
               annCtaReal.style.top = topPx + 'px';
               annCtaReal.style.width = annWidth + 'px';
-              const card = annCtaReal.querySelector('.ann-card');
+              const card = annCtaReal.querySelector<HTMLElement>('.ann-card');
               if (card) card.style.width = annWidth + 'px';
               const dotX = leftPx + annWidth / 2;
               const dotY = topPx;
@@ -405,7 +405,7 @@ export function initExportsScroll(): void {
       }
 
       // ===== Per-sub extraction + annotation =====
-      const contentRect = contentArea.getBoundingClientRect();
+      const contentRect = contentArea!.getBoundingClientRect();
 
       // Track which exIds are currently active (for shared overlays)
       const activeExIds = new Set<string>();
@@ -413,8 +413,8 @@ export function initExportsScroll(): void {
       SUBS.forEach(sub => {
         const exEl = document.getElementById(sub.exId);
         const annEl = document.getElementById(sub.annId);
-        const line = document.getElementById(sub.lineId);
-        const dot = document.getElementById(sub.dotId);
+        const line = document.getElementById(sub.lineId) as SVGLineElement | null;
+        const dot = document.getElementById(sub.dotId) as SVGCircleElement | null;
         if (!exEl || !annEl) return;
 
         const ph = PHASES[sub.phaseIdx];
@@ -582,7 +582,7 @@ export function initExportsScroll(): void {
             let targetIcon = null;
             dockIcons.forEach(ic => { if (ic.classList.contains('selected')) targetIcon = ic; });
             if (!targetIcon && dockIcons.length > 0) targetIcon = dockIcons[0];
-            const iconR = targetIcon ? targetIcon.getBoundingClientRect() : dock?.getBoundingClientRect();
+            const iconR = (targetIcon ? targetIcon.getBoundingClientRect() : dock?.getBoundingClientRect())!;
 
             const annW = 240;
             const annH = annEl.offsetHeight || 90;
@@ -639,8 +639,8 @@ export function initExportsScroll(): void {
           if (progress < ph.start - 0.001 || progress > phReassembly.end + 0.001) {
             const toolbarFilters0 = document.getElementById('src-toolbar-filters');
             const toolbarBulk0 = document.getElementById('src-toolbar-bulk');
-            if (toolbarFilters0) { toolbarFilters0.style.display = 'flex'; toolbarFilters0.style.opacity = 1; }
-            if (toolbarBulk0) { toolbarBulk0.style.display = 'none'; toolbarBulk0.style.opacity = 0; }
+            if (toolbarFilters0) { toolbarFilters0.style.display = 'flex'; toolbarFilters0.style.opacity = '1'; }
+            if (toolbarBulk0) { toolbarBulk0.style.display = 'none'; toolbarBulk0.style.opacity = '0'; }
             exEl.style.opacity = '0';
             annEl.style.opacity = '0';
             if (line) line.classList.remove('visible');
@@ -692,14 +692,14 @@ export function initExportsScroll(): void {
           if (toolbarFilters && toolbarBulk) {
             if (pToggle < 0.5) {
               toolbarFilters.style.display = 'flex';
-              toolbarFilters.style.opacity = clamp01(1 - pToggle * 2);
+              toolbarFilters.style.opacity = String(clamp01(1 - pToggle * 2));
               toolbarBulk.style.display = 'none';
-              toolbarBulk.style.opacity = 0;
+              toolbarBulk.style.opacity = '0';
             } else {
               toolbarFilters.style.display = 'none';
-              toolbarFilters.style.opacity = 0;
+              toolbarFilters.style.opacity = '0';
               toolbarBulk.style.display = 'flex';
-              toolbarBulk.style.opacity = clamp01((pToggle - 0.5) * 2);
+              toolbarBulk.style.opacity = String(clamp01((pToggle - 0.5) * 2));
             }
           }
 
@@ -732,7 +732,7 @@ export function initExportsScroll(): void {
             annEl.style.left = leftPx1 + 'px';
             annEl.style.top = topPx1 + 'px';
             annEl.style.width = annWidth + 'px';
-            const card1 = annEl.querySelector('.ann-card');
+            const card1 = annEl.querySelector<HTMLElement>('.ann-card');
             if (card1) card1.style.width = annWidth + 'px';
 
             // Connector: vertical line from bottom-center of annotation to top-center of Export button

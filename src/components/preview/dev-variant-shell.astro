@@ -1,0 +1,320 @@
+---
+import DocChrome from './doc-chrome.astro';
+/**
+ * Shared shell for the developer-persona preview variants (dev-a/dev-b/dev-c).
+ * The variants differ ONLY in copy — same section structure, so the user
+ * compares narrative spines, not layouts. The entity code sample is the REAL
+ * API (verified: primebrick-us-v3/emailsender email_template_entity.ts) —
+ * hardcoded here once because it is truth, not copy.
+ */
+import { translations, type LangCode } from '../../i18n/translations';
+import { getPersonasCopy, pickLang } from '../../i18n/use-cases';
+import { personaPageCommonCopy } from '../../i18n/use-cases/pages/common';
+import Head from '../astro/Head.astro';
+import TopBanner from '../astro/TopBanner.astro';
+import Nav from '../astro/Nav.astro';
+import Footer from '../astro/Footer.astro';
+import '../../styles/global.css';
+
+interface DevVariantCopy {
+  metaTitle: string;
+  metaDescription: string;
+  personaBadge: string;
+  heroTagline: string;
+  heroIntro: string;
+  changes: Array<{ title: string; body: string; icon: string }>;
+  dayInLife: { title: string; steps: Array<{ time: string; title: string; body: string }> };
+  comparison: {
+    title: string;
+    beforeLabel: string;
+    withPrimebrickLabel: string;
+    rows: Array<{ before: string; withPrimebrick: string }>;
+  };
+  capabilities: string[];
+  faqTitle: string;
+  faq: Array<{ q: string; a: string }>;
+  bottomCta: { title: string; body: string };
+  /** Optional HOW layer (v2) — mechanism-level proof sections. Variants
+   *  without it simply don't render the section. */
+  wired?: {
+    title: string;
+    agentChain: { title: string; steps: Array<{ title: string; body: string }> };
+    eventChain: { title: string; steps: Array<{ title: string; body: string }> };
+    detailsTitle: string;
+    details: Array<{ title: string; body: string }>;
+  };
+  /** Optional SHOW layer (v3) — real captured artifacts, not narration.
+   *  The routes/MCP lines are verbatim fragments from the live openapi.json
+   *  of a running Primebrick service (captured 2026-12-11, :3001). */
+  artifacts?: {
+    title: string;
+    intro: string;
+    windows: Array<{ title: string; caption: string; lines: string[] }>;
+    demosTitle: string;
+    demos: Array<{ label: string; href: string }>;
+  };
+  /** Optional proof wall (v4) — per-feature mashup blocks pairing the real
+   *  mechanism (code/doc artifact) with real captured UI frames from the
+   *  live product. Frames are static PNG captures of the REAL frontend
+   *  (fe-v3 marketing-capture suite) — never illustrations. */
+  proofWall?: {
+    title: string;
+    intro: string;
+    blocks: Array<{
+      title: string;
+      body: string;
+      code?: { windowTitle: string; lines: string[]; caption: string };
+      image?: { src: string; alt: string; caption: string };
+      reverse?: boolean;
+    }>;
+  };
+}
+
+interface Props {
+  lang: LangCode;
+  copy: DevVariantCopy;
+}
+
+const { lang: langCode, copy: page } = Astro.props;
+const t = translations[langCode] ?? translations.en;
+const pc = getPersonasCopy(langCode);
+const common = pickLang(personaPageCommonCopy, langCode);
+const isEn = langCode === 'en';
+const docsPath = 'https://docs.primebrick.dev';
+const contactHref = isEn ? '/en/contact/' : `/${langCode}/contact/`;
+const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
+---
+
+<!doctype html>
+<html lang={langCode}>
+  <head>
+    <Head lang={langCode} title={page.metaTitle} description={page.metaDescription} pagePath="use-cases/developer" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-sky-500/10 blur-[120px]"></div>
+      <div class="absolute top-1/3 -right-40 h-[400px] w-[400px] rounded-full bg-sky-500/10 blur-[100px]"></div>
+      <div class="absolute bottom-0 -left-40 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[100px]"></div>
+    </div>
+
+    <TopBanner text={t.banner.text} href={investorsHref} />
+
+    <Nav currentLang={langCode} activePersona="developer" />
+
+    <main class="relative z-10">
+      <section class="px-6 pt-20 pb-12">
+        <div class="mx-auto max-w-5xl">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1.5 text-xs font-medium text-sky-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+            {page.personaBadge}
+          </div>
+          <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{pc.developer.name}</h1>
+          <p class="mt-3 text-xl font-medium text-sky-400">{page.heroTagline}</p>
+          <p class="mt-4 max-w-2xl text-lg text-slate-400">{page.heroIntro}</p>
+          {(page as { heroVerse?: string }).heroVerse && (
+            <p data-hero-verse class="mt-4 max-w-2xl text-lg" style="color: #a5b4fc; font-style: italic; border-left: 3px solid #6366f1; padding-left: 0.9rem; line-height: 1.6; white-space: pre-line;">{(page as { heroVerse?: string }).heroVerse}</p>
+          )}
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href={docsPath} class="rounded-xl bg-gradient-to-r from-sky-500 to-cyan-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition-all hover:scale-105" target="_blank" rel="noopener">{common.readDocs}</a>
+            <a href={contactHref} class="rounded-xl border border-slate-700 bg-slate-900/50 px-5 py-2.5 text-sm font-semibold text-slate-200 transition-all hover:border-sky-500 hover:text-sky-400">{common.getInTouch}</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-6 pb-16">
+        <div class="mx-auto max-w-5xl">
+          <p data-entity-title class="mb-2 font-mono text-xs"><span class="text-sky-400">customer.entity.ts</span><span class="text-slate-500"> — {isEn ? 'the whole story' : 'tutta la storia'}</span></p>
+          <div class="overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl backdrop-blur-sm">
+            <DocChrome path="/dal/dev/entities" />
+            <pre class="p-4 text-xs font-mono leading-relaxed text-slate-300 overflow-x-auto"><span class="text-violet-400">import</span> &lbrace; Column, Entity, Key, Auditable, Deletable, EntityBase, <span class="text-violet-400">type</span> UUID &rbrace; <span class="text-violet-400">from</span> <span class="text-emerald-400">'@primebrick/dal-pg'</span>;
+
+<span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">'customers'</span>)
+<span class="text-violet-400">export class</span> <span class="text-sky-400">CustomerEntity</span> <span class="text-violet-400">extends</span> Deletable(Auditable(EntityBase)) &lbrace;
+  <span class="text-violet-400">@Key</span>()
+  <span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">'uuid'</span> &rbrace;)
+  uuid<span class="text-slate-500">:</span> <span class="text-sky-400">UUID</span>;
+
+  <span class="text-violet-400">@Column</span>(&lbrace; length: <span class="text-amber-400">200</span>, nullable: <span class="text-amber-400">false</span> &rbrace;)
+  display_name<span class="text-slate-500">:</span> <span class="text-sky-400">string</span>;
+
+  <span class="text-violet-400">@Column</span>(&lbrace; length: <span class="text-amber-400">100</span>, nullable: <span class="text-amber-400">true</span> &rbrace;)
+  tax_code<span class="text-slate-500">?:</span> <span class="text-sky-400">string</span>;
+&rbrace;
+</pre>
+          </div>
+          <p data-entity-caption class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">{isEn
+            ? 'No generation step. Start the service — the CRUD API, the OpenAPI spec, the admin UI and the audit trail now exist. You never wrote them.'
+            : 'Nessun passo di generazione. Avvia il servizio — la CRUD API, la specifica OpenAPI, la admin UI e l’audit trail ora esistono. Non li hai mai scritti.'}</p>
+        </div>
+      </section>
+
+      <slot />
+
+      {page.artifacts && (
+        <section class="px-6 pb-16">
+          <div class="mx-auto max-w-5xl">
+            <h2 class="text-2xl font-bold text-white sm:text-3xl">{page.artifacts.title}</h2>
+            <p class="mt-3 max-w-3xl text-sm text-slate-400">{page.artifacts.intro}</p>
+            <div class="mt-8 grid gap-5 lg:grid-cols-3">
+              {page.artifacts.windows.map((win) => (
+                <div class="overflow-hidden rounded-xl border border-slate-800/50 bg-slate-950/80 shadow-xl">
+                  <div class="flex items-center gap-2 border-b border-slate-800/50 px-3 py-1.5">
+                    <div class="flex gap-1"><span class="h-2 w-2 rounded-full bg-red-500/70"></span><span class="h-2 w-2 rounded-full bg-yellow-500/70"></span><span class="h-2 w-2 rounded-full bg-green-500/70"></span></div>
+                    <span class="ml-1 text-[10px] font-mono text-slate-500">{win.title}</span>
+                  </div>
+                  <pre class="p-3 text-[11px] font-mono leading-relaxed text-emerald-300/90 overflow-x-auto">{win.lines.join('\n')}</pre>
+                  <div class="border-t border-slate-800/50 px-3 py-2 text-[10px] leading-relaxed text-slate-500">{win.caption}</div>
+                </div>
+              ))}
+            </div>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <span class="text-sm font-semibold text-white">{page.artifacts.demosTitle}</span>
+              {page.artifacts.demos.map((demo) => (
+                <a href={demo.href} class="rounded-full border border-sky-500/40 bg-sky-500/10 px-4 py-1.5 text-xs font-medium text-sky-300 transition-all hover:border-sky-400 hover:bg-sky-500/20">{demo.label} →</a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {page.proofWall && (
+        <section class="px-6 py-16 border-t border-slate-800/30">
+          <div class="mx-auto max-w-6xl">
+            <h2 class="text-2xl font-bold text-white sm:text-3xl">{page.proofWall.title}</h2>
+            <p class="mt-3 max-w-3xl text-sm text-slate-400">{page.proofWall.intro}</p>
+            <div class="mt-12 space-y-16">
+              {page.proofWall.blocks.map((block) => (
+                <div class={`grid items-center gap-8 lg:grid-cols-2 ${block.reverse ? 'lg:[&>*:first-child]:order-2' : ''}`}>
+                  <div>
+                    <h3 class="text-xl font-semibold text-white">{block.title}</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-400" set:html={block.body} />
+                    {block.code && (
+                      <div class="mt-5 overflow-hidden rounded-xl border border-slate-800/50 bg-slate-950/80 shadow-xl">
+                        <div class="flex items-center gap-2 border-b border-slate-800/50 px-3 py-1.5">
+                          <div class="flex gap-1"><span class="h-2 w-2 rounded-full bg-red-500/70"></span><span class="h-2 w-2 rounded-full bg-yellow-500/70"></span><span class="h-2 w-2 rounded-full bg-green-500/70"></span></div>
+                          <span class="ml-1 text-[10px] font-mono text-slate-500">{block.code.windowTitle}</span>
+                        </div>
+                        <pre class="p-3 text-[11px] font-mono leading-relaxed text-sky-300/90 overflow-x-auto">{block.code.lines.join('\n')}</pre>
+                        <div class="border-t border-slate-800/50 px-3 py-2 text-[10px] leading-relaxed text-slate-500" set:html={block.code.caption} />
+                      </div>
+                    )}
+                  </div>
+                  {block.image && (
+                    <figure class="overflow-hidden rounded-xl border border-slate-700/50 bg-slate-900/40 shadow-2xl">
+                      <img src={block.image.src} alt={block.image.alt} class="w-full" loading="lazy" />
+                      <figcaption class="border-t border-slate-800/50 px-4 py-2.5 text-[11px] leading-relaxed text-slate-500" set:html={block.image.caption} />
+                    </figure>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section class="px-6 py-16 border-t border-slate-800/30">
+        <div class="mx-auto max-w-5xl">
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">{common.whatChangesTitle}</h2>
+          <div class="mt-10 grid gap-6 sm:grid-cols-2">
+            {page.changes.map((change) => (
+              <div class="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm">
+                <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/20 text-sky-400"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" set:html={change.icon} /></div>
+                <h3 class="text-lg font-semibold text-white" set:html={change.title} />
+                <p class="mt-2 text-sm text-slate-400" set:html={change.body} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {page.wired && (
+        <section class="px-6 py-16 border-t border-slate-800/30">
+          <div class="mx-auto max-w-5xl">
+            <h2 class="text-2xl font-bold text-white sm:text-3xl">{page.wired.title}</h2>
+            <div class="mt-10 grid gap-6 lg:grid-cols-2">
+              {[page.wired.agentChain, page.wired.eventChain].map((chain) => (
+                <div class="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm">
+                  <h3 class="text-lg font-semibold text-sky-400">{chain.title}</h3>
+                  <ol class="mt-5 space-y-4">
+                    {chain.steps.map((step, i) => (
+                      <li class="flex gap-3">
+                        <span class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-sky-500/40 bg-sky-500/10 text-xs font-mono text-sky-300">{i + 1}</span>
+                        <div>
+                          <div class="text-sm font-semibold text-white">{step.title}</div>
+                          <div class="mt-0.5 text-xs leading-relaxed text-slate-400" set:html={step.body} />
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+            <h3 class="mt-12 text-lg font-semibold text-white">{page.wired.detailsTitle}</h3>
+            <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {page.wired.details.map((detail) => (
+                <div class="rounded-xl border border-slate-800/50 bg-slate-900/30 p-4 backdrop-blur-sm">
+                  <div class="text-sm font-semibold text-sky-300">{detail.title}</div>
+                  <div class="mt-1 text-xs leading-relaxed text-slate-400" set:html={detail.body} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section class="px-6 py-16 border-t border-slate-800/30">
+        <div class="mx-auto max-w-5xl">
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">{page.dayInLife.title}</h2>
+          <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {page.dayInLife.steps.map((step) => (
+              <div class="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-5 backdrop-blur-sm"><div class="text-xs font-mono text-sky-400">{step.time}</div><h3 class="mt-1 text-sm font-semibold text-white">{step.title}</h3><p class="mt-1 text-xs text-slate-400">{step.body}</p></div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="px-6 py-16 border-t border-slate-800/30">
+        <div class="mx-auto max-w-5xl">
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">{page.comparison.title}</h2>
+          <div class="mt-8 overflow-hidden rounded-2xl border border-slate-800/50">
+            <div class="grid grid-cols-2 bg-slate-900/50 text-xs font-semibold text-slate-400"><div class="p-4 text-slate-500">{page.comparison.beforeLabel}</div><div class="border-l border-slate-800/50 p-4 text-sky-400">{page.comparison.withPrimebrickLabel}</div></div>
+            {page.comparison.rows.map((row, i) => (
+              <div class={i % 2 === 1 ? 'grid grid-cols-2 border-t border-slate-800/50 text-sm bg-slate-900/20' : 'grid grid-cols-2 border-t border-slate-800/50 text-sm'}><div class="p-4 text-slate-500" set:html={row.before} /><div class="border-l border-slate-800/50 p-4 border-l-2 border-l-emerald-400/40 text-slate-200" set:html={row.withPrimebrick} /></div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="px-6 py-16 border-t border-slate-800/30">
+        <div class="mx-auto max-w-5xl">
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">{common.capabilitiesTitle}</h2>
+          <div class="mt-6 flex flex-wrap gap-3">
+            {page.capabilities.map((capability) => (
+              <span class="rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-2 text-sm text-sky-300">{capability}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="px-6 py-16 border-t border-slate-800/30">
+        <div class="mx-auto max-w-3xl">
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">{page.faqTitle}</h2>
+          <div class="mt-8 space-y-4">
+            {page.faq.map((item) => (
+              <details class="group rounded-xl border border-slate-800/50 bg-slate-900/30 p-5 backdrop-blur-sm">
+                <summary class="cursor-pointer list-none text-sm font-semibold text-white">
+                  {item.q}
+                  <span class="float-right text-slate-500 group-open:rotate-180 transition-transform"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <p class="mt-3 text-sm text-slate-400" set:html={item.a} />
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <Footer currentLang={langCode} finalCtaTitle={page.bottomCta.title} finalCtaText={page.bottomCta.body} />
+  </body>
+</html>

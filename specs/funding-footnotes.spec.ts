@@ -4,14 +4,26 @@
 // anonymized ("leading vendors' public pricing pages, accessed yyyy-mm")
 // while the link carries the source. Non-competitors (OpenAI, Glassdoor,
 // Hetzner) may be named. OpenAI cost is framed as a usage assumption.
-import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { describe, it, expect, beforeAll } from 'vitest';
 
-const page = readFileSync(
-  join(__dirname, '../src/pages/[lang]/use-cases/visionary-entrepreneur.astro'),
-  'utf8',
-);
+// Asserted against the LIVE rendered page (end-user contract), not the
+// .astro source — the copy was extracted into i18n modules in R3-T2, so
+// source-grepping would test file layout, not what the user sees.
+// Requires the dev server on http://localhost:4321 (override with BASE_URL).
+const envBase = process.env.BASE_URL ?? '';
+const BASE = envBase && /^https?:\/\//.test(envBase) ? envBase.replace(/\/$/, '') : 'http://localhost:4321';
+
+let page = '';
+let faqBlock = '';
+
+beforeAll(async () => {
+  const res = await fetch(`${BASE}/en/use-cases/visionary-entrepreneur/`);
+  if (!res.ok) throw new Error(`fetch failed: ${res.status}`);
+  page = await res.text();
+  const faqIdx = page.indexOf('Sources &amp; methodology');
+  const faqEnd = faqIdx === -1 ? -1 : page.indexOf('</section>', faqIdx);
+  faqBlock = faqIdx === -1 ? '' : page.slice(faqIdx, faqEnd);
+}, 20000);
 
 describe('funding math footnotes — R1 preview contract', () => {
   it('links authoritative sources for the citable numbers', () => {
@@ -96,7 +108,7 @@ describe('hint layout — parentheticals render UNDER the value, never right (us
 
 describe('AI API row — provider-neutral framing (user directive)', () => {
   it('the row label is provider-neutral, not OpenAI-specific', () => {
-    expect(page).toMatch(/<span>AI API — any OpenAI-compatible provider/i);
+    expect(page).toMatch(/>AI API — any OpenAI-compatible provider/i);
     expect(page).not.toMatch(/<span>OpenAI API \(AI features\)/);
   });
   it('framing targets end-user processes/features, not development', () => {
@@ -169,8 +181,8 @@ describe('year-1 totals are mathematically consistent with the rows (recalculati
   };
   it('red card: year-1 total equals (seats+auth+ai+infra)×12 + salary', () => {
     const seats = money(/Admin panel SaaS[\s\S]{0,200}\$(\d+)–\$(\d+,?\d*)\/mo/);
-    const auth = money(/Auth provider[\s\S]{0,200}\$(\d+,?\d*)\/mo/);
-    const ai = money(/AI API[\s\S]{0,200}\$(\d+,?\d*)\/mo/);
+    const auth = money(/Auth<[\s\S]{0,200}\$(\d+,?\d*)\/mo/);
+    const ai = money(/AI API[\s\S]{0,300}\$(\d+,?\d*)\/mo/);
     const infra = money(/Infrastructure forecast[\s\S]{0,400}\$(\d+)–\$(\d+)\/mo/);
     expect(seats && auth && ai && infra, 'could not parse red rows').toBeTruthy();
     const [sL, sH] = seats!, [aL] = auth!, [aiL] = ai!, [iL, iH] = infra!;
@@ -179,7 +191,7 @@ describe('year-1 totals are mathematically consistent with the rows (recalculati
     const salaryLow = 100_000, salaryHigh = 200_000;
     const totalLow = monthlyLow * 12 + salaryLow;
     const totalHigh = monthlyHigh * 12 + salaryHigh;
-    const displayed = page.match(/Year-1 cost<\/span><span class="text-rose-400">~\$(\d+)k–\$(\d+)k<\/span>/);
+    const displayed = page.match(/Year-1 cost[\s\S]{0,300}?~\$(\d+)k–\$(\d+)k/);
     expect(displayed, 'no displayed red total').toBeTruthy();
     const [dispLow, dispHigh] = [Number(displayed![1]) * 1000, Number(displayed![2]) * 1000];
     // totals are rounded to the nearest $1k — tolerance ±1k
@@ -190,7 +202,7 @@ describe('year-1 totals are mathematically consistent with the rows (recalculati
     const infra = money(/Infrastructure forecast[\s\S]{0,400}\$(\d+)–\$(\d+)\/mo/);
     expect(infra).toBeTruthy();
     const [iL, iH] = infra!;
-    const displayed = page.match(/Year-1 cost<\/span><span class="text-emerald-400">\$(\d+,?\d*)–\$(\d+,?\d*)\/yr<\/span>/);
+    const displayed = page.match(/Year-1 cost[\s\S]{0,400}?\$(\d+,?\d*)–\$(\d+,?\d*)\/yr/);
     expect(displayed, 'no displayed green total').toBeTruthy();
     expect(Number(displayed![1].replace(/,/g, ''))).toBe(iL * 12);
     expect(Number(displayed![2].replace(/,/g, ''))).toBe(iH * 12);
@@ -204,9 +216,6 @@ describe('year-1 totals are mathematically consistent with the rows (recalculati
 });
 
 describe('sources accordion matches the page FAQ anatomy exactly (user directive)', () => {
-  const faqIdx = page.indexOf('Sources &amp; methodology');
-  const faqEnd = faqIdx === -1 ? -1 : page.indexOf('</section>', faqIdx);
-  const faqBlock = faqIdx === -1 ? '' : page.slice(faqIdx, faqEnd);
   it('containers: p-5, backdrop-blur, border /50', () => {
     const det = faqBlock.match(/<details class="([^"]+)"/g) || [];
     expect(det.length).toBeGreaterThanOrEqual(5);

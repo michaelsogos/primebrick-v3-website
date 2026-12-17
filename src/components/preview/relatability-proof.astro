@@ -1,0 +1,161 @@
+---
+/**
+ * relatability-proof.astro — the relatability CAPPELLO section (epica
+ * entity->FE, three-act arc ratified by the user 2026-12-16: relatability
+ * frames display and cascade, which close the circle). Two decorators,
+ * one deliberate separation: @Ref declares the logical relation (display,
+ * navigation — nothing physical is ever born), @ForeignKey declares the
+ * physical rule (a real SQL constraint, chosen deliberately) — because a
+ * constraint is a business rule, never a way to build cascade-blind
+ * perfect relational schemas. Truth receipts: dal entity-decorators.ts
+ * :1218-1235 (zero-option = ON DELETE RESTRICT/ON UPDATE NO ACTION "the
+ * safest behavior"; partitioned parent validation throw -> @PartitionChildOf);
+ * dal emit-sql-patch.ts:126-131 (verbatim emit shape) and :308-317,326
+ * (-- REVIEW new FK on existing tables, -- WARN DB-only FK not dropped);
+ * FLE plan :996/:1500 (lazy binding doctrine); zero @ForeignKey in
+ * production entities (the deliberate default, de-facto total). Accent:
+ * indigo #818cf8→#6366f1 (delegated, user visual validation pending).
+ */
+import DocChrome from './doc-chrome.astro';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      titlePre: 'Relazioni lazy per default. ',
+      titleAccent: 'Constraint fisiche per decisione di business.',
+      titlePost: '',
+      paraA: 'Due decoratori, una',
+      mono: 'separazione',
+      paraB: 'voluta: @Ref dichiara la relazione logica — display, navigazione, drill-through; @ForeignKey dichiara la regola fisica — una constraint SQL vera, scelta deliberatamente. L’una non nasce mai dall’altro',
+      paraC: '.',
+      byConstr: 'per costruzione',
+      noteLazy: '// — la relazione logica: display, navigazione, zero fisica',
+      notePhys: '// — la regola fisica: una constraint vera, scelta deliberatamente',
+      noteSql: '-- emessa nella migration patch:',
+      facts: [
+        { lead: 'lazy è il default voluto', rest: ' — zero @ForeignKey in tutte le entity di produzione: gli orfani sono preferiti alle cascade-delete, sempre. La scelta logica non è una mancanza — è la dottrina.' },
+        { lead: 'la constraint è business', rest: ' — quando la regola è business vero, @ForeignKey la dichiara esplicitamente e la migrazione emette la constraint SQL reale. Una regola che non hai scelto non può esistere.' },
+        { lead: 'RESTRICT anche nel fisico', rest: ' — il path zero-option di @ForeignKey è ON DELETE RESTRICT / ON UPDATE NO ACTION — “the safest behavior”, verbatim dal contratto. Perfino la scelta fisica non rende mai la cascade accidentale.' },
+        { lead: 'separazione totale', rest: ' — da @Ref non nasce mai nulla di fisico: la relazione logica non si materializza mai in constraint in silenzio. E il mondo fisico è governato: una FK scritta a mano nel DB emerge come REVIEW nella patch, mai dropped in silenzio.' },
+        { lead: 'la fisica è enforced', rest: ' — un parent partizionato non può ospitare una FK plain: la meta validation lancia a costruzione e punta a @PartitionChildOf. La forma impossibile non arriva mai al database.' },
+        { lead: 'le constraint viaggiano nelle patch', rest: ' — la constraint fisica è emessa nel diff di migrazione come SQL reale con nome derivato: versionata, revisionabile, mai un side-effect a runtime.' },
+      ],
+      comeTitle: 'Da così …',
+      effettoTitle: '… a così',
+      lazyCaption: 'niente in PG — solo logica',
+      physCaption: 'una constraint — scelta',
+      punchline: 'una regola che non scegli non esiste',
+    }
+  : {
+      titlePre: 'Lazy relations by default. ',
+      titleAccent: 'Physical constraints by business decision.',
+      titlePost: '',
+      paraA: 'Two decorators, one deliberate',
+      mono: 'separation',
+      paraB: ': @Ref declares the logical relation — display, navigation, drill-through; @ForeignKey declares the physical rule — a real SQL constraint, chosen deliberately. One never springs from the other',
+      paraC: '.',
+      byConstr: 'by construction',
+      noteLazy: '// — the logical relation: display, navigation, zero physics',
+      notePhys: '// — the physical rule: a real constraint, chosen deliberately',
+      noteSql: '-- emitted in the migration patch:',
+      facts: [
+        { lead: 'lazy is the deliberate default', rest: ' — zero @ForeignKey across every production entity: orphans are preferred over cascade-deletes, always. The logical choice is not a lack — it is the doctrine.' },
+        { lead: 'the constraint is business', rest: ' — when the rule is real business, @ForeignKey declares it explicitly and the migration emits the real SQL constraint. A rule you did not choose cannot exist.' },
+        { lead: 'RESTRICT even when physical', rest: ' — the zero-option path of @ForeignKey is ON DELETE RESTRICT / ON UPDATE NO ACTION — “the safest behavior”, verbatim from the contract. Even the physical choice never makes cascade accidental.' },
+        { lead: 'total separation', rest: ' — nothing physical ever springs from @Ref: the logical relation never silently materializes into a constraint. And the physical world is governed: a hand-written DB foreign key surfaces as REVIEW in the patch, never silently dropped.' },
+        { lead: 'physics is enforced', rest: ' — a partitioned parent cannot host a plain FK: meta validation throws at construction and points to @PartitionChildOf. The impossible shape never reaches the database.' },
+        { lead: 'constraints travel in patches', rest: ' — the physical constraint is emitted into the migration diff as real SQL with a derived name: versioned, reviewable, never a runtime side effect.' },
+      ],
+      comeTitle: 'From this …',
+      effettoTitle: '… to this',
+      lazyCaption: 'nothing in PG — logical only',
+      physCaption: 'one constraint — chosen',
+      punchline: 'a rule you did not choose cannot exist',
+    };
+---
+
+<section data-relatability-proof class="px-6 py-24">
+  <div class="mx-auto max-w-5xl">
+    <h2 data-relatability-title class="text-2xl font-bold text-white sm:text-3xl">{copy.titlePre}<span data-title-accent style="background-image: linear-gradient(90deg, #818cf8, #6366f1); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}</h2>
+    <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+      <div class="min-w-0 pl-4">
+        <p class="max-w-xl text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<code class="rounded bg-slate-800 px-1 text-sky-300">{copy.mono}</code>{' '}{copy.paraB}{' '}<strong class="font-semibold text-slate-200">{copy.byConstr}</strong>{copy.paraC}</p>
+        <dl style="margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+          {copy.facts.map((fact) => (
+            <div class="proof-fact" style="border-left: 2px solid rgba(56, 189, 248, 0.35); padding-left: 0.9rem;">
+              <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em; font-family: ui-monospace, monospace;">{fact.lead}</dt>
+              <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;" set:html={fact.rest.replace(/^ — /, '')} />
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="min-w-0">
+        <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.06); padding: 0.3rem 0.8rem; font-family: ui-monospace, monospace; font-size: 11px; color: #7dd3fc;">&lt;/&gt; {copy.comeTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
+          <DocChrome path="/dal/entities/relations" />
+          <pre data-relatability-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-slate-500">{copy.noteLazy}</span></div>
+<div style="white-space: pre;"><span class="text-amber-300">@Ref</span>(<span class="text-emerald-400">"customer"</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span>, nullable: <span class="text-amber-400">false</span> &rbrace;)</div>
+<div style="white-space: pre;">customer_uuid!: string;</div>
+<div style="white-space: pre; margin-top: 8px;"><span class="text-slate-500">{copy.notePhys}</span></div>
+<div style="white-space: pre;"><span class="text-amber-300">@ForeignKey</span>(() =&gt; <span class="text-sky-300">CustomerEntity</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span>, nullable: <span class="text-amber-400">false</span> &rbrace;)</div>
+<div style="white-space: pre;">customer_uuid!: string;</div>
+<div style="white-space: pre; margin-top: 8px;"><span class="text-slate-500">{copy.noteSql}</span></div>
+<div style="white-space: pre;"><span class="text-teal-300">CONSTRAINT</span> <span class="text-emerald-400">"customer_links_customer_uuid_fk"</span></div>
+<div style="white-space: pre;">  <span class="text-teal-300">FOREIGN KEY</span> (<span class="text-emerald-400">"customer_uuid"</span>)</div>
+<div style="white-space: pre;">  <span class="text-teal-300">REFERENCES</span> <span class="text-emerald-400">"crm"</span>.<span class="text-emerald-400">"customers"</span> (<span class="text-emerald-400">"uuid"</span>) <span class="text-teal-300">ON DELETE</span> <span class="text-amber-400">RESTRICT</span></div>
+</pre>
+        </div>
+        <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.06); padding: 0.3rem 0.8rem; font-family: ui-monospace, monospace; font-size: 11px; color: #6ee7b7;">✓ {copy.effettoTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 shadow-2xl" data-relatability-preview style="position: relative; height: 148px; background: #f1f5f9;">
+          <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 20px; display: flex;">
+            <!-- lazy panel — the logical relation, nothing physical -->
+            <div style="flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 7px; border-right: 1px solid #e2e8f0;">
+              <div style="display: flex; align-items: center; gap: 5px;">
+                <span style="font-family: ui-monospace, monospace; font-size: 9px; font-weight: 700; color: #0369a1;">@Ref</span>
+                <span style="font-family: ui-monospace, monospace; font-size: 7.5px; color: #64748b;">lazy</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0;">
+                <div style="border: 1px solid #cbd5e1; border-radius: 5px; background: #ffffff; padding: 4px 6px;">
+                  <span style="font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 600; color: #0f172a;">customers</span>
+                </div>
+                <div data-lazy-link style="flex: 1; border-top: 2px dashed #7dd3fc; margin: 0 2px;"></div>
+                <div style="border: 1px solid #cbd5e1; border-radius: 5px; background: #ffffff; padding: 4px 6px;">
+                  <span style="font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 600; color: #0f172a;">customer_links</span>
+                </div>
+              </div>
+              <div style="font-family: ui-monospace, monospace; font-size: 7.5px; color: #64748b;">{copy.lazyCaption}</div>
+            </div>
+            <!-- physical panel — the constraint, chosen -->
+            <div style="flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 7px; background: #ffffff;">
+              <div style="display: flex; align-items: center; gap: 5px;">
+                <span style="font-family: ui-monospace, monospace; font-size: 9px; font-weight: 700; color: #ea580c;">@ForeignKey</span>
+                <span style="font-family: ui-monospace, monospace; font-size: 7.5px; color: #64748b;">physical</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0;">
+                <div style="border: 1px solid #cbd5e1; border-radius: 5px; background: #ffffff; padding: 4px 6px;">
+                  <span style="font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 600; color: #0f172a;">customers</span>
+                </div>
+                <div data-physical-link style="flex: 1; border-top: 2px solid #ea580c; margin: 0 2px;"></div>
+                <div style="border: 1px solid #cbd5e1; border-radius: 5px; background: #ffffff; padding: 4px 6px;">
+                  <span style="font-family: ui-monospace, monospace; font-size: 7.5px; font-weight: 600; color: #0f172a;">customer_links</span>
+                </div>
+              </div>
+              <div style="font-family: ui-monospace, monospace; font-size: 7.5px; color: #b45309;">CONSTRAINT … ON DELETE RESTRICT</div>
+              <div style="font-family: ui-monospace, monospace; font-size: 7.5px; color: #64748b;">{copy.physCaption}</div>
+            </div>
+          </div>
+          <!-- status bar — the punchline -->
+          <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 20px; display: flex; align-items: center; justify-content: flex-end; padding: 0 12px; background: #ffffff; border-top: 1px solid #e2e8f0;">
+            <span style="font-family: ui-monospace, monospace; font-size: 8.5px; font-weight: 700; color: #6366f1; letter-spacing: 0.03em;">{copy.punchline}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

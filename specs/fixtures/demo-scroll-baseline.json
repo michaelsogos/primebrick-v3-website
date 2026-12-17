@@ -1,0 +1,190 @@
+{
+  "entity-list-table": {
+    "0": {
+      "phaseLabel": "The Entity List Table",
+      "railFillPx": 0,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(1, 0, 0, 1, -600, -290)",
+      "hintOpacity": 1,
+      "visibleAnnotations": 0,
+      "dotCount": 7
+    },
+    "1": {
+      "phaseLabel": "Preview panel",
+      "railFillPx": 200,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(1, 0, 0, 1, -600, -290)",
+      "hintOpacity": 0,
+      "visibleAnnotations": 0,
+      "dotCount": 7
+    },
+    "0.25": {
+      "phaseLabel": "Search & Search In",
+      "railFillPx": 49.2,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(0.82, 0, 0, 0.82, -600, -251.952)",
+      "hintOpacity": 0,
+      "visibleAnnotations": 2,
+      "dotCount": 7
+    },
+    "0.5": {
+      "phaseLabel": "Column selector",
+      "railFillPx": 101.8,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(0.82, 0, 0, 0.82, -600, -251.952)",
+      "hintOpacity": 0,
+      "visibleAnnotations": 0,
+      "dotCount": 7
+    },
+    "0.75": {
+      "phaseLabel": "Sorting — 3-state",
+      "railFillPx": 154.3,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(0.82, 0, 0, 0.82, -600, -251.952)",
+      "hintOpacity": 0,
+      "visibleAnnotations": 2,
+      "dotCount": 7
+    }
+  },
+  "shell": {
+    "0": {
+      "phaseLabel": "The App Shell",
+      "railFillPx": 0,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(1, 0, 0, 1, -600, -280)",
+      "hintOpacity": 1,
+      "visibleAnnotations": 0,
+      "dotCount": 5
+    },
+    "1": {
+      "phaseLabel": "The Shell",
+      "railFillPx": 200,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(1, 0, 0, 1, -600, -280)",
+      "hintOpacity": 0,
+      "visibleAnnotations": 0,
+      "dotCount": 5
+    },
+    "0.25": {
+      "phaseLabel": "Sidebar anatomy",
+      "railFillPx": 48.5,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(0.75, 0, 0, 0.75, -348, -280)",
+      "hintOpacity": 0,
+      "visibleAnnotations": 0,
+      "dotCount": 5
+    },
+    "0.5": {
+      "phaseLabel": "Top navigation anatomy",
+      "railFillPx": 102.8,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(0.75, 0, 0, 0.75, -600, -184.691)",
+      "hintOpacity": 0,
+      "visibleAnnotations": 0,
+      "dotCount": 5
+    },
+    "0.75": {
+      "phaseLabel": "Content area anatomy",
+      "railFillPx": 156.9,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(0.85, 0, 0, 0.85, -600, -280)",
+      "hintOpacity": 0,
+      "visibleAnnotations": 0,
+      "dotCount": 5
+    }
+  },
+  "versions": {
+    "0": {
+      "phaseLabel": "The Audit System",
+      "railFillPx": 0,
+      "mockOpacity": null,
+      "mockTransform": null,
+      "hintOpacity": 1,
+      "visibleAnnotations": 0,
+      "dotCount": 6
+    },
+    "1": {
+      "phaseLabel": "Conclusion",
+      "railFillPx": 200,
+      "mockOpacity": null,
+      "mockTransform": null,
+      "hintOpacity": 0,
+      "visibleAnnotations": 0,
+      "dotCount": 6
+    },
+    "0.25": {
+      "phaseLabel": "Version History",
+      "railFillPx": 47.8,
+      "mockOpacity": null,
+      "mockTransform": null,
+      "hintOpacity": 0,
+      "visibleAnnotations": 0,
+      "dotCount": 6
+    },
+    "0.5": {
+      "phaseLabel": "Reassembly",
+      "railFillPx": 102.3,
+      "mockOpacity": null,
+      "mockTransform": null,
+      "hintOpacity": 0,
+      "visibleAnnotations": 0,
+      "dotCount": 6
+    },
+    "0.75": {
+      "phaseLabel": "Conclusion",
+      "railFillPx": 156.7,
+      "mockOpacity": null,
+      "mockTransform": null,
+      "hintOpacity": 0,
+      "visibleAnnotations": 0,
+      "dotCount": 6
+    }
+  },
+  "exports": {
+    "0": {
+      "phaseLabel": "The Export System",
+      "railFillPx": 0,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(1, 0, 0, 1, -600, -290)",
+      "hintOpacity": 1,
+      "visibleAnnotations": 0,
+      "dotCount": 7
+    },
+    "1": {
+      "phaseLabel": "Conclusion",
+      "railFillPx": 200,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(1, 0, 0, 1, -600, -290)",
+      "hintOpacity": 0,
+      "visibleAnnotations": 0,
+      "dotCount": 7
+    },
+    "0.25": {
+      "phaseLabel": "Export dialog",
+      "railFillPx": 48.7,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(0.82, 0, 0, 0.82, -600, -251.952)",
+      "hintOpacity": 0,
+      "visibleAnnotations": 1,
+      "dotCount": 7
+    },
+    "0.5": {
+      "phaseLabel": "Preview modes",
+      "railFillPx": 102.9,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(0.82, 0, 0, 0.82, -600, -251.952)",
+      "hintOpacity": 0,
+      "visibleAnnotations": 0,
+      "dotCount": 7
+    },
+    "0.75": {
+      "phaseLabel": "Conclusion",
+      "railFillPx": 157,
+      "mockOpacity": 1,
+      "mockTransform": "matrix(1, 0, 0, 1, -600, -290)",
+      "hintOpacity": 0,
+      "visibleAnnotations": 0,
+      "dotCount": 7
+    }
+  }
+}
