@@ -2053,5 +2053,11 @@ test('dev-c — iana proof: the timezone is a fact of the record, UTC instant + 
     expect(previewText).toContain('America/New_York');
     expect(previewText).toContain('Asia/Tokyo');
     expect(previewText).toContain('2026-06-15T12:30:00Z');
+
+    // palette pin (user 2026-12-17): the zinc/slate gradient failed visual validation —
+    // amber-tending yellow-gold ratified, distinct from the true-amber sections
+    const accentStyle = await section.locator('[data-title-accent]').first().getAttribute('style');
+    expect(accentStyle).toContain('#facc15');
+    expect(accentStyle).toContain('#eab308');
   }
 });
