@@ -38,6 +38,18 @@ describe('server harness — hermetic base resolution', () => {
     // readiness includes a compiled surface: cold parallel workers hit compile
     // races on uncompiled routes (empirical, full-suite ephemeral run 2026-12-17)
     expect(src, 'harness must pre-warm the canonical surface before declaring ready').toMatch(/pre-?warm/i);
+    // reuse readiness means 200: a corrupted dev server still answers HTTP
+    // (500) — reusing it is a mass-failure carnage (empirical 2026-12-17:
+    // astro check re-optimization invalidated the user server's deps)
+    expect(src, 'harness must reuse only a healthy (200) dev server').toMatch(/res\.status === 200/);
+  });
+
+  test('the ephemeral server never shares vite deps cache with the user dev server', () => {
+    const src = readFileSync('specs/support/ephemeral-server.mjs', 'utf8');
+    // vite optimize-deps cache is per-project-root shared state — a re-optimization
+    // from any process corrupts every other running vite process. Isolation in tmp.
+    expect(src, 'ephemeral server must boot with an isolated vite cacheDir').toMatch(/cacheDir/);
+    expect(src).toMatch(/tmpdir|mkdtemp/);
   });
 
   test('vitest config wires the harness as globalSetup', () => {

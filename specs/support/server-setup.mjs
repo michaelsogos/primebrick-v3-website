@@ -22,10 +22,15 @@ import { createServer } from 'node:net';
 const DEV_DEFAULT = 'http://localhost:4321';
 const BOOT_TIMEOUT_MS = 120000;
 
+// Reuse readiness means 200, not "some response": a corrupted dev server
+// (e.g. its vite optimize-deps invalidated by another process — empirical:
+// astro check re-optimizing killed the user server's hashed deps into 500s)
+// still answers HTTP, and reusing it is a mass-failure carnage. Only a
+// healthy server is reused; anything else falls through to ephemeral boot.
 async function serves(url, timeoutMs = 1500) {
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
-    return res.status > 0;
+    return res.status === 200;
   } catch {
     return false;
   }
