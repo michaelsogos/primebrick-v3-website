@@ -7,11 +7,16 @@
 //    surfaces the user sees: logo, headline, menus, homepage hero
 
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 
 const read = (p: string) => readFileSync(p, 'utf8');
-const FE = 'D:/git/primebrick/primebrick-fe-v3/static';
+// Workspace-cross invariant: the canon lives in the sibling FE repo. Resolved
+// relative to this repo's root — enforces wherever the full workspace exists,
+// skips honestly in CI/a standalone clone where there is nothing to enforce
+// against (never a machine-absolute path — that only ever ran on one machine).
+const FE = '../primebrick-fe-v3/static';
 const PUB = 'public';
+const workspacePresent = existsSync(FE);
 
 describe('W11 — rotating headline cadence', () => {
   it('cycles every 3000ms', () => {
@@ -23,7 +28,7 @@ describe('W11 — rotating headline cadence', () => {
 
 describe('W12 — brand canon alignment', () => {
   for (const f of ['logo-full-dark.svg', 'logo-full-light.svg', 'favicon.svg', 'favicon.ico', 'favicon-32.png']) {
-    it(`${f} is byte-identical to the product canon`, () => {
+    it.skipIf(!workspacePresent)(`${f} is byte-identical to the product canon`, () => {
       expect(readFileSync(`${PUB}/${f}`)).toEqual(readFileSync(`${FE}/${f}`));
     });
   }
