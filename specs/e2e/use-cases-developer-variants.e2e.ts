@@ -1967,5 +1967,13 @@ test('dev-c — cascade proof: the combobox cascade is inherited from the relati
     expect(previewText).toContain('local_address_uuid');
     expect(previewText).toContain('company_name');
     await expect(preview.locator('[data-cascade-pivot-annotation]').first()).toBeVisible();
+    // v3 (user 2026-12-17: "DEVONO SEMBRARE DELLE COMBOSELECT CASCADE") — the
+    // cascade is visible AS a combobox: the open popover shows the scoped
+    // options and the wire filter that produced them
+    await expect(preview.locator('[data-cascade-popover]')).toBeVisible();
+    expect(previewText).toContain('filters[country]');
+    const popoverOptions = await preview.locator('[data-cascade-option]').allTextContents();
+    expect(popoverOptions.length).toBe(1);
+    expect(popoverOptions[0]).toContain('International Business Corporation');
   }
 });
