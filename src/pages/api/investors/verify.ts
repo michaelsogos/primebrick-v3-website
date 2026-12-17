@@ -6,7 +6,7 @@
 
 export const prerender = false;
 
-import { verifyAccessToken } from '../../../lib/investors/token';
+import { verifyAccessToken, resolveInvestorsHmacSecret } from '../../../lib/investors/token';
 
 const COOKIE_NAME = 'pb_inv';
 const COOKIE_MAX_AGE = 72 * 3600;
@@ -41,9 +41,9 @@ export async function GET({ request }: { request: Request }): Promise<Response> 
   let hmacSecret: string | undefined;
   try {
     const { env } = await import('cloudflare:workers');
-    hmacSecret = env.INVESTORS_HMAC_SECRET as string | undefined;
+    hmacSecret = resolveInvestorsHmacSecret(env.INVESTORS_HMAC_SECRET, import.meta.env.DEV);
   } catch {
-    hmacSecret = undefined;
+    hmacSecret = resolveInvestorsHmacSecret(undefined, import.meta.env.DEV);
   }
   if (!hmacSecret) {
     console.error('investors verify: INVESTORS_HMAC_SECRET missing');
