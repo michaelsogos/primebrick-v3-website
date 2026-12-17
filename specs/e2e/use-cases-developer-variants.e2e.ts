@@ -1937,6 +1937,12 @@ test('dev-c — cascade proof: the combobox cascade is inherited from the relati
     expect(pre).toContain('legal_form_uuid');
     expect(pre).toContain('depends_on');
     expect(pre).toContain('country');
+    // v2 context (user 2026-12-17: "il code manca di contesto") — the
+    // declaration must show WHERE it lives: the columns array of the
+    // customer_account config and the sibling columns around it
+    expect(pre).toContain('CUSTOMER_ACCOUNT_RAW_COLUMNS');
+    expect(pre).toContain('kind_uuid');
+    expect(pre).toContain('customer_uuid');
 
     // facts: exactly 6, the three governed semantics verbatim in both languages
     const facts = await section.locator('.proof-fact').allTextContents();
@@ -1955,5 +1961,11 @@ test('dev-c — cascade proof: the combobox cascade is inherited from the relati
     expect(previewText).toContain('International Business Corporation');
     await expect(preview.locator('[data-cascade-disabled]')).toBeVisible();
     await expect(preview.locator('[data-cascade-autoselected]')).toBeVisible();
+    // v2 meaningful form (user 2026-12-17: "la preview non dice niente") —
+    // a real create form: the second cascade instance waits for its own
+    // pivot, the dependency pivot is annotated on the dependent field
+    expect(previewText).toContain('local_address_uuid');
+    expect(previewText).toContain('company_name');
+    await expect(preview.locator('[data-cascade-pivot-annotation]').first()).toBeVisible();
   }
 });
