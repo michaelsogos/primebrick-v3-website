@@ -1480,15 +1480,15 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
 test('dev-c — proof section order: errors after events, caching right after behaviors (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const order = await page.evaluate(() => {
-    const attrs = ['data-zero-gen-proof', 'data-entity-fe-proof', 'data-relatability-proof', 'data-ref-proof', 'data-cascade-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof', 'data-s3-proof'];
-    const names = ['zeroGen', 'entityFe', 'relatability', 'ref', 'cascade', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode', 's3'];
+    const attrs = ['data-zero-gen-proof', 'data-entity-fe-proof', 'data-relatability-proof', 'data-ref-proof', 'data-cascade-proof', 'data-data-protection-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof', 'data-s3-proof'];
+    const names = ['zeroGen', 'entityFe', 'relatability', 'ref', 'cascade', 'dataProtection', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode', 's3'];
     const found: string[] = [];
     document.querySelectorAll(attrs.map((a) => `[${a}]`).join(',')).forEach((el) => {
       attrs.forEach((a, i) => { if (el.hasAttribute(a)) found.push(names[i]); });
     });
     return found;
   });
-  expect(order).toEqual(['zeroGen', 'entityFe', 'relatability', 'ref', 'cascade', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode', 's3']);
+  expect(order).toEqual(['zeroGen', 'entityFe', 'relatability', 'ref', 'cascade', 'dataProtection', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode', 's3']);
 });
 
 test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabricated numbers', async ({ page }) => {
@@ -1975,5 +1975,43 @@ test('dev-c — cascade proof: the combobox cascade is inherited from the relati
     const popoverOptions = await preview.locator('[data-cascade-option]').allTextContents();
     expect(popoverOptions.length).toBe(1);
     expect(popoverOptions[0]).toContain('International Business Corporation');
+  }
+});
+test('dev-c — data-protection proof: one pipeline, per-record encryption, per-role gate, oblivion by key destruction (user 2026-12-17)', async ({ page }) => {
+  for (const loc of ['en', 'it']) {
+    await page.goto(`${BASE}/${loc}/preview/dev-c/`);
+    const section = page.locator('section[data-data-protection-proof]');
+    await expect(section).toBeVisible();
+
+    const title = await section.locator('h2').textContent();
+    if (loc === 'en') {
+      expect(title).toContain('oblivion by key destruction');
+    } else {
+      expect(title).toContain('oblio per distruzione della chiave');
+    }
+
+    // DA COSI — the verbatim born-secured declaration
+    const pre = await section.locator('pre').first().textContent();
+    expect(pre).toContain('@FieldSecured');
+    expect(pre).toContain('personal_data');
+    expect(pre).toContain('@Unique()');
+    expect(pre).toContain('customers_pii');
+
+    // facts: exactly 6, pipeline tokens in both languages, no fabricated %
+    const facts = await section.locator('.proof-fact').allTextContents();
+    expect(facts.length).toBe(6);
+    for (const ftxt of facts) expect(ftxt).not.toMatch(/[0-9]+%/);
+    const factsJoined = facts.join(' ');
+    expect(factsJoined).toContain('crypto-shredding');
+    expect(factsJoined).toContain('shield-x');
+    expect(factsJoined).toContain('RAM');
+
+    // A COSI preview — the post-oblivion record sheet: shell remains, person erased
+    const preview = section.locator('[data-protection-preview]');
+    await expect(preview).toBeVisible();
+    const previewText = await preview.textContent();
+    expect(previewText).toContain('CUST-00042');
+    expect(previewText).toContain('ANONYMIZE');
+    expect(await preview.locator('[data-erased-field]').count()).toBe(2);
   }
 });
