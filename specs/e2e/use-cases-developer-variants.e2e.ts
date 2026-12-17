@@ -1480,15 +1480,15 @@ test('dev-c hero LOTR verse closes on a new line after incatenarli/bind them —
 test('dev-c — proof section order: errors after events, caching right after behaviors (user 2026-12-15)', async ({ page }) => {
   await page.goto(`${BASE}/it/preview/dev-c/`);
   const order = await page.evaluate(() => {
-    const attrs = ['data-zero-gen-proof', 'data-entity-fe-proof', 'data-relatability-proof', 'data-ref-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof', 'data-s3-proof'];
-    const names = ['zeroGen', 'entityFe', 'relatability', 'ref', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode', 's3'];
+    const attrs = ['data-zero-gen-proof', 'data-entity-fe-proof', 'data-relatability-proof', 'data-ref-proof', 'data-cascade-proof', 'data-behaviors-proof', 'data-caching-proof', 'data-proof-recreation', 'data-events-proof', 'data-openapi-proof', 'data-errors-proof', 'data-writemode-proof', 'data-s3-proof'];
+    const names = ['zeroGen', 'entityFe', 'relatability', 'ref', 'cascade', 'behaviors', 'caching', 'mfa', 'events', 'openapi', 'errors', 'writemode', 's3'];
     const found: string[] = [];
     document.querySelectorAll(attrs.map((a) => `[${a}]`).join(',')).forEach((el) => {
       attrs.forEach((a, i) => { if (el.hasAttribute(a)) found.push(names[i]); });
     });
     return found;
   });
-  expect(order).toEqual(['zeroGen', 'entityFe', 'relatability', 'ref', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode', 's3']);
+  expect(order).toEqual(['zeroGen', 'entityFe', 'relatability', 'ref', 'cascade', 'behaviors', 'caching', 'openapi', 'events', 'errors', 'mfa', 'writemode', 's3']);
 });
 
 test('dev-c — caching proof section: server-side truth, hybrid fanout, no fabricated numbers', async ({ page }) => {
@@ -1917,5 +1917,43 @@ test('dev-c — relatability proof: lazy by default, physical constraints by bus
     expect(previewText).toContain('ON DELETE RESTRICT');
     await expect(preview.locator('[data-lazy-link]')).toBeVisible();
     await expect(preview.locator('[data-physical-link]')).toBeVisible();
+  }
+});
+test('dev-c — cascade proof: the combobox cascade is inherited from the relations (user 2026-12-17)', async ({ page }) => {
+  for (const loc of ['en', 'it']) {
+    await page.goto(`${BASE}/${loc}/preview/dev-c/`);
+    const section = page.locator('section[data-cascade-proof]');
+    await expect(section).toBeVisible();
+
+    const title = await section.locator('h2').textContent();
+    if (loc === 'en') {
+      expect(title).toContain('inherited from the relations');
+    } else {
+      expect(title).toContain('eredita dalle relazioni');
+    }
+
+    // DA COSI — the verbatim production declaration
+    const pre = await section.locator('pre').first().textContent();
+    expect(pre).toContain('legal_form_uuid');
+    expect(pre).toContain('depends_on');
+    expect(pre).toContain('country');
+
+    // facts: exactly 6, the three governed semantics verbatim in both languages
+    const facts = await section.locator('.proof-fact').allTextContents();
+    expect(facts.length).toBe(6);
+    for (const ftxt of facts) expect(ftxt).not.toMatch(/[0-9]+%/);
+    const factsJoined = facts.join(' ');
+    expect(factsJoined).toContain('disabled-until-pivot');
+    expect(factsJoined).toContain('reset-on-pivot-change');
+    expect(factsJoined).toContain('auto-select-single');
+
+    // A COSI preview — the governed lifecycle: disabled gate -> typed pivot -> auto-selected
+    const preview = section.locator('[data-cascade-preview]');
+    await expect(preview).toBeVisible();
+    const previewText = await preview.textContent();
+    expect(previewText).toContain('AG');
+    expect(previewText).toContain('International Business Corporation');
+    await expect(preview.locator('[data-cascade-disabled]')).toBeVisible();
+    await expect(preview.locator('[data-cascade-autoselected]')).toBeVisible();
   }
 });
