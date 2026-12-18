@@ -55,7 +55,11 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       if (lang === 'en') {
         expect(text).toContain('Compliance and ceremony walk together');
         expect(text).toContain('Master keys are mandatory');
-        expect(text).toContain('nobody tells you');
+        // iteration 4 — grammar fix ratified by the user ("attenzione alla
+        // grammatica, verbatim sulle mie parole non so"): the phrasal verb
+        // needs its preposition — "tells you ABOUT", never bare "tells you".
+        expect(text).toContain('the need nobody tells you about');
+        expect(text).not.toContain('the need nobody tells you.');
         expect(text).not.toContain('Only the people you choose');
         expect(text).not.toContain('Not even we');
       } else {
