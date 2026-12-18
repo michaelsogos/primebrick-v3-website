@@ -119,6 +119,27 @@ build and deployment. The deployment flow is:
 **The tag is for version history. The Cloudflare® deploy is triggered by the
 `main` push, not by the tag.**
 
+## Release verification chain (MANDATORY — merged ≠ deployed ≠ verified)
+
+A release is not done when the branch is merged. The governed sequence:
+
+1. **Pre-release local gate** — on the release branch run the exact CI chain
+   locally: `pnpm run build` (chains check + test:static + postbuild). Never
+   discover in CI what the local chain could have caught (lesson: 3.16.2/3.16.3
+   failed in CI on defects the local chain had never exercised).
+2. **Version coherence** — `package.json` version == release version;
+   `release/X.Y.Z` → tag `X.Y.Z` (no 'v' prefix).
+3. **Governed close** — only `bun ../primebrick-v3-sdk/tools/gitflow.ts finish`,
+   never raw merge/delete.
+4. **Deploy watch** — pushing `main` triggers Cloudflare® CI (~3-20 min).
+   Watch the production footer version marker until it reads the new version.
+5. **End-user production verification** — the prova del 9 on the real stack:
+   HTTP status + byte-level content probes on the pages the release touched,
+   across every affected locale. CI green proves the build; only probing
+   `https://primebrick.dev` proves the deploy.
+6. **Ledger closure** — record the production evidence in the driving plan
+   before closing the task.
+
 ## Version Tagging Rules
 
 - **NO 'v' prefix** in branch names: `release/0.2.0` (not `release/v0.2.0`)
