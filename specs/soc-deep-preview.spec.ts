@@ -255,6 +255,17 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
         expect(text).toContain('audit che non può mentire');
       }
 
+      // the title is NEVER full-gradient — the non-significant head stays
+      // white and only the punchline carries the accent (user verdict:
+      // full-gradient multi-word titles are visual noise). The white head
+      // is text INSIDE the h2 BEFORE the accent span — same visual language
+      // as sections 1-2, accent on the significant words wherever they sit
+      if (lang === 'en') {
+        expect(html).toMatch(/<h2 data-proof-title[^>]*>\s*The audit that\s*<span data-title-accent[^>]*>cannot lie\.<\/span>/);
+      } else {
+        expect(html).toMatch(/<h2 data-proof-title[^>]*>\s*L\u2019audit che\s*<span data-title-accent[^>]*>non può mentire\.<\/span>/);
+      }
+
       // the real surface — the version history timeline stereotyped
       const entries = html.match(/data-audit-entry/g) ?? [];
       expect(entries.length, 'the audit is a timeline of entries').toBeGreaterThanOrEqual(3);
@@ -333,6 +344,13 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
         expect(text).toContain('The report writes itself');
       } else {
         expect(text).toContain('report si scrive da sé');
+      }
+
+      // never full-gradient — white head, gradient punchline (same verdict)
+      if (lang === 'en') {
+        expect(html).toMatch(/<h2 data-proof-title[^>]*>\s*The report\s*<span data-title-accent[^>]*>writes itself\.<\/span>/);
+      } else {
+        expect(html).toMatch(/<h2 data-proof-title[^>]*>\s*Il report\s*<span data-title-accent[^>]*>si scrive da sé\.<\/span>/);
       }
 
       // the artifact is the PDF page — the paper the auditor receives

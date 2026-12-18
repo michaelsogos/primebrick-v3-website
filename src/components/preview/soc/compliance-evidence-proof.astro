@@ -27,7 +27,8 @@ const it = lang === 'it';
 
 const copy = it
   ? {
-      titleAccent: 'Il report si scrive da sé.',
+      titlePre: 'Il report ',
+      titleAccent: 'si scrive da sé.',
       hook: 'I report di compliance che hai visto sono stati scritti una volta — a mano, per un audit, vecchi dal giorno dopo. Questo si rigenera dal codice sorgente a ogni build: non può invecchiare, e mostra anche il suo rosso.',
       para: 'Diciassette controlli, cinque repository, migliaia di evidenze file-per-riga — lo scanner legge il codice vero della piattaforma e produce il documento che consegni al tuo auditor. Nessun umano lo scrive, nessun marketing lo ritoca: la pipeline che costruisce la piattaforma è la stessa che ne scrive l\u2019evidenza.',
       facts: [
@@ -54,7 +55,8 @@ const copy = it
       ],
     }
   : {
-      titleAccent: 'The report writes itself.',
+      titlePre: 'The report ',
+      titleAccent: 'writes itself.',
       hook: 'Every compliance report you have ever been shown was written once — by hand, for an audit, aging from the day after. This one regenerates from the source code at every build: it cannot drift, and it shows its own red.',
       para: 'Seventeen controls, five repositories, thousands of file-and-line evidence items — the scanner reads the platform\u2019s actual code and produces the document you hand your auditor. No human writes it, no marketing touches it: the pipeline that builds the platform is the same one that writes its evidence.',
       facts: [
@@ -96,7 +98,7 @@ const FRAMEWORKS = [
 <section class="px-6 py-24" data-proof="compliance-evidence">
   <div class="mx-auto max-w-5xl">
   <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
-    <span data-title-accent style="background-image: linear-gradient(90deg, #34d399, #38bdf8); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>
+    {copy.titlePre}<span data-title-accent style="background-image: linear-gradient(90deg, #34d399, #38bdf8); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>
   </h2>
 
   <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
