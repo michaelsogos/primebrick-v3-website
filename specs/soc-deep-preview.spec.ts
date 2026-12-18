@@ -100,12 +100,22 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       }
     });
 
-    test(`/${lang}/preview/soc-deep/ carries the honesty recreation label`, async () => {
+    test(`/${lang}/preview/soc-deep/ iteration 10 — ZERO recreation narration: visual self-explanation is total`, async () => {
       const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
       const text = fragments.join(' ');
-      // iteration 5: no verbatim code to contrast with — the honesty device
-      // becomes the single recreation label: real flow, stereotyped values.
-      expect(text).toMatch(/[Rr]icostrui|[Rr]ecreated|[Rr]ecreation|[Rr]icreazione|[Rr]icostruzione/);
+      // user verdict 2026-12-18 (verbatim): the caption is dead weight —
+      // "via queste merde". The honesty evolution completes: pill (dead
+      // iter-6) → caption outside the frame (iter 6-9) → NOTHING. The
+      // recreation explains itself through stereotyped values and real
+      // chrome — any text that narrates what-you-are-looking-at is proof
+      // the visual is not explaining. Both caption variants die: the
+      // section-1 flow one and the section-2/3 surfaces one.
+      expect(text).not.toMatch(/[Rr]icostrui|[Rr]ecreated|[Rr]ecreation|[Rr]icreazione|[Rr]icostruzione/);
+      expect(text).not.toMatch(/[Ss]tereotyped recreation/);
+      expect(text).not.toMatch(/never a screenshot|mai uno screenshot/);
+      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const html = await res.text();
+      expect(html).not.toContain('rec-caption');
     });
 
     test(`/${lang}/preview/soc-deep/ iteration 6 — the REAL dialog is the evidence, visual self-explanation`, async () => {
@@ -296,6 +306,76 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       expect(text).toContain('A09');
       expect(text).toMatch(/append-only/);
       expect(text).toContain('C-484/24');
+    });
+
+    test(`/${lang}/preview/soc-deep/ section 4 — the report writes itself: scanner-generated compliance evidence`, async () => {
+      // section 4 of the plan (Part E): compliance evidence every build.
+      // Census verified 2026-12-18 on the REAL artifacts:
+      //   - compliance-scan.mjs (docs repo): 17 controls (NOT 15 — the plan
+      //     census was stale) mapped to exact clauses of ISO 27001/NIS2/
+      //     GDPR/CCPA/OWASP, evidence file:line:snippet per control
+      //   - build chain VERIFIED (docs package.json:20): compliance-scan →
+      //     generate-compliance-pdf inside build:full — every build
+      //   - the real report (public/compliance/compliance-report.json):
+      //     88.2% overall, 14 compliant + 2 partial + 1 NON-COMPLIANT —
+      //     the red is visible in the document, never triaged away;
+      //     violations are conservative over-reporting on test fixtures —
+      //     the scanner fails loud, never silent
+      //   - pdfmake A4 artifact: score banner, framework score table,
+      //     status-colored control rows
+      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const html = await res.text();
+      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const text = fragments.join(' ');
+
+      // the title is the revelation — no human writes this document
+      if (lang === 'en') {
+        expect(text).toContain('The report writes itself');
+      } else {
+        expect(text).toContain('report si scrive da sé');
+      }
+
+      // the artifact is the PDF page — the paper the auditor receives
+      expect(html).toContain('data-report-paper');
+
+      // the real score banner — real numbers of the real report
+      expect(text).toContain('88.2');
+
+      // framework rows — the five mapped frameworks, real names only
+      const fwRows = html.match(/data-framework-row/g) ?? [];
+      expect(fwRows.length, 'framework score rows visible').toBeGreaterThanOrEqual(5);
+      expect(text).toContain('ISO 27001');
+      expect(text).toContain('NIS2');
+      expect(text).toContain('GDPR');
+      expect(text).toContain('CCPA');
+      expect(text).toContain('OWASP');
+
+      // the status spectrum is visible INCLUDING THE RED — the honesty of
+      // the report is the point: green compliant, amber partial, and at
+      // least one red non-compliant row never hidden
+      expect(html).toContain('data-control-status="compliant"');
+      expect(html).toContain('data-control-status="partially-compliant"');
+      expect(html).toContain('data-control-status="non-compliant"');
+
+      // evidence is file:line — the auditor verifies, never trusts
+      expect(html).toContain('data-evidence-line');
+      const evMatch = html.match(/data-evidence-line[^>]*>([^<]*)</);
+      expect(evMatch, 'evidence carries file:line shape').toBeTruthy();
+      expect(evMatch![1]).toMatch(/\.ts:\d+/);
+
+      // the regeneration chain is visible — commit, scan, document
+      expect(html).toContain('data-mechanism="build-chain"');
+      const chainNodes = html.match(/data-chain-node/g) ?? [];
+      expect(chainNodes.length, 'the build chain nodes visible').toBeGreaterThanOrEqual(3);
+
+      // the structural truths — regenerated every build, red shown
+      if (lang === 'en') {
+        expect(text).toContain('every build');
+        expect(text).toMatch(/fails loud|does not flatter/);
+      } else {
+        expect(text).toContain('ogni build');
+        expect(text).toMatch(/fallisce rumoroso|non si lusinga/);
+      }
     });
 
     test(`/${lang}/preview/soc-deep/ carries ZERO invented persona attributions`, async () => {

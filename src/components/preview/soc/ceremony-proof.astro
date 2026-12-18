@@ -36,7 +36,6 @@ const copy = it
       hook: 'Le master key sono obbligatorie per il disaster recovery totale — il bisogno di cui nessuno ti parla.',
       paraA: 'La root key nasce una volta sola, in memoria. Esattamente una volta — durante la cerimonia stessa — il tuo operatore la vede, costretto a copiarla per procedere: mai mostrata di nuovo, mai persistita in chiaro. La cerimonia la spezza',
       paraB: 'in custodia umana, e al commit la piattaforma la cancella per sempre. Da quel momento esiste solo nelle persone che hai scelto — mai nel database, mai nei backup, mai presso di noi.',
-      caption: 'Ricostruzione stereotipata del flusso reale — mai uno screenshot',
       dlgTitle: 'Cerimonia di protezione',
       dlg1Title: 'Scegli tre custodi',
       recipientLabel: 'Email del custode',
@@ -81,7 +80,6 @@ const copy = it
       hook: 'Master keys are mandatory for total disaster recovery — the need nobody tells you about.',
       paraA: 'The root key is generated once, in memory. Exactly once — during the ceremony itself — your operator sees it, forced to copy it before proceeding: never shown again, never persisted in cleartext. The ceremony splits it',
       paraB: 'into human custody, and at commit the platform scrubs it forever. From that moment it exists only in the people you chose — never in the database, never in backups, never with us.',
-      caption: 'Stereotyped recreation of the real flow — never a screenshot',
       dlgTitle: 'Protection ceremony',
       dlg1Title: 'Choose three custodians',
       recipientLabel: 'Custodian email',
@@ -281,7 +279,6 @@ const ARTIFACTS = {
 
       </div>
       </div>
-      <div class="rec-caption">{copy.caption}</div>
     </div>
   </div>
   </div>
@@ -314,14 +311,6 @@ const ARTIFACTS = {
     border: 1px solid rgba(51, 65, 85, 0.5);
     background: rgba(2, 6, 23, 0.6);
     overflow: hidden;
-  }
-  .rec-caption {
-    margin-top: 0.55rem;
-    text-align: right;
-    font-size: 11px;
-    font-style: italic;
-    color: #475569;
-    letter-spacing: 0.01em;
   }
   .rec-stage {
     display: flex;
