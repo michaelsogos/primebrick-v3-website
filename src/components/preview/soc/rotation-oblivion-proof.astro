@@ -1,0 +1,496 @@
+---
+/**
+ * Keys-die-data-dies proof — SOC-deep preview section 2 (scaffolding, copy
+ * inline en+it per the preview doctrine; ×6 arrives at canonization).
+ *
+ * Census-verified truth (2026-12-18 receipts):
+ *   - M9 rotation (feature-field-security-fle.md:138): rotating→sweeping→
+ *     retired, retirement NEVER forced — zero stale rows first; writes born
+ *     into the new generation at commit; dashboard generation 4 live, gen
+ *     behind retired — system-custody-rotation.spec.ts 3/3 GREEN on the
+ *     real stack
+ *   - oblivion (TableCell.svelte:291-307): the ShieldX destructive is the
+ *     ONLY rendering for EVERY viewer — anonymized_at write-once stamp,
+ *     destruction is the stronger fact, even for granted viewers, even in
+ *     version history (crm-customer-anonymize.spec.ts)
+ *   - wire format (crm-customer-model plan): ciphertext self-describing
+ *     enc:v1:<subject>:<b64>; the [[erased]] sentinel derived, never written
+ *   - the paradox: backups carry ciphertext only — key destruction reaches
+ *     backwards (NIST SP 800-57; GDPR Art. 17)
+ * Real product labels from the i18n patches (never invented):
+ *   "Protection is active"/"Protezione attiva", "Key generation"/
+ *   "Generazione della chiave".
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      titleAccent: 'Le chiavi muoiono.',
+      titlePost: ' I dati muoiono.',
+      hook: 'Il diritto all\u2019oblio si scontra con i backup — a meno che lì dentro i dati non siano mai stati leggibili.',
+      paraA: 'Le chiavi nascono per morire in programma: la macchina di rotazione riavvolge ogni riga viva nella nuova generazione e la vecchia chiave cessa di esistere — mai forzata, sempre guadagnata. E quando una persona esercita l\u2019oblio, la sua chiave viene distrutta: il ciphertext diventa rumore. Non nascosto —',
+      paraB: 'per sempre, per chiunque.',
+      caption: 'Ricostruzione stereotipata delle superfici reali — mai uno screenshot',
+      sealedTitle: 'Protezione attiva',
+      generationLabel: 'Generazione della chiave',
+      activeChip: 'attiva',
+      retiredChip: 'ritirata',
+      paradoxToday: 'oggi',
+      facts: [
+        {
+          lead: 'La rotazione è distruzione, programmata.',
+          body: 'La macchina riavvolge ogni riga viva nella nuova generazione; quando zero righe hanno ancora bisogno della vecchia chiave, il ritiro avviene — mai forzato, sempre guadagnato. Le generazioni dietro quella attiva non esistono più.',
+        },
+        {
+          lead: 'Le scritture nuove nascono nella generazione nuova.',
+          body: 'Nel momento in cui la rotazione fa commit, la vecchia chiave smette di sigillare. Niente di nuovo viene mai scritto con una chiave morente — la finestra si muove solo in avanti.',
+        },
+        {
+          lead: 'L\u2019oblio è fisica, non permesso.',
+          body: 'L\u2019anonimizzazione distrugge la chiave del soggetto — il ciphertext diventa rumore per chiunque, per sempre. Anche per l\u2019operatore che ha il permesso di lettura, anche nella cronologia versioni: lo scudo distruttivo è l\u2019unico rendering che l\u2019interfaccia può produrre.',
+        },
+        {
+          lead: 'Cancellazione senza una sola UPDATE.',
+          body: 'Il timbro di distruzione è write-once e non può mai tornare indietro — lo stato erased è derivato, mai scritto nel record. NIST SP 800-57 chiama la distruzione della chiave cancellazione; qui è l\u2019architettura stessa.',
+        },
+        {
+          lead: 'L\u2019Art. 17 raggiunge i backup a ritroso.',
+          body: 'Il paradosso che ogni piattaforma schiva: i backup scritti prima della richiesta non si possono riscrivere — e non serve. Portano solo ciphertext la cui chiave non esiste più in nessun luogo.',
+        },
+      ],
+    }
+  : {
+      titleAccent: 'Keys die.',
+      titlePost: ' Data dies.',
+      hook: 'The right to be forgotten collides with backups — unless the data there was never readable in the first place.',
+      paraA: 'Keys are born to die on schedule: the rotation machine re-wraps every live row into the new generation and the old key ceases to exist — never forced, always earned. And when a person exercises erasure, their key is destroyed: the ciphertext becomes noise. Not hidden —',
+      paraB: 'forever, for anyone.',
+      caption: 'Stereotyped recreation of the real surfaces — never a screenshot',
+      sealedTitle: 'Protection is active',
+      generationLabel: 'Key generation',
+      activeChip: 'active',
+      retiredChip: 'retired',
+      paradoxToday: 'today',
+      facts: [
+        {
+          lead: 'Rotation is destruction, scheduled.',
+          body: 'The machine re-wraps every live row into the new generation; when zero rows still need the old key, retirement happens — never forced, always earned. The generations behind the active one no longer exist.',
+        },
+        {
+          lead: 'New writes are born into the new generation.',
+          body: 'The moment rotation commits, the old key stops sealing. Nothing new is ever written with a dying key — the window moves forward only.',
+        },
+        {
+          lead: 'The oblivion is physics, not permission.',
+          body: 'Anonymize destroys the subject key — the ciphertext becomes noise for everyone, forever. Even for the operator holding the read grant, even in version history: the destructive shield is the only rendering the interface can produce.',
+        },
+        {
+          lead: 'Erasure without a single UPDATE.',
+          body: 'The destruction stamp is write-once and can never revert — the erased state is derived, never written to the record. NIST SP 800-57 names key destruction as erasure; here it is the architecture itself.',
+        },
+        {
+          lead: 'Article 17 reaches backwards into backups.',
+          body: 'The paradox every platform dodges: backups written before the request cannot be rewritten — and they do not need to be. They carry only ciphertext whose key no longer exists anywhere.',
+        },
+      ],
+    };
+
+/** Stereotyped artifacts — real formats, never real material. Ciphertext
+ *  wire shape: enc:v1:<subject>:<b64> — self-describing, truncated here. */
+const ARTIFACTS = {
+  generations: [
+    { n: 1, retired: true },
+    { n: 2, retired: true },
+    { n: 3, retired: true },
+    { n: 4, retired: false },
+  ],
+  liveRow: { code: 'CUST-00041', email: 'customer.one@example.com', tax: 'IT01234567890' },
+  deadRow: { code: 'CUST-00042' },
+  snapshots: [
+    { age: '−30d', blob: 'enc:v1:c42f…:xJ9fK2mQ7wR3…' },
+    { age: '−7d', blob: 'enc:v1:c42f…:pL8mN4vB2xZ6…' },
+  ],
+};
+---
+
+<section class="px-6 py-24" data-proof="rotation-oblivion">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #f43f5e, #fb923c); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.paraA}{' '}<code class="proof-mono">[[erased]]</code>{copy.paraB}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(244, 63, 94, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the real surfaces, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="rotation-oblivion">
+
+        <div class="artifacts">
+          <!-- artifact 1 — the custody dashboard: generations die behind the active one -->
+          <div class="panel">
+            <div class="panel-row">
+              <svg class="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span class="sealed-title">{copy.sealedTitle}</span>
+            </div>
+            <div data-skeleton class="skl" style="width: 86%;"></div>
+            <div class="gen-label">{copy.generationLabel}</div>
+            <div class="gen-row">
+              {ARTIFACTS.generations.map((g) => (
+                g.retired
+                  ? <span class="gen-chip gen-retired" data-generation-retired>{g.n}</span>
+                  : <span class="gen-chip gen-active" data-generation-active>{g.n}</span>
+              ))}
+            </div>
+            <div class="gen-legend">
+              <span class="gen-retired-note">1–3 · {copy.retiredChip}</span>
+              <span class="gen-active-note">4 · {copy.activeChip}</span>
+            </div>
+            <div data-skeleton class="skl" style="width: 64%;"></div>
+          </div>
+
+          <!-- artifact 2 — the oblivion: same table, two physics -->
+          <div class="panel">
+            <div class="obl-table">
+              <div class="obl-row obl-live">
+                <span class="obl-code">{ARTIFACTS.liveRow.code}</span>
+                <span class="obl-value">{ARTIFACTS.liveRow.email}</span>
+                <span class="obl-value obl-tax">{ARTIFACTS.liveRow.tax}</span>
+              </div>
+              <div class="obl-row obl-dead">
+                <span class="obl-code">{ARTIFACTS.deadRow.code}</span>
+                <span class="obl-erased" data-erased-field>
+                  <svg class="ic-shieldx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg>
+                </span>
+                <span class="obl-erased" data-erased-field>
+                  <svg class="ic-shieldx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg>
+                </span>
+              </div>
+            </div>
+            <!-- the echo — version history renders the same physics -->
+            <div class="obl-history">
+              <svg class="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+              <svg class="ic-shieldx sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg>
+              <svg class="ic-shieldx sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- the paradox strip — backups written BEFORE the erasure -->
+        <div class="paradox">
+          {ARTIFACTS.snapshots.map((s) => (
+            <div class="snap" data-backup-snapshot>
+              <div class="snap-head">
+                <svg class="ic-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+                <span class="snap-age">{s.age}</span>
+              </div>
+              <span class="snap-blob">{s.blob}</span>
+            </div>
+          ))}
+          <div class="paradox-key">
+            <svg class="ic-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+            <svg class="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <span class="paradox-today">{copy.paradoxToday}</span>
+          </div>
+          <div class="paradox-arrow">→</div>
+          <span class="paradox-result">[[erased]]</span>
+        </div>
+
+      </div>
+      </div>
+      <div class="rec-caption">{copy.caption}</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .proof-mono {
+    font-family: ui-monospace, monospace;
+    font-size: 0.85em;
+    background: rgba(244, 63, 94, 0.12);
+    border: 1px solid rgba(244, 63, 94, 0.25);
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+    color: #fda4af;
+    white-space: nowrap;
+  }
+  .rec-frame {
+    container-type: inline-size;
+    border-radius: 1rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(2, 6, 23, 0.6);
+    overflow: hidden;
+  }
+  .rec-caption {
+    margin-top: 0.55rem;
+    text-align: right;
+    font-size: 11px;
+    font-style: italic;
+    color: #475569;
+    letter-spacing: 0.01em;
+  }
+  .rec-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 3cqi;
+    padding: 3.4cqi;
+    font-size: 2.95cqi;
+  }
+  .skl {
+    height: 0.72cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.28);
+  }
+
+  /* ── the two artifacts side by side ── */
+  .artifacts {
+    display: flex;
+    gap: 2cqi;
+    align-items: stretch;
+  }
+  .panel {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5cqi;
+    border-radius: 1.6cqi;
+    border: 1px solid rgba(100, 116, 139, 0.3);
+    background: rgba(8, 15, 32, 0.9);
+    padding: 2.2cqi;
+  }
+  .panel-row {
+    display: flex;
+    align-items: center;
+    gap: 1cqi;
+  }
+  .sealed-title {
+    font-size: 0.58em;
+    font-weight: 700;
+    color: #34d399;
+  }
+  .ic-shield {
+    width: 1.2em;
+    height: 1.2em;
+    color: #34d399;
+    flex-shrink: 0;
+  }
+  .gen-label {
+    font-size: 0.46em;
+    color: #64748b;
+    letter-spacing: 0.03em;
+  }
+  .gen-row {
+    display: flex;
+    gap: 1cqi;
+  }
+  .gen-chip {
+    font-family: ui-monospace, monospace;
+    font-size: 0.62em;
+    font-weight: 700;
+    width: 2.2em;
+    height: 2.2em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.8cqi;
+  }
+  .gen-retired {
+    color: #475569;
+    border: 1px solid rgba(100, 116, 139, 0.25);
+    background: rgba(15, 23, 42, 0.5);
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+  .gen-active {
+    color: #0f172a;
+    background: linear-gradient(135deg, #34d399, #10b981);
+    box-shadow: 0 1px 8px rgba(52, 211, 153, 0.4);
+  }
+  .gen-legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.44em;
+  }
+  .gen-retired-note { color: #475569; }
+  .gen-active-note { color: #34d399; font-weight: 600; }
+
+  /* the oblivion table */
+  .obl-table {
+    display: flex;
+    flex-direction: column;
+    gap: 1cqi;
+  }
+  .obl-row {
+    display: flex;
+    align-items: center;
+    gap: 1.2cqi;
+    border: 1px solid rgba(100, 116, 139, 0.3);
+    border-radius: 1cqi;
+    padding: 1.1cqi 1.2cqi;
+    background: rgba(15, 23, 42, 0.5);
+  }
+  .obl-dead {
+    border-color: rgba(244, 63, 94, 0.25);
+    background: rgba(244, 63, 94, 0.03);
+  }
+  .obl-code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.46em;
+    font-weight: 700;
+    color: #7dd3fc;
+    flex-shrink: 0;
+  }
+  .obl-value {
+    font-family: ui-monospace, monospace;
+    font-size: 0.44em;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .obl-erased {
+    display: inline-flex;
+    align-items: center;
+    flex: 1;
+  }
+  .ic-shieldx {
+    width: 1.05em;
+    height: 1.05em;
+    color: #f43f5e;
+  }
+  .ic-shieldx.sm {
+    width: 0.85em;
+    height: 0.85em;
+  }
+  .obl-history {
+    display: flex;
+    align-items: center;
+    gap: 1.1cqi;
+    border-top: 1px dashed rgba(100, 116, 139, 0.3);
+    padding-top: 1.4cqi;
+  }
+  .ic-clock {
+    width: 0.95em;
+    height: 0.95em;
+    color: #64748b;
+  }
+
+  /* ── the paradox strip ── */
+  .paradox {
+    display: flex;
+    align-items: center;
+    gap: 1.6cqi;
+    border-top: 1px dashed rgba(100, 116, 139, 0.35);
+    padding-top: 2.4cqi;
+  }
+  .snap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8cqi;
+    border: 1px solid rgba(100, 116, 139, 0.3);
+    border-radius: 1.1cqi;
+    background: rgba(15, 23, 42, 0.6);
+    padding: 1.2cqi 1.3cqi;
+  }
+  .snap-head {
+    display: flex;
+    align-items: center;
+    gap: 0.8cqi;
+  }
+  .ic-doc {
+    width: 0.95em;
+    height: 0.95em;
+    color: #94a3b8;
+  }
+  .snap-age {
+    font-family: ui-monospace, monospace;
+    font-size: 0.46em;
+    font-weight: 700;
+    color: #94a3b8;
+  }
+  .snap-blob {
+    font-family: ui-monospace, monospace;
+    font-size: 0.44em;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    letter-spacing: 0.02em;
+  }
+  .paradox-key {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5cqi;
+  }
+  .ic-key {
+    width: 1.3em;
+    height: 1.3em;
+    color: #64748b;
+  }
+  .ic-x {
+    position: absolute;
+    top: -0.3em;
+    right: -0.5em;
+    width: 0.85em;
+    height: 0.85em;
+    color: #f43f5e;
+  }
+  .paradox-today {
+    font-size: 0.4em;
+    color: #64748b;
+    font-style: italic;
+  }
+  .paradox-arrow {
+    color: #475569;
+    font-size: 1em;
+    flex-shrink: 0;
+  }
+  .paradox-result {
+    font-family: ui-monospace, monospace;
+    font-size: 0.56em;
+    font-weight: 700;
+    color: #fda4af;
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    border-radius: 0.9cqi;
+    background: rgba(244, 63, 94, 0.08);
+    padding: 0.8cqi 1.2cqi;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+</style>

@@ -11,6 +11,7 @@ import Head from '../../../components/astro/Head.astro';
 import Nav from '../../../components/astro/Nav.astro';
 import Footer from '../../../components/astro/Footer.astro';
 import CeremonyProof from '../../../components/preview/soc/ceremony-proof.astro';
+import RotationOblivionProof from '../../../components/preview/soc/rotation-oblivion-proof.astro';
 import '../../../styles/global.css';
 
 export const prerender = true;
@@ -29,12 +30,12 @@ const meta = it
   ? {
       title: 'PrimeBrick — SOC Team (preview deep)',
       description: 'La verità operativa della sicurezza — cerimonie delle chiavi, audit che non può mentire, evidenza verificabile. Preview di lavoro.',
-      badge: 'Preview / soc-deep — iterazione 6',
+      badge: 'Preview / soc-deep — iterazione 7',
     }
   : {
       title: 'PrimeBrick — SOC Team (deep preview)',
       description: 'The operational truth of security — key ceremonies, audit that cannot lie, verifiable evidence. Work-in-progress preview.',
-      badge: 'Preview / soc-deep — iteration 6',
+      badge: 'Preview / soc-deep — iteration 7',
     };
 ---
 
@@ -53,6 +54,7 @@ const meta = it
         </div>
       </div>
       <CeremonyProof lang={langCode} />
+      <RotationOblivionProof lang={langCode} />
     </main>
     <Footer currentLang={langCode} hideFinalCta={true} />
   </body>

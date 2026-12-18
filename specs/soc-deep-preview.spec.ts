@@ -156,6 +156,52 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       expect(html).not.toContain('effetto-chip');
     });
 
+    test(`/${lang}/preview/soc-deep/ section 2 — keys die, data dies: rotation + oblivion as real artifacts`, async () => {
+      // section 2 of the plan (Part E): rotation reale + crypto-shredding +
+      // the Art. 17 backup paradox. Census-verified truth (2026-12-18):
+      //   - M9 rotation: rotating→sweeping→retired, retirement NEVER forced
+      //     (zero stale rows first), writes born into the new generation —
+      //     dashboard generation 4 live, the generations behind it retired
+      //   - oblivion: per-subject DEK destroyed, the ShieldX destructive is
+      //     the ONLY rendering for EVERY viewer (TableCell.svelte) — physics,
+      //     not permission; ciphertext format enc:v1:<subject>:<b64>; the
+      //     [[erased]] sentinel derived, never written
+      //   - the paradox: backups carry ciphertext only — key destruction
+      //     reaches backwards (NIST SP 800-57)
+      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const html = await res.text();
+      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const text = fragments.join(' ');
+
+      // the title is the thesis — content wow, never rhetoric
+      if (lang === 'en') {
+        expect(text).toContain('Keys die. Data dies.');
+      } else {
+        expect(text).toContain('Le chiavi muoiono. I dati muoiono.');
+      }
+
+      // rotation is visible as GENERATIONS — retired ones die, one is active
+      expect(html).toContain('data-generation-active');
+      const retired = html.match(/data-generation-retired/g) ?? [];
+      expect(retired.length, 'retired generations must be visible — keys die').toBeGreaterThanOrEqual(2);
+
+      // the oblivion is visible as erased fields — the destructive shield
+      const erased = html.match(/data-erased-field/g) ?? [];
+      expect(erased.length, 'erased fields must be visible — data dies').toBeGreaterThanOrEqual(2);
+
+      // the backup paradox is visible — snapshots written BEFORE the erasure
+      const snapshots = html.match(/data-backup-snapshot/g) ?? [];
+      expect(snapshots.length, 'backup snapshots must exist in the paradox strip').toBeGreaterThanOrEqual(2);
+
+      // real formats only — the ciphertext wire shape and the sentinel
+      expect(html).toContain('enc:v1:');
+      expect(text).toContain('[[erased]]');
+
+      // normative anchors — verified names only, never invented frameworks
+      expect(text).toContain('NIST SP 800-57');
+      expect(text).toMatch(/Art(icle)?\.?\s*17|art\.?\s*17/i);
+    });
+
     test(`/${lang}/preview/soc-deep/ carries ZERO invented persona attributions`, async () => {
       const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
       const text = fragments.join(' ');
