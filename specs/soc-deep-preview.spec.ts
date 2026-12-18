@@ -108,6 +108,54 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       expect(text).toMatch(/[Rr]icostrui|[Rr]ecreated|[Rr]ecreation|[Rr]icreazione|[Rr]icostruzione/);
     });
 
+    test(`/${lang}/preview/soc-deep/ iteration 6 — the REAL dialog is the evidence, visual self-explanation`, async () => {
+      // user correction 2026-12-18: "usa le dialog o le sheet, più skeleton,
+      // non si capisce niente, vedi dev use case!" + the ratified visual
+      // doctrine (compliance-pages Part M4, verbatim on THIS artifact):
+      // "togli anche la pill, se la preview non spiega senza fare testi
+      // allora è una merda". The recreation medium flips from invented
+      // act-rows to the REAL product artifact — KmsCeremonyDialog.svelte
+      // (census: fe-v3, the guided BorderedDialog flow) — stereotyped.
+      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const html = await res.text();
+
+      // 1. the ceremony steps render in the real product order —
+      //    recipients → vl1 → vl2 — byte order IS visual order.
+      const iRec = html.indexOf('data-ceremony-step="recipients"');
+      const iVl1 = html.indexOf('data-ceremony-step="vl1"');
+      const iVl2 = html.indexOf('data-ceremony-step="vl2"');
+      expect(iRec, 'recipients dialog missing').toBeGreaterThan(-1);
+      expect(iVl1, 'vl1 dialog missing').toBeGreaterThan(-1);
+      expect(iVl2, 'vl2 dialog missing').toBeGreaterThan(-1);
+      expect(iRec).toBeLessThan(iVl1);
+      expect(iVl1).toBeLessThan(iVl2);
+
+      // 2. the VL1 passphrase surface enforces selection-disabled IN THE
+      //    BYTES — the product truth (KmsCeremonyDialog: user-select:none,
+      //    the only capture path is the copy button) recreated faithfully.
+      const vl1Box = html.slice(iVl1, iVl2);
+      expect(vl1Box).toContain('user-select');
+      expect(vl1Box).toContain('none');
+
+      // 3. skeleton carries the non-essential chrome — narration furniture
+      //    is dead, placeholder shapes stand in for explanations.
+      const skeletons = html.match(/data-skeleton/g) ?? [];
+      expect(skeletons.length, 'skeleton bars missing — visual must explain, not text').toBeGreaterThanOrEqual(6);
+
+      // 4. the iteration-5 furniture is GONE — invented act-labels are
+      //    narration, never artifacts.
+      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const text = fragments.join(' ');
+      expect(text).not.toContain('THE OPERATOR SEES IT');
+      expect(text).not.toContain('THE SHARES GO OUT');
+      expect(text).not.toContain('THE PROOFS COME BACK');
+      expect(text).not.toContain('L\u2019OPERATORE LA VEDE');
+      // 5. the pill is dead (ratified verbatim: "togli anche la pill") —
+      //    honesty is a caption outside the frame, never a chip badge.
+      expect(html).not.toContain('recreation-pill');
+      expect(html).not.toContain('effetto-chip');
+    });
+
     test(`/${lang}/preview/soc-deep/ carries ZERO invented persona attributions`, async () => {
       const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
       const text = fragments.join(' ');

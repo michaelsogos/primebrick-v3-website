@@ -1,23 +1,27 @@
 ---
 /**
- * Key ceremony proof — SOC-deep preview iteration 5 (scaffolding, copy inline
+ * Key ceremony proof — SOC-deep preview iteration 6 (scaffolding, copy inline
  * en+it per the preview doctrine; the ×6 type-enforced map arrives at
  * canonization, never before).
  *
- * ITERATION 5 — user correction 2026-12-18: code is the DEVELOPER's evidence
- * language ("il codice che cazzo c'entra? se metti codice allora devi dire
- * cosa fa il DEV non cosa ottiene"). The SOC evidence medium is the ceremony
- * AS IT RUNS — the operational artifacts verified in the census of
- * primebrick-us-v3/kms/src/services/ceremony-machine.ts:
- *   - VL1: the passphrase is displayed exactly once, copy-forced — never again
- *   - shares emailed base64url (index byte prepended, self-describing)
- *   - confirmation codes: randomBytes(4) hex — 8 chars, dictatable by phone
- *   - verification by fingerprint only — cleartext codes never in the system
- *   - the PG forensic ledger: ceremony_recipient / vl2_confirmation /
- *     committed — who, when, which share — NEVER the material
- *   - the scrub at commit: the system forgets, the machine returns to idle
+ * ITERATION 6 — user correction 2026-12-18: "usa le dialog o le sheet, più
+ * skeleton, non si capisce niente, vedi dev use case!" + the ratified visual
+ * doctrine ("togli anche la pill, se la preview non spiega senza fare testi
+ * allora è una merda"). The recreation medium IS the real product artifact:
+ * the guided ceremony dialog — census receipts:
+ *   - primebrick-fe-v3/src/lib/components/kms-custody/KmsCeremonyDialog.svelte
+ *     (the guided BorderedDialog flow: recipients → VL1 copy-forced → VL2
+ *     per-share delivery proofs → completion)
+ *   - primebrick-v3-ui/src/lib/components/dialog-bordered.svelte (severity
+ *     chrome anatomy — gradient-bordered dialog)
+ *   - primebrick-be-v3/db-meta/patches/20270104130000_i18n_kms_custody.sql
+ *     (the REAL product labels, en+it — recreated verbatim)
+ * The operational truths verified in the machine census (us-v3
+ * ceremony-machine.ts): VL1 single display copy-forced selection-disabled,
+ * 8-char dictatable proof codes verified by fingerprint only, the PG
+ * forensic ledger — who, when, which share, NEVER the material.
  * Everything visual is a stereotyped recreation of that real flow — never a
- * screenshot, honestly labeled.
+ * screenshot, honestly captioned OUTSIDE the frame (the pill is dead).
  */
 interface Props {
   lang: string;
@@ -27,29 +31,26 @@ const it = lang === 'it';
 
 const copy = it
   ? {
-      titlePre: '',
       titleAccent: 'Compliance e cerimonia',
       titlePost: ' camminano insieme.',
       hook: 'Le master key sono obbligatorie per il disaster recovery totale — il bisogno di cui nessuno ti parla.',
       paraA: 'La root key nasce una volta sola, in memoria. Esattamente una volta — durante la cerimonia stessa — il tuo operatore la vede, costretto a copiarla per procedere: mai mostrata di nuovo, mai persistita in chiaro. La cerimonia la spezza',
       paraB: 'in custodia umana, e al commit la piattaforma la cancella per sempre. Da quel momento esiste solo nelle persone che hai scelto — mai nel database, mai nei backup, mai presso di noi.',
-      recreationLabel: 'Ricostruzione stereotipata — il flusso reale, mai uno screenshot',
-      act1: '1 · l\u2019operatore la vede — una volta',
-      act1copy: 'copia forzata per procedere',
-      act1once: 'mostrata una sola volta',
-      act2: '2 · le share partono via email',
-      act2share: 'share',
-      act2code: 'codice di prova',
-      act2who: 'una persona che scegli tu',
-      act3: '3 · le prove tornano — anche al telefono',
-      act3verified: 'verificata — solo impronta',
-      act3waiting: 'in attesa',
-      act3arithOpen: '2 di 3 → il commit scatta',
-      act3arithFail: '1 di 3 → nulla. matematicamente.',
-      act4: '4 · il sistema dimentica',
-      act4anchor: 'anchor sigillato — avvolto (AEAD)',
-      act4scrubbed: 'cancellata al commit',
-      ledgerTitle: 'ciò che resta: il registro forense',
+      caption: 'Ricostruzione stereotipata del flusso reale — mai uno screenshot',
+      dlgTitle: 'Cerimonia di protezione',
+      dlg1Title: 'Scegli tre custodi',
+      recipientLabel: 'Email del custode',
+      dlg1Go: 'Crea e distribuisci i pezzi',
+      cancel: 'Annulla',
+      dlg2Title: 'Copia ora la tua passphrase principale',
+      dlg2Copy: 'Copia la passphrase',
+      dlg3Title: 'Conferme di consegna',
+      confirmed: 'Confermato',
+      confirm: 'Conferma',
+      arithOpen: '2 di 3 → il commit scatta',
+      arithFail: '1 di 3 → nulla. matematicamente.',
+      completeTitle: 'La protezione è ora attiva',
+      scrubbed: 'cancellata al commit',
       ledgerNever: 'materiale: mai — solo chi, quando, quale share',
       facts: [
         {
@@ -58,7 +59,7 @@ const copy = it
         },
         {
           lead: 'I codici di prova sopravvivono a una telefonata.',
-          body: 'Ogni custode conferma con un codice di 8 caratteri — corto abbastanza da dettare a voce. Il sistema verifica solo la sua impronta: il codice in chiaro non esiste in nessun punto della piattaforma.',
+          body: 'Ogni custode conferma con un codice di 8 caratteri — corto abbastanza da dettare al telefono. Il sistema verifica solo la sua impronta: il codice in chiaro non esiste in nessun punto della piattaforma.',
         },
         {
           lead: 'Meno di 2 share è impossibile — non più difficile.',
@@ -75,29 +76,26 @@ const copy = it
       ],
     }
   : {
-      titlePre: '',
       titleAccent: 'Compliance and ceremony',
       titlePost: ' walk together.',
       hook: 'Master keys are mandatory for total disaster recovery — the need nobody tells you about.',
       paraA: 'The root key is generated once, in memory. Exactly once — during the ceremony itself — your operator sees it, forced to copy it before proceeding: never shown again, never persisted in cleartext. The ceremony splits it',
       paraB: 'into human custody, and at commit the platform scrubs it forever. From that moment it exists only in the people you chose — never in the database, never in backups, never with us.',
-      recreationLabel: 'Stereotyped recreation — the real flow, never a screenshot',
-      act1: '1 · the operator sees it — once',
-      act1copy: 'copy forced to proceed',
-      act1once: 'shown exactly once',
-      act2: '2 · the shares go out by email',
-      act2share: 'share',
-      act2code: 'proof code',
-      act2who: 'a person you choose',
-      act3: '3 · the proofs come back — even by phone',
-      act3verified: 'verified — fingerprint only',
-      act3waiting: 'awaiting',
-      act3arithOpen: '2 of 3 → the commit fires',
-      act3arithFail: '1 of 3 → nothing. mathematically.',
-      act4: '4 · the system forgets',
-      act4anchor: 'anchor sealed — wrapped (AEAD)',
-      act4scrubbed: 'scrubbed at commit',
-      ledgerTitle: 'what remains: the forensic ledger',
+      caption: 'Stereotyped recreation of the real flow — never a screenshot',
+      dlgTitle: 'Protection ceremony',
+      dlg1Title: 'Choose three custodians',
+      recipientLabel: 'Custodian email',
+      dlg1Go: 'Create and distribute the pieces',
+      cancel: 'Cancel',
+      dlg2Title: 'Copy your master passphrase now',
+      dlg2Copy: 'Copy the passphrase',
+      dlg3Title: 'Delivery confirmations',
+      confirmed: 'Confirmed',
+      confirm: 'Confirm',
+      arithOpen: '2 of 3 → the commit fires',
+      arithFail: '1 of 3 → nothing. mathematically.',
+      completeTitle: 'Protection is now active',
+      scrubbed: 'scrubbed at commit',
       ledgerNever: 'material: never — only who, when, which share',
       facts: [
         {
@@ -124,15 +122,13 @@ const copy = it
     };
 
 /** Stereotyped artifacts — the real formats, never real material:
- *  passphrase shape: base64url of 24 bytes (32 chars); share shape: index
- *  byte + data in base64url; proof codes: 8 hex chars, dictatable. */
+ *  passphrase shape: base64url of 24 bytes (32 chars); proof codes: 8 hex
+ *  chars, dictatable; custodian addresses: role-shaped .example stereotypes,
+ *  never invented people. */
 const ARTIFACTS = {
   passphrase: 'xJ9fK2mQ7wR3tY8uI1oP5aS4dF6gH0jL',
-  shares: [
-    { index: 1, share: 'AWf3Kx9pQm2LxR7vN4tB8yHj', code: 'f3a91c4e' },
-    { index: 2, share: 'Amd8Pq2WzK5xR9vN1tB6yH', code: 'b7e20d83' },
-    { index: 3, share: 'A4tB8yHjWf3Kx9pQm2Lx', code: 'c5f19a72' },
-  ],
+  custodians: ['custodian.one@example.com', 'custodian.two@example.com', 'custodian.three@example.com'],
+  codes: { one: 'f3a91c4e', two: 'b7e20d83', three: 'c5f19a72' },
   ledger: [
     { kind: 'ceremony_recipient', detail: 'share 1 · custodian · fp 9f3a…' },
     { kind: 'ceremony_recipient', detail: 'share 2 · custodian · fp b7e2…' },
@@ -147,7 +143,7 @@ const ARTIFACTS = {
 <section class="px-6 py-24" data-proof="ceremony">
   <div class="mx-auto max-w-5xl">
   <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
-    {copy.titlePre}<span data-title-accent style="background-image: linear-gradient(90deg, #f43f5e, #fb923c); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+    <span data-title-accent style="background-image: linear-gradient(90deg, #f43f5e, #fb923c); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
   </h2>
 
   <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
@@ -167,80 +163,125 @@ const ARTIFACTS = {
       </dl>
     </div>
 
-    <!-- right column — the ceremony as it runs, recreated -->
+    <!-- right column — the ceremony as the REAL dialog runs it, recreated -->
     <div class="flex min-w-0 flex-col">
-      <div class="rec-chip"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.recreationLabel}</div>
-      <div class="rec-frame mt-3">
+      <div class="rec-frame">
       <div class="rec-stage" data-proof-recreation="ceremony">
 
-        <!-- act 1 — the operator sees it once -->
-        <div class="act">
-          <div class="act-label">{copy.act1}</div>
-          <div class="operator-card">
-            <span class="pass-mono">{ARTIFACTS.passphrase}</span>
-            <span class="copy-chip">{copy.act1copy}</span>
-            <span class="once-note">{copy.act1once}</span>
-          </div>
-        </div>
-
-        <!-- act 2 — the shares go out -->
-        <div class="act">
-          <div class="act-label">{copy.act2}</div>
-          {ARTIFACTS.shares.map((s) => (
-            <div class="share-row">
-              <span class="mail-glyph">✉</span>
-              <span class="share-idx">{s.index}</span>
-              <span class="share-mono">{s.share}…</span>
-              <span class="share-who">{copy.act2who}</span>
-              <span class="code-chip">{s.code}</span>
+        <!-- the guided flow — three states of the real dialog, left to right -->
+        <div class="flow">
+          <!-- step 1 — recipients -->
+          <div class="dlg-border" data-ceremony-step="recipients">
+            <div class="dlg">
+              <div class="dlg-head">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h4"/><path d="M3 16.5h4"/></svg>
+                <span class="dlg-title">{copy.dlgTitle}</span>
+              </div>
+              <div class="dlg-sub">{copy.dlg1Title}</div>
+              <div data-skeleton class="skl" style="width: 92%;"></div>
+              <div data-skeleton class="skl" style="width: 68%;"></div>
+              {ARTIFACTS.custodians.map((email, i) => (
+                <div class="field">
+                  <span class="field-label">{copy.recipientLabel} {i + 1}</span>
+                  <span class="field-input">{email}</span>
+                </div>
+              ))}
+              <div class="dlg-foot">
+                <span class="btn btn-ghost">{copy.cancel}</span>
+                <span class="btn btn-primary">{copy.dlg1Go}</span>
+              </div>
             </div>
-          ))}
-        </div>
+          </div>
 
-        <!-- act 3 — the proofs come back -->
-        <div class="act">
-          <div class="act-label">{copy.act3}</div>
-          <div class="proof-row">
-            <span class="code-chip">{ARTIFACTS.shares[0].code}</span>
-            <span class="proof-status status-yes">✓ {copy.act3verified}</span>
-          </div>
-          <div class="proof-row">
-            <span class="code-chip">{ARTIFACTS.shares[2].code}</span>
-            <span class="proof-status status-yes">✓ {copy.act3verified}</span>
-          </div>
-          <div class="proof-row">
-            <span class="code-chip">{ARTIFACTS.shares[1].code}</span>
-            <span class="proof-status status-wait">◷ {copy.act3waiting}</span>
-          </div>
-          <div class="arith-strip">
-            <span class="arith-open">⚷ {copy.act3arithOpen}</span>
-            <span class="arith-fail">∅ {copy.act3arithFail}</span>
-          </div>
-        </div>
+          <div class="flow-arrow">→</div>
 
-        <!-- act 4 — the system forgets -->
-        <div class="act">
-          <div class="act-label">{copy.act4}</div>
-          <div class="forget-row">
-            <span class="anchor-chip">🔒 {copy.act4anchor}</span>
-            <span class="pass-scrubbed">{ARTIFACTS.passphrase.slice(0, 8)}… — {copy.act4scrubbed}</span>
-          </div>
-        </div>
-
-        <!-- the forensic ledger -->
-        <div class="ledger">
-          <div class="ledger-title">{copy.ledgerTitle}</div>
-          {ARTIFACTS.ledger.map((row) => (
-            <div class="ledger-row">
-              <span class="ledger-kind">{row.kind}</span>
-              <span class="ledger-detail">{row.detail}</span>
+          <!-- step 2 — VL1: the passphrase, once, copy-forced -->
+          <div class="dlg-border" data-ceremony-step="vl1">
+            <div class="dlg">
+              <div class="dlg-head">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+                <span class="dlg-title">{copy.dlg2Title}</span>
+              </div>
+              <div data-skeleton class="skl" style="width: 88%;"></div>
+              <div data-skeleton class="skl" style="width: 60%;"></div>
+              <div class="vl1-box" style="user-select: none;">
+                <span class="vl1-pass">{ARTIFACTS.passphrase}</span>
+                <svg class="vl1-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>
+              </div>
+              <div class="dlg-foot">
+                <span class="btn btn-primary">
+                  <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  {copy.dlg2Copy}
+                </span>
+              </div>
             </div>
-          ))}
-          <div class="ledger-never">{copy.ledgerNever}</div>
+          </div>
+
+          <div class="flow-arrow">→</div>
+
+          <!-- step 3 — VL2: the delivery proofs come back -->
+          <div class="dlg-border" data-ceremony-step="vl2">
+            <div class="dlg">
+              <div class="dlg-head">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span class="dlg-title">{copy.dlg3Title}</span>
+              </div>
+              <div data-skeleton class="skl" style="width: 80%;"></div>
+              <div class="vl2-row">
+                <span class="vl2-mail">{ARTIFACTS.custodians[0]}</span>
+                <span class="vl2-ok">
+                  <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>
+                  {copy.confirmed}
+                </span>
+              </div>
+              <div class="vl2-row">
+                <span class="vl2-mail">{ARTIFACTS.custodians[1]}</span>
+                <span class="vl2-pending">
+                  <span class="vl2-code">{ARTIFACTS.codes.two}</span>
+                  <span class="btn btn-primary btn-xs">{copy.confirm}</span>
+                </span>
+              </div>
+              <div class="vl2-row">
+                <span class="vl2-mail">{ARTIFACTS.custodians[2]}</span>
+                <span class="vl2-ok">
+                  <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>
+                  {copy.confirmed}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- the arithmetic bridge — the threshold is information, not narration -->
+        <div class="arith-strip">
+          <span class="arith-open">⚷ {copy.arithOpen}</span>
+          <span class="arith-fail">∅ {copy.arithFail}</span>
+        </div>
+
+        <!-- the aftermath — what the platform looks like when the ceremony ends -->
+        <div class="aftermath">
+          <div class="after-row">
+            <span class="after-shield">
+              <svg class="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              {copy.completeTitle}
+            </span>
+            <span class="after-scrubbed">{ARTIFACTS.passphrase.slice(0, 10)}… — {copy.scrubbed}</span>
+          </div>
+          <div data-skeleton class="skl" style="width: 54%;"></div>
+          <div class="ledger">
+            {ARTIFACTS.ledger.map((row) => (
+              <div class="ledger-row">
+                <span class="ledger-kind">{row.kind}</span>
+                <span class="ledger-detail">{row.detail}</span>
+              </div>
+            ))}
+            <div class="ledger-never">{copy.ledgerNever}</div>
+          </div>
         </div>
 
       </div>
       </div>
+      <div class="rec-caption">{copy.caption}</div>
     </div>
   </div>
   </div>
@@ -267,20 +308,6 @@ const ARTIFACTS = {
     color: #fda4af;
     white-space: nowrap;
   }
-  .rec-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border-radius: 9999px;
-    border: 1px solid rgba(52, 211, 153, 0.3);
-    background: rgba(52, 211, 153, 0.08);
-    padding: 0.3rem 0.85rem;
-    font-family: ui-monospace, monospace;
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: #6ee7b7;
-  }
   .rec-frame {
     container-type: inline-size;
     border-radius: 1rem;
@@ -288,115 +315,228 @@ const ARTIFACTS = {
     background: rgba(2, 6, 23, 0.6);
     overflow: hidden;
   }
+  .rec-caption {
+    margin-top: 0.55rem;
+    text-align: right;
+    font-size: 11px;
+    font-style: italic;
+    color: #475569;
+    letter-spacing: 0.01em;
+  }
   .rec-stage {
     display: flex;
     flex-direction: column;
-    gap: 3.2cqi;
-    padding: 4cqi;
+    gap: 3cqi;
+    padding: 3.4cqi;
     font-size: 2.95cqi;
   }
-  .act {
+
+  /* ── the flow: three states of the real dialog ── */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 1.6cqi;
+  }
+  .flow-arrow {
+    align-self: center;
+    color: #475569;
+    font-size: 1.1em;
+    flex-shrink: 0;
+  }
+  /* BorderedDialog anatomy — severity primary tone soft: the gradient border */
+  .dlg-border {
+    flex: 1;
+    min-width: 0;
+    border-radius: 1.8cqi;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.55), rgba(99, 102, 241, 0.55) 55%, rgba(56, 189, 248, 0.35));
+    display: flex;
+  }
+  .dlg {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 1.2cqi;
+    gap: 1.5cqi;
+    border-radius: 1.7cqi;
+    background: rgba(8, 15, 32, 0.97);
+    padding: 2.2cqi 2.2cqi 2.4cqi;
   }
-  .act-label {
-    font-family: ui-monospace, monospace;
-    font-size: 0.62em;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .dlg-head {
+    display: flex;
+    align-items: center;
+    gap: 1.1cqi;
+  }
+  .dlg-title {
+    font-size: 0.6em;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+  }
+  .dlg-sub {
+    font-size: 0.52em;
+    font-weight: 600;
+    color: #93c5fd;
+    margin-top: -0.6cqi;
+  }
+  .ic {
+    width: 1.15em;
+    height: 1.15em;
+    color: #7dd3fc;
+    flex-shrink: 0;
+  }
+  .ic-sm {
+    width: 0.95em;
+    height: 0.95em;
+    flex-shrink: 0;
+  }
+  /* skeleton — the non-essential chrome is placeholder shape, never text */
+  .skl {
+    height: 0.72cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.28);
+  }
+  /* inputs — the real TextInput shape */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5cqi;
+  }
+  .field-label {
+    font-size: 0.46em;
     color: #64748b;
+    letter-spacing: 0.02em;
   }
-  .operator-card {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2cqi;
-    border-radius: 1.6cqi;
-    border: 1px solid rgba(251, 146, 60, 0.35);
-    background: rgba(251, 146, 60, 0.07);
-    padding: 2cqi 2.4cqi;
-  }
-  .pass-mono {
+  .field-input {
     font-family: ui-monospace, monospace;
-    font-size: 0.72em;
+    font-size: 0.5em;
+    color: #cbd5e1;
+    border: 1px solid rgba(100, 116, 139, 0.4);
+    border-radius: 0.9cqi;
+    background: rgba(15, 23, 42, 0.8);
+    padding: 0.9cqi 1.2cqi;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .dlg-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.1cqi;
+    margin-top: auto;
+    padding-top: 0.8cqi;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7cqi;
+    border-radius: 0.9cqi;
+    font-size: 0.5em;
+    font-weight: 600;
+    padding: 0.9cqi 1.4cqi;
+    line-height: 1.2;
+  }
+  .btn-ghost {
+    color: #94a3b8;
+    border: 1px solid rgba(100, 116, 139, 0.35);
+  }
+  .btn-primary {
+    color: #f0f9ff;
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    box-shadow: 0 1px 6px rgba(56, 189, 248, 0.25);
+  }
+  .btn-xs {
+    font-size: 0.44em;
+    padding: 0.55cqi 1cqi;
+  }
+  /* VL1 — the once-only surface: selection disabled by construction */
+  .vl1-box {
+    position: relative;
+    border: 1px solid rgba(251, 146, 60, 0.4);
+    border-radius: 1cqi;
+    background: rgba(251, 146, 60, 0.06);
+    padding: 1.3cqi 1.4cqi;
+    display: flex;
+    align-items: center;
+    gap: 1cqi;
+  }
+  .vl1-pass {
+    font-family: ui-monospace, monospace;
+    font-size: 0.52em;
     color: #fdba74;
     letter-spacing: 0.04em;
     word-break: break-all;
+    line-height: 1.5;
+    flex: 1;
   }
-  .copy-chip {
-    align-self: flex-start;
-    font-family: ui-monospace, monospace;
-    font-size: 0.58em;
-    color: #fbbf24;
-    border: 1px solid rgba(251, 191, 36, 0.4);
-    border-radius: 0.9cqi;
-    padding: 0.4cqi 1.1cqi;
-    background: rgba(251, 191, 36, 0.08);
-  }
-  .once-note {
-    font-size: 0.56em;
+  .vl1-eye {
+    width: 1em;
+    height: 1em;
     color: #78716c;
-    font-style: italic;
-  }
-  .share-row {
-    display: flex;
-    align-items: center;
-    gap: 1.4cqi;
-    border-radius: 1.4cqi;
-    border: 1px solid rgba(56, 189, 248, 0.2);
-    background: rgba(56, 189, 248, 0.04);
-    padding: 1.4cqi 2cqi;
-  }
-  .mail-glyph { color: #7dd3fc; font-size: 0.85em; flex-shrink: 0; }
-  .share-idx {
-    font-family: ui-monospace, monospace;
-    font-size: 0.66em;
-    font-weight: 700;
-    color: #7dd3fc;
-    width: 1.6em;
     flex-shrink: 0;
   }
-  .share-mono {
+  /* VL2 rows */
+  .vl2-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2cqi;
+    border: 1px solid rgba(100, 116, 139, 0.3);
+    border-radius: 1cqi;
+    padding: 1cqi 1.2cqi;
+    background: rgba(15, 23, 42, 0.5);
+  }
+  .vl2-mail {
     font-family: ui-monospace, monospace;
-    font-size: 0.58em;
+    font-size: 0.44em;
     color: #94a3b8;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1;
+    min-width: 0;
   }
-  .share-who {
-    font-size: 0.56em;
-    color: #64748b;
-    flex: 1;
-    line-height: 1.25;
-  }
-  .code-chip {
-    font-family: ui-monospace, monospace;
-    font-size: 0.62em;
-    color: #6ee7b7;
-    border: 1px solid rgba(52, 211, 153, 0.35);
-    border-radius: 0.8cqi;
-    padding: 0.3cqi 0.9cqi;
-    background: rgba(52, 211, 153, 0.07);
+  .vl2-ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6cqi;
+    font-size: 0.46em;
+    font-weight: 600;
+    color: #34d399;
     flex-shrink: 0;
   }
-  .proof-row {
-    display: flex;
-    align-items: center;
-    gap: 1.6cqi;
-    padding: 0.7cqi 1cqi;
+  .ic-ok {
+    width: 1.1em;
+    height: 1.1em;
   }
-  .proof-status { font-size: 0.58em; }
-  .status-yes { color: #34d399; }
-  .status-wait { color: #94a3b8; }
+  .vl2-pending {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8cqi;
+    flex-shrink: 0;
+  }
+  .vl2-code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.5em;
+    color: #cbd5e1;
+    border: 1px solid rgba(100, 116, 139, 0.4);
+    border-radius: 0.7cqi;
+    background: rgba(15, 23, 42, 0.8);
+    padding: 0.45cqi 0.8cqi;
+    letter-spacing: 0.06em;
+  }
+  /* the arithmetic bridge */
   .arith-strip {
     display: flex;
-    flex-direction: column;
-    gap: 0.9cqi;
-    margin-top: 0.6cqi;
+    gap: 1.4cqi;
   }
   .arith-open, .arith-fail {
-    border-radius: 1.2cqi;
-    padding: 1cqi 1.6cqi;
-    font-size: 0.6em;
+    flex: 1;
+    border-radius: 1.1cqi;
+    padding: 1cqi 1.5cqi;
+    font-size: 0.54em;
+    text-align: center;
   }
   .arith-open {
     border: 1px solid rgba(52, 211, 153, 0.35);
@@ -408,54 +548,59 @@ const ARTIFACTS = {
     background: rgba(244, 63, 94, 0.05);
     color: #fda4af;
   }
-  .forget-row {
+  /* the aftermath — the platform state when the ceremony ends */
+  .aftermath {
     display: flex;
     flex-direction: column;
-    gap: 1.2cqi;
+    gap: 1.6cqi;
+    border-top: 1px dashed rgba(100, 116, 139, 0.35);
+    padding-top: 2.4cqi;
   }
-  .anchor-chip {
-    font-size: 0.6em;
-    color: #a7f3d0;
-    border: 1px solid rgba(52, 211, 153, 0.3);
-    border-radius: 1.2cqi;
-    padding: 1cqi 1.6cqi;
-    background: rgba(52, 211, 153, 0.05);
+  .after-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6cqi;
+    flex-wrap: wrap;
   }
-  .pass-scrubbed {
-    font-family: ui-monospace, monospace;
+  .after-shield {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9cqi;
     font-size: 0.58em;
+    font-weight: 700;
+    color: #34d399;
+  }
+  .ic-shield {
+    width: 1.25em;
+    height: 1.25em;
+  }
+  .after-scrubbed {
+    font-family: ui-monospace, monospace;
+    font-size: 0.5em;
     color: #64748b;
     text-decoration: line-through;
+    opacity: 0.75;
   }
   .ledger {
     display: flex;
     flex-direction: column;
-    gap: 0.8cqi;
-    border-top: 1px dashed rgba(100, 116, 139, 0.35);
-    padding-top: 2.4cqi;
-  }
-  .ledger-title {
-    font-family: ui-monospace, monospace;
-    font-size: 0.58em;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #c084fc;
+    gap: 0.7cqi;
   }
   .ledger-row {
     display: flex;
     align-items: baseline;
     gap: 1.4cqi;
     font-family: ui-monospace, monospace;
-    font-size: 0.55em;
+    font-size: 0.5em;
   }
   .ledger-kind { color: #c4b5fd; flex-shrink: 0; }
   .ledger-detail { color: #64748b; }
   .ledger-never {
-    margin-top: 0.6cqi;
+    margin-top: 0.5cqi;
     font-family: ui-monospace, monospace;
-    font-size: 0.54em;
+    font-size: 0.5em;
     color: #f43f5e;
     letter-spacing: 0.04em;
   }
-
 </style>
