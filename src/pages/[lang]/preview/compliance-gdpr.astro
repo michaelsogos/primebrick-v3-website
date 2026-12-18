@@ -1,0 +1,120 @@
+---
+/**
+ * PREVIEW compliance-gdpr — iteration 1 (feature-website-compliance-pages.md, Part N).
+ * Disposable scaffolding: en/it only, never linked from production nav,
+ * copy inline in the proof components. The user evaluates the pilot template;
+ * ratification drives canonization ×6, which deletes this preview forever.
+ */
+import { LANGUAGES, type LangCode } from '../../../i18n/translations';
+import Head from '../../../components/astro/Head.astro';
+import Nav from '../../../components/astro/Nav.astro';
+import Footer from '../../../components/astro/Footer.astro';
+import CoverageMap from '../../../components/preview/compliance/coverage-map.astro';
+import Art32FleProof from '../../../components/preview/compliance/art32-fle-proof.astro';
+import Art17ErasureProof from '../../../components/preview/compliance/art17-erasure-proof.astro';
+import '../../../styles/global.css';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return LANGUAGES.filter((l) => l.code === 'en' || l.code === 'it').map((lang) => ({
+    params: { lang: lang.code === 'en' ? 'en' : lang.code },
+  }));
+}
+
+const { lang } = Astro.params;
+const langCode = (lang ?? 'en') as LangCode;
+const it = langCode === 'it';
+
+const meta = it
+  ? {
+      title: 'PrimeBrick — GDPR (preview compliance)',
+      description:
+        'Articolo per articolo: cosa il regolamento chiede e cosa PrimeBrick mette nelle tue mani. Evidenza, non promesse. Preview di lavoro.',
+      badge: 'Preview / compliance-gdpr — iterazione 1',
+    }
+  : {
+      title: 'PrimeBrick — GDPR (compliance preview)',
+      description:
+        'Article by article: what the regulation demands and what PrimeBrick puts in your hands. Evidence, not promises. Work-in-progress preview.',
+      badge: 'Preview / compliance-gdpr — iteration 1',
+    };
+
+const copy = it
+  ? {
+      eyebrow: 'Compliances & Regulations — Privacy & Data Protection',
+      regBadge: 'GDPR · Regolamento (UE) 2016/679',
+      tagline: 'Gli obblighi sono tuoi. I meccanismi sono dentro per costruzione.',
+      intro:
+        'Articolo per articolo: cosa il regolamento chiede a chi tratta dati personali — e cosa PrimeBrick ti mette in mano per soddisfarlo. Nessuna promessa di certificazione: meccanismi che puoi verificare.',
+      contact: 'Contattaci',
+      docs: 'Leggi la docs',
+    }
+  : {
+      eyebrow: 'Compliances & Regulations — Privacy & Data Protection',
+      regBadge: 'GDPR · Regulation (EU) 2016/679',
+      tagline: 'The obligations are yours. The machinery is built-in.',
+      intro:
+        'Article by article: what the regulation demands from whoever processes personal data — and what PrimeBrick puts in your hands to satisfy it. No certification promises: mechanisms you can verify.',
+      contact: 'Contact us',
+      docs: 'Read the docs',
+    };
+---
+
+<html lang={langCode}>
+  <head>
+    <Head lang={langCode} title={meta.title} description={meta.description} pagePath="preview/compliance-gdpr" noindex={true} />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <Nav currentLang={langCode} />
+    <main>
+      <div class="px-6 pt-14">
+        <div class="mx-auto max-w-5xl">
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 font-mono text-xs tracking-wide text-amber-300"
+          >
+            {meta.badge}
+          </span>
+        </div>
+      </div>
+
+      {/* hero */}
+      <section class="px-6 pt-10 pb-16">
+        <div class="mx-auto max-w-5xl">
+          <p class="font-mono text-xs tracking-widest text-blue-400/80 uppercase">{copy.eyebrow}</p>
+          <div class="mt-4 flex flex-wrap items-center gap-4">
+            <h1 class="text-5xl font-bold tracking-tight text-slate-50 sm:text-6xl">GDPR</h1>
+            <span
+              class="rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 font-mono text-xs text-blue-300"
+            >
+              {copy.regBadge}
+            </span>
+          </div>
+          <p class="mt-6 max-w-3xl text-2xl font-medium text-blue-300">{copy.tagline}</p>
+          <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">{copy.intro}</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href={`/${langCode}/contact/`}
+              class="rounded-lg bg-blue-500 px-6 py-3 font-medium text-slate-950 transition hover:bg-blue-400"
+            >
+              {copy.contact}
+            </a>
+            <a
+              href="https://docs.primebrick.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-lg border border-slate-700 px-6 py-3 font-medium text-slate-200 transition hover:border-slate-500"
+            >
+              {copy.docs}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <CoverageMap lang={langCode} />
+      <Art32FleProof lang={langCode} />
+      <Art17ErasureProof lang={langCode} />
+    </main>
+    <Footer currentLang={langCode} hideFinalCta={true} />
+  </body>
+</html>
