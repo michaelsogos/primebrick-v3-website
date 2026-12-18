@@ -1,0 +1,450 @@
+---
+/**
+ * ATTACK TIMELINE PROOF — section 5 of the soc-deep preview.
+ *
+ * The asymmetry is the thesis: the wire never learns the reason (byte-
+ * identical 401 for wrong-password / no-such-user / account-locked —
+ * even fake passkey options for unknown users), while the audit plane
+ * preserves every true reason in immutable rows. Then the governed
+ * lockout fires once per freeze window and the victim is notified —
+ * and even past the password, destructive operations require a fresh
+ * single-use MFA step-up.
+ *
+ * Census file:line (2026-12-18):
+ *   - be-v3 src/modules/auth/services/auth-session.service.ts:510-527
+ *     (R18 uniform contract — never the verbatim reason on the wire)
+ *   - be-v3 src/controllers/http/__tests__/auth-uniform-responses.spec.ts
+ *     (byte-identity proven on the live stack, fake webauthn options)
+ *   - be-v3 src/modules/auth/services/user-locked-events.ts
+ *     (governed USER_LOCKED event — onset-gated, recipient locale)
+ *   - be-v3 src/modules/auth/mfa-step-up.middleware.ts
+ *     (single-use action authorization consumed at the door)
+ *   - fe-v3 src/lib/components/auth/MfaStepUpDialog.svelte
+ *     (the REAL step-up surface)
+ *   - be-v3 db-meta patches 00000000000001/2 (the real labels, en+it)
+ *   - OWASP A07:2021 verbatim: "the same messages for all outcomes" +
+ *     "log all failures and alert administrators"
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      titleAccent: 'L\u2019attaccante non scopre nulla,',
+      titlePost: ' tu scopri tutto.',
+      hook: 'OWASP prescrive gli stessi messaggi per ogni esito — qui le risposte non sono solo simili: sono identiche al byte, perché il canale non conosce mai la ragione.',
+      para: 'Ogni tentativo fallito produce la stessa identica risposta — e una riga forense con la ragione vera. Quando scatta il blocco la vittima viene avvisata; e anche oltre la password, le operazioni che contano chiedono una verifica fresca, monouso, ogni volta.',
+      facts: [
+        {
+          lead: 'Una risposta per ogni fallimento.',
+          body: 'Password sbagliata, utente inesistente, account appena bloccato — lo stesso 401, byte per byte. Persino la cerimonia passkey conia opzioni finte ma ben formate per gli utenti che non esistono: nessun oracolo su tutta la superficie di autenticazione.',
+        },
+        {
+          lead: 'Il dettaglio perso sopravvive dove serve.',
+          body: 'Ogni fallimento scrive una riga immutabile nella tabella degli eventi di autenticazione, con la ragione macchina verbatim: righe identiche sul canale portano verità diverse nel piano di audit. La tabella è essa stessa un log di audit — non esiste update, non esiste delete.',
+        },
+        {
+          lead: 'Il blocco è un evento, non una riga di log.',
+          body: 'Quando scatta il freeze, l\u2019evento governato USER_LOCKED parte una volta sola per finestra di blocco — e la vittima viene notificata, nella sua lingua. Chi subisce l\u2019attacco lo sa subito; chi lo porta non sa niente.',
+        },
+        {
+          lead: 'Il secondo muro è nuovo ogni volta.',
+          body: 'Le operazioni distruttive — cancellare un\u2019organizzazione, ripulire le mappature dei ruoli, eliminazioni massive — richiedono uno step-up MFA: un\u2019autorizzazione monouso consumata alla porta. La sessione da sola non basta, nemmeno una rubata.',
+        },
+        {
+          lead: 'Il controllo che OWASP nomina.',
+          body: 'A07:2021 prescrive hardening contro l\u2019enumerazione "using the same messages for all outcomes", il limite ai tentativi falliti, il log di ogni fallimento con alert. Tre prescrizioni, tre meccanismi — tutti verificati sullo stack reale.',
+        },
+      ],
+      factorLabel: 'Seleziona app OTP',
+      dlgTitle: 'Verifica la tua identità',
+      dlgGo: 'Verifica e continua',
+    }
+  : {
+      titleAccent: 'The attacker learns nothing,',
+      titlePost: ' you learn everything.',
+      hook: 'OWASP prescribes the same messages for all outcomes — here the responses are not just similar: they are byte-identical, because the wire never learns the reason.',
+      para: 'Every failed attempt produces the same identical response — and a forensic row carrying the true reason. When the lockout trips the victim is told; and even past the password, the operations that matter demand a fresh single-use verification, every time.',
+      facts: [
+        {
+          lead: 'One response for every failure.',
+          body: 'Wrong password, no such user, account just locked — the same 401, byte for byte. Even the passkey ceremony mints fake yet well-formed options for users who do not exist: no oracle anywhere on the authentication surface.',
+        },
+        {
+          lead: 'The lost detail survives where it is needed.',
+          body: 'Every failure writes an immutable row in the authentication events table, carrying the machine-verbatim reason: rows identical on the wire carry different truths in the audit plane. The table is itself an audit log — there is no update, there is no delete.',
+        },
+        {
+          lead: 'The lockout is an event, not a log line.',
+          body: 'When the freeze trips, the governed USER_LOCKED event fires once per freeze window — and the victim is notified, in their own language. Whoever suffers the attack knows at once; whoever carries it out knows nothing.',
+        },
+        {
+          lead: 'The second wall is fresh every time.',
+          body: 'Destructive operations — deleting an organization, purging role mappings, bulk deletes — require an MFA step-up: a single-use authorization consumed at the door. The session alone never suffices, not even a stolen one.',
+        },
+        {
+          lead: 'The control OWASP names.',
+          body: 'A07:2021 prescribes hardening against enumeration "using the same messages for all outcomes", limiting failed attempts, logging all failures and alerting. Three prescriptions, three mechanisms — all verified on the live stack.',
+        },
+      ],
+      factorLabel: 'Select OTP app',
+      dlgTitle: 'Verify your identity',
+      dlgGo: 'Verify and continue',
+    };
+
+const ATTEMPTS = [1, 2, 3];
+const TRUTH_ROWS = [
+  { reasonWidth: '34%', time: '21:04:11' },
+  { reasonWidth: '52%', time: '21:04:19' },
+  { reasonWidth: '41%', time: '21:04:26' },
+];
+---
+
+<section class="px-6 py-24" data-proof="attack-timeline">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fb923c, #f43f5e); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 146, 60, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the attack stereotyped in three acts -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="attack-timeline">
+
+        <!-- ACT 1 — the probe: what the attacker gets -->
+        <div class="act" data-attack-panel="probe">
+          <div class="probe-login">
+            <div data-skeleton class="skl" style="width: 58%;"></div>
+            <div data-skeleton class="skl" style="width: 58%;"></div>
+            <div data-skeleton class="skl skl-btn" style="width: 30%;"></div>
+          </div>
+          <div class="probe-flow">
+            {ATTEMPTS.map(() => (
+              <div class="probe-attempt">
+                <span class="resp-chip" data-uniform-response>401 · /errors/authentication-failed</span>
+              </div>
+            ))}
+          </div>
+          <div class="probe-eq" aria-hidden="true">
+            <svg class="ic-eq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h14"/><path d="M5 15h14"/></svg>
+            <svg class="ic-eq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h14"/><path d="M5 15h14"/></svg>
+          </div>
+        </div>
+
+        <div class="act-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+
+        <!-- ACT 2 — the truth: what the audit plane keeps -->
+        <div class="act" data-attack-panel="truth">
+          <div class="truth-rows">
+            {TRUTH_ROWS.map((row) => (
+              <div class="truth-row" data-auth-event-row>
+                <span class="ev-chip">login_failed</span>
+                <div data-skeleton class="skl skl-inline" style={`width: ${row.reasonWidth};`}></div>
+                <span class="ev-time">{row.time}</span>
+              </div>
+            ))}
+          </div>
+          <div class="locked-card" data-auth-event-row>
+            <svg class="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="locked-subject">events.api.user_profile.on.locked</span>
+            <svg class="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+        </div>
+
+        <div class="act-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+
+        <!-- ACT 3 — the wall: the real step-up dialog, stereotyped -->
+        <div class="act" data-attack-panel="wall">
+          <div class="dlg-border">
+            <div class="dlg">
+              <div class="dlg-head">
+                <span class="dlg-title">{copy.dlgTitle}</span>
+              </div>
+              <div data-skeleton class="skl" style="width: 86%;"></div>
+              <div class="dlg-factor">
+                <span class="factor-label">{copy.factorLabel}</span>
+                <div data-skeleton class="skl skl-inline" style="width: 34%;"></div>
+              </div>
+              <div class="otp-row">
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <span class="otp-cell" data-otp-cell>{i < 3 ? '•' : ''}</span>
+                ))}
+              </div>
+              <div class="dlg-actions">
+                <span class="btn-primary">{copy.dlgGo}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .rec-frame {
+    container-type: inline-size;
+    border-radius: 1rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(2, 6, 23, 0.6);
+    overflow: hidden;
+  }
+  .rec-stage {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1.6cqi;
+    padding: 3.2cqi;
+    font-size: 2.95cqi;
+  }
+  .skl {
+    height: 0.72cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.25);
+  }
+  .skl-inline {
+    margin: 0;
+    flex-shrink: 1;
+    min-width: 2cqi;
+  }
+  .skl-btn {
+    height: 1.6cqi;
+    border-radius: 0.8cqi;
+    background: rgba(100, 116, 139, 0.18);
+  }
+
+  /* ── the three acts — horizontal flow with arrows ── */
+  .act {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2cqi;
+    border: 1px solid rgba(51, 65, 85, 0.4);
+    border-radius: 1.2cqi;
+    padding: 2.2cqi;
+    background: rgba(15, 23, 42, 0.45);
+  }
+  .act-arrow {
+    align-self: center;
+    flex-shrink: 0;
+    width: 2.6cqi;
+    color: rgba(251, 146, 60, 0.55);
+  }
+  .act-arrow svg {
+    width: 100%;
+    height: auto;
+  }
+
+  /* act 1 — the probe */
+  .probe-login {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1cqi;
+    padding: 1.6cqi;
+    border: 1px dashed rgba(100, 116, 139, 0.3);
+    border-radius: 0.9cqi;
+  }
+  .probe-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 1cqi;
+  }
+  .probe-attempt {
+    display: flex;
+  }
+  .resp-chip {
+    flex: 1;
+    font-family: ui-monospace, monospace;
+    font-size: 0.42em;
+    letter-spacing: 0.02em;
+    color: #fca5a5;
+    background: rgba(127, 29, 29, 0.25);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    border-radius: 0.6cqi;
+    padding: 0.8cqi 1cqi;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .probe-eq {
+    display: flex;
+    justify-content: center;
+    gap: 1.4cqi;
+    color: rgba(248, 113, 113, 0.55);
+  }
+  .ic-eq {
+    width: 2.2cqi;
+    height: auto;
+  }
+
+  /* act 2 — the truth */
+  .truth-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1cqi;
+  }
+  .truth-row {
+    display: flex;
+    align-items: center;
+    gap: 1cqi;
+    border: 1px solid rgba(51, 65, 85, 0.4);
+    border-radius: 0.7cqi;
+    padding: 0.9cqi 1.1cqi;
+    background: rgba(2, 6, 23, 0.5);
+  }
+  .ev-chip {
+    font-family: ui-monospace, monospace;
+    font-size: 0.4em;
+    color: #fbbf24;
+    background: rgba(120, 53, 15, 0.35);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: 0.5cqi;
+    padding: 0.4cqi 0.8cqi;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .ev-time {
+    font-family: ui-monospace, monospace;
+    font-size: 0.38em;
+    color: #475569;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .locked-card {
+    display: flex;
+    align-items: center;
+    gap: 1cqi;
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    border-radius: 0.8cqi;
+    padding: 1.1cqi 1.3cqi;
+    background: rgba(127, 29, 29, 0.22);
+  }
+  .ic-lock {
+    width: 2.2cqi;
+    height: auto;
+    color: #f87171;
+    flex-shrink: 0;
+  }
+  .locked-subject {
+    font-family: ui-monospace, monospace;
+    font-size: 0.4em;
+    color: #fca5a5;
+    overflow-wrap: anywhere;
+  }
+  .ic-mail {
+    width: 2.2cqi;
+    height: auto;
+    color: #7dd3fc;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  /* act 3 — the wall: BorderedDialog anatomy, primary tone */
+  .dlg-border {
+    flex: 1;
+    display: flex;
+    border-radius: 1.4cqi;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(251, 146, 60, 0.5), rgba(244, 63, 94, 0.45) 55%, rgba(251, 146, 60, 0.3));
+  }
+  .dlg {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5cqi;
+    border-radius: 1.35cqi;
+    background: #0f172a;
+    padding: 2cqi;
+  }
+  .dlg-head {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    padding-bottom: 1.2cqi;
+  }
+  .dlg-title {
+    font-size: 0.58em;
+    font-weight: 600;
+    color: #f1f5f9;
+  }
+  .dlg-factor {
+    display: flex;
+    align-items: center;
+    gap: 1cqi;
+  }
+  .factor-label {
+    font-size: 0.44em;
+    color: #94a3b8;
+    flex-shrink: 0;
+  }
+  .otp-row {
+    display: flex;
+    gap: 0.8cqi;
+    justify-content: center;
+  }
+  .otp-cell {
+    width: 3.2cqi;
+    height: 3.6cqi;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(100, 116, 139, 0.45);
+    border-radius: 0.6cqi;
+    font-size: 0.7em;
+    color: #e2e8f0;
+    background: rgba(2, 6, 23, 0.6);
+  }
+  .dlg-actions {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid rgba(51, 65, 85, 0.5);
+    padding-top: 1.4cqi;
+  }
+  .btn-primary {
+    font-size: 0.46em;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #ea580c, #e11d48);
+    border-radius: 0.7cqi;
+    padding: 0.9cqi 1.6cqi;
+    box-shadow: 0 1px 6px rgba(251, 146, 60, 0.25);
+  }
+</style>

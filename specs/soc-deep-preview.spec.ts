@@ -400,6 +400,85 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       }
     });
 
+    test(`/${lang}/preview/soc-deep/ section 5 — the attack timeline: uniform bytes, forensic truth, the second wall`, async () => {
+      // census file:line (2026-12-18):
+      //   - be-v3 auth-session.service.ts:510-527 — R18 uniform contract:
+      //     the wire NEVER carries the verbatim reason — user-not-exists vs
+      //     wrong-password vs account-locked byte-identical 401; true reason
+      //     preserved in auth_events.failure_reason
+      //   - be-v3 auth-uniform-responses.spec.ts:1-30 — even locked accounts
+      //     byte-identical; webauthn mints FAKE well-formed options for
+      //     unknown users; rows wire-identical carry DIFFERENT true reasons
+      //   - be-v3 user-locked-events.ts — governed USER_LOCKED event,
+      //     onset-gated one per freeze window, notification facts in the
+      //     recipient locale; subject events.api.user_profile.on.locked
+      //   - be-v3 mfa-step-up.middleware.ts — single-use action authorization
+      //     consumed at the door; protects delete-organization, bulk-delete
+      //     config entries, purge role-mapping
+      //   - fe-v3 MfaStepUpDialog.svelte — the REAL surface; labels from the
+      //     i18n seeds: "Verify your identity"/"Verifica la tua identita",
+      //     "Verify and continue"/"Verifica e continua", 6-digit OTP input
+      //   - OWASP A07:2021 verbatim (github raw Top10): "the same messages
+      //     for all outcomes" + "log all failures and alert administrators"
+      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const html = await res.text();
+      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const text = fragments.join(' ');
+
+      // the title is the asymmetry — iteration-12 anatomy: full claim in the
+      // accent up to the comma, white value tail after
+      expect(html).toMatch(/<h2 data-proof-title[^>]*>\s*<span data-title-accent/);
+      if (lang === 'en') {
+        expect(html).toMatch(/<span data-title-accent[^>]*>The attacker learns nothing,<\/span>\s*you learn everything/);
+      } else {
+        expect(html).toMatch(/<span data-title-accent[^>]*>L.attaccante non scopre nulla,<\/span>\s*tu scopri tutto/);
+      }
+
+      // the three acts of the attack, stereotyped
+      const panels = html.match(/data-attack-panel/g) ?? [];
+      expect(panels.length, 'probe/truth/wall panels visible').toBeGreaterThanOrEqual(3);
+
+      // the uniform wall — identical responses, and the spec verifies the
+      // byte-identity of what the recreation shows: extract the chip bodies
+      // and compare them pairwise — the visual contract IS their equality
+      const chipBodies = [...html.matchAll(/data-uniform-response[^>]*>(.*?)</g)].map((m) => m[1]);
+      expect(chipBodies.length, 'at least three uniform responses shown').toBeGreaterThanOrEqual(3);
+      expect(new Set(chipBodies).size, 'every uniform response chip is byte-identical').toBe(1);
+      expect(html).toContain('/errors/authentication-failed');
+
+      // the forensic plane — auth_events rows with the real event type
+      const rows = html.match(/data-auth-event-row/g) ?? [];
+      expect(rows.length, 'the forensic rows visible').toBeGreaterThanOrEqual(3);
+      expect(text).toContain('login_failed');
+
+      // the governed lockout — the real subject, verbatim
+      expect(html).toContain('events.api.user_profile.on.locked');
+
+      // the second wall — real product labels only
+      if (lang === 'en') {
+        expect(text).toContain('Verify your identity');
+        expect(text).toContain('Verify and continue');
+      } else {
+        expect(text).toContain('Verifica la tua identit');
+        expect(text).toContain('Verifica e continua');
+      }
+      const otpCells = html.match(/data-otp-cell/g) ?? [];
+      expect(otpCells.length, 'the 6-digit OTP input').toBe(6);
+
+      // skeleton discipline
+      const skels = html.match(/data-skeleton/g) ?? [];
+      expect(skels.length, 'skeleton bars carry the non-essential chrome').toBeGreaterThanOrEqual(6);
+
+      // the structural truths — uniformity, the surviving detail, the OWASP control
+      if (lang === 'en') {
+        expect(text).toMatch(/byte-identical|byte for byte/);
+        expect(text).toContain('the same messages for all outcomes');
+      } else {
+        expect(text).toMatch(/identiche al byte|byte per byte/);
+        expect(text).toContain('the same messages for all outcomes');
+      }
+    });
+
     test(`/${lang}/preview/soc-deep/ carries ZERO invented persona attributions`, async () => {
       const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
       const text = fragments.join(' ');
