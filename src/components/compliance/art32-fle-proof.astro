@@ -1,38 +1,18 @@
 ---
 /**
  * Art. 32 — Security of processing. The flagship proof: FLE backup-by-construction.
- * The visual IS the evidence (plan Part M4 — self-explaining, zero narration
- * furniture): the same record in the database and in the backup — plaintext
- * readable in both, ciphertext unreadable in both. The sameness across the
- * frames is the explanation: encryption happens before storage, so nothing
- * readable ever leaves the application memory. Stereotyped real-format
- * artifacts, fake values.
+ * The visual IS the evidence (self-explaining, zero narration furniture): the same
+ * record in the database and in the backup — plaintext readable in both, ciphertext
+ * unreadable in both. Copy lives in src/i18n/compliance/copy-gdpr-deep.ts.
  */
-import type { LangCode } from '../../../i18n/translations';
+import type { LangCode } from '../../i18n/translations';
+import { getGdprDeepCopy } from '../../i18n/compliance/copy-gdpr-deep';
 
 interface Props {
   lang: LangCode;
 }
 const { lang } = Astro.props;
-const it = lang === 'it';
-
-const copy = it
-  ? {
-      title: 'Sicurezza del trattamento',
-      whatLabel: 'Cosa chiede la legge',
-      what: "L'articolo più tecnico del regolamento. Non prescrive prodotti né fornitori: chiede un risultato — dati personali protetti con misure adeguate al rischio — e la prima misura che nomina è la cifratura.",
-      howLabel: 'Come risponde la piattaforma',
-      how: "In PrimeBrick la cifratura non è un compito che qualcuno deve ricordare. Un campo dichiarato @FieldSecured viene cifrato per record prima di toccare lo storage — il plaintext non esiste mai fuori dalla memoria dell'applicazione. Il database contiene ciphertext. Ogni replica contiene ciphertext. Ogni file di backup prodotto dai tuoi operatori: ciphertext. Le chiavi vivono nel vault, non accanto ai dati.",
-      caption: 'I backup li gestisci tu. La costruzione decide cosa contengono.',
-    }
-  : {
-      title: 'Security of processing',
-      whatLabel: 'What the law demands',
-      what: 'The most technical article of the regulation. It does not prescribe products or vendors: it demands an outcome — personal data protected with measures appropriate to the risk — and the first measure it names is encryption.',
-      howLabel: 'How the platform answers',
-      how: 'In PrimeBrick encryption is not a task someone must remember. A field declared @FieldSecured is encrypted per record before it touches storage — the plaintext never exists outside the application memory. The database holds ciphertext. Every replica holds ciphertext. Every backup file your operators produce: ciphertext. The keys live in the vault, not next to the data.',
-      caption: 'You run the backups. Construction decides what they contain.',
-    };
+const copy = getGdprDeepCopy(lang).art32;
 
 interface Row {
   field: string;

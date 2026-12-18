@@ -4,15 +4,17 @@ import LanguageSwitcher from '../svelte/LanguageSwitcher.svelte';
 import GitHubDropdown from '../svelte/GitHubDropdown.svelte';
 import VirtualTourMegaMenu from '../svelte/VirtualTourMegaMenu.svelte';
 import UseCasesMegaMenu from '../svelte/UseCasesMegaMenu.svelte';
+import ComplianceMegaMenu from '../svelte/ComplianceMegaMenu.svelte';
 
 interface Props {
   currentLang: LangCode;
   activeDemo?: 'hub' | 'shell' | 'entity-list-table' | 'exports' | 'versions' | null;
   activePersona?: 'developer' | 'tech-leader' | 'solution-architect' | 'cto' | 'visionary-entrepreneur' | 'soc-team' | null;
+  activeCompliance?: string | null;
   activePage?: 'home' | 'contact' | 'thank-you' | 'investors' | null;
 }
 
-const { currentLang, activeDemo = null, activePersona = null, activePage = null } = Astro.props;
+const { currentLang, activeDemo = null, activePersona = null, activeCompliance = null, activePage = null } = Astro.props;
 
 const langCode = currentLang;
 const t = translations[langCode] ?? translations.en;
@@ -35,6 +37,7 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
         aria-current={activePage === 'home' ? 'page' : undefined}
       >{t.nav.home}</a>
       <UseCasesMegaMenu client:load currentLang={langCode} activePersona={activePersona} />
+      <ComplianceMegaMenu client:load currentLang={langCode} activeCompliance={activeCompliance} />
       <VirtualTourMegaMenu client:load currentLang={langCode} activeDemo={activeDemo} />
       <a
         href={investorsHref}

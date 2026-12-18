@@ -1,0 +1,40 @@
+---
+/**
+ * Art. 17 — Right to erasure. Compact honest treatment: the crypto-erasure
+ * mechanism is present-tense truth; the DSR workflow around it is roadmap-truth
+ * and is phrased as such — never implied as shipped.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getGdprDeepCopy } from '../../i18n/compliance/copy-gdpr-deep';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getGdprDeepCopy(lang).art17;
+---
+
+<section class="px-6 py-12">
+  <div class="mx-auto max-w-5xl">
+    <div class="flex items-baseline gap-4">
+      <span class="font-mono text-sm font-semibold text-blue-400">Art. 17</span>
+      <h2 class="text-2xl font-semibold text-slate-100">{copy.title}</h2>
+    </div>
+
+    <div class="mt-6 grid gap-8 lg:grid-cols-2">
+      <div>
+        <p class="font-mono text-xs tracking-widest text-slate-500 uppercase">{copy.whatLabel}</p>
+        <p class="mt-3 leading-relaxed text-slate-300">{copy.what}</p>
+      </div>
+      <div>
+        <p class="font-mono text-xs tracking-widest text-slate-500 uppercase">{copy.howLabel}</p>
+        <p class="mt-3 leading-relaxed text-slate-300">{copy.how}</p>
+      </div>
+    </div>
+
+    <div class="mt-6 rounded-xl border border-slate-800 bg-slate-900/40 px-5 py-4">
+      <p class="font-mono text-xs tracking-widest text-slate-500 uppercase">{copy.honestyLabel}</p>
+      <p class="mt-2 text-sm leading-relaxed text-slate-400">{copy.honesty}</p>
+    </div>
+  </div>
+</section>

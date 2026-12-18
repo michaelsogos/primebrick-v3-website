@@ -1,0 +1,176 @@
+---
+/**
+ * Privacy & Data Protection — the L2 sector page (feature-website-compliance-pages.md,
+ * Part O — user-ratified 2-level IA): super-hero at top, then a series of acronym
+ * SECTION heroes ("una serie di HEROS WOW che URLANO"). Acronyms are inner-page
+ * sections reached by anchor — never routes. GDPR carries the deep canonized
+ * content (coverage map + Art. 32 + Art. 17); the other five sections render
+ * their hero — the page grows as sections canonize. Final artifact ×6.
+ */
+import { LANGUAGES, type LangCode } from '../../../../i18n/translations';
+import { getComplianceCopy, type ComplianceKey } from '../../../../i18n/compliance';
+import { getSectorHeroCopy } from '../../../../i18n/compliance/copy-sector-heroes';
+import { getGdprDeepCopy } from '../../../../i18n/compliance/copy-gdpr-deep';
+import Head from '../../../../components/astro/Head.astro';
+import TopBanner from '../../../../components/astro/TopBanner.astro';
+import Nav from '../../../../components/astro/Nav.astro';
+import Footer from '../../../../components/astro/Footer.astro';
+import CoverageMap from '../../../../components/compliance/coverage-map.astro';
+import Art32FleProof from '../../../../components/compliance/art32-fle-proof.astro';
+import Art17ErasureProof from '../../../../components/compliance/art17-erasure-proof.astro';
+import { translations } from '../../../../i18n/translations';
+import '../../../../styles/global.css';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return LANGUAGES.map((lang) => ({
+    params: { lang: lang.code === 'en' ? 'en' : lang.code },
+  }));
+}
+
+const { lang } = Astro.params;
+const langCode = (lang ?? 'en') as LangCode;
+const t = translations[langCode] ?? translations.en;
+const cc = getComplianceCopy(langCode);
+const hero = getSectorHeroCopy(langCode, 'privacy')!;
+const gdpr = getGdprDeepCopy(langCode);
+const sector = cc.sectors.privacy;
+const isEn = langCode === 'en';
+const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
+
+const MEMBERS: { key: ComplianceKey; anchor: string }[] = [
+  { key: 'gdpr', anchor: 'gdpr' },
+  { key: 'ccpa-cpra', anchor: 'ccpa-cpra' },
+  { key: 'iso-27701', anchor: 'iso-27701' },
+  { key: 'iso-27018', anchor: 'iso-27018' },
+  { key: 'iso-27555', anchor: 'iso-27555' },
+  { key: 'eu-data-act', anchor: 'eu-data-act' },
+];
+
+const metaTitles: Record<LangCode, string> = {
+  en: 'PrimeBrick — Privacy & Data Protection compliance',
+  it: 'PrimeBrick — Compliance Privacy e protezione dei dati',
+  de: 'PrimeBrick — Datenschutz-Compliance',
+  fr: 'PrimeBrick — Conformité confidentialité et protection des données',
+  es: 'PrimeBrick — Cumplimiento de privacidad y protección de datos',
+  pt: 'PrimeBrick — Conformidade de privacidade e proteção de dados',
+};
+---
+
+<!doctype html>
+<html lang={langCode}>
+  <head>
+    <Head lang={langCode} title={metaTitles[langCode] ?? metaTitles.en} description={hero.intro} pagePath="compliance/privacy" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-blue-500/10 blur-[120px]"></div>
+      <div class="absolute top-1/2 -right-40 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[100px]"></div>
+      <div class="absolute bottom-0 -left-40 h-[400px] w-[400px] rounded-full bg-violet-500/10 blur-[100px]"></div>
+    </div>
+
+    <TopBanner text={t.banner.text} href={investorsHref} />
+    <Nav currentLang={langCode} activeCompliance="privacy" />
+
+    <main class="relative z-10">
+      {/* ═══ SUPER-HERO — sector-level identity + the visual section index ═══ */}
+      <section class="px-6 pt-20 pb-8">
+        <div class="mx-auto max-w-6xl">
+          <p class="font-mono text-xs tracking-widest text-blue-400/80 uppercase">{hero.eyebrow}</p>
+          <h1 class="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{sector.name}</h1>
+          <p class="mt-6 max-w-3xl text-2xl font-medium text-blue-300">{hero.tagline}</p>
+          <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">{hero.intro}</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href={`/${langCode}/contact/`}
+              class="rounded-lg bg-blue-500 px-6 py-3 font-medium text-slate-950 transition hover:bg-blue-400"
+            >
+              {t.nav.contact}
+            </a>
+            <a
+              href="https://docs.primebrick.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-lg border border-slate-700 px-6 py-3 font-medium text-slate-200 transition hover:border-slate-500"
+            >
+              docs.primebrick.dev
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* the section index — the page map as visual composition: each card
+          is an anchor into a section hero below; deep sections carry the
+          filled accent, hero-only sections the bare one — honest depth signal */}
+      <section class="px-6 pb-20">
+        <div class="mx-auto max-w-6xl">
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {
+              MEMBERS.map((member) => {
+                const tile = cc.tiles[member.key];
+                const deep = member.key === 'gdpr';
+                return (
+                  <a
+                    href={`#${member.anchor}`}
+                    class:list={[
+                      'group rounded-xl border p-4 transition',
+                      deep
+                        ? 'border-blue-500/40 bg-blue-500/10 hover:border-blue-400/60'
+                        : 'border-slate-800 bg-slate-900/40 hover:border-slate-600',
+                    ]}
+                  >
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-semibold text-slate-100">{tile.name}</span>
+                      <span class:list={['font-mono text-xs transition', deep ? 'text-blue-400' : 'text-slate-600 group-hover:text-slate-400']}>↓</span>
+                    </div>
+                    <p class:list={['mt-1 text-sm', deep ? 'text-blue-300/90' : 'text-slate-500']}>{tile.tagline}</p>
+                  </a>
+                );
+              })
+            }
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ SECTION: GDPR — the deep one ═══ */}
+      <div id="gdpr" class="scroll-mt-24 border-t border-slate-800/70">
+        {/* section hero — the wow series opener */}
+        <section class="px-6 pt-16 pb-4">
+          <div class="mx-auto max-w-5xl">
+            <div class="flex flex-wrap items-center gap-4">
+              <h2 class="text-5xl font-bold tracking-tight text-slate-50 sm:text-6xl">GDPR</h2>
+              <span class="rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 font-mono text-xs text-blue-300">
+                {gdpr.regBadge}
+              </span>
+            </div>
+            <p class="mt-6 max-w-3xl text-2xl font-medium text-blue-300">{gdpr.tagline}</p>
+            <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">{gdpr.intro}</p>
+          </div>
+        </section>
+        <CoverageMap lang={langCode} />
+        <Art32FleProof lang={langCode} />
+        <Art17ErasureProof lang={langCode} />
+      </div>
+
+      {/* ═══ SECTIONS: the remaining five — hero series ═══ */}
+      {
+        MEMBERS.filter((m) => m.key !== 'gdpr').map((member) => {
+          const tile = cc.tiles[member.key];
+          return (
+            <div id={member.anchor} class="scroll-mt-24 border-t border-slate-800/70">
+              <section class="px-6 py-16">
+                <div class="mx-auto max-w-5xl">
+                  <h2 class="text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl">{tile.name}</h2>
+                  <p class="mt-6 max-w-3xl text-xl font-medium text-blue-300/90">{tile.tagline}</p>
+                  <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-400">{tile.desc}</p>
+                </div>
+              </section>
+            </div>
+          );
+        })
+      }
+    </main>
+    <Footer currentLang={langCode} />
+  </body>
+</html>
