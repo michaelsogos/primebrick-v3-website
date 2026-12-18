@@ -197,6 +197,19 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       expect(html).toContain('enc:v1:');
       expect(text).toContain('[[erased]]');
 
+      // iteration 8 — "più significativa": the MECHANISM must be visible,
+      // not abstractions. The sweep is rows migrating generations (mixed
+      // badges before, uniform after); the oblivion is a real table with
+      // rows; the paradox is the restore inversion — restoring the backup
+      // resurrects noise.
+      const g3 = html.match(/data-sweep-badge="3"/g) ?? [];
+      const g4 = html.match(/data-sweep-badge="4"/g) ?? [];
+      expect(g3.length, 'gen-3 rows must be visible mid-sweep').toBeGreaterThanOrEqual(2);
+      expect(g4.length, 'gen-4 rows must dominate after the sweep').toBeGreaterThanOrEqual(4);
+      const oblRows = html.match(/data-oblivion-row/g) ?? [];
+      expect(oblRows.length, 'the oblivion is a real table — multiple rows').toBeGreaterThanOrEqual(3);
+      expect(html, 'the restore inversion must be visible').toContain('data-backup-restore');
+
       // normative anchors — verified names only, never invented frameworks
       expect(text).toContain('NIST SP 800-57');
       expect(text).toMatch(/Art(icle)?\.?\s*17|art\.?\s*17/i);

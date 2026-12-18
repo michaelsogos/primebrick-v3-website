@@ -108,8 +108,12 @@ const ARTIFACTS = {
     { n: 3, retired: true },
     { n: 4, retired: false },
   ],
-  liveRow: { code: 'CUST-00041', email: 'customer.one@example.com', tax: 'IT01234567890' },
-  deadRow: { code: 'CUST-00042' },
+  sweepRows: [
+    { blob: 'enc:v1:9f3a…:xJ9fK2mQ…', migrated: true },
+    { blob: 'enc:v1:b7e2…:pL8mN4vB…', migrated: true },
+    { blob: 'enc:v1:c5f1…:rT6yU8iO…', migrated: true },
+    { blob: 'enc:v1:d2a7…:wQ3eR5tY…', migrated: false },
+  ],
   snapshots: [
     { age: '−30d', blob: 'enc:v1:c42f…:xJ9fK2mQ7wR3…' },
     { age: '−7d', blob: 'enc:v1:c42f…:pL8mN4vB2xZ6…' },
@@ -161,29 +165,51 @@ const ARTIFACTS = {
                   : <span class="gen-chip gen-active" data-generation-active>{g.n}</span>
               ))}
             </div>
-            <div class="gen-legend">
-              <span class="gen-retired-note">1–3 · {copy.retiredChip}</span>
-              <span class="gen-active-note">4 · {copy.activeChip}</span>
+            <!-- the sweep made visible: every live row migrates forward,
+                 the old generation dies behind it -->
+            <div class="sweep">
+              {ARTIFACTS.sweepRows.map((row) => (
+                <div class="sweep-row">
+                  <span class="sweep-blob">{row.blob}</span>
+                  {row.migrated
+                    ? <span class="sweep-migration"><span class="sweep-badge badge-old" data-sweep-badge="3">g3</span><span class="sweep-arrow">→</span><span class="sweep-badge badge-new" data-sweep-badge="4">g4</span></span>
+                    : <span class="sweep-migration"><span class="sweep-badge badge-new" data-sweep-badge="4">g4</span></span>}
+                </div>
+              ))}
+              <div class="sweep-tombstone">
+                <span class="sweep-badge badge-dead" data-sweep-badge="3">g3</span>
+                <span class="tomb-note">1–3 · {copy.retiredChip}</span>
+                <span class="gen-active-note">4 · {copy.activeChip}</span>
+              </div>
             </div>
-            <div data-skeleton class="skl" style="width: 64%;"></div>
           </div>
 
           <!-- artifact 2 — the oblivion: same table, two physics -->
           <div class="panel">
             <div class="obl-table">
-              <div class="obl-row obl-live">
-                <span class="obl-code">{ARTIFACTS.liveRow.code}</span>
-                <span class="obl-value">{ARTIFACTS.liveRow.email}</span>
-                <span class="obl-value obl-tax">{ARTIFACTS.liveRow.tax}</span>
+              <div class="obl-row obl-live" data-oblivion-row>
+                <span class="obl-code">CUST-00041</span>
+                <span class="obl-value">one@example.com</span>
+                <span class="obl-value obl-tax">IT01234567890</span>
               </div>
-              <div class="obl-row obl-dead">
-                <span class="obl-code">{ARTIFACTS.deadRow.code}</span>
+              <div class="obl-row obl-dead" data-oblivion-row>
+                <span class="obl-code">CUST-00042</span>
                 <span class="obl-erased" data-erased-field>
                   <svg class="ic-shieldx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg>
                 </span>
                 <span class="obl-erased" data-erased-field>
                   <svg class="ic-shieldx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg>
                 </span>
+              </div>
+              <div class="obl-row obl-live" data-oblivion-row>
+                <span class="obl-code">CUST-00043</span>
+                <span class="obl-value">three@example.com</span>
+                <span class="obl-value obl-tax">IT02987654321</span>
+              </div>
+              <div class="obl-row obl-live" data-oblivion-row>
+                <span class="obl-code">CUST-00044</span>
+                <span class="obl-value">four@example.com</span>
+                <span class="obl-value obl-tax">IT03331234567</span>
               </div>
             </div>
             <!-- the echo — version history renders the same physics -->
@@ -210,6 +236,20 @@ const ARTIFACTS = {
             <svg class="ic-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
             <svg class="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             <span class="paradox-today">{copy.paradoxToday}</span>
+          </div>
+          <!-- the restore inversion: even resurrecting the backup brings
+               back the same physics — the shield, then nothing -->
+          <div class="paradox-restore" data-backup-restore>
+            <svg class="ic-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <div class="restore-row">
+              <span class="obl-code">CUST-00042</span>
+              <span class="obl-erased">
+                <svg class="ic-shieldx sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg>
+              </span>
+              <span class="obl-erased">
+                <svg class="ic-shieldx sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg>
+              </span>
+            </div>
           </div>
           <div class="paradox-arrow">→</div>
           <span class="paradox-result">[[erased]]</span>
@@ -337,13 +377,116 @@ const ARTIFACTS = {
     background: linear-gradient(135deg, #34d399, #10b981);
     box-shadow: 0 1px 8px rgba(52, 211, 153, 0.4);
   }
-  .gen-legend {
+  .gen-active-note { color: #34d399; font-weight: 600; font-size: 0.44em; }
+
+  /* the sweep made visible — rows migrating generations */
+  .sweep {
     display: flex;
-    justify-content: space-between;
-    font-size: 0.44em;
+    flex-direction: column;
+    gap: 1cqi;
+    border-top: 1px dashed rgba(100, 116, 139, 0.3);
+    padding-top: 1.6cqi;
   }
-  .gen-retired-note { color: #475569; }
-  .gen-active-note { color: #34d399; font-weight: 600; }
+  .sweep-row {
+    display: flex;
+    align-items: center;
+    gap: 1.1cqi;
+    border: 1px solid rgba(100, 116, 139, 0.25);
+    border-radius: 0.9cqi;
+    background: rgba(15, 23, 42, 0.5);
+    padding: 0.9cqi 1.1cqi;
+  }
+  .sweep-blob {
+    font-family: ui-monospace, monospace;
+    font-size: 0.44em;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+  }
+  .sweep-migration {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7cqi;
+    flex-shrink: 0;
+  }
+  .sweep-badge {
+    font-family: ui-monospace, monospace;
+    font-size: 0.44em;
+    font-weight: 700;
+    border-radius: 0.6cqi;
+    padding: 0.35cqi 0.7cqi;
+    line-height: 1.2;
+  }
+  .badge-old {
+    color: #92400e;
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    text-decoration: line-through;
+  }
+  .badge-new {
+    color: #0f172a;
+    background: linear-gradient(135deg, #34d399, #10b981);
+  }
+  .badge-dead {
+    color: #475569;
+    border: 1px solid rgba(100, 116, 139, 0.25);
+    background: rgba(15, 23, 42, 0.5);
+    text-decoration: line-through;
+  }
+  .sweep-arrow {
+    color: #475569;
+    font-size: 0.55em;
+  }
+  .sweep-tombstone {
+    display: flex;
+    align-items: center;
+    gap: 1.2cqi;
+    padding-top: 0.6cqi;
+  }
+  .tomb-note {
+    font-size: 0.44em;
+    color: #475569;
+    flex: 1;
+  }
+  /* oblivion table header */
+  .obl-head {
+    display: flex;
+    gap: 1.2cqi;
+    padding: 0 1.2cqi;
+  }
+  .obl-hc {
+    font-family: ui-monospace, monospace;
+    font-size: 0.4em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #475569;
+  }
+  .obl-hc:first-child { width: 5.2em; flex-shrink: 0; }
+  .obl-hc:not(:first-child) { flex: 1; }
+  /* the restore inversion */
+  .paradox-restore {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8cqi;
+    flex-shrink: 0;
+  }
+  .ic-undo {
+    width: 1.1em;
+    height: 1.1em;
+    color: #94a3b8;
+  }
+  .restore-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9cqi;
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    border-radius: 0.9cqi;
+    background: rgba(244, 63, 94, 0.05);
+    padding: 0.8cqi 1cqi;
+  }
 
   /* the oblivion table */
   .obl-table {
@@ -370,6 +513,9 @@ const ARTIFACTS = {
     font-weight: 700;
     color: #7dd3fc;
     flex-shrink: 0;
+    width: 5.2em;
+    white-space: nowrap;
+    overflow: hidden;
   }
   .obl-value {
     font-family: ui-monospace, monospace;
@@ -379,6 +525,7 @@ const ARTIFACTS = {
     overflow: hidden;
     text-overflow: ellipsis;
     min-width: 0;
+    flex: 1;
   }
   .obl-erased {
     display: inline-flex;
@@ -400,6 +547,7 @@ const ARTIFACTS = {
     gap: 1.1cqi;
     border-top: 1px dashed rgba(100, 116, 139, 0.3);
     padding-top: 1.4cqi;
+    margin-top: auto;
   }
   .ic-clock {
     width: 0.95em;
