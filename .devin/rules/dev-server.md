@@ -39,3 +39,28 @@ Procedure to follow before starting a dev server:
 - AI agent MUST NOT start a second `pnpm run dev` instance (port conflict).
 - If the agent started `pnpm run dev` only to verify something, it MUST stop it
   when done. The user's dev server must never be killed without asking.
+
+## Vite cache corruption — signature and cure (verified 2026-12-18)
+
+The dev server can enter a zombie state: every route serves the vite error
+overlay ("The file does not exist at …/node_modules/.vite/deps_ssr/… which is
+in the optimize deps directory") or HTTP 500. Verified empirically: the server
+NEVER self-heals — not even if the missing files are restored; only a full
+restart cures it.
+
+Cause: upstream vite cold-start race (vitejs/vite#22432, open) × restart
+frequency × Windows file-locking during cache re-optimization — stochastic,
+not reproducible on demand, no fix in our control. `astro build`,
+`astro check` and the spec harness are all verified INNOCENT — never blame
+or work around them.
+
+Cure (accepted operational procedure, user decision 2026-12-18):
+1. kill the dev server process
+2. delete `node_modules/.vite` — a regenerable cache, deleting is never destructive
+3. restart `pnpm run dev`
+
+Agent discipline: verification NEVER needs the user's dev server — the harness
+(`specs/support/server-setup.mjs`) reuses :4321 only when healthy (HTTP 200),
+else boots an ephemeral server with an isolated vite cache in the system temp.
+Agents MUST NOT boot ad-hoc dev servers for verification, and MUST NOT wipe
+`node_modules/.vite` under a healthy running server.
