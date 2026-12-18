@@ -1,0 +1,338 @@
+---
+/**
+ * PREVIEW compliance catalog — iteration 2 (feature-website-compliance-pages.md).
+ * The family skeleton: "Tutte le compliances" in preview form. Disposable
+ * scaffolding en/it only. The 29 tiles are the ratified inventory (Part K8);
+ * GDPR is the only live page — the others are the family map the user
+ * evaluates. Copy inline per preview doctrine.
+ */
+import { LANGUAGES, type LangCode } from '../../../../i18n/translations';
+import Head from '../../../../components/astro/Head.astro';
+import Nav from '../../../../components/astro/Nav.astro';
+import Footer from '../../../../components/astro/Footer.astro';
+import '../../../../styles/global.css';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return LANGUAGES.filter((l) => l.code === 'en' || l.code === 'it').map((lang) => ({
+    params: { lang: lang.code === 'en' ? 'en' : lang.code },
+  }));
+}
+
+const { lang } = Astro.params;
+const langCode = (lang ?? 'en') as LangCode;
+const it = langCode === 'it';
+
+const meta = it
+  ? {
+      title: 'PrimeBrick — Tutte le compliances (preview)',
+      description: 'Tutte le normative, gli standard e i framework — uno per pagina, articolo per articolo, meccanismo per meccanismo. Evidenza, non promesse. Preview di lavoro.',
+      badge: 'Preview / compliance catalog — iterazione 2',
+    }
+  : {
+      title: 'PrimeBrick — All compliances (preview)',
+      description: 'Every regulation, standard and framework — one per page, article by article, mechanism by mechanism. Evidence, not promises. Work-in-progress preview.',
+      badge: 'Preview / compliance catalog — iteration 2',
+    };
+
+interface Tile {
+  name: string;
+  tagline: string;
+  desc: string;
+  live?: boolean;
+}
+interface Sector {
+  name: string;
+  intro: string;
+  accent: string;
+  icon: string;
+  tiles: Tile[];
+}
+
+const sectors: Sector[] = it
+  ? [
+      {
+        name: 'Privacy e protezione dei dati',
+        intro: 'Il settore trasversale: chiunque tratti dati personali ci passa, in qualsiasi paese.',
+        accent: 'blue',
+        icon: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+        tiles: [
+          { name: 'GDPR', live: true, tagline: 'I meccanismi sono dentro per costruzione.', desc: 'Il regolamento europeo sulla protezione dei dati — principi, diritti, obblighi, articolo per articolo.' },
+          { name: 'CCPA+CPRA', tagline: 'La privacy della California, stessa costruzione.', desc: 'La legge californiana sui consumatori e il suo emendamento — accesso, cancellazione, opt-out dalla vendita.' },
+          { name: 'ISO 27701', tagline: 'La privacy come sistema di gestione.', desc: "L'estensione privacy dello standard di sicurezza — i doveri di titolare e responsabile come sistema." },
+          { name: 'ISO 27018', tagline: 'I dati personali nel cloud.', desc: 'Il codice di condotta ISO per proteggere i dati personali nei cloud pubblici.' },
+          { name: 'ISO 27555', tagline: 'La cancellazione fatta bene.', desc: 'La linea guida ISO sulla cancellazione dei dati personali — dove vive il crypto-erasure.' },
+          { name: 'EU Data Act', tagline: 'Niente lock-in, per legge.', desc: 'La legge europea su accesso e portabilità dei dati — cambiare fornitore è un diritto.' },
+        ],
+      },
+      {
+        name: 'Sicurezza e cyber resilienza',
+        intro: 'Gli standard e le leggi sulla sicurezza dei sistemi — e una legge che riguarda il prodotto stesso.',
+        accent: 'rose',
+        icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+        tiles: [
+          { name: 'ISO 27001', tagline: 'Il sistema di gestione certificabile.', desc: 'Lo standard di riferimento per la gestione della sicurezza — le clausole e i controlli.' },
+          { name: 'ISO 27002', tagline: 'Il catalogo dei controlli.', desc: "L'espansione operativa dei controlli di sicurezza a cui ISO 27001 rimanda." },
+          { name: 'ISO 27017', tagline: 'I controlli per il cloud.', desc: "L'estensione cloud del catalogo — responsabilità condivise tra provider e cliente." },
+          { name: 'SOC 2', tagline: "L'audit di fiducia americano.", desc: 'I trust services criteria AICPA — quello che i clienti enterprise americani chiedono ai fornitori.' },
+          { name: 'NIST CSF', tagline: 'Il framework di cybersecurity.', desc: 'Il framework NIST — identify, protect, detect, respond, recover.' },
+          { name: 'CISA ZTMM', tagline: 'Zero trust, misurato.', desc: 'Il maturity model zero trust di CISA — identità, dispositivi, rete, applicazioni, dati.' },
+          { name: 'NIS2', tagline: 'La direttiva europea sulla sicurezza.', desc: 'La direttiva sulla sicurezza di reti e sistemi informativi — misure, incidenti, catena di fornitura.' },
+          { name: 'OWASP', tagline: 'La baseline di sicurezza applicativa.', desc: 'I rischi e i controlli applicativi di riferimento — dove nasce la sicurezza del codice.' },
+          { name: 'Cyber Resilience Act', tagline: 'La legge sui prodotti come il nostro.', desc: 'La legge europea sulla cyber resilienza — obblighi di sicurezza per i prodotti software stessi.' },
+        ],
+      },
+      {
+        name: 'Sanità',
+        intro: 'I dati sanitari sono tra i più protetti al mondo — un solo acronimo, enorme.',
+        accent: 'emerald',
+        icon: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+        tiles: [
+          { name: 'HIPAA', tagline: 'I dati sanitari, protetti.', desc: "La legge americana sulla salute — salvaguardie amministrative, fisiche e tecniche per le informazioni sanitarie." },
+        ],
+      },
+      {
+        name: 'FinTech',
+        intro: 'Dati finanziari e carte di pagamento — dove la resilienza è legge.',
+        accent: 'amber',
+        icon: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>',
+        tiles: [
+          { name: 'GLBA', tagline: 'Le salvaguardie dei dati finanziari.', desc: 'Il Gramm-Leach-Bliley Act — la protezione delle informazioni finanziarie dei consumatori.' },
+          { name: 'PCI DSS', tagline: 'Dodici requisiti, tutti tecnici.', desc: 'Lo standard delle carte di pagamento — se i dati delle carte passano di qui, ogni requisito si applica.' },
+          { name: 'DORA', tagline: 'La resilienza finanziaria europea.', desc: "Il digital operational resilience act — quello che le banche europee chiedono ai fornitori ICT." },
+        ],
+      },
+      {
+        name: 'Istruzione',
+        intro: 'I dati degli studenti hanno una legge dedicata negli Stati Uniti.',
+        accent: 'violet',
+        icon: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+        tiles: [
+          { name: 'FERPA', tagline: 'I registri degli studenti sono protetti.', desc: 'Il Family Educational Rights and Privacy Act — i dati studenteschi americani.' },
+        ],
+      },
+      {
+        name: "Governance dell'AI",
+        intro: "Il settore più giovane: la prima legge al mondo sull'intelligenza artificiale e i suoi standard.",
+        accent: 'sky',
+        icon: '<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>',
+        tiles: [
+          { name: 'AI Act', tagline: 'La prima legge sull’intelligenza artificiale.', desc: 'Il regolamento europeo AI — classi di rischio, obblighi, trasparenza.' },
+          { name: 'ISO 42001', tagline: "L'AI come sistema di gestione.", desc: 'Il management system standard per l’intelligenza artificiale.' },
+          { name: 'ISO 23894', tagline: 'La gestione del rischio AI.', desc: 'La guida ISO per gestire i rischi dei sistemi di intelligenza artificiale.' },
+          { name: 'ISO 42005', tagline: 'La valutazione d’impatto AI.', desc: 'La valutazione di impatto dei sistemi AI — il documento che il sistema stesso può produrre.' },
+          { name: 'NIST AI RMF', tagline: 'Il framework di rischio AI americano.', desc: 'L’AI risk management framework NIST — govern, map, measure, manage.' },
+        ],
+      },
+      {
+        name: 'Accessibilità',
+        intro: "Una sola catena di evidenza — quattro acronimi che puntano tutti allo stesso lavoro.",
+        accent: 'cyan',
+        icon: '<circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M12 13l-4 7M12 13l4 7M5 10h14"/>',
+        tiles: [
+          { name: 'WCAG', tagline: 'Lo standard tecnico dell’accessibilità.', desc: 'Le web content accessibility guidelines — le regole a cui tutte le altre leggi puntano.' },
+          { name: 'VPAT', tagline: 'Il documento che gli acquirenti chiedono.', desc: 'Il voluntary product accessibility template — il report di conformità che il procurement richiede.' },
+          { name: 'Section 508', tagline: 'Il procurement federale, accessibile.', desc: 'La legge americana — l’accessibilità è condizione per vendere al governo federale.' },
+          { name: 'EN 301 549', tagline: 'Lo standard europeo di accessibilità.', desc: 'Lo standard europeo — accessibilità per il procurement pubblico, che punta alle WCAG.' },
+        ],
+      },
+    ]
+  : [
+      {
+        name: 'Privacy & Data Protection',
+        intro: 'The transversal sector: whoever processes personal data passes through here, in any country.',
+        accent: 'blue',
+        icon: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+        tiles: [
+          { name: 'GDPR', live: true, tagline: 'The machinery is built-in.', desc: 'The European data protection regulation — principles, rights, obligations, article by article.' },
+          { name: 'CCPA+CPRA', tagline: 'California privacy, same construction.', desc: 'The California consumer privacy act and its amendment — access, deletion, opt-out of sale.' },
+          { name: 'ISO 27701', tagline: 'Privacy as a management system.', desc: 'The privacy extension of the security standard — controller and processor duties as a system.' },
+          { name: 'ISO 27018', tagline: 'Personal data in the cloud.', desc: 'The ISO code of practice for protecting personal data in public clouds.' },
+          { name: 'ISO 27555', tagline: 'Deletion, done properly.', desc: 'The ISO guideline for erasing personal data — where crypto-erasure lives.' },
+          { name: 'EU Data Act', tagline: 'No lock-in, by law.', desc: 'The European law on data access and portability — switching providers is a right.' },
+        ],
+      },
+      {
+        name: 'Security & Cyber Resilience',
+        intro: 'The standards and laws on system security — and one law about the product itself.',
+        accent: 'rose',
+        icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+        tiles: [
+          { name: 'ISO 27001', tagline: 'The certifiable management system.', desc: 'The reference standard for security management — the clauses and the controls.' },
+          { name: 'ISO 27002', tagline: 'The controls catalog.', desc: 'The operational expansion of the security controls ISO 27001 points to.' },
+          { name: 'ISO 27017', tagline: 'Controls for the cloud.', desc: 'The cloud extension of the catalog — responsibilities shared between provider and customer.' },
+          { name: 'SOC 2', tagline: 'The American trust audit.', desc: 'The AICPA trust services criteria — what American enterprise customers ask vendors.' },
+          { name: 'NIST CSF', tagline: 'The cybersecurity framework.', desc: 'The NIST framework — identify, protect, detect, respond, recover.' },
+          { name: 'CISA ZTMM', tagline: 'Zero trust, measured.', desc: 'The CISA zero trust maturity model — identity, devices, network, applications, data.' },
+          { name: 'NIS2', tagline: 'The European security directive.', desc: 'The directive on the security of network and information systems — measures, incidents, supply chain.' },
+          { name: 'OWASP', tagline: 'The application security baseline.', desc: 'The reference application risks and controls — where code security is born.' },
+          { name: 'Cyber Resilience Act', tagline: 'The law about products like ours.', desc: 'The European cyber resilience act — security obligations for software products themselves.' },
+        ],
+      },
+      {
+        name: 'Health',
+        intro: 'Health data is among the most protected in the world — one acronym, enormous.',
+        accent: 'emerald',
+        icon: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+        tiles: [
+          { name: 'HIPAA', tagline: 'Health data, protected.', desc: 'The American health law — administrative, physical and technical safeguards for health information.' },
+        ],
+      },
+      {
+        name: 'FinTech',
+        intro: 'Financial data and payment cards — where resilience is law.',
+        accent: 'amber',
+        icon: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>',
+        tiles: [
+          { name: 'GLBA', tagline: 'Financial data safeguards.', desc: 'The Gramm-Leach-Bliley Act — protecting consumer financial information.' },
+          { name: 'PCI DSS', tagline: 'Twelve requirements, all technical.', desc: 'The payment card industry standard — if card data passes through, every requirement applies.' },
+          { name: 'DORA', tagline: 'European financial resilience.', desc: 'The digital operational resilience act — what European banks demand from ICT providers.' },
+        ],
+      },
+      {
+        name: 'Education',
+        intro: 'Student data has a dedicated law in the United States.',
+        accent: 'violet',
+        icon: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+        tiles: [
+          { name: 'FERPA', tagline: 'Student records are protected.', desc: 'The Family Educational Rights and Privacy Act — American student data.' },
+        ],
+      },
+      {
+        name: 'AI Governance',
+        intro: 'The youngest sector: the world’s first law on artificial intelligence and its standards.',
+        accent: 'sky',
+        icon: '<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>',
+        tiles: [
+          { name: 'AI Act', tagline: 'The first law on artificial intelligence.', desc: 'The European AI regulation — risk classes, obligations, transparency.' },
+          { name: 'ISO 42001', tagline: 'AI as a management system.', desc: 'The management system standard for artificial intelligence.' },
+          { name: 'ISO 23894', tagline: 'AI risk management.', desc: 'The ISO guidance for managing artificial intelligence risks.' },
+          { name: 'ISO 42005', tagline: 'AI impact assessment.', desc: 'The impact assessment of AI systems — the document the system itself can produce.' },
+          { name: 'NIST AI RMF', tagline: 'The American AI risk framework.', desc: 'The NIST AI risk management framework — govern, map, measure, manage.' },
+        ],
+      },
+      {
+        name: 'Accessibility',
+        intro: 'One single evidence chain — four acronyms all pointing at the same work.',
+        accent: 'cyan',
+        icon: '<circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M12 13l-4 7M12 13l4 7M5 10h14"/>',
+        tiles: [
+          { name: 'WCAG', tagline: 'The technical standard of accessibility.', desc: 'The web content accessibility guidelines — the rules every other accessibility law points to.' },
+          { name: 'VPAT', tagline: 'The document buyers ask for.', desc: 'The voluntary product accessibility template — the conformance report procurement requires.' },
+          { name: 'Section 508', tagline: 'Federal procurement, accessible.', desc: 'The American law — accessibility is a condition for selling to the federal government.' },
+          { name: 'EN 301 549', tagline: 'Europe’s accessibility standard.', desc: 'The European standard — accessibility for public procurement, pointing at WCAG.' },
+        ],
+      },
+    ];
+
+const accentMap: Record<string, { text: string; bg: string; border: string }> = {
+  blue: { text: 'text-blue-400', bg: 'bg-blue-500/10', border: 'border-blue-500/30' },
+  rose: { text: 'text-rose-400', bg: 'bg-rose-500/10', border: 'border-rose-500/30' },
+  emerald: { text: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/30' },
+  amber: { text: 'text-amber-400', bg: 'bg-amber-500/10', border: 'border-amber-500/30' },
+  violet: { text: 'text-violet-400', bg: 'bg-violet-500/10', border: 'border-violet-500/30' },
+  sky: { text: 'text-sky-400', bg: 'bg-sky-500/10', border: 'border-sky-500/30' },
+  cyan: { text: 'text-cyan-400', bg: 'bg-cyan-500/10', border: 'border-cyan-500/30' },
+};
+
+const copy = it
+  ? {
+      badge: 'Compliances & Regulations',
+      title: 'Tutte le compliances',
+      subtitle:
+        'Ventinove normative, standard e framework — uno per pagina, articolo per articolo, meccanismo per meccanismo. Non vendiamo certificazioni: costruiamo i meccanismi che le rendono raggiungibili, e mostriamo l’evidenza.',
+      iterationNote:
+        'Iterazione 2: la pagina GDPR è viva e navigabile — le altre tessere sono la mappa della famiglia in costruzione, una pagina alla volta.',
+    }
+  : {
+      badge: 'Compliances & Regulations',
+      title: 'All compliances',
+      subtitle:
+        'Twenty-nine regulations, standards and frameworks — one per page, article by article, mechanism by mechanism. We don’t sell certifications: we build the machinery that makes them reachable, and we show the evidence.',
+      iterationNote:
+        'Iteration 2: the GDPR page is live and navigable — the other tiles are the map of the family being built, one page at a time.',
+    };
+
+const gdprHref = `/${langCode}/preview/compliance-gdpr/`;
+---
+
+<html lang={langCode}>
+  <head>
+    <Head lang={langCode} title={meta.title} description={meta.description} pagePath="preview/compliance/" noindex={true} />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <Nav currentLang={langCode} />
+    <main>
+      <div class="px-6 pt-14">
+        <div class="mx-auto max-w-6xl">
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 font-mono text-xs tracking-wide text-amber-300"
+          >
+            {meta.badge}
+          </span>
+        </div>
+      </div>
+
+      {/* hero */}
+      <section class="px-6 pt-10 pb-14">
+        <div class="mx-auto max-w-6xl">
+          <p class="font-mono text-xs tracking-widest text-blue-400/80 uppercase">{copy.badge}</p>
+          <h1 class="mt-4 text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl">{copy.title}</h1>
+          <p class="mt-5 max-w-3xl text-lg leading-relaxed text-slate-300">{copy.subtitle}</p>
+          <p class="mt-4 max-w-3xl border-l-2 border-amber-500/40 pl-4 font-mono text-xs leading-relaxed text-slate-500">
+            {copy.iterationNote}
+          </p>
+        </div>
+      </section>
+
+      {/* sectors */}
+      {
+        sectors.map((sector) => {
+          const a = accentMap[sector.accent];
+          return (
+            <section class="px-6 pb-14">
+              <div class="mx-auto max-w-6xl">
+                <div class="flex items-center gap-3">
+                  <span class={`flex h-9 w-9 items-center justify-center rounded-lg ${a.bg} ${a.text}`}>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={sector.icon} />
+                  </span>
+                  <div>
+                    <h2 class="text-xl font-semibold text-slate-100">{sector.name}</h2>
+                    <p class="text-sm text-slate-500">{sector.intro}</p>
+                  </div>
+                </div>
+                <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {sector.tiles.map((tile) =>
+                    tile.live ? (
+                      <a
+                        href={gdprHref}
+                        class={`group rounded-xl border ${a.border} bg-slate-900/60 p-5 transition hover:bg-slate-900`}
+                      >
+                        <div class="flex items-baseline justify-between gap-2">
+                          <h3 class="font-semibold text-slate-50">{tile.name}</h3>
+                          <svg class={`h-3.5 w-3.5 ${a.text} transition-transform group-hover:translate-x-0.5`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                          </svg>
+                        </div>
+                        <p class={`mt-1.5 text-sm font-medium ${a.text}`}>{tile.tagline}</p>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-400">{tile.desc}</p>
+                      </a>
+                    ) : (
+                      <div class="rounded-xl border border-slate-800 bg-slate-900/40 p-5">
+                        <h3 class="font-semibold text-slate-200">{tile.name}</h3>
+                        <p class={`mt-1.5 text-sm font-medium ${a.text}`}>{tile.tagline}</p>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-500">{tile.desc}</p>
+                      </div>
+                    ),
+                  )}
+                </div>
+              </div>
+            </section>
+          );
+        })
+      }
+    </main>
+    <Footer currentLang={langCode} hideFinalCta={true} />
+  </body>
+</html>
