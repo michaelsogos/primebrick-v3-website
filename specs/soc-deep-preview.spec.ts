@@ -44,19 +44,25 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       }
     });
 
-    test(`/${lang}/preview/soc-deep/ carries the iteration-2 title — custody-positive, never vendor-defensive`, async () => {
+    test(`/${lang}/preview/soc-deep/ carries the iteration-3 title — the revelation is the wow`, async () => {
       const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
       const text = fragments.join(' ');
-      // user feedback 2026-12-18: "Not even we" centers the vendor defending
-      // itself — the wow is the custody fact itself. Iteration 2 pins the
-      // positive form: power lives ONLY in the hands the customer chose.
+      // user direction 2026-12-18 (verbatim): "Compliance & Ceremony walk
+      // together. Master keys are mandatory for total disaster recovery.
+      // The need nobody tells you!" — rhetoric is dead weight; the content
+      // IS the effect. The section title states the thesis (compliance and
+      // ceremony walk together), the opening hook states the hidden need.
       if (lang === 'en') {
-        expect(text).toContain('Only the people you choose');
-        expect(text).toContain('unlock the master key');
+        expect(text).toContain('Compliance and ceremony walk together');
+        expect(text).toContain('Master keys are mandatory');
+        expect(text).toContain('nobody tells you');
+        expect(text).not.toContain('Only the people you choose');
         expect(text).not.toContain('Not even we');
       } else {
-        expect(text).toContain('Solo le persone che scegli tu');
-        expect(text).toContain('sbloccare la chiave master');
+        expect(text).toContain('Compliance e cerimonia camminano insieme');
+        expect(text).toContain('master key sono obbligatorie');
+        expect(text).toContain('nessuno ti parla');
+        expect(text).not.toContain('Solo le persone che scegli tu');
         expect(text).not.toContain('Nemmeno noi');
       }
     });

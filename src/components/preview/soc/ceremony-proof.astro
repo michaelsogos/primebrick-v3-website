@@ -22,8 +22,9 @@ const it = lang === 'it';
 const copy = it
   ? {
       titlePre: '',
-      titleAccent: 'Solo le persone che scegli tu',
-      titlePost: ' possono sbloccare la chiave master.',
+      titleAccent: 'Compliance e cerimonia',
+      titlePost: ' camminano insieme.',
+      hook: 'Le master key sono obbligatorie per il disaster recovery totale — il bisogno di cui nessuno ti parla.',
       paraA: 'La root key nasce una volta sola — in memoria, mai scritta in chiaro da nessuna parte. Una passphrase la avvolge; la cerimonia la spezza',
       paraB: 'in custodia umana. Quando arriva l\u2019ultima conferma, la piattaforma cancella la passphrase per sempre: da quel momento la chiave esiste solo avvolta nel vault e spezzata fra persone che hai scelto tu. Non nel database, non nei backup, non presso di noi.',
       comeTitle: 'Da così …',
@@ -75,8 +76,9 @@ const copy = it
     }
   : {
       titlePre: '',
-      titleAccent: 'Only the people you choose',
-      titlePost: ' can ever unlock the master key.',
+      titleAccent: 'Compliance and ceremony',
+      titlePost: ' walk together.',
+      hook: 'Master keys are mandatory for total disaster recovery — the need nobody tells you.',
       paraA: 'The root key is generated once — in memory, never written in cleartext anywhere. A passphrase wraps it; the ceremony splits it',
       paraB: 'into human custody. When the last confirmation lands, the platform scrubs the passphrase forever: from that moment the key exists only wrapped in the vault and split across people you chose. Not in the database, not in backups, not with us.',
       comeTitle: 'From this …',
@@ -138,6 +140,7 @@ const copy = it
     <!-- trafiletto -->
     <div class="flex min-w-0 flex-col pl-4">
       <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
         {copy.paraA}{' '}<code class="proof-mono">Shamir 2-of-3</code>{copy.paraB}
       </p>
       <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
@@ -250,6 +253,10 @@ const copy = it
 </section>
 
 <style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
   .proof-para {
     font-size: 15px;
     line-height: 1.75;
