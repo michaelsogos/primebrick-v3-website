@@ -1,17 +1,23 @@
 ---
-import DocChrome from '../../use-cases/dev/doc-chrome.astro';
 /**
- * Key ceremony proof — SOC-deep preview iteration 1 (scaffolding, copy inline
+ * Key ceremony proof — SOC-deep preview iteration 5 (scaffolding, copy inline
  * en+it per the preview doctrine; the ×6 type-enforced map arrives at
  * canonization, never before).
  *
- * The claim is the strongest verified truth of the platform: the root key
- * never exists in cleartext anywhere — the ceremony splits its wrapping
- * passphrase into human custody (Shamir 2-of-3) and the system FORGETS it
- * at commit. COME = the verbatim scrub (ceremony-machine.ts:347-357, real
- * line numbers grep-verified 2026-12-18). EFFETTO = stereotyped recreation
- * of the custody state after the ceremony — honestly labeled, never a
- * screenshot.
+ * ITERATION 5 — user correction 2026-12-18: code is the DEVELOPER's evidence
+ * language ("il codice che cazzo c'entra? se metti codice allora devi dire
+ * cosa fa il DEV non cosa ottiene"). The SOC evidence medium is the ceremony
+ * AS IT RUNS — the operational artifacts verified in the census of
+ * primebrick-us-v3/kms/src/services/ceremony-machine.ts:
+ *   - VL1: the passphrase is displayed exactly once, copy-forced — never again
+ *   - shares emailed base64url (index byte prepended, self-describing)
+ *   - confirmation codes: randomBytes(4) hex — 8 chars, dictatable by phone
+ *   - verification by fingerprint only — cleartext codes never in the system
+ *   - the PG forensic ledger: ceremony_recipient / vl2_confirmation /
+ *     committed — who, when, which share — NEVER the material
+ *   - the scrub at commit: the system forgets, the machine returns to idle
+ * Everything visual is a stereotyped recreation of that real flow — never a
+ * screenshot, honestly labeled.
  */
 interface Props {
   lang: string;
@@ -25,36 +31,34 @@ const copy = it
       titleAccent: 'Compliance e cerimonia',
       titlePost: ' camminano insieme.',
       hook: 'Le master key sono obbligatorie per il disaster recovery totale — il bisogno di cui nessuno ti parla.',
-      paraA: 'La root key nasce una volta sola — in memoria, mai scritta in chiaro da nessuna parte. Una passphrase la avvolge; la cerimonia la spezza',
-      paraB: 'in custodia umana. Quando arriva l\u2019ultima conferma, la piattaforma cancella la passphrase per sempre: da quel momento la chiave esiste solo avvolta nel vault e spezzata fra persone che hai scelto tu. Non nel database, non nei backup, non presso di noi.',
-      comeTitle: 'Da così …',
-      effettoTitle: '… a così',
-      comeCaption:
-        'Verbatim: <code class="rounded bg-slate-800 px-1">primebrick-us-v3/kms/src/services/ceremony-machine.ts:347-357</code> — il commit termina con lo scrub: la macchina dimentica, la cerimonia si chiude, idle. La riga evidenziata è la cancellazione stessa.',
-      actSplit: 'la passphrase si spezza',
-      actConfirm: 'le persone confermano',
-      actForget: 'il sistema dimentica',
-      shareOf: 'di 3',
-      custodianA: 'una persona che scegli tu',
-      custodianB: 'una persona che scegli tu',
-      custodianC: 'una persona che scegli tu',
-      arithmeticOpen: '2 di 3 → la recovery apre',
-      arithmeticFail: '1 di 3 → nulla. matematicamente.',
-      vaultRow: 'vault (mesh volatile)',
-      vaultState: 'in uso, mai persistita in chiaro',
-      anchorRow: 'anchor in Postgres',
-      anchorState: 'avvolta dalla passphrase (AEAD)',
-      humanRow: 'custodia umana',
-      humanState: 'share 2-di-3, fuori dal sistema',
-      neverTitle: 'dove la chiave in chiaro non esiste mai',
-      neverDb: 'database',
-      neverBackup: 'backup',
-      neverConfig: 'config / env',
-      neverVendor: 'noi — il vendor',
+      paraA: 'La root key nasce una volta sola, in memoria. Esattamente una volta — durante la cerimonia stessa — il tuo operatore la vede, costretto a copiarla per procedere: mai mostrata di nuovo, mai persistita in chiaro. La cerimonia la spezza',
+      paraB: 'in custodia umana, e al commit la piattaforma la cancella per sempre. Da quel momento esiste solo nelle persone che hai scelto — mai nel database, mai nei backup, mai presso di noi.',
+      recreationLabel: 'Ricostruzione stereotipata — il flusso reale, mai uno screenshot',
+      act1: '1 · l\u2019operatore la vede — una volta',
+      act1copy: 'copia forzata per procedere',
+      act1once: 'mostrata una sola volta',
+      act2: '2 · le share partono via email',
+      act2share: 'share',
+      act2code: 'codice di prova',
+      act2who: 'una persona che scegli tu',
+      act3: '3 · le prove tornano — anche al telefono',
+      act3verified: 'verificata — solo impronta',
+      act3waiting: 'in attesa',
+      act3arithOpen: '2 di 3 → il commit scatta',
+      act3arithFail: '1 di 3 → nulla. matematicamente.',
+      act4: '4 · il sistema dimentica',
+      act4anchor: 'anchor sigillato — avvolto (AEAD)',
+      act4scrubbed: 'cancellata al commit',
+      ledgerTitle: 'ciò che resta: il registro forense',
+      ledgerNever: 'materiale: mai — solo chi, quando, quale share',
       facts: [
         {
-          lead: 'Nasce una volta, solo in memoria.',
-          body: 'Il genesis engine conia la root una volta nella vita della piattaforma — un boot che trova stato esistente lo adotta, mai riconia: rigenerare significherebbe distruggere ogni chiave avvolta.',
+          lead: 'Vista una volta, poi mai più.',
+          body: 'Durante la cerimonia la superficie mostra la passphrase esattamente una volta e forza la copia — procedere è impossibile senza. Dopo il commit, nessuna superficie, nessun endpoint, nessun log la porta mai più.',
+        },
+        {
+          lead: 'I codici di prova sopravvivono a una telefonata.',
+          body: 'Ogni custode conferma con un codice di 8 caratteri — corto abbastanza da dettare a voce. Il sistema verifica solo la sua impronta: il codice in chiaro non esiste in nessun punto della piattaforma.',
         },
         {
           lead: 'Meno di 2 share è impossibile — non più difficile.',
@@ -62,15 +66,11 @@ const copy = it
         },
         {
           lead: 'Il sistema dimentica.',
-          body: 'Al commit la macchina cancella la passphrase e le share confermate, poi torna idle — la cerimonia finisce con zero materiale di custodia in tutta la piattaforma.',
+          body: 'Al commit la macchina cancella la passphrase e le share confermate, poi torna idle — la cerimonia finisce con zero materiale di custodia nella piattaforma. Ciò che resta è il registro forense: chi, quando, quale share — mai il materiale.',
         },
         {
           lead: 'La dottrina che il tuo auditor conosce già.',
           body: 'ISO 11568 la chiama dual control and split knowledge; PCI PIN richiede che nessun singolo individuo possa mai conoscere una chiave in chiaro. Questa cerimonia è quella dottrina, implementata.',
-        },
-        {
-          lead: 'Nulla da craccare, nulla da rubare.',
-          body: 'La verifica è AEAD intrinseca — la passphrase giusta apre, quella sbagliata fallisce l\u2019integrità. Non esiste alcun hash né verifier della passphrase in tutta la piattaforma.',
         },
       ],
     }
@@ -79,36 +79,34 @@ const copy = it
       titleAccent: 'Compliance and ceremony',
       titlePost: ' walk together.',
       hook: 'Master keys are mandatory for total disaster recovery — the need nobody tells you about.',
-      paraA: 'The root key is generated once — in memory, never written in cleartext anywhere. A passphrase wraps it; the ceremony splits it',
-      paraB: 'into human custody. When the last confirmation lands, the platform scrubs the passphrase forever: from that moment the key exists only wrapped in the vault and split across people you chose. Not in the database, not in backups, not with us.',
-      comeTitle: 'From this …',
-      effettoTitle: '… to this',
-      comeCaption:
-        'Verbatim: <code class="rounded bg-slate-800 px-1">primebrick-us-v3/kms/src/services/ceremony-machine.ts:347-357</code> — the commit ends with the scrub: the machine forgets, the ceremony closes, idle. The highlighted line is the erasure itself.',
-      actSplit: 'the passphrase splits',
-      actConfirm: 'the people confirm',
-      actForget: 'the system forgets',
-      shareOf: 'of 3',
-      custodianA: 'a person you choose',
-      custodianB: 'a person you choose',
-      custodianC: 'a person you choose',
-      arithmeticOpen: '2 of 3 → recovery opens',
-      arithmeticFail: '1 of 3 → nothing. mathematically.',
-      vaultRow: 'vault (volatile mesh)',
-      vaultState: 'in use, never persisted in cleartext',
-      anchorRow: 'anchor in Postgres',
-      anchorState: 'wrapped by the passphrase (AEAD)',
-      humanRow: 'human custody',
-      humanState: '2-of-3 shares, outside the system',
-      neverTitle: 'where the cleartext key never exists',
-      neverDb: 'database',
-      neverBackup: 'backups',
-      neverConfig: 'config / env',
-      neverVendor: 'us — the vendor',
+      paraA: 'The root key is generated once, in memory. Exactly once — during the ceremony itself — your operator sees it, forced to copy it before proceeding: never shown again, never persisted in cleartext. The ceremony splits it',
+      paraB: 'into human custody, and at commit the platform scrubs it forever. From that moment it exists only in the people you chose — never in the database, never in backups, never with us.',
+      recreationLabel: 'Stereotyped recreation — the real flow, never a screenshot',
+      act1: '1 · the operator sees it — once',
+      act1copy: 'copy forced to proceed',
+      act1once: 'shown exactly once',
+      act2: '2 · the shares go out by email',
+      act2share: 'share',
+      act2code: 'proof code',
+      act2who: 'a person you choose',
+      act3: '3 · the proofs come back — even by phone',
+      act3verified: 'verified — fingerprint only',
+      act3waiting: 'awaiting',
+      act3arithOpen: '2 of 3 → the commit fires',
+      act3arithFail: '1 of 3 → nothing. mathematically.',
+      act4: '4 · the system forgets',
+      act4anchor: 'anchor sealed — wrapped (AEAD)',
+      act4scrubbed: 'scrubbed at commit',
+      ledgerTitle: 'what remains: the forensic ledger',
+      ledgerNever: 'material: never — only who, when, which share',
       facts: [
         {
-          lead: 'Born once, in memory only.',
-          body: 'The genesis engine mints the root one time in the platform\u2019s life — a boot that finds existing state adopts it, never re-mints: regenerating would self-shred every wrapped key.',
+          lead: 'Seen once, then never again.',
+          body: 'During the ceremony the surface displays the passphrase exactly once and forces the copy — proceeding is impossible without it. After commit, no surface, no endpoint, no log ever carries it again.',
+        },
+        {
+          lead: 'The proof codes survive a phone call.',
+          body: 'Each custodian confirms with an 8-character code — short enough to dictate aloud. The system verifies only its fingerprint: the cleartext code exists nowhere in the platform.',
         },
         {
           lead: 'Fewer than 2 shares is impossible — not harder.',
@@ -116,18 +114,34 @@ const copy = it
         },
         {
           lead: 'The system forgets.',
-          body: 'At commit the machine scrubs the passphrase and the confirmed shares, then returns to idle — the ceremony ends with zero custody material anywhere in the platform.',
+          body: 'At commit the machine scrubs the passphrase and the confirmed shares, then returns to idle — the ceremony ends with zero custody material anywhere in the platform. What remains is the forensic ledger: who, when, which share — never the material.',
         },
         {
           lead: 'The doctrine your auditor already knows.',
           body: 'ISO 11568 calls it dual control and split knowledge; PCI PIN requires that no single individual can ever ascertain a cleartext key. This ceremony is that doctrine, implemented.',
         },
-        {
-          lead: 'Nothing to crack, nothing to steal.',
-          body: 'Verification is intrinsic AEAD — the correct passphrase opens, the wrong one fails integrity. No hash, no verifier of the passphrase exists anywhere in the platform.',
-        },
       ],
     };
+
+/** Stereotyped artifacts — the real formats, never real material:
+ *  passphrase shape: base64url of 24 bytes (32 chars); share shape: index
+ *  byte + data in base64url; proof codes: 8 hex chars, dictatable. */
+const ARTIFACTS = {
+  passphrase: 'xJ9fK2mQ7wR3tY8uI1oP5aS4dF6gH0jL',
+  shares: [
+    { index: 1, share: 'AWf3Kx9pQm2LxR7vN4tB8yHj', code: 'f3a91c4e' },
+    { index: 2, share: 'Amd8Pq2WzK5xR9vN1tB6yH', code: 'b7e20d83' },
+    { index: 3, share: 'A4tB8yHjWf3Kx9pQm2Lx', code: 'c5f19a72' },
+  ],
+  ledger: [
+    { kind: 'ceremony_recipient', detail: 'share 1 · custodian · fp 9f3a…' },
+    { kind: 'ceremony_recipient', detail: 'share 2 · custodian · fp b7e2…' },
+    { kind: 'ceremony_recipient', detail: 'share 3 · custodian · fp c5f1…' },
+    { kind: 'ceremony_vl2_confirmation', detail: 'share 1' },
+    { kind: 'ceremony_vl2_confirmation', detail: 'share 3' },
+    { kind: 'ceremony_committed', detail: 'threshold reached' },
+  ],
+};
 ---
 
 <section class="px-6 py-24" data-proof="ceremony">
@@ -153,99 +167,79 @@ const copy = it
       </dl>
     </div>
 
-    <!-- right column — COME on top, EFFETTO below -->
-    <div class="flex min-w-0 flex-col gap-8">
-      <!-- COME — the verbatim scrub in the chrome window -->
-      <div>
-        <div class="come-chip"><span class="come-chip-glyph">&lt;&gt;</span>{copy.comeTitle}</div>
-        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
-          <DocChrome path="/microservices/kms/ceremony" />
-          <pre data-come-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-            <div data-ln="347" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">347</span><span>  <span class="text-violet-400">await</span> <span class="text-sky-400">this.ports.pgInsert</span>(&lbrace; kind: <span class="text-emerald-400">"ceremony_committed"</span>, ceremony_id: ceremonyId &rbrace;);</span></div>
-            <div data-ln="348" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">348</span><span>  <span style="color: #64748b;">// scrub first-degree custody material: the system forgets the passphrase</span></span></div>
-            <div data-ln="349" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">349</span><span>  <span style="color: #64748b;">// forever — it now lives only in the recipients' Shamir custody.</span></span></div>
-            <div data-ln="351" data-gate-line style="display: flex; white-space: pre; background: rgba(244, 63, 94, 0.07); border-radius: 3px;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">351</span><span>  <span class="text-violet-400">await</span> <span class="text-sky-400">this.ports.volatileDelete</span>(VOLATILE_KEY);</span></div>
-            <div style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;"></span><span style="color: #475569;">…</span></div>
-            <div data-ln="356" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">356</span><span>  <span class="text-sky-400">this.confirmedShares.clear</span>();</span></div>
-            <div data-ln="357" style="display: flex; white-space: pre;"><span style="width: 30px; flex-shrink: 0; text-align: right; padding-right: 12px; color: #475569; user-select: none; font-size: 10px; line-height: inherit; padding-top: 1px;">357</span><span>  <span class="text-sky-400">this.state</span> = <span class="text-emerald-400">"idle"</span>;</span></div>
-          </pre>
+    <!-- right column — the ceremony as it runs, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-chip"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.recreationLabel}</div>
+      <div class="rec-frame mt-3">
+      <div class="rec-stage" data-proof-recreation="ceremony">
+
+        <!-- act 1 — the operator sees it once -->
+        <div class="act">
+          <div class="act-label">{copy.act1}</div>
+          <div class="operator-card">
+            <span class="pass-mono">{ARTIFACTS.passphrase}</span>
+            <span class="copy-chip">{copy.act1copy}</span>
+            <span class="once-note">{copy.act1once}</span>
+          </div>
         </div>
-        <p class="come-caption" set:html={copy.comeCaption} />
+
+        <!-- act 2 — the shares go out -->
+        <div class="act">
+          <div class="act-label">{copy.act2}</div>
+          {ARTIFACTS.shares.map((s) => (
+            <div class="share-row">
+              <span class="mail-glyph">✉</span>
+              <span class="share-idx">{s.index}</span>
+              <span class="share-mono">{s.share}…</span>
+              <span class="share-who">{copy.act2who}</span>
+              <span class="code-chip">{s.code}</span>
+            </div>
+          ))}
+        </div>
+
+        <!-- act 3 — the proofs come back -->
+        <div class="act">
+          <div class="act-label">{copy.act3}</div>
+          <div class="proof-row">
+            <span class="code-chip">{ARTIFACTS.shares[0].code}</span>
+            <span class="proof-status status-yes">✓ {copy.act3verified}</span>
+          </div>
+          <div class="proof-row">
+            <span class="code-chip">{ARTIFACTS.shares[2].code}</span>
+            <span class="proof-status status-yes">✓ {copy.act3verified}</span>
+          </div>
+          <div class="proof-row">
+            <span class="code-chip">{ARTIFACTS.shares[1].code}</span>
+            <span class="proof-status status-wait">◷ {copy.act3waiting}</span>
+          </div>
+          <div class="arith-strip">
+            <span class="arith-open">⚷ {copy.act3arithOpen}</span>
+            <span class="arith-fail">∅ {copy.act3arithFail}</span>
+          </div>
+        </div>
+
+        <!-- act 4 — the system forgets -->
+        <div class="act">
+          <div class="act-label">{copy.act4}</div>
+          <div class="forget-row">
+            <span class="anchor-chip">🔒 {copy.act4anchor}</span>
+            <span class="pass-scrubbed">{ARTIFACTS.passphrase.slice(0, 8)}… — {copy.act4scrubbed}</span>
+          </div>
+        </div>
+
+        <!-- the forensic ledger -->
+        <div class="ledger">
+          <div class="ledger-title">{copy.ledgerTitle}</div>
+          {ARTIFACTS.ledger.map((row) => (
+            <div class="ledger-row">
+              <span class="ledger-kind">{row.kind}</span>
+              <span class="ledger-detail">{row.detail}</span>
+            </div>
+          ))}
+          <div class="ledger-never">{copy.ledgerNever}</div>
+        </div>
+
       </div>
-
-      <!-- EFFETTO — the ceremony recreation: split → confirm → forget -->
-      <div>
-        <div class="effetto-chip"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
-        <div class="effetto-frame mt-3">
-        <div
-          data-proof-recreation="ceremony"
-          class="recreation-stage"
-          style="height: 82cqi; font-size: 2.95cqi;"
-        >
-          <!-- act 1 — the split: one glyph, three shards -->
-          <div class="act-label" style="left: 2cqi; top: 2cqi;">1 · {copy.actSplit}</div>
-          <div class="share-card" style="left: 2cqi; top: 8cqi;">
-            <span class="shard shard-1"></span>
-            <span class="share-num">1 {copy.shareOf}</span>
-            <span class="share-who">{copy.custodianA}</span>
-            <span class="share-code">K7X2</span>
-          </div>
-          <div class="share-card" style="left: 2cqi; top: 22cqi;">
-            <span class="shard shard-2"></span>
-            <span class="share-num">2 {copy.shareOf}</span>
-            <span class="share-who">{copy.custodianB}</span>
-            <span class="share-code">Q9MN</span>
-          </div>
-          <div class="share-card" style="left: 2cqi; top: 36cqi;">
-            <span class="shard shard-3"></span>
-            <span class="share-num">3 {copy.shareOf}</span>
-            <span class="share-who">{copy.custodianC}</span>
-            <span class="share-code">Z4RT</span>
-          </div>
-
-          <!-- act 2 — the arithmetic of recovery -->
-          <div class="act-label" style="left: 47cqi; top: 2cqi;">2 · {copy.actConfirm}</div>
-          <div class="arith arith-open" style="left: 47cqi; top: 9cqi;">
-            <span class="arith-glyph">⚷</span>{copy.arithmeticOpen}
-          </div>
-          <div class="arith arith-fail" style="left: 47cqi; top: 20cqi;">
-            <span class="arith-glyph">∅</span>{copy.arithmeticFail}
-          </div>
-
-          <!-- act 3 — the system forgets -->
-          <div class="act-label" style="left: 47cqi; top: 33cqi;">3 · {copy.actForget}</div>
-          <div class="forget-box" style="left: 47cqi; top: 39cqi;">
-            <span class="forget-field">passphrase</span>
-            <span class="forget-scrubbed">scrubbed&nbsp;·&nbsp;volatileDelete</span>
-          </div>
-
-          <!-- custody map — where the key material is, where it never is -->
-          <div class="custody" style="left: 2cqi; top: 52cqi; width: 96cqi;">
-            <div class="custody-row custody-yes">
-              <span class="custody-where">{copy.vaultRow}</span>
-              <span class="custody-state">{copy.vaultState}</span>
-              <span class="custody-mark mark-yes">✓</span>
-            </div>
-            <div class="custody-row custody-yes">
-              <span class="custody-where">{copy.anchorRow}</span>
-              <span class="custody-state">{copy.anchorState}</span>
-              <span class="custody-mark mark-yes">🔒</span>
-            </div>
-            <div class="custody-row custody-yes">
-              <span class="custody-where">{copy.humanRow}</span>
-              <span class="custody-state">{copy.humanState}</span>
-              <span class="custody-mark mark-yes">✓</span>
-            </div>
-            <div class="custody-never">{copy.neverTitle}</div>
-            <div class="never-strip">
-              <span class="never-chip">{copy.neverDb}<b class="mark-no">✗</b></span>
-              <span class="never-chip">{copy.neverBackup}<b class="mark-no">✗</b></span>
-              <span class="never-chip">{copy.neverConfig}<b class="mark-no">✗</b></span>
-              <span class="never-chip">{copy.neverVendor}<b class="mark-no">✗</b></span>
-            </div>
-          </div>
-        </div>
-        </div>
       </div>
     </div>
   </div>
@@ -273,28 +267,7 @@ const copy = it
     color: #fda4af;
     white-space: nowrap;
   }
-  .come-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border-radius: 9999px;
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    background: rgba(56, 189, 248, 0.08);
-    padding: 0.3rem 0.85rem;
-    font-family: ui-monospace, monospace;
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: #7dd3fc;
-  }
-  .come-chip-glyph { font-weight: 700; }
-  .come-caption {
-    margin-top: 0.6rem;
-    font-size: 12px;
-    line-height: 1.55;
-    color: #64748b;
-  }
-  .effetto-chip {
+  .rec-chip {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -308,61 +281,94 @@ const copy = it
     letter-spacing: 0.02em;
     color: #6ee7b7;
   }
-  .effetto-frame {
+  .rec-frame {
     container-type: inline-size;
     border-radius: 1rem;
     border: 1px solid rgba(51, 65, 85, 0.5);
     background: rgba(2, 6, 23, 0.6);
     overflow: hidden;
   }
-  .recreation-stage {
-    position: relative;
-    width: 100%;
-    container-type: inline-size;
+  .rec-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 3.2cqi;
+    padding: 4cqi;
+    font-size: 2.95cqi;
+  }
+  .act {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2cqi;
   }
   .act-label {
-    position: absolute;
     font-family: ui-monospace, monospace;
     font-size: 0.62em;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #64748b;
   }
-  .share-card {
-    position: absolute;
-    width: 41cqi;
+  .operator-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2cqi;
+    border-radius: 1.6cqi;
+    border: 1px solid rgba(251, 146, 60, 0.35);
+    background: rgba(251, 146, 60, 0.07);
+    padding: 2cqi 2.4cqi;
+  }
+  .pass-mono {
+    font-family: ui-monospace, monospace;
+    font-size: 0.72em;
+    color: #fdba74;
+    letter-spacing: 0.04em;
+    word-break: break-all;
+  }
+  .copy-chip {
+    align-self: flex-start;
+    font-family: ui-monospace, monospace;
+    font-size: 0.58em;
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    border-radius: 0.9cqi;
+    padding: 0.4cqi 1.1cqi;
+    background: rgba(251, 191, 36, 0.08);
+  }
+  .once-note {
+    font-size: 0.56em;
+    color: #78716c;
+    font-style: italic;
+  }
+  .share-row {
     display: flex;
     align-items: center;
     gap: 1.4cqi;
-    border-radius: 1.6cqi;
-    border: 1px solid rgba(251, 146, 60, 0.3);
-    background: rgba(251, 146, 60, 0.06);
-    padding: 1.6cqi 2cqi;
+    border-radius: 1.4cqi;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    background: rgba(56, 189, 248, 0.04);
+    padding: 1.4cqi 2cqi;
   }
-  .shard {
-    width: 2.6cqi;
-    height: 3.2cqi;
-    flex-shrink: 0;
-    border-radius: 0.5cqi;
-    background: linear-gradient(135deg, #f43f5e, #fb923c);
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  }
-  .shard-2 { filter: hue-rotate(25deg) brightness(1.1); }
-  .shard-3 { filter: hue-rotate(50deg) brightness(1.2); }
-  .share-num {
+  .mail-glyph { color: #7dd3fc; font-size: 0.85em; flex-shrink: 0; }
+  .share-idx {
     font-family: ui-monospace, monospace;
-    font-size: 0.72em;
+    font-size: 0.66em;
     font-weight: 700;
-    color: #fdba74;
+    color: #7dd3fc;
+    width: 1.6em;
+    flex-shrink: 0;
+  }
+  .share-mono {
+    font-family: ui-monospace, monospace;
+    font-size: 0.58em;
+    color: #94a3b8;
     white-space: nowrap;
   }
   .share-who {
-    font-size: 0.62em;
-    color: #94a3b8;
+    font-size: 0.56em;
+    color: #64748b;
     flex: 1;
-    line-height: 1.3;
+    line-height: 1.25;
   }
-  .share-code {
+  .code-chip {
     font-family: ui-monospace, monospace;
     font-size: 0.62em;
     color: #6ee7b7;
@@ -370,17 +376,27 @@ const copy = it
     border-radius: 0.8cqi;
     padding: 0.3cqi 0.9cqi;
     background: rgba(52, 211, 153, 0.07);
+    flex-shrink: 0;
   }
-  .arith {
-    position: absolute;
-    width: 51cqi;
+  .proof-row {
     display: flex;
     align-items: center;
-    gap: 1.4cqi;
-    border-radius: 1.6cqi;
-    padding: 1.6cqi 2cqi;
-    font-size: 0.68em;
-    line-height: 1.35;
+    gap: 1.6cqi;
+    padding: 0.7cqi 1cqi;
+  }
+  .proof-status { font-size: 0.58em; }
+  .status-yes { color: #34d399; }
+  .status-wait { color: #94a3b8; }
+  .arith-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9cqi;
+    margin-top: 0.6cqi;
+  }
+  .arith-open, .arith-fail {
+    border-radius: 1.2cqi;
+    padding: 1cqi 1.6cqi;
+    font-size: 0.6em;
   }
   .arith-open {
     border: 1px solid rgba(52, 211, 153, 0.35);
@@ -392,79 +408,54 @@ const copy = it
     background: rgba(244, 63, 94, 0.05);
     color: #fda4af;
   }
-  .arith-glyph { font-size: 1.15em; flex-shrink: 0; }
-  .forget-box {
-    position: absolute;
-    width: 51cqi;
+  .forget-row {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.4cqi;
-    border-radius: 1.6cqi;
-    border: 1px dashed rgba(148, 163, 184, 0.35);
-    background: rgba(15, 23, 42, 0.5);
-    padding: 1.6cqi 2cqi;
+    flex-direction: column;
+    gap: 1.2cqi;
   }
-  .forget-field {
+  .anchor-chip {
+    font-size: 0.6em;
+    color: #a7f3d0;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    border-radius: 1.2cqi;
+    padding: 1cqi 1.6cqi;
+    background: rgba(52, 211, 153, 0.05);
+  }
+  .pass-scrubbed {
     font-family: ui-monospace, monospace;
-    font-size: 0.66em;
+    font-size: 0.58em;
     color: #64748b;
     text-decoration: line-through;
   }
-  .forget-scrubbed {
+  .ledger {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8cqi;
+    border-top: 1px dashed rgba(100, 116, 139, 0.35);
+    padding-top: 2.4cqi;
+  }
+  .ledger-title {
     font-family: ui-monospace, monospace;
     font-size: 0.58em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #c084fc;
+  }
+  .ledger-row {
+    display: flex;
+    align-items: baseline;
+    gap: 1.4cqi;
+    font-family: ui-monospace, monospace;
+    font-size: 0.55em;
+  }
+  .ledger-kind { color: #c4b5fd; flex-shrink: 0; }
+  .ledger-detail { color: #64748b; }
+  .ledger-never {
+    margin-top: 0.6cqi;
+    font-family: ui-monospace, monospace;
+    font-size: 0.54em;
     color: #f43f5e;
     letter-spacing: 0.04em;
   }
-  .custody {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    gap: 0.9cqi;
-  }
-  .custody-row {
-    display: flex;
-    align-items: center;
-    gap: 1.4cqi;
-    border-radius: 1.2cqi;
-    padding: 1cqi 1.8cqi;
-    font-size: 0.62em;
-  }
-  .custody-yes {
-    border: 1px solid rgba(52, 211, 153, 0.22);
-    background: rgba(52, 211, 153, 0.04);
-    color: #cbd5e1;
-  }
-  .never-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1cqi;
-  }
-  .never-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.9cqi;
-    border: 1px solid rgba(244, 63, 94, 0.2);
-    background: rgba(244, 63, 94, 0.04);
-    color: #7d8aa0;
-    border-radius: 1.1cqi;
-    padding: 0.9cqi 1.5cqi;
-    font-size: 0.6em;
-    font-weight: 600;
-  }
-  .never-chip b { font-weight: 700; }
-  .custody-where { font-weight: 600; }
-  .custody-state { color: #64748b; flex: 1; font-size: 0.92em; }
-  .custody-mark { margin-left: auto; font-weight: 700; }
-  .mark-yes { color: #34d399; }
-  .mark-no { color: #f43f5e; }
-  .custody-never {
-    margin-top: 0.8cqi;
-    font-family: ui-monospace, monospace;
-    font-size: 0.56em;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #f43f5e;
-  }
+
 </style>

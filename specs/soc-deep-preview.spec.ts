@@ -26,8 +26,11 @@ async function visibleText(path: string): Promise<{ status: number; fragments: s
   return { status: res.status, fragments: res.status === 200 ? extractVisibleText(await res.text()) : [] };
 }
 
-/** Language-agnostic markers — product/math truth, never translated. */
-const CEREMONY_MARKERS = ['Shamir', '2-of-3', 'ceremony-machine.ts', 'volatileDelete'];
+/** Language-agnostic markers — product/math truth, never translated.
+ *  Iteration 5 (user correction 2026-12-18): code is the DEVELOPER's evidence
+ *  language — a SOC verifies through operational artifacts, never source.
+ *  The pins flip: ceremony-machine.ts/volatileDelete become ABSENCE guards. */
+const CEREMONY_MARKERS = ['Shamir', '2-of-3'];
 const NORM_MARKERS = ['ISO 11568', 'PCI PIN'];
 
 describe('soc-deep preview — the ceremony proof renders with honest evidence', () => {
@@ -71,12 +74,38 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       }
     });
 
-    test(`/${lang}/preview/soc-deep/ carries the honesty scaffolding labels`, async () => {
+    test(`/${lang}/preview/soc-deep/ iteration 5 — the ceremony is operational evidence, ZERO code`, async () => {
       const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
       const text = fragments.join(' ');
-      // the COME/EFFETTO chips — the verbatim-vs-recreation honesty device
-      expect(text).toMatch(/Da così|From this/);
-      expect(text).toMatch(/a così|to this/);
+      // user correction 2026-12-18: "il codice che cazzo c'entra? se metti
+      // codice allora devi dire cosa fa il DEV non cosa ottiene" — the COME
+      // window was the dev-c template blindly replicated. The SOC evidence
+      // medium is the ceremony AS IT RUNS: the operator seeing the
+      // passphrase once, the dictatable proof codes, the forensic ledger.
+      expect(text).not.toContain('ceremony-machine.ts');
+      expect(text).not.toContain('volatileDelete');
+      expect(text).not.toContain('Verbatim');
+      // the operational truths of the real machine (census 2026-12-18):
+      // VL1 single display copy-forced, 8-char dictatable codes verified
+      // by fingerprint only, the PG forensic ledger rows.
+      expect(text).not.toContain('pgInsert');
+      if (lang === 'en') {
+        expect(text).toContain('phone');
+        expect(text).toContain('forensic ledger');
+        expect(text).toContain('fingerprint');
+      } else {
+        expect(text).toContain('telefono');
+        expect(text).toContain('registro forense');
+        expect(text).toContain('impronta');
+      }
+    });
+
+    test(`/${lang}/preview/soc-deep/ carries the honesty recreation label`, async () => {
+      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const text = fragments.join(' ');
+      // iteration 5: no verbatim code to contrast with — the honesty device
+      // becomes the single recreation label: real flow, stereotyped values.
+      expect(text).toMatch(/[Rr]icostrui|[Rr]ecreated|[Rr]ecreation|[Rr]icreazione|[Rr]icostruzione/);
     });
 
     test(`/${lang}/preview/soc-deep/ carries ZERO invented persona attributions`, async () => {
