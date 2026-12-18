@@ -59,7 +59,7 @@ const TAGLINE_PROBES: Record<string, string> = {
 /** Component-level translation probes — one marker per proof component per
  *  language, proving the inline proof copy is genuinely translated and never
  *  the silent `?? COPY.en` fallback. Markers chosen from copy unique to one
- *  proof each (s3 / writemode / events / errors / openapi / mfa-stepup). */
+ *  proof each (s3 / writemode / events / errors / openapi / mfa-stepup / sse). */
 const COMPONENT_PROBES: Record<string, string[]> = {
   de: [
     'Der Perimeter, den deine Bytes nie umgehen',
@@ -68,6 +68,7 @@ const COMPONENT_PROBES: Record<string, string[]> = {
     'Sogar der 401',
     'kann nicht lügen',
     'Hochwertige Sicherheit, nativ',
+    'die Plattform streamt ehrlich',
   ],
   es: [
     'El perímetro que tus bytes nunca eluden',
@@ -76,6 +77,7 @@ const COMPONENT_PROBES: Record<string, string[]> = {
     'Incluso el 401',
     'no puede mentir',
     'Seguridad de alto nivel, nativa',
+    'la plataforma transmite con honestidad',
   ],
   pt: [
     'O perímetro que os teus bytes nunca contornam',
@@ -84,6 +86,7 @@ const COMPONENT_PROBES: Record<string, string[]> = {
     'Até o 401',
     'não pode mentir',
     'Segurança de alto nível, nativa',
+    'a plataforma transmite com honestidade',
   ],
   fr: [
     'Le périmètre que tes bytes ne contournent jamais',
@@ -92,6 +95,7 @@ const COMPONENT_PROBES: Record<string, string[]> = {
     'Même le 401',
     'ne peut pas mentir',
     'Sécurité de haut niveau, native',
+    'la plateforme streame honnêtement',
   ],
 };
 

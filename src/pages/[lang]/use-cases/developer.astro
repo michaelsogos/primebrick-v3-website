@@ -13,6 +13,7 @@ import { developerCopy } from '../../../i18n/use-cases/pages/developer';
 import DevVariantShell from '../../../components/use-cases/dev/dev-variant-shell.astro';
 import MfaStepupProof from '../../../components/use-cases/dev/mfa-stepup-proof.astro';
 import EventsProof from '../../../components/use-cases/dev/events-proof.astro';
+import SseProof from '../../../components/use-cases/dev/sse-proof.astro';
 import ZeroGenProof from '../../../components/use-cases/dev/zero-gen-proof.astro';
 import EntityFeProof from '../../../components/use-cases/dev/entity-fe-proof.astro';
 import RelatabilityProof from '../../../components/use-cases/dev/relatability-proof.astro';
@@ -67,6 +68,7 @@ const copy = iconifyAI(pickLang(developerCopy, langCode));
   <CachingProof lang={langCode} />
   <OpenapiProof lang={langCode} />
   <EventsProof lang={langCode} />
+  <SseProof lang={langCode} />
   <ErrorsProof lang={langCode} />
   <MfaStepupProof lang={langCode} />
   <WritemodeProof lang={langCode} />

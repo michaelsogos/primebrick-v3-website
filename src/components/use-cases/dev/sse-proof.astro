@@ -1,0 +1,276 @@
+---
+/**
+ * sse-proof.astro — the streaming proof section (ai-module-vertical-stream
+ * D2-doc-website, user ratification 2026-12-18: "sse deve essere in doc e
+ * astro dev pages"). Every claim verified against the shipping implementation
+ * before the copy was written — never invented:
+ *   streaming: "sse" verbatim   primebrick-us-v3/ai/src/controllers/http/composite-route.ts:96
+ *   ctx.sse stream writer       composite-route.ts:122 + primebrick-v3-sdk/src/sse/types.ts
+ *   406 accept guard            primebrick-v3-sdk/src/http/rpc-router.ts:763-765
+ *   OpenAPI text/event-stream   primebrick-v3-sdk/src/http/openapi.ts:130
+ *   proxy chunk-per-chunk       primebrick-be-v3/src/modules/proxy/proxy-service.ts
+ * Same ratified layout as the caching proof section.
+ */
+import DocChrome from './doc-chrome.astro';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+
+const enCopy = {
+      titlePre: '',
+      titleAccent: 'SSE streaming',
+      titlePost: ' included. One word — and the platform streams honestly.',
+      paraA: 'A route that streams declares it in its',
+      paraB: '— the handler receives a stream writer, never a JSON promise: a buffered blob is impossible',
+      paraC: '. And a client that cannot consume a stream is refused before any work starts — honesty, never guessing.',
+      mono: 'contract',
+      byConstr: 'by construction',
+      winNoteA: '// ← one word: streaming is the contract',
+      winNoteB: '// ← a stream writer, never a promise',
+      facts: [
+        { lead: 'streaming: "sse"', rest: ' — one word in the route declaration: streaming is part of the contract, never a runtime accident of the response.' },
+        { lead: 'ctx.sse', rest: ' — the handler writes each token the moment it is born; it cannot return a buffered blob even by mistake.' },
+        { lead: '406 Not Acceptable', rest: ' — no explicit Accept: text/event-stream, no work: the guard fires before the handler even exists.' },
+        { lead: 'one proxy', rest: ' — the platform gateway pipes chunk-per-chunk when the upstream streams: zero bespoke streaming plumbing, anywhere.' },
+        { lead: 'disconnect cancels', rest: ' — closing the tab cancels the upstream stream: a user who left never keeps burning tokens.' },
+        { lead: 'OpenAPI declares it', rest: ' — the spec answers text/event-stream: the client knows statically what it will receive.' },
+      ],
+      comeTitle: 'From this …',
+      effettoTitle: '… to this',
+      srcTitle: 'streaming: "sse" in the route',
+      srcNote: 'the stream you declare',
+      midTitle: 'the one platform proxy',
+      midNote: 'dumb plumbing, written once',
+      t1: 'chunks flow', t1n: 'token by token, never buffered',
+      t2: 'tab closed', t2n: 'upstream cancelled',
+      t3: 'wrong accept', t3n: '406 before any work',
+    };
+
+const itCopy = {
+      titlePre: '',
+      titleAccent: 'SSE streaming',
+      titlePost: ' incluso. Una parola — e la piattaforma streamma onestamente.',
+      paraA: 'Una rotta che streamma lo dichiara nel suo',
+      paraB: '— l’handler riceve uno stream writer, mai una promise JSON: il blob bufferizzato è impossibile',
+      paraC: '. E un client che non sa consumare uno stream è rifiutato prima di qualsiasi lavoro — onestà, mai supposizioni.',
+      mono: 'contratto',
+      byConstr: 'per costruzione',
+      winNoteA: '// ← una parola: lo streaming è il contratto',
+      winNoteB: '// ← uno stream writer, mai una promise',
+      facts: [
+        { lead: 'streaming: "sse"', rest: ' — una parola nella dichiarazione della rotta: lo streaming è parte del contratto, mai un incidente a runtime della risposta.' },
+        { lead: 'ctx.sse', rest: ' — l’handler scrive ogni token nel momento in cui nasce; non può restituire un blob bufferizzato nemmeno per sbaglio.' },
+        { lead: '406 Not Acceptable', rest: ' — niente Accept: text/event-stream esplicito, niente lavoro: il guard scatta prima ancora che l’handler esista.' },
+        { lead: 'un solo proxy', rest: ' — il gateway della piattaforma smista chunk-per-chunk quando l’upstream streamma: zero plumbing streaming su misura, da nessuna parte.' },
+        { lead: 'il disconnect cancella', rest: ' — chiudere il tab cancella lo stream upstream: un utente uscito non continua mai a bruciare token.' },
+        { lead: 'OpenAPI lo dichiara', rest: ' — la spec risponde text/event-stream: il client sa staticamente cosa riceverà.' },
+      ],
+      comeTitle: 'Da così …',
+      effettoTitle: '… a così',
+      srcTitle: 'streaming: "sse" nella rotta',
+      srcNote: 'lo stream che dichiari',
+      midTitle: 'l’unico proxy di piattaforma',
+      midNote: 'plumbing semplice, scritto una volta',
+      t1: 'i chunk scorrono', t1n: 'token per token, mai bufferizzati',
+      t2: 'tab chiuso', t2n: 'upstream cancellato',
+      t3: 'accept sbagliato', t3n: '406 prima del lavoro',
+    };
+
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titlePre: '',
+      titleAccent: 'SSE-Streaming',
+      titlePost: ' inklusive. Ein Wort — und die Plattform streamt ehrlich.',
+      paraA: 'Eine Route, die streamt, deklariert es in ihrem',
+      paraB: '— der Handler erhält einen Stream-Writer, nie ein JSON-Promise: ein gebufferter Blob ist',
+      paraC: ' unmöglich. Und ein Client, der keinen Stream konsumieren kann, wird abgelehnt, bevor irgendeine Arbeit beginnt — Ehrlichkeit, nie Raten.',
+      mono: 'Vertrag',
+      byConstr: 'by construction',
+      winNoteA: '// ← ein Wort: Streaming ist der Vertrag',
+      winNoteB: '// ← ein Stream-Writer, nie ein Promise',
+      facts: [
+        { lead: 'streaming: "sse"', rest: ' — ein Wort in der Routen-Deklaration: Streaming ist Teil des Vertrags, nie ein Laufzeit-Unfall der Antwort.' },
+        { lead: 'ctx.sse', rest: ' — der Handler schreibt jedes Token in dem Moment, in dem es entsteht; er kann nicht einmal versehentlich einen gebufferten Blob zurückgeben.' },
+        { lead: '406 Not Acceptable', rest: ' — kein explizites Accept: text/event-stream, keine Arbeit: der Guard feuert, bevor der Handler überhaupt existiert.' },
+        { lead: 'ein einziger Proxy', rest: ' — das Gateway der Plattform pipet chunk-per-chunk, wenn das Upstream streamt: null maßgeschneidertes Streaming-Plumbing, nirgendwo.' },
+        { lead: 'Disconnect bricht ab', rest: ' — den Tab zu schließen bricht den Upstream-Stream ab: ein gegangener Nutzer verbrennt nie weiter Tokens.' },
+        { lead: 'OpenAPI deklariert es', rest: ' — die Spec antwortet text/event-stream: der Client weiß statisch, was er empfangen wird.' },
+      ],
+      comeTitle: 'Von hier …',
+      effettoTitle: '… nach da',
+      srcTitle: 'streaming: "sse" in der Route',
+      srcNote: 'der Stream, den du deklarierst',
+      midTitle: 'der eine Plattform-Proxy',
+      midNote: 'einfaches Plumbing, einmal geschrieben',
+      t1: 'Chunks fließen', t1n: 'Token für Token, nie gebuffert',
+      t2: 'Tab geschlossen', t2n: 'Upstream abgebrochen',
+      t3: 'falsches Accept', t3n: '406 vor jeder Arbeit',
+    },
+  es: {
+      titlePre: '',
+      titleAccent: 'Streaming SSE',
+      titlePost: ' incluido. Una palabra — y la plataforma transmite con honestidad.',
+      paraA: 'Una ruta que transmite lo declara en su',
+      paraB: '— el handler recibe un stream writer, nunca una promesa JSON: el blob bufferizado es imposible',
+      paraC: '. Y un cliente que no puede consumir un stream es rechazado antes de cualquier trabajo — honestidad, nunca suposiciones.',
+      mono: 'contrato',
+      byConstr: 'por construcción',
+      winNoteA: '// ← una palabra: el streaming es el contrato',
+      winNoteB: '// ← un stream writer, nunca una promesa',
+      facts: [
+        { lead: 'streaming: "sse"', rest: ' — una palabra en la declaración de la ruta: el streaming es parte del contrato, nunca un accidente en runtime de la respuesta.' },
+        { lead: 'ctx.sse', rest: ' — el handler escribe cada token en el momento en que nace; no puede devolver un blob bufferizado ni por error.' },
+        { lead: '406 Not Acceptable', rest: ' — sin Accept: text/event-stream explícito no hay trabajo: el guardia se dispara antes de que el handler exista.' },
+        { lead: 'un solo proxy', rest: ' — el gateway de la plataforma canaliza chunk por chunk cuando el upstream transmite: cero plumbing de streaming a medida, en ninguna parte.' },
+        { lead: 'la desconexión cancela', rest: ' — cerrar la pestaña cancela el stream upstream: un usuario que se fue nunca sigue quemando tokens.' },
+        { lead: 'OpenAPI lo declara', rest: ' — la spec responde text/event-stream: el cliente sabe estáticamente lo que recibirá.' },
+      ],
+      comeTitle: 'De esto …',
+      effettoTitle: '… a esto',
+      srcTitle: 'streaming: "sse" en la ruta',
+      srcNote: 'el stream que declaras',
+      midTitle: 'el único proxy de plataforma',
+      midNote: 'plumbing simple, escrito una vez',
+      t1: 'los chunks fluyen', t1n: 'token a token, nunca bufferizados',
+      t2: 'pestaña cerrada', t2n: 'upstream cancelado',
+      t3: 'accept equivocado', t3n: '406 antes del trabajo',
+    },
+  pt: {
+      titlePre: '',
+      titleAccent: 'Streaming SSE',
+      titlePost: ' incluído. Uma palavra — e a plataforma transmite com honestidade.',
+      paraA: 'Uma rota que transmite declara-o no seu',
+      paraB: '— o handler recebe um stream writer, nunca uma promise JSON: o blob bufferizado é impossível',
+      paraC: '. E um cliente que não sabe consumir um stream é recusado antes de qualquer trabalho — honestidade, nunca suposições.',
+      mono: 'contrato',
+      byConstr: 'por construção',
+      winNoteA: '// ← uma palavra: o streaming é o contrato',
+      winNoteB: '// ← um stream writer, nunca uma promise',
+      facts: [
+        { lead: 'streaming: "sse"', rest: ' — uma palavra na declaração da rota: o streaming é parte do contrato, nunca um acidente em runtime da resposta.' },
+        { lead: 'ctx.sse', rest: ' — o handler escreve cada token no momento em que nasce; não pode devolver um blob bufferizado nem por engano.' },
+        { lead: '406 Not Acceptable', rest: ' — sem Accept: text/event-stream explícito não há trabalho: o guarda dispara antes de o handler existir.' },
+        { lead: 'um só proxy', rest: ' — o gateway da plataforma canaliza chunk a chunk quando o upstream transmite: zero plumbing de streaming à medida, em lado nenhum.' },
+        { lead: 'a desconexão cancela', rest: ' — fechar o separador cancela o stream upstream: um utilizador que saiu nunca continua a queimar tokens.' },
+        { lead: 'OpenAPI declara-o', rest: ' — a spec responde text/event-stream: o cliente sabe estaticamente o que vai receber.' },
+      ],
+      comeTitle: 'Disto …',
+      effettoTitle: '… para isto',
+      srcTitle: 'streaming: "sse" na rota',
+      srcNote: 'o stream que declaras',
+      midTitle: 'o único proxy de plataforma',
+      midNote: 'plumbing simples, escrito uma vez',
+      t1: 'os chunks fluem', t1n: 'token a token, nunca bufferizados',
+      t2: 'separador fechado', t2n: 'upstream cancelado',
+      t3: 'accept errado', t3n: '406 antes do trabalho',
+    },
+  fr: {
+      titlePre: '',
+      titleAccent: 'Streaming SSE',
+      titlePost: ' inclus. Un mot — et la plateforme streame honnêtement.',
+      paraA: 'Une route qui streame le déclare dans son',
+      paraB: '— le handler reçoit un stream writer, jamais une promise JSON : le blob bufferisé est impossible',
+      paraC: '. Et un client qui ne sait pas consommer un stream est refusé avant tout travail — honnêteté, jamais de suppositions.',
+      mono: 'contrat',
+      byConstr: 'by construction',
+      winNoteA: '// ← un mot : le streaming est le contrat',
+      winNoteB: '// ← un stream writer, jamais une promise',
+      facts: [
+        { lead: 'streaming: "sse"', rest: ' — un mot dans la déclaration de la route : le streaming fait partie du contrat, jamais un accident à runtime de la réponse.' },
+        { lead: 'ctx.sse', rest: ' — le handler écrit chaque token au moment où il naît ; il ne peut pas renvoyer un blob bufferisé même par erreur.' },
+        { lead: '406 Not Acceptable', rest: ' — pas de Accept: text/event-stream explicite, pas de travail : le garde se déclenche avant même que le handler existe.' },
+        { lead: 'un seul proxy', rest: ' — la gateway de la plateforme canalise chunk par chunk quand l’upstream streame : zéro plumbing de streaming sur mesure, nulle part.' },
+        { lead: 'la déconnexion annule', rest: ' — fermer l’onglet annule le stream upstream : un utilisateur parti ne continue jamais à brûler des tokens.' },
+        { lead: 'OpenAPI le déclare', rest: ' — la spec répond text/event-stream : le client sait statiquement ce qu’il recevra.' },
+      ],
+      comeTitle: 'De ceci …',
+      effettoTitle: '… à cela',
+      srcTitle: 'streaming: "sse" dans la route',
+      srcNote: 'le stream que tu déclares',
+      midTitle: 'l’unique proxy de plateforme',
+      midNote: 'plumbing simple, écrit une fois',
+      t1: 'les chunks coulent', t1n: 'token par token, jamais bufferisés',
+      t2: 'onglet fermé', t2n: 'upstream annulé',
+      t3: 'accept erroné', t3n: '406 avant tout travail',
+    },
+};
+
+const copy = COPY[lang] ?? COPY.en;
+---
+
+<section data-sse-proof class="px-6 py-24">
+  <div class="mx-auto max-w-5xl">
+    <h2 data-sse-title class="text-2xl font-bold text-white sm:text-3xl">{copy.titlePre}<span data-title-accent style="background-image: linear-gradient(90deg, #22d3ee, #0284c7); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}</h2>
+    <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+      <div class="min-w-0 pl-4">
+        <p class="max-w-xl text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<strong class="text-slate-200">{copy.mono}</strong>{' '}{copy.paraB}{' '}<strong class="text-slate-200">{copy.byConstr}</strong>{copy.paraC}</p>
+        <dl style="margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+          {copy.facts.map((fact) => (
+            <div class="proof-fact" style="border-left: 2px solid rgba(34, 211, 238, 0.35); padding-left: 0.9rem;">
+              <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em; font-family: ui-monospace, monospace;">{fact.lead}</dt>
+              <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;" set:html={fact.rest.replace(/^ — /, '')} />
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="min-w-0">
+        <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(34,211,238,0.3); background: rgba(34,211,238,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #67e8f9;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>
+        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
+          <DocChrome path="/sdk/dev/sse-standard" />
+          <pre data-sse-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;">&lbrace;</div>
+<div style="white-space: pre;">  method: <span class="text-emerald-400">"POST"</span>,</div>
+<div style="white-space: pre;">  path: <span class="text-emerald-400">"/api/v1/actions/ai-chat"</span>,</div>
+<div style="white-space: pre;">  <span class="text-amber-300">streaming</span>: <span class="text-emerald-400">"sse"</span>,  <span class="text-slate-500">&#32;{copy.winNoteA}</span></div>
+<div style="white-space: pre;">  …</div>
+<div style="white-space: pre;">  handler: <span class="text-violet-400">async</span> (ctx) =&gt; &lbrace;</div>
+<div style="white-space: pre;">    <span class="text-violet-400">const</span> &lbrace; sse &rbrace; = ctx;  <span class="text-slate-500">&#32;{copy.winNoteB}</span></div>
+<div style="white-space: pre;">    sse.<span class="text-sky-300">send</span>(&lbrace; event: <span class="text-emerald-400">"text-delta"</span>, data: &lbrace; text &rbrace; &rbrace;);</div>
+<div style="white-space: pre;">    …</div>
+<div style="white-space: pre;">    sse.<span class="text-sky-300">close</span>();</div>
+<div style="white-space: pre;">  &rbrace;,</div>
+<div style="white-space: pre;">&rbrace;</div>
+</pre>
+        </div>
+        <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
+        <div class="mt-3" data-sse-flow style="position: relative; padding: 4px 0 96px;">
+          <div style="display: flex; align-items: center;">
+            <div data-flow-node data-flow-bg="uniform" style="flex-shrink: 0; display: flex; align-items: center; gap: 8px; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #67e8f9, #0284c7) border-box; border-radius: 10px; padding: 6px 8px; font-family: ui-monospace, monospace; font-size: 9px; color: #f1f5f9;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg><span style="display: flex; flex-direction: column;"><span data-flow-main style="font-weight: 700;">{copy.srcTitle}</span><span data-flow-note style="color: #94a3b8; font-size: 8.5px; margin-top: 1px;">{copy.srcNote}</span></span></div>
+            <div data-flow-arrow style="flex-shrink: 0; display: flex; align-items: center; width: 13px;"><div style="width: 6px; height: 3px; background: #6366f1;"></div><div style="width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 8px solid #6366f1;"></div></div>
+            <div data-flow-node data-flow-bg="uniform" style="position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 8px; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #a78bfa, #9333ea) border-box; border-radius: 10px; padding: 6px 8px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <div>
+                <div data-flow-main style="font-family: ui-monospace, monospace; font-size: 9px; color: #ede9fe; font-weight: 700;">{copy.midTitle}</div>
+                <div data-flow-note style="font-family: ui-monospace, monospace; font-size: 8.5px; color: #b8b3d9; margin-top: 1px;">{copy.midNote}</div>
+              </div>
+              <div data-flow-fanout style="position: absolute; left: 50%; transform: translateX(-50%); top: 100%; width: 300px; height: 0;">
+                <div data-flow-arrow style="position: absolute; left: 148.5px; top: 0; width: 3px; height: 14px; background: #818cf8;"></div>
+                <div style="position: absolute; top: 14px; left: 50px; width: 200px; height: 3px; background: #818cf8;"></div>
+                {[50, 150, 250].map((x) => (
+                  <div data-flow-drop style={`position: absolute; top: 17px; left: ${x - 1.5}px; width: 3px; display: flex; flex-direction: column; align-items: center;`}>
+                    <div style="width: 3px; height: 9px; background: #818cf8;"></div>
+                    <div style="width: 0; height: 0; margin-left: -4px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid #818cf8; transform: translateX(4px);"></div>
+                  </div>
+                ))}
+                <div style="position: absolute; top: 34px; left: 0; width: 300px; display: flex;">
+                  {[copy.t1, copy.t2, copy.t3].map((t, i) => (
+                    <div style="width: 100px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding: 0 3px; box-sizing: border-box;">
+                      <div data-flow-target data-flow-bg="uniform" style="width: 100%; box-sizing: border-box; border: 3px solid transparent; background: linear-gradient(#020617, #020617) padding-box, linear-gradient(135deg, #22d3ee, #0369a1) border-box; border-radius: 10px; padding: 5px 4px; text-align: center;">
+                        <div data-flow-main style="font-family: ui-monospace, monospace; font-size: 9px; color: #e0f2fe; font-weight: 700;">{t}</div>
+                        <div data-flow-note style="font-family: ui-monospace, monospace; font-size: 8px; color: #9fc5b8; margin-top: 1px;">{[copy.t1n, copy.t2n, copy.t3n][i]}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
