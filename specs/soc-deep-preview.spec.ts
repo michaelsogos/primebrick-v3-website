@@ -215,6 +215,89 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       expect(text).toMatch(/Art(icle)?\.?\s*17|art\.?\s*17/i);
     });
 
+    test(`/${lang}/preview/soc-deep/ section 3 — the audit that cannot lie: atomic append, frozen attribution, retention`, async () => {
+      // section 3 of the plan (Part E): append-per-costruzione + frozen
+      // attribution + retention auto-enforced, A09:2021 framing. Census
+      // verified 2026-12-18 (doc receipts in the plan):
+      //   - writeAudit (entity-service.ts:632): the audit port exposes
+      //     INSERT only — no update/delete API exists for audit rows
+      //   - dal.ts:892: every mutation injects the audit port TX-BOUND —
+      //     the write and its evidence commit together or not at all
+      //   - changed_by_name frozen at write time — erasing the person never
+      //     erases their operational signature (CGUE C-484/24)
+      //   - retention intrinsic: monthly pg_partman partitions, 12 months,
+      //     expired partitions DROPPED by the chancellor job — never by hand
+      //   - the real surface: VersionHistoryPanel timeline — action colors
+      //     semaphoric, anonymize red-900 critical chrome, shield-lock for
+      //     secured deltas (the event is recorded, never the secret)
+      //   - OWASP A09:2021 verbatim: audit trail with integrity controls
+      //     to prevent tampering or deletion, such as append-only database
+      //     tables — the exact control, here inseparable from writing
+      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const html = await res.text();
+      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const text = fragments.join(' ');
+
+      // the title is the thesis — impossibility grounded in construction
+      if (lang === 'en') {
+        expect(text).toContain('The audit that cannot lie');
+      } else {
+        expect(text).toContain('audit che non può mentire');
+      }
+
+      // the real surface — the version history timeline stereotyped
+      const entries = html.match(/data-audit-entry/g) ?? [];
+      expect(entries.length, 'the audit is a timeline of entries').toBeGreaterThanOrEqual(3);
+
+      // real action semaphores — the record life: born, changed, erased
+      expect(html).toContain('data-action="INSERT"');
+      expect(html).toContain('data-action="UPDATE"');
+      expect(html).toContain('data-action="ANONYMIZE"');
+
+      // real product labels only — never invented vocabulary
+      if (lang === 'en') {
+        expect(text).toContain('Version History');
+        expect(text).toContain('Creation');
+        expect(text).toContain('Modification');
+        expect(text).toContain('Personal data erasure');
+      } else {
+        expect(text).toContain('Storico Versioni');
+        expect(text).toContain('Creazione');
+        expect(text).toContain('Modifica');
+        expect(text).toContain('Cancellazione dati personali');
+      }
+
+      // the delta tells the double truth in one breath: plain fields show
+      // old and new VALUES, secured fields show the shield-lock — the audit
+      // knows every event and no secret
+      expect(html).toContain('data-delta-old');
+      expect(html).toContain('data-delta-new');
+      expect(html).toContain('data-delta-secured');
+
+      // the three mechanisms are visible — not narrated:
+      // atomic-write (TX capsule binding row+audit, no edit/no delete on
+      // the audit row), frozen-signature (the person erased, the signature
+      // crisp), retention (the partition conveyor, expired ones dropping)
+      expect(html).toContain('data-mechanism="atomic-write"');
+      expect(html).toContain('data-mechanism="frozen-signature"');
+      expect(html).toContain('data-mechanism="retention"');
+      const txWrites = html.match(/data-tx-write/g) ?? [];
+      expect(txWrites.length, 'the TX capsule binds two writes').toBeGreaterThanOrEqual(2);
+      expect(html).toContain('data-no-edit');
+      expect(html).toContain('data-no-delete');
+      expect(html).toContain('data-person-erased');
+      expect(html).toContain('data-signature-persist');
+      const partitions = html.match(/data-partition[ >]/g) ?? [];
+      expect(partitions.length, 'the retention window is visible as partitions').toBeGreaterThanOrEqual(10);
+      expect(html).toContain('data-partition-drop');
+
+      // normative anchors — verified verbatim only: OWASP A09 append-only
+      // tables, the European court doctrine on attribution
+      expect(text).toContain('A09');
+      expect(text).toMatch(/append-only/);
+      expect(text).toContain('C-484/24');
+    });
+
     test(`/${lang}/preview/soc-deep/ carries ZERO invented persona attributions`, async () => {
       const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
       const text = fragments.join(' ');

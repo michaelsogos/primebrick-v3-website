@@ -1,0 +1,613 @@
+---
+/**
+ * Audit-trail proof — SOC-deep preview section 3 (scaffolding, copy inline
+ * en+it per the preview doctrine; ×6 arrives at canonization).
+ *
+ * Census-verified truth (2026-12-18 receipts in the plan):
+ *   - append per costruzione (entity-service.ts:629-664): the audit port
+ *     exposes INSERT only — update/delete do not exist as operations;
+ *     every mutation injects the port TX-BOUND (dal.ts:892) — the write
+ *     and its evidence commit together or roll back together
+ *   - frozen attribution (audit-log-entity.ts:56-63): changed_by_name is a
+ *     write-time snapshot — erasing the person never erases their
+ *     operational signature (CGUE C-484/24); no audit-of-audit
+ *   - retention intrinsic (patch 20261116100000): monthly pg_partman
+ *     partitions, 12 months, retention_keep_table=false — expired
+ *     partitions DROPPED by the chancellor.partition_maintenance job
+ *   - the real surface (VersionHistoryPanel.svelte): timeline v-badge +
+ *     datetime, semaphoric actions (insert emerald, update sky, restore
+ *     amber, delete red, anonymize red-900 critical tinted card), by+actor
+ *     link, expandable delta — secured fields render the shield-lock:
+ *     the event is recorded, never the values
+ *   - OWASP A09:2021 verbatim: "audit trail with integrity controls to
+ *     prevent tampering or deletion, such as append-only database tables"
+ * Real product labels from the i18n seeds (never invented):
+ *   "Version History"/"Storico Versioni", "Creation"/"Creazione",
+ *   "Modification"/"Modifica", "Personal data erasure"/
+ *   "Cancellazione dati personali", "by"/"da".
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      titleAccent: 'L\u2019audit che non può mentire.',
+      hook: 'OWASP chiede audit trail che resistano alla manomissione — tabelle append-only. Qui quel controllo non si può violare: l\u2019operazione non esiste.',
+      para: 'Ogni mutazione e la sua evidenza fanno commit nella stessa transazione — non esiste scrittura senza la sua voce, né voce senza la sua scrittura. L\u2019audit trail non è un registro che la piattaforma mantiene: è una proprietà di come funziona lo scrivere. E quando una persona viene cancellata, la sua firma operativa resta — accountability non è sorveglianza.',
+      caption: 'Ricostruzione stereotipata delle superfici reali — mai uno screenshot',
+      panelTitle: 'Storico Versioni',
+      by: 'da',
+      actions: {
+        insert: 'Creazione',
+        update: 'Modifica',
+        anonymize: 'Cancellazione dati personali',
+      },
+      facts: [
+        {
+          lead: 'La scrittura e la sua evidenza sono una transazione sola.',
+          body: 'Ogni mutazione — creazione, modifica, cancellazione, ripristino — inietta la porta audit legata alla stessa transazione: committano insieme o falliscono insieme. Una scrittura non auditata non è vietata — è impossibile.',
+        },
+        {
+          lead: 'Append-only è l\u2019assenza dell\u2019operazione.',
+          body: 'Non una policy, non un permesso: la porta audit espone insert e nient\u2019altro — nessun percorso di codice può aggiornare o eliminare una riga audit perché l\u2019operazione non esiste. OWASP A09 nomina esattamente questo controllo: integrità contro manomissione o cancellazione, come le tabelle append-only.',
+        },
+        {
+          lead: 'Cancellare una persona non cancella mai la sua firma.',
+          body: 'L\u2019attribuzione è congelata al momento della scrittura — il nome impresso su ogni voce sopravvive alla cancellazione della persona. La corte europea concorda: l\u2019attribuzione operativa è obbligo legale, non dato personale da dimenticare (CGUE C-484/24).',
+        },
+        {
+          lead: 'Anche l\u2019audit rispetta il vault.',
+          body: 'Per i campi protetti la cronologia registra che il valore è cambiato — mai cos\u2019era o cosa è diventato. L\u2019audit conosce ogni evento e nessun segreto.',
+        },
+        {
+          lead: 'La retention non richiede disciplina.',
+          body: 'Il registro vive in partizioni mensili che contengono dodici mesi di verità; quelle scadute vengono eliminate dallo scheduler — mai a mano, mai dimenticate. La finestra è esatta perché la tiene la macchina, non qualcuno.',
+        },
+      ],
+    }
+  : {
+      titleAccent: 'The audit that cannot lie.',
+      hook: 'OWASP asks for audit trails that resist tampering — append-only database tables. Here that control cannot be violated: the operation does not exist.',
+      para: 'Every mutation and its evidence commit in the same transaction — there is no write without its entry, no entry without its write. The audit trail is not a log the platform keeps: it is a property of how writing works. And when a person is erased, their operational signature stays — accountability is not surveillance.',
+      caption: 'Stereotyped recreation of the real surfaces — never a screenshot',
+      panelTitle: 'Version History',
+      by: 'by',
+      actions: {
+        insert: 'Creation',
+        update: 'Modification',
+        anonymize: 'Personal data erasure',
+      },
+      facts: [
+        {
+          lead: 'The write and its evidence are one transaction.',
+          body: 'Every mutation — create, update, delete, restore — injects the audit port bound to the same transaction: they commit together or roll back together. An unaudited write is not forbidden — it is impossible.',
+        },
+        {
+          lead: 'Append-only is the absence of the operation.',
+          body: 'Not a policy, not a permission: the audit port exposes insert and nothing else — no code path can update or delete an audit row because the operation does not exist. OWASP A09 names exactly this control: integrity against tampering or deletion, such as append-only database tables.',
+        },
+        {
+          lead: 'Erasing a person never erases their signature.',
+          body: 'Attribution is frozen at write time — the name stamped on each entry survives the erasure of the person. The European court agrees: operational attribution is a legal obligation, not personal data to forget (CGUE C-484/24).',
+        },
+        {
+          lead: 'Even the audit respects the vault.',
+          body: 'For secured fields the history records that the value changed — never what it was or what it became. The audit knows every event and no secret.',
+        },
+        {
+          lead: 'Retention needs no discipline.',
+          body: 'The trail lives in monthly partitions holding twelve months of truth; the expired ones are dropped by the scheduler — never by hand, never forgotten. The window is exact because the machine keeps it, not someone.',
+        },
+      ],
+    };
+
+/** Stereotyped artifacts — the same record whose row lies erased in the
+ *  section-2 table: its version history tells its whole life. Actors are
+ *  stereotype display names, never real people. */
+const TIMELINE = [
+  {
+    version: 3,
+    action: 'ANONYMIZE',
+    label: copy.actions.anonymize,
+    actor: 'Elena Ferrari',
+    time: '14:02',
+    critical: true,
+  },
+  {
+    version: 2,
+    action: 'UPDATE',
+    label: copy.actions.update,
+    actor: 'Mario Rossi',
+    time: '11:37',
+    critical: false,
+  },
+  {
+    version: 1,
+    action: 'INSERT',
+    label: copy.actions.insert,
+    actor: 'Elena Ferrari',
+    time: '09:15',
+    critical: false,
+  },
+];
+
+const PARTITIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+---
+
+<section class="px-6 py-24" data-proof="audit-trail">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #38bdf8, #34d399); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(56, 189, 248, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the real surface, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="audit-trail">
+
+        <!-- artifact 1 — the version history timeline: the life of one record -->
+        <div class="vh-panel">
+          <div class="vh-head">
+            <svg class="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+            <span class="vh-title">{copy.panelTitle}</span>
+          </div>
+          <div data-skeleton class="skl" style="width: 72%;"></div>
+
+          <div class="vh-timeline">
+            {TIMELINE.map((entry) => (
+              <div class:list={['vh-entry', entry.critical && 'vh-critical']} data-audit-entry data-action={entry.action}>
+                <div class="vh-row">
+                  <span class:list={['vh-badge', `vb-${entry.action.toLowerCase()}`]}>v{entry.version}</span>
+                  <span class="vh-time">{entry.time}</span>
+                </div>
+                <div class="vh-actionline">
+                  <span class:list={['vh-action', `va-${entry.action.toLowerCase()}`]}>{entry.label}</span>
+                  <span class="vh-by">{copy.by}</span>
+                  <span class="vh-actor">{entry.actor}</span>
+                </div>
+                {entry.action === 'UPDATE' && (
+                  <div class="vh-delta">
+                    <div class="delta-row">
+                      <span class="delta-field">city</span>
+                      <span class="delta-old" data-delta-old>Milan</span>
+                      <span class="delta-arrow">→</span>
+                      <span class="delta-new" data-delta-new>Rome</span>
+                    </div>
+                    <div class="delta-row">
+                      <span class="delta-field">email</span>
+                      <svg class="ic-shieldlock" data-delta-secured viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10"/></svg>
+                      <svg class="ic-shieldlock" data-delta-secured viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10"/></svg>
+                    </div>
+                    <div class="delta-row">
+                      <span class="delta-field">tax code</span>
+                      <svg class="ic-shieldlock" data-delta-secured viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10"/></svg>
+                      <svg class="ic-shieldlock" data-delta-secured viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10"/></svg>
+                    </div>
+                  </div>
+                )}
+                {entry.action === 'ANONYMIZE' && (
+                  <div class="vh-delta">
+                    <div class="delta-row">
+                      <span class="delta-field">email</span>
+                      <svg class="ic-shieldx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg>
+                      <svg class="ic-shieldx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg>
+                    </div>
+                    <div class="delta-row">
+                      <span class="delta-field">tax code</span>
+                      <svg class="ic-shieldx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg>
+                      <svg class="ic-shieldx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- artifact 2 — the three mechanisms, visible never narrated -->
+        <div class="mech-strip">
+          <!-- atomic write: one motion lands both writes, the audit one
+               can be neither edited nor deleted -->
+          <div class="mech-cell" data-mechanism="atomic-write">
+            <div class="tx-capsule" data-tx-capsule>
+              <div class="tx-write" data-tx-write>
+                <svg class="ic-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+                <div data-skeleton class="skl" style="width: 4.5cqi;"></div>
+              </div>
+              <div class="tx-write tx-audit" data-tx-write>
+                <svg class="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                <div data-skeleton class="skl" style="width: 4.5cqi;"></div>
+                <span class="no-op" data-no-edit>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><line x1="3" y1="3" x2="21" y2="21" class="slash"/></svg>
+                </span>
+                <span class="no-op" data-no-delete>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="3" x2="21" y2="21" class="slash"/></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- frozen signature: the person is erased, the signature stays -->
+          <div class="mech-cell" data-mechanism="frozen-signature">
+            <div class="frozen-flow">
+              <span class="frozen-person" data-person-erased>
+                <svg class="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <svg class="ic-shieldx tiny" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg>
+              </span>
+              <span class="frozen-arrow">→</span>
+              <span class="frozen-signature" data-signature-persist>
+                <svg class="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1z"/></svg>
+                <span class="sig-name">Elena Ferrari</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- retention: the window is exact — expired partitions drop -->
+          <div class="mech-cell" data-mechanism="retention">
+            <div class="part-conveyor">
+              <span class="part-chip part-drop" data-partition-drop></span>
+              {PARTITIONS.map(() => (
+                <span class="part-chip" data-partition></span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+      </div>
+      </div>
+      <p class="rec-caption">{copy.caption}</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .rec-frame {
+    container-type: inline-size;
+    border-radius: 1rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(2, 6, 23, 0.6);
+    overflow: hidden;
+  }
+  .rec-caption {
+    margin-top: 0.55rem;
+    text-align: right;
+    font-size: 11px;
+    font-style: italic;
+    color: #475569;
+    letter-spacing: 0.01em;
+  }
+  .rec-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 3cqi;
+    padding: 3.4cqi;
+    font-size: 2.95cqi;
+  }
+  .skl {
+    height: 0.72cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.28);
+  }
+
+  /* ── the version history panel — real surface anatomy ── */
+  .vh-panel {
+    border: 1px solid rgba(51, 65, 85, 0.6);
+    border-radius: 1.6cqi;
+    background: rgba(15, 23, 42, 0.55);
+    padding: 2.2cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6cqi;
+  }
+  .vh-head {
+    display: flex;
+    align-items: center;
+    gap: 1.2cqi;
+  }
+  .ic-clock {
+    width: 2.6cqi;
+    height: 2.6cqi;
+    color: #64748b;
+    flex-shrink: 0;
+  }
+  .vh-title {
+    font-size: 1.05em;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: 0.01em;
+  }
+  .vh-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5cqi;
+    border-left: 2px solid rgba(100, 116, 139, 0.3);
+    padding-left: 2cqi;
+    margin-left: 0.8cqi;
+  }
+  .vh-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7cqi;
+    position: relative;
+  }
+  .vh-entry::before {
+    content: '';
+    position: absolute;
+    left: calc(-2cqi - 0.55cqi);
+    top: 0.9cqi;
+    width: 1.1cqi;
+    height: 1.1cqi;
+    border-radius: 50%;
+    background: #475569;
+    border: 1px solid rgba(100, 116, 139, 0.5);
+  }
+  .vh-critical {
+    background: rgba(127, 29, 29, 0.18);
+    border: 1px solid rgba(153, 27, 27, 0.35);
+    border-radius: 1cqi;
+    padding: 1.2cqi;
+    margin-left: -1.2cqi;
+  }
+  .vh-row {
+    display: flex;
+    align-items: center;
+    gap: 1.2cqi;
+  }
+  .vh-badge {
+    font-family: ui-monospace, monospace;
+    font-size: 0.62em;
+    font-weight: 700;
+    padding: 0.15cqi 0.9cqi;
+    border-radius: 0.7cqi;
+    border: 1px solid;
+    background: transparent;
+  }
+  .vb-insert { color: #34d399; border-color: rgba(52, 211, 153, 0.5); }
+  .vb-update { color: #38bdf8; border-color: rgba(56, 189, 248, 0.5); }
+  .vb-anonymize { color: #fca5a5; border-color: rgba(153, 27, 27, 0.7); }
+  .vh-time {
+    font-family: ui-monospace, monospace;
+    font-size: 0.58em;
+    color: #64748b;
+  }
+  .vh-actionline {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8cqi;
+    flex-wrap: wrap;
+  }
+  .vh-action {
+    font-size: 0.78em;
+    font-weight: 600;
+  }
+  .va-insert { color: #34d399; }
+  .va-update { color: #38bdf8; }
+  .va-anonymize { color: #fca5a5; }
+  .vh-by {
+    font-size: 0.68em;
+    color: #94a3b8;
+  }
+  .vh-actor {
+    font-size: 0.68em;
+    color: #e2e8f0;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: rgba(148, 163, 184, 0.4);
+  }
+  .vh-delta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8cqi;
+    margin-top: 0.4cqi;
+  }
+  .delta-row {
+    display: flex;
+    align-items: center;
+    gap: 1cqi;
+    background: rgba(30, 41, 59, 0.35);
+    border: 1px solid rgba(51, 65, 85, 0.4);
+    border-radius: 0.8cqi;
+    padding: 0.7cqi 1.1cqi;
+  }
+  .delta-field {
+    font-size: 0.62em;
+    font-weight: 700;
+    color: #e2e8f0;
+    min-width: 4.5em;
+  }
+  .delta-old {
+    font-family: ui-monospace, monospace;
+    font-size: 0.6em;
+    color: #94a3b8;
+    text-decoration: line-through;
+    text-decoration-color: rgba(148, 163, 184, 0.5);
+  }
+  .delta-arrow {
+    font-size: 0.6em;
+    color: #38bdf8;
+  }
+  .delta-new {
+    font-family: ui-monospace, monospace;
+    font-size: 0.6em;
+    color: #cbd5e1;
+  }
+  .ic-shieldlock {
+    width: 2.1cqi;
+    height: 2.1cqi;
+    color: #fbbf24;
+    flex-shrink: 0;
+  }
+  .ic-shieldx {
+    width: 2.1cqi;
+    height: 2.1cqi;
+    color: #f87171;
+    flex-shrink: 0;
+  }
+  .ic-shieldx.tiny {
+    width: 1.7cqi;
+    height: 1.7cqi;
+    position: absolute;
+    right: -0.7cqi;
+    bottom: -0.5cqi;
+  }
+
+  /* ── the mechanism strip — three cells, visible never narrated ── */
+  .mech-strip {
+    display: flex;
+    gap: 2.6cqi;
+    align-items: stretch;
+    border-top: 1px dashed rgba(100, 116, 139, 0.3);
+    padding-top: 2.8cqi;
+  }
+  .mech-cell {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8cqi 0;
+  }
+  .mech-cell[data-mechanism='atomic-write'] {
+    flex: 1.35;
+  }
+
+  /* atomic write — one capsule, two inseparable writes */
+  .tx-capsule {
+    display: flex;
+    align-items: center;
+    gap: 1.5cqi;
+    border: 1.5px dashed rgba(56, 189, 248, 0.45);
+    border-radius: 1.6cqi;
+    padding: 1.6cqi 1.9cqi;
+  }
+  .tx-write {
+    display: flex;
+    align-items: center;
+    gap: 0.8cqi;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    border-radius: 0.9cqi;
+    padding: 0.8cqi 1cqi;
+  }
+  .tx-audit {
+    border-color: rgba(52, 211, 153, 0.4);
+  }
+  .ic-doc, .ic-shield {
+    width: 3cqi;
+    height: 3cqi;
+    color: #94a3b8;
+    flex-shrink: 0;
+  }
+  .tx-audit .ic-shield {
+    color: #34d399;
+  }
+  .no-op {
+    width: 2.6cqi;
+    height: 2.6cqi;
+    flex-shrink: 0;
+    color: #64748b;
+  }
+  .no-op svg {
+    width: 100%;
+    height: 100%;
+  }
+  .no-op .slash {
+    stroke: #f87171;
+    stroke-width: 2.5;
+  }
+
+  /* frozen signature — the person erased, the name crisp */
+  .frozen-flow {
+    display: flex;
+    align-items: center;
+    gap: 1.3cqi;
+  }
+  .frozen-person {
+    position: relative;
+    display: inline-flex;
+    color: #475569;
+  }
+  .ic-user {
+    width: 4.2cqi;
+    height: 4.2cqi;
+    opacity: 0.55;
+  }
+  .frozen-arrow {
+    color: #38bdf8;
+    font-size: 0.9em;
+  }
+  .frozen-signature {
+    display: flex;
+    align-items: center;
+    gap: 0.8cqi;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 0.9cqi;
+    padding: 0.7cqi 1.1cqi;
+  }
+  .ic-pin {
+    width: 2.6cqi;
+    height: 2.6cqi;
+    color: #38bdf8;
+    flex-shrink: 0;
+  }
+  .sig-name {
+    font-size: 0.62em;
+    color: #e2e8f0;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* retention conveyor — the window exact, the expired dropping */
+  .part-conveyor {
+    display: flex;
+    align-items: center;
+    gap: 0.55cqi;
+    flex-wrap: nowrap;
+  }
+  .part-chip {
+    width: 1.8cqi;
+    height: 3cqi;
+    border-radius: 0.5cqi;
+    background: rgba(56, 189, 248, 0.22);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    flex-shrink: 0;
+  }
+  .part-drop {
+    background: transparent;
+    border-color: rgba(100, 116, 139, 0.25);
+    opacity: 0.35;
+    transform: translateY(0.9cqi) rotate(-12deg);
+  }
+</style>
