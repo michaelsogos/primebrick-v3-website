@@ -1,0 +1,61 @@
+---
+/**
+ * Art. 17 — Right to erasure. Compact honest treatment: the crypto-erasure
+ * mechanism is present-tense truth (verified in the platform evidence
+ * matrix — secured fields encrypted per record, keys in the vault); the
+ * DSR workflow around it is roadmap-truth and is phrased as such (truth
+ * doctrine — never implied as shipped).
+ */
+import type { LangCode } from '../../../i18n/translations';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      title: 'Diritto alla cancellazione',
+      whatLabel: 'Cosa chiede la legge',
+      what: "L'interessato può chiedere la cancellazione dei suoi dati — e cancellazione significa ovunque: non basta rimuovere la riga dal database se copie leggibili restano dentro backup che esistono già e non si possono modificare.",
+      howLabel: 'Come risponde la piattaforma',
+      how: "Crypto-erasure: i campi secured sono cifrati per record con chiavi custodite nel vault. Distruggendo la chiave, il ciphertext diventa irrecuperabile ovunque in un colpo solo — nel record, nelle repliche, dentro ogni backup — senza toccare un solo file. Il backup resta dov'è: semplicemente non contiene più nulla di leggibile.",
+      honestyLabel: 'Dove siamo',
+      honesty: "Questo meccanismo è reale e verificabile oggi. Il workflow di gestione delle richieste che gli sta intorno — raccolta, verifica dell'identità, orchestrazione — è in sviluppo attivo: quando sarà rilasciato, questa pagina lo mostrerà.",
+    }
+  : {
+      title: 'Right to erasure',
+      whatLabel: 'What the law demands',
+      what: 'A data subject can demand the erasure of their data — and erasure means everywhere: removing the row from the database is not enough if readable copies survive inside backups that already exist and cannot be edited.',
+      howLabel: 'How the platform answers',
+      how: 'Crypto-erasure: secured fields are encrypted per record with keys held in the vault. Destroying the key makes the ciphertext unrecoverable everywhere at once — in the record, in the replicas, inside every backup — without touching a single file. The backup stays where it is: it simply no longer contains anything readable.',
+      honestyLabel: 'Where we are',
+      honesty: 'This mechanism is real and verifiable today. The request-handling workflow around it — intake, identity verification, orchestration — is in active development: when it ships, this page will show it.',
+    };
+---
+
+<section class="px-6 py-12">
+  <div class="mx-auto max-w-5xl">
+    <div class="flex items-baseline gap-4">
+      <span class="font-mono text-sm font-semibold text-blue-400">Art. 17</span>
+      <h2 class="text-2xl font-semibold text-slate-100">{copy.title}</h2>
+    </div>
+
+    <div class="mt-6 grid gap-8 lg:grid-cols-2">
+      <div>
+        <p class="font-mono text-xs tracking-widest text-slate-500 uppercase">{copy.whatLabel}</p>
+        <p class="mt-3 leading-relaxed text-slate-300">{copy.what}</p>
+      </div>
+      <div>
+        <p class="font-mono text-xs tracking-widest text-slate-500 uppercase">{copy.howLabel}</p>
+        <p class="mt-3 leading-relaxed text-slate-300">{copy.how}</p>
+      </div>
+    </div>
+
+    <div class="mt-6 rounded-xl border border-slate-800 bg-slate-900/40 px-5 py-4">
+      <p class="font-mono text-xs tracking-widest text-slate-500 uppercase">{copy.honestyLabel}</p>
+      <p class="mt-2 text-sm leading-relaxed text-slate-400">{copy.honesty}</p>
+    </div>
+  </div>
+</section>

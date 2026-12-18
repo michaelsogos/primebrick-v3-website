@@ -1,0 +1,98 @@
+---
+/**
+ * Coverage map — the GDPR obligation skeleton. Permanent page structure
+ * (not scaffolding): chapters grouped, key articles enumerated, honest
+ * scope note for the chapters that govern authorities, not products.
+ * Coverage doctrine (plan Part M5): nothing relevant omitted silently.
+ */
+import type { LangCode } from '../../../i18n/translations';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      title: 'La mappa del regolamento',
+      subtitle:
+        'Il GDPR ha 99 articoli. Non tutti riguardano il prodotto: questa mappa mostra quali obblighi toccano chi costruisce e opera la piattaforma — e perché il resto è onestamente fuori scope.',
+      chapters: [
+        {
+          range: 'Art. 5–11',
+          name: 'Principi',
+          detail: 'Art. 5 principi · Art. 6 liceità · Art. 7 consenso — minimizzazione, limitazione della conservazione, sicurezza come principio fondante.',
+        },
+        {
+          range: 'Art. 12–23',
+          name: 'Diritti degli interessati',
+          detail: 'Art. 15 accesso · Art. 16 rettifica · Art. 17 cancellazione · Art. 20 portabilità — ogni diritto è un obbligo tecnico per chi tratta i dati.',
+        },
+        {
+          range: 'Art. 24–43',
+          name: 'Obblighi di titolare e responsabile',
+          detail: 'Art. 25 by design · Art. 30 registro · Art. 32 sicurezza · Art. 33 notifica violazioni · Art. 35 valutazione d’impatto — il cuore tecnico del regolamento.',
+        },
+        {
+          range: 'Art. 44–50',
+          name: 'Trasferimenti internazionali',
+          detail: 'Dove possono vivere fisicamente i dati — la residenza è una decisione di deployment, non una clausola legale.',
+        },
+      ],
+      scopeNote:
+        'Art. 51–99 — autorità di controllo, sanzioni, ricorsi: governano stati e garanti, non prodotti. Fuori scope qui, onestamente.',
+    }
+  : {
+      title: 'The regulation map',
+      subtitle:
+        'The GDPR has 99 articles. Not all of them concern the product: this map shows which obligations touch whoever builds and operates the platform — and why the rest is honestly out of scope.',
+      chapters: [
+        {
+          range: 'Art. 5–11',
+          name: 'Principles',
+          detail: 'Art. 5 principles · Art. 6 lawfulness · Art. 7 consent — minimisation, storage limitation, security as a founding principle.',
+        },
+        {
+          range: 'Art. 12–23',
+          name: 'Data subject rights',
+          detail: 'Art. 15 access · Art. 16 rectification · Art. 17 erasure · Art. 20 portability — every right is a technical obligation for whoever processes the data.',
+        },
+        {
+          range: 'Art. 24–43',
+          name: 'Controller & processor obligations',
+          detail: 'Art. 25 by design · Art. 30 records · Art. 32 security · Art. 33 breach notification · Art. 35 impact assessment — the technical core of the regulation.',
+        },
+        {
+          range: 'Art. 44–50',
+          name: 'International transfers',
+          detail: 'Where data may physically live — residency is a deployment decision, not a legal clause.',
+        },
+      ],
+      scopeNote:
+        'Art. 51–99 — supervisory authorities, penalties, remedies: they govern states and authorities, not products. Out of scope here, honestly.',
+    };
+---
+
+<section class="px-6 py-12">
+  <div class="mx-auto max-w-5xl">
+    <h2 class="text-2xl font-semibold text-slate-100">{copy.title}</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed text-slate-400">{copy.subtitle}</p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      {
+        copy.chapters.map((chapter) => (
+          <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <div class="flex items-baseline justify-between gap-3">
+              <h3 class="font-semibold text-slate-100">{chapter.name}</h3>
+              <span class="shrink-0 font-mono text-xs text-blue-400">{chapter.range}</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">{chapter.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-6 border-l-2 border-slate-700 pl-4 font-mono text-xs leading-relaxed text-slate-500">
+      {copy.scopeNote}
+    </p>
+  </div>
+</section>
