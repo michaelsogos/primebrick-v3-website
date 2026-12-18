@@ -44,6 +44,23 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       }
     });
 
+    test(`/${lang}/preview/soc-deep/ carries the iteration-2 title — custody-positive, never vendor-defensive`, async () => {
+      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const text = fragments.join(' ');
+      // user feedback 2026-12-18: "Not even we" centers the vendor defending
+      // itself — the wow is the custody fact itself. Iteration 2 pins the
+      // positive form: power lives ONLY in the hands the customer chose.
+      if (lang === 'en') {
+        expect(text).toContain('Only the people you choose');
+        expect(text).toContain('unlock the master key');
+        expect(text).not.toContain('Not even we');
+      } else {
+        expect(text).toContain('Solo le persone che scegli tu');
+        expect(text).toContain('sbloccare la chiave master');
+        expect(text).not.toContain('Nemmeno noi');
+      }
+    });
+
     test(`/${lang}/preview/soc-deep/ carries the honesty scaffolding labels`, async () => {
       const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
       const text = fragments.join(' ');
