@@ -255,15 +255,18 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
         expect(text).toContain('audit che non può mentire');
       }
 
-      // the title is NEVER full-gradient — the non-significant head stays
-      // white and only the punchline carries the accent (user verdict:
-      // full-gradient multi-word titles are visual noise). The white head
-      // is text INSIDE the h2 BEFORE the accent span — same visual language
-      // as sections 1-2, accent on the significant words wherever they sit
+      // the title anatomy — the accent carries the FULL claim and a white
+      // tail completes the value after it (user verdict iteration 12: the
+      // punchline-only accent did not read — revert to the full-gradient
+      // claim extended by white text, the exact shape of sections 1-2).
+      // Pins: the h2 opens directly with the accent span, the span holds
+      // the whole claim up to the comma, the white tail follows after it.
+      // The apostrophe is matched by wildcard — the variant is not the point
+      expect(html).toMatch(/<h2 data-proof-title[^>]*>\s*<span data-title-accent/);
       if (lang === 'en') {
-        expect(html).toMatch(/<h2 data-proof-title[^>]*>\s*The audit that\s*<span data-title-accent[^>]*>cannot lie\.<\/span>/);
+        expect(html).toMatch(/<span data-title-accent[^>]*>The audit that cannot lie,<\/span>\s*without taking anyone/);
       } else {
-        expect(html).toMatch(/<h2 data-proof-title[^>]*>\s*L\u2019audit che\s*<span data-title-accent[^>]*>non può mentire\.<\/span>/);
+        expect(html).toMatch(/<span data-title-accent[^>]*>L.audit che non può mentire,<\/span>\s*senza fidarti/);
       }
 
       // the real surface — the version history timeline stereotyped
@@ -346,11 +349,12 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
         expect(text).toContain('report si scrive da sé');
       }
 
-      // never full-gradient — white head, gradient punchline (same verdict)
+      // same anatomy — full claim in the accent, white tail after
+      expect(html).toMatch(/<h2 data-proof-title[^>]*>\s*<span data-title-accent/);
       if (lang === 'en') {
-        expect(html).toMatch(/<h2 data-proof-title[^>]*>\s*The report\s*<span data-title-accent[^>]*>writes itself\.<\/span>/);
+        expect(html).toMatch(/<span data-title-accent[^>]*>The report writes itself,<\/span>\s*without inventing/);
       } else {
-        expect(html).toMatch(/<h2 data-proof-title[^>]*>\s*Il report\s*<span data-title-accent[^>]*>si scrive da sé\.<\/span>/);
+        expect(html).toMatch(/<span data-title-accent[^>]*>Il report si scrive da sé,<\/span>\s*senza inventare/);
       }
 
       // the artifact is the PDF page — the paper the auditor receives
