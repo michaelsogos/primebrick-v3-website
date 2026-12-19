@@ -1,11 +1,28 @@
 ---
 /**
- * Education — L2 sector page (2-level IA, user-ratified Part P 2026-12-18).
- * Thin route wrapper: the anatomy lives in the shared SectorPage template —
- * the exact replica of the privacy reference aesthetic. Final artifact ×6.
+ * Education — the L2 sector page, full stamp (user 2026-12-19: "perfetta" +
+ * protocol continuation). Anatomy replicated from the ratified stamp:
+ * super-hero closing with home-canon CTAs, then the FERPA section — depth
+ * concentrated, four demand→mechanism entries within the BINDING weakest
+ * truth frame (plan P24: FERPA cannot be presented as supported today —
+ * answers only on present-tense primitives; the scopeNote opens with the
+ * binding verdict verbatim and refuses «FERPA compliant»), one skeleton
+ * proof visual, then the closing thesis block. Violet sector accent.
+ * Final artifact ×6.
  */
 import { LANGUAGES, type LangCode } from '../../../../i18n/translations';
-import SectorPage from '../../../../components/compliance/sector-page.astro';
+import { getComplianceCopy, type ComplianceKey } from '../../../../i18n/compliance';
+import { getSectorHeroCopy } from '../../../../i18n/compliance/copy-sector-heroes';
+import { getEducationSectionsCopy, type EducationSectionKey } from '../../../../i18n/compliance/copy-education-sections';
+import { getEducationClosingCopy } from '../../../../i18n/compliance/copy-education-closing';
+import Head from '../../../../components/astro/Head.astro';
+import TopBanner from '../../../../components/astro/TopBanner.astro';
+import Nav from '../../../../components/astro/Nav.astro';
+import Footer from '../../../../components/astro/Footer.astro';
+import MechanismEntries from '../../../../components/compliance/mechanism-entries.astro';
+import StudentRecordProof from '../../../../components/compliance/student-record-proof.astro';
+import { translations } from '../../../../i18n/translations';
+import '../../../../styles/global.css';
 
 export const prerender = true;
 
@@ -15,8 +32,129 @@ export function getStaticPaths() {
   }));
 }
 
+const SECTION_VISUALS = {
+  ferpa: StudentRecordProof,
+} as const;
+
 const { lang } = Astro.params;
 const langCode = (lang ?? 'en') as LangCode;
+const t = translations[langCode] ?? translations.en;
+const cc = getComplianceCopy(langCode);
+const hero = getSectorHeroCopy(langCode, 'education')!;
+const sectionsCopy = getEducationSectionsCopy(langCode);
+const closing = getEducationClosingCopy(langCode);
+const sector = cc.sectors['education'];
+const isEn = langCode === 'en';
+const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
+
+const MEMBERS: { key: EducationSectionKey; anchor: string }[] = [
+  { key: 'ferpa', anchor: 'ferpa' },
+];
+
+const metaTitles: Record<LangCode, string> = {
+  en: 'PrimeBrick — Education records compliance',
+  it: 'PrimeBrick — Compliance registri scolastici',
+  de: 'PrimeBrick — Compliance für Schülerakten',
+  fr: 'PrimeBrick — Conformité des dossiers scolaires',
+  es: 'PrimeBrick — Cumplimiento de registros escolares',
+  pt: 'PrimeBrick — Conformidade de registos escolares',
+};
 ---
 
-<SectorPage lang={langCode} sector="education" />
+<!doctype html>
+<html lang={langCode}>
+  <head>
+    <Head lang={langCode} title={metaTitles[langCode] ?? metaTitles.en} description={hero.intro} pagePath="compliance/education" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-violet-500/10 blur-[120px]"></div>
+      <div class="absolute top-1/2 -right-40 h-[400px] w-[400px] rounded-full bg-purple-500/10 blur-[100px]"></div>
+      <div class="absolute bottom-0 -left-40 h-[400px] w-[400px] rounded-full bg-sky-500/10 blur-[100px]"></div>
+    </div>
+
+    <TopBanner text={t.banner.text} href={investorsHref} />
+    <Nav currentLang={langCode} activeCompliance="education" />
+
+    <main class="relative z-10">
+      {/* ═══ SUPER-HERO — sector-level identity; closes with the CTAs ═══ */}
+      <section class="px-6 pt-20 pb-16">
+        <div class="mx-auto max-w-5xl">
+          <p class="font-mono text-xs tracking-widest text-violet-400/80 uppercase">{hero.eyebrow}</p>
+          <h1 class="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{sector.name}</h1>
+          <p class="mt-6 max-w-3xl text-2xl font-medium text-violet-300">{hero.tagline}</p>
+          <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">{hero.intro}</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href={`/${langCode}/contact/`}
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              {t.nav.contact}
+            </a>
+            <a
+              href="https://docs.primebrick.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neutral-100 to-neutral-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:from-white hover:to-neutral-300 hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /><path d="M16 12h2" /><path d="M16 8h2" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /><path d="M6 12h2" /><path d="M6 8h2" /></svg>
+              {t.finalCta.ctaDocs}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ SECTIONS: FERPA — hero + demand→mechanism entries (depth concentrated) + proof visual ═══ */}
+      {
+        MEMBERS.map((member) => {
+          const tile = cc.tiles[member.key as ComplianceKey];
+          const Visual = SECTION_VISUALS[member.key];
+          const content = sectionsCopy.sections[member.key];
+          return (
+            <div id={member.anchor} class="scroll-mt-24 border-t border-slate-800/70">
+              <section class="px-6 pt-16 pb-2">
+                <div class="mx-auto max-w-5xl">
+                  <h2 class="text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">{tile.name}</h2>
+                  <p class="mt-6 max-w-3xl text-xl font-medium text-violet-300/90">{tile.tagline}</p>
+                  <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-400">{tile.desc}</p>
+                </div>
+              </section>
+              <MechanismEntries entries={content.entries} whatLabel={sectionsCopy.whatLabel} howLabel={sectionsCopy.howLabel} scopeNote={content.scopeNote} refClass="text-violet-400" />
+              <Visual lang={langCode} />
+            </div>
+          );
+        })
+      }
+
+      {/* ═══ CLOSING — the thesis lands, the page never strands the reader ═══ */}
+      <section class="border-t border-slate-800/70 px-6 py-24" data-closing>
+        <div class="mx-auto max-w-4xl text-center">
+          <p class="text-3xl font-bold leading-snug sm:text-4xl md:text-5xl" style="background-image:linear-gradient(to right,#c4b5fd,#f0abfc 50%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent">
+            {closing.line1}<br />{closing.line2}
+          </p>
+          <p class="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-slate-400">{closing.support}</p>
+          <div class="mt-10 flex flex-wrap justify-center gap-4">
+            <a
+              href={`/${langCode}/contact/`}
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              {t.nav.contact}
+            </a>
+            <a
+              href="https://docs.primebrick.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neutral-100 to-neutral-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:from-white hover:to-neutral-300 hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /><path d="M16 12h2" /><path d="M16 8h2" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /><path d="M6 12h2" /><path d="M6 8h2" /></svg>
+              {t.finalCta.ctaDocs}
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer currentLang={langCode} />
+  </body>
+</html>

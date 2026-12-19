@@ -46,7 +46,7 @@ const en: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Student records are not yours to lose. The construction knows it.',
     intro:
-      'FERPA protects the privacy of student education records in the United States — one law with one non-negotiable demand: educational data is disclosed only under control, and every access is accountable. Schools and vendors share that obligation. The section below walks what it means when the platform underneath is built for exactly that.',
+      'PrimeBrick encrypts student records field by field inside the database itself, verifies every access against a per-action grant, and seals every event into a write-once audit stream — on infrastructure the institution chose, so records never cross into a vendor cloud. These are honest primitives, not FERPA support: what the law demands beyond them is written in the open below, because student records deserve honesty before marketing.',
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
@@ -91,7 +91,7 @@ const it: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'I registri degli studenti non sono tuoi da perdere. La costruzione lo sa.',
     intro:
-      "FERPA protegge la privacy dei registri educativi degli studenti negli Stati Uniti — una legge sola con una richiesta non negoziabile: i dati educativi vengono comunicati solo sotto controllo, e ogni accesso è responsabilizzato. Scuole e fornitori condividono quell'obbligo. La sezione qui sotto percorre cosa significa quando la piattaforma sotto è costruita esattamente per quello.",
+      "PrimeBrick cifra i registri degli studenti campo per campo dentro il database stesso, verifica ogni accesso contro un grant per azione e sigilla ogni evento in una scia di audit write-once — su infrastruttura che l’istituzione ha scelto, così i registri non entrano mai in un cloud del fornitore. Questi sono primitivi onesti, non supporto FERPA: ciò che la legge chiede oltre a essi è scritto alla luce del sole qui sotto, perché i registri degli studenti meritano onestà prima del marketing.",
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
@@ -136,7 +136,7 @@ const de: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Schülerakten gehören dir nicht zum Verlieren. Die Konstruktion weiß das.',
     intro:
-      'FERPA schützt die Vertraulichkeit von Schülerakten in den Vereinigten Staaten — ein Gesetz mit einer nicht verhandelbaren Forderung: Bildungsdaten werden nur unter Kontrolle offengelegt, und jeder Zugriff ist rechenschaftspflichtig. Schulen und Anbieter teilen diese Pflicht. Der folgende Abschnitt durchläuft, was das bedeutet, wenn die Plattform darunter genau dafür gebaut ist.',
+      "PrimeBrick verschlüsselt Schülerakten Feld für Feld in der Datenbank selbst, verifiziert jeden Zugriff gegen einen Grant pro Aktion und versiegelt jedes Ereignis in einem Write-once-Audit-Stream — auf Infrastruktur, die die Einrichtung gewählt hat, sodass Akten nie eine Hersteller-Cloud betreten. Dies sind ehrliche Primitive, keine FERPA-Unterstützung: Was das Gesetz darüber hinaus verlangt, steht unten offen geschrieben, weil Schülerakten Ehrlichkeit vor Marketing verdienen.",
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
@@ -181,7 +181,7 @@ const fr: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Les dossiers des étudiants ne sont pas à vous pour les perdre. La construction le sait.',
     intro:
-      'FERPA protège la confidentialité des dossiers éducatifs des étudiants aux États-Unis — une seule loi avec une exigence non négociable : les données éducatives ne sont divulguées que sous contrôle, et chaque accès est responsabilisé. Écoles et fournisseurs partagent cette obligation. La section ci-dessous parcourt ce que cela signifie quand la plateforme en dessous est construite exactement pour cela.',
+      "PrimeBrick chiffre les dossiers des étudiants champ par champ dans la base de données elle-même, vérifie chaque accès contre un grant par action et scelle chaque événement dans une piste d’audit write-once — sur une infrastructure que l’établissement a choisie, pour que les dossiers n’entrent jamais dans un cloud du fournisseur. Ce sont des primitives honnêtes, pas un support FERPA : ce que la loi exige au-delà est écrit au grand jour ci-dessous, parce que les dossiers des étudiants méritent l’honnêteté avant le marketing.",
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
@@ -226,7 +226,7 @@ const es: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Los registros de los estudiantes no son tuyos para perderlos. La construcción lo sabe.',
     intro:
-      'FERPA protege la privacidad de los registros educativos de los estudiantes en Estados Unidos — una sola ley con una exigencia innegociable: los datos educativos solo se divulgan bajo control, y cada acceso es responsabilizado. Escuelas y proveedores comparten esa obligación. La sección siguiente recorre lo que significa cuando la plataforma debajo está construida exactamente para eso.',
+      "PrimeBrick cifra los registros de los estudiantes campo por campo dentro de la propia base de datos, verifica cada acceso contra un grant por acción y sella cada evento en una traza de auditoría write-once — sobre infraestructura que la institución eligió, para que los registros nunca entren en una nube del proveedor. Estas son primitivas honestas, no soporte FERPA: lo que la ley exige más allá de ellas está escrito a la luz del día abajo, porque los registros de los estudiantes merecen honestidad antes que marketing.",
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
@@ -271,7 +271,7 @@ const pt: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Os registos dos estudantes não são teus para os perder. A construção sabe-o.',
     intro:
-      'A FERPA protege a privacidade dos registos educativos dos estudantes nos Estados Unidos — uma só lei com uma exigência inegociável: os dados educativos só são divulgados sob controlo, e cada acesso é responsabilizado. Escolas e fornecedores partilham essa obrigação. A secção abaixo percorre o que isso significa quando a plataforma por baixo é construída exatamente para isso.',
+      "O PrimeBrick cifra os registos dos estudantes campo por campo dentro da própria base de dados, verifica cada acesso contra um grant por ação e sela cada evento num rasto de auditoria write-once — sobre infraestrutura que a instituição escolheu, para que os registos nunca entrem numa nuvem do fornecedor. Estas são primitivas honestas, não suporte FERPA: o que a lei exige para além delas está escrito à luz do dia abaixo, porque os registos dos estudantes merecem honestidade antes do marketing.",
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',

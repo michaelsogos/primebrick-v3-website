@@ -512,6 +512,41 @@ describe('fintech sector page — full stamp with GLBA/PCI-DSS/DORA truth frames
   }
 });
 
+describe('education sector page — full stamp with the weakest FERPA truth frame (user 2026-12-19)', () => {
+  const CLOSING_LINE: Record<string, string> = {
+    en: 'The machinery is unfinished.',
+    it: 'Il machinery è incompiuto.',
+    de: 'Das Machinery ist unvollendet.',
+    fr: 'Le machinery est inachevé.',
+    es: 'El machinery está inacabado.',
+    pt: 'O machinery está inacabado.',
+  };
+  for (const lang of LANGS) {
+    test(`/${lang}/compliance/education/ — ferpa carries 4+ entries + proof visual + honest scope note`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/education/`);
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      const start = html.indexOf('id="ferpa"');
+      expect(start, 'ferpa anchor missing').toBeGreaterThan(-1);
+      const end = html.indexOf('data-closing', start);
+      const slice = html.slice(start, end === -1 ? undefined : end);
+      const entries = (slice.match(/data-mechanism=/g) ?? []).length;
+      expect(entries, 'ferpa must carry >=4 demand→mechanism entries (depth concentrated — single-acronym sector)').toBeGreaterThanOrEqual(4);
+      const proofs = (slice.match(/data-proof=/g) ?? []).length;
+      expect(proofs, 'ferpa must carry its skeleton proof visual').toBeGreaterThanOrEqual(1);
+      expect(slice, 'the honest scope note must refuse the FERPA-compliance badge').toContain('FERPA compliant');
+    });
+    test(`/${lang}/compliance/education/ closes with the sector thesis block + CTAs`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/education/`);
+      const html = await res.text();
+      expect(html).toContain('data-closing');
+      expect(html).toContain(CLOSING_LINE[lang]);
+      const closing = html.slice(html.indexOf('data-closing'));
+      expect(closing).toContain('from-sky-500 to-indigo-500');
+    });
+  }
+});
+
 describe('hero hierarchy — the super-hero dominates, section titles are subordinate (user 2026-12-19)', () => {
   const SECTOR_SLUGS_ALL = ['privacy', 'security', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
   for (const lang of LANGS) {
