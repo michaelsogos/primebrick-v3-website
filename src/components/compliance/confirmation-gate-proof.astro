@@ -1,0 +1,47 @@
+---
+/**
+ * AI ACT — the confirmation-gate skeleton visual (the flagship of the
+ * ai-governance page). Self-explaining: a write action prepared by the
+ * assistant sits at the gate in pending state — confirm and decline are
+ * both first-class — and the verdict line states the protocol truth: the
+ * action never executes itself. Frame anatomy replicated from the ratified
+ * compliance proof visuals.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getAiGovernanceVisualsCopy } from '../../i18n/compliance/copy-ai-governance-visuals';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getAiGovernanceVisualsCopy(lang).confirmationGate;
+---
+
+<div data-proof="confirmation-gate" class="px-6 pb-14">
+  <div class="mx-auto max-w-5xl">
+    <div class="overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40">
+      <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="ml-2 font-mono text-xs text-slate-500">{copy.frameTitle}</span>
+      </div>
+      <div class="px-4 py-5 font-mono text-sm">
+        <div class="rounded-lg border border-sky-500/30 bg-sky-500/5 px-4 py-4">
+          <p class="text-slate-200">{copy.actionLabel}</p>
+          <p class="mt-1 text-xs text-slate-500">{copy.actionDetail}</p>
+          <p class="mt-4 flex items-center gap-2 text-xs text-amber-300/90">
+            <span class="inline-block h-2 w-2 animate-pulse rounded-full bg-amber-400"></span>
+            {copy.statusPending}
+          </p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <span class="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs text-emerald-300">{copy.confirmLabel}</span>
+            <span class="rounded-md border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-xs text-rose-300">{copy.declineLabel}</span>
+          </div>
+        </div>
+        <p class="mt-4 text-xs leading-relaxed text-slate-500">{copy.verdictLine}</p>
+      </div>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-400">{copy.caption}</p>
+  </div>
+</div>

@@ -547,6 +547,45 @@ describe('education sector page — full stamp with the weakest FERPA truth fram
   }
 });
 
+describe('ai-governance sector page — full stamp on the partial-strong truth frame (user 2026-12-20)', () => {
+  const CLOSING_LINE: Record<string, string> = {
+    en: 'The laws are young.',
+    it: 'Le leggi sono giovani.',
+    de: 'Die Gesetze sind jung.',
+    fr: 'Les lois sont jeunes.',
+    es: 'Las leyes son jóvenes.',
+    pt: 'As leis são jovens.',
+  };
+  const ANCHORS = ['ai-act', 'iso-42001', 'iso-23894', 'iso-42005', 'nist-ai-rmf'];
+  for (const lang of LANGS) {
+    test(`/${lang}/compliance/ai-governance/ — 5 sections carry 14+ entries + 5 proof visuals + honest refusal`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/ai-governance/`);
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      const end = html.indexOf('data-closing');
+      const slice = html.slice(0, end === -1 ? undefined : end);
+      for (const a of ANCHORS) {
+        expect(html.includes(`id="${a}"`), `anchor ${a} missing`).toBe(true);
+      }
+      const entries = (slice.match(/data-mechanism=/g) ?? []).length;
+      expect(entries, 'ai-governance must carry >=14 demand→mechanism entries across the 5 sections').toBeGreaterThanOrEqual(14);
+      const proofs = (slice.match(/data-proof=/g) ?? []).length;
+      expect(proofs, 'each of the 5 sections must carry its skeleton proof visual').toBeGreaterThanOrEqual(5);
+      const start = html.indexOf('id="ai-act"');
+      const aiSlice = html.slice(start, end === -1 ? undefined : end);
+      expect(aiSlice, 'the honest scope note must refuse the AI-Act-compliance badge').toContain('AI Act compliant');
+    });
+    test(`/${lang}/compliance/ai-governance/ closes with the sector thesis block + CTAs`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/ai-governance/`);
+      const html = await res.text();
+      expect(html).toContain('data-closing');
+      expect(html).toContain(CLOSING_LINE[lang]);
+      const closing = html.slice(html.indexOf('data-closing'));
+      expect(closing).toContain('from-sky-500 to-indigo-500');
+    });
+  }
+});
+
 describe('hero hierarchy — the super-hero dominates, section titles are subordinate (user 2026-12-19)', () => {
   const SECTOR_SLUGS_ALL = ['privacy', 'security', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
   for (const lang of LANGS) {

@@ -1,0 +1,53 @@
+---
+/**
+ * ISO 42005 — the telemetry-stream skeleton visual. Self-explaining: every
+ * request is recorded as it happens — model, token counts, tool steps,
+ * latency — the factual substrate an impact assessment is written from,
+ * produced before the assessor arrives. Frame anatomy replicated from the
+ * ratified compliance proof visuals.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getAiGovernanceVisualsCopy } from '../../i18n/compliance/copy-ai-governance-visuals';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getAiGovernanceVisualsCopy(lang).telemetry;
+const rows = [
+  { model: 'qwen3-4b-local', tokens: '1.204 / 312', steps: '2', latency: '840ms' },
+  { model: 'qwen3-4b-local', tokens: '2.891 / 445', steps: '3', latency: '1.120ms' },
+  { model: 'qwen3-4b-local', tokens: '976 / 188', steps: '1', latency: '610ms' },
+  { model: 'qwen3-4b-local', tokens: '3.450 / 502', steps: '4', latency: '1.490ms' },
+];
+---
+
+<div data-proof="telemetry-stream" class="px-6 pb-14">
+  <div class="mx-auto max-w-5xl">
+    <div class="overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40">
+      <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="ml-2 font-mono text-xs text-slate-500">{copy.frameTitle}</span>
+      </div>
+      <div class="px-4 py-4 font-mono text-sm leading-loose">
+        <p class="flex flex-wrap items-baseline gap-x-3 text-xs uppercase tracking-wider text-slate-600">
+          <span class="w-40 shrink-0">{copy.colModel}</span>
+          <span class="w-32">{copy.colTokens}</span>
+          <span class="w-24">{copy.colSteps}</span>
+          <span class="ml-auto">{copy.colLatency}</span>
+        </p>
+        {rows.map((row) => (
+          <p class="flex flex-wrap items-baseline gap-x-3 border-t border-slate-800/60 pt-1 text-slate-300">
+            <span class="w-40 shrink-0 text-sky-300/90">{row.model}</span>
+            <span class="w-32 text-slate-400">{row.tokens}</span>
+            <span class="w-24 text-slate-400">{row.steps}</span>
+            <span class="ml-auto text-slate-400">{row.latency}</span>
+          </p>
+        ))}
+      </div>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-400">{copy.caption}</p>
+  </div>
+</div>

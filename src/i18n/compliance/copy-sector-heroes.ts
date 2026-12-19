@@ -52,7 +52,7 @@ const en: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'The youngest laws on Earth. The oldest demand: evidence.',
     intro:
-      'AI governance is being written right now — the EU AI Act is the first binding law on artificial intelligence, and the ISO and NIST frameworks build the management systems around it. They converge on one demand: know what your AI does, prove how it is controlled. Audit trails, versioning, evidence by construction — the substrate these laws assume — are how this platform already works. The sections below walk each framework.',
+      'PrimeBrick’s assistant never executes an action by itself — every write passes through an explicit human confirmation, inside a loop hard-bounded at eight steps, and every event lands in a write-once audit stream. The default model infers locally, inside your own deployment. These are architectural facts with receipts, not AI Act compliance: what the five frameworks demand beyond architecture is written in the open below.',
   },
   accessibility: {
     eyebrow: 'Compliances & Regulations',
@@ -97,7 +97,7 @@ const it: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: "Le leggi più giovani della Terra. La richiesta più vecchia: evidenza.",
     intro:
-      "La governance dell'AI si sta scrivendo adesso — l'AI Act europeo è la prima legge vincolante sull'intelligenza artificiale, e i framework ISO e NIST costruiscono i sistemi di gestione intorno. Convergono su una richiesta sola: sapere cosa fa la tua AI, provare come la controlli. Audit trail, versionamento, evidenza per costruzione — il substrato che queste leggi assumono esistere — è già come questa piattaforma funziona. Le sezioni qui sotto percorrono ogni framework.",
+      "L’assistente di PrimeBrick non esegue mai un’azione da solo — ogni scrittura passa per una conferma umana esplicita, dentro un loop con limite rigido di otto passi, e ogni evento atterra in una scia di audit write-once. Il modello di default inferisce in locale, dentro il tuo stesso deployment. Questi sono fatti architetturali con ricevute, non compliance AI Act: ciò che i cinque framework chiedono oltre all’architettura è scritto alla luce del sole qui sotto.",
   },
   accessibility: {
     eyebrow: 'Compliances & Regulations',
@@ -142,7 +142,7 @@ const de: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Die jüngsten Gesetze der Erde. Die älteste Forderung: Evidenz.',
     intro:
-      'KI-Governance wird gerade jetzt geschrieben — der EU AI Act ist das erste verbindliche Gesetz über künstliche Intelligenz, und die ISO- und NIST-Frameworks bauen die Managementsysteme darum. Sie konvergieren auf eine Forderung: wisse, was deine KI tut, beweise, wie du sie kontrollierst. Audit-Trails, Versionierung, Evidenz durch Konstruktion — das Substrat, das diese Gesetze voraussetzen — ist bereits die Arbeitsweise dieser Plattform. Die folgenden Abschnitte durchlaufen jedes Framework.',
+      "PrimeBricks Assistent führt nie eine Aktion von selbst aus — jeder Schreibvorgang durchläuft eine explizite menschliche Bestätigung, innerhalb einer hart auf acht Schritte begrenzten Schleife, und jedes Ereignis landet in einem Write-once-Audit-Stream. Das Standardmodell inferiert lokal, in deinem eigenen Deployment. Dies sind architektonische Fakten mit Belegen, keine AI-Act-Compliance: Was die fünf Frameworks über die Architektur hinaus verlangen, steht unten offen geschrieben.",
   },
   accessibility: {
     eyebrow: 'Compliances & Regulations',
@@ -187,7 +187,7 @@ const fr: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Les lois les plus jeunes de la planète. La plus vieille exigence : la preuve.',
     intro:
-      'La gouvernance de l’IA s’écrit en ce moment même — l’AI Act européen est la première loi contraignante sur l’intelligence artificielle, et les frameworks ISO et NIST construisent les systèmes de management autour. Ils convergent sur une seule exigence : savoir ce que fait votre IA, prouver comment vous la contrôlez. Audit trails, versioning, preuve par construction — le substrat que ces lois supposent exister — est déjà la façon dont cette plateforme fonctionne. Les sections ci-dessous parcourent chaque framework.',
+      "L’assistant de PrimeBrick n’exécute jamais une action de lui-même — chaque écriture passe par une confirmation humaine explicite, dans une boucle bornée durement à huit étapes, et chaque événement atterrit dans une piste d’audit write-once. Le modèle par défaut infère localement, dans ton propre déploiement. Ce sont des faits architecturaux avec reçus, pas une conformité AI Act : ce que les cinq frameworks exigent au-delà de l’architecture est écrit au grand jour ci-dessous.",
   },
   accessibility: {
     eyebrow: 'Compliances & Regulations',
@@ -232,7 +232,7 @@ const es: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Las leyes más jóvenes de la Tierra. La exigencia más vieja: evidencia.',
     intro:
-      'La gobernanza de la IA se está escribiendo ahora mismo — el AI Act europeo es la primera ley vinculante sobre inteligencia artificial, y los frameworks ISO y NIST construyen los sistemas de gestión a su alrededor. Convergen en una sola exigencia: saber qué hace tu IA, probar cómo la controlas. Audit trails, versionado, evidencia por construcción — el sustrato que estas leyes asumen — ya es cómo funciona esta plataforma. Las secciones siguientes recorren cada framework.',
+      "El asistente de PrimeBrick nunca ejecuta una acción por sí solo — cada escritura pasa por una confirmación humana explícita, dentro de un bucle con límite duro de ocho pasos, y cada evento aterriza en una traza de auditoría write-once. El modelo por defecto infiere en local, dentro de tu propio deployment. Estos son hechos arquitectónicos con recibos, no cumplimiento del AI Act: lo que los cinco frameworks exigen más allá de la arquitectura está escrito a la luz del día abajo.",
   },
   accessibility: {
     eyebrow: 'Compliances & Regulations',
@@ -277,7 +277,7 @@ const pt: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'As leis mais jovens da Terra. A exigência mais velha: evidência.',
     intro:
-      'A governança da IA está a ser escrita agora mesmo — o AI Act europeu é a primeira lei vinculante sobre inteligência artificial, e os frameworks ISO e NIST constroem os sistemas de gestão à sua volta. Convergem numa só exigência: saber o que a tua IA faz, provar como a controlas. Audit trails, versionamento, evidência por construção — o substrato que estas leis assumem — já é como esta plataforma funciona. As secções abaixo percorrem cada framework.',
+      "O assistente do PrimeBrick nunca executa uma ação sozinho — cada escrita passa por uma confirmação humana explícita, dentro de um loop com limite rígido de oito passos, e cada evento aterra num rasto de auditoria write-once. O modelo por omissão infere localmente, dentro do teu próprio deployment. Estes são factos arquiteturais com recibos, não conformidade AI Act: o que os cinco frameworks exigem para além da arquitetura está escrito à luz do dia abaixo.",
   },
   accessibility: {
     eyebrow: 'Compliances & Regulations',
