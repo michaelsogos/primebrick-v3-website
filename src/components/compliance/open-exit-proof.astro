@@ -1,0 +1,56 @@
+---
+/**
+ * EU Data Act — the open exit skeleton visual. The export bundle: boring
+ * machine-readable files flowing out through an unobstructed arrow into
+ * whatever comes next — an empty frame with a dotted border, open by design.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getVisualCopy } from '../../i18n/compliance/copy-privacy-visuals';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getVisualCopy(lang, 'eu-data-act');
+
+const files = [
+  { name: 'customers.json', size: '2.4 MB' },
+  { name: 'invoices.json', size: '8.1 MB' },
+  { name: 'consents.json', size: '312 KB' },
+  { name: 'audit.jsonl', size: '41 MB' },
+];
+---
+
+<div data-proof="open-exit" class="px-6 pb-16">
+  <div class="mx-auto max-w-5xl">
+    <div class="flex flex-col items-center gap-3 lg:flex-row lg:items-stretch lg:gap-4">
+      {/* the export bundle — boring machine-readable files */}
+      <div class="w-full flex-1 overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40">
+        <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="ml-2 font-mono text-xs text-slate-500">{copy.labels.bundle}</span>
+        </div>
+        <div class="divide-y divide-slate-800/70">
+          {
+            files.map((file) => (
+              <div class="flex items-baseline gap-4 px-4 py-2">
+                <span class="font-mono text-sm text-slate-200">{file.name}</span>
+                <span class="ml-auto font-mono text-xs text-slate-500">{file.size}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <span aria-hidden="true" class="shrink-0 self-center rounded-full border border-emerald-600/60 bg-slate-950 px-3 py-1 font-mono text-lg text-emerald-400/80 rotate-90 lg:rotate-0">→</span>
+
+      {/* whatever comes next — open, empty, waiting */}
+      <div class="flex w-full flex-1 items-center justify-center rounded-xl border-2 border-dashed border-slate-600/70 bg-transparent px-4 py-8">
+        <span class="font-mono text-xs text-slate-500">{copy.labels.target}</span>
+      </div>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-400">{copy.caption}</p>
+  </div>
+</div>

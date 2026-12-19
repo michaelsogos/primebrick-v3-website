@@ -1,0 +1,68 @@
+---
+/**
+ * GLBA — the MFA step-up chain skeleton visual. Self-explaining: the password
+ * alone opens nothing sensitive; the operation asks for the second factor and
+ * the phishing-resistant passkey answers. The mechanism exists in production —
+ * the honest note names the missing assurance floor. Frame anatomy replicated
+ * from injection-inert-proof.astro.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getFintechVisualCopy } from '../../i18n/compliance/copy-fintech-visuals';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getFintechVisualCopy(lang, 'glba');
+---
+
+<div data-proof="mfa-chain" class="px-6 pb-14">
+  <div class="mx-auto max-w-5xl">
+    <div class="flex flex-col items-center gap-3 lg:flex-row lg:items-stretch lg:gap-4">
+      {/* sign-in — the first factor alone */}
+      <div class="w-full flex-1 overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40">
+        <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="ml-2 font-mono text-xs text-slate-500">{copy.labels.signin}</span>
+        </div>
+        <div class="px-4 py-5 font-mono text-sm">
+          <span class="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">{copy.labels.password}</span>
+          <span class="ml-2 text-emerald-400">✓</span>
+        </div>
+      </div>
+
+      <span aria-hidden="true" class="shrink-0 self-center rounded-full border border-slate-700 bg-slate-950 px-3 py-1 font-mono text-lg text-slate-500 rotate-90 lg:rotate-0">→</span>
+
+      {/* the step-up challenge — the sensitive operation asks */}
+      <div class="w-full flex-1 overflow-hidden rounded-xl border border-amber-500/30 bg-slate-900/80 shadow-lg shadow-black/40">
+        <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="ml-2 font-mono text-xs text-slate-500">{copy.labels.challenge}</span>
+        </div>
+        <div class="px-4 py-5 font-mono text-sm">
+          <span class="rounded bg-amber-500/10 px-1.5 py-0.5 text-amber-300">{copy.labels.passkey}</span>
+        </div>
+      </div>
+
+      <span aria-hidden="true" class="shrink-0 self-center rounded-full border border-slate-700 bg-slate-950 px-3 py-1 font-mono text-lg text-slate-500 rotate-90 lg:rotate-0">→</span>
+
+      {/* verified — the operation executes */}
+      <div class="w-full flex-1 overflow-hidden rounded-xl border border-emerald-500/30 bg-slate-900/80 shadow-lg shadow-black/40">
+        <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="ml-2 font-mono text-xs text-slate-500">{copy.labels.verified}</span>
+        </div>
+        <div class="px-4 py-5 font-mono text-sm">
+          <span class="text-emerald-400">✓ verified</span>
+        </div>
+      </div>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-400">{copy.caption}</p>
+  </div>
+</div>

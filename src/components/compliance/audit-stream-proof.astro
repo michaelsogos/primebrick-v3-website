@@ -1,0 +1,68 @@
+---
+/**
+ * ISO/IEC 27701 — the audit stream skeleton visual. One wide frame: write-once
+ * entries produced continuously as a byproduct of operation — timestamps, actors,
+ * actions sealed in the trail. Self-explaining evidence that never stopped.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getVisualCopy } from '../../i18n/compliance/copy-privacy-visuals';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getVisualCopy(lang, 'iso-27701');
+
+const entries = [
+  { ts: '2026-12-19 09:14:33', actor: 'm.rossi', action: 'ACCESS', target: 'customer#4182', tone: 'sky' },
+  { ts: '2026-12-19 09:31:07', actor: 'system', action: 'UPDATE', target: 'consent#291', tone: 'slate' },
+  { ts: '2026-12-19 10:02:51', actor: 'l.bianchi', action: 'EXPORT', target: 'subject#77', tone: 'sky' },
+  { ts: '2026-12-19 11:47:19', actor: 'system', action: 'ANONYMIZE', target: 'customer#3901', tone: 'rose' },
+] as const;
+
+const toneClasses: Record<string, string> = {
+  sky: 'bg-sky-500/10 text-sky-300',
+  slate: 'bg-slate-500/10 text-slate-300',
+  rose: 'bg-rose-500/10 text-rose-300',
+};
+---
+
+<div data-proof="audit-stream" class="px-6 pb-14">
+  <div class="mx-auto max-w-5xl">
+    <div class="overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40">
+      <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="ml-2 font-mono text-xs text-slate-500">{copy.labels.frame}</span>
+      </div>
+      <div class="divide-y divide-slate-800/70">
+        {
+          entries.map((entry) => (
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-4 py-2.5">
+              <span class="font-mono text-xs text-slate-500">{entry.ts}</span>
+              <span class="w-20 font-mono text-xs text-slate-400">{entry.actor}</span>
+              <span class={`rounded px-1.5 py-0.5 font-mono text-xs font-semibold ${toneClasses[entry.tone]}`}>{entry.action}</span>
+              <span class="font-mono text-xs text-slate-400">{entry.target}</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="ml-auto h-3 w-3 shrink-0 text-slate-600"
+                aria-hidden="true"
+              >
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-400">{copy.caption}</p>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+---
+/**
+ * SOC 2 — the continuous evidence stream skeleton visual. Self-explaining:
+ * sealed audit events flowing day after day, and a highlighted window showing
+ * that ANY sample the auditor picks finds the same density of evidence.
+ * Frame anatomy replicated from art32-fle-proof.astro.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getSecurityVisualCopy } from '../../i18n/compliance/copy-security-visuals';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getSecurityVisualCopy(lang, 'soc-2');
+
+const events = [
+  { ts: '2026-11-03 09:14', actor: 'user:admin', action: 'UPDATE', entity: 'invoice:1042', sample: false },
+  { ts: '2026-11-03 09:31', actor: 'svc:herald', action: 'SEND', entity: 'mail:batch-77', sample: false },
+  { ts: '2026-12-19 08:02', actor: 'user:ops-42', action: 'ACCESS', entity: 'customer:8841', sample: true },
+  { ts: '2026-12-19 08:02', actor: 'svc:chancellor', action: 'EXECUTE', entity: 'job:erp-sync', sample: true },
+  { ts: '2026-12-19 08:03', actor: 'user:ops-42', action: 'EXPORT', entity: 'dsr:req-2291', sample: true },
+  { ts: '2027-02-11 17:44', actor: 'user:admin', action: 'DELETE', entity: 'session:expired', sample: false },
+];
+---
+
+<div data-proof="evidence-stream" class="px-6 pb-14">
+  <div class="mx-auto max-w-5xl">
+    <div class="overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40">
+      <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="ml-2 font-mono text-xs text-slate-500">{copy.labels.frame}</span>
+      </div>
+      <div class="divide-y divide-slate-800/70">
+        {
+          events.map((ev) => (
+            <div class:list={['flex flex-wrap items-baseline gap-x-4 gap-y-1 px-4 py-2', ev.sample && 'bg-rose-500/5']}>
+              <span class="font-mono text-xs text-slate-500">{ev.ts}</span>
+              <span class="font-mono text-xs text-slate-400">{ev.actor}</span>
+              <span class="rounded bg-rose-500/10 px-1.5 py-0.5 font-mono text-xs font-semibold text-rose-300">{ev.action}</span>
+              <span class="font-mono text-xs text-slate-400">{ev.entity}</span>
+              <svg class="ml-auto h-3.5 w-3.5 shrink-0 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+          ))
+        }
+      </div>
+      <div class="border-t border-slate-800 bg-slate-950/60 px-4 py-2.5">
+        <span class="font-mono text-xs text-rose-300/80">{copy.labels.window}</span>
+      </div>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-400">{copy.caption}</p>
+  </div>
+</div>

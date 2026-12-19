@@ -1,0 +1,193 @@
+---
+/**
+ * Privacy & Data Protection — the L2 sector page (feature-website-compliance-pages.md,
+ * Part O — user-ratified 2-level IA): super-hero at top, then a series of acronym
+ * SECTION heroes ("una serie di HEROS WOW che URLANO"). Acronyms are inner-page
+ * sections reached by anchor — never routes. GDPR carries the deep canonized
+ * content (coverage map + Art. 32 + Art. 17); the other five sections render
+ * their hero — the page grows as sections canonize. Final artifact ×6.
+ */
+import { LANGUAGES, type LangCode } from '../../../../i18n/translations';
+import { getComplianceCopy, type ComplianceKey } from '../../../../i18n/compliance';
+import { getSectorHeroCopy } from '../../../../i18n/compliance/copy-sector-heroes';
+import { getGdprDeepCopy } from '../../../../i18n/compliance/copy-gdpr-deep';
+import Head from '../../../../components/astro/Head.astro';
+import TopBanner from '../../../../components/astro/TopBanner.astro';
+import Nav from '../../../../components/astro/Nav.astro';
+import Footer from '../../../../components/astro/Footer.astro';
+import CoverageMap from '../../../../components/compliance/coverage-map.astro';
+import Art32FleProof from '../../../../components/compliance/art32-fle-proof.astro';
+import Art17ErasureProof from '../../../../components/compliance/art17-erasure-proof.astro';
+import SectionMechanisms from '../../../../components/compliance/section-mechanisms.astro';
+import GpcFlowProof from '../../../../components/compliance/gpc-flow-proof.astro';
+import AuditStreamProof from '../../../../components/compliance/audit-stream-proof.astro';
+import InfrastructureBoundaryProof from '../../../../components/compliance/infrastructure-boundary-proof.astro';
+import ErasureCopiesProof from '../../../../components/compliance/erasure-copies-proof.astro';
+import OpenExitProof from '../../../../components/compliance/open-exit-proof.astro';
+import type { PrivacySectionKey } from '../../../../i18n/compliance/copy-privacy-sections';
+import { getPrivacyClosingCopy } from '../../../../i18n/compliance/copy-privacy-closing';
+
+const SECTION_VISUALS = {
+  'ccpa-cpra': GpcFlowProof,
+  'iso-27701': AuditStreamProof,
+  'iso-27018': InfrastructureBoundaryProof,
+  'iso-27555': ErasureCopiesProof,
+  'eu-data-act': OpenExitProof,
+} as const;
+import { translations } from '../../../../i18n/translations';
+import '../../../../styles/global.css';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return LANGUAGES.map((lang) => ({
+    params: { lang: lang.code === 'en' ? 'en' : lang.code },
+  }));
+}
+
+const { lang } = Astro.params;
+const langCode = (lang ?? 'en') as LangCode;
+const t = translations[langCode] ?? translations.en;
+const cc = getComplianceCopy(langCode);
+const hero = getSectorHeroCopy(langCode, 'privacy')!;
+const gdpr = getGdprDeepCopy(langCode);
+const closing = getPrivacyClosingCopy(langCode);
+const sector = cc.sectors.privacy;
+const isEn = langCode === 'en';
+const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
+
+const MEMBERS: { key: ComplianceKey; anchor: string }[] = [
+  { key: 'gdpr', anchor: 'gdpr' },
+  { key: 'ccpa-cpra', anchor: 'ccpa-cpra' },
+  { key: 'iso-27701', anchor: 'iso-27701' },
+  { key: 'iso-27018', anchor: 'iso-27018' },
+  { key: 'iso-27555', anchor: 'iso-27555' },
+  { key: 'eu-data-act', anchor: 'eu-data-act' },
+];
+
+const metaTitles: Record<LangCode, string> = {
+  en: 'PrimeBrick — Privacy & Data Protection compliance',
+  it: 'PrimeBrick — Compliance Privacy e protezione dei dati',
+  de: 'PrimeBrick — Datenschutz-Compliance',
+  fr: 'PrimeBrick — Conformité confidentialité et protection des données',
+  es: 'PrimeBrick — Cumplimiento de privacidad y protección de datos',
+  pt: 'PrimeBrick — Conformidade de privacidade e proteção de dados',
+};
+---
+
+<!doctype html>
+<html lang={langCode}>
+  <head>
+    <Head lang={langCode} title={metaTitles[langCode] ?? metaTitles.en} description={hero.intro} pagePath="compliance/privacy" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-blue-500/10 blur-[120px]"></div>
+      <div class="absolute top-1/2 -right-40 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[100px]"></div>
+      <div class="absolute bottom-0 -left-40 h-[400px] w-[400px] rounded-full bg-violet-500/10 blur-[100px]"></div>
+    </div>
+
+    <TopBanner text={t.banner.text} href={investorsHref} />
+    <Nav currentLang={langCode} activeCompliance="privacy" />
+
+    <main class="relative z-10">
+      {/* ═══ SUPER-HERO — sector-level identity; closes with the CTAs (user 2026-12-19) ═══ */}
+      <section class="px-6 pt-20 pb-16">
+        <div class="mx-auto max-w-5xl">
+          <p class="font-mono text-xs tracking-widest text-blue-400/80 uppercase">{hero.eyebrow}</p>
+          <h1 class="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{sector.name}</h1>
+          <p class="mt-6 max-w-3xl text-2xl font-medium text-blue-300">{hero.tagline}</p>
+          <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">{hero.intro}</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href={`/${langCode}/contact/`}
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              {t.nav.contact}
+            </a>
+            <a
+              href="https://docs.primebrick.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neutral-100 to-neutral-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:from-white hover:to-neutral-300 hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /><path d="M16 12h2" /><path d="M16 8h2" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /><path d="M6 12h2" /><path d="M6 8h2" /></svg>
+              {t.finalCta.ctaDocs}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ SECTION: GDPR — the deep one ═══ */}
+      <div id="gdpr" class="scroll-mt-24 border-t border-slate-800/70">
+        {/* section hero — the wow series opener */}
+        <section class="px-6 pt-16 pb-4">
+          <div class="mx-auto max-w-5xl">
+            <div class="flex flex-wrap items-center gap-4">
+              <h2 class="text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">GDPR</h2>
+              <span class="rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 font-mono text-xs text-blue-300">
+                {gdpr.regBadge}
+              </span>
+            </div>
+            <p class="mt-6 max-w-3xl text-2xl font-medium text-blue-300">{gdpr.tagline}</p>
+            <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">{gdpr.intro}</p>
+          </div>
+        </section>
+        <CoverageMap lang={langCode} />
+        <Art32FleProof lang={langCode} />
+        <Art17ErasureProof lang={langCode} />
+      </div>
+
+      {/* ═══ SECTIONS: the remaining five — hero series + demand→mechanism entries ═══ */}
+      {
+        MEMBERS.filter((m) => m.key !== 'gdpr').map((member) => {
+          const tile = cc.tiles[member.key];
+          const Visual = SECTION_VISUALS[member.key as PrivacySectionKey];
+          return (
+            <div id={member.anchor} class="scroll-mt-24 border-t border-slate-800/70">
+              <section class="px-6 pt-16 pb-2">
+                <div class="mx-auto max-w-5xl">
+                  <h2 class="text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">{tile.name}</h2>
+                  <p class="mt-6 max-w-3xl text-xl font-medium text-blue-300/90">{tile.tagline}</p>
+                  <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-400">{tile.desc}</p>
+                </div>
+              </section>
+              <SectionMechanisms lang={langCode} section={member.key as PrivacySectionKey} />
+              <Visual lang={langCode} />
+            </div>
+          );
+        })
+      }
+
+      {/* ═══ CLOSING — the thesis lands, the page never strands the reader ═══ */}
+      <section class="border-t border-slate-800/70 px-6 py-24" data-closing>
+        <div class="mx-auto max-w-4xl text-center">
+          <p class="text-3xl font-bold leading-snug sm:text-4xl md:text-5xl" style="background-image:linear-gradient(to right,#7dd3fc,#f0abfc 50%,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent">
+            {closing.line1}<br />{closing.line2}
+          </p>
+          <p class="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-slate-400">{closing.support}</p>
+          <div class="mt-10 flex flex-wrap justify-center gap-4">
+            <a
+              href={`/${langCode}/contact/`}
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              {t.nav.contact}
+            </a>
+            <a
+              href="https://docs.primebrick.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neutral-100 to-neutral-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:from-white hover:to-neutral-300 hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /><path d="M16 12h2" /><path d="M16 8h2" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /><path d="M6 12h2" /><path d="M6 8h2" /></svg>
+              {t.finalCta.ctaDocs}
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer currentLang={langCode} />
+  </body>
+</html>

@@ -1,0 +1,726 @@
+---
+/**
+ * ATTACK TIMELINE PROOF — section 5 of the soc-deep preview.
+ *
+ * The asymmetry is the thesis: the wire never learns the reason (byte-
+ * identical 401 for wrong-password / no-such-user / account-locked —
+ * even fake passkey options for unknown users), while the audit plane
+ * preserves every true reason in immutable rows. Then the governed
+ * lockout fires once per freeze window and the victim is notified —
+ * and even past the password, destructive operations require a fresh
+ * single-use MFA step-up.
+ *
+ * Census file:line (2026-12-18):
+ *   - be-v3 src/modules/auth/services/auth-session.service.ts:510-527
+ *     (R18 uniform contract — never the verbatim reason on the wire)
+ *   - be-v3 src/controllers/http/__tests__/auth-uniform-responses.spec.ts
+ *     (byte-identity proven on the live stack, fake webauthn options)
+ *   - be-v3 src/modules/auth/services/user-locked-events.ts
+ *     (governed USER_LOCKED event — onset-gated, recipient locale)
+ *   - be-v3 src/modules/auth/mfa-step-up.middleware.ts
+ *     (single-use action authorization consumed at the door)
+ *   - fe-v3 src/lib/components/auth/MfaStepUpDialog.svelte
+ *     (the REAL step-up surface)
+ *   - be-v3 db-meta patches 00000000000001/2 (the real labels, en+it)
+ *   - OWASP A07:2021 verbatim: "the same messages for all outcomes" +
+ *     "log all failures and alert administrators"
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const itCopy = {
+      titleAccent: 'L\u2019attaccante non scopre nulla,',
+      titlePost: ' la piattaforma registra tutto.',
+      hook: 'OWASP prescrive gli stessi messaggi per ogni esito — qui le risposte non sono solo simili: sono identiche al byte, perché il canale non conosce mai la ragione.',
+      para: 'Ogni tentativo fallito produce la stessa identica risposta — e una riga forense con la ragione vera. Quando scatta il blocco la vittima viene avvisata; e anche oltre la password, le operazioni che contano chiedono una verifica fresca, monouso, ogni volta.',
+      facts: [
+        {
+          lead: 'Una risposta per ogni fallimento.',
+          body: 'Password sbagliata, utente inesistente, account appena bloccato — lo stesso 401, byte per byte. Persino la cerimonia passkey conia opzioni finte ma ben formate per gli utenti che non esistono: nessun oracolo su tutta la superficie di autenticazione.',
+        },
+        {
+          lead: 'Il dettaglio perso sopravvive dove serve.',
+          body: 'Ogni fallimento scrive una riga immutabile nella tabella degli eventi di autenticazione, con la ragione macchina verbatim: righe identiche sul canale portano verità diverse nel piano di audit. La tabella è essa stessa un log di audit — non esiste update, non esiste delete.',
+        },
+        {
+          lead: 'Il blocco è un evento, non una riga di log.',
+          body: 'Quando scatta il freeze, l\u2019evento governato USER_LOCKED parte una volta sola per finestra di blocco — e la vittima viene notificata, nella sua lingua. Chi subisce l\u2019attacco lo sa subito; chi lo porta non sa niente.',
+        },
+        {
+          lead: 'Il secondo muro è nuovo ogni volta.',
+          body: 'Le operazioni distruttive — cancellare un\u2019organizzazione, ripulire le mappature dei ruoli, eliminazioni massive — richiedono uno step-up MFA: un\u2019autorizzazione monouso consumata alla porta. La sessione da sola non basta, nemmeno una rubata.',
+        },
+        {
+          lead: 'Il controllo che OWASP nomina.',
+          body: 'A07:2021 prescrive hardening contro l\u2019enumerazione "using the same messages for all outcomes", il limite ai tentativi falliti, il log di ogni fallimento con alert. Tre prescrizioni, tre meccanismi — tutti verificati sullo stack reale.',
+        },
+      ],
+      factorLabel: 'Seleziona app OTP',
+      dlgTitle: 'Verifica la tua identità',
+      dlgGo: 'Verifica e continua',
+      delTitle: 'Eliminare l\u2019organizzazione?',
+      delBody: 'Questa azione non può essere annullata. L\u2019organizzazione e i suoi dati verranno rimossi.',
+      delCancel: 'Annulla',
+      delConfirm: 'Elimina',
+    };
+const enCopy = {
+      titleAccent: 'The attacker learns nothing,',
+      titlePost: ' the platform records everything.',
+      hook: 'OWASP prescribes the same messages for all outcomes — here the responses are not just similar: they are byte-identical, because the wire never learns the reason.',
+      para: 'Every failed attempt produces the same identical response — and a forensic row carrying the true reason. When the lockout trips the victim is told; and even past the password, the operations that matter demand a fresh single-use verification, every time.',
+      facts: [
+        {
+          lead: 'One response for every failure.',
+          body: 'Wrong password, no such user, account just locked — the same 401, byte for byte. Even the passkey ceremony mints fake yet well-formed options for users who do not exist: no oracle anywhere on the authentication surface.',
+        },
+        {
+          lead: 'The lost detail survives where it is needed.',
+          body: 'Every failure writes an immutable row in the authentication events table, carrying the machine-verbatim reason: rows identical on the wire carry different truths in the audit plane. The table is itself an audit log — there is no update, there is no delete.',
+        },
+        {
+          lead: 'The lockout is an event, not a log line.',
+          body: 'When the freeze trips, the governed USER_LOCKED event fires once per freeze window — and the victim is notified, in their own language. Whoever suffers the attack knows at once; whoever carries it out knows nothing.',
+        },
+        {
+          lead: 'The second wall is fresh every time.',
+          body: 'Destructive operations — deleting an organization, purging role mappings, bulk deletes — require an MFA step-up: a single-use authorization consumed at the door. The session alone never suffices, not even a stolen one.',
+        },
+        {
+          lead: 'The control OWASP names.',
+          body: 'A07:2021 prescribes hardening against enumeration "using the same messages for all outcomes", limiting failed attempts, logging all failures and alerting. Three prescriptions, three mechanisms — all verified on the live stack.',
+        },
+      ],
+      factorLabel: 'Select OTP app',
+      dlgTitle: 'Verify your identity',
+      dlgGo: 'Verify and continue',
+      delTitle: 'Delete the organization?',
+      delBody: 'This action cannot be undone. The organization and its data will be removed.',
+      delCancel: 'Cancel',
+      delConfirm: 'Delete',
+    };
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titleAccent: 'Der Angreifer erfährt nichts,',
+      titlePost: ' die Plattform zeichnet alles auf.',
+      hook: 'OWASP schreibt dieselben Nachrichten für jeden Ausgang vor — hier sind die Antworten nicht nur ähnlich: sie sind byte-identisch, weil der Kanal den Grund niemals kennt.',
+      para: 'Jeder fehlgeschlagene Versuch produziert dieselbe identische Antwort — und eine forensische Zeile mit dem wahren Grund. Wenn die Sperrung auslöst, wird das Opfer benachrichtigt; und auch jenseits des Passworts verlangen die Operationen, die zählen, eine frische, einmalige Verifizierung, jedes Mal.',
+      facts: [
+        {
+          lead: 'Eine Antwort für jeden Fehlschlag.',
+          body: 'Falsches Passwort, nicht existierender Benutzer, gerade gesperrter Account — derselbe 401, Byte für Byte. Sogar die Passkey-Zeremonie prägt gefälschte, aber wohlgeformte Optionen für Benutzer, die nicht existieren: kein Orakel auf der gesamten Authentifizierungsoberfläche.',
+        },
+        {
+          lead: 'Das verlorene Detail überlebt dort, wo es gebraucht wird.',
+          body: 'Jeder Fehlschlag schreibt eine unveränderliche Zeile in die Tabelle der Authentifizierungsereignisse, mit dem maschinellen Grund verbatim: identische Zeilen im Kanal tragen verschiedene Wahrheiten in der Audit-Ebene. Die Tabelle ist selbst ein Audit-Log — es gibt kein update, es gibt kein delete.',
+        },
+        {
+          lead: 'Die Sperrung ist ein Ereignis, keine Log-Zeile.',
+          body: 'Wenn der Freeze auslöst, wird das governierte Ereignis USER_LOCKED ein einziges Mal pro Sperrfenster ausgelöst — und das Opfer wird benachrichtigt, in seiner Sprache. Wer den Angriff erleidet, weiß sofort Bescheid; wer ihn ausführt, weiß nichts.',
+        },
+        {
+          lead: 'Die zweite Mauer ist jedes Mal neu.',
+          body: 'Destruktive Operationen — eine Organisation löschen, die Rollen-Mappings bereinigen, Massenlöschungen — verlangen ein MFA-Step-up: eine einmalige Autorisierung, die an der Tür verbraucht wird. Die Session allein reicht nicht, nicht einmal eine gestohlene.',
+        },
+        {
+          lead: 'Die Kontrolle, die OWASP benennt.',
+          body: 'A07:2021 schreibt Härtung gegen Enumeration vor, "using the same messages for all outcomes", das Limit der fehlgeschlagenen Versuche, das Log jedes Fehlschlags mit Alert. Drei Vorschriften, drei Mechanismen — alle auf dem echten Stack verifiziert.',
+        },
+      ],
+      factorLabel: 'OTP-App auswählen',
+      dlgTitle: 'Identität verifizieren',
+      dlgGo: 'Verifizieren und fortfahren',
+      delTitle: 'Organisation löschen?',
+      delBody: 'Diese Aktion kann nicht rückgängig gemacht werden. Die Organisation und ihre Daten werden entfernt.',
+      delCancel: 'Abbrechen',
+      delConfirm: 'Löschen',
+    },
+  es: {
+      titleAccent: 'El atacante no descubre nada,',
+      titlePost: ' la plataforma lo registra todo.',
+      hook: 'OWASP prescribe los mismos mensajes para cada resultado — aquí las respuestas no son solo similares: son idénticas al byte, porque el canal nunca conoce la razón.',
+      para: 'Cada intento fallido produce la misma idéntica respuesta — y una línea forense con la razón verdadera. Cuando se dispara el bloqueo la víctima es avisada; e incluso más allá de la contraseña, las operaciones que importan piden una verificación fresca, de un solo uso, cada vez.',
+      facts: [
+        {
+          lead: 'Una respuesta para cada fallo.',
+          body: 'Contraseña incorrecta, usuario inexistente, cuenta recién bloqueada — el mismo 401, byte por byte. Incluso la ceremonia passkey acuña opciones falsas pero bien formadas para los usuarios que no existen: ningún oráculo en toda la superficie de autenticación.',
+        },
+        {
+          lead: 'El detalle perdido sobrevive donde hace falta.',
+          body: 'Cada fallo escribe una fila inmutable en la tabla de eventos de autenticación, con la razón máquina verbatim: filas idénticas en el canal llevan verdades diferentes en el plano de audit. La tabla es ella misma un log de audit — no existe update, no existe delete.',
+        },
+        {
+          lead: 'El bloqueo es un evento, no una línea de log.',
+          body: 'Cuando se dispara el freeze, el evento gobernado USER_LOCKED se emite una sola vez por ventana de bloqueo — y la víctima es notificada, en su idioma. Quien sufre el ataque lo sabe enseguida; quien lo ejecuta no sabe nada.',
+        },
+        {
+          lead: 'El segundo muro es nuevo cada vez.',
+          body: 'Las operaciones destructivas — eliminar una organización, purgar los mapeos de roles, eliminaciones masivas — requieren un step-up MFA: una autorización de un solo uso consumida en la puerta. La sesión sola no basta, ni siquiera una robada.',
+        },
+        {
+          lead: 'El control que OWASP nombra.',
+          body: 'A07:2021 prescribe hardening contra la enumeración "using the same messages for all outcomes", el límite de intentos fallidos, el log de cada fallo con alerta. Tres prescripciones, tres mecanismos — todos verificados en el stack real.',
+        },
+      ],
+      factorLabel: 'Seleccionar app OTP',
+      dlgTitle: 'Verifica tu identidad',
+      dlgGo: 'Verificar y continuar',
+      delTitle: '¿Eliminar la organización?',
+      delBody: 'Esta acción no se puede deshacer. La organización y sus datos serán eliminados.',
+      delCancel: 'Cancelar',
+      delConfirm: 'Eliminar',
+    },
+  pt: {
+      titleAccent: 'O atacante não descobre nada,',
+      titlePost: ' a plataforma registra tudo.',
+      hook: 'OWASP prescreve as mesmas mensagens para cada resultado — aqui as respostas não são apenas similares: são idênticas ao byte, porque o canal nunca conhece a razão.',
+      para: 'Cada tentativa falhada produz a mesma idêntica resposta — e uma linha forense com a razão verdadeira. Quando o bloqueio dispara a vítima é avisada; e mesmo além da senha, as operações que importam pedem uma verificação fresca, de uso único, a cada vez.',
+      facts: [
+        {
+          lead: 'Uma resposta para cada falha.',
+          body: 'Senha errada, usuário inexistente, conta recém-bloqueada — o mesmo 401, byte por byte. Até a cerimônia passkey cunha opções falsas mas bem formadas para os usuários que não existem: nenhum oráculo em toda a superfície de autenticação.',
+        },
+        {
+          lead: 'O detalhe perdido sobrevive onde é preciso.',
+          body: 'Cada falha escreve uma linha imutável na tabela de eventos de autenticação, com a razão máquina verbatim: linhas idênticas no canal carregam verdades diferentes no plano de audit. A tabela é ela mesma um log de audit — não existe update, não existe delete.',
+        },
+        {
+          lead: 'O bloqueio é um evento, não uma linha de log.',
+          body: 'Quando o freeze dispara, o evento governado USER_LOCKED é emitido uma única vez por janela de bloqueio — e a vítima é notificada, no seu idioma. Quem sofre o ataque fica sabendo na hora; quem ataca não fica sabendo de nada.',
+        },
+        {
+          lead: 'A segunda muralha é nova a cada vez.',
+          body: 'As operações destrutivas — excluir uma organização, purgar os mapeamentos de papéis, exclusões em massa — exigem um step-up MFA: uma autorização de uso único consumida na porta. A sessão sozinha não basta, nem mesmo uma roubada.',
+        },
+        {
+          lead: 'O controle que o OWASP nomeia.',
+          body: 'A07:2021 prescreve hardening contra enumeração "using the same messages for all outcomes", o limite de tentativas falhadas, o log de cada falha com alerta. Três prescrições, três mecanismos — todos verificados no stack real.',
+        },
+      ],
+      factorLabel: 'Selecionar app OTP',
+      dlgTitle: 'Verifique a sua identidade',
+      dlgGo: 'Verificar e continuar',
+      delTitle: 'Eliminar a organização?',
+      delBody: 'Esta ação não pode ser anulada. A organização e os seus dados serão removidos.',
+      delCancel: 'Cancelar',
+      delConfirm: 'Eliminar',
+    },
+  fr: {
+      titleAccent: 'L\u2019attaquant ne découvre rien,',
+      titlePost: ' la plateforme enregistre tout.',
+      hook: 'OWASP prescrit les mêmes messages pour chaque issue — ici les réponses ne sont pas seulement similaires : elles sont identiques à l\u2019octet, parce que le canal ne connaît jamais la raison.',
+      para: 'Chaque tentative échouée produit la même réponse identique — et une ligne forensique avec la vraie raison. Quand le blocage se déclenche, la victime est prévenue ; et même au-delà du mot de passe, les opérations qui comptent demandent une vérification fraîche, à usage unique, chaque fois.',
+      facts: [
+        {
+          lead: 'Une réponse pour chaque échec.',
+          body: 'Mot de passe erroné, utilisateur inexistant, compte fraîchement bloqué — le même 401, octet par octet. Même la cérémonie passkey frappe des options fausses mais bien formées pour les utilisateurs qui n\u2019existent pas : aucun oracle sur toute la surface d\u2019authentification.',
+        },
+        {
+          lead: 'Le détail perdu survit là où il sert.',
+          body: 'Chaque échec écrit une ligne immuable dans la table des événements d\u2019authentification, avec la raison machine verbatim : des lignes identiques sur le canal portent des vérités différentes dans le plan d\u2019audit. La table est elle-même un log d\u2019audit — pas d\u2019update, pas de delete.',
+        },
+        {
+          lead: 'Le blocage est un événement, pas une ligne de log.',
+          body: 'Quand le freeze se déclenche, l\u2019événement gouverné USER_LOCKED part une seule fois par fenêtre de blocage — et la victime est notifiée, dans sa langue. Qui subit l\u2019attaque le sait tout de suite ; qui la mène ne sait rien.',
+        },
+        {
+          lead: 'Le second mur est nouveau à chaque fois.',
+          body: 'Les opérations destructives — supprimer une organisation, purger les mappings de rôles, suppressions massives — exigent un step-up MFA : une autorisation à usage unique consommée à la porte. La session seule ne suffit pas, même volée.',
+        },
+        {
+          lead: 'Le contrôle qu\u2019OWASP nomme.',
+          body: 'A07:2021 prescrit le durcissement contre l\u2019énumération "using the same messages for all outcomes", la limite des tentatives échouées, le log de chaque échec avec alerte. Trois prescriptions, trois mécanismes — tous vérifiés sur le stack réel.',
+        },
+      ],
+      factorLabel: 'Sélectionner l\u2019application OTP',
+      dlgTitle: 'Vérifiez votre identité',
+      dlgGo: 'Vérifier et continuer',
+      delTitle: 'Supprimer l\u2019organisation ?',
+      delBody: 'Cette action ne peut pas être annulée. L\u2019organisation et ses données seront supprimées.',
+      delCancel: 'Annuler',
+      delConfirm: 'Supprimer',
+    },
+};
+const copy = COPY[lang] ?? COPY.en;
+
+const ATTEMPTS = [1, 2, 3];
+// census-shaped stereotype — auth_events columns verbatim (init_database.sql:23-33):
+// event_at timestamptz ISO, attempted_username, ip_address inet (RFC 5737
+// documentation ranges = stereotyping-grade honest ips), failure_reason as
+// skeleton (the IdP-verbatim text is long — the key is real, the value is chrome).
+// The victim is the same cross-section stereotype; the attacker is one source.
+const VICTIM = 'elena.ferrari@example.com';
+const LOG_LINES = [
+  { ts: '2026-12-18T09:11:32Z', event: 'login', ip: '192.0.2.14', ok: true, reasonWidth: '' },
+  { ts: '2026-12-18T09:14:03Z', event: 'login_failed', ip: '203.0.113.7', ok: false, reasonWidth: '16%' },
+  { ts: '2026-12-18T09:14:11Z', event: 'login_failed', ip: '203.0.113.7', ok: false, reasonWidth: '24%' },
+  { ts: '2026-12-18T09:14:19Z', event: 'login_failed', ip: '203.0.113.7', ok: false, reasonWidth: '19%' },
+];
+---
+
+<section class="px-6 py-24" data-proof="attack-timeline">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #f87171, #dc2626); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 146, 60, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the attack stereotyped in three acts -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="attack-timeline">
+
+        <!-- ACT 1 — the probe: what the attacker gets -->
+        <div class="act" data-attack-panel="probe">
+          <div class="probe-inner">
+            <div class="probe-login">
+              <div data-skeleton class="skl" style="width: 58%;"></div>
+              <div data-skeleton class="skl" style="width: 58%;"></div>
+              <div data-skeleton class="skl skl-btn" style="width: 42%;"></div>
+            </div>
+            <svg class="probe-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <div class="probe-flow">
+              {ATTEMPTS.map((_, i) => (
+                <div class="probe-attempt">
+                  <span class="resp-chip" data-uniform-response>401 · /errors/authentication-failed</span>
+                  {i < ATTEMPTS.length - 1 && (
+                    <svg class="ic-eq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14"/><path d="M5 15h14"/></svg>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="act-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+
+        <!-- ACT 2 — the truth: what the audit plane keeps -->
+        <div class="act" data-attack-panel="truth">
+          <div class="log-stream" data-log-stream>
+            {LOG_LINES.map((line) => (
+              <div class="log-line" data-log-line>
+                <span class="log-ts">{line.ts}</span>
+                <span class={line.ok ? 'log-event ev-ok' : 'log-event ev-fail'}>{line.event}</span>
+                <span class="log-kv">user=<span class="log-v">{VICTIM}</span></span>
+                <span class="log-kv">ip=<span class="log-v">{line.ip}</span></span>
+                {!line.ok && (
+                  <span class="log-kv log-reason">failure_reason=<span data-skeleton class="skl skl-inline" style={`width: ${line.reasonWidth};`}></span></span>
+                )}
+              </div>
+            ))}
+            <div class="log-line log-locked" data-log-line>
+              <span class="log-ts">2026-12-18T09:14:19Z</span>
+              <span class="log-event ev-locked">events.api.user_profile.on.locked</span>
+              <svg class="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="act-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+
+        <!-- ACT 3 — the wall: the real step-up dialog, stereotyped -->
+        <div class="act" data-attack-panel="wall">
+          <div class="wall-stage">
+            <!-- delete confirmation — destructive BorderedDialog, dev-c canon verbatim -->
+            <div data-delete-dialog class="dlg dlg-delete">
+              <div class="strip strip-destructive"></div>
+              <div class="dlg-body">
+                <div class="dlg-title">{copy.delTitle}</div>
+                <div class="dlg-text">{copy.delBody}</div>
+                <div class="dlg-actions">
+                  <span class="btn btn-ghost">{copy.delCancel}</span>
+                  <span class="btn btn-destructive">{copy.delConfirm}</span>
+                </div>
+              </div>
+            </div>
+            <!-- OTP step-up — overlaid right+lower over the delete button area, dev-c canon -->
+            <div data-otp-dialog class="dlg dlg-otp">
+              <div class="strip strip-verify"></div>
+              <div class="dlg-body">
+                <div class="otp-head">
+                  <span class="otp-shield">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                  </span>
+                  <div class="dlg-title">{copy.dlgTitle}</div>
+                </div>
+                <div class="otp-cells">
+                  <span data-otp-cell class="cell cell-filled">4</span>
+                  <span data-otp-cell class="cell cell-filled">9</span>
+                  <span data-otp-cell class="cell cell-filled">2</span>
+                  <span class="otp-dash">–</span>
+                  <span data-otp-cell class="cell cell-active"></span>
+                  <span data-otp-cell class="cell cell-empty"></span>
+                  <span data-otp-cell class="cell cell-empty"></span>
+                </div>
+                <div class="otp-verify-row">
+                  <span class="btn btn-verify">{copy.dlgGo}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .rec-frame {
+    container-type: inline-size;
+    border-radius: 1rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(2, 6, 23, 0.6);
+    overflow: hidden;
+  }
+  .rec-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.6cqi;
+    padding: 3.2cqi;
+    font-size: 2.95cqi;
+  }
+  .skl {
+    height: 0.72cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.25);
+  }
+  .skl-inline {
+    margin: 0;
+    flex-shrink: 1;
+    min-width: 2cqi;
+  }
+  .skl-btn {
+    height: 1.6cqi;
+    border-radius: 0.8cqi;
+    background: rgba(100, 116, 139, 0.18);
+  }
+
+  /* ── the three acts — horizontal flow with arrows ── */
+  .act {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2cqi;
+    border: 1px solid rgba(51, 65, 85, 0.4);
+    border-radius: 1.2cqi;
+    padding: 2.8cqi;
+    background: rgba(15, 23, 42, 0.45);
+  }
+  .act-arrow {
+    align-self: center;
+    flex-shrink: 0;
+    width: 2.6cqi;
+    color: rgba(251, 146, 60, 0.55);
+  }
+  .act-arrow svg {
+    width: 100%;
+    height: auto;
+    transform: rotate(90deg);
+  }
+
+  /* act 1 — the probe */
+  .probe-inner {
+    display: flex;
+    align-items: center;
+    gap: 2cqi;
+  }
+  .probe-arrow {
+    width: 2.8cqi;
+    height: auto;
+    color: rgba(251, 146, 60, 0.55);
+    flex-shrink: 0;
+  }
+  .probe-login {
+    flex: 0 0 26%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4cqi;
+    padding: 2cqi;
+    border: 1px dashed rgba(100, 116, 139, 0.3);
+    border-radius: 0.9cqi;
+  }
+  .probe-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 1cqi;
+  }
+  .probe-attempt {
+    display: flex;
+    align-items: center;
+    gap: 1.2cqi;
+  }
+  .resp-chip {
+    flex: 1;
+    font-family: ui-monospace, monospace;
+    font-size: 0.66em;
+    letter-spacing: 0.02em;
+    color: #fca5a5;
+    background: rgba(127, 29, 29, 0.25);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    border-radius: 0.6cqi;
+    padding: 0.8cqi 1cqi;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ic-eq {
+    width: 2.6cqi;
+    height: auto;
+    flex-shrink: 0;
+    color: rgba(248, 113, 113, 0.55);
+  }
+
+  /* act 2 — the truth: a SIEM stream, federating the auth plane and the bus.
+     Lines are long like real log lines — the stream fades at the right edge,
+     the way every log console does; nothing essential hides. */
+  .log-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1cqi;
+    padding: 1.9cqi 2cqi;
+    border-radius: 1cqi;
+    background: rgba(2, 6, 23, 0.78);
+    border: 1px solid rgba(51, 65, 85, 0.55);
+    font-family: ui-monospace, monospace;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, black 78%, transparent 99%);
+    -webkit-mask-image: linear-gradient(90deg, black 78%, transparent 99%);
+  }
+  .log-line {
+    display: flex;
+    align-items: baseline;
+    gap: 1.2cqi;
+    white-space: nowrap;
+  }
+  .log-ts {
+    color: #475569;
+    font-size: 0.54em;
+    flex-shrink: 0;
+  }
+  .log-event {
+    font-size: 0.56em;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .ev-ok {
+    color: #34d399;
+  }
+  .ev-fail {
+    color: #f87171;
+  }
+  .log-kv {
+    color: #475569;
+    font-size: 0.54em;
+    flex-shrink: 0;
+  }
+  .log-v {
+    color: #94a3b8;
+  }
+  .log-reason .skl {
+    vertical-align: middle;
+    display: inline-block;
+  }
+  .log-locked {
+    margin-top: 0.5cqi;
+    align-items: center;
+    background: rgba(127, 29, 29, 0.3);
+    border-left: 2px solid #f87171;
+    border-radius: 0.5cqi;
+    padding: 0.9cqi 1.1cqi;
+    white-space: normal;
+  }
+  .ev-locked {
+    color: #fca5a5;
+    overflow-wrap: anywhere;
+  }
+  .ic-mail {
+    width: 2.4cqi;
+    height: auto;
+    color: #7dd3fc;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  /* act 3 — the wall: the dev-c canon composition, verbatim anatomy.
+     Light BorderedDialog pair — delete-confirm destructive straight, OTP
+     overlaid right+lower covering the delete button area. Same hex, same
+     strips, same cells as use-cases/dev/mfa-stepup-proof.astro. */
+  .wall-stage {
+    position: relative;
+    width: 100%;
+    height: 52cqi;
+  }
+  .dlg {
+    position: absolute;
+    border-radius: 0.9em;
+    background: #fff;
+    overflow: hidden;
+    color: #0f172a;
+  }
+  .dlg-delete {
+    left: 1cqi;
+    top: 3cqi;
+    width: 54cqi;
+    box-shadow: 0 1.2em 3em rgba(2, 6, 23, 0.55);
+  }
+  .dlg-otp {
+    left: auto;
+    right: 0;
+    top: 17cqi;
+    width: 62cqi;
+    z-index: 2;
+    box-shadow:
+      0 1.6em 4em rgba(2, 6, 23, 0.65),
+      0 0 0 1px rgba(99, 102, 241, 0.25);
+  }
+  .strip {
+    height: 0.45em;
+  }
+  .strip-destructive {
+    background: linear-gradient(90deg, #ef4444, #f87171, #ef4444);
+  }
+  .strip-verify {
+    background: linear-gradient(90deg, #6366f1, #0ea5e9, #6366f1);
+  }
+  .dlg-body {
+    padding: 1.1em 1.2em 1.2em;
+  }
+  .dlg-title {
+    font-size: 0.95em;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .dlg-text {
+    margin-top: 0.35em;
+    font-size: 0.72em;
+    line-height: 1.55;
+    color: #64748b;
+  }
+  .dlg-actions {
+    margin-top: 0.9em;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5em;
+  }
+  .btn {
+    border-radius: 0.45em;
+    padding: 0.5em 0.95em;
+    font-size: 0.72em;
+    font-weight: 500;
+  }
+  .btn-ghost {
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #475569;
+  }
+  .btn-destructive {
+    background: #dc2626;
+    color: #fff;
+  }
+  .otp-head {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+  }
+  .otp-shield {
+    display: flex;
+    height: 2em;
+    width: 2em;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.55em;
+    background: #e0e7ff;
+    color: #4f46e5;
+    flex-shrink: 0;
+  }
+  .otp-shield svg {
+    height: 1.15em;
+    width: 1.15em;
+  }
+  .otp-cells {
+    margin-top: 0.85em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+  }
+  .cell {
+    display: flex;
+    height: 2.4em;
+    width: 2em;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.45em;
+    font-size: 0.95em;
+    font-weight: 600;
+  }
+  .cell-filled {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+  }
+  .cell-active {
+    border: 2px solid #6366f1;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  }
+  .cell-empty {
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .otp-dash {
+    color: #94a3b8;
+    font-size: 0.9em;
+  }
+  .otp-verify-row {
+    margin-top: 0.9em;
+  }
+  .btn-verify {
+    display: block;
+    width: 100%;
+    background: linear-gradient(90deg, #6366f1, #2563eb);
+    color: #fff;
+    text-align: center;
+    box-sizing: border-box;
+  }
+</style>
+

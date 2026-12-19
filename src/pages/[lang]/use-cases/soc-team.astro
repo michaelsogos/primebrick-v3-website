@@ -7,6 +7,13 @@ import Head from '../../../components/astro/Head.astro';
 import TopBanner from '../../../components/astro/TopBanner.astro';
 import Nav from '../../../components/astro/Nav.astro';
 import Footer from '../../../components/astro/Footer.astro';
+import CeremonyProof from '../../../components/use-cases/soc/ceremony-proof.astro';
+import RotationOblivionProof from '../../../components/use-cases/soc/rotation-oblivion-proof.astro';
+import AuditTrailProof from '../../../components/use-cases/soc/audit-trail-proof.astro';
+import ComplianceEvidenceProof from '../../../components/use-cases/soc/compliance-evidence-proof.astro';
+import AttackTimelineProof from '../../../components/use-cases/soc/attack-timeline-proof.astro';
+import TraceProof from '../../../components/use-cases/soc/trace-proof.astro';
+import RbacFieldProof from '../../../components/use-cases/soc/rbac-field-proof.astro';
 import '../../../styles/global.css';
 
 export const prerender = true;
@@ -107,6 +114,23 @@ const prevPersonaHref = `${useCasesHref}developer/`;
         </div>
       </section>
 
+      <CeremonyProof lang={langCode} />
+      <RotationOblivionProof lang={langCode} />
+      <AuditTrailProof lang={langCode} />
+      <ComplianceEvidenceProof lang={langCode} />
+      <AttackTimelineProof lang={langCode} />
+      <TraceProof lang={langCode} />
+      <RbacFieldProof lang={langCode} />
+
+      <section class="px-6 pb-4" data-soc-fle-link>
+        <div class="mx-auto max-w-3xl text-center">
+          <a href={'/' + langCode + '/#fle'} class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-400 transition-colors hover:text-sky-300">
+            {page.fleHomeLink}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          </a>
+        </div>
+      </section>
+
       <section class="px-6 py-16 border-t border-slate-800/30">
         <div class="mx-auto max-w-5xl">
           <h2 class="text-2xl font-bold text-white sm:text-3xl">{common.whatChangesTitle}</h2>
@@ -156,14 +180,6 @@ const prevPersonaHref = `${useCasesHref}developer/`;
               <span class="rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-sm text-rose-300">{capability}</span>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section class="px-6 py-16 border-t border-slate-800/30">
-        <div class="mx-auto max-w-3xl text-center">
-          <svg class="mx-auto h-10 w-10 text-rose-500/40" viewBox="0 0 24 24" fill="currentColor"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/></svg>
-          <blockquote class="mt-4 text-xl font-medium text-slate-200">{page.quote.text}</blockquote>
-          <div class="mt-4 text-sm text-slate-500">{page.quote.attribution}</div>
         </div>
       </section>
 

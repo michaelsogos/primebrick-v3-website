@@ -1,0 +1,44 @@
+---
+/**
+ * NIST CSF 2.0 — the five functions skeleton visual. Self-explaining: five
+ * columns, one per framework function, each carrying the construction fact
+ * that answers it. The five functions are five readings of one construction.
+ * Frame anatomy replicated from art32-fle-proof.astro.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getSecurityVisualCopy } from '../../i18n/compliance/copy-security-visuals';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getSecurityVisualCopy(lang, 'nist-csf');
+
+const functions = [
+  { name: 'IDENTIFY', fact: 'schema' },
+  { name: 'PROTECT', fact: '@FieldSecured' },
+  { name: 'DETECT', fact: 'audit stream' },
+  { name: 'RESPOND', fact: 'frozen attribution' },
+  { name: 'RECOVER', fact: 'encrypted backups' },
+];
+---
+
+<div data-proof="five-functions" class="px-6 pb-14">
+  <div class="mx-auto max-w-5xl">
+    <div class="grid gap-3 sm:grid-cols-5">
+      {
+        functions.map((fn) => (
+          <div class="overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40">
+            <div class="border-b border-slate-800 bg-slate-950/80 px-3 py-2.5 text-center">
+              <span class="font-mono text-xs font-semibold tracking-wider text-rose-300">{fn.name}</span>
+            </div>
+            <div class="px-3 py-4 text-center">
+              <span class="rounded bg-slate-800/80 px-2 py-1 font-mono text-xs text-slate-300">{fn.fact}</span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-400">{copy.caption}</p>
+  </div>
+</div>

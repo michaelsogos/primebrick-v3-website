@@ -1,0 +1,21 @@
+---
+/**
+ * Section mechanisms — the privacy adapter of the generic mechanism-entries
+ * renderer (extracted 2026-12-19 for the security page stamp). Feeds privacy
+ * copy with the blue accent — the rendered output is unchanged from the
+ * ratified anatomy. Copy lives in src/i18n/compliance/copy-privacy-sections.ts.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getPrivacySectionsCopy, type PrivacySectionKey } from '../../i18n/compliance/copy-privacy-sections';
+import MechanismEntries from './mechanism-entries.astro';
+
+interface Props {
+  lang: LangCode;
+  section: PrivacySectionKey;
+}
+const { lang, section } = Astro.props;
+const copy = getPrivacySectionsCopy(lang);
+const content = copy.sections[section];
+---
+
+<MechanismEntries entries={content.entries} whatLabel={copy.whatLabel} howLabel={copy.howLabel} scopeNote={content.scopeNote} refClass="text-blue-400" />

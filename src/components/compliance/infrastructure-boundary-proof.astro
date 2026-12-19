@@ -1,0 +1,68 @@
+---
+/**
+ * ISO/IEC 27018 — the infrastructure boundary skeleton visual. Everything the
+ * deployment owns lives INSIDE one dashed boundary (application, database,
+ * backups, keys); the third-party cloud sits outside, struck through — custody
+ * never leaves because nothing ever crosses.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getVisualCopy } from '../../i18n/compliance/copy-privacy-visuals';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getVisualCopy(lang, 'iso-27018');
+
+const tiles = [
+  { key: 'app', state: null },
+  { key: 'database', state: 'ciphertext' },
+  { key: 'backups', state: 'ciphertext' },
+  { key: 'keys', state: 'vault' },
+] as const;
+---
+
+<div data-proof="infrastructure-boundary" class="px-6 pb-14">
+  <div class="mx-auto max-w-5xl">
+    <div class="flex flex-col items-stretch gap-4 lg:flex-row lg:items-center">
+      {/* the boundary — everything inside */}
+      <div data-boundary class="flex-1 rounded-2xl border-2 border-dashed border-sky-500/40 bg-sky-500/5 p-5">
+        <p class="font-mono text-xs tracking-widest text-sky-300/80 uppercase">{copy.labels.boundary}</p>
+        <div class="mt-4 grid grid-cols-2 gap-3">
+          {
+            tiles.map((tile) => (
+              <div class="rounded-xl border border-slate-700/80 bg-slate-900/80 px-4 py-3 shadow-lg shadow-black/40">
+                <p class="font-mono text-sm text-slate-200">{copy.labels[tile.key]}</p>
+                {tile.state === 'ciphertext' && (
+                  <p class="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-rose-300/90">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true">
+                      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                    ciphertext
+                  </p>
+                )}
+                {tile.state === 'vault' && (
+                  <p class="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-rose-300/90">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true">
+                      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                    vault
+                  </p>
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      {/* the third-party cloud — outside, struck through, irrelevant by construction */}
+      <div class="relative shrink-0 self-center rounded-xl border border-slate-800 bg-slate-900/40 px-5 py-4 opacity-50 lg:w-48">
+        <p class="font-mono text-sm text-slate-500 line-through decoration-rose-400/70 decoration-2">{copy.labels.outside}</p>
+        <p class="mt-1 font-mono text-xs text-slate-600">∅</p>
+      </div>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-400">{copy.caption}</p>
+  </div>
+</div>

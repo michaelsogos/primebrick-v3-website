@@ -1,0 +1,63 @@
+---
+/**
+ * FERPA — the student-record wire skeleton visual. Self-explaining: FERPA's
+ * two-tier data model made physical — directory information rows travel as
+ * operational data, while the education record itself (grades, discipline,
+ * identifiers) crosses the wire inside ciphertext envelopes unless the grant
+ * exists. Frame anatomy replicated from minimum-necessary-proof.astro.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getEducationVisualCopy } from '../../i18n/compliance/copy-education-visuals';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getEducationVisualCopy(lang);
+---
+
+<div data-proof="student-record" class="px-6 pb-14">
+  <div class="mx-auto max-w-5xl">
+    <div class="overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40">
+      <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="ml-2 font-mono text-xs text-slate-500">{copy.labels.frame}</span>
+      </div>
+      <div class="px-4 py-4 font-mono text-sm leading-loose">
+        <p class="flex flex-wrap items-baseline gap-x-3 text-slate-300">
+          <span class="w-44 shrink-0 text-slate-500">full_name</span>
+          <span class="text-slate-200">Elena Rossi</span>
+          <span class="ml-auto rounded bg-slate-800 px-1.5 py-0.5 text-xs text-slate-400">{copy.labels.plain}</span>
+        </p>
+        <p class="flex flex-wrap items-baseline gap-x-3 text-slate-300">
+          <span class="w-44 shrink-0 text-slate-500">enrollment_status</span>
+          <span class="text-slate-200">active</span>
+          <span class="ml-auto rounded bg-slate-800 px-1.5 py-0.5 text-xs text-slate-400">{copy.labels.plain}</span>
+        </p>
+        <p class="flex flex-wrap items-baseline gap-x-3 text-slate-300">
+          <span class="w-44 shrink-0 text-slate-500">grades</span>
+          <span class="text-violet-300/90">enc:v2:3fa1…8c</span>
+          <span class="ml-auto rounded bg-violet-500/10 px-1.5 py-0.5 text-xs text-violet-300/90">{copy.labels.cipher}</span>
+        </p>
+        <p class="flex flex-wrap items-baseline gap-x-3 text-slate-300">
+          <span class="w-44 shrink-0 text-slate-500">discipline_notes</span>
+          <span class="text-violet-300/90">enc:v2:77de…20</span>
+          <span class="ml-auto rounded bg-violet-500/10 px-1.5 py-0.5 text-xs text-violet-300/90">{copy.labels.cipher}</span>
+        </p>
+        <p class="flex flex-wrap items-baseline gap-x-3 text-slate-300">
+          <span class="w-44 shrink-0 text-slate-500">financial_aid</span>
+          <span class="text-violet-300/90">enc:v2:b092…f5</span>
+          <span class="ml-auto rounded bg-violet-500/10 px-1.5 py-0.5 text-xs text-violet-300/90">{copy.labels.cipher}</span>
+        </p>
+        <p class="flex flex-wrap items-baseline gap-x-3 text-slate-300">
+          <span class="w-44 shrink-0 text-slate-500">ssn</span>
+          <span class="text-violet-300/90">enc:v2:1c44…a9</span>
+          <span class="ml-auto rounded bg-violet-500/10 px-1.5 py-0.5 text-xs text-violet-300/90">{copy.labels.cipher}</span>
+        </p>
+      </div>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-400">{copy.caption}</p>
+  </div>
+</div>
