@@ -31,6 +31,7 @@ export interface SocTeamPageCopy {
   faqTitle: string;
   faq: Array<{ q: string; a: string }>;
   bottomCta: { title: string; body: string };
+  fleHomeLink: string;
 }
 
 /**
@@ -217,6 +218,7 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       title: 'Want the evidence package?',
       body: "See the audit, compliance and observability docs in detail. The scanner is open source: it scans the real source code on every build, and the report shows the violations too.",
     },
+    fleHomeLink: 'The mechanism behind these proofs — field-level encryption',
   },
   it: {
     metaTitle: "PrimeBrick — Casi d'Uso: SOC Team",
@@ -388,6 +390,7 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       title: "Vuoi il pacchetto di evidenze?",
       body: "Vedi la documentazione su audit, compliance e osservabilità in dettaglio. Lo scanner è open source: analizza il codice sorgente reale a ogni build, e il report mostra anche le violazioni.",
     },
+    fleHomeLink: 'Il meccanismo dietro queste prove — la cifratura a livello di campo',
   },
   de: {
     metaTitle: 'PrimeBrick — Anwendungsfälle: SOC-Team',
@@ -559,6 +562,7 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       title: 'Willst du das Beweispaket?',
       body: 'Sieh dir die Audit-, Compliance- und Observability-Docs im Detail an. Der Scanner ist Open Source: Er analysiert den echten Quellcode bei jedem Build, und der Report zeigt auch die Verstöße.',
     },
+    fleHomeLink: 'Der Mechanismus hinter diesen Beweisen — die Verschlüsselung auf Feldebene',
   },
   es: {
     metaTitle: 'PrimeBrick — Casos de Uso: Equipo SOC',
@@ -730,6 +734,7 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       title: '¿Quieres el paquete de evidencia?',
       body: 'Ve la documentación de audit, cumplimiento y observabilidad en detalle. El scanner es open source: analiza el código fuente real en cada build, y el informe muestra también las violaciones.',
     },
+    fleHomeLink: 'El mecanismo detrás de estas pruebas — el cifrado a nivel de campo',
   },
   pt: {
     metaTitle: 'PrimeBrick — Casos de Uso: Equipe SOC',
@@ -901,6 +906,7 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       title: 'Quer o pacote de evidências?',
       body: 'Veja a documentação de audit, compliance e observabilidade em detalhe. O scanner é open source: analisa o código-fonte real em cada build, e o relatório mostra também as violações.',
     },
+    fleHomeLink: 'O mecanismo por trás destas provas — a criptografia a nível de campo',
   },
   fr: {
     metaTitle: "PrimeBrick — Cas d'Usage : Équipe SOC",
@@ -1072,5 +1078,6 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       title: "Vous voulez le package de preuves ?",
       body: "Consultez la documentation audit, conformité et observabilité en détail. Le scanner est open source : il analyse le code source réel à chaque build, et le rapport montre aussi les violations.",
     },
+    fleHomeLink: 'Le mécanisme derrière ces preuves — le chiffrement au niveau du champ',
   },
 };

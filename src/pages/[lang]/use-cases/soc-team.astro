@@ -122,6 +122,15 @@ const prevPersonaHref = `${useCasesHref}developer/`;
       <TraceProof lang={langCode} />
       <RbacFieldProof lang={langCode} />
 
+      <section class="px-6 pb-4" data-soc-fle-link>
+        <div class="mx-auto max-w-3xl text-center">
+          <a href={'/' + langCode + '/#fle'} class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-400 transition-colors hover:text-sky-300">
+            {page.fleHomeLink}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          </a>
+        </div>
+      </section>
+
       <section class="px-6 py-16 border-t border-slate-800/30">
         <div class="mx-auto max-w-5xl">
           <h2 class="text-2xl font-bold text-white sm:text-3xl">{common.whatChangesTitle}</h2>

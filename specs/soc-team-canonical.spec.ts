@@ -839,3 +839,90 @@ describe('soc-team canonical page — the bottom CTA tells only verified truth (
     });
   }
 });
+
+describe('T6/T8 coherence — the GDPR narrative is ONE story across the page and across the site', () => {
+  // Census-verified 2026-12-20: the home GDPR section and the soc audit
+  // proof are built on the SAME four pieces — frozen attribution, erasure
+  // without amnesia, self-enforcing retention, C-484/24 lawful attribution.
+  // These pins make the alignment mechanical: drift in either page fails.
+  // T8 work item from the plan (line 245): the soc<->home cross-reference
+  // is curated here — it did not exist before this sweep.
+
+  async function rawHtml(path: string): Promise<{ status: number; html: string }> {
+    const res = await fetch(`${BASE}${path}`);
+    return { status: res.status, html: res.status === 200 ? await res.text() : '' };
+  }
+
+  const SOCLINK_PROBES: Record<string, string> = {
+    en: 'How a SOC team verifies this, every day',
+    it: 'Come un team SOC lo verifica, ogni giorno',
+    de: 'Wie ein SOC-Team das jeden Tag verifiziert',
+    es: 'equipo SOC lo verifica, cada día',
+    pt: 'equipe SOC verifica isso, todos os dias',
+    fr: 'équipe SOC le vérifie',
+  };
+
+  const FLELINK_PROBES: Record<string, string> = {
+    en: 'The mechanism behind these proofs',
+    it: 'Il meccanismo dietro queste prove',
+    de: 'Der Mechanismus hinter diesen Beweisen',
+    es: 'El mecanismo detrás de estas pruebas',
+    pt: 'O mecanismo por trás destas provas',
+    fr: 'Le mécanisme derrière ces preuves',
+  };
+
+  for (const lang of ['en', 'it', 'de', 'es', 'pt', 'fr']) {
+    test(`/${lang}/ home carries the cross-reference to the soc use-case — link + visible text`, async () => {
+      const { status, html } = await rawHtml(`/${lang}/`);
+      expect(status).toBe(200);
+      expect(html, `home ${lang} misses the deep-link to the soc use-case`).toContain(`href="/${lang}/use-cases/soc-team/"`);
+      const text = extractVisibleText(html).join(' ');
+      expect(text, `home ${lang} misses the cross-reference visible copy`).toContain(SOCLINK_PROBES[lang]);
+    });
+
+    test(`/${lang}/use-cases/soc-team/ carries the cross-reference back to the home FLE section`, async () => {
+      const { status, html } = await rawHtml(`/${lang}/use-cases/soc-team/`);
+      expect(status).toBe(200);
+      expect(html, `soc ${lang} misses the deep-link back to home#fle`).toContain(`href="/${lang}/#fle"`);
+      const text = extractVisibleText(html).join(' ');
+      expect(text, `soc ${lang} misses the cross-reference visible copy`).toContain(FLELINK_PROBES[lang]);
+    });
+
+    test(`/${lang}/ home FLE section is deep-linkable — the #fle anchor exists`, async () => {
+      const { html } = await rawHtml(`/${lang}/`);
+      expect(html).toMatch(/<section[^>]*id="fle"/);
+    });
+
+    test(`/${lang}/ retention invariant — home and soc state the SAME duration`, async () => {
+      const WORD12: Record<string, string> = { en: 'twelve', it: 'dodici', de: 'zwölf', es: 'doce', pt: 'doze', fr: 'douze' };
+      const UNIT: Record<string, string> = { en: 'months', it: 'mesi', de: 'Monate', es: 'meses', pt: 'meses', fr: 'mois' };
+      const extract = (text: string): string | null => {
+        const re = new RegExp(`(\\d+|${WORD12[lang]})\\s+(${UNIT[lang]})`, 'i');
+        const m = text.match(re);
+        if (!m) return null;
+        return /^\d+$/.test(m[1]) ? m[1] : '12';
+      };
+      const home = extractVisibleText((await rawHtml(`/${lang}/`)).html).join(' ');
+      const soc = extractVisibleText((await rawHtml(`/${lang}/use-cases/soc-team/`)).html).join(' ');
+      const homeN = extract(home);
+      const socN = extract(soc);
+      expect(homeN, `home ${lang} carries no retention duration`).not.toBeNull();
+      expect(socN, `soc ${lang} carries no retention duration`).not.toBeNull();
+      expect(socN, `retention drift: home says ${homeN}, soc says ${socN}`).toBe(homeN);
+    });
+
+    test(`/${lang}/ frozen-attribution invariant — the C-484/24 court citation lives in BOTH pages`, async () => {
+      const home = extractVisibleText((await rawHtml(`/${lang}/`)).html).join(' ');
+      const soc = extractVisibleText((await rawHtml(`/${lang}/use-cases/soc-team/`)).html).join(' ');
+      expect(home, `home ${lang} lost the C-484/24 citation`).toContain('484/24');
+      expect(soc, `soc ${lang} lost the C-484/24 citation`).toContain('484/24');
+    });
+
+    test(`/${lang}/ the in-page thread holds — the same customer family and the same person cross the sections`, async () => {
+      const soc = extractVisibleText((await rawHtml(`/${lang}/use-cases/soc-team/`)).html).join(' ');
+      expect(soc).toContain('Elena Ferrari');
+      expect(soc).toContain('Mario Rossi');
+      expect(soc).toContain('CUST-00041');
+    });
+  }
+});

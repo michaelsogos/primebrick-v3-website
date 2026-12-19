@@ -4,7 +4,7 @@
   "routes": {
     "/en/": {
       "status": 200,
-      "fragment_count": 385,
+      "fragment_count": 386,
       "fragments": [
         "PrimeBrick — The definitive backoffice platform",
         "We're raising our seed round — investors, talk to us",
@@ -281,6 +281,7 @@
         "AES-256-GCM · FIPS 197 · NIST SP 800-38D",
         "Plaintext never touches disk",
         "The database only ever stores ciphertext. Sealing happens in memory before the write, opening in memory after the read — there is no disk surface where plaintext exists.",
+        "How a SOC team verifies this, every day",
         "Key Management Service",
         "Key custody that costs nothing in steady state — the service is almost always off.",
         "Every secret in the platform converges into one custody service: keys are generated, wrapped and rotated there — and everywhere else only ciphertext exists. The root key never touches the database: it lives in the memory of the service mesh, reconstructable only through the recovery ceremony. The lifecycle follows NIST SP 800-57 key management. Bring your own when you need it: the key-custody port is designed for Azure Key Vault, Google Cloud KMS, or any Vault-compatible service.",
@@ -3860,7 +3861,7 @@
     },
     "/en/use-cases/soc-team/": {
       "status": 200,
-      "fragment_count": 551,
+      "fragment_count": 552,
       "fragments": [
         "PrimeBrick — Use Cases: SOC Team",
         "We're raising our seed round — investors, talk to us",
@@ -4303,6 +4304,7 @@
         ":",
         "\"Elena Ferrari\"",
         "}",
+        "The mechanism behind these proofs — field-level encryption",
         "What changes for you",
         "An audit trail no code path can rewrite",
         "Every entity change is written with actor, timestamp, version and a field-level before/after delta — enforced by the framework, not by a developer's memory. No code path in the product updates or deletes an audit row: the only removal is retention, executed by the database itself — expired partitions drop on schedule, 12 months by default. Immutability here is architecture, not a promise.",
@@ -4385,7 +4387,7 @@
         "Visionary Entrepreneur",
         "Turn ideas into infrastructure.",
         "Want the evidence package?",
-        "See the audit, compliance and observability docs in detail. Or book a session — we'll run the scanner on a sample app live.",
+        "See the audit, compliance and observability docs in detail. The scanner is open source: it scans the real source code on every build, and the report shows the violations too.",
         "Start on GitHub®",
         "Read the documentation",
         "Get in touch",
