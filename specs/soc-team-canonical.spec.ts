@@ -810,3 +810,32 @@ describe('soc-team canonical page — the ceremony proof renders with honest evi
     }
   });
 });
+
+describe('soc-team canonical page — the bottom CTA tells only verified truth (user verdict 2026-12-20: fabrication KO)', () => {
+  // The invented service motion — "book a session, we run the scanner on a
+  // sample app live" — described a commercial activity that DOES NOT EXIST
+  // and is in no plan: fabrication under the truth matrix, user verdict
+  // "ma sei matto". The honest replacement states only verified facts:
+  // the scanner is open source (docs repo scripts/compliance-scan.mjs),
+  // it scans the real source code on every build (build:full chain), and
+  // the report shows the violations too (88.2% — fails loud, never silent).
+  const TRUTH_PINS: Record<string, { absent: string; present: string }> = {
+    en: { absent: 'book a session', present: 'the report shows the violations' },
+    it: { absent: 'prenota una sessione', present: 'il report mostra anche le violazioni' },
+    de: { absent: 'buche eine Session', present: 'der Report zeigt auch die Verst\u00f6\u00dfe' },
+    es: { absent: 'reserva una sesi\u00f3n', present: 'el informe muestra tambi\u00e9n las violaciones' },
+    pt: { absent: 'reserve uma sess\u00e3o', present: 'o relat\u00f3rio mostra tamb\u00e9m as viola\u00e7\u00f5es' },
+    fr: { absent: 'r\u00e9servez une session', present: 'le rapport montre aussi les violations' },
+  };
+
+  for (const lang of ['en', 'it', 'de', 'es', 'pt', 'fr']) {
+    test(`/${lang}/use-cases/soc-team/ bottom CTA — invented session motion absent, scanner truth present`, async () => {
+      const { status, fragments } = await visibleText(`/${lang}/use-cases/soc-team/`);
+      expect(status).toBe(200);
+      const text = fragments.join(' ');
+      const pin = TRUTH_PINS[lang];
+      expect(text, `${lang} still carries the invented booking promise`).not.toContain(pin.absent);
+      expect(text, `${lang} missing the honest scanner truth in the bottom CTA`).toContain(pin.present);
+    });
+  }
+});

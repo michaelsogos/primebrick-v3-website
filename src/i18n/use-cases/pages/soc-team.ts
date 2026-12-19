@@ -215,7 +215,7 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
     ],
     bottomCta: {
       title: 'Want the evidence package?',
-      body: "See the audit, compliance and observability docs in detail. Or book a session — we'll run the scanner on a sample app live.",
+      body: "See the audit, compliance and observability docs in detail. The scanner is open source: it scans the real source code on every build, and the report shows the violations too.",
     },
   },
   it: {
@@ -386,7 +386,7 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
     ],
     bottomCta: {
       title: "Vuoi il pacchetto di evidenze?",
-      body: "Vedi la documentazione su audit, compliance e osservabilità in dettaglio. O prenota una sessione — eseguiamo lo scanner su un'app di esempio dal vivo.",
+      body: "Vedi la documentazione su audit, compliance e osservabilità in dettaglio. Lo scanner è open source: analizza il codice sorgente reale a ogni build, e il report mostra anche le violazioni.",
     },
   },
   de: {
@@ -557,7 +557,7 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
     ],
     bottomCta: {
       title: 'Willst du das Beweispaket?',
-      body: 'Sieh dir die Audit-, Compliance- und Observability-Docs im Detail an. Oder buche eine Session — wir führen den Scanner live auf einer Beispiel-App aus.',
+      body: 'Sieh dir die Audit-, Compliance- und Observability-Docs im Detail an. Der Scanner ist Open Source: Er analysiert den echten Quellcode bei jedem Build, und der Report zeigt auch die Verstöße.',
     },
   },
   es: {
@@ -728,7 +728,7 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
     ],
     bottomCta: {
       title: '¿Quieres el paquete de evidencia?',
-      body: 'Ve la documentación de audit, cumplimiento y observabilidad en detalle. O reserva una sesión — ejecutamos el scanner en una app de ejemplo en vivo.',
+      body: 'Ve la documentación de audit, cumplimiento y observabilidad en detalle. El scanner es open source: analiza el código fuente real en cada build, y el informe muestra también las violaciones.',
     },
   },
   pt: {
@@ -899,7 +899,7 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
     ],
     bottomCta: {
       title: 'Quer o pacote de evidências?',
-      body: 'Veja a documentação de audit, compliance e observabilidade em detalhe. Ou reserve uma sessão — executamos o scanner num app de exemplo ao vivo.',
+      body: 'Veja a documentação de audit, compliance e observabilidade em detalhe. O scanner é open source: analisa o código-fonte real em cada build, e o relatório mostra também as violações.',
     },
   },
   fr: {
@@ -1070,7 +1070,7 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
     ],
     bottomCta: {
       title: "Vous voulez le package de preuves ?",
-      body: "Consultez la documentation audit, conformité et observabilité en détail. Ou réservez une session — nous exécutons le scanner sur une app d'exemple en direct.",
+      body: "Consultez la documentation audit, conformité et observabilité en détail. Le scanner est open source : il analyse le code source réel à chaque build, et le rapport montre aussi les violations.",
     },
   },
 };
