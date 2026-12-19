@@ -34,7 +34,7 @@ const it = lang === 'it';
 const copy = it
   ? {
       titleAccent: 'L\u2019attaccante non scopre nulla,',
-      titlePost: ' tu scopri tutto.',
+      titlePost: ' la piattaforma registra tutto.',
       hook: 'OWASP prescrive gli stessi messaggi per ogni esito — qui le risposte non sono solo simili: sono identiche al byte, perché il canale non conosce mai la ragione.',
       para: 'Ogni tentativo fallito produce la stessa identica risposta — e una riga forense con la ragione vera. Quando scatta il blocco la vittima viene avvisata; e anche oltre la password, le operazioni che contano chiedono una verifica fresca, monouso, ogni volta.',
       facts: [
@@ -65,7 +65,7 @@ const copy = it
     }
   : {
       titleAccent: 'The attacker learns nothing,',
-      titlePost: ' you learn everything.',
+      titlePost: ' the platform records everything.',
       hook: 'OWASP prescribes the same messages for all outcomes — here the responses are not just similar: they are byte-identical, because the wire never learns the reason.',
       para: 'Every failed attempt produces the same identical response — and a forensic row carrying the true reason. When the lockout trips the victim is told; and even past the password, the operations that matter demand a fresh single-use verification, every time.',
       facts: [
@@ -106,7 +106,7 @@ const TRUTH_ROWS = [
 <section class="px-6 py-24" data-proof="attack-timeline">
   <div class="mx-auto max-w-5xl">
   <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
-    <span data-title-accent style="background-image: linear-gradient(90deg, #fb923c, #f43f5e); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+    <span data-title-accent style="background-image: linear-gradient(90deg, #f87171, #dc2626); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
   </h2>
 
   <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
@@ -133,21 +133,23 @@ const TRUTH_ROWS = [
 
         <!-- ACT 1 — the probe: what the attacker gets -->
         <div class="act" data-attack-panel="probe">
-          <div class="probe-login">
-            <div data-skeleton class="skl" style="width: 58%;"></div>
-            <div data-skeleton class="skl" style="width: 58%;"></div>
-            <div data-skeleton class="skl skl-btn" style="width: 30%;"></div>
-          </div>
-          <div class="probe-flow">
-            {ATTEMPTS.map(() => (
-              <div class="probe-attempt">
-                <span class="resp-chip" data-uniform-response>401 · /errors/authentication-failed</span>
-              </div>
-            ))}
-          </div>
-          <div class="probe-eq" aria-hidden="true">
-            <svg class="ic-eq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h14"/><path d="M5 15h14"/></svg>
-            <svg class="ic-eq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h14"/><path d="M5 15h14"/></svg>
+          <div class="probe-inner">
+            <div class="probe-login">
+              <div data-skeleton class="skl" style="width: 58%;"></div>
+              <div data-skeleton class="skl" style="width: 58%;"></div>
+              <div data-skeleton class="skl skl-btn" style="width: 42%;"></div>
+            </div>
+            <svg class="probe-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <div class="probe-flow">
+              {ATTEMPTS.map((_, i) => (
+                <div class="probe-attempt">
+                  <span class="resp-chip" data-uniform-response>401 · /errors/authentication-failed</span>
+                  {i < ATTEMPTS.length - 1 && (
+                    <svg class="ic-eq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14"/><path d="M5 15h14"/></svg>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -228,7 +230,7 @@ const TRUTH_ROWS = [
   }
   .rec-stage {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: stretch;
     gap: 1.6cqi;
     padding: 3.2cqi;
@@ -259,7 +261,7 @@ const TRUTH_ROWS = [
     gap: 2cqi;
     border: 1px solid rgba(51, 65, 85, 0.4);
     border-radius: 1.2cqi;
-    padding: 2.2cqi;
+    padding: 2.8cqi;
     background: rgba(15, 23, 42, 0.45);
   }
   .act-arrow {
@@ -271,14 +273,27 @@ const TRUTH_ROWS = [
   .act-arrow svg {
     width: 100%;
     height: auto;
+    transform: rotate(90deg);
   }
 
   /* act 1 — the probe */
+  .probe-inner {
+    display: flex;
+    align-items: center;
+    gap: 2cqi;
+  }
+  .probe-arrow {
+    width: 2.8cqi;
+    height: auto;
+    color: rgba(251, 146, 60, 0.55);
+    flex-shrink: 0;
+  }
   .probe-login {
+    flex: 0 0 26%;
     display: flex;
     flex-direction: column;
-    gap: 1.1cqi;
-    padding: 1.6cqi;
+    gap: 1.4cqi;
+    padding: 2cqi;
     border: 1px dashed rgba(100, 116, 139, 0.3);
     border-radius: 0.9cqi;
   }
@@ -289,11 +304,13 @@ const TRUTH_ROWS = [
   }
   .probe-attempt {
     display: flex;
+    align-items: center;
+    gap: 1.2cqi;
   }
   .resp-chip {
     flex: 1;
     font-family: ui-monospace, monospace;
-    font-size: 0.42em;
+    font-size: 0.66em;
     letter-spacing: 0.02em;
     color: #fca5a5;
     background: rgba(127, 29, 29, 0.25);
@@ -303,15 +320,11 @@ const TRUTH_ROWS = [
     white-space: normal;
     overflow-wrap: anywhere;
   }
-  .probe-eq {
-    display: flex;
-    justify-content: center;
-    gap: 1.4cqi;
-    color: rgba(248, 113, 113, 0.55);
-  }
   .ic-eq {
-    width: 2.2cqi;
+    width: 2.6cqi;
     height: auto;
+    flex-shrink: 0;
+    color: rgba(248, 113, 113, 0.55);
   }
 
   /* act 2 — the truth */
@@ -331,7 +344,7 @@ const TRUTH_ROWS = [
   }
   .ev-chip {
     font-family: ui-monospace, monospace;
-    font-size: 0.4em;
+    font-size: 0.62em;
     color: #fbbf24;
     background: rgba(120, 53, 15, 0.35);
     border: 1px solid rgba(251, 191, 36, 0.3);
@@ -342,7 +355,7 @@ const TRUTH_ROWS = [
   }
   .ev-time {
     font-family: ui-monospace, monospace;
-    font-size: 0.38em;
+    font-size: 0.52em;
     color: #475569;
     margin-left: auto;
     flex-shrink: 0;
@@ -357,19 +370,19 @@ const TRUTH_ROWS = [
     background: rgba(127, 29, 29, 0.22);
   }
   .ic-lock {
-    width: 2.2cqi;
+    width: 3cqi;
     height: auto;
     color: #f87171;
     flex-shrink: 0;
   }
   .locked-subject {
     font-family: ui-monospace, monospace;
-    font-size: 0.4em;
+    font-size: 0.58em;
     color: #fca5a5;
     overflow-wrap: anywhere;
   }
   .ic-mail {
-    width: 2.2cqi;
+    width: 3cqi;
     height: auto;
     color: #7dd3fc;
     flex-shrink: 0;
@@ -380,6 +393,9 @@ const TRUTH_ROWS = [
   .dlg-border {
     flex: 1;
     display: flex;
+    max-width: 88%;
+    margin: 0 auto;
+    width: 100%;
     border-radius: 1.4cqi;
     padding: 1px;
     background: linear-gradient(135deg, rgba(251, 146, 60, 0.5), rgba(244, 63, 94, 0.45) 55%, rgba(251, 146, 60, 0.3));
@@ -401,7 +417,7 @@ const TRUTH_ROWS = [
     padding-bottom: 1.2cqi;
   }
   .dlg-title {
-    font-size: 0.58em;
+    font-size: 0.85em;
     font-weight: 600;
     color: #f1f5f9;
   }
@@ -411,7 +427,7 @@ const TRUTH_ROWS = [
     gap: 1cqi;
   }
   .factor-label {
-    font-size: 0.44em;
+    font-size: 0.64em;
     color: #94a3b8;
     flex-shrink: 0;
   }
@@ -421,14 +437,14 @@ const TRUTH_ROWS = [
     justify-content: center;
   }
   .otp-cell {
-    width: 3.2cqi;
-    height: 3.6cqi;
+    width: 4.6cqi;
+    height: 5.2cqi;
     display: flex;
     align-items: center;
     justify-content: center;
     border: 1px solid rgba(100, 116, 139, 0.45);
     border-radius: 0.6cqi;
-    font-size: 0.7em;
+    font-size: 1em;
     color: #e2e8f0;
     background: rgba(2, 6, 23, 0.6);
   }
@@ -439,7 +455,7 @@ const TRUTH_ROWS = [
     padding-top: 1.4cqi;
   }
   .btn-primary {
-    font-size: 0.46em;
+    font-size: 0.66em;
     font-weight: 600;
     color: white;
     background: linear-gradient(135deg, #ea580c, #e11d48);
@@ -448,3 +464,4 @@ const TRUTH_ROWS = [
     box-shadow: 0 1px 6px rgba(251, 146, 60, 0.25);
   }
 </style>
+

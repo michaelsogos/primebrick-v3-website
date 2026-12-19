@@ -429,9 +429,9 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       // accent up to the comma, white value tail after
       expect(html).toMatch(/<h2 data-proof-title[^>]*>\s*<span data-title-accent/);
       if (lang === 'en') {
-        expect(html).toMatch(/<span data-title-accent[^>]*>The attacker learns nothing,<\/span>\s*you learn everything/);
+        expect(html).toMatch(/<span data-title-accent[^>]*>The attacker learns nothing,<\/span>\s*the platform records everything/);
       } else {
-        expect(html).toMatch(/<span data-title-accent[^>]*>L.attaccante non scopre nulla,<\/span>\s*tu scopri tutto/);
+        expect(html).toMatch(/<span data-title-accent[^>]*>L.attaccante non scopre nulla,<\/span>\s*la piattaforma registra tutto/);
       }
 
       // the three acts of the attack, stereotyped
@@ -487,6 +487,27 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       expect(text).not.toMatch(/—\s*(CTO|CISO|CIO|VP|Head of|lead|engineer|architect),/i);
     });
   }
+
+  test('every section title carries its OWN gradient — repetition is the bug (user verdict iteration 13)', async () => {
+    // dev-c canon anatomy: each proof section owns a distinct hue family,
+    // tonal two-stop of the same hue — never a cross-page repeat, never a
+    // cheap reversal of a sibling. Pin: extract every title-accent gradient
+    // across the page and assert cardinality + pairwise distinctness.
+    const res = await fetch(`${BASE}/it/preview/soc-deep/`);
+    const html = await res.text();
+    const gradients = [...html.matchAll(/data-title-accent[^>]*linear-gradient\(90deg,\s*([^;]+?)\)/g)].map((m) =>
+      m[1].replace(/\s+/g, ''),
+    );
+    expect(gradients.length, 'one accent gradient per proof section').toBeGreaterThanOrEqual(5);
+    expect(new Set(gradients).size, 'no two section titles share the same gradient').toBe(gradients.length);
+    // tonal anatomy: the two stops of each gradient are the SAME hue family —
+    // cross-hue rainbows are not the canon. Verified by the exact pairs.
+    expect(gradients).toContain('#fb7185,#e11d48'); // ceremony — tonal rose
+    expect(gradients).toContain('#34d399,#059669'); // keys die — tonal emerald
+    expect(gradients).toContain('#38bdf8,#2563eb'); // audit — tonal sky
+    expect(gradients).toContain('#fbbf24,#d97706'); // report — tonal amber
+    expect(gradients).toContain('#f87171,#dc2626'); // attack — tonal red
+  });
 
   test('scaffolding is en/it only — de/es/pt/fr preview routes must NOT exist', async () => {
     for (const lang of ['de', 'es', 'pt', 'fr']) {
