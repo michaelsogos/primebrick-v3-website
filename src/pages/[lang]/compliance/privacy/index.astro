@@ -18,6 +18,8 @@ import Footer from '../../../../components/astro/Footer.astro';
 import CoverageMap from '../../../../components/compliance/coverage-map.astro';
 import Art32FleProof from '../../../../components/compliance/art32-fle-proof.astro';
 import Art17ErasureProof from '../../../../components/compliance/art17-erasure-proof.astro';
+import SectionMechanisms from '../../../../components/compliance/section-mechanisms.astro';
+import type { PrivacySectionKey } from '../../../../i18n/compliance/copy-privacy-sections';
 import { translations } from '../../../../i18n/translations';
 import '../../../../styles/global.css';
 
@@ -122,19 +124,20 @@ const metaTitles: Record<LangCode, string> = {
         <Art17ErasureProof lang={langCode} />
       </div>
 
-      {/* ═══ SECTIONS: the remaining five — hero series ═══ */}
+      {/* ═══ SECTIONS: the remaining five — hero series + demand→mechanism entries ═══ */}
       {
         MEMBERS.filter((m) => m.key !== 'gdpr').map((member) => {
           const tile = cc.tiles[member.key];
           return (
             <div id={member.anchor} class="scroll-mt-24 border-t border-slate-800/70">
-              <section class="px-6 py-16">
+              <section class="px-6 pt-16 pb-2">
                 <div class="mx-auto max-w-5xl">
                   <h2 class="text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">{tile.name}</h2>
                   <p class="mt-6 max-w-3xl text-xl font-medium text-blue-300/90">{tile.tagline}</p>
                   <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-400">{tile.desc}</p>
                 </div>
               </section>
+              <SectionMechanisms lang={langCode} section={member.key as PrivacySectionKey} />
             </div>
           );
         })

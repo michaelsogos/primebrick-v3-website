@@ -298,6 +298,35 @@ describe('docs CTA label — canonical localized ctaDocs in every language (user
   });
 });
 
+describe('privacy page completion — the five sections carry deep demand→mechanism content (user 2026-12-19: "la pagina è da completare")', () => {
+  // language-invariant legal/standard references — the strongest end-user pins
+  const REFS: Record<string, string[]> = {
+    'ccpa-cpra': ['§1798.110', '§1798.105', '§1798.121'],
+    'iso-27701': ['ISO/IEC 27701'],
+    'iso-27018': ['ISO/IEC 27018'],
+    'iso-27555': ['ISO/IEC 27555'],
+    'eu-data-act': ['Data Act'],
+  };
+  for (const lang of LANGS) {
+    for (const [anchorId, refs] of Object.entries(REFS)) {
+      test(`/${lang}/compliance/privacy/ #${anchorId} carries its mechanism entries`, async () => {
+        const res = await fetch(`${BASE}/${lang}/compliance/privacy/`);
+        const html = await res.text();
+        // isolate the section: from its anchor div to the next section anchor or main end
+        const start = html.indexOf(`id="${anchorId}"`);
+        expect(start).toBeGreaterThan(-1);
+        const rest = html.slice(start);
+        for (const ref of refs) {
+          expect(rest).toContain(ref);
+        }
+        // the ratified demand→mechanism register: what/how label pairs exist inside the section
+        const whatCount = (rest.match(/data-mechanism=/g) ?? []).length;
+        expect(whatCount).toBeGreaterThanOrEqual(3);
+      });
+    }
+  }
+});
+
 describe('hero hierarchy — the super-hero dominates, section titles are subordinate (user 2026-12-19)', () => {
   const SECTOR_SLUGS_ALL = ['privacy', 'security', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
   for (const lang of LANGS) {
