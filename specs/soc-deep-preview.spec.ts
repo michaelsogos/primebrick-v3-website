@@ -534,7 +534,73 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
     expect(gradients).toContain('#38bdf8,#2563eb'); // audit — tonal sky
     expect(gradients).toContain('#fbbf24,#d97706'); // report — tonal amber
     expect(gradients).toContain('#f87171,#dc2626'); // attack — tonal red
+    expect(gradients).toContain('#a78bfa,#7c3aed'); // trace — tonal violet
   });
+
+  for (const lang of ['en', 'it']) {
+    test(`/${lang}/preview/soc-deep/ section 6 — one trace, whole truth: the waterfall and the correlated logs`, async () => {
+      // census file:line (2026-12-18):
+      //   - sdk telemetry/otel.ts:1-18 — context manager + W3C propagator
+      //     ALWAYS registered, even when telemetry disabled: log correlation
+      //     and traceparent propagation on NATS/HTTP keep working
+      //   - sdk http/http-server.ts:107-120 — SERVER span `${method} ${path}`,
+      //     ERROR status on >=500
+      //   - sdk nats/nats-client.ts:346-352 — `nats.consume <subject>`
+      //     CONSUMER span, parent extracted from message headers: the
+      //     consumer is a CHILD of the HTTP SERVER span
+      //   - be modules/system/api-event-emissions.ts:20-38 — entity writes
+      //     emit `events.api.<entity>.<uuid>` lifecycle subjects
+      //   - sdk docs/dev-guide/telemetry-logging.mdx — every log line
+      //     carries trace_id/span_id; log_format=json "for SIEM pipelines";
+      //     no collector shipped: OTLP endpoint -> Datadog/Grafana/Elastic/
+      //     Splunk; config in config_entries, hot restartTelemetry
+      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const html = await res.text();
+      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const text = fragments.join(' ');
+
+      // the title — iteration-12 anatomy: full claim in the accent, white tail
+      expect(html).toMatch(/<h2 data-proof-title[^>]*>\s*<span data-title-accent/);
+      if (lang === 'en') {
+        expect(html).toMatch(/<span data-title-accent[^>]*>One trace, the whole truth,<\/span>/);
+      } else {
+        expect(html).toMatch(/<span data-title-accent[^>]*>Una traccia sola, tutta la verit.,<\/span>/);
+      }
+
+      // the waterfall exists and carries the span anatomy
+      expect(html).toContain('data-trace-waterfall');
+      const spans = html.match(/data-trace-span/g) ?? [];
+      expect(spans.length, 'the waterfall carries the span chain').toBeGreaterThanOrEqual(5);
+
+      // real span shapes — census-verbatim, never invented:
+      // the HTTP SERVER span shape, the NATS consumer shape, the pg shape
+      expect(html).toMatch(/(POST|PUT) \/api\/v1\/entities\//);
+      expect(html).toContain('nats.consume events.api.');
+      expect(html).toContain('pg.query');
+
+      // THE central contract — one trace id everywhere: extract every
+      // trace-id occurrence across waterfall header and correlated log
+      // lines and assert they are the SAME id (the punchline is equality,
+      // so the spec verifies equality — never describes it)
+      const ids = [...html.matchAll(/data-trace-id[^>]*>([0-9a-f…]+)</g)].map((m) => m[1]);
+      expect(ids.length, 'the trace id appears in the waterfall and in the log lines').toBeGreaterThanOrEqual(3);
+      expect(new Set(ids).size, 'every visible trace id is the same id').toBe(1);
+
+      // the correlated log strip — doc-verbatim shape (telemetry-logging.mdx)
+      const logLines = html.match(/data-trace-log/g) ?? [];
+      expect(logLines.length, 'correlated log lines visible').toBeGreaterThanOrEqual(2);
+      expect(html).toContain('trace=');
+
+      // the structural truths in copy
+      if (lang === 'en') {
+        expect(text).toMatch(/disabled|zero overhead/i);
+        expect(text).toMatch(/Datadog|Grafana|Splunk|Elastic/);
+      } else {
+        expect(text).toMatch(/disabilitat|overhead zero|spento/i);
+        expect(text).toMatch(/Datadog|Grafana|Splunk|Elastic/);
+      }
+    });
+  }
 
   test('scaffolding is en/it only — de/es/pt/fr preview routes must NOT exist', async () => {
     for (const lang of ['de', 'es', 'pt', 'fr']) {

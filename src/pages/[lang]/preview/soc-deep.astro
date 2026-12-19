@@ -1,6 +1,6 @@
 ---
 /**
- * PREVIEW soc-deep — iteration 2+ (feature-website-soc-deep-treatment.md).
+ * PREVIEW soc-deep — iteration 16 (feature-website-soc-deep-treatment.md).
  * Disposable scaffolding: en/it only, never linked from production nav,
  * copy inline in the proof components. The user evaluates the proof-section
  * form; ratification drives the full shell + remaining sections, then
@@ -14,6 +14,7 @@ import CeremonyProof from '../../../components/preview/soc/ceremony-proof.astro'
 import RotationOblivionProof from '../../../components/preview/soc/rotation-oblivion-proof.astro';
 import AuditTrailProof from '../../../components/preview/soc/audit-trail-proof.astro';
 import AttackTimelineProof from '../../../components/preview/soc/attack-timeline-proof.astro';
+import TraceProof from '../../../components/preview/soc/trace-proof.astro';
 import ComplianceEvidenceProof from '../../../components/preview/soc/compliance-evidence-proof.astro';
 import '../../../styles/global.css';
 
@@ -38,7 +39,7 @@ const meta = it
   : {
       title: 'PrimeBrick — SOC Team (deep preview)',
       description: 'The operational truth of security — key ceremonies, audit that cannot lie, verifiable evidence. Work-in-progress preview.',
-      badge: 'Preview / soc-deep — iteration 13',
+      badge: 'Preview / soc-deep — iteration 16',
     };
 ---
 
@@ -61,6 +62,7 @@ const meta = it
       <AuditTrailProof lang={langCode} />
       <ComplianceEvidenceProof lang={langCode} />
       <AttackTimelineProof lang={langCode} />
+      <TraceProof lang={langCode} />
     </main>
     <Footer currentLang={langCode} hideFinalCta={true} />
   </body>
