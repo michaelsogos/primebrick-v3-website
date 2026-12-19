@@ -238,14 +238,36 @@ describe('sector page anatomy — the ratified iteration (user directives 2026-1
       test(`/${lang}/compliance/${slug}/ CTAs carry the canon shape — rounded-xl gradient primary, scale hover`, async () => {
         const res = await fetch(`${BASE}/${lang}/compliance/${slug}/`);
         const html = await res.text();
-        // the canon anatomy from the persona shell (dev-variant-shell.astro:118-119)
-        expect(html).toContain('rounded-xl bg-gradient-to-r from-sky-500 to-cyan-600');
+        // the canon anatomy is the HOME hero pair (index.astro:97-107 +
+        // GitHubCTAButton.svelte:76-81): primary gradient sky-500→indigo-500
+        // px-7 py-3.5 with icon, secondary LIGHT neutral gradient — never the
+        // small inner-page variant, never flat blue
+        expect(html).toContain('rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500');
+        expect(html).toContain('px-7 py-3.5');
+        expect(html).toContain('bg-gradient-to-r from-neutral-100 to-neutral-400');
         expect(html).toContain('hover:scale-105');
-        // the wrong shape is gone forever: no flat-blue rounded-lg primary
         expect(html).not.toContain('rounded-lg bg-blue-500 px-6 py-3');
+        expect(html).not.toContain('from-sky-500 to-cyan-600');
       });
     }
   }
+
+describe('hero hierarchy — the super-hero dominates, section titles are subordinate (user 2026-12-19)', () => {
+  const SECTOR_SLUGS_ALL = ['privacy', 'security', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
+  for (const lang of LANGS) {
+    for (const slug of SECTOR_SLUGS_ALL) {
+      test(`/${lang}/compliance/${slug}/ section h2 titles are small — never rival the super-hero`, async () => {
+        const res = await fetch(`${BASE}/${lang}/compliance/${slug}/`);
+        const html = await res.text();
+        // the trial size: text-3xl sm:text-4xl on every section h2
+        expect(html).toMatch(/<h2 class="[^"]*text-3xl/);
+        // no section h2 may carry the rival sizes — the inversion is dead
+        expect(html).not.toMatch(/<h2 class="[^"]*text-5xl/);
+        expect(html).not.toMatch(/<h2 class="[^"]*text-6xl/);
+      });
+    }
+  }
+});
 
   test('privacy intro is PrimeBrick-centric in every language — never the banal importance lecture', async () => {
     const PRIME = {

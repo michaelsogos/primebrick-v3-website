@@ -128,16 +128,18 @@ const metaTitle = `PrimeBrick — ${sector.name}`;
           <div class="mt-8 flex flex-wrap gap-4">
             <a
               href={`/${langCode}/contact/`}
-              class="rounded-xl bg-gradient-to-r from-sky-500 to-cyan-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition-all hover:scale-105"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all hover:scale-105"
             >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               {t.nav.contact}
             </a>
             <a
               href="https://docs.primebrick.dev"
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-xl border border-slate-700 bg-slate-900/50 px-5 py-2.5 text-sm font-semibold text-slate-200 transition-all hover:border-sky-500 hover:text-sky-400"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neutral-100 to-neutral-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:from-white hover:to-neutral-300 hover:scale-105"
             >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
               docs.primebrick.dev
             </a>
           </div>
@@ -152,7 +154,7 @@ const metaTitle = `PrimeBrick — ${sector.name}`;
             <div id={key} class="scroll-mt-24 border-t border-slate-800/70">
               <section class="px-6 py-16">
                 <div class="mx-auto max-w-5xl">
-                  <h2 class="text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl">{tile.name}</h2>
+                  <h2 class="text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">{tile.name}</h2>
                   <p class={`mt-6 max-w-3xl text-xl font-medium ${a.sectionTagline}`}>{tile.tagline}</p>
                   <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-400">{tile.desc}</p>
                 </div>
