@@ -575,6 +575,31 @@ describe('ai-governance sector page — full stamp on the partial-strong truth f
       const aiSlice = html.slice(start, end === -1 ? undefined : end);
       expect(aiSlice, 'the honest scope note must refuse the AI-Act-compliance badge').toContain('AI Act compliant');
     });
+    test(`/${lang}/compliance/ai-governance/ hero carries the user-ratified tagline — never the rejected purple prose`, async () => {
+      const TAGLINE: Record<string, string> = {
+        en: 'Even AI, the new world, already has its own laws.',
+        it: 'Anche l’AI, il nuovo mondo, ha già le proprie leggi.',
+        de: 'Auch die KI, die neue Welt, hat bereits ihre eigenen Gesetze.',
+        fr: 'Même l’IA, le nouveau monde, a déjà ses propres lois.',
+        es: 'Incluso la IA, el nuevo mundo, ya tiene sus propias leyes.',
+        pt: 'Mesmo a IA, o novo mundo, já tem as suas próprias leis.',
+      };
+      const REJECTED = [
+        'youngest laws on Earth',
+        'più giovani della Terra',
+        'jüngsten Gesetze der Erde',
+        'plus jeunes de la planète',
+        'más jóvenes de la Tierra',
+        'mais jovens da Terra',
+      ];
+      const res = await fetch(`${BASE}/${lang}/compliance/ai-governance/`);
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      expect(html, 'user-ratified tagline missing (P26)').toContain(TAGLINE[lang]);
+      for (const r of REJECTED) {
+        expect(html, `rejected purple-prose tagline still present in ${lang}`).not.toContain(r);
+      }
+    });
     test(`/${lang}/compliance/ai-governance/ closes with the sector thesis block + CTAs`, async () => {
       const res = await fetch(`${BASE}/${lang}/compliance/ai-governance/`);
       const html = await res.text();

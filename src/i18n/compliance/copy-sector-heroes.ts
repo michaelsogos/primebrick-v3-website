@@ -50,7 +50,7 @@ const en: Partial<Record<SectorKey, SectorHeroCopy>> = {
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
-    tagline: 'The youngest laws on Earth. The oldest demand: evidence.',
+    tagline: 'Even AI, the new world, already has its own laws.',
     intro:
       'PrimeBrick’s assistant never executes an action by itself — every write passes through an explicit human confirmation, inside a loop hard-bounded at eight steps, and every event lands in a write-once audit stream. The default model infers locally, inside your own deployment. These are architectural facts with receipts, not AI Act compliance: what the five frameworks demand beyond architecture is written in the open below.',
   },
@@ -95,7 +95,7 @@ const it: Partial<Record<SectorKey, SectorHeroCopy>> = {
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
-    tagline: "Le leggi più giovani della Terra. La richiesta più vecchia: evidenza.",
+    tagline: "Anche l’AI, il nuovo mondo, ha già le proprie leggi.",
     intro:
       "L’assistente di PrimeBrick non esegue mai un’azione da solo — ogni scrittura passa per una conferma umana esplicita, dentro un loop con limite rigido di otto passi, e ogni evento atterra in una scia di audit write-once. Il modello di default inferisce in locale, dentro il tuo stesso deployment. Questi sono fatti architetturali con ricevute, non compliance AI Act: ciò che i cinque framework chiedono oltre all’architettura è scritto alla luce del sole qui sotto.",
   },
@@ -140,7 +140,7 @@ const de: Partial<Record<SectorKey, SectorHeroCopy>> = {
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
-    tagline: 'Die jüngsten Gesetze der Erde. Die älteste Forderung: Evidenz.',
+    tagline: 'Auch die KI, die neue Welt, hat bereits ihre eigenen Gesetze.',
     intro:
       "PrimeBricks Assistent führt nie eine Aktion von selbst aus — jeder Schreibvorgang durchläuft eine explizite menschliche Bestätigung, innerhalb einer hart auf acht Schritte begrenzten Schleife, und jedes Ereignis landet in einem Write-once-Audit-Stream. Das Standardmodell inferiert lokal, in deinem eigenen Deployment. Dies sind architektonische Fakten mit Belegen, keine AI-Act-Compliance: Was die fünf Frameworks über die Architektur hinaus verlangen, steht unten offen geschrieben.",
   },
@@ -185,7 +185,7 @@ const fr: Partial<Record<SectorKey, SectorHeroCopy>> = {
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
-    tagline: 'Les lois les plus jeunes de la planète. La plus vieille exigence : la preuve.',
+    tagline: 'Même l’IA, le nouveau monde, a déjà ses propres lois.',
     intro:
       "L’assistant de PrimeBrick n’exécute jamais une action de lui-même — chaque écriture passe par une confirmation humaine explicite, dans une boucle bornée durement à huit étapes, et chaque événement atterrit dans une piste d’audit write-once. Le modèle par défaut infère localement, dans ton propre déploiement. Ce sont des faits architecturaux avec reçus, pas une conformité AI Act : ce que les cinq frameworks exigent au-delà de l’architecture est écrit au grand jour ci-dessous.",
   },
@@ -230,7 +230,7 @@ const es: Partial<Record<SectorKey, SectorHeroCopy>> = {
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
-    tagline: 'Las leyes más jóvenes de la Tierra. La exigencia más vieja: evidencia.',
+    tagline: 'Incluso la IA, el nuevo mundo, ya tiene sus propias leyes.',
     intro:
       "El asistente de PrimeBrick nunca ejecuta una acción por sí solo — cada escritura pasa por una confirmación humana explícita, dentro de un bucle con límite duro de ocho pasos, y cada evento aterriza en una traza de auditoría write-once. El modelo por defecto infiere en local, dentro de tu propio deployment. Estos son hechos arquitectónicos con recibos, no cumplimiento del AI Act: lo que los cinco frameworks exigen más allá de la arquitectura está escrito a la luz del día abajo.",
   },
@@ -275,7 +275,7 @@ const pt: Partial<Record<SectorKey, SectorHeroCopy>> = {
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
-    tagline: 'As leis mais jovens da Terra. A exigência mais velha: evidência.',
+    tagline: 'Mesmo a IA, o novo mundo, já tem as suas próprias leis.',
     intro:
       "O assistente do PrimeBrick nunca executa uma ação sozinho — cada escrita passa por uma confirmação humana explícita, dentro de um loop com limite rígido de oito passos, e cada evento aterra num rasto de auditoria write-once. O modelo por omissão infere localmente, dentro do teu próprio deployment. Estes são factos arquiteturais com recibos, não conformidade AI Act: o que os cinco frameworks exigem para além da arquitetura está escrito à luz do dia abaixo.",
   },
