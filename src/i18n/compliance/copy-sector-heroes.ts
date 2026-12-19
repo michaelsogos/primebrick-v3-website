@@ -28,7 +28,7 @@ const en: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'No framework prescribes a product. Every framework demands proof.',
     intro:
-      'Nine frameworks, three continents, one question: can you prove your security? ISO certifies management systems, SOC 2 audits trust, NIS2 and the Cyber Resilience Act are European law, OWASP is the baseline everyone measures against. None of them tells you what to buy — all of them demand controls you can demonstrate. The sections below walk each framework on its own terms; the evidence repeats because construction is the control.',
+      'PrimeBrick encrypts field by field inside the database itself, verifies every actor on every call — human or service — and seals every event into a write-once audit stream. The nine frameworks below all ask for proof of this; the answers repeat because the proof is not assembled for the audit — it is produced by construction, every minute the system runs.',
   },
   health: {
     eyebrow: 'Compliances & Regulations',
@@ -73,7 +73,7 @@ const it: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Nessun framework prescrive un prodotto. Ogni framework chiede una prova.',
     intro:
-      "Nove framework, tre continenti, una domanda sola: sai provare la tua sicurezza? ISO certifica i sistemi di gestione, SOC 2 audita la fiducia, NIS2 e il Cyber Resilience Act sono legge europea, OWASP è la baseline con cui tutti si misurano. Nessuno ti dice cosa comprare — tutti chiedono controlli che puoi dimostrare. Le sezioni qui sotto percorrono ogni framework nei suoi termini; l'evidenza si ripete perché la costruzione è il controllo.",
+      'PrimeBrick cifra campo per campo dentro il database stesso, verifica ogni attore a ogni chiamata — umano o servizio — e sigilla ogni evento in una scia di audit write-once. I nove framework qui sotto chiedono tutti prova di questo; le risposte si ripetono perché la prova non si assembla per l’audit — è prodotta per costruzione, ogni minuto che il sistema gira.',
   },
   health: {
     eyebrow: 'Compliances & Regulations',
@@ -118,7 +118,7 @@ const de: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Kein Framework schreibt ein Produkt vor. Jedes Framework verlangt einen Beweis.',
     intro:
-      'Neun Frameworks, drei Kontinente, eine Frage: Kannst du deine Sicherheit beweisen? ISO zertifiziert Managementsysteme, SOC 2 auditiert Vertrauen, NIS2 und der Cyber Resilience Act sind europäisches Recht, OWASP ist die Baseline, an der sich alle messen. Keines sagt dir, was du kaufen sollst — alle verlangen Kontrollen, die du vorzeigen kannst. Die folgenden Abschnitte durchlaufen jedes Framework in seinen eigenen Begriffen; die Evidenz wiederholt sich, weil die Konstruktion die Kontrolle ist.',
+      'PrimeBrick verschlüsselt Feld für Feld in der Datenbank selbst, verifiziert jeden Akteur bei jedem Aufruf — Mensch oder Dienst — und versiegelt jedes Ereignis in einem Write-once-Audit-Stream. Die neun Frameworks unten verlangen alle Nachweis davon; die Antworten wiederholen sich, weil der Nachweis nicht für das Audit zusammengestellt wird — er entsteht konstruktionsbedingt, jede Minute, die das System läuft.',
   },
   health: {
     eyebrow: 'Compliances & Regulations',
@@ -163,7 +163,7 @@ const fr: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Aucun framework ne prescrit un produit. Chaque framework exige une preuve.',
     intro:
-      'Neuf frameworks, trois continents, une seule question : savez-vous prouver votre sécurité ? ISO certifie les systèmes de management, SOC 2 audite la confiance, NIS2 et le Cyber Resilience Act sont la loi européenne, OWASP est la référence à laquelle tout le monde se mesure. Aucun ne vous dit quoi acheter — tous exigent des contrôles que vous pouvez démontrer. Les sections ci-dessous parcourent chaque framework dans ses propres termes ; la preuve se répète parce que la construction est le contrôle.',
+      'PrimeBrick chiffre champ par champ dans la base de données elle-même, vérifie chaque acteur à chaque appel — humain ou service — et scelle chaque événement dans une piste d’audit write-once. Les neuf référentiels ci-dessous demandent tous la preuve de cela ; les réponses se répètent parce que la preuve ne s’assemble pas pour l’audit — elle est produite par construction, chaque minute où le système tourne.',
   },
   health: {
     eyebrow: 'Compliances & Regulations',
@@ -208,7 +208,7 @@ const es: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Ningún framework prescribe un producto. Cada framework exige una prueba.',
     intro:
-      'Nueve frameworks, tres continentes, una sola pregunta: ¿sabes probar tu seguridad? ISO certifica sistemas de gestión, SOC 2 audita la confianza, NIS2 y el Cyber Resilience Act son ley europea, OWASP es la base con la que todos se miden. Ninguno te dice qué comprar — todos exigen controles que puedas demostrar. Las secciones siguientes recorren cada framework en sus propios términos; la evidencia se repite porque la construcción es el control.',
+      'PrimeBrick cifra campo a campo dentro de la propia base de datos, verifica cada actor en cada llamada — humano o servicio — y sella cada evento en una estela de auditoría write-once. Los nueve marcos de abajo piden todos prueba de esto; las respuestas se repiten porque la prueba no se ensambla para la auditoría — se produce por construcción, cada minuto que el sistema corre.',
   },
   health: {
     eyebrow: 'Compliances & Regulations',
@@ -253,7 +253,7 @@ const pt: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Nenhum framework prescreve um produto. Cada framework exige uma prova.',
     intro:
-      'Nove frameworks, três continentes, uma só pergunta: sabes provar a tua segurança? A ISO certifica sistemas de gestão, o SOC 2 audita a confiança, a NIS2 e o Cyber Resilience Act são lei europeia, o OWASP é a base com que todos se medem. Nenhum te diz o que comprar — todos exigem controlos que possas demonstrar. As secções abaixo percorrem cada framework nos seus próprios termos; a evidência repete-se porque a construção é o controlo.',
+      'O PrimeBrick cifra campo a campo dentro da própria base de dados, verifica cada ator em cada chamada — humano ou serviço — e sela cada evento num rasto de auditoria write-once. Os nove frameworks abaixo pedem todos prova disto; as respostas repetem-se porque a prova não se monta para a auditoria — é produzida por construção, a cada minuto que o sistema corre.',
   },
   health: {
     eyebrow: 'Compliances & Regulations',

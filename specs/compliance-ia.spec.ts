@@ -375,6 +375,49 @@ describe('privacy closing block — the thesis lands at the bottom (user 2026-12
   }
 });
 
+describe('security sector page — full stamp (user 2026-12-19: avanti il prossimo)', () => {
+  const SECURITY_SECTIONS = ['iso-27001', 'iso-27002', 'iso-27017', 'soc-2', 'nist-csf', 'cisa-ztmm', 'nis2', 'owasp', 'cra'];
+  const CLOSING_LINE: Record<string, string> = {
+    en: 'The frameworks change.',
+    it: 'I framework cambiano.',
+    de: 'Die Frameworks ändern sich.',
+    fr: 'Les référentiels changent.',
+    es: 'Los marcos cambian.',
+    pt: 'Os frameworks mudam.',
+  };
+  const sliceSection = (html: string, key: string, nextKey: string | null): string => {
+    const start = html.indexOf(`id="${key}"`);
+    if (start === -1) return '';
+    const end = nextKey ? html.indexOf(`id="${nextKey}"`, start) : html.indexOf('data-closing', start);
+    return html.slice(start, end === -1 ? undefined : end);
+  };
+  for (const lang of LANGS) {
+    test(`/${lang}/compliance/security/ — every section carries entries + one proof visual`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/security/`);
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      for (let i = 0; i < SECURITY_SECTIONS.length; i++) {
+        const key = SECURITY_SECTIONS[i];
+        const next = i + 1 < SECURITY_SECTIONS.length ? SECURITY_SECTIONS[i + 1] : null;
+        const slice = sliceSection(html, key, next);
+        expect(slice.length, `section ${key} missing`).toBeGreaterThan(0);
+        const entries = (slice.match(/data-mechanism=/g) ?? []).length;
+        expect(entries, `section ${key} must carry >=2 demand→mechanism entries`).toBeGreaterThanOrEqual(2);
+        const proofs = (slice.match(/data-proof=/g) ?? []).length;
+        expect(proofs, `section ${key} must carry its skeleton proof visual`).toBeGreaterThanOrEqual(1);
+      }
+    });
+    test(`/${lang}/compliance/security/ closes with the sector thesis block + CTAs`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/security/`);
+      const html = await res.text();
+      expect(html).toContain('data-closing');
+      expect(html).toContain(CLOSING_LINE[lang]);
+      const closing = html.slice(html.indexOf('data-closing'));
+      expect(closing).toContain('from-sky-500 to-indigo-500');
+    });
+  }
+});
+
 describe('hero hierarchy — the super-hero dominates, section titles are subordinate (user 2026-12-19)', () => {
   const SECTOR_SLUGS_ALL = ['privacy', 'security', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
   for (const lang of LANGS) {
