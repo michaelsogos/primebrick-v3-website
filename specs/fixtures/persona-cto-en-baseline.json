@@ -1,6 +1,6 @@
 {
   "url": "/en/use-cases/cto/",
-  "captured": "approved rendering baseline after global final CTA migration",
+  "captured": "deliberate re-capture 2026-12-19 — drift accounted: compliance megamenu nav (committed) + invented-quote removal (user decision all-5); zero unexplained drift",
   "fragments": [
     "PrimeBrick — Use Cases: CTO",
     "We're raising our seed round — investors, talk to us",
@@ -19,6 +19,22 @@
     "Ship code, not ceremony.",
     "SOC Team",
     "Evidence, not promises.",
+    "Compliances & Regulations",
+    "All compliances",
+    "Privacy & Data Protection",
+    "Personal data, regulated everywhere.",
+    "Security & Cyber Resilience",
+    "Frameworks demand provable control.",
+    "Health",
+    "America's most protected data.",
+    "FinTech",
+    "Money data, regulated three ways.",
+    "Education",
+    "Student records under control.",
+    "AI Governance",
+    "Young laws, one old demand: evidence.",
+    "Accessibility",
+    "Usable by everyone, by law.",
     "Virtual Tour",
     "All Demos",
     "The Shell",
@@ -154,8 +170,6 @@
     "Terraform templates",
     "Docker / K8s",
     "pgvector",
-    "We stopped budgeting for a platform team and started budgeting for product. The compliance reports alone saved us a quarter of consultant time. The MIT license means I never have to have the \"what if they raise prices\" conversation with my board.",
-    "— CTO, Series B SaaS",
     "CTO FAQ",
     "How does the MIT license affect our IP?",
     "The MIT license applies to the Primebrick framework itself, not to the code you write on top of it. Your product code, your entities, your business logic — that's your IP, under whatever license you choose. The MIT license just says you can use, modify, and distribute Primebrick freely, including in commercial products.",
@@ -202,7 +216,5 @@
     "MIT License",
     "&copy; 2026 Primebrick. MIT License.",
     "v{version}"
-  ],
-  "capturedAt": "2026-12-14T00:45:20.126Z",
-  "note": "re-captured 2026-12-14 after the user-approved global final CTA migration: contextual title/body preserved; legacy per-page CTA chrome intentionally replaced by GitHub/Docs/Contact"
+  ]
 }

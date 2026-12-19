@@ -25,7 +25,6 @@ export interface TechLeaderPageCopy {
     phases: Array<{ label: string; title: string; body: string }>;
   };
   capabilities: string[];
-  quote: { text: string; attribution: string };
   faqTitle: string;
   faq: Array<{ q: string; a: string }>;
   bottomCta: { title: string; body: string };
@@ -186,10 +185,6 @@ export const techLeaderCopy: LangCopy<TechLeaderPageCopy> = {
       'Multi-tenancy',
       'Passkeys / MFA',
     ],
-    quote: {
-      text: 'Code reviews got shorter. We stopped reviewing boilerplate and started reviewing business logic. The new hire opened a PR on day one — I didn\'t believe it until I saw the CI pass.',
-      attribution: '— Engineering Manager, mid-size SaaS',
-    },
     faqTitle: 'Tech Leader FAQ',
     faq: [
       {
@@ -372,10 +367,6 @@ export const techLeaderCopy: LangCopy<TechLeaderPageCopy> = {
       'Multi-tenancy',
       'Passkeys / MFA',
     ],
-    quote: {
-      text: "Le code review sono diventate più brevi. Abbiamo smesso di revisionare il boilerplate e abbiamo iniziato a revisionare la business logic. Il nuovo developer ha aperto una PR il giorno uno — non ci credevo finché non ho visto la CI passare.",
-      attribution: '— Engineering Manager, SaaS di medie dimensioni',
-    },
     faqTitle: 'FAQ Tech Leader',
     faq: [
       {
@@ -558,10 +549,6 @@ export const techLeaderCopy: LangCopy<TechLeaderPageCopy> = {
       'Multi-tenancy',
       'Passkeys / MFA',
     ],
-    quote: {
-      text: 'Code Reviews wurden kürzer. Wir haben aufgehört, Boilerplate zu reviewen, und angefangen, Business Logic zu reviewen. Der neue Developer hat am ersten Tag einen PR geöffnet — ich habe es nicht geglaubt, bis ich gesehen habe, wie die CI durchlief.',
-      attribution: '— Engineering Manager, mittelgroßes SaaS-Unternehmen',
-    },
     faqTitle: 'Tech-Leader-FAQ',
     faq: [
       {
@@ -744,10 +731,6 @@ export const techLeaderCopy: LangCopy<TechLeaderPageCopy> = {
       'Multi-tenancy',
       'Passkeys / MFA',
     ],
-    quote: {
-      text: 'Las code reviews se han acortado. Dejamos de revisar boilerplate y empezamos a revisar business logic. El developer nuevo abrió una PR el primer día — no lo creí hasta que vi pasar la CI.',
-      attribution: '— Engineering Manager, SaaS de tamaño medio',
-    },
     faqTitle: 'FAQ Tech Leader',
     faq: [
       {
@@ -930,10 +913,6 @@ export const techLeaderCopy: LangCopy<TechLeaderPageCopy> = {
       'Multi-tenancy',
       'Passkeys / MFA',
     ],
-    quote: {
-      text: 'As code reviews ficaram mais curtas. Deixámos de rever boilerplate e começámos a rever business logic. O developer novo abriu uma PR no primeiro dia — não acreditei até ver a CI passar.',
-      attribution: '— Engineering Manager, SaaS de média dimensão',
-    },
     faqTitle: 'FAQ Tech Leader',
     faq: [
       {
@@ -1116,10 +1095,6 @@ export const techLeaderCopy: LangCopy<TechLeaderPageCopy> = {
       'Multi-tenancy',
       'Passkeys / MFA',
     ],
-    quote: {
-      text: "Les code reviews ont raccourci. On a arrêté de relire le boilerplate et on a commencé à relire la business logic. Le nouveau developer a ouvert une PR dès le premier jour — je n'y ai pas cru avant de voir la CI passer.",
-      attribution: '— Engineering Manager, SaaS de taille moyenne',
-    },
     faqTitle: 'FAQ Tech Leader',
     faq: [
       {

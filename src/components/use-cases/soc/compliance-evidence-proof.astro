@@ -1,0 +1,551 @@
+---
+/**
+ * Compliance-evidence proof — SOC-deep preview section 4 (scaffolding,
+ * copy inline en+it per the preview doctrine; ×6 arrives at canonization).
+ *
+ * Census-verified truth (2026-12-18, receipts in the plan):
+ *   - the scanner is REAL (docs repo scripts/compliance-scan.mjs): 17
+ *     controls mapped to exact framework clauses (ISO 27001, NIS2, GDPR,
+ *     CCPA, OWASP), evidence file:line:snippet per control, 5 repos swept
+ *   - the build chain is VERIFIED (docs package.json:20): compliance-scan
+ *     then generate-compliance-pdf inside build:full — every build writes
+ *     the report again; the GitHub release workflow runs the same chain
+ *   - the real report (public/compliance/compliance-report.json): 88.2%
+ *     overall — 14 compliant, 2 partial, 1 non-compliant VISIBLE — the
+ *     violations are conservative over-reporting on test fixtures: the
+ *     scanner fails loud, never silent
+ *   - the artifact is pdfmake A4: score banner, framework score table,
+ *     status-colored control rows — served with the docs
+ * The artifact language is English in every locale — the real report is
+ * generated in English only; a translated document would be a lie.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const itCopy = {
+      titleAccent: 'Il report si scrive da sé,',
+      titlePost: ' senza inventare o investire in costosi strumenti di analisi e consulenza.',
+      hook: 'I report di compliance che hai visto sono stati scritti una volta — a mano, per un audit, vecchi dal giorno dopo. Questo si rigenera dal codice sorgente a ogni build: non può invecchiare, e mostra anche il suo rosso.',
+      para: 'Diciassette controlli, cinque repository, migliaia di evidenze file-per-riga — lo scanner legge il codice vero della piattaforma e produce il documento che consegni al tuo auditor. Nessun umano lo scrive, nessun marketing lo ritoca: la pipeline che costruisce la piattaforma è la stessa che ne scrive l\u2019evidenza.',
+      facts: [
+        {
+          lead: 'Lo scanner legge il codice, mai le intenzioni.',
+          body: 'Diciassette controlli mappati sulle clausole esatte dei framework — ISO 27001, NIS2, GDPR, CCPA, OWASP. Ogni verdetto porta l\u2019evidenza file:riga che l\u2019auditor può aprire e verificare — niente attestazioni, niente dichiarazioni.',
+        },
+        {
+          lead: 'Ogni build rigenera l\u2019evidenza.',
+          body: 'La scansione gira dentro la catena di build — prima lo scanner, subito dopo il PDF. L\u2019evidenza stale non viene corretta: non viene proprio prodotta, perché il documento che scarichi l\u2019ha scritto la pipeline che ha appena costruito la piattaforma.',
+        },
+        {
+          lead: 'Mostra anche il rosso.',
+          body: 'Il report corrente: quattordici controlli compliant, due parziali, uno non-compliant — visibile nel documento, colorato per severità, mai nascosto. Evidenza di cui fidarsi perché non si lusinga da sola: uno scanner che fallisce rumoroso non fallisce mai silenzioso.',
+        },
+        {
+          lead: 'Cinque repository, una postura sola.',
+          body: 'Backend, frontend, microservizi, DAL, SDK — la scansione spazza tutta la flotta e migliaia di evidenze in un punteggio per framework, con violazioni e dipendenze non pinnate contate allo scoperto.',
+        },
+        {
+          lead: 'Il report che consegni al tuo auditor.',
+          body: 'A4, impaginato, mappato sulle clausole — generato come PDF a ogni build e pubblicato con la documentazione. Quando l\u2019auditor chiede come è implementato un controllo, la risposta è un file e una riga, non una riunione.',
+        },
+      ],
+    };
+const enCopy = {
+      titleAccent: 'The report writes itself,',
+      titlePost: ' without inventing evidence or investing in expensive analysis and consulting.',
+      hook: 'Every compliance report you have ever been shown was written once — by hand, for an audit, aging from the day after. This one regenerates from the source code at every build: it cannot drift, and it shows its own red.',
+      para: 'Seventeen controls, five repositories, thousands of file-and-line evidence items — the scanner reads the platform\u2019s actual code and produces the document you hand your auditor. No human writes it, no marketing touches it: the pipeline that builds the platform is the same one that writes its evidence.',
+      facts: [
+        {
+          lead: 'The scanner reads the code, never the intentions.',
+          body: 'Seventeen controls mapped to the exact framework clauses — ISO 27001, NIS2, GDPR, CCPA, OWASP. Every verdict carries file-and-line evidence the auditor can open and verify — no attestations, no declarations.',
+        },
+        {
+          lead: 'Every build regenerates the evidence.',
+          body: 'The scan runs inside the build chain — scanner first, the PDF right after. Stale evidence is never corrected: it is never produced at all, because the document you download was written by the pipeline that just built the platform.',
+        },
+        {
+          lead: 'It shows the red too.',
+          body: 'The current report: fourteen controls compliant, two partial, one non-compliant — visible in the document, severity-colored, never triaged away. Evidence you can trust because it does not flatter itself: a scanner that fails loud never fails silent.',
+        },
+        {
+          lead: 'Five repositories, one posture.',
+          body: 'Backend, frontend, microservices, DAL, SDK — the scan sweeps the whole fleet and thousands of evidence items into a single score per framework, with violations and unpinned dependencies counted in the open.',
+        },
+        {
+          lead: 'The report you hand your auditor.',
+          body: 'A4, paged, clause-mapped — generated as a PDF at every build and published with the docs. When the auditor asks how a control is implemented, the answer is a file and a line, not a meeting.',
+        },
+      ],
+    };
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titleAccent: 'Der Report schreibt sich selbst,',
+      titlePost: ' ohne Nachweise zu erfinden oder in teure Analysen und Beratung zu investieren.',
+      hook: 'Die Compliance-Reports, die du gesehen hast, wurden einmal geschrieben — von Hand, für ein Audit, ab dem nächsten Tag veraltet. Dieser regeneriert sich bei jedem Build aus dem Quellcode: er kann nicht altern, und er zeigt auch sein Rot.',
+      para: 'Siebzehn Kontrollen, fünf Repositories, tausende Nachweise Datei-für-Zeile — der Scanner liest den echten Code der Plattform und produziert das Dokument, das du deinem Auditor übergibst. Kein Mensch schreibt es, kein Marketing retuschiert es: die Pipeline, die die Plattform baut, ist dieselbe, die ihre Evidenz schreibt.',
+      facts: [
+        {
+          lead: 'Der Scanner liest den Code, niemals Absichten.',
+          body: 'Siebzehn Kontrollen auf die exakten Klauseln der Frameworks gemappt — ISO 27001, NIS2, GDPR, CCPA, OWASP. Jedes Urteil trägt den file:line-Nachweis, den der Auditor öffnen und verifizieren kann — keine Attestierungen, keine Erklärungen.',
+        },
+        {
+          lead: 'Jeder Build regeneriert die Evidenz.',
+          body: 'Der Scan läuft innerhalb der Build-Kette — zuerst der Scanner, gleich danach das PDF. Veraltete Evidenz wird nicht korrigiert: sie wird gar nicht erst produziert, weil das Dokument, das du herunterlädst, die Pipeline geschrieben hat, die gerade die Plattform gebaut hat.',
+        },
+        {
+          lead: 'Er zeigt auch das Rot.',
+          body: 'Der aktuelle Report: vierzehn Kontrollen compliant, zwei partiell, eine non-compliant — sichtbar im Dokument, nach Severity gefärbt, niemals versteckt. Evidenz, der man vertrauen kann, weil sie sich nicht selbst schmeichelt: ein Scanner, der laut fehlschlägt, schlägt niemals leise fehl.',
+        },
+        {
+          lead: 'Fünf Repositories, eine einzige Posture.',
+          body: 'Backend, Frontend, Microservices, DAL, SDK — der Scan streicht die ganze Flotte und tausende Nachweise in einen Score pro Framework, mit Violations und nicht gepinnten Dependencies offen gezählt.',
+        },
+        {
+          lead: 'Der Report, den du deinem Auditor übergibst.',
+          body: 'A4, gesetzt, auf die Klauseln gemappt — bei jedem Build als PDF generiert und mit der Dokumentation publiziert. Wenn der Auditor fragt, wie eine Kontrolle implementiert ist, ist die Antwort eine Datei und eine Zeile, kein Meeting.',
+        },
+      ],
+    },
+  es: {
+      titleAccent: 'El informe se escribe solo,',
+      titlePost: ' sin inventar evidencia ni invertir en costosos análisis y consultoría.',
+      hook: 'Los informes de compliance que has visto fueron escritos una vez — a mano, para una auditoría, viejos desde el día siguiente. Este se regenera del código fuente en cada build: no puede envejecer, y muestra también su rojo.',
+      para: 'Diecisiete controles, cinco repositorios, miles de evidencias archivo-por-línea — el scanner lee el código real de la plataforma y produce el documento que entregas a tu auditor. Ningún humano lo escribe, ningún marketing lo retoca: la pipeline que construye la plataforma es la misma que escribe su evidencia.',
+      facts: [
+        {
+          lead: 'El scanner lee el código, nunca las intenciones.',
+          body: 'Diecisiete controles mapeados a las cláusulas exactas de los frameworks — ISO 27001, NIS2, GDPR, CCPA, OWASP. Cada veredicto lleva la evidencia archivo:línea que el auditor puede abrir y verificar — nada de atestaciones, nada de declaraciones.',
+        },
+        {
+          lead: 'Cada build regenera la evidencia.',
+          body: 'El escaneo corre dentro de la cadena de build — primero el scanner, inmediatamente después el PDF. La evidencia vieja no se corrige: directamente no se produce, porque el documento que descargas lo escribió la pipeline que acaba de construir la plataforma.',
+        },
+        {
+          lead: 'Muestra también el rojo.',
+          body: 'El informe actual: catorce controles compliant, dos parciales, uno non-compliant — visible en el documento, coloreado por severidad, nunca escondido. Evidencia en la que confiar porque no se halaga a sí misma: un scanner que falla ruidoso nunca falla silencioso.',
+        },
+        {
+          lead: 'Cinco repositorios, una sola postura.',
+          body: 'Backend, frontend, microservicios, DAL, SDK — el escaneo barre toda la flota y miles de evidencias en un puntaje por framework, con violaciones y dependencias no pineadas contadas al descubierto.',
+        },
+        {
+          lead: 'El informe que entregas a tu auditor.',
+          body: 'A4, maquetado, mapeado a las cláusulas — generado como PDF en cada build y publicado con la documentación. Cuando el auditor pregunta cómo está implementado un control, la respuesta es un archivo y una línea, no una reunión.',
+        },
+      ],
+    },
+  pt: {
+      titleAccent: 'O relatório se escreve sozinho,',
+      titlePost: ' sem inventar evidências nem investir em análises e consultoria caras.',
+      hook: 'Os relatórios de compliance que você viu foram escritos uma vez — à mão, para uma auditoria, velhos desde o dia seguinte. Este se regenera do código-fonte a cada build: não pode envelhecer, e mostra também o seu vermelho.',
+      para: 'Dezessete controles, cinco repositórios, milhares de evidências arquivo-por-linha — o scanner lê o código real da plataforma e produz o documento que você entrega ao seu auditor. Nenhum humano o escreve, nenhum marketing o retoca: a pipeline que constrói a plataforma é a mesma que escreve sua evidência.',
+      facts: [
+        {
+          lead: 'O scanner lê o código, nunca as intenções.',
+          body: 'Dezessete controles mapeados nas cláusulas exatas dos frameworks — ISO 27001, NIS2, GDPR, CCPA, OWASP. Cada veredito carrega a evidência arquivo:linha que o auditor pode abrir e verificar — nada de atestações, nada de declarações.',
+        },
+        {
+          lead: 'Cada build regenera a evidência.',
+          body: 'O escaneamento roda dentro da cadeia de build — primeiro o scanner, logo depois o PDF. A evidência velha não é corrigida: simplesmente não é produzida, porque o documento que você baixa foi escrito pela pipeline que acabou de construir a plataforma.',
+        },
+        {
+          lead: 'Mostra também o vermelho.',
+          body: 'O relatório atual: catorze controles compliant, dois parciais, um non-compliant — visível no documento, colorido por severidade, nunca escondido. Evidência em que confiar porque não se elogia sozinha: um scanner que falha ruidoso nunca falha silencioso.',
+        },
+        {
+          lead: 'Cinco repositórios, uma postura só.',
+          body: 'Backend, frontend, microsserviços, DAL, SDK — o escaneamento varre toda a frota e milhares de evidências em um placar por framework, com violações e dependências não pinadas contadas abertamente.',
+        },
+        {
+          lead: 'O relatório que você entrega ao seu auditor.',
+          body: 'A4, diagramado, mapeado nas cláusulas — gerado como PDF a cada build e publicado com a documentação. Quando o auditor pergunta como um controle está implementado, a resposta é um arquivo e uma linha, não uma reunião.',
+        },
+      ],
+    },
+  fr: {
+      titleAccent: 'Le rapport s\u2019écrit tout seul,',
+      titlePost: ' sans inventer de preuves ni investir dans de coûteuses analyses et conseil.',
+      hook: 'Les rapports de conformité que vous avez vus ont été écrits une fois — à la main, pour un audit, vieux dès le lendemain. Celui-ci se régénère du code source à chaque build : il ne peut pas vieillir, et il montre aussi son rouge.',
+      para: 'Dix-sept contrôles, cinq dépôts, des milliers de preuves fichier-par-ligne — le scanner lit le code réel de la plateforme et produit le document que vous remettez à votre auditeur. Aucun humain ne l\u2019écrit, aucun marketing ne le retouche : la pipeline qui construit la plateforme est la même qui en écrit la preuve.',
+      facts: [
+        {
+          lead: 'Le scanner lit le code, jamais les intentions.',
+          body: 'Dix-sept contrôles mappés sur les clauses exactes des frameworks — ISO 27001, NIS2, GDPR, CCPA, OWASP. Chaque verdict porte la preuve fichier:ligne que l\u2019auditeur peut ouvrir et vérifier — pas d\u2019attestations, pas de déclarations.',
+        },
+        {
+          lead: 'Chaque build régénère la preuve.',
+          body: 'Le scan tourne dans la chaîne de build — d\u2019abord le scanner, juste après le PDF. La preuve périmée n\u2019est pas corrigée : elle n\u2019est tout simplement pas produite, parce que le document que vous téléchargez a été écrit par la pipeline qui vient de construire la plateforme.',
+        },
+        {
+          lead: 'Il montre aussi le rouge.',
+          body: 'Le rapport actuel : quatorze contrôles compliant, deux partiels, un non-compliant — visible dans le document, coloré par sévérité, jamais caché. Une preuve digne de confiance parce qu\u2019elle ne se flatte pas elle-même : un scanner qui échoue bruyamment n\u2019échoue jamais silencieusement.',
+        },
+        {
+          lead: 'Cinq dépôts, une seule posture.',
+          body: 'Backend, frontend, microservices, DAL, SDK — le scan balaie toute la flotte et des milliers de preuves en un score par framework, avec violations et dépendances non épinglées comptées au grand jour.',
+        },
+        {
+          lead: 'Le rapport que vous remettez à votre auditeur.',
+          body: 'A4, mis en page, mappé sur les clauses — généré en PDF à chaque build et publié avec la documentation. Quand l\u2019auditeur demande comment un contrôle est implémenté, la réponse est un fichier et une ligne, pas une réunion.',
+        },
+      ],
+    },
+};
+const copy = COPY[lang] ?? COPY.en;
+
+/** Real numbers of the real report (scan 2026-10-28, public artifact) —
+ *  they age by construction and the copy never leans on them: the frame
+ *  carries the artifact shape, the facts carry the structural truth. */
+const FRAMEWORKS = [
+  { name: 'ISO 27001', score: 88.2 },
+  { name: 'NIS2', score: 85.7 },
+  { name: 'GDPR', score: 95 },
+  { name: 'CCPA', score: 91.7 },
+  { name: 'OWASP', score: 78.6 },
+];
+---
+
+<section class="px-6 py-24" data-proof="compliance-evidence">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(52, 211, 153, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the report the auditor receives, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="compliance-evidence">
+
+        <!-- the paper — the A4 the auditor receives. English in every
+             locale: the real artifact is generated in English only. -->
+        <div class="paper" data-report-paper>
+          <div class="paper-header">
+            <span class="paper-brand">Primebrick — Automated Compliance Report</span>
+            <div data-skeleton class="skl-light" style="width: 8cqi;"></div>
+          </div>
+          <div class="paper-title">Automated Compliance Assessment Report</div>
+          <div data-skeleton class="skl-light" style="width: 55%;"></div>
+
+          <div class="score-banner">
+            <span class="score-value">88.2%</span>
+            <div class="score-chips">
+              <span class="sc-chip sc-green"><span class="sc-dot"></span>14 compliant</span>
+              <span class="sc-chip sc-amber"><span class="sc-dot"></span>2 partial</span>
+              <span class="sc-chip sc-red"><span class="sc-dot"></span>1 non-compliant</span>
+            </div>
+          </div>
+
+          <div class="fw-table">
+            {FRAMEWORKS.map((fw) => (
+              <div class="fw-row" data-framework-row>
+                <span class="fw-name">{fw.name}</span>
+                <span class="fw-bar-track">
+                  <span class:list={['fw-bar', fw.score >= 80 ? 'fwb-green' : 'fwb-amber']} style={`width: ${fw.score}%;`}></span>
+                </span>
+                <span class="fw-score">{fw.score}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="ctrl-rows">
+            <div class="ctrl-row" data-control-status="compliant">
+              <span class="ctrl-chip cc-green">compliant</span>
+              <span class="ctrl-name">RBAC</span>
+              <span class="ctrl-sev">critical</span>
+            </div>
+            <div class="ctrl-row" data-control-status="partially-compliant">
+              <span class="ctrl-chip cc-amber">partial</span>
+              <div data-skeleton class="skl-light" style="width: 9cqi; margin: 0;"></div>
+              <span class="ctrl-sev">medium</span>
+            </div>
+            <div class="ctrl-row ctrl-red" data-control-status="non-compliant">
+              <span class="ctrl-chip cc-red">non-compliant</span>
+              <div data-skeleton class="skl-light" style="width: 11cqi; margin: 0;"></div>
+              <span class="ctrl-sev">critical</span>
+            </div>
+          </div>
+
+          <div class="evidence-line" data-evidence-line>backend/src/modules/auth/…/rbac.guard.ts:9</div>
+        </div>
+
+        <!-- the regeneration chain — the report writes itself, every build -->
+        <div class="chain-strip" data-mechanism="build-chain">
+          <span class="chain-node" data-chain-node>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v6"/><path d="M12 15v6"/><path d="M5.6 5.6l4.2 4.2"/><path d="M14.2 14.2l4.2 4.2"/></svg>
+          </span>
+          <span class="chain-arrow">→</span>
+          <span class="chain-node" data-chain-node>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          <span class="chain-arrow">→</span>
+          <span class="chain-node" data-chain-node>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          </span>
+          <span class="chain-loop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.36-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.36 6.36L3 16"/><path d="M3 21v-5h5"/></svg>
+          </span>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .rec-frame {
+    container-type: inline-size;
+    border-radius: 1rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(2, 6, 23, 0.6);
+    overflow: hidden;
+  }
+  .rec-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 3cqi;
+    padding: 3.4cqi;
+    font-size: 2.95cqi;
+  }
+  .skl-light {
+    height: 0.72cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.25);
+    margin-left: auto;
+  }
+
+  /* ── the paper — the A4 artifact, light inside the dark frame ── */
+  .paper {
+    background: #f1f5f9;
+    border-radius: 1.2cqi;
+    padding: 2.6cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6cqi;
+    box-shadow: 0 1cqi 3cqi rgba(0, 0, 0, 0.45);
+  }
+  .paper-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(100, 116, 139, 0.25);
+    padding-bottom: 1.2cqi;
+  }
+  .paper-brand {
+    font-size: 0.55em;
+    color: #64748b;
+    letter-spacing: 0.02em;
+  }
+  .paper-title {
+    font-size: 0.92em;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+  }
+  .score-banner {
+    display: flex;
+    align-items: center;
+    gap: 2.4cqi;
+    background: rgba(22, 163, 74, 0.07);
+    border: 1px solid rgba(22, 163, 74, 0.2);
+    border-radius: 1cqi;
+    padding: 1.5cqi 1.8cqi;
+  }
+  .score-value {
+    font-size: 1.75em;
+    font-weight: 800;
+    color: #16a34a;
+    letter-spacing: -0.02em;
+  }
+  .score-chips {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6cqi;
+  }
+  .sc-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.7cqi;
+    font-size: 0.58em;
+    font-weight: 600;
+  }
+  .sc-dot {
+    width: 1cqi;
+    height: 1cqi;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .sc-green { color: #15803d; }
+  .sc-green .sc-dot { background: #16a34a; }
+  .sc-amber { color: #a16207; }
+  .sc-amber .sc-dot { background: #ca8a04; }
+  .sc-red { color: #b91c1c; }
+  .sc-red .sc-dot { background: #dc2626; }
+
+  /* framework score rows */
+  .fw-table {
+    display: flex;
+    flex-direction: column;
+    gap: 1cqi;
+  }
+  .fw-row {
+    display: flex;
+    align-items: center;
+    gap: 1.4cqi;
+  }
+  .fw-name {
+    font-size: 0.6em;
+    font-weight: 700;
+    color: #1e293b;
+    min-width: 7em;
+  }
+  .fw-bar-track {
+    flex: 1;
+    height: 1.1cqi;
+    border-radius: 0.6cqi;
+    background: rgba(100, 116, 139, 0.18);
+    overflow: hidden;
+    display: flex;
+  }
+  .fw-bar {
+    height: 100%;
+    border-radius: 0.6cqi;
+  }
+  .fwb-green { background: #16a34a; }
+  .fwb-amber { background: #ca8a04; }
+  .fw-score {
+    font-family: ui-monospace, monospace;
+    font-size: 0.58em;
+    font-weight: 700;
+    color: #475569;
+    min-width: 3.2em;
+    text-align: right;
+  }
+
+  /* control rows — the spectrum including the red */
+  .ctrl-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9cqi;
+    border-top: 1px solid rgba(100, 116, 139, 0.25);
+    padding-top: 1.4cqi;
+  }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    gap: 1.2cqi;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(100, 116, 139, 0.2);
+    border-radius: 0.8cqi;
+    padding: 0.9cqi 1.2cqi;
+  }
+  .ctrl-red {
+    border-color: rgba(220, 38, 38, 0.35);
+    background: rgba(220, 38, 38, 0.05);
+  }
+  .ctrl-chip {
+    font-size: 0.5em;
+    font-weight: 700;
+    padding: 0.3cqi 1cqi;
+    border-radius: 0.6cqi;
+    letter-spacing: 0.02em;
+  }
+  .cc-green { background: rgba(22, 163, 74, 0.12); color: #15803d; }
+  .cc-amber { background: rgba(202, 138, 4, 0.14); color: #a16207; }
+  .cc-red { background: rgba(220, 38, 38, 0.12); color: #b91c1c; }
+  .ctrl-name {
+    font-family: ui-monospace, monospace;
+    font-size: 0.6em;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .ctrl-sev {
+    margin-left: auto;
+    font-size: 0.5em;
+    color: #64748b;
+    font-style: italic;
+  }
+  .ctrl-row .skl-light {
+    margin-left: 0;
+  }
+  .evidence-line {
+    font-family: ui-monospace, monospace;
+    font-size: 0.52em;
+    color: #64748b;
+    background: rgba(15, 23, 42, 0.05);
+    border-radius: 0.6cqi;
+    padding: 0.8cqi 1.2cqi;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  /* ── the build chain — regeneration visible ── */
+  .chain-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6cqi;
+  }
+  .chain-node {
+    width: 3.4cqi;
+    height: 3.4cqi;
+    color: #34d399;
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    border-radius: 1cqi;
+    padding: 0.6cqi;
+  }
+  .chain-node svg {
+    width: 100%;
+    height: 100%;
+  }
+  .chain-arrow {
+    color: #475569;
+    font-size: 0.8em;
+  }
+  .chain-loop {
+    width: 3cqi;
+    height: 3cqi;
+    color: #38bdf8;
+    margin-left: 1cqi;
+  }
+  .chain-loop svg {
+    width: 100%;
+    height: 100%;
+  }
+</style>

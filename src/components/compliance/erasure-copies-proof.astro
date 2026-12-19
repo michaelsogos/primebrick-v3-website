@@ -1,0 +1,75 @@
+---
+/**
+ * ISO/IEC 27555 — erasure reaching every copy, skeleton visual. The vault frame
+ * shows the key destroyed; production, replica and backup carry the SAME ciphertext
+ * noise — one shred, every copy unreadable at the same instant. The same-ciphertext
+ * echo of art32 is deliberate: it is the same record, everywhere, equally dead.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getVisualCopy } from '../../i18n/compliance/copy-privacy-visuals';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getVisualCopy(lang, 'iso-27555');
+
+const frames = ['production', 'replica', 'backup'] as const;
+const noise = 'gQ7xK2mNv8R4tY1wPz9sBqXh3Lm…';
+---
+
+<div data-proof="erasure-copies" class="px-6 pb-14">
+  <div class="mx-auto max-w-5xl">
+    <div class="flex flex-col items-center gap-3">
+      {/* the vault frame — the key is destroyed */}
+      <div class="w-full max-w-xl overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40">
+        <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="ml-2 font-mono text-xs text-slate-500">{copy.labels.vault}</span>
+        </div>
+        <div class="px-4 py-3">
+          <div class="flex items-baseline gap-4">
+            <span class="w-28 shrink-0 font-mono text-xs text-slate-500">key·email#4182</span>
+            <span class="rounded bg-rose-500/10 px-1.5 py-0.5 font-mono text-sm text-rose-300/90 line-through decoration-rose-300/60">
+              {copy.labels.destroyed}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <span aria-hidden="true" class="shrink-0 self-center rounded-full border border-slate-700 bg-slate-950 px-3 py-1 font-mono text-lg text-slate-500 rotate-90">→</span>
+
+      {/* the three copies — the same noise, everywhere, at once */}
+      <div class="flex w-full flex-col gap-3 lg:flex-row">
+        {
+          frames.map((frame) => (
+            <div data-copy-frame class="w-full flex-1 overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40">
+              <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+                <span class="ml-2 font-mono text-xs text-slate-500">{frame}</span>
+              </div>
+              <div class="px-4 py-3">
+                <div class="flex items-baseline gap-3">
+                  <span class="shrink-0 font-mono text-xs text-slate-500">email</span>
+                  <span data-field-state="ciphertext" class="inline-flex min-w-0 items-center gap-1.5 truncate rounded bg-slate-500/10 px-1.5 py-0.5 font-mono text-xs text-slate-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 shrink-0" aria-hidden="true">
+                      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                    <span class="truncate">{noise}</span>
+                  </span>
+                </div>
+                <p class="mt-2 font-mono text-xs text-slate-600">{copy.labels.noise}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-400">{copy.caption}</p>
+  </div>
+</div>

@@ -1,0 +1,118 @@
+---
+/**
+ * Art. 32 — Security of processing. The flagship proof: FLE backup-by-construction.
+ * The visual IS the evidence (self-explaining, zero narration furniture): the same
+ * record in the database and in the backup — plaintext readable in both, ciphertext
+ * unreadable in both. Copy lives in src/i18n/compliance/copy-gdpr-deep.ts.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getGdprDeepCopy } from '../../i18n/compliance/copy-gdpr-deep';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getGdprDeepCopy(lang).art32;
+
+interface Row {
+  field: string;
+  value: string;
+  state: 'plaintext' | 'ciphertext';
+}
+
+const record: Row[] = [
+  { field: 'id', value: 'c4f8a2e1-9b07-4d', state: 'plaintext' },
+  { field: 'full_name', value: 'Ada Rossi', state: 'plaintext' },
+  { field: 'email', value: 'gQ7xK2mNv8R4tY1wPz9sBqXh3Lm…', state: 'ciphertext' },
+  { field: 'tax_code', value: 'b3YvL8nRt4Qw7Km2xCp5ZsH9dV…', state: 'ciphertext' },
+  { field: 'created_at', value: '2026-11-02 09:14:33', state: 'plaintext' },
+];
+
+const frames = ['database', 'backup'] as const;
+---
+
+<section class="px-6 py-12">
+  <div class="mx-auto max-w-5xl">
+    <div class="flex items-baseline gap-4">
+      <span class="font-mono text-sm font-semibold text-blue-400">Art. 32</span>
+      <h2 class="text-2xl font-semibold text-slate-100">{copy.title}</h2>
+    </div>
+
+    <div class="mt-6 grid gap-8 lg:grid-cols-2">
+      <div>
+        <p class="font-mono text-xs tracking-widest text-slate-500 uppercase">{copy.whatLabel}</p>
+        <p class="mt-3 leading-relaxed text-slate-300">{copy.what}</p>
+      </div>
+      <div>
+        <p class="font-mono text-xs tracking-widest text-slate-500 uppercase">{copy.howLabel}</p>
+        <p class="mt-3 leading-relaxed text-slate-300">{copy.how}</p>
+      </div>
+    </div>
+
+    {/* the proof visual — self-explaining: same record, same ciphertext, in both frames;
+        the arrow between them is the copy operation, nothing else said */}
+    <div data-proof="fle-backup" class="mt-10">
+      <div class="flex flex-col items-center gap-3 lg:flex-row lg:items-center lg:gap-4">
+        {
+          frames.map((frame, index) => (
+            <>
+              {index === 1 && (
+                <span
+                  aria-hidden="true"
+                  class="shrink-0 rounded-full border border-slate-700 bg-slate-950 px-3 py-1 font-mono text-lg text-slate-500 rotate-90 lg:rotate-0"
+                >
+                  →
+                </span>
+              )}
+              <div
+                data-frame={frame}
+                class="w-full flex-1 overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40"
+              >
+                <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-700" />
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-700" />
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-700" />
+                  <span class="ml-2 font-mono text-xs text-slate-500">{frame}</span>
+                </div>
+                <div class="divide-y divide-slate-800/70">
+                  {record.map((row) => (
+                    <div class="flex items-baseline gap-4 px-4 py-2">
+                      <span class="w-24 shrink-0 font-mono text-xs text-slate-500">{row.field}</span>
+                      {row.state === 'plaintext' ? (
+                        <span data-field-state="plaintext" class="truncate font-mono text-sm text-slate-200">
+                          {row.value}
+                        </span>
+                      ) : (
+                        <span
+                          data-field-state="ciphertext"
+                          class="inline-flex min-w-0 items-center gap-1.5 truncate rounded bg-rose-500/10 px-1.5 py-0.5 font-mono text-sm text-rose-300/90"
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="h-3 w-3 shrink-0"
+                            aria-hidden="true"
+                          >
+                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                          </svg>
+                          <span class="truncate">{row.value}</span>
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          ))
+        }
+      </div>
+      <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-400">{copy.caption}</p>
+    </div>
+  </div>
+</section>

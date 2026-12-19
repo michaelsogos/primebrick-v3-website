@@ -25,7 +25,6 @@ export interface CtoPageCopy {
     steps: Array<{ label: string; title: string; body: string; icon: string }>;
   };
   capabilities: string[];
-  quote: { text: string; attribution: string };
   faqTitle: string;
   faq: Array<{ q: string; a: string }>;
   bottomCta: { title: string; body: string };
@@ -193,10 +192,6 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       'Docker / K8s',
       'pgvector',
     ],
-    quote: {
-      text: 'We stopped budgeting for a platform team and started budgeting for product. The compliance reports alone saved us a quarter of consultant time. The MIT license means I never have to have the "what if they raise prices" conversation with my board.',
-      attribution: '— CTO, Series B SaaS',
-    },
     faqTitle: 'CTO FAQ',
     faq: [
       {
@@ -386,10 +381,6 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       'Docker / K8s',
       'pgvector',
     ],
-    quote: {
-      text: 'Abbiamo smesso di stanziare budget per un platform team e abbiamo iniziato a stanziarlo per il prodotto. I report di compliance da soli ci hanno risparmiato un quarto del tempo dei consulenti. La licenza MIT significa che non dovrò mai spiegare al board cosa succede se alzano i prezzi.',
-      attribution: '— CTO, SaaS Series B',
-    },
     faqTitle: 'FAQ CTO',
     faq: [
       {
@@ -579,10 +570,6 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       'Docker / K8s',
       'pgvector',
     ],
-    quote: {
-      text: 'Wir haben aufgehört, Budget für ein Platform Team einzuplanen, und angefangen, Budget fürs Produkt einzuplanen. Allein die Compliance-Reports haben uns ein Viertel der Beraterzeit erspart. Die MIT-Lizenz bedeutet, dass ich meinem Board nie erklären muss, was passiert, wenn ein Vendor die Preise erhöht.',
-      attribution: '— CTO, Series B SaaS',
-    },
     faqTitle: 'CTO-FAQ',
     faq: [
       {
@@ -772,10 +759,6 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       'Docker / K8s',
       'pgvector',
     ],
-    quote: {
-      text: 'Dejamos de reservar presupuesto para un platform team y empezamos a reservarlo para el producto. Los reports de compliance por sí solos nos ahorraron un cuarto del tiempo de consultoría. La licencia MIT significa que nunca tendré que explicar ante mi board qué pasaría si un vendor subiera los precios.',
-      attribution: '— CTO, Series B SaaS',
-    },
     faqTitle: 'FAQ CTO',
     faq: [
       {
@@ -965,10 +948,6 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       'Docker / K8s',
       'pgvector',
     ],
-    quote: {
-      text: 'Deixámos de reservar orçamento para um platform team e começámos a reservá-lo para o produto. Só os reports de compliance pouparam-nos um quarto do tempo de consultoria. A licença MIT significa que nunca terei de explicar ao board o que acontece se um vendor aumentar os preços.',
-      attribution: '— CTO, Series B SaaS',
-    },
     faqTitle: 'FAQ CTO',
     faq: [
       {
@@ -1158,10 +1137,6 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       'Docker / K8s',
       'pgvector',
     ],
-    quote: {
-      text: "Nous avons arrêté de budgéter une platform team et commencé à budgéter le produit. Les reports de compliance à eux seuls nous ont fait gagner un quart des heures de conseil. La licence MIT signifie que je n'aurai jamais à expliquer à mon board ce qui se passe si un vendor augmente ses prix.",
-      attribution: '— CTO, Series B SaaS',
-    },
     faqTitle: 'FAQ CTO',
     faq: [
       {

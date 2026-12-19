@@ -1,6 +1,6 @@
 {
   "url": "/en/use-cases/solution-architect/",
-  "captured": "approved rendering baseline after global final CTA migration",
+  "captured": "deliberate re-capture 2026-12-19 — drift accounted: compliance megamenu nav (committed) + invented-quote removal (user decision all-5); zero unexplained drift",
   "fragments": [
     "PrimeBrick — Use Cases: Solution Architect",
     "We're raising our seed round — investors, talk to us",
@@ -19,6 +19,22 @@
     "Ship code, not ceremony.",
     "SOC Team",
     "Evidence, not promises.",
+    "Compliances & Regulations",
+    "All compliances",
+    "Privacy & Data Protection",
+    "Personal data, regulated everywhere.",
+    "Security & Cyber Resilience",
+    "Frameworks demand provable control.",
+    "Health",
+    "America's most protected data.",
+    "FinTech",
+    "Money data, regulated three ways.",
+    "Education",
+    "Student records under control.",
+    "AI Governance",
+    "Young laws, one old demand: evidence.",
+    "Accessibility",
+    "Usable by everyone, by law.",
     "Virtual Tour",
     "All Demos",
     "The Shell",
@@ -148,8 +164,6 @@
     "Public ADRs",
     "MIT License",
     "Redis scaling",
-    "We moved from a single VPS to multi-region Kubernetes without changing a line of application code. The compliance reports are a build artifact now — I forward them to the auditor without reading them.",
-    "— Principal Architect, enterprise SaaS",
     "Solution Architect FAQ",
     "Can I customize the layer boundaries for my domain?",
     "Yes. The framework's layer boundaries are the default, not a constraint. You can add layers (e.g., a dedicated integration layer for external APIs), split the domain layer into bounded contexts, or merge layers for simpler projects. The decorators and generators work regardless of how you organize the code.",
@@ -196,7 +210,5 @@
     "MIT License",
     "&copy; 2026 Primebrick. MIT License.",
     "v{version}"
-  ],
-  "capturedAt": "2026-12-14T00:45:20.884Z",
-  "note": "re-captured 2026-12-14 after the user-approved global final CTA migration: contextual title/body preserved; legacy per-page CTA chrome intentionally replaced by GitHub/Docs/Contact"
+  ]
 }

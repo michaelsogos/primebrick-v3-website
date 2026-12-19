@@ -1,0 +1,39 @@
+---
+/**
+ * Coverage map — the GDPR obligation skeleton. Chapters grouped, key articles
+ * enumerated, honest scope note for the chapters that govern authorities, not
+ * products. Coverage doctrine (plan Part M5): nothing relevant omitted silently.
+ * Copy lives in src/i18n/compliance/copy-gdpr-deep.ts — all six languages.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getGdprDeepCopy } from '../../i18n/compliance/copy-gdpr-deep';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getGdprDeepCopy(lang).coverage;
+---
+
+<section class="px-6 py-12">
+  <div class="mx-auto max-w-5xl">
+    <h2 class="text-2xl font-semibold text-slate-100">{copy.title}</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed text-slate-400">{copy.subtitle}</p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      {
+        copy.chapters.map((chapter) => (
+          <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <div class="flex items-baseline justify-between gap-3">
+              <h3 class="font-semibold text-slate-100">{chapter.name}</h3>
+              <span class="shrink-0 font-mono text-xs text-blue-400">{chapter.range}</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">{chapter.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-6 border-l-2 border-slate-700 pl-4 font-mono text-xs leading-relaxed text-slate-500">
+      {copy.scopeNote}
+    </p>
+  </div>
+</section>

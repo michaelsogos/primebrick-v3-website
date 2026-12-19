@@ -21,12 +21,12 @@ async function getHtml(path: string): Promise<{ status: number; html: string }> 
 }
 
 const personas: Array<{ key: string; quoteProbe: string }> = [
-  { key: 'visionary-entrepreneur', quoteProbe: 'We launched our MVP in three days.' },
-  { key: 'cto', quoteProbe: 'We stopped budgeting for a platform team' },
-  { key: 'solution-architect', quoteProbe: 'We moved from a single VPS to multi-region' },
-  { key: 'tech-leader', quoteProbe: 'Code reviews got shorter.' },
+  { key: 'visionary-entrepreneur', quoteProbe: 'You need to validate fast and scale faster' },
+  { key: 'cto', quoteProbe: 'You own speed, cost, and risk' },
+  { key: 'solution-architect', quoteProbe: 'You design systems that last' },
+  { key: 'tech-leader', quoteProbe: 'You own standards, onboarding, and code quality' },
   { key: 'developer', quoteProbe: 'Write one class. Everything else derives.' },
-  { key: 'soc-team', quoteProbe: 'We used to spend two weeks before every audit' },
+  { key: 'soc-team', quoteProbe: 'You watch the system, investigate incidents' },
 ];
 
 const sharedTaglines = [
@@ -43,7 +43,14 @@ describe('EN invariance — extraction must not change what English visitors rea
   // its content by ratified copy mandate — invariance against the pre-canonization
   // rendering is meaningless by design. Byte-exactness of the canonized page is
   // owned by use-cases-developer-canonization.spec.ts (approved-baseline fixtures).
-  for (const { key } of personas.filter((p) => p.key !== 'developer')) {
+  // soc-team is likewise absent since 2026-12-19: the deep-treatment canonization
+  // merged the seven proof sections into the page (feature-website-soc-deep-treatment)
+  // — byte-exactness is owned by soc-team-canonical.spec.ts. The other four personas
+  // keep full invariance; their baselines were deliberately re-captured after the
+  // drift was accounted fragment-by-fragment: +16 compliance megamenu nav entries
+  // (committed lane work), -2 quote fragments per page (invented testimonial —
+  // user decision 2026-12-19, scope all-5). Zero unexplained drift.
+  for (const { key } of personas.filter((p) => p.key !== 'developer' && p.key !== 'soc-team')) {
     test(`/en/use-cases/${key}/ visible text identical to pre-extraction baseline`, async () => {
       const baseline = JSON.parse(readFileSync(`specs/fixtures/persona-${key}-en-baseline.json`, 'utf8')) as {
         fragments: string[];

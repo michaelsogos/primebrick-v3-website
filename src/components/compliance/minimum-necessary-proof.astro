@@ -1,0 +1,64 @@
+---
+/**
+ * HIPAA minimum-necessary — the wire-guard skeleton visual. Self-explaining:
+ * the patient record is wide, but what travels on the wire is scoped by the
+ * field grant — operational columns in plaintext, PHI columns sealed inside
+ * ciphertext envelopes. Not because the query author was careful: because
+ * the decryption path does not exist without the explicit grant — and bare
+ * admin does not bypass it. Frame anatomy replicated from art32-fle-proof.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getHealthVisualCopy } from '../../i18n/compliance/copy-health-visuals';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getHealthVisualCopy(lang);
+---
+
+<div data-proof="minimum-necessary" class="px-6 pb-14">
+  <div class="mx-auto max-w-5xl">
+    <div class="overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40">
+      <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="ml-2 font-mono text-xs text-slate-500">{copy.labels.frame}</span>
+      </div>
+      <div class="px-4 py-4 font-mono text-sm leading-loose">
+        <p class="flex flex-wrap items-baseline gap-x-3 text-slate-300">
+          <span class="w-40 shrink-0 text-slate-500">patient_id</span>
+          <span class="text-slate-200">PT-88412</span>
+          <span class="ml-auto rounded bg-slate-800 px-1.5 py-0.5 text-xs text-slate-400">{copy.labels.plain}</span>
+        </p>
+        <p class="flex flex-wrap items-baseline gap-x-3 text-slate-300">
+          <span class="w-40 shrink-0 text-slate-500">city</span>
+          <span class="text-slate-200">Torino</span>
+          <span class="ml-auto rounded bg-slate-800 px-1.5 py-0.5 text-xs text-slate-400">{copy.labels.plain}</span>
+        </p>
+        <p class="flex flex-wrap items-baseline gap-x-3 text-slate-300">
+          <span class="w-40 shrink-0 text-slate-500">full_name</span>
+          <span class="text-violet-300/90">enc:v2:a8f3…c4</span>
+          <span class="ml-auto rounded bg-violet-500/10 px-1.5 py-0.5 text-xs text-violet-300/90">{copy.labels.cipher}</span>
+        </p>
+        <p class="flex flex-wrap items-baseline gap-x-3 text-slate-300">
+          <span class="w-40 shrink-0 text-slate-500">ssn</span>
+          <span class="text-violet-300/90">enc:v2:71be…9d</span>
+          <span class="ml-auto rounded bg-violet-500/10 px-1.5 py-0.5 text-xs text-violet-300/90">{copy.labels.cipher}</span>
+        </p>
+        <p class="flex flex-wrap items-baseline gap-x-3 text-slate-300">
+          <span class="w-40 shrink-0 text-slate-500">diagnosis</span>
+          <span class="text-violet-300/90">enc:v2:04aa…f7</span>
+          <span class="ml-auto rounded bg-violet-500/10 px-1.5 py-0.5 text-xs text-violet-300/90">{copy.labels.cipher}</span>
+        </p>
+        <p class="flex flex-wrap items-baseline gap-x-3 text-slate-300">
+          <span class="w-40 shrink-0 text-slate-500">clinical_notes</span>
+          <span class="text-violet-300/90">enc:v2:e60c…12</span>
+          <span class="ml-auto rounded bg-violet-500/10 px-1.5 py-0.5 text-xs text-violet-300/90">{copy.labels.cipher}</span>
+        </p>
+      </div>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-400">{copy.caption}</p>
+  </div>
+</div>

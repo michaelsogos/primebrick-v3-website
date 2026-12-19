@@ -1,0 +1,76 @@
+---
+/**
+ * ISO 27002 — the key rotation skeleton visual. Self-explaining: the vault
+ * carries key versions walking through their lifecycle while the ciphertext
+ * in the table never moves. Rotation is a platform operation, not a project.
+ * Frame anatomy replicated from art32-fle-proof.astro.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getSecurityVisualCopy } from '../../i18n/compliance/copy-security-visuals';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getSecurityVisualCopy(lang, 'iso-27002');
+
+const keyRows = [
+  { version: 'k2024-11', state: 'retired', retired: true },
+  { version: 'k2025-06', state: 'retired', retired: true },
+  { version: 'k2026-01', state: 'active', retired: false },
+];
+const tableRows = [
+  { field: 'tax_id', value: 'enc:v1:a8f3…c2' },
+  { field: 'tax_id', value: 'enc:v1:71be…9d' },
+  { field: 'tax_id', value: 'enc:v2:04aa…f7' },
+];
+---
+
+<div data-proof="key-rotation" class="px-6 pb-14">
+  <div class="mx-auto max-w-5xl">
+    <div class="flex flex-col items-center gap-3 lg:flex-row lg:items-stretch lg:gap-4">
+      {/* the vault frame — key versions walk their lifecycle */}
+      <div class="w-full flex-1 overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40">
+        <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="ml-2 font-mono text-xs text-slate-500">{copy.labels.vault}</span>
+        </div>
+        <div class="divide-y divide-slate-800/70">
+          {
+            keyRows.map((row) => (
+              <div class="flex items-baseline gap-4 px-4 py-2.5">
+                <span class="w-24 shrink-0 font-mono text-sm text-slate-300">{row.version}</span>
+                <span class:list={['rounded px-1.5 py-0.5 font-mono text-xs', row.retired ? 'bg-slate-700/30 text-slate-500 line-through' : 'bg-emerald-500/10 text-emerald-300']}>
+                  {row.retired ? copy.labels.retired : copy.labels.active}
+                </span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      {/* the table frame — the ciphertext never moves */}
+      <div class="w-full flex-1 overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40">
+        <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+          <span class="ml-2 font-mono text-xs text-slate-500">{copy.labels.table}</span>
+        </div>
+        <div class="divide-y divide-slate-800/70">
+          {
+            tableRows.map((row) => (
+              <div class="flex items-baseline gap-4 px-4 py-2.5">
+                <span class="w-16 shrink-0 font-mono text-xs text-slate-500">{row.field}</span>
+                <span class="rounded bg-violet-500/10 px-1.5 py-0.5 font-mono text-sm text-violet-300/90">{row.value}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-400">{copy.caption}</p>
+  </div>
+</div>

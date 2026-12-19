@@ -1,0 +1,172 @@
+---
+/**
+ * Compliance overview — "Tutte le compliances". FINAL artifact (user directive
+ * 2026-12-18: no previews for new pages — definitive from the first write).
+ * The family catalog: 7 ratified sectors, 29 acronym tiles. Tiles whose pages
+ * do not exist yet render inert — honest state, zero fake navigation; each
+ * tile lights up when its page canonizes.
+ */
+import { LANGUAGES, type LangCode } from '../../../i18n/translations';
+import { getComplianceCopy, type ComplianceKey, type SectorKey } from '../../../i18n/compliance';
+import Head from '../../../components/astro/Head.astro';
+import TopBanner from '../../../components/astro/TopBanner.astro';
+import Nav from '../../../components/astro/Nav.astro';
+import Footer from '../../../components/astro/Footer.astro';
+import { translations } from '../../../i18n/translations';
+import '../../../styles/global.css';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return LANGUAGES.map((lang) => ({
+    params: { lang: lang.code === 'en' ? 'en' : lang.code },
+  }));
+}
+
+const { lang } = Astro.params;
+const langCode = (lang ?? 'en') as LangCode;
+const t = translations[langCode] ?? translations.en;
+const cc = getComplianceCopy(langCode);
+const isEn = langCode === 'en';
+const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
+
+const SECTOR_ORDER: SectorKey[] = ['privacy', 'sec-it', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
+
+const SECTOR_ACCENT: Record<SectorKey, string> = {
+  privacy: 'blue',
+  'sec-it': 'rose',
+  health: 'emerald',
+  fintech: 'amber',
+  education: 'violet',
+  'ai-governance': 'sky',
+  accessibility: 'cyan',
+};
+
+const SECTOR_ICON: Record<SectorKey, string> = {
+  privacy: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  'sec-it': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  health: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  fintech: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>',
+  education: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+  'ai-governance': '<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>',
+  accessibility: '<circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M12 13l-4 7M12 13l4 7M5 10h14"/>',
+};
+
+const SECTOR_TILES: Record<SectorKey, ComplianceKey[]> = {
+  privacy: ['gdpr', 'ccpa-cpra', 'iso-27701', 'iso-27018', 'iso-27555', 'eu-data-act'],
+  'sec-it': ['iso-27001', 'iso-27002', 'iso-27017', 'soc-2', 'nist-csf', 'cisa-ztmm', 'nis2', 'owasp', 'cra'],
+  health: ['hipaa'],
+  fintech: ['glba', 'pci-dss', 'dora'],
+  education: ['ferpa'],
+  'ai-governance': ['ai-act', 'iso-42001', 'iso-23894', 'iso-42005', 'nist-ai-rmf'],
+  accessibility: ['wcag', 'vpat', 'section-508', 'en-301-549'],
+};
+
+/** All seven sector pages exist — navigation is complete, nothing is ever dead
+ *  (user-ratified doctrine Part P). sector key → URL slug. */
+const LIVE_SECTORS: Partial<Record<SectorKey, string>> = {
+  privacy: 'privacy',
+  'sec-it': 'security',
+  health: 'health',
+  fintech: 'fintech',
+  education: 'education',
+  'ai-governance': 'ai-governance',
+  accessibility: 'accessibility',
+};
+
+const accentMap: Record<string, { text: string; bg: string; border: string }> = {
+  blue: { text: 'text-blue-400', bg: 'bg-blue-500/10', border: 'border-blue-500/30' },
+  rose: { text: 'text-rose-400', bg: 'bg-rose-500/10', border: 'border-rose-500/30' },
+  emerald: { text: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/30' },
+  amber: { text: 'text-amber-400', bg: 'bg-amber-500/10', border: 'border-amber-500/30' },
+  violet: { text: 'text-violet-400', bg: 'bg-violet-500/10', border: 'border-violet-500/30' },
+  sky: { text: 'text-sky-400', bg: 'bg-sky-500/10', border: 'border-sky-500/30' },
+  cyan: { text: 'text-cyan-400', bg: 'bg-cyan-500/10', border: 'border-cyan-500/30' },
+};
+---
+
+<!doctype html>
+<html lang={langCode}>
+  <head>
+    <Head lang={langCode} title={cc.overview.metaTitle} description={cc.overview.metaDescription} pagePath="compliance" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    {/* ambient gradient background — mirror of use-cases index */}
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-blue-500/10 blur-[120px]"></div>
+      <div class="absolute top-1/3 -right-40 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[100px]"></div>
+      <div class="absolute bottom-0 -left-40 h-[400px] w-[400px] rounded-full bg-rose-500/10 blur-[100px]"></div>
+    </div>
+
+    <TopBanner text={t.banner.text} href={investorsHref} />
+    <Nav currentLang={langCode} />
+
+    <main class="relative z-10">
+      {/* hero */}
+      <section class="px-6 pt-20 pb-12">
+        <div class="mx-auto max-w-6xl">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-medium text-blue-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            {cc.overview.badge}
+          </div>
+          <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{cc.overview.heroTitle}</h1>
+          <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-400">{cc.overview.heroSubtitle}</p>
+        </div>
+      </section>
+
+      {/* sectors */}
+      {
+        SECTOR_ORDER.map((sectorKey) => {
+          const sector = cc.sectors[sectorKey];
+          const accent = SECTOR_ACCENT[sectorKey];
+          const a = accentMap[accent];
+          return (
+            <section class="px-6 pb-14">
+              <div class="mx-auto max-w-6xl">
+                <div class="flex items-center gap-3">
+                  <span class={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${a.bg} ${a.text}`}>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={SECTOR_ICON[sectorKey]} />
+                  </span>
+                  <div>
+                    <h2 class="text-xl font-semibold text-slate-100">{sector.name}</h2>
+                    <p class="text-sm text-slate-500">{sector.intro}</p>
+                  </div>
+                </div>
+                <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {SECTOR_TILES[sectorKey].map((tileKey) => {
+                    const tile = cc.tiles[tileKey];
+                    const slug = LIVE_SECTORS[sectorKey];
+                    const live = slug !== undefined;
+                    const cls = `rounded-xl border p-5 transition ${
+                      live
+                        ? `${a.border} ${a.bg} hover:border-current`
+                        : 'border-slate-800 bg-slate-900/40'
+                    }`;
+                    const inner = (
+                      <>
+                        <div class="flex items-center justify-between gap-2">
+                          <h3 class="font-semibold text-slate-200">{tile.name}</h3>
+                          {live && <span class={`font-mono text-xs ${a.text}`}>→</span>}
+                        </div>
+                        <p class={`mt-1.5 text-sm font-medium ${a.text}`}>{tile.tagline}</p>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-500">{tile.desc}</p>
+                      </>
+                    );
+                    return live ? (
+                      <a href={`/${langCode}/compliance/${slug}/#${tileKey}`} class={cls}>
+                        {inner}
+                      </a>
+                    ) : (
+                      <div class={cls}>{inner}</div>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+          );
+        })
+      }
+    </main>
+    <Footer currentLang={langCode} />
+  </body>
+</html>

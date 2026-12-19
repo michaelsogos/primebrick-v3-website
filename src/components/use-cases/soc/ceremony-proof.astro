@@ -1,0 +1,776 @@
+---
+/**
+ * Key ceremony proof — SOC-deep preview iteration 6 (scaffolding, copy inline
+ * en+it per the preview doctrine; the ×6 type-enforced map arrives at
+ * canonization, never before).
+ *
+ * ITERATION 6 — user correction 2026-12-18: "usa le dialog o le sheet, più
+ * skeleton, non si capisce niente, vedi dev use case!" + the ratified visual
+ * doctrine ("togli anche la pill, se la preview non spiega senza fare testi
+ * allora è una merda"). The recreation medium IS the real product artifact:
+ * the guided ceremony dialog — census receipts:
+ *   - primebrick-fe-v3/src/lib/components/kms-custody/KmsCeremonyDialog.svelte
+ *     (the guided BorderedDialog flow: recipients → VL1 copy-forced → VL2
+ *     per-share delivery proofs → completion)
+ *   - primebrick-v3-ui/src/lib/components/dialog-bordered.svelte (severity
+ *     chrome anatomy — gradient-bordered dialog)
+ *   - primebrick-be-v3/db-meta/patches/20270104130000_i18n_kms_custody.sql
+ *     (the REAL product labels, en+it — recreated verbatim)
+ * The operational truths verified in the machine census (us-v3
+ * ceremony-machine.ts): VL1 single display copy-forced selection-disabled,
+ * 8-char dictatable proof codes verified by fingerprint only, the PG
+ * forensic ledger — who, when, which share, NEVER the material.
+ * Everything visual is a stereotyped recreation of that real flow — never a
+ * screenshot, honestly captioned OUTSIDE the frame (the pill is dead).
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const itCopy = {
+      titleAccent: 'Compliance e cerimonia',
+      titlePost: ' camminano insieme.',
+      hook: 'Le master key sono obbligatorie per il disaster recovery totale — il bisogno di cui nessuno ti parla.',
+      paraA: 'La root key nasce una volta sola, in memoria. Esattamente una volta — durante la cerimonia stessa — il tuo operatore la vede, costretto a copiarla per procedere: mai mostrata di nuovo, mai persistita in chiaro. La cerimonia la spezza',
+      paraB: 'in custodia umana, e al commit la piattaforma la cancella per sempre. Da quel momento esiste solo nelle persone che hai scelto — mai nel database, mai nei backup, mai presso di noi.',
+      dlgTitle: 'Cerimonia di protezione',
+      dlg1Title: 'Scegli tre custodi',
+      recipientLabel: 'Email del custode',
+      dlg1Go: 'Crea e distribuisci i pezzi',
+      cancel: 'Annulla',
+      dlg2Title: 'Copia ora la tua passphrase principale',
+      dlg2Copy: 'Copia la passphrase',
+      dlg3Title: 'Conferme di consegna',
+      confirmed: 'Confermato',
+      confirm: 'Conferma',
+      arithOpen: '2 di 3 → il commit scatta',
+      arithFail: '1 di 3 → nulla. matematicamente.',
+      completeTitle: 'La protezione è ora attiva',
+      scrubbed: 'cancellata al commit',
+      ledgerNever: 'materiale: mai — solo chi, quando, quale share',
+      facts: [
+        {
+          lead: 'Vista una volta, poi mai più.',
+          body: 'Durante la cerimonia la superficie mostra la passphrase esattamente una volta e forza la copia — procedere è impossibile senza. Dopo il commit, nessuna superficie, nessun endpoint, nessun log la porta mai più.',
+        },
+        {
+          lead: 'I codici di prova sopravvivono a una telefonata.',
+          body: 'Ogni custode conferma con un codice di 8 caratteri — corto abbastanza da dettare al telefono. Il sistema verifica solo la sua impronta: il codice in chiaro non esiste in nessun punto della piattaforma.',
+        },
+        {
+          lead: 'Meno di 2 share è impossibile — non più difficile.',
+          body: 'Lo sharing di Shamir è information-theoretic: una share sola porta zero informazione sulla passphrase. Non computazionalmente difficile — matematicamente nulla.',
+        },
+        {
+          lead: 'Il sistema dimentica.',
+          body: 'Al commit la macchina cancella la passphrase e le share confermate, poi torna idle — la cerimonia finisce con zero materiale di custodia nella piattaforma. Ciò che resta è il registro forense: chi, quando, quale share — mai il materiale.',
+        },
+        {
+          lead: 'La dottrina che il tuo auditor conosce già.',
+          body: 'ISO 11568 la chiama dual control and split knowledge; PCI PIN richiede che nessun singolo individuo possa mai conoscere una chiave in chiaro. Questa cerimonia è quella dottrina, implementata.',
+        },
+      ],
+    };
+const enCopy = {
+      titleAccent: 'Compliance and ceremony',
+      titlePost: ' walk together.',
+      hook: 'Master keys are mandatory for total disaster recovery — the need nobody tells you about.',
+      paraA: 'The root key is generated once, in memory. Exactly once — during the ceremony itself — your operator sees it, forced to copy it before proceeding: never shown again, never persisted in cleartext. The ceremony splits it',
+      paraB: 'into human custody, and at commit the platform scrubs it forever. From that moment it exists only in the people you chose — never in the database, never in backups, never with us.',
+      dlgTitle: 'Protection ceremony',
+      dlg1Title: 'Choose three custodians',
+      recipientLabel: 'Custodian email',
+      dlg1Go: 'Create and distribute the pieces',
+      cancel: 'Cancel',
+      dlg2Title: 'Copy your master passphrase now',
+      dlg2Copy: 'Copy the passphrase',
+      dlg3Title: 'Delivery confirmations',
+      confirmed: 'Confirmed',
+      confirm: 'Confirm',
+      arithOpen: '2 of 3 → the commit fires',
+      arithFail: '1 of 3 → nothing. mathematically.',
+      completeTitle: 'Protection is now active',
+      scrubbed: 'scrubbed at commit',
+      ledgerNever: 'material: never — only who, when, which share',
+      facts: [
+        {
+          lead: 'Seen once, then never again.',
+          body: 'During the ceremony the surface displays the passphrase exactly once and forces the copy — proceeding is impossible without it. After commit, no surface, no endpoint, no log ever carries it again.',
+        },
+        {
+          lead: 'The proof codes survive a phone call.',
+          body: 'Each custodian confirms with an 8-character code — short enough to dictate aloud. The system verifies only its fingerprint: the cleartext code exists nowhere in the platform.',
+        },
+        {
+          lead: 'Fewer than 2 shares is impossible — not harder.',
+          body: 'Shamir sharing is information-theoretic: one share alone carries zero information about the passphrase. Not computationally hard — mathematically nothing.',
+        },
+        {
+          lead: 'The system forgets.',
+          body: 'At commit the machine scrubs the passphrase and the confirmed shares, then returns to idle — the ceremony ends with zero custody material anywhere in the platform. What remains is the forensic ledger: who, when, which share — never the material.',
+        },
+        {
+          lead: 'The doctrine your auditor already knows.',
+          body: 'ISO 11568 calls it dual control and split knowledge; PCI PIN requires that no single individual can ever ascertain a cleartext key. This ceremony is that doctrine, implemented.',
+        },
+      ],
+    };
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titleAccent: 'Compliance und Zeremonie',
+      titlePost: ' gehen Hand in Hand.',
+      hook: 'Master Keys sind für die totale Disaster Recovery zwingend — das Bedürfnis, von dem niemand zu dir spricht.',
+      paraA: 'Der Root Key entsteht ein einziges Mal, im Speicher. Genau einmal — während der Zeremonie selbst — sieht dein Operator ihn, gezwungen, ihn zu kopieren, um fortzufahren: nie wieder angezeigt, nie im Klartext persistiert. Die Zeremonie bricht ihn',
+      paraB: 'in menschliche Obhut, und beim Commit löscht die Plattform ihn für immer. Von diesem Moment an existiert er nur in den Menschen, die du gewählt hast — niemals in der Datenbank, niemals in den Backups, niemals bei uns.',
+      dlgTitle: 'Schutzzeremonie',
+      dlg1Title: 'Wähle drei Hüter',
+      recipientLabel: 'E-Mail des Hüters',
+      dlg1Go: 'Erzeuge und verteile die Teile',
+      cancel: 'Abbrechen',
+      dlg2Title: 'Kopiere jetzt deine Haupt-Passphrase',
+      dlg2Copy: 'Passphrase kopieren',
+      dlg3Title: 'Zustellbestätigungen',
+      confirmed: 'Bestätigt',
+      confirm: 'Bestätigen',
+      arithOpen: '2 von 3 → der Commit löst aus',
+      arithFail: '1 von 3 → nichts. mathematisch.',
+      completeTitle: 'Der Schutz ist jetzt aktiv',
+      scrubbed: 'beim Commit gelöscht',
+      ledgerNever: 'Material: niemals — nur wer, wann, welcher Share',
+      facts: [
+        {
+          lead: 'Einmal gesehen, dann nie wieder.',
+          body: 'Während der Zeremonie zeigt die Oberfläche die Passphrase genau einmal und erzwingt das Kopieren — ohne ist Fortfahren unmöglich. Nach dem Commit trägt sie nie wieder eine Oberfläche, ein Endpoint, ein Log.',
+        },
+        {
+          lead: 'Die Beweiscodes überleben einen Telefonanruf.',
+          body: 'Jeder Hüter bestätigt mit einem 8-Zeichen-Code — kurz genug, um ihn am Telefon zu diktieren. Das System verifiziert nur seinen Fingerabdruck: der Klartext-Code existiert an keinem Punkt der Plattform.',
+        },
+        {
+          lead: 'Weniger als 2 Shares ist unmöglich — nicht schwerer.',
+          body: 'Shamir-Sharing ist information-theoretic: ein einzelner Share trägt null Information über die Passphrase. Nicht rechnerisch schwer — mathematisch nichts.',
+        },
+        {
+          lead: 'Das System vergisst.',
+          body: 'Beim Commit löscht die Maschine die Passphrase und die bestätigten Shares, dann kehrt sie in den Leerlauf zurück — die Zeremonie endet mit null Custody-Material in der Plattform. Was bleibt, ist das forensische Register: wer, wann, welcher Share — niemals das Material.',
+        },
+        {
+          lead: 'Die Doktrin, die dein Auditor bereits kennt.',
+          body: 'ISO 11568 nennt es dual control und split knowledge; PCI PIN verlangt, dass kein einzelner Mensch je einen Klartext-Schlüssel kennen darf. Diese Zeremonie ist jene Doktrin, implementiert.',
+        },
+      ],
+    },
+  es: {
+      titleAccent: 'Cumplimiento y ceremonia',
+      titlePost: ' van de la mano.',
+      hook: 'Las master key son obligatorias para el disaster recovery total — la necesidad de la que nadie te habla.',
+      paraA: 'La root key nace una sola vez, en memoria. Exactamente una vez — durante la ceremonia misma — tu operador la ve, obligado a copiarla para proceder: nunca mostrada de nuevo, nunca persistida en claro. La ceremonia la rompe',
+      paraB: 'en custodia humana, y en el commit la plataforma la borra para siempre. Desde ese momento existe solo en las personas que has elegido — nunca en la base de datos, nunca en los backups, nunca en nosotros.',
+      dlgTitle: 'Ceremonia de protección',
+      dlg1Title: 'Elige tres custodios',
+      recipientLabel: 'Email del custodio',
+      dlg1Go: 'Crea y distribuye las piezas',
+      cancel: 'Cancelar',
+      dlg2Title: 'Copia ahora tu passphrase principal',
+      dlg2Copy: 'Copiar la passphrase',
+      dlg3Title: 'Confirmaciones de entrega',
+      confirmed: 'Confirmado',
+      confirm: 'Confirmar',
+      arithOpen: '2 de 3 → el commit se dispara',
+      arithFail: '1 de 3 → nada. matemáticamente.',
+      completeTitle: 'La protección ya está activa',
+      scrubbed: 'borrada en el commit',
+      ledgerNever: 'material: nunca — solo quién, cuándo, qué share',
+      facts: [
+        {
+          lead: 'Vista una vez, luego nunca más.',
+          body: 'Durante la ceremonia la superficie muestra la passphrase exactamente una vez y fuerza la copia — proceder es imposible sin ella. Después del commit, ninguna superficie, ningún endpoint, ningún log la lleva jamás.',
+        },
+        {
+          lead: 'Los códigos de prueba sobreviven a una llamada.',
+          body: 'Cada custodio confirma con un código de 8 caracteres — corto como para dictarlo por teléfono. El sistema verifica solo su huella: el código en claro no existe en ningún punto de la plataforma.',
+        },
+        {
+          lead: 'Menos de 2 shares es imposible — no más difícil.',
+          body: 'El sharing de Shamir es information-theoretic: un share solo lleva cero información sobre la passphrase. No computacionalmente difícil — matemáticamente nada.',
+        },
+        {
+          lead: 'El sistema olvida.',
+          body: 'En el commit la máquina borra la passphrase y los shares confirmados, luego vuelve a idle — la ceremonia termina con cero material de custodia en la plataforma. Lo que queda es el registro forense: quién, cuándo, qué share — nunca el material.',
+        },
+        {
+          lead: 'La doctrina que tu auditor ya conoce.',
+          body: 'ISO 11568 la llama dual control y split knowledge; PCI PIN exige que ningún individuo pueda jamás conocer una clave en claro. Esta ceremonia es esa doctrina, implementada.',
+        },
+      ],
+    },
+  pt: {
+      titleAccent: 'Conformidade e cerimônia',
+      titlePost: ' caminham juntas.',
+      hook: 'As master key são obrigatórias para o disaster recovery total — a necessidade de que ninguém te fala.',
+      paraA: 'A root key nasce uma só vez, em memória. Exatamente uma vez — durante a própria cerimônia — seu operador a vê, obrigado a copiá-la para prosseguir: nunca mostrada de novo, nunca persistida em claro. A cerimônia a quebra',
+      paraB: 'em custódia humana, e no commit a plataforma a apaga para sempre. A partir daí ela existe apenas nas pessoas que você escolheu — nunca no banco de dados, nunca nos backups, nunca conosco.',
+      dlgTitle: 'Cerimônia de proteção',
+      dlg1Title: 'Escolha três guardiões',
+      recipientLabel: 'Email do guardião',
+      dlg1Go: 'Criar e distribuir as partes',
+      cancel: 'Cancelar',
+      dlg2Title: 'Copie agora sua passphrase principal',
+      dlg2Copy: 'Copiar a passphrase',
+      dlg3Title: 'Confirmações de entrega',
+      confirmed: 'Confirmado',
+      confirm: 'Confirmar',
+      arithOpen: '2 de 3 → o commit dispara',
+      arithFail: '1 de 3 → nada. matematicamente.',
+      completeTitle: 'A proteção está agora ativa',
+      scrubbed: 'apagada no commit',
+      ledgerNever: 'material: nunca — apenas quem, quando, qual share',
+      facts: [
+        {
+          lead: 'Vista uma vez, depois nunca mais.',
+          body: 'Durante a cerimônia a superfície mostra a passphrase exatamente uma vez e força a cópia — prosseguir é impossível sem isso. Depois do commit, nenhuma superfície, nenhum endpoint, nenhum log a carrega jamais.',
+        },
+        {
+          lead: 'Os códigos de prova sobrevivem a um telefonema.',
+          body: 'Cada guardião confirma com um código de 8 caracteres — curto o bastante para ditar ao telefone. O sistema verifica apenas sua impressão digital: o código em claro não existe em nenhum ponto da plataforma.',
+        },
+        {
+          lead: 'Menos de 2 shares é impossível — não mais difícil.',
+          body: 'O sharing de Shamir é information-theoretic: um share sozinho carrega zero informação sobre a passphrase. Não computacionalmente difícil — matematicamente nada.',
+        },
+        {
+          lead: 'O sistema esquece.',
+          body: 'No commit a máquina apaga a passphrase e os shares confirmados, depois volta a idle — a cerimônia termina com zero material de custódia na plataforma. O que resta é o registro forense: quem, quando, qual share — nunca o material.',
+        },
+        {
+          lead: 'A doutrina que seu auditor já conhece.',
+          body: 'ISO 11568 a chama de dual control e split knowledge; PCI PIN exige que nenhum indivíduo possa jamais conhecer uma chave em claro. Esta cerimônia é aquela doutrina, implementada.',
+        },
+      ],
+    },
+  fr: {
+      titleAccent: 'Conformité et cérémonie',
+      titlePost: ' vont de pair.',
+      hook: 'Les master key sont obligatoires pour le disaster recovery total — le besoin dont personne ne vous parle.',
+      paraA: 'La root key naît une seule fois, en mémoire. Exactement une fois — pendant la cérémonie elle-même — votre opérateur la voit, contraint de la copier pour continuer : jamais montrée de nouveau, jamais persistée en clair. La cérémonie la brise',
+      paraB: 'en garde humaine, et au commit la plateforme l\u2019efface pour toujours. Dès ce moment elle n\u2019existe que dans les personnes que vous avez choisies — jamais dans la base de données, jamais dans les sauvegardes, jamais chez nous.',
+      dlgTitle: 'Cérémonie de protection',
+      dlg1Title: 'Choisissez trois gardiens',
+      recipientLabel: 'Email du gardien',
+      dlg1Go: 'Créer et distribuer les parts',
+      cancel: 'Annuler',
+      dlg2Title: 'Copiez maintenant votre passphrase principale',
+      dlg2Copy: 'Copier la passphrase',
+      dlg3Title: 'Confirmations de remise',
+      confirmed: 'Confirmé',
+      confirm: 'Confirmer',
+      arithOpen: '2 sur 3 → le commit se déclenche',
+      arithFail: '1 sur 3 → rien. mathématiquement.',
+      completeTitle: 'La protection est maintenant active',
+      scrubbed: 'effacée au commit',
+      ledgerNever: 'matériel : jamais — seulement qui, quand, quel share',
+      facts: [
+        {
+          lead: 'Vue une fois, puis jamais plus.',
+          body: 'Pendant la cérémonie la surface montre la passphrase exactement une fois et force la copie — continuer est impossible sans. Après le commit, aucune surface, aucun endpoint, aucun log ne la porte plus jamais.',
+        },
+        {
+          lead: 'Les codes de preuve survivent à un coup de téléphone.',
+          body: 'Chaque gardien confirme avec un code de 8 caractères — assez court pour être dicté au téléphone. Le système ne vérifie que son empreinte : le code en clair n\u2019existe nulle part dans la plateforme.',
+        },
+        {
+          lead: 'Moins de 2 shares est impossible — pas plus difficile.',
+          body: 'Le sharing de Shamir est information-theoretic : un share seul ne porte aucune information sur la passphrase. Pas computationnellement difficile — mathématiquement rien.',
+        },
+        {
+          lead: 'Le système oublie.',
+          body: 'Au commit la machine efface la passphrase et les shares confirmés, puis retourne à idle — la cérémonie se termine avec zéro matériel de garde dans la plateforme. Ce qui reste est le registre forensique : qui, quand, quel share — jamais le matériel.',
+        },
+        {
+          lead: 'La doctrine que votre auditeur connaît déjà.',
+          body: 'ISO 11568 l\u2019appelle dual control et split knowledge ; PCI PIN exige qu\u2019aucun individu ne puisse jamais connaître une clé en clair. Cette cérémonie est cette doctrine, implémentée.',
+        },
+      ],
+    },
+};
+const copy = COPY[lang] ?? COPY.en;
+
+/** Stereotyped artifacts — the real formats, never real material:
+ *  passphrase shape: base64url of 24 bytes (32 chars); proof codes: 8 hex
+ *  chars, dictatable; custodian addresses: role-shaped .example stereotypes,
+ *  never invented people. */
+const ARTIFACTS = {
+  passphrase: 'xJ9fK2mQ7wR3tY8uI1oP5aS4dF6gH0jL',
+  custodians: ['custodian.one@example.com', 'custodian.two@example.com', 'custodian.three@example.com'],
+  codes: { one: 'f3a91c4e', two: 'b7e20d83', three: 'c5f19a72' },
+  ledger: [
+    { kind: 'ceremony_recipient', detail: 'share 1 · custodian · fp 9f3a…' },
+    { kind: 'ceremony_recipient', detail: 'share 2 · custodian · fp b7e2…' },
+    { kind: 'ceremony_recipient', detail: 'share 3 · custodian · fp c5f1…' },
+    { kind: 'ceremony_vl2_confirmation', detail: 'share 1' },
+    { kind: 'ceremony_vl2_confirmation', detail: 'share 3' },
+    { kind: 'ceremony_committed', detail: 'threshold reached' },
+  ],
+};
+---
+
+<section class="px-6 py-24" data-proof="ceremony">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fb7185, #e11d48); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.paraA}{' '}<code class="proof-mono">Shamir 2-of-3</code>{copy.paraB}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(244, 63, 94, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the ceremony as the REAL dialog runs it, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="ceremony">
+
+        <!-- the guided flow — three states of the real dialog, left to right -->
+        <div class="flow">
+          <!-- step 1 — recipients -->
+          <div class="dlg-border" data-ceremony-step="recipients">
+            <div class="dlg">
+              <div class="dlg-head">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h4"/><path d="M3 16.5h4"/></svg>
+                <span class="dlg-title">{copy.dlgTitle}</span>
+              </div>
+              <div class="dlg-sub">{copy.dlg1Title}</div>
+              <div data-skeleton class="skl" style="width: 92%;"></div>
+              <div data-skeleton class="skl" style="width: 68%;"></div>
+              {ARTIFACTS.custodians.map((email, i) => (
+                <div class="field">
+                  <span class="field-label">{copy.recipientLabel} {i + 1}</span>
+                  <span class="field-input">{email}</span>
+                </div>
+              ))}
+              <div class="dlg-foot">
+                <span class="btn btn-ghost">{copy.cancel}</span>
+                <span class="btn btn-primary">{copy.dlg1Go}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-arrow">→</div>
+
+          <!-- step 2 — VL1: the passphrase, once, copy-forced -->
+          <div class="dlg-border" data-ceremony-step="vl1">
+            <div class="dlg">
+              <div class="dlg-head">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+                <span class="dlg-title">{copy.dlg2Title}</span>
+              </div>
+              <div data-skeleton class="skl" style="width: 88%;"></div>
+              <div data-skeleton class="skl" style="width: 60%;"></div>
+              <div class="vl1-box" style="user-select: none;">
+                <span class="vl1-pass">{ARTIFACTS.passphrase}</span>
+                <svg class="vl1-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>
+              </div>
+              <div class="dlg-foot">
+                <span class="btn btn-primary">
+                  <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  {copy.dlg2Copy}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-arrow">→</div>
+
+          <!-- step 3 — VL2: the delivery proofs come back -->
+          <div class="dlg-border" data-ceremony-step="vl2">
+            <div class="dlg">
+              <div class="dlg-head">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span class="dlg-title">{copy.dlg3Title}</span>
+              </div>
+              <div data-skeleton class="skl" style="width: 80%;"></div>
+              <div class="vl2-row">
+                <span class="vl2-mail">{ARTIFACTS.custodians[0]}</span>
+                <span class="vl2-ok">
+                  <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>
+                  {copy.confirmed}
+                </span>
+              </div>
+              <div class="vl2-row">
+                <span class="vl2-mail">{ARTIFACTS.custodians[1]}</span>
+                <span class="vl2-pending">
+                  <span class="vl2-code">{ARTIFACTS.codes.two}</span>
+                  <span class="btn btn-primary btn-xs">{copy.confirm}</span>
+                </span>
+              </div>
+              <div class="vl2-row">
+                <span class="vl2-mail">{ARTIFACTS.custodians[2]}</span>
+                <span class="vl2-ok">
+                  <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>
+                  {copy.confirmed}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- the arithmetic bridge — the threshold is information, not narration -->
+        <div class="arith-strip">
+          <span class="arith-open">⚷ {copy.arithOpen}</span>
+          <span class="arith-fail">∅ {copy.arithFail}</span>
+        </div>
+
+        <!-- the aftermath — what the platform looks like when the ceremony ends -->
+        <div class="aftermath">
+          <div class="after-row">
+            <span class="after-shield">
+              <svg class="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              {copy.completeTitle}
+            </span>
+            <span class="after-scrubbed">{ARTIFACTS.passphrase.slice(0, 10)}… — {copy.scrubbed}</span>
+          </div>
+          <div data-skeleton class="skl" style="width: 54%;"></div>
+          <div class="ledger">
+            {ARTIFACTS.ledger.map((row) => (
+              <div class="ledger-row">
+                <span class="ledger-kind">{row.kind}</span>
+                <span class="ledger-detail">{row.detail}</span>
+              </div>
+            ))}
+            <div class="ledger-never">{copy.ledgerNever}</div>
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .proof-mono {
+    font-family: ui-monospace, monospace;
+    font-size: 0.85em;
+    background: rgba(244, 63, 94, 0.12);
+    border: 1px solid rgba(244, 63, 94, 0.25);
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+    color: #fda4af;
+    white-space: nowrap;
+  }
+  .rec-frame {
+    container-type: inline-size;
+    border-radius: 1rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(2, 6, 23, 0.6);
+    overflow: hidden;
+  }
+  .rec-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 3cqi;
+    padding: 3.4cqi;
+    font-size: 2.95cqi;
+  }
+
+  /* ── the flow: three states of the real dialog ── */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 1.6cqi;
+  }
+  .flow-arrow {
+    align-self: center;
+    color: #475569;
+    font-size: 1.1em;
+    flex-shrink: 0;
+  }
+  /* BorderedDialog anatomy — severity primary tone soft: the gradient border */
+  .dlg-border {
+    flex: 1;
+    min-width: 0;
+    border-radius: 1.8cqi;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.55), rgba(99, 102, 241, 0.55) 55%, rgba(56, 189, 248, 0.35));
+    display: flex;
+  }
+  .dlg {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5cqi;
+    border-radius: 1.7cqi;
+    background: rgba(8, 15, 32, 0.97);
+    padding: 2.2cqi 2.2cqi 2.4cqi;
+  }
+  .dlg-head {
+    display: flex;
+    align-items: center;
+    gap: 1.1cqi;
+  }
+  .dlg-title {
+    font-size: 0.6em;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+  }
+  .dlg-sub {
+    font-size: 0.52em;
+    font-weight: 600;
+    color: #93c5fd;
+    margin-top: -0.6cqi;
+  }
+  .ic {
+    width: 1.15em;
+    height: 1.15em;
+    color: #7dd3fc;
+    flex-shrink: 0;
+  }
+  .ic-sm {
+    width: 0.95em;
+    height: 0.95em;
+    flex-shrink: 0;
+  }
+  /* skeleton — the non-essential chrome is placeholder shape, never text */
+  .skl {
+    height: 0.72cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.28);
+  }
+  /* inputs — the real TextInput shape */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5cqi;
+  }
+  .field-label {
+    font-size: 0.46em;
+    color: #64748b;
+    letter-spacing: 0.02em;
+  }
+  .field-input {
+    font-family: ui-monospace, monospace;
+    font-size: 0.5em;
+    color: #cbd5e1;
+    border: 1px solid rgba(100, 116, 139, 0.4);
+    border-radius: 0.9cqi;
+    background: rgba(15, 23, 42, 0.8);
+    padding: 0.9cqi 1.2cqi;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .dlg-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.1cqi;
+    margin-top: auto;
+    padding-top: 0.8cqi;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7cqi;
+    border-radius: 0.9cqi;
+    font-size: 0.5em;
+    font-weight: 600;
+    padding: 0.9cqi 1.4cqi;
+    line-height: 1.2;
+  }
+  .btn-ghost {
+    color: #94a3b8;
+    border: 1px solid rgba(100, 116, 139, 0.35);
+  }
+  .btn-primary {
+    color: #f0f9ff;
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    box-shadow: 0 1px 6px rgba(56, 189, 248, 0.25);
+  }
+  .btn-xs {
+    font-size: 0.44em;
+    padding: 0.55cqi 1cqi;
+  }
+  /* VL1 — the once-only surface: selection disabled by construction */
+  .vl1-box {
+    position: relative;
+    border: 1px solid rgba(251, 146, 60, 0.4);
+    border-radius: 1cqi;
+    background: rgba(251, 146, 60, 0.06);
+    padding: 1.3cqi 1.4cqi;
+    display: flex;
+    align-items: center;
+    gap: 1cqi;
+  }
+  .vl1-pass {
+    font-family: ui-monospace, monospace;
+    font-size: 0.52em;
+    color: #fdba74;
+    letter-spacing: 0.04em;
+    word-break: break-all;
+    line-height: 1.5;
+    flex: 1;
+  }
+  .vl1-eye {
+    width: 1em;
+    height: 1em;
+    color: #78716c;
+    flex-shrink: 0;
+  }
+  /* VL2 rows */
+  .vl2-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2cqi;
+    border: 1px solid rgba(100, 116, 139, 0.3);
+    border-radius: 1cqi;
+    padding: 1cqi 1.2cqi;
+    background: rgba(15, 23, 42, 0.5);
+  }
+  .vl2-mail {
+    font-family: ui-monospace, monospace;
+    font-size: 0.44em;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .vl2-ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6cqi;
+    font-size: 0.46em;
+    font-weight: 600;
+    color: #34d399;
+    flex-shrink: 0;
+  }
+  .ic-ok {
+    width: 1.1em;
+    height: 1.1em;
+  }
+  .vl2-pending {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8cqi;
+    flex-shrink: 0;
+  }
+  .vl2-code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.5em;
+    color: #cbd5e1;
+    border: 1px solid rgba(100, 116, 139, 0.4);
+    border-radius: 0.7cqi;
+    background: rgba(15, 23, 42, 0.8);
+    padding: 0.45cqi 0.8cqi;
+    letter-spacing: 0.06em;
+  }
+  /* the arithmetic bridge */
+  .arith-strip {
+    display: flex;
+    gap: 1.4cqi;
+  }
+  .arith-open, .arith-fail {
+    flex: 1;
+    border-radius: 1.1cqi;
+    padding: 1cqi 1.5cqi;
+    font-size: 0.54em;
+    text-align: center;
+  }
+  .arith-open {
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    background: rgba(52, 211, 153, 0.06);
+    color: #a7f3d0;
+  }
+  .arith-fail {
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    background: rgba(244, 63, 94, 0.05);
+    color: #fda4af;
+  }
+  /* the aftermath — the platform state when the ceremony ends */
+  .aftermath {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6cqi;
+    border-top: 1px dashed rgba(100, 116, 139, 0.35);
+    padding-top: 2.4cqi;
+  }
+  .after-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6cqi;
+    flex-wrap: wrap;
+  }
+  .after-shield {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9cqi;
+    font-size: 0.58em;
+    font-weight: 700;
+    color: #34d399;
+  }
+  .ic-shield {
+    width: 1.25em;
+    height: 1.25em;
+  }
+  .after-scrubbed {
+    font-family: ui-monospace, monospace;
+    font-size: 0.5em;
+    color: #64748b;
+    text-decoration: line-through;
+    opacity: 0.75;
+  }
+  .ledger {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7cqi;
+  }
+  .ledger-row {
+    display: flex;
+    align-items: baseline;
+    gap: 1.4cqi;
+    font-family: ui-monospace, monospace;
+    font-size: 0.5em;
+  }
+  .ledger-kind { color: #c4b5fd; flex-shrink: 0; }
+  .ledger-detail { color: #64748b; }
+  .ledger-never {
+    margin-top: 0.5cqi;
+    font-family: ui-monospace, monospace;
+    font-size: 0.5em;
+    color: #f43f5e;
+    letter-spacing: 0.04em;
+  }
+</style>

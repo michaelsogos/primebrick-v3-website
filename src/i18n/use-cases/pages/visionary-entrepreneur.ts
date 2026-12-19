@@ -33,7 +33,6 @@ export interface VisionaryEntrepreneurPageCopy {
     sources: Array<{ q: string; a: string }>;
   };
   capabilities: string[];
-  quote: { text: string; attribution: string };
   faqTitle: string;
   faq: Array<{ q: string; a: string }>;
   bottomCta: { title: string; body: string };
@@ -210,10 +209,6 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       'Terraform',
       'OpenAPI',
     ],
-    quote: {
-      text: 'We launched our MVP in three days. The AI features were running by week two. When we raised our seed round, investors saw a working product with real auth, real AI, and real compliance — not a slide deck. Primebrick bought us six months of runway we would have spent building infrastructure.',
-      attribution: '— Founder, AI-native SaaS startup',
-    },
     faqTitle: 'Visionary Entrepreneur FAQ',
     faq: [
       {
@@ -412,10 +407,6 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       'Terraform',
       'OpenAPI',
     ],
-    quote: {
-      text: "Abbiamo lanciato il nostro MVP in tre giorni. Le funzionalità AI erano in esecuzione entro la seconda settimana. Quando abbiamo raccolto il seed round, gli investitori hanno visto un prodotto funzionante con auth reale, AI reale e compliance reale — non un mazzo di slide. Primebrick ci ha comprato sei mesi di runway che avremmo speso a costruire infrastruttura.",
-      attribution: '— Founder, startup SaaS AI-native',
-    },
     faqTitle: 'FAQ Imprenditore Visionario',
     faq: [
       {
@@ -614,10 +605,6 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       'Terraform',
       'OpenAPI',
     ],
-    quote: {
-      text: 'Wir haben unser MVP in drei Tagen gestartet. Die AI-Features liefen spätestens in Woche zwei. Als wir unsere Seed Round abgeschlossen haben, sahen Investoren ein funktionierendes Produkt mit echter Auth, echter AI und echter Compliance — kein Slidedeck. Primebrick hat uns sechs Monate Runway verschafft, den wir sonst für den Aufbau von Infrastruktur ausgegeben hätten.',
-      attribution: '— Founder, AI-natives SaaS-Startup',
-    },
     faqTitle: 'FAQ Visionärer Gründer',
     faq: [
       {
@@ -816,10 +803,6 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       'Terraform',
       'OpenAPI',
     ],
-    quote: {
-      text: 'Lanzamos nuestro MVP en tres días. Las funcionalidades AI estaban funcionando en la segunda semana. Cuando levantamos nuestra seed round, los inversores vieron un producto funcionando con auth real, AI real y compliance real — no un slide deck. Primebrick nos hizo ganar seis meses de runway que habríamos gastado construyendo infraestructura.',
-      attribution: '— Founder, startup SaaS AI-native',
-    },
     faqTitle: 'FAQ Emprendedor Visionario',
     faq: [
       {
@@ -1018,10 +1001,6 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       'Terraform',
       'OpenAPI',
     ],
-    quote: {
-      text: 'Lançámos o nosso MVP em três dias. As funcionalidades AI estavam a correr na segunda semana. Quando levantámos a nossa seed round, os investidores viram um produto a funcionar com auth real, AI real e compliance real — não um slide deck. A Primebrick fez-nos ganhar seis meses de runway que teríamos gasto a construir infraestrutura.',
-      attribution: '— Founder, startup SaaS AI-native',
-    },
     faqTitle: 'FAQ Empreendedor Visionário',
     faq: [
       {
@@ -1220,10 +1199,6 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       'Terraform',
       'OpenAPI',
     ],
-    quote: {
-      text: "Nous avons lancé notre MVP en trois jours. Les fonctionnalités AI tournaient dès la deuxième semaine. Quand nous avons levé notre seed round, les investisseurs ont vu un produit qui fonctionne avec une auth réelle, une AI réelle et une compliance réelle — pas un slide deck. Primebrick nous a fait gagner six mois de runway que nous aurions passés à construire de l'infrastructure.",
-      attribution: '— Founder, startup SaaS AI-native',
-    },
     faqTitle: 'FAQ Entrepreneur Visionnaire',
     faq: [
       {

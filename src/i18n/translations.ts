@@ -309,6 +309,7 @@ export const translations = {
         { title: 'Zero performance cost', cite: 'hot-tier in-memory index', text: 'Queryable encrypted fields ride an in-memory index inside the owning process — exact match, LIKE and sorting at full speed. Cold fields stay display-only, honest by construction.' },
         { title: 'Plaintext never touches disk', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'The database only ever stores ciphertext. Sealing happens in memory before the write, opening in memory after the read — there is no disk surface where plaintext exists.' },
       ],
+      socLink: 'How a SOC team verifies this, every day',
     },
     kms: {
       badge: 'Key Management Service',
@@ -897,6 +898,7 @@ export const translations = {
         { title: 'Zero costo di performance', cite: 'hot-tier in-memory index', text: 'I campi cifrati queryable viaggiano su un indice in-memory nel processo owner — exact match, LIKE e ordinamento a piena velocità. I campi cold restano display-only, onesti per costruzione.' },
         { title: 'Il plaintext non tocca mai disco', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'Il database conserva solo ciphertext. Il sealing avviene in memoria prima della scrittura, l’apertura in memoria dopo la lettura — non esiste una superficie disco dove il plaintext esista.' },
       ],
+      socLink: 'Come un team SOC lo verifica, ogni giorno',
     },
     kms: {
       badge: 'Key Management Service',
@@ -1485,6 +1487,7 @@ export const translations = {
         { title: 'Null Performance-Kosten', cite: 'Hot-Tier-In-Memory-Index', text: 'Abfragbare verschlüsselte Felder reiten auf einem In-Memory-Index im Owner-Prozess — Exact-Match, LIKE und Sortierung mit voller Geschwindigkeit. Cold-Felder bleiben display-only, ehrlich per Konstruktion.' },
         { title: 'Plaintext berührt nie die Disk', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'Die Datenbank speichert ausschließlich Ciphertext. Sealing geschieht im Speicher vor dem Schreiben, Öffnen im Speicher nach dem Lesen — es gibt keine Disk-Oberfläche, auf der Plaintext existiert.' },
       ],
+      socLink: 'Wie ein SOC-Team das jeden Tag verifiziert',
     },
     kms: {
       badge: 'Key Management Service',
@@ -2073,6 +2076,7 @@ export const translations = {
         { title: 'Coste cero de performance', cite: 'hot-tier in-memory index', text: 'Los campos cifrados queryable viajan sobre un índice in-memory en el proceso owner — exact match, LIKE y ordenación a plena velocidad. Los campos cold quedan display-only, honestos por construcción.' },
         { title: 'El plaintext nunca toca disco', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'La base de datos solo almacena ciphertext. El sealing ocurre en memoria antes de la escritura, la apertura en memoria después de la lectura — no existe una superficie de disco donde el plaintext exista.' },
       ],
+      socLink: 'Cómo un equipo SOC lo verifica, cada día',
     },
     kms: {
       badge: 'Key Management Service',
@@ -2661,6 +2665,7 @@ export const translations = {
         { title: 'Custo zero de performance', cite: 'hot-tier in-memory index', text: 'Os campos criptografados queryable trafegam num índice in-memory no processo owner — exact match, LIKE e ordenação em plena velocidade. Os campos cold ficam display-only, honestos por construção.' },
         { title: 'O plaintext nunca toca o disco', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'O banco de dados armazena apenas ciphertext. O sealing acontece em memória antes da escrita, a abertura em memória após a leitura — não existe uma superfície de disco onde o plaintext exista.' },
       ],
+      socLink: 'Como uma equipe SOC verifica isso, todos os dias',
     },
     kms: {
       badge: 'Key Management Service',
@@ -3249,6 +3254,7 @@ export const translations = {
         { title: 'Coût zéro de performance', cite: 'hot-tier in-memory index', text: 'Les champs chiffrés queryable voyagent sur un index in-memory dans le processus owner — exact match, LIKE et tri à pleine vitesse. Les champs cold restent display-only, honnêtes par construction.' },
         { title: 'Le plaintext ne touche jamais le disque', cite: 'AES-256-GCM · FIPS 197 · NIST SP 800-38D', text: 'La base de données ne stocke que du ciphertext. Le sealing a lieu en mémoire avant l’écriture, l’ouverture en mémoire après la lecture — il n’existe aucune surface disque où le plaintext existe.' },
       ],
+      socLink: 'Comment une équipe SOC le vérifie, chaque jour',
     },
     kms: {
       badge: 'Key Management Service',

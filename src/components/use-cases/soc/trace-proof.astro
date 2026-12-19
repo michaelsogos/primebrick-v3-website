@@ -1,0 +1,479 @@
+---
+/**
+ * Section 6 — One trace, whole truth.
+ *
+ * The forensic-evidence cut of OpenTelemetry for the SOC persona: when you
+ * investigate, you never reconstruct — you follow ONE id. The same W3C
+ * traceparent crosses the HTTP boundary, travels inside the NATS message
+ * headers, lands in the consumer spans; every log line carries trace_id/
+ * span_id by construction. The recreation is the APM waterfall anatomy
+ * stereotyped on census-verbatim span shapes — never a screenshot.
+ *
+ * Census file:line (2026-12-18):
+ *  - sdk telemetry/otel.ts:1-18 — propagator ALWAYS registered, even when
+ *    telemetry disabled: correlation keeps working
+ *  - sdk http/http-server.ts:107-120 — SERVER span `${method} ${path}`
+ *  - sdk nats/nats-client.ts:346-352 — `nats.consume <subject>`, parent
+ *    extracted from message headers
+ *  - be modules/system/api-event-emissions.ts:20-38 — entity writes emit
+ *    `events.api.<entity>.<uuid>`
+ *  - sdk docs/dev-guide/telemetry-logging.mdx — log lines carry trace_id;
+ *    json format for SIEM pipelines; no collector shipped, OTLP endpoint
+ *    is yours; config_entries single point, hot restart
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const itCopy = {
+      titleAccent: 'Una traccia sola, tutta la verità,',
+      titlePost: ' dall\u2019HTTP al database — la storia è già collegata.',
+      hook: 'Quando indaghi segui un id solo, mai mille frammenti. Lo stesso identificativo attraversa la frontiera HTTP, viaggia dentro gli header del messaggio NATS, arriva negli span del database — e ogni riga di log lo porta già dentro.',
+      para: 'La correlazione non è un’opzione da accendere: il propagatore W3C è registrato sempre, anche quando la telemetria è spenta. Gli id continuano a fluire, i log restano collegabili — e quando colleghi il tuo APM, le tracce sono già lì.',
+      facts: [
+        {
+          lead: 'Un id solo, tutta la storia.',
+          body: 'Il traceparent W3C entra dalla richiesta HTTP, viene iniettato negli header del messaggio NATS, estratto dal consumer: lo span del microservizio è figlio dello span HTTP, non un cugino da indovinare. La parentela è meccanica, esiste e basta.',
+        },
+        {
+          lead: 'I log portano la traccia dentro.',
+          body: 'Ogni riga di log porta trace_id e span_id quando una traccia è attiva — non per disciplina degli sviluppatori, per costruzione del logger. Il formato json è pensato per le pipeline SIEM: leggi un id, trovi la storia intera.',
+        },
+        {
+          lead: 'Spento non vuol dire cieco.',
+          body: 'telemetria disabilitata significa zero overhead degli exporter — ma propagazione e correlazione continuano a funzionare. Gli id fluiscono comunque: quando accendi il collector, il passato non è perso perché il meccanismo non si è mai fermato.',
+        },
+        {
+          lead: 'Configurazione unica, calda.',
+          body: 'La telemetria si configura in un punto solo — la tabella delle configurazioni condivise — e la pipeline si rigenera senza riavviare i processi: il broadcast NATS la distribuisce alla flotta, ogni servizio la riapplica in vivo.',
+        },
+        {
+          lead: 'Il tuo SIEM, non il nostro.',
+          body: 'Nessun collector in bundle, nessuna dashboard proprietaria: punti l\u2019endpoint OTLP verso Datadog, Grafana, Elastic o Splunk — tutti ingestano OTLP. L\u2019evidenza resta in casa tua, nel tuo strumento, sotto il tuo controllo.',
+        },
+      ],
+    };
+const enCopy = {
+      titleAccent: 'One trace, the whole truth,',
+      titlePost: ' from HTTP to the database — the story is already linked.',
+      hook: 'When you investigate you follow a single id, never a thousand fragments. The same identifier crosses the HTTP boundary, travels inside the NATS message headers, reaches the database spans — and every log line already carries it.',
+      para: 'Correlation is not an option you switch on: the W3C propagator is registered always, even when telemetry is off. The ids keep flowing, the logs stay linkable — and when you plug in your APM, the traces are already there.',
+      facts: [
+        {
+          lead: 'One id, the whole story.',
+          body: 'The W3C traceparent enters with the HTTP request, is injected into the NATS message headers, extracted by the consumer: the microservice span is a CHILD of the HTTP span, not a cousin you have to guess. Kinship is mechanical, it simply exists.',
+        },
+        {
+          lead: 'The logs carry the trace inside.',
+          body: 'Every log line carries trace_id and span_id whenever a trace is active — not by developer discipline, by logger construction. The json format is built for SIEM pipelines: read one id, find the whole story.',
+        },
+        {
+          lead: 'Off does not mean blind.',
+          body: 'telemetry disabled means zero exporter overhead — but propagation and correlation keep working. The ids flow anyway: when you turn the collector on, the past is not lost because the mechanism never stopped.',
+        },
+        {
+          lead: 'One configuration, hot.',
+          body: 'Telemetry is configured in a single point — the shared configuration table — and the pipeline rebuilds without restarting processes: the NATS broadcast distributes it to the fleet, every service re-applies it live.',
+        },
+        {
+          lead: 'Your SIEM, not ours.',
+          body: 'No bundled collector, no proprietary dashboards: you point the OTLP endpoint at Datadog, Grafana, Elastic or Splunk — they all ingest OTLP. The evidence stays in your house, in your tool, under your control.',
+        },
+      ],
+    };
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titleAccent: 'Eine Trace, die ganze Wahrheit,',
+      titlePost: ' von HTTP bis zur Datenbank — die Geschichte ist bereits verknüpft.',
+      hook: 'Wenn du untersuchst, folgst du einer einzigen ID, niemals tausend Fragmenten. Dieselbe Kennung durchquert die HTTP-Grenze, reist in den Headern der NATS-Nachricht, erreicht die Datenbank-Spans — und jede Log-Zeile trägt sie bereits in sich.',
+      para: 'Korrelation ist keine Option, die man einschaltet: der W3C-Propagator ist immer registriert, auch wenn die Telemetrie ausgeschaltet ist. Die IDs fließen weiter, die Logs bleiben verknüpfbar — und wenn du dein APM anschließt, sind die Traces bereits da.',
+      facts: [
+        {
+          lead: 'Eine ID, die ganze Geschichte.',
+          body: 'Der W3C-Traceparent tritt mit der HTTP-Anfrage ein, wird in die Header der NATS-Nachricht injiziert, vom Consumer extrahiert: der Microservice-Span ist ein KIND des HTTP-Spans, kein Cousin, den man raten muss. Die Verwandtschaft ist mechanisch, sie existiert einfach.',
+        },
+        {
+          lead: 'Die Logs tragen die Trace in sich.',
+          body: 'Jede Log-Zeile trägt trace_id und span_id, wenn eine Trace aktiv ist — nicht durch Entwicklerdisziplin, sondern durch Konstruktion des Loggers. Das json-Format ist für SIEM-Pipelines gebaut: lies eine ID, finde die ganze Geschichte.',
+        },
+        {
+          lead: 'Aus heißt nicht blind.',
+          body: 'Deaktivierte Telemetrie bedeutet null Exporter-Overhead — aber Propagation und Korrelation funktionieren weiter. Die IDs fließen trotzdem: wenn du den Collector einschaltest, ist die Vergangenheit nicht verloren, weil der Mechanismus nie stehen geblieben ist.',
+        },
+        {
+          lead: 'Eine Konfiguration, heiß.',
+          body: 'Telemetrie wird an einem einzigen Punkt konfiguriert — der Tabelle der geteilten Konfigurationen — und die Pipeline baut sich ohne Prozessneustarts neu: der NATS-Broadcast verteilt sie an die Flotte, jeder Service wendet sie live erneut an.',
+        },
+        {
+          lead: 'Dein SIEM, nicht unseres.',
+          body: 'Kein gebündelter Collector, keine proprietären Dashboards: du richtest den OTLP-Endpunkt auf Datadog, Grafana, Elastic oder Splunk — alle nehmen OTLP entgegen. Die Evidenz bleibt in deinem Haus, in deinem Werkzeug, unter deiner Kontrolle.',
+        },
+      ],
+    },
+  es: {
+      titleAccent: 'Una sola traza, toda la verdad,',
+      titlePost: ' de HTTP a la base de datos — la historia ya está conectada.',
+      hook: 'Cuando investigas sigues un solo id, nunca mil fragmentos. El mismo identificador cruza la frontera HTTP, viaja dentro de las cabeceras del mensaje NATS, llega a los spans de la base de datos — y cada línea de log ya lo lleva dentro.',
+      para: 'La correlación no es una opción que se enciende: el propagador W3C está registrado siempre, incluso cuando la telemetría está apagada. Los ids siguen fluyendo, los logs permanecen conectables — y cuando conectas tu APM, las trazas ya están ahí.',
+      facts: [
+        {
+          lead: 'Un id, toda la historia.',
+          body: 'El traceparent W3C entra con la petición HTTP, se inyecta en las cabeceras del mensaje NATS, lo extrae el consumer: el span del microservicio es HIJO del span HTTP, no un primo que hay que adivinar. El parentesco es mecánico, simplemente existe.',
+        },
+        {
+          lead: 'Los logs llevan la traza dentro.',
+          body: 'Cada línea de log lleva trace_id y span_id cuando una traza está activa — no por disciplina de los desarrolladores, por construcción del logger. El formato json está pensado para pipelines SIEM: lee un id, encuentra la historia entera.',
+        },
+        {
+          lead: 'Apagado no significa ciego.',
+          body: 'telemetría deshabilitada significa cero overhead de los exporters — pero la propagación y la correlación siguen funcionando. Los ids fluyen de todos modos: cuando enciendes el collector, el pasado no se pierde porque el mecanismo nunca se detuvo.',
+        },
+        {
+          lead: 'Una configuración, en caliente.',
+          body: 'La telemetría se configura en un solo punto — la tabla de configuraciones compartidas — y la pipeline se regenera sin reiniciar procesos: el broadcast NATS la distribuye a la flota, cada servicio la reaplica en vivo.',
+        },
+        {
+          lead: 'Tu SIEM, no el nuestro.',
+          body: 'Ningún collector en bundle, ninguna dashboard propietaria: apuntas el endpoint OTLP hacia Datadog, Grafana, Elastic o Splunk — todos ingieren OTLP. La evidencia se queda en tu casa, en tu herramienta, bajo tu control.',
+        },
+      ],
+    },
+  pt: {
+      titleAccent: 'Um só trace, toda a verdade,',
+      titlePost: ' do HTTP ao banco de dados — a história já está conectada.',
+      hook: 'Ao investigar você segue um único id, nunca mil fragmentos. O mesmo identificador atravessa a fronteira HTTP, viaja dentro dos headers da mensagem NATS, chega aos spans do banco de dados — e cada linha de log já o carrega dentro.',
+      para: 'Correlação não é uma opção que se liga: o propagador W3C está registrado sempre, mesmo com a telemetria desligada. Os ids continuam fluindo, os logs permanecem conectáveis — e quando você conecta seu APM, os traces já estão lá.',
+      facts: [
+        {
+          lead: 'Um id, toda a história.',
+          body: 'O traceparent W3C entra com a requisição HTTP, é injetado nos headers da mensagem NATS, extraído pelo consumer: o span do microsserviço é FILHO do span HTTP, não um primo que você precisa adivinhar. O parentesco é mecânico, simplesmente existe.',
+        },
+        {
+          lead: 'Os logs carregam o trace dentro.',
+          body: 'Cada linha de log carrega trace_id e span_id quando um trace está ativo — não por disciplina dos desenvolvedores, por construção do logger. O formato json é pensado para pipelines SIEM: leia um id, encontre a história inteira.',
+        },
+        {
+          lead: 'Desligado não quer dizer cego.',
+          body: 'telemetria desabilitada significa zero overhead dos exporters — mas propagação e correlação continuam funcionando. Os ids fluem mesmo assim: quando você liga o collector, o passado não está perdido porque o mecanismo nunca parou.',
+        },
+        {
+          lead: 'Uma configuração, quente.',
+          body: 'A telemetria se configura em um ponto só — a tabela de configurações compartilhadas — e a pipeline se regenera sem reiniciar processos: o broadcast NATS a distribui para a frota, cada serviço a reaplica ao vivo.',
+        },
+        {
+          lead: 'Seu SIEM, não o nosso.',
+          body: 'Nenhum collector embutido, nenhuma dashboard proprietária: você aponta o endpoint OTLP para Datadog, Grafana, Elastic ou Splunk — todos ingerem OTLP. A evidência fica na sua casa, na sua ferramenta, sob seu controle.',
+        },
+      ],
+    },
+  fr: {
+      titleAccent: 'Une seule trace, toute la vérité,',
+      titlePost: ' de HTTP à la base de données — l\u2019histoire est déjà reliée.',
+      hook: 'Quand vous enquêtez, vous suivez un seul id, jamais mille fragments. Le même identifiant franchit la frontière HTTP, voyage dans les en-têtes du message NATS, arrive dans les spans de la base de données — et chaque ligne de log le porte déjà.',
+      para: 'La corrélation n\u2019est pas une option qu\u2019on allume : le propagateur W3C est enregistré en permanence, même quand la télémétrie est éteinte. Les ids continuent de circuler, les logs restent reliés — et quand vous branchez votre APM, les traces sont déjà là.',
+      facts: [
+        {
+          lead: 'Un id, toute l\u2019histoire.',
+          body: 'Le traceparent W3C entre avec la requête HTTP, est injecté dans les en-têtes du message NATS, extrait par le consumer : le span du microservice est ENFANT du span HTTP, pas un cousin qu\u2019il faut deviner. La parenté est mécanique, elle existe simplement.',
+        },
+        {
+          lead: 'Les logs portent la trace dedans.',
+          body: 'Chaque ligne de log porte trace_id et span_id quand une trace est active — pas par discipline des développeurs, par construction du logger. Le format json est pensé pour les pipelines SIEM : lisez un id, trouvez l\u2019histoire entière.',
+        },
+        {
+          lead: 'Éteint ne veut pas dire aveugle.',
+          body: 'télémétrie désactivée signifie zéro overhead des exporters — mais propagation et corrélation continuent de fonctionner. Les ids circulent quand même : quand vous allumez le collector, le passé n\u2019est pas perdu parce que le mécanisme ne s\u2019est jamais arrêté.',
+        },
+        {
+          lead: 'Une configuration, à chaud.',
+          body: 'La télémétrie se configure en un seul point — la table des configurations partagées — et la pipeline se régénère sans redémarrer les processus : le broadcast NATS la distribue à la flotte, chaque service la réapplique en direct.',
+        },
+        {
+          lead: 'Votre SIEM, pas le nôtre.',
+          body: 'Aucun collector embarqué, aucun dashboard propriétaire : vous pointez l\u2019endpoint OTLP vers Datadog, Grafana, Elastic ou Splunk — tous ingèrent OTLP. La preuve reste chez vous, dans votre outil, sous votre contrôle.',
+        },
+      ],
+    },
+};
+const copy = COPY[lang] ?? COPY.en;
+
+// the stereotyped waterfall — census-verbatim shapes. The victim flow is the
+// cross-section stereotype: the customer update whose audit row is written in
+// the same transaction (section 3 truth), the notification consumer in the
+// same trace. Durations in ms, offsets as % of the 186ms root window.
+const TRACE_ID = '4bf92f3577b34da6a3ce929d0e0e4736';
+const SPANS = [
+  { depth: 0, name: 'PUT /api/v1/entities/customer/8f4e2a1b', ms: 186, x: 0, w: 100, svc: 'api', color: '#38bdf8' },
+  { depth: 1, name: 'pg.query:UPDATE customer', ms: 6, x: 6.5, w: 3.2, svc: 'api', color: '#34d399' },
+  { depth: 1, name: 'pg.query:INSERT customer_audit', ms: 3, x: 10.2, w: 1.6, svc: 'api', color: '#34d399' },
+  { depth: 1, name: 'nats.consume events.api.customer.8f4e2a1b', ms: 91, x: 21.5, w: 48.9, svc: 'notifications', color: '#a78bfa' },
+  { depth: 2, name: 'pg.query:SELECT user_preferences', ms: 2, x: 30.1, w: 1.1, svc: 'notifications', color: '#34d399' },
+  { depth: 2, name: 'pg.query:INSERT notification_outbox', ms: 5, x: 44.8, w: 2.7, svc: 'notifications', color: '#34d399' },
+];
+const LOG_LINES = [
+  { ts: '2026-12-18T09:14:03.411Z', level: 'info', span: '00f067aa0ba902b7', msgWidth: '34%', metaWidth: '22%' },
+  { ts: '2026-12-18T09:14:03.524Z', level: 'info', span: '8f2c41aa19be3c01', msgWidth: '26%', metaWidth: '18%' },
+  { ts: '2026-12-18T09:14:03.601Z', level: 'info', span: '00f067aa0ba902b7', msgWidth: '30%', metaWidth: '25%' },
+];
+---
+
+<section class="px-6 py-24" data-proof="trace-proof">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #a78bfa, #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong>
+      </p>
+      <p class="proof-para mt-4">{copy.para}</p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(167, 139, 250, 0.35); padding-left: 0.9rem;">
+            <dt class="proof-fact-lead">{fact.lead}</dt>
+            <dd class="proof-fact-body">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="min-w-0">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="trace-proof">
+
+        <!-- the waterfall — the APM trace view, stereotyped -->
+        <div class="trace-head">
+          <span class="trace-chip">trace <span data-trace-id class="trace-id">{TRACE_ID}</span></span>
+          <span class="trace-meta">6 spans · 186ms</span>
+        </div>
+        <div class="waterfall" data-trace-waterfall>
+          {SPANS.map((span) => (
+            <div class="span-row" data-trace-span style={`padding-left: ${span.depth * 5}%;`}>
+              <div class="span-label">
+                <span class="span-swatch" style={`background: ${span.color};`}></span>
+                <span class="span-name">{span.name}</span>
+              </div>
+              <div class="span-track">
+                <span class="span-bar" style={`left: ${span.x}%; width: ${span.w}%; background: ${span.color};`}></span>
+              </div>
+              <span class="span-ms">{span.ms}ms</span>
+            </div>
+          ))}
+        </div>
+
+        <!-- the correlated log strip — doc-verbatim format, messages skeletonized -->
+        <div class="log-strip">
+          {LOG_LINES.map((line) => (
+            <div class="trace-log-line" data-trace-log>
+              <span class="tl-ts">{line.ts}</span>
+              <span class="tl-level">{line.level}</span>
+              <span class="tl-trace">trace=<span data-trace-id class="trace-id">{TRACE_ID}</span></span>
+              <span class="tl-span">span={line.span}</span>
+              <span data-skeleton class="skl skl-inline" style={`width: ${line.msgWidth};`}></span>
+            </div>
+          ))}
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .proof-fact-lead {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin: 0 0 0.3rem;
+  }
+  .proof-fact-body {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #94a3b8;
+    margin: 0;
+  }
+  .proof-grid {
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 1024px) {
+    .proof-grid {
+      grid-template-columns: 11fr 9fr;
+    }
+  }
+  .rec-frame {
+    container-type: inline-size;
+    border-radius: 1rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(2, 6, 23, 0.6);
+    overflow: hidden;
+  }
+  .rec-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4cqi;
+    padding: 3.4cqi;
+    font-size: 2.95cqi;
+  }
+  .skl {
+    height: 0.72cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.25);
+  }
+  .skl-inline {
+    margin: 0;
+    flex-shrink: 1;
+    min-width: 2cqi;
+  }
+
+  /* the trace header — the APM view chrome */
+  .trace-head {
+    display: flex;
+    align-items: center;
+    gap: 1.6cqi;
+    flex-wrap: wrap;
+  }
+  .trace-chip {
+    font-family: ui-monospace, monospace;
+    font-size: 0.58em;
+    color: #c4b5fd;
+    background: rgba(76, 29, 149, 0.3);
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    border-radius: 0.6cqi;
+    padding: 0.7cqi 1.2cqi;
+    overflow-wrap: anywhere;
+  }
+  .trace-id {
+    color: #e9d5ff;
+    font-weight: 700;
+  }
+  .trace-meta {
+    font-family: ui-monospace, monospace;
+    font-size: 0.52em;
+    color: #64748b;
+  }
+
+  /* the waterfall — bars proportional to the 186ms root window */
+  .waterfall {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1cqi;
+    padding: 1.8cqi;
+    border-radius: 1cqi;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(51, 65, 85, 0.4);
+  }
+  .span-row {
+    display: flex;
+    align-items: center;
+    gap: 1cqi;
+    min-width: 0;
+  }
+  .span-label {
+    flex: 0 0 52%;
+    display: flex;
+    align-items: center;
+    gap: 0.9cqi;
+    min-width: 0;
+  }
+  .span-swatch {
+    width: 0.9cqi;
+    height: 1.8cqi;
+    border-radius: 0.3cqi;
+    flex-shrink: 0;
+  }
+  .span-name {
+    font-family: ui-monospace, monospace;
+    font-size: 0.5em;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .span-track {
+    position: relative;
+    flex: 1;
+    height: 1.7cqi;
+    background: rgba(2, 6, 23, 0.6);
+    border-radius: 0.4cqi;
+    overflow: hidden;
+  }
+  .span-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 0.4cqi;
+    opacity: 0.85;
+  }
+  .span-ms {
+    font-family: ui-monospace, monospace;
+    font-size: 0.48em;
+    color: #64748b;
+    flex-shrink: 0;
+    width: 6ch;
+    text-align: right;
+  }
+
+  /* the correlated log strip — same console language as the SIEM stream */
+  .log-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 1cqi;
+    padding: 1.8cqi 2cqi;
+    border-radius: 1cqi;
+    background: rgba(2, 6, 23, 0.78);
+    border: 1px solid rgba(51, 65, 85, 0.55);
+    font-family: ui-monospace, monospace;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, black 80%, transparent 99%);
+    -webkit-mask-image: linear-gradient(90deg, black 80%, transparent 99%);
+  }
+  .trace-log-line {
+    display: flex;
+    align-items: center;
+    gap: 1.1cqi;
+    white-space: nowrap;
+  }
+  .tl-ts {
+    color: #475569;
+    font-size: 0.5em;
+    flex-shrink: 0;
+  }
+  .tl-level {
+    color: #34d399;
+    font-size: 0.5em;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .tl-trace {
+    color: #64748b;
+    font-size: 0.5em;
+    flex-shrink: 0;
+  }
+  .tl-trace .trace-id {
+    color: #c4b5fd;
+  }
+  .tl-span {
+    color: #475569;
+    font-size: 0.5em;
+    flex-shrink: 0;
+  }
+</style>
