@@ -40,7 +40,7 @@ const en: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Money data tolerates no improvisation. Neither does this construction.',
     intro:
-      'Financial data is regulated from three directions at once: GLBA safeguards customer information in banking, PCI DSS prescribes twelve technical requirements for card data, DORA makes digital operational resilience European law for finance. Different angles, the same demand — provable control over the systems that touch money. The sections below walk each one.',
+      'PrimeBrick encrypts field by field inside the database itself with keys separated in their own custody, verifies every access against a per-action grant, and runs on infrastructure you chose — the vendor never sits in the runtime path of money data. Where the three frameworks below demand what no product can be, the honest notes say it out loud: money data deserves honesty before marketing.',
   },
   education: {
     eyebrow: 'Compliances & Regulations',
@@ -85,7 +85,7 @@ const it: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'I dati del denaro non tollerano improvvisazione. Neanche questa costruzione.',
     intro:
-      "I dati finanziari sono regolati da tre direzioni insieme: GLBA protegge le informazioni dei clienti in banca, PCI DSS prescrive dodici requisiti tecnici per i dati delle carte, DORA rende la resilienza operativa digitale legge europea per la finanza. Angoli diversi, la stessa richiesta — controllo dimostrabile sui sistemi che toccano il denaro. Le sezioni qui sotto li percorrono uno per uno.",
+      "PrimeBrick cifra campo per campo dentro il database stesso con le chiavi separate in custodia propria, verifica ogni accesso contro un grant per azione e gira su infrastruttura che hai scelto tu — il fornitore non sta mai nel cammino runtime dei dati del denaro. Dove i tre framework qui sotto chiedono ciò che nessun prodotto può essere, le note oneste lo dicono alla luce del sole: i dati del denaro meritano onestà prima del marketing.",
   },
   education: {
     eyebrow: 'Compliances & Regulations',
@@ -130,7 +130,7 @@ const de: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Geld-Daten tolerieren keine Improvisation. Diese Konstruktion auch nicht.',
     intro:
-      'Finanzdaten werden aus drei Richtungen zugleich reguliert: GLBA schützt Kundeninformationen im Bankwesen, PCI DSS schreibt zwölf technische Anforderungen für Kartendaten vor, DORA macht digitale operative Resilienz zum europäischen Finanzrecht. Verschiedene Winkel, dieselbe Forderung — nachweisbare Kontrolle über die Systeme, die Geld berühren. Die folgenden Abschnitte durchlaufen sie eine nach der anderen.',
+      "PrimeBrick verschlüsselt Feld für Feld in der Datenbank selbst, die Schlüssel separat in eigener Verwahrung, verifiziert jeden Zugriff gegen einen Grant pro Aktion und läuft auf Infrastruktur, die du gewählt hast — der Hersteller steht nie im Laufzeitpfad der Geld-Daten. Wo die drei Frameworks unten verlangen, was kein Produkt sein kann, sagen es die ehrlichen Notizen offen: Geld-Daten verdienen Ehrlichkeit vor Marketing.",
   },
   education: {
     eyebrow: 'Compliances & Regulations',
@@ -175,7 +175,7 @@ const fr: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Les données de l’argent ne tolèrent aucune improvisation. Cette construction non plus.',
     intro:
-      'Les données financières sont régulées depuis trois directions à la fois : GLBA protège les informations des clients en banque, PCI DSS prescrit douze exigences techniques pour les données de cartes, DORA fait de la résilience opérationnelle numérique la loi européenne de la finance. Angles différents, même exigence — le contrôle démontrable des systèmes qui touchent l’argent. Les sections ci-dessous les parcourent une par une.',
+      "PrimeBrick chiffre champ par champ dans la base de données elle-même, les clés séparées dans leur propre garde, vérifie chaque accès contre un grant par action et tourne sur une infrastructure que tu as choisie — le fournisseur ne se trouve jamais dans le chemin runtime des données de l’argent. Là où les trois référentiels ci-dessous exigent ce qu’aucun produit ne peut être, les notes honnêtes le disent au grand jour : les données de l’argent méritent l’honnêteté avant le marketing.",
   },
   education: {
     eyebrow: 'Compliances & Regulations',
@@ -220,7 +220,7 @@ const es: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Los datos del dinero no toleran improvisación. Esta construcción tampoco.',
     intro:
-      'Los datos financieros están regulados desde tres direcciones a la vez: GLBA protege la información de los clientes en banca, PCI DSS prescribe doce requisitos técnicos para los datos de tarjetas, DORA convierte la resiliencia operativa digital en ley europea para las finanzas. Ángulos diferentes, la misma exigencia — control demostrable sobre los sistemas que tocan el dinero. Las secciones siguientes los recorren uno por uno.',
+      "PrimeBrick cifra campo por campo dentro de la propia base de datos con las claves separadas en custodia propia, verifica cada acceso contra un grant por acción y funciona sobre infraestructura que elegiste tú — el proveedor nunca está en el camino runtime de los datos del dinero. Donde los tres marcos de abajo exigen lo que ningún producto puede ser, las notas honestas lo dicen a la luz del día: los datos del dinero merecen honestidad antes que marketing.",
   },
   education: {
     eyebrow: 'Compliances & Regulations',
@@ -265,7 +265,7 @@ const pt: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Os dados do dinheiro não toleram improvisação. Esta construção também não.',
     intro:
-      'Os dados financeiros são regulados de três direções ao mesmo tempo: a GLBA protege a informação dos clientes na banca, o PCI DSS prescreve doze requisitos técnicos para dados de cartões, a DORA torna a resiliência operacional digital lei europeia para as finanças. Ângulos diferentes, a mesma exigência — controlo demonstrável sobre os sistemas que tocam no dinheiro. As secções abaixo percorrem-nas uma a uma.',
+      "O PrimeBrick cifra campo por campo dentro da própria base de dados com as chaves separadas em custódia própria, verifica cada acesso contra um grant por ação e corre sobre infraestrutura que escolheste — o fornecedor nunca está no caminho runtime dos dados do dinheiro. Onde os três marcos abaixo exigem o que nenhum produto pode ser, as notas honestas dizem-no à luz do dia: os dados do dinheiro merecem honestidade antes do marketing.",
   },
   education: {
     eyebrow: 'Compliances & Regulations',

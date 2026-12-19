@@ -462,6 +462,56 @@ describe('health sector page — full stamp with the HIPAA truth frame (user 202
   }
 });
 
+describe('fintech sector page — full stamp with GLBA/PCI-DSS/DORA truth frames (user 2026-12-19)', () => {
+  const FINTECH_ACRONYMS = ['glba', 'pci-dss', 'dora'] as const;
+  // the honesty doctrine made visible: each section refuses its compliance
+  // badge verbatim — the terms are English jargon carried identically across
+  // all six languages.
+  const REFUSED: Record<(typeof FINTECH_ACRONYMS)[number], string> = {
+    glba: 'GLBA compliant',
+    'pci-dss': 'PCI compliant',
+    dora: 'DORA compliant',
+  };
+  const CLOSING_LINE: Record<string, string> = {
+    en: 'Different angles.',
+    it: 'Angoli diversi.',
+    de: 'Verschiedene Blickwinkel.',
+    fr: 'Des angles différents.',
+    es: 'Ángulos diferentes.',
+    pt: 'Ângulos diferentes.',
+  };
+  for (const lang of LANGS) {
+    for (const acr of FINTECH_ACRONYMS) {
+      test(`/${lang}/compliance/fintech/ — ${acr} carries 2+ entries + proof visual + honest scope note`, async () => {
+        const res = await fetch(`${BASE}/${lang}/compliance/fintech/`);
+        expect(res.status).toBe(200);
+        const html = await res.text();
+        const start = html.indexOf(`id="${acr}"`);
+        expect(start, `${acr} anchor missing`).toBeGreaterThan(-1);
+        const rest = html.slice(start);
+        // slice ends at the next section anchor or the closing block
+        const nextAnchor = FINTECH_ACRONYMS.map((a) => (a === acr ? -1 : rest.indexOf(`id="${a}"`))).filter((i) => i > 0);
+        const closingAt = rest.indexOf('data-closing');
+        const end = Math.min(...[...nextAnchor, closingAt].filter((i) => i > 0));
+        const slice = rest.slice(0, end === Infinity ? undefined : end);
+        const entries = (slice.match(/data-mechanism=/g) ?? []).length;
+        expect(entries, `${acr} must carry >=2 demand→mechanism entries`).toBeGreaterThanOrEqual(2);
+        const proofs = (slice.match(/data-proof=/g) ?? []).length;
+        expect(proofs, `${acr} must carry its skeleton proof visual`).toBeGreaterThanOrEqual(1);
+        expect(slice, `${acr} must refuse its compliance badge in the honest scope note`).toContain(REFUSED[acr]);
+      });
+    }
+    test(`/${lang}/compliance/fintech/ closes with the sector thesis block + CTAs`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/fintech/`);
+      const html = await res.text();
+      expect(html).toContain('data-closing');
+      expect(html).toContain(CLOSING_LINE[lang]);
+      const closing = html.slice(html.indexOf('data-closing'));
+      expect(closing).toContain('from-sky-500 to-indigo-500');
+    });
+  }
+});
+
 describe('hero hierarchy — the super-hero dominates, section titles are subordinate (user 2026-12-19)', () => {
   const SECTOR_SLUGS_ALL = ['privacy', 'security', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
   for (const lang of LANGS) {
