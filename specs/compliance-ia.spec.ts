@@ -212,6 +212,69 @@ describe('all seven sector pages exist — navigation is never incomplete', () =
   }
 });
 
+describe('sector page anatomy — the ratified iteration (user directives 2026-12-19)', () => {
+  const SECTOR_SLUGS_ALL = ['privacy', 'security', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
+
+  for (const lang of LANGS) {
+    for (const slug of SECTOR_SLUGS_ALL) {
+      test(`/${lang}/compliance/${slug}/ hero closes with CTAs — the section index is dead`, async () => {
+        const res = await fetch(`${BASE}/${lang}/compliance/${slug}/`);
+        const html = await res.text();
+        // no in-page anchor links anywhere — the visual index below the hero
+        // was the only carrier; sections keep their id anchors (external
+        // deep-links must keep landing) but nothing links TO them in-page
+        expect(html).not.toMatch(/href="#[a-z0-9-]+"/);
+      });
+
+      test(`/${lang}/compliance/${slug}/ width is the site canon — max-w-5xl, never 6xl`, async () => {
+        const res = await fetch(`${BASE}/${lang}/compliance/${slug}/`);
+        const html = await res.text();
+        // the pin is on MARKUP class usage — the compiled Tailwind css inside
+        // <style> legitimately defines the utility because other pages use it
+        expect(html).not.toMatch(/class="[^"]*max-w-6xl/);
+        expect(html).toMatch(/class="[^"]*max-w-5xl/);
+      });
+
+      test(`/${lang}/compliance/${slug}/ CTAs carry the canon shape — rounded-xl gradient primary, scale hover`, async () => {
+        const res = await fetch(`${BASE}/${lang}/compliance/${slug}/`);
+        const html = await res.text();
+        // the canon anatomy from the persona shell (dev-variant-shell.astro:118-119)
+        expect(html).toContain('rounded-xl bg-gradient-to-r from-sky-500 to-cyan-600');
+        expect(html).toContain('hover:scale-105');
+        // the wrong shape is gone forever: no flat-blue rounded-lg primary
+        expect(html).not.toContain('rounded-lg bg-blue-500 px-6 py-3');
+      });
+    }
+  }
+
+  test('privacy intro is PrimeBrick-centric in every language — never the banal importance lecture', async () => {
+    const PRIME = {
+      en: 'PrimeBrick encrypts',
+      it: 'PrimeBrick cifra',
+      de: 'PrimeBrick verschlüsselt',
+      fr: 'PrimeBrick chiffre',
+      es: 'PrimeBrick cifra',
+      pt: 'PrimeBrick cifra',
+    } as Record<string, string>;
+    const BANAL = [
+      'most regulated material',
+      'materiale più regolamentato',
+      'am stärksten regulierte Material',
+      'matériau le plus réglementé',
+      'material más regulado',
+      'material mais regulamentado',
+    ];
+    for (const lang of LANGS) {
+      const { fragments } = await visibleText(`/${lang}/compliance/privacy/`);
+      const text = fragments.join(' ');
+      expect(text, `missing PrimeBrick-centric intro in ${lang}`).toContain(PRIME[lang]);
+      for (const b of BANAL) {
+        expect(text, `banal intro still present in ${lang}`).not.toContain(b);
+      }
+    }
+  });
+});
+
 describe('canonization discipline — previews are dead forever', () => {
   test('/en/preview/compliance/ no longer exists', async () => {
     const res = await fetch(`${BASE}/en/preview/compliance/`);

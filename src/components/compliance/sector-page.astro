@@ -118,9 +118,9 @@ const metaTitle = `PrimeBrick — ${sector.name}`;
     <Nav currentLang={langCode} activeCompliance={slug} />
 
     <main class="relative z-10">
-      {/* ═══ SUPER-HERO — sector-level identity + the visual section index ═══ */}
-      <section class="px-6 pt-20 pb-8">
-        <div class="mx-auto max-w-6xl">
+      {/* ═══ SUPER-HERO — sector-level identity; closes with the CTAs (user 2026-12-19) ═══ */}
+      <section class="px-6 pt-20 pb-16">
+        <div class="mx-auto max-w-5xl">
           <p class={`font-mono text-xs tracking-widest uppercase ${a.eyebrow}`}>{hero.eyebrow}</p>
           <h1 class="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{sector.name}</h1>
           <p class={`mt-6 max-w-3xl text-2xl font-medium ${a.tagline}`}>{hero.tagline}</p>
@@ -128,7 +128,7 @@ const metaTitle = `PrimeBrick — ${sector.name}`;
           <div class="mt-8 flex flex-wrap gap-4">
             <a
               href={`/${langCode}/contact/`}
-              class="rounded-lg bg-blue-500 px-6 py-3 font-medium text-slate-950 transition hover:bg-blue-400"
+              class="rounded-xl bg-gradient-to-r from-sky-500 to-cyan-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition-all hover:scale-105"
             >
               {t.nav.contact}
             </a>
@@ -136,37 +136,10 @@ const metaTitle = `PrimeBrick — ${sector.name}`;
               href="https://docs.primebrick.dev"
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-lg border border-slate-700 px-6 py-3 font-medium text-slate-200 transition hover:border-slate-500"
+              class="rounded-xl border border-slate-700 bg-slate-900/50 px-5 py-2.5 text-sm font-semibold text-slate-200 transition-all hover:border-sky-500 hover:text-sky-400"
             >
               docs.primebrick.dev
             </a>
-          </div>
-        </div>
-      </section>
-
-      {/* the section index — the page map as visual composition: each card
-          is an anchor into a section hero below; every section is hero-only
-          until its deep content canonizes — honest depth signal, bare accent */}
-      <section class="px-6 pb-20">
-        <div class="mx-auto max-w-6xl">
-          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {
-              members.map((key) => {
-                const tile = cc.tiles[key];
-                return (
-                  <a
-                    href={`#${key}`}
-                    class="group rounded-xl border border-slate-800 bg-slate-900/40 p-4 transition hover:border-slate-600"
-                  >
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="font-semibold text-slate-100">{tile.name}</span>
-                      <span class="font-mono text-xs text-slate-600 transition group-hover:text-slate-400">↓</span>
-                    </div>
-                    <p class="mt-1 text-sm text-slate-500">{tile.tagline}</p>
-                  </a>
-                );
-              })
-            }
           </div>
         </div>
       </section>
