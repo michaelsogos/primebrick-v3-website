@@ -62,6 +62,10 @@ const copy = it
       factorLabel: 'Seleziona app OTP',
       dlgTitle: 'Verifica la tua identità',
       dlgGo: 'Verifica e continua',
+      delTitle: 'Eliminare l\u2019organizzazione?',
+      delBody: 'Questa azione non può essere annullata. L\u2019organizzazione e i suoi dati verranno rimossi.',
+      delCancel: 'Annulla',
+      delConfirm: 'Elimina',
     }
   : {
       titleAccent: 'The attacker learns nothing,',
@@ -93,13 +97,24 @@ const copy = it
       factorLabel: 'Select OTP app',
       dlgTitle: 'Verify your identity',
       dlgGo: 'Verify and continue',
+      delTitle: 'Delete the organization?',
+      delBody: 'This action cannot be undone. The organization and its data will be removed.',
+      delCancel: 'Cancel',
+      delConfirm: 'Delete',
     };
 
 const ATTEMPTS = [1, 2, 3];
-const TRUTH_ROWS = [
-  { reasonWidth: '34%', time: '21:04:11' },
-  { reasonWidth: '52%', time: '21:04:19' },
-  { reasonWidth: '41%', time: '21:04:26' },
+// census-shaped stereotype — auth_events columns verbatim (init_database.sql:23-33):
+// event_at timestamptz ISO, attempted_username, ip_address inet (RFC 5737
+// documentation ranges = stereotyping-grade honest ips), failure_reason as
+// skeleton (the IdP-verbatim text is long — the key is real, the value is chrome).
+// The victim is the same cross-section stereotype; the attacker is one source.
+const VICTIM = 'elena.ferrari@example.com';
+const LOG_LINES = [
+  { ts: '2026-12-18T09:11:32Z', event: 'login', ip: '192.0.2.14', ok: true, reasonWidth: '' },
+  { ts: '2026-12-18T09:14:03Z', event: 'login_failed', ip: '203.0.113.7', ok: false, reasonWidth: '16%' },
+  { ts: '2026-12-18T09:14:11Z', event: 'login_failed', ip: '203.0.113.7', ok: false, reasonWidth: '24%' },
+  { ts: '2026-12-18T09:14:19Z', event: 'login_failed', ip: '203.0.113.7', ok: false, reasonWidth: '19%' },
 ];
 ---
 
@@ -159,19 +174,23 @@ const TRUTH_ROWS = [
 
         <!-- ACT 2 — the truth: what the audit plane keeps -->
         <div class="act" data-attack-panel="truth">
-          <div class="truth-rows">
-            {TRUTH_ROWS.map((row) => (
-              <div class="truth-row" data-auth-event-row>
-                <span class="ev-chip">login_failed</span>
-                <div data-skeleton class="skl skl-inline" style={`width: ${row.reasonWidth};`}></div>
-                <span class="ev-time">{row.time}</span>
+          <div class="log-stream" data-log-stream>
+            {LOG_LINES.map((line) => (
+              <div class="log-line" data-log-line>
+                <span class="log-ts">{line.ts}</span>
+                <span class={line.ok ? 'log-event ev-ok' : 'log-event ev-fail'}>{line.event}</span>
+                <span class="log-kv">user=<span class="log-v">{VICTIM}</span></span>
+                <span class="log-kv">ip=<span class="log-v">{line.ip}</span></span>
+                {!line.ok && (
+                  <span class="log-kv log-reason">failure_reason=<span data-skeleton class="skl skl-inline" style={`width: ${line.reasonWidth};`}></span></span>
+                )}
               </div>
             ))}
-          </div>
-          <div class="locked-card" data-auth-event-row>
-            <svg class="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span class="locked-subject">events.api.user_profile.on.locked</span>
-            <svg class="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <div class="log-line log-locked" data-log-line>
+              <span class="log-ts">2026-12-18T09:14:19Z</span>
+              <span class="log-event ev-locked">events.api.user_profile.on.locked</span>
+              <svg class="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
           </div>
         </div>
 
@@ -181,23 +200,41 @@ const TRUTH_ROWS = [
 
         <!-- ACT 3 — the wall: the real step-up dialog, stereotyped -->
         <div class="act" data-attack-panel="wall">
-          <div class="dlg-border">
-            <div class="dlg">
-              <div class="dlg-head">
-                <span class="dlg-title">{copy.dlgTitle}</span>
+          <div class="wall-stage">
+            <!-- delete confirmation — destructive BorderedDialog, dev-c canon verbatim -->
+            <div data-delete-dialog class="dlg dlg-delete">
+              <div class="strip strip-destructive"></div>
+              <div class="dlg-body">
+                <div class="dlg-title">{copy.delTitle}</div>
+                <div class="dlg-text">{copy.delBody}</div>
+                <div class="dlg-actions">
+                  <span class="btn btn-ghost">{copy.delCancel}</span>
+                  <span class="btn btn-destructive">{copy.delConfirm}</span>
+                </div>
               </div>
-              <div data-skeleton class="skl" style="width: 86%;"></div>
-              <div class="dlg-factor">
-                <span class="factor-label">{copy.factorLabel}</span>
-                <div data-skeleton class="skl skl-inline" style="width: 34%;"></div>
-              </div>
-              <div class="otp-row">
-                {[0, 1, 2, 3, 4, 5].map((i) => (
-                  <span class="otp-cell" data-otp-cell>{i < 3 ? '•' : ''}</span>
-                ))}
-              </div>
-              <div class="dlg-actions">
-                <span class="btn-primary">{copy.dlgGo}</span>
+            </div>
+            <!-- OTP step-up — overlaid right+lower over the delete button area, dev-c canon -->
+            <div data-otp-dialog class="dlg dlg-otp">
+              <div class="strip strip-verify"></div>
+              <div class="dlg-body">
+                <div class="otp-head">
+                  <span class="otp-shield">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                  </span>
+                  <div class="dlg-title">{copy.dlgTitle}</div>
+                </div>
+                <div class="otp-cells">
+                  <span data-otp-cell class="cell cell-filled">4</span>
+                  <span data-otp-cell class="cell cell-filled">9</span>
+                  <span data-otp-cell class="cell cell-filled">2</span>
+                  <span class="otp-dash">–</span>
+                  <span data-otp-cell class="cell cell-active"></span>
+                  <span data-otp-cell class="cell cell-empty"></span>
+                  <span data-otp-cell class="cell cell-empty"></span>
+                </div>
+                <div class="otp-verify-row">
+                  <span class="btn btn-verify">{copy.dlgGo}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -327,141 +364,218 @@ const TRUTH_ROWS = [
     color: rgba(248, 113, 113, 0.55);
   }
 
-  /* act 2 — the truth */
-  .truth-rows {
+  /* act 2 — the truth: a SIEM stream, federating the auth plane and the bus.
+     Lines are long like real log lines — the stream fades at the right edge,
+     the way every log console does; nothing essential hides. */
+  .log-stream {
     display: flex;
     flex-direction: column;
     gap: 1.1cqi;
-  }
-  .truth-row {
-    display: flex;
-    align-items: center;
-    gap: 1cqi;
-    border: 1px solid rgba(51, 65, 85, 0.4);
-    border-radius: 0.7cqi;
-    padding: 0.9cqi 1.1cqi;
-    background: rgba(2, 6, 23, 0.5);
-  }
-  .ev-chip {
+    padding: 1.9cqi 2cqi;
+    border-radius: 1cqi;
+    background: rgba(2, 6, 23, 0.78);
+    border: 1px solid rgba(51, 65, 85, 0.55);
     font-family: ui-monospace, monospace;
-    font-size: 0.62em;
-    color: #fbbf24;
-    background: rgba(120, 53, 15, 0.35);
-    border: 1px solid rgba(251, 191, 36, 0.3);
-    border-radius: 0.5cqi;
-    padding: 0.4cqi 0.8cqi;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, black 78%, transparent 99%);
+    -webkit-mask-image: linear-gradient(90deg, black 78%, transparent 99%);
+  }
+  .log-line {
+    display: flex;
+    align-items: baseline;
+    gap: 1.2cqi;
     white-space: nowrap;
-    flex-shrink: 0;
   }
-  .ev-time {
-    font-family: ui-monospace, monospace;
-    font-size: 0.52em;
+  .log-ts {
     color: #475569;
-    margin-left: auto;
+    font-size: 0.54em;
     flex-shrink: 0;
   }
-  .locked-card {
-    display: flex;
-    align-items: center;
-    gap: 1cqi;
-    border: 1px solid rgba(248, 113, 113, 0.45);
-    border-radius: 0.8cqi;
-    padding: 1.1cqi 1.3cqi;
-    background: rgba(127, 29, 29, 0.22);
+  .log-event {
+    font-size: 0.56em;
+    font-weight: 700;
+    flex-shrink: 0;
   }
-  .ic-lock {
-    width: 3cqi;
-    height: auto;
+  .ev-ok {
+    color: #34d399;
+  }
+  .ev-fail {
     color: #f87171;
+  }
+  .log-kv {
+    color: #475569;
+    font-size: 0.54em;
     flex-shrink: 0;
   }
-  .locked-subject {
-    font-family: ui-monospace, monospace;
-    font-size: 0.58em;
+  .log-v {
+    color: #94a3b8;
+  }
+  .log-reason .skl {
+    vertical-align: middle;
+    display: inline-block;
+  }
+  .log-locked {
+    margin-top: 0.5cqi;
+    align-items: center;
+    background: rgba(127, 29, 29, 0.3);
+    border-left: 2px solid #f87171;
+    border-radius: 0.5cqi;
+    padding: 0.9cqi 1.1cqi;
+    white-space: normal;
+  }
+  .ev-locked {
     color: #fca5a5;
     overflow-wrap: anywhere;
   }
   .ic-mail {
-    width: 3cqi;
+    width: 2.4cqi;
     height: auto;
     color: #7dd3fc;
     flex-shrink: 0;
     margin-left: auto;
   }
 
-  /* act 3 — the wall: BorderedDialog anatomy, primary tone */
-  .dlg-border {
-    flex: 1;
-    display: flex;
-    max-width: 88%;
-    margin: 0 auto;
+  /* act 3 — the wall: the dev-c canon composition, verbatim anatomy.
+     Light BorderedDialog pair — delete-confirm destructive straight, OTP
+     overlaid right+lower covering the delete button area. Same hex, same
+     strips, same cells as use-cases/dev/mfa-stepup-proof.astro. */
+  .wall-stage {
+    position: relative;
     width: 100%;
-    border-radius: 1.4cqi;
-    padding: 1px;
-    background: linear-gradient(135deg, rgba(251, 146, 60, 0.5), rgba(244, 63, 94, 0.45) 55%, rgba(251, 146, 60, 0.3));
+    height: 52cqi;
   }
   .dlg {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5cqi;
-    border-radius: 1.35cqi;
-    background: #0f172a;
-    padding: 2cqi;
+    position: absolute;
+    border-radius: 0.9em;
+    background: #fff;
+    overflow: hidden;
+    color: #0f172a;
   }
-  .dlg-head {
-    display: flex;
-    align-items: center;
-    border-bottom: 1px solid rgba(51, 65, 85, 0.5);
-    padding-bottom: 1.2cqi;
+  .dlg-delete {
+    left: 1cqi;
+    top: 3cqi;
+    width: 54cqi;
+    box-shadow: 0 1.2em 3em rgba(2, 6, 23, 0.55);
+  }
+  .dlg-otp {
+    left: auto;
+    right: 0;
+    top: 17cqi;
+    width: 62cqi;
+    z-index: 2;
+    box-shadow:
+      0 1.6em 4em rgba(2, 6, 23, 0.65),
+      0 0 0 1px rgba(99, 102, 241, 0.25);
+  }
+  .strip {
+    height: 0.45em;
+  }
+  .strip-destructive {
+    background: linear-gradient(90deg, #ef4444, #f87171, #ef4444);
+  }
+  .strip-verify {
+    background: linear-gradient(90deg, #6366f1, #0ea5e9, #6366f1);
+  }
+  .dlg-body {
+    padding: 1.1em 1.2em 1.2em;
   }
   .dlg-title {
-    font-size: 0.85em;
+    font-size: 0.95em;
     font-weight: 600;
-    color: #f1f5f9;
+    line-height: 1.3;
   }
-  .dlg-factor {
-    display: flex;
-    align-items: center;
-    gap: 1cqi;
-  }
-  .factor-label {
-    font-size: 0.64em;
-    color: #94a3b8;
-    flex-shrink: 0;
-  }
-  .otp-row {
-    display: flex;
-    gap: 0.8cqi;
-    justify-content: center;
-  }
-  .otp-cell {
-    width: 4.6cqi;
-    height: 5.2cqi;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(100, 116, 139, 0.45);
-    border-radius: 0.6cqi;
-    font-size: 1em;
-    color: #e2e8f0;
-    background: rgba(2, 6, 23, 0.6);
+  .dlg-text {
+    margin-top: 0.35em;
+    font-size: 0.72em;
+    line-height: 1.55;
+    color: #64748b;
   }
   .dlg-actions {
+    margin-top: 0.9em;
     display: flex;
     justify-content: flex-end;
-    border-top: 1px solid rgba(51, 65, 85, 0.5);
-    padding-top: 1.4cqi;
+    gap: 0.5em;
   }
-  .btn-primary {
-    font-size: 0.66em;
+  .btn {
+    border-radius: 0.45em;
+    padding: 0.5em 0.95em;
+    font-size: 0.72em;
+    font-weight: 500;
+  }
+  .btn-ghost {
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #475569;
+  }
+  .btn-destructive {
+    background: #dc2626;
+    color: #fff;
+  }
+  .otp-head {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+  }
+  .otp-shield {
+    display: flex;
+    height: 2em;
+    width: 2em;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.55em;
+    background: #e0e7ff;
+    color: #4f46e5;
+    flex-shrink: 0;
+  }
+  .otp-shield svg {
+    height: 1.15em;
+    width: 1.15em;
+  }
+  .otp-cells {
+    margin-top: 0.85em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+  }
+  .cell {
+    display: flex;
+    height: 2.4em;
+    width: 2em;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.45em;
+    font-size: 0.95em;
     font-weight: 600;
-    color: white;
-    background: linear-gradient(135deg, #ea580c, #e11d48);
-    border-radius: 0.7cqi;
-    padding: 0.9cqi 1.6cqi;
-    box-shadow: 0 1px 6px rgba(251, 146, 60, 0.25);
+  }
+  .cell-filled {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+  }
+  .cell-active {
+    border: 2px solid #6366f1;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  }
+  .cell-empty {
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .otp-dash {
+    color: #94a3b8;
+    font-size: 0.9em;
+  }
+  .otp-verify-row {
+    margin-top: 0.9em;
+  }
+  .btn-verify {
+    display: block;
+    width: 100%;
+    background: linear-gradient(90deg, #6366f1, #2563eb);
+    color: #fff;
+    text-align: center;
+    box-sizing: border-box;
   }
 </style>
 

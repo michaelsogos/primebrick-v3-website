@@ -446,13 +446,40 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       expect(new Set(chipBodies).size, 'every uniform response chip is byte-identical').toBe(1);
       expect(html).toContain('/errors/authentication-failed');
 
-      // the forensic plane — auth_events rows with the real event type
-      const rows = html.match(/data-auth-event-row/g) ?? [];
-      expect(rows.length, 'the forensic rows visible').toBeGreaterThanOrEqual(3);
+      // the forensic plane is a SIEM stream — the way the operator actually
+      // reads it: timestamped mono lines, schema-real keys, sources federated
+      // census: be-v3 db-meta init_database.sql:23-33 — auth_events columns
+      //   (event_at timestamptz, attempted_username, ip_address inet,
+      //   failure_reason, success); auth-events.service.ts:42-52 — real
+      //   event_types login/login_failed/mfa_verify/passkey_signin;
+      //   user_locked is NOT an auth_events row — it is the governed bus
+      //   event, and a SIEM federates sources: the red line is honest
+      const stream = html.match(/data-log-stream/g) ?? [];
+      expect(stream.length, 'the forensic truth renders as a SIEM log stream').toBeGreaterThanOrEqual(1);
+      const lines = html.match(/data-log-line/g) ?? [];
+      expect(lines.length, 'the stream carries the attack sequence').toBeGreaterThanOrEqual(5);
+      // timestamptz-real timestamps on every line — ISO shape, never prose
+      const tsCount = html.match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z/g) ?? [];
+      expect(tsCount.length, 'every log line carries its ISO timestamp').toBeGreaterThanOrEqual(5);
       expect(text).toContain('login_failed');
-
-      // the governed lockout — the real subject, verbatim
+      // the attack is one source — the attacker ip repeats across the failed
+      // lines (RFC 5737 documentation range = the stereotyping-grade honest ip)
+      const attackerIps = html.match(/203\.0\.113\.\d+/g) ?? [];
+      expect(attackerIps.length, 'the same attacker ip across the failed attempts').toBeGreaterThanOrEqual(3);
+      // schema-real structured keys — the stream is key=value shaped
+      expect(html).toContain('failure_reason');
+      // the governed lockout — federated into the stream, real subject verbatim
       expect(html).toContain('events.api.user_profile.on.locked');
+
+      // the wall is the dev-c canon composition — same dialog anatomy, same
+      // colors, same style as the dev use-case MFA proof (user direction):
+      // delete-confirm destructive + OTP overlapping, light BorderedDialog
+      expect(html).toContain('data-delete-dialog');
+      expect(html).toContain('data-otp-dialog');
+      // the strip anatomy carries the exact dev-c hex — visual consistency
+      // is pinned at the byte level, never described
+      expect(html).toContain('#ef4444, #f87171');
+      expect(html).toContain('#6366f1, #0ea5e9');
 
       // the second wall — real product labels only
       if (lang === 'en') {
