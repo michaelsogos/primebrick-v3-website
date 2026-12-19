@@ -418,6 +418,50 @@ describe('security sector page — full stamp (user 2026-12-19: avanti il prossi
   }
 });
 
+describe('health sector page — full stamp with the HIPAA truth frame (user 2026-12-19)', () => {
+  const CLOSING_LINE: Record<string, string> = {
+    en: 'Protection is not a policy.',
+    it: 'La protezione non è una policy.',
+    de: 'Schutz ist keine Richtlinie.',
+    fr: 'La protection n’est pas une politique.',
+    es: 'La protección no es una política.',
+    pt: 'A proteção não é uma política.',
+  };
+  // the honesty doctrine made visible: the page refuses the words "HIPAA ready"
+  const HONESTY_FRAGMENT: Record<string, string> = {
+    en: 'HIPAA ready',
+    it: 'HIPAA ready',
+    de: 'HIPAA ready',
+    fr: 'HIPAA ready',
+    es: 'HIPAA ready',
+    pt: 'HIPAA ready',
+  };
+  for (const lang of LANGS) {
+    test(`/${lang}/compliance/health/ — hipaa section carries 4+ entries + proof visual + honest scope note`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/health/`);
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      const start = html.indexOf('id="hipaa"');
+      expect(start, 'hipaa anchor missing').toBeGreaterThan(-1);
+      const end = html.indexOf('data-closing', start);
+      const slice = html.slice(start, end === -1 ? undefined : end);
+      const entries = (slice.match(/data-mechanism=/g) ?? []).length;
+      expect(entries, 'hipaa must carry >=4 demand→mechanism entries (depth concentrated — single-acronym sector)').toBeGreaterThanOrEqual(4);
+      const proofs = (slice.match(/data-proof=/g) ?? []).length;
+      expect(proofs, 'hipaa must carry its skeleton proof visual').toBeGreaterThanOrEqual(1);
+      expect(slice, 'the honest scope note must refuse the HIPAA-ready claim').toContain(HONESTY_FRAGMENT[lang]);
+    });
+    test(`/${lang}/compliance/health/ closes with the sector thesis block + CTAs`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/health/`);
+      const html = await res.text();
+      expect(html).toContain('data-closing');
+      expect(html).toContain(CLOSING_LINE[lang]);
+      const closing = html.slice(html.indexOf('data-closing'));
+      expect(closing).toContain('from-sky-500 to-indigo-500');
+    });
+  }
+});
+
 describe('hero hierarchy — the super-hero dominates, section titles are subordinate (user 2026-12-19)', () => {
   const SECTOR_SLUGS_ALL = ['privacy', 'security', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
   for (const lang of LANGS) {

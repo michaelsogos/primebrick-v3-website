@@ -34,7 +34,7 @@ const en: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'The most protected data in America. Protected by construction, not by policy.',
     intro:
-      'Health information is the most protected category of personal data in the United States. HIPAA answers with three kinds of safeguards — administrative, physical, technical — and the technical ones are where platforms live or die: encryption, access control, audit. The Security Rule names outcomes, never products. The section below walks what the law demands and what the construction puts in your hands.',
+      'PrimeBrick encrypts field by field inside the database itself, verifies every access against a per-action grant, and seals every event into a write-once audit stream — on infrastructure that belongs to you, so patient data never crosses into a vendor cloud. This is the technical half of HIPAA: what the law demands beyond technology is honestly marked below, because health data deserves honesty before marketing.',
   },
   fintech: {
     eyebrow: 'Compliances & Regulations',
@@ -79,7 +79,7 @@ const it: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: "I dati più protetti d'America. Protetti per costruzione, non per policy.",
     intro:
-      "I dati sanitari sono la categoria di dati personali più protetta degli Stati Uniti. HIPAA risponde con tre tipi di salvaguardie — amministrative, fisiche, tecniche — e sono quelle tecniche a decidere la sorte delle piattaforme: cifratura, controllo degli accessi, audit. La Security Rule nomina risultati, mai prodotti. La sezione qui sotto percorre cosa la legge chiede e cosa la costruzione ti mette in mano.",
+      "PrimeBrick cifra campo per campo dentro il database stesso, verifica ogni accesso contro un grant per azione e sigilla ogni evento in una scia di audit write-once — su infrastruttura che appartiene a te, così i dati dei pazienti non entrano mai in un cloud del fornitore. Questa è la metà tecnica di HIPAA: ciò che la legge chiede oltre la tecnologia è segnato onestamente qui sotto, perché i dati sanitari meritano onestà prima del marketing.",
   },
   fintech: {
     eyebrow: 'Compliances & Regulations',
@@ -124,7 +124,7 @@ const de: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Die am stärksten geschützten Daten Amerikas. Geschützt durch Konstruktion, nicht durch Policy.',
     intro:
-      'Gesundheitsdaten sind die am stärksten geschützte Kategorie personenbezogener Daten in den Vereinigten Staaten. HIPAA antwortet mit drei Arten von Safeguards — administrativ, physisch, technisch — und die technischen entscheiden über das Schicksal von Plattformen: Verschlüsselung, Zugriffskontrolle, Audit. Die Security Rule nennt Ergebnisse, niemals Produkte. Der folgende Abschnitt durchläuft, was das Gesetz verlangt und was die Konstruktion dir in die Hand gibt.',
+      "PrimeBrick verschlüsselt Feld für Feld in der Datenbank selbst, verifiziert jeden Zugriff gegen einen Grant pro Aktion und versiegelt jedes Ereignis in einem Write-once-Audit-Stream — auf Infrastruktur, die dir gehört, sodass Patientendaten nie eine Hersteller-Cloud betreten. Das ist die technische Hälfte von HIPAA: Was das Gesetz jenseits der Technik verlangt, ist unten ehrlich markiert, weil Gesundheitsdaten Ehrlichkeit vor Marketing verdienen.",
   },
   fintech: {
     eyebrow: 'Compliances & Regulations',
@@ -169,7 +169,7 @@ const fr: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Les données les plus protégées d’Amérique. Protégées par construction, pas par politique.',
     intro:
-      'Les données de santé sont la catégorie de données personnelles la plus protégée des États-Unis. HIPAA répond avec trois types de sauvegardes — administratives, physiques, techniques — et ce sont les techniques qui décident du sort des plateformes : chiffrement, contrôle d’accès, audit. La Security Rule nomme des résultats, jamais des produits. La section ci-dessous parcourt ce que la loi exige et ce que la construction met entre vos mains.',
+      "PrimeBrick chiffre champ par champ dans la base de données elle-même, vérifie chaque accès contre un grant par action et scelle chaque événement dans une piste d’audit write-once — sur une infrastructure qui t’appartient, pour que les données des patients n’entrent jamais dans un cloud du fournisseur. Voilà la moitié technique de HIPAA : ce que la loi exige au-delà de la technologie est honnêtement marqué ci-dessous, parce que les données de santé méritent l’honnêteté avant le marketing.",
   },
   fintech: {
     eyebrow: 'Compliances & Regulations',
@@ -214,7 +214,7 @@ const es: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Los datos más protegidos de América. Protegidos por construcción, no por política.',
     intro:
-      'Los datos de salud son la categoría de datos personales más protegida de Estados Unidos. HIPAA responde con tres tipos de salvaguardas — administrativas, físicas, técnicas — y son las técnicas las que deciden la suerte de las plataformas: cifrado, control de acceso, auditoría. La Security Rule nombra resultados, nunca productos. La sección siguiente recorre lo que la ley exige y lo que la construcción pone en tus manos.',
+      "PrimeBrick cifra campo por campo dentro de la propia base de datos, verifica cada acceso contra un grant por acción y sella cada evento en una traza de auditoría write-once — sobre infraestructura que te pertenece, para que los datos de los pacientes nunca entren en una nube del proveedor. Esta es la mitad técnica de HIPAA: lo que la ley exige más allá de la tecnología está honestamente marcado abajo, porque los datos de salud merecen honestidad antes que marketing.",
   },
   fintech: {
     eyebrow: 'Compliances & Regulations',
@@ -259,7 +259,7 @@ const pt: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Os dados mais protegidos da América. Protegidos por construção, não por política.',
     intro:
-      'Os dados de saúde são a categoria de dados pessoais mais protegida dos Estados Unidos. A HIPAA responde com três tipos de salvaguardas — administrativas, físicas, técnicas — e são as técnicas que decidem o destino das plataformas: cifragem, controlo de acesso, auditoria. A Security Rule nomeia resultados, nunca produtos. A secção abaixo percorre o que a lei exige e o que a construção te entrega.',
+      "O PrimeBrick cifra campo por campo dentro da própria base de dados, verifica cada acesso contra um grant por ação e sela cada evento num rasto de auditoria write-once — sobre infraestrutura que te pertence, para que os dados dos pacientes nunca entrem numa nuvem do fornecedor. Esta é a metade técnica de HIPAA: o que a lei exige para além da tecnologia está honestamente marcado abaixo, porque os dados de saúde merecem honestidade antes do marketing.",
   },
   fintech: {
     eyebrow: 'Compliances & Regulations',
