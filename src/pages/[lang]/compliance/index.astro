@@ -62,9 +62,16 @@ const SECTOR_TILES: Record<SectorKey, ComplianceKey[]> = {
   accessibility: ['wcag', 'vpat', 'section-508', 'en-301-549'],
 };
 
-/** Live sector pages — tiles of missing pages render inert (honest state). */
+/** All seven sector pages exist — navigation is complete, nothing is ever dead
+ *  (user-ratified doctrine Part P). sector key → URL slug. */
 const LIVE_SECTORS: Partial<Record<SectorKey, string>> = {
   privacy: 'privacy',
+  'sec-it': 'security',
+  health: 'health',
+  fintech: 'fintech',
+  education: 'education',
+  'ai-governance': 'ai-governance',
+  accessibility: 'accessibility',
 };
 
 const accentMap: Record<string, { text: string; bg: string; border: string }> = {

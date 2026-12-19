@@ -1,9 +1,11 @@
 /**
  * Compliance IA — the DEFINITIVE structure spec (feature-website-compliance-pages.md,
- * Part O, user-ratified 2026-12-18): TWO levels, like use cases. Megamenu and the
- * all-compliances overview are the same nature in two views — both lead to L2,
- * the SECTOR pages (/compliance/privacy/ etc.). Acronyms are NEVER routes: they
- * are inner-page SECTIONS reached by anchor (/compliance/privacy/#gdpr).
+ * Part P — user-ratified verbatim 2026-12-18, TIC redo): TWO levels, like use cases.
+ * The megamenu is the EXACT mirror of the use cases megamenu: SMALL — first entry
+ * all-compliances, then exactly 7 tiles, ONE PER SECTOR PAGE. Acronym tiles NEVER
+ * appear in the megamenu — acronyms are inner-page sections, not pages. The overview
+ * is the detailed view: 7 sectors with their acronym tiles linking to section anchors.
+ * Navigation is COMPLETE: all 7 sector pages exist, nothing is ever dead.
  * Sector page anatomy (user verbatim): a super-hero at top, then "una serie di
  * HEROS WOW che URLANO" — each acronym section carries the GDPR-style hero;
  * deep content lives inside sections that have it. Tiles are live only where
@@ -45,33 +47,36 @@ const FABRICATION_GUARDS = [
   'siamo conformi al GDPR',
 ];
 
-describe('megamenu — same nature as the overview, everything leads to L2', () => {
-  test('home /en/ nav SSR carries trigger, all-entry, sector groups, anchor tiles', async () => {
+describe('megamenu — the exact use-cases mirror: small, 7 sector tiles, never acronyms', () => {
+  const SECTOR_SLUGS = ['privacy', 'security', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
+
+  test('home /en/ nav SSR carries trigger, all-entry and the 7 sector page links', async () => {
     const res = await fetch(`${BASE}/en/`);
     const html = await res.text();
     expect(html).toContain('Compliances');
     expect(html).toContain('All compliances');
     expect(html).toContain('href="/en/compliance/"');
-    // sector groups are visible in the menu — same nature as the overview
-    expect(html).toContain('Privacy &amp; Data Protection');
-    // privacy tiles are LIVE anchors into the sector page — L2 + section
-    expect(html).toContain('href="/en/compliance/privacy/#gdpr"');
-    expect(html).toContain('href="/en/compliance/privacy/#ccpa-cpra"');
+    for (const slug of SECTOR_SLUGS) {
+      expect(html, `missing sector tile /en/compliance/${slug}/`).toContain(`href="/en/compliance/${slug}/"`);
+    }
   });
 
-  test('home /it/ nav SSR carries the Italian chrome and anchors', async () => {
+  test('home /en/ megamenu NEVER carries acronym tiles nor section anchors', async () => {
+    const res = await fetch(`${BASE}/en/`);
+    const html = await res.text();
+    // acronyms are inner-page sections — they have no place in the megamenu:
+    // no anchor links, and no acronym tile hrefs of any kind
+    expect(html).not.toContain('/compliance/privacy/#');
+    expect(html).not.toContain('#gdpr"');
+    expect(html).not.toContain('#iso-27001"');
+  });
+
+  test('home /it/ nav SSR carries the Italian chrome and sector links', async () => {
     const res = await fetch(`${BASE}/it/`);
     const html = await res.text();
     expect(html).toContain('Tutte le compliances');
-    expect(html).toContain('href="/it/compliance/privacy/#gdpr"');
-  });
-
-  test('no dead-end links — tiles of missing sector pages carry no href', async () => {
-    const res = await fetch(`${BASE}/en/`);
-    const html = await res.text();
-    // sec-it/health/… pages do not exist yet — no href may target them
-    const dead = html.match(/href="\/en\/compliance\/(sec-it|health|fintech|education|ai-governance|accessibility)[^"]*"/g) ?? [];
-    expect(dead, `dead-end links found: ${dead.join(', ')}`).toHaveLength(0);
+    expect(html).toContain('href="/it/compliance/privacy/"');
+    expect(html).toContain('href="/it/compliance/security/"');
   });
 
   test('acronym routes NEVER exist — /en/compliance/gdpr/ is not a page', async () => {
@@ -99,12 +104,23 @@ describe('overview /compliance/ — the L1 catalog in all six languages', () => 
       }
     });
 
-    test(`/${lang}/compliance/ privacy tiles are live anchors, other sectors inert`, async () => {
+    test(`/${lang}/compliance/ every acronym tile is a live anchor — navigation is complete`, async () => {
       const res = await fetch(`${BASE}/${lang}/compliance/`);
       const html = await res.text();
-      expect(html).toContain(`href="/${lang}/compliance/privacy/#gdpr"`);
-      const dead = html.match(new RegExp(`href="/${lang}/compliance/(sec-it|health|fintech|education|ai-governance|accessibility)[^"]*"`, 'g')) ?? [];
-      expect(dead, `dead-end links in /${lang}/ overview`).toHaveLength(0);
+      // spot-check one live anchor per sector across the family
+      const expected = [
+        `href="/${lang}/compliance/privacy/#gdpr"`,
+        `href="/${lang}/compliance/security/#iso-27001"`,
+        `href="/${lang}/compliance/security/#cra"`,
+        `href="/${lang}/compliance/health/#hipaa"`,
+        `href="/${lang}/compliance/fintech/#pci-dss"`,
+        `href="/${lang}/compliance/education/#ferpa"`,
+        `href="/${lang}/compliance/ai-governance/#ai-act"`,
+        `href="/${lang}/compliance/accessibility/#wcag"`,
+      ];
+      for (const link of expected) {
+        expect(html, `missing live tile ${link}`).toContain(link);
+      }
     });
   }
 });
@@ -148,6 +164,51 @@ describe('sector page /compliance/privacy/ — super-hero + series of section he
         expect(text, `fabrication guard hit: ${guard}`).not.toContain(guard);
       }
     });
+  }
+});
+
+
+describe('all seven sector pages exist — navigation is never incomplete', () => {
+  const SECTORS: Record<string, string[]> = {
+    privacy: ['GDPR', 'CCPA+CPRA', 'ISO 27701', 'ISO 27018', 'ISO 27555', 'EU Data Act'],
+    security: ['ISO 27001', 'ISO 27002', 'ISO 27017', 'SOC 2', 'NIST CSF', 'CISA ZTMM', 'NIS2', 'OWASP', 'Cyber Resilience Act'],
+    health: ['HIPAA'],
+    fintech: ['GLBA', 'PCI DSS', 'DORA'],
+    education: ['FERPA'],
+    'ai-governance': ['AI Act', 'ISO 42001', 'ISO 23894', 'ISO 42005', 'NIST AI RMF'],
+    accessibility: ['WCAG', 'VPAT', 'Section 508', 'EN 301 549'],
+  };
+
+  for (const lang of LANGS) {
+    for (const [slug, members] of Object.entries(SECTORS)) {
+      test(`/${lang}/compliance/${slug}/ renders 200 with super-hero and every section + anchor`, async () => {
+        const res = await fetch(`${BASE}/${lang}/compliance/${slug}/`);
+        expect(res.status).toBe(200);
+        const html = await res.text();
+        const { fragments } = await visibleText(`/${lang}/compliance/${slug}/`);
+        const text = fragments.join(' ');
+        for (const name of members) {
+          expect(text, `missing section ${name}`).toContain(name);
+        }
+        // every acronym section carries its anchor — tiles land somewhere real
+        for (const anchor of html.match(/id="([a-z0-9-]+)"/g) ?? []) {
+          void anchor;
+        }
+        const ids = [...html.matchAll(/id="([a-z0-9-]+)"/g)].map((m) => m[1]);
+        const expectedAnchors: Record<string, string[]> = {
+          privacy: ['gdpr', 'ccpa-cpra', 'iso-27701', 'iso-27018', 'iso-27555', 'eu-data-act'],
+          security: ['iso-27001', 'iso-27002', 'iso-27017', 'soc-2', 'nist-csf', 'cisa-ztmm', 'nis2', 'owasp', 'cra'],
+          health: ['hipaa'],
+          fintech: ['glba', 'pci-dss', 'dora'],
+          education: ['ferpa'],
+          'ai-governance': ['ai-act', 'iso-42001', 'iso-23894', 'iso-42005', 'nist-ai-rmf'],
+          accessibility: ['wcag', 'vpat', 'section-508', 'en-301-549'],
+        };
+        for (const a of expectedAnchors[slug]) {
+          expect(ids, `missing anchor ${a} in ${slug}`).toContain(a);
+        }
+      });
+    }
   }
 });
 

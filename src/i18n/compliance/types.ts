@@ -36,6 +36,8 @@ export interface SectorCopy {
 export interface MenuCopy {
   trigger: string;
   allCompliances: string;
+  /** short menu taglines (3-6 words) — the megamenu tile descriptor, one per sector page */
+  sectorTaglines: Record<SectorKey, string>;
 }
 
 export interface OverviewCopy {

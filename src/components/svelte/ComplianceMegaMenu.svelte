@@ -1,15 +1,15 @@
 <script lang="ts">
   /**
-   * ComplianceMegaMenu — "Compliances & Regulations" megamenu (user-ratified
-   * 2-level IA, plan Part O 2026-12-18): the megamenu and the all-compliances
-   * overview are THE SAME NATURE IN TWO VIEWS — both lead to L2. First entry
-   * "Tutte le compliances" → overview; then SECTOR GROUPS, each header linking
-   * to the sector page (when live) and each acronym tile linking to its
-   * inner-page SECTION anchor (/compliance/privacy/#gdpr). Acronyms are never
-   * routes. Tiles of missing sector pages render inert — honest state.
+   * ComplianceMegaMenu — the EXACT mirror of the use-cases megamenu (user-ratified
+   * doctrine, plan Part P verbatim 2026-12-18): SMALL, compact, flat. First entry
+   * "Tutte le compliances" with home icon → overview; then exactly 7 tiles — ONE
+   * PER SECTOR PAGE — and nothing else. Acronym tiles NEVER appear here: GDPR,
+   * PCI DSS, HIPAA are inner-page sections, not pages. No group headers — the
+   * tiles ARE the sectors. Navigation is complete: every tile is live, always.
    */
   import { type LangCode } from '../../i18n/translations';
-  import { getComplianceCopy, type ComplianceKey, type SectorKey } from '../../i18n/compliance';
+  import { getComplianceCopy, type SectorKey } from '../../i18n/compliance';
+  import { SECTOR_ORDER, SECTOR_SLUG, SECTOR_ACCENT, SECTOR_ICON } from '../../i18n/compliance/sectors';
 
   let {
     currentLang = 'en',
@@ -44,48 +44,11 @@
   const complianceHref = $derived(langCode === 'en' ? '/en/compliance/' : `/${langCode}/compliance/`);
   const cc = $derived(getComplianceCopy(langCode));
 
-  // Flat sector-ordered entries — sectors determine ORDER ONLY, never menu
-  // furniture (ratified). Icons/colors are sector-level identity.
-  const ICONS: Record<SectorKey, string> = {
-    privacy: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
-    'sec-it': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-    health: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
-    fintech: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>',
-    education: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
-    'ai-governance': '<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>',
-    accessibility: '<circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M12 13l-4 7M12 13l4 7M5 10h14"/>',
-  };
-  const SECTOR_COLOR: Record<SectorKey, string> = {
-    privacy: 'blue',
-    'sec-it': 'rose',
-    health: 'emerald',
-    fintech: 'amber',
-    education: 'violet',
-    'ai-governance': 'sky',
-    accessibility: 'cyan',
-  };
+  const sectors = SECTOR_ORDER;
 
-  interface Group {
-    sector: SectorKey;
-    slug: string;
-    live: boolean;
-    keys: ComplianceKey[];
+  function sectorHref(sector: SectorKey): string {
+    return `${complianceHref}${SECTOR_SLUG[sector]}/`;
   }
-
-  // Ratified inventory order (Part K7/O) — sectors are the L2 pages; only
-  // privacy exists today, the rest render inert until canonized.
-  const groups: Group[] = [
-    { sector: 'privacy', slug: 'privacy', live: true, keys: ['gdpr', 'ccpa-cpra', 'iso-27701', 'iso-27018', 'iso-27555', 'eu-data-act'] },
-    { sector: 'sec-it', slug: 'sec-it', live: false, keys: ['iso-27001', 'iso-27002', 'iso-27017', 'soc-2', 'nist-csf', 'cisa-ztmm', 'nis2', 'owasp', 'cra'] },
-    { sector: 'health', slug: 'health', live: false, keys: ['hipaa'] },
-    { sector: 'fintech', slug: 'fintech', live: false, keys: ['glba', 'pci-dss', 'dora'] },
-    { sector: 'education', slug: 'education', live: false, keys: ['ferpa'] },
-    { sector: 'ai-governance', slug: 'ai-governance', live: false, keys: ['ai-act', 'iso-42001', 'iso-23894', 'iso-42005', 'nist-ai-rmf'] },
-    { sector: 'accessibility', slug: 'accessibility', live: false, keys: ['wcag', 'vpat', 'section-508', 'en-301-549'] },
-  ];
-
-  const colorFor = (sector: SectorKey) => SECTOR_COLOR[sector];
-  const iconFor = (sector: SectorKey) => ICONS[sector];
 
   const colorMap: Record<string, { bg: string; text: string; border: string }> = {
     blue: { bg: 'rgba(59,130,246,0.2)', text: '#60a5fa', border: 'rgba(59,130,246,0.3)' },
@@ -123,49 +86,25 @@
       </svg>
       {cc.menu.allCompliances}
     </a>
-    <div class="cmp-groups">
-      {#each groups as g}
-        <div class="cmp-group">
-          {#if g.live}
-            <a href="{complianceHref}{g.slug}/" class="cmp-group-head cmp-group-link">
-              {cc.sectors[g.sector].name}
-              <svg class="cmp-group-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          {:else}
-            <div class="cmp-group-head cmp-group-inert">{cc.sectors[g.sector].name}</div>
-          {/if}
-          <div class="cmp-grid">
-            {#each g.keys as key}
-              {@const tile = cc.tiles[key]}
-              {@const c = colorMap[colorFor(g.sector)]}
-              {#if g.live}
-                <a href="{complianceHref}{g.slug}/#{key}" class="cmp-card">
-                  <div class="cmp-card-icon" style={`background:${c.bg};color:${c.text}`}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      {@html iconFor(g.sector)}
-                    </svg>
-                  </div>
-                  <div class="cmp-card-body">
-                    <div class="cmp-card-title">{tile.name}</div>
-                    <div class="cmp-card-desc">{tile.tagline}</div>
-                  </div>
-                </a>
-              {:else}
-                <div class="cmp-card cmp-card-inert">
-                  <div class="cmp-card-icon" style={`background:${c.bg};color:${c.text}`}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      {@html iconFor(g.sector)}
-                    </svg>
-                  </div>
-                  <div class="cmp-card-body">
-                    <div class="cmp-card-title">{tile.name}</div>
-                    <div class="cmp-card-desc">{tile.tagline}</div>
-                  </div>
-                </div>
-              {/if}
-            {/each}
+    <div class="cmp-grid">
+      {#each sectors as sector}
+        {@const c = colorMap[SECTOR_ACCENT[sector]]}
+        <a
+          href={sectorHref(sector)}
+          class="cmp-card"
+          class:cmp-current={activeCompliance === SECTOR_SLUG[sector]}
+          style={activeCompliance === SECTOR_SLUG[sector] ? `border-color:${c.border};background:${c.bg.replace('0.2','0.05')};` : ''}
+        >
+          <div class="cmp-card-icon" style={`background:${c.bg};color:${c.text}`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              {@html SECTOR_ICON[sector]}
+            </svg>
           </div>
-        </div>
+          <div class="cmp-card-body">
+            <div class="cmp-card-title">{cc.sectors[sector].name}</div>
+            <div class="cmp-card-desc">{cc.menu.sectorTaglines[sector]}</div>
+          </div>
+        </a>
       {/each}
     </div>
   </div>
@@ -218,9 +157,7 @@
     transform: translateX(-50%);
     top: 100%;
     margin-top: 0.5rem;
-    width: min(960px, 94vw);
-    max-height: 80vh;
-    overflow-y: auto;
+    width: 560px;
     border-radius: 1rem;
     border: 1px solid rgba(51, 65, 85, 0.6);
     background: rgba(15, 23, 42, 0.96);
@@ -251,103 +188,73 @@
     height: 1rem;
   }
 
-  .cmp-groups {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .cmp-group-head {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    margin-bottom: 0.5rem;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #64748b;
-    text-decoration: none;
-  }
-
-  .cmp-group-link {
-    color: #94a3b8;
-    transition: color 0.2s;
-  }
-
-  .cmp-group-link:hover {
-    color: #60a5fa;
-  }
-
-  .cmp-group-arrow {
-    width: 0.75rem;
-    height: 0.75rem;
-  }
-
-  .cmp-group-inert {
-    opacity: 0.7;
-  }
-
   .cmp-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.625rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
   }
 
   .cmp-card {
     display: flex;
     align-items: flex-start;
-    gap: 0.5rem;
-    padding: 0.5rem;
-    border-radius: 0.625rem;
-    border: 1px solid transparent;
+    gap: 0.625rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(30, 41, 59, 0.5);
+    background: rgba(30, 41, 59, 0.3);
+    padding: 0.75rem;
     text-decoration: none;
-    transition: border-color 0.2s, background-color 0.2s;
+    transition: all 0.2s;
   }
 
-  a.cmp-card:hover {
-    border-color: rgba(100, 116, 139, 0.4);
+  .cmp-card:hover {
+    border-color: rgba(96, 165, 250, 0.3);
     background: rgba(30, 41, 59, 0.5);
   }
 
-  .cmp-card-inert {
-    opacity: 0.55;
+  .cmp-current {
+    border-width: 1px;
   }
 
   .cmp-card-icon {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 1.75rem;
-    height: 1.75rem;
     border-radius: 0.5rem;
-    flex-shrink: 0;
   }
 
   .cmp-card-icon svg {
-    width: 0.875rem;
-    height: 0.875rem;
+    width: 1rem;
+    height: 1rem;
   }
 
   .cmp-card-body {
+    flex: 1;
     min-width: 0;
   }
 
   .cmp-card-title {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    color: #f1f5f9;
-    line-height: 1.25;
+    color: #ffffff;
+    line-height: 1.3;
   }
 
   .cmp-card-desc {
+    margin-top: 0.25rem;
     font-size: 0.6875rem;
     color: #94a3b8;
-    line-height: 1.35;
-    margin-top: 0.125rem;
+    line-height: 1.4;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 768px) {
+    .cmp-panel {
+      width: calc(100vw - 3rem);
+      left: 0;
+      transform: none;
+    }
     .cmp-grid {
       grid-template-columns: repeat(2, 1fr);
     }

@@ -8,6 +8,15 @@ export const en: ComplianceCopy = {
   menu: {
     trigger: 'Compliances & Regulations',
     allCompliances: 'All compliances',
+    sectorTaglines: {
+      privacy: 'Personal data, regulated everywhere.',
+      'sec-it': 'Frameworks demand provable control.',
+      health: "America's most protected data.",
+      fintech: 'Money data, regulated three ways.',
+      education: 'Student records under control.',
+      'ai-governance': 'Young laws, one old demand: evidence.',
+      accessibility: 'Usable by everyone, by law.',
+    },
   },
   overview: {
     metaTitle: 'PrimeBrick — Compliances & Regulations',
@@ -62,6 +71,15 @@ export const it: ComplianceCopy = {
   menu: {
     trigger: 'Compliances & Regulations',
     allCompliances: 'Tutte le compliances',
+    sectorTaglines: {
+      privacy: 'Dati personali, regolamentati ovunque.',
+      'sec-it': 'I framework chiedono controllo dimostrabile.',
+      health: "I dati più protetti d'America.",
+      fintech: 'Dati del denaro, regolati tre volte.',
+      education: 'Registri degli studenti sotto controllo.',
+      'ai-governance': 'Leggi giovani, una richiesta antica: evidenza.',
+      accessibility: 'Usabile da tutti, per legge.',
+    },
   },
   overview: {
     metaTitle: 'PrimeBrick — Compliances & Regulations',

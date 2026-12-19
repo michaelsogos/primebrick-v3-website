@@ -3,7 +3,19 @@ import type { ComplianceCopy } from './types';
 /** de/es/pt/fr translations — faithful to the en master, compact. */
 
 export const de: ComplianceCopy = {
-  menu: { trigger: 'Compliances & Regulations', allCompliances: 'Alle Compliances' },
+  menu: {
+    trigger: 'Compliances & Regulations',
+    allCompliances: 'Alle Compliances',
+    sectorTaglines: {
+      privacy: 'Personendaten, überall reguliert.',
+      'sec-it': 'Frameworks verlangen nachweisbare Kontrolle.',
+      health: 'Amerikas am stärksten geschützte Daten.',
+      fintech: 'Geld-Daten, dreifach reguliert.',
+      education: 'Schülerakten unter Kontrolle.',
+      'ai-governance': 'Junge Gesetze, eine alte Forderung: Evidenz.',
+      accessibility: 'Für alle nutzbar, per Gesetz.',
+    },
+  },
   overview: {
     metaTitle: 'PrimeBrick — Compliances & Regulations',
     metaDescription: 'Jede Verordnung, jeder Standard, jedes Framework — eine pro Seite, Artikel für Artikel, Mechanismus für Mechanismus. Beweise, keine Versprechen.',
@@ -54,7 +66,19 @@ export const de: ComplianceCopy = {
 };
 
 export const es: ComplianceCopy = {
-  menu: { trigger: 'Compliances & Regulations', allCompliances: 'Todas las compliances' },
+  menu: {
+    trigger: 'Compliances & Regulations',
+    allCompliances: 'Todas las compliances',
+    sectorTaglines: {
+      privacy: 'Datos personales, regulados en todas partes.',
+      'sec-it': 'Los frameworks exigen control demostrable.',
+      health: 'Los datos más protegidos de América.',
+      fintech: 'Datos del dinero, regulados tres veces.',
+      education: 'Registros de estudiantes bajo control.',
+      'ai-governance': 'Leyes jóvenes, una exigencia antigua: evidencia.',
+      accessibility: 'Usable por todos, por ley.',
+    },
+  },
   overview: {
     metaTitle: 'PrimeBrick — Compliances & Regulations',
     metaDescription: 'Cada reglamento, estándar y framework — uno por página, artículo por artículo, mecanismo por mecanismo. Evidencia, no promesas.',
@@ -105,7 +129,19 @@ export const es: ComplianceCopy = {
 };
 
 export const pt: ComplianceCopy = {
-  menu: { trigger: 'Compliances & Regulations', allCompliances: 'Todas as compliances' },
+  menu: {
+    trigger: 'Compliances & Regulations',
+    allCompliances: 'Todas as compliances',
+    sectorTaglines: {
+      privacy: 'Dados pessoais, regulamentados em todo o lado.',
+      'sec-it': 'Os frameworks exigem controlo demonstrável.',
+      health: 'Os dados mais protegidos da América.',
+      fintech: 'Dados do dinheiro, regulados três vezes.',
+      education: 'Registos de estudantes sob controlo.',
+      'ai-governance': 'Leis jovens, uma exigência antiga: evidência.',
+      accessibility: 'Utilizável por todos, por lei.',
+    },
+  },
   overview: {
     metaTitle: 'PrimeBrick — Compliances & Regulations',
     metaDescription: 'Cada regulamento, norma e framework — um por página, artigo por artigo, mecanismo por mecanismo. Evidência, não promessas.',
@@ -156,7 +192,19 @@ export const pt: ComplianceCopy = {
 };
 
 export const fr: ComplianceCopy = {
-  menu: { trigger: 'Compliances & Regulations', allCompliances: 'Toutes les compliances' },
+  menu: {
+    trigger: 'Compliances & Regulations',
+    allCompliances: 'Toutes les compliances',
+    sectorTaglines: {
+      privacy: 'Données personnelles, réglementées partout.',
+      'sec-it': 'Les frameworks exigent un contrôle démontrable.',
+      health: "Les données les plus protégées d'Amérique.",
+      fintech: "Données de l'argent, régulées trois fois.",
+      education: 'Dossiers des étudiants sous contrôle.',
+      'ai-governance': 'Lois jeunes, une exigence ancienne : la preuve.',
+      accessibility: 'Utilisable par tous, par la loi.',
+    },
+  },
   overview: {
     metaTitle: 'PrimeBrick — Compliances & Regulations',
     metaDescription: 'Chaque règlement, norme et framework — un par page, article par article, mécanisme par mécanisme. Des preuves, pas des promesses.',

@@ -1,0 +1,194 @@
+---
+/**
+ * SectorPage — the shared L2 sector page template (feature-website-compliance-pages.md,
+ * Part P — user-ratified 2-level IA). Replicates the privacy page anatomy — the
+ * aesthetic reference the user ordered preserved — without touching it: super-hero
+ * at top (sector thesis + visual section index), then the series of acronym SECTION
+ * heroes ("una serie di HEROS WOW che URLANO"). Acronyms are inner-page sections
+ * reached by anchor — never routes. Sections are hero-only until their deep content
+ * canonizes — the hero is real content, the page is complete, navigation is never dead.
+ */
+import { type LangCode } from '../../i18n/translations';
+import { getComplianceCopy, type SectorKey } from '../../i18n/compliance';
+import { getSectorHeroCopy } from '../../i18n/compliance/copy-sector-heroes';
+import { SECTOR_SLUG, SECTOR_MEMBERS } from '../../i18n/compliance/sectors';
+import Head from '../astro/Head.astro';
+import TopBanner from '../astro/TopBanner.astro';
+import Nav from '../astro/Nav.astro';
+import Footer from '../astro/Footer.astro';
+import { translations } from '../../i18n/translations';
+import '../../styles/global.css';
+
+interface Props {
+  lang: LangCode;
+  sector: SectorKey;
+}
+
+const { lang: langCode, sector: sectorKey } = Astro.props;
+const t = translations[langCode] ?? translations.en;
+const cc = getComplianceCopy(langCode);
+const hero = getSectorHeroCopy(langCode, sectorKey)!;
+const sector = cc.sectors[sectorKey];
+const slug = SECTOR_SLUG[sectorKey];
+const members = SECTOR_MEMBERS[sectorKey];
+const isEn = langCode === 'en';
+const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
+
+/** accent system — literal Tailwind classes per sector color (compile-time scanned).
+ *  blue carries the primary CTA across the whole site; the sector accent carries
+ *  identity: eyebrow, taglines, index arrows. */
+interface Accent {
+  eyebrow: string;
+  tagline: string;
+  sectionTagline: string;
+  arrow: string;
+  idxText: string;
+}
+const ACCENTS: Record<string, Accent> = {
+  rose: {
+    eyebrow: 'text-rose-400/80',
+    tagline: 'text-rose-300',
+    sectionTagline: 'text-rose-300/90',
+    arrow: 'text-rose-400',
+    idxText: 'text-rose-300/90',
+  },
+  emerald: {
+    eyebrow: 'text-emerald-400/80',
+    tagline: 'text-emerald-300',
+    sectionTagline: 'text-emerald-300/90',
+    arrow: 'text-emerald-400',
+    idxText: 'text-emerald-300/90',
+  },
+  amber: {
+    eyebrow: 'text-amber-400/80',
+    tagline: 'text-amber-300',
+    sectionTagline: 'text-amber-300/90',
+    arrow: 'text-amber-400',
+    idxText: 'text-amber-300/90',
+  },
+  violet: {
+    eyebrow: 'text-violet-400/80',
+    tagline: 'text-violet-300',
+    sectionTagline: 'text-violet-300/90',
+    arrow: 'text-violet-400',
+    idxText: 'text-violet-300/90',
+  },
+  sky: {
+    eyebrow: 'text-sky-400/80',
+    tagline: 'text-sky-300',
+    sectionTagline: 'text-sky-300/90',
+    arrow: 'text-sky-400',
+    idxText: 'text-sky-300/90',
+  },
+  cyan: {
+    eyebrow: 'text-cyan-400/80',
+    tagline: 'text-cyan-300',
+    sectionTagline: 'text-cyan-300/90',
+    arrow: 'text-cyan-400',
+    idxText: 'text-cyan-300/90',
+  },
+};
+
+const ACCENT_BY_SECTOR: Record<string, string> = {
+  'sec-it': 'rose',
+  health: 'emerald',
+  fintech: 'amber',
+  education: 'violet',
+  'ai-governance': 'sky',
+  accessibility: 'cyan',
+};
+const a = ACCENTS[ACCENT_BY_SECTOR[sectorKey] ?? 'sky'];
+
+const metaTitle = `PrimeBrick — ${sector.name}`;
+---
+
+<!doctype html>
+<html lang={langCode}>
+  <head>
+    <Head lang={langCode} title={metaTitle} description={hero.intro} pagePath={`compliance/${slug}`} />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-blue-500/10 blur-[120px]"></div>
+      <div class="absolute top-1/2 -right-40 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[100px]"></div>
+      <div class="absolute bottom-0 -left-40 h-[400px] w-[400px] rounded-full bg-violet-500/10 blur-[100px]"></div>
+    </div>
+
+    <TopBanner text={t.banner.text} href={investorsHref} />
+    <Nav currentLang={langCode} activeCompliance={slug} />
+
+    <main class="relative z-10">
+      {/* ═══ SUPER-HERO — sector-level identity + the visual section index ═══ */}
+      <section class="px-6 pt-20 pb-8">
+        <div class="mx-auto max-w-6xl">
+          <p class={`font-mono text-xs tracking-widest uppercase ${a.eyebrow}`}>{hero.eyebrow}</p>
+          <h1 class="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{sector.name}</h1>
+          <p class={`mt-6 max-w-3xl text-2xl font-medium ${a.tagline}`}>{hero.tagline}</p>
+          <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">{hero.intro}</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href={`/${langCode}/contact/`}
+              class="rounded-lg bg-blue-500 px-6 py-3 font-medium text-slate-950 transition hover:bg-blue-400"
+            >
+              {t.nav.contact}
+            </a>
+            <a
+              href="https://docs.primebrick.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-lg border border-slate-700 px-6 py-3 font-medium text-slate-200 transition hover:border-slate-500"
+            >
+              docs.primebrick.dev
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* the section index — the page map as visual composition: each card
+          is an anchor into a section hero below; every section is hero-only
+          until its deep content canonizes — honest depth signal, bare accent */}
+      <section class="px-6 pb-20">
+        <div class="mx-auto max-w-6xl">
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {
+              members.map((key) => {
+                const tile = cc.tiles[key];
+                return (
+                  <a
+                    href={`#${key}`}
+                    class="group rounded-xl border border-slate-800 bg-slate-900/40 p-4 transition hover:border-slate-600"
+                  >
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-semibold text-slate-100">{tile.name}</span>
+                      <span class="font-mono text-xs text-slate-600 transition group-hover:text-slate-400">↓</span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-500">{tile.tagline}</p>
+                  </a>
+                );
+              })
+            }
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ SECTIONS — the wow hero series, one per acronym ═══ */}
+      {
+        members.map((key) => {
+          const tile = cc.tiles[key];
+          return (
+            <div id={key} class="scroll-mt-24 border-t border-slate-800/70">
+              <section class="px-6 py-16">
+                <div class="mx-auto max-w-5xl">
+                  <h2 class="text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl">{tile.name}</h2>
+                  <p class={`mt-6 max-w-3xl text-xl font-medium ${a.sectionTagline}`}>{tile.tagline}</p>
+                  <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-400">{tile.desc}</p>
+                </div>
+              </section>
+            </div>
+          );
+        })
+      }
+    </main>
+    <Footer currentLang={langCode} />
+  </body>
+</html>
