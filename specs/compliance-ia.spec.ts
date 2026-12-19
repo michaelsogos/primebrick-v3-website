@@ -248,9 +248,55 @@ describe('sector page anatomy — the ratified iteration (user directives 2026-1
         expect(html).toContain('hover:scale-105');
         expect(html).not.toContain('rounded-lg bg-blue-500 px-6 py-3');
         expect(html).not.toContain('from-sky-500 to-cyan-600');
+        // the docs CTA label is the canonical localized ctaDocs — never the
+        // literal URL string (user 2026-12-19: "non è quella la label giusta")
+        expect(html).not.toContain('>\n              docs.primebrick.dev');
+        // the docs icon is book-open-TEXT (book with text lines inside) —
+        // the standing user directive, never plain book-open
+        expect(html).toContain('M12 7v14');
+        expect(html).toContain('M16 12h2');
       });
     }
   }
+
+describe('docs CTA label — canonical localized ctaDocs in every language (user 2026-12-19)', () => {
+  test('/en/compliance/privacy/ docs CTA reads "Read the documentation"', async () => {
+    const res = await fetch(`${BASE}/en/compliance/privacy/`);
+    const html = await res.text();
+    expect(html).toContain('Read the documentation');
+    expect(html).not.toContain('>docs.primebrick.dev<');
+  });
+  test('/it/compliance/privacy/ docs CTA reads "Leggi la Documentazione"', async () => {
+    const res = await fetch(`${BASE}/it/compliance/privacy/`);
+    const html = await res.text();
+    expect(html).toContain('Leggi la Documentazione');
+    expect(html).not.toContain('>docs.primebrick.dev<');
+  });
+  test('/de/compliance/privacy/ docs CTA reads "Dokumentation lesen"', async () => {
+    const res = await fetch(`${BASE}/de/compliance/privacy/`);
+    const html = await res.text();
+    expect(html).toContain('Dokumentation lesen');
+    expect(html).not.toContain('>docs.primebrick.dev<');
+  });
+  test('/es/compliance/privacy/ docs CTA reads "Leer la documentación"', async () => {
+    const res = await fetch(`${BASE}/es/compliance/privacy/`);
+    const html = await res.text();
+    expect(html).toContain('Leer la documentación');
+    expect(html).not.toContain('>docs.primebrick.dev<');
+  });
+  test('/fr/compliance/privacy/ docs CTA reads "Lire la documentation"', async () => {
+    const res = await fetch(`${BASE}/fr/compliance/privacy/`);
+    const html = await res.text();
+    expect(html).toContain('Lire la documentation');
+    expect(html).not.toContain('>docs.primebrick.dev<');
+  });
+  test('/pt/compliance/privacy/ docs CTA reads "Ler a documentação"', async () => {
+    const res = await fetch(`${BASE}/pt/compliance/privacy/`);
+    const html = await res.text();
+    expect(html).toContain('Ler a documentação');
+    expect(html).not.toContain('>docs.primebrick.dev<');
+  });
+});
 
 describe('hero hierarchy — the super-hero dominates, section titles are subordinate (user 2026-12-19)', () => {
   const SECTOR_SLUGS_ALL = ['privacy', 'security', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
