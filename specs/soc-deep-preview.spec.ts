@@ -535,6 +535,7 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
     expect(gradients).toContain('#fbbf24,#d97706'); // report — tonal amber
     expect(gradients).toContain('#f87171,#dc2626'); // attack — tonal red
     expect(gradients).toContain('#a78bfa,#7c3aed'); // trace — tonal violet
+    expect(gradients).toContain('#e879f9,#c026d3'); // rbac-field — tonal fuchsia
   });
 
   for (const lang of ['en', 'it']) {
@@ -598,6 +599,82 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       } else {
         expect(text).toMatch(/disabilitat|overhead zero|spento/i);
         expect(text).toMatch(/Datadog|Grafana|Splunk|Elastic/);
+      }
+    });
+
+    test(`/${lang}/preview/soc-deep/ section 7 — rbac down to the field: the masked column and the wire contract`, async () => {
+      // census file:line (2026-12-19):
+      //   - sdk http/entity-router.ts:522-556 — stripSecuredForUser, the ONE
+      //     stripping point at the owner-service wire boundary: grant absent
+      //     -> property REMOVED (never null, never sentinel — the NO-PROP
+      //     contract); isAdmin NEVER consulted; bare `*` filtered out —
+      //     bootstrap is an explicit audited grant
+      //   - sdk http/entity-router.ts:558-591 — stripSecuredAuditDeltasForUser:
+      //     the fact-of-change KEY survives, values collapse to empty objects
+      //   - be modules/system/fieldsecurity-inventory.ts:1-52 — census-derived
+      //     leaves `fieldsecurity.{entity}.{column}.{read|export}` from the
+      //     live service_registry inventory; malformed rows fail closed
+      //   - fe TableCell.svelte:309-328 — ShieldLock warning color with
+      //     tooltip, evaluated BEFORE every type branch: never "-", never
+      //     blank, never "*****"
+      //   - be db-meta/patches/20270103140000_i18n_secured_field_shield.sql —
+      //     verbatim labels it "Campo protetto — non hai il permesso di
+      //     visualizzare questo valore." / en "Protected field — you don't
+      //     have permission to view this value."
+      //   - PCI DSS v4.0.1 Req 7 verbatim: "Need to know" refers to providing
+      //     access to only the least amount of data needed to perform a job
+      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const html = await res.text();
+      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const text = fragments.join(' ');
+
+      // the title — factual register: the mechanism IS the claim
+      expect(html).toMatch(/<h2 data-proof-title[^>]*>\s*<span data-title-accent/);
+      if (lang === 'en') {
+        expect(html).toMatch(/<span data-title-accent[^>]*>Control reaches the single field,<\/span>/);
+      } else {
+        expect(html).toMatch(/<span data-title-accent[^>]*>Il controllo arriva al singolo campo,<\/span>/);
+      }
+
+      // the masked table exists — the shield-lock rendering in the
+      // protected column, stereotyped from the real TableCell chrome
+      expect(html).toContain('data-rbac-table');
+      const shields = html.match(/data-secured-shield/g) ?? [];
+      expect(shields.length, 'the protected column carries the shield-lock').toBeGreaterThanOrEqual(3);
+
+      // the tooltip is the REAL verbatim label — census SQL patch, never invented
+      if (lang === 'en') {
+        expect(html).toContain('Protected field');
+        expect(html).toContain('permission to view this value');
+      } else {
+        expect(html).toContain('Campo protetto');
+        expect(html).toContain('permesso di visualizzare questo valore');
+      }
+
+      // THE central contract made visible — the wire fragments:
+      // granted carries the value, denied does not carry the KEY at all.
+      // the spec verifies absence mechanically: no @ inside the denied wire
+      expect(html).toContain('data-wire-granted');
+      expect(html).toContain('data-wire-denied');
+      expect(html).toContain('fieldsecurity.customer.email.read');
+      const granted = html.match(/data-wire-granted[^>]*>([\s\S]*?)<\/div>/);
+      const denied = html.match(/data-wire-denied[^>]*>([\s\S]*?)<\/div>/);
+      expect(granted, 'granted wire fragment present').toBeTruthy();
+      expect(denied, 'denied wire fragment present').toBeTruthy();
+      const grantedBody = granted?.[1] ?? '';
+      const deniedBody = denied?.[1] ?? '';
+      expect(grantedBody).toContain('one@example.com');
+      expect(deniedBody, 'the denied wire carries NO value — the key is absent').not.toContain('@');
+      expect(deniedBody, 'the denied wire carries NO email key at all').not.toContain('email');
+
+      // the structural truths in copy — admin/wildcard never honored,
+      // census-derived leaves, PCI need-to-know verbatim quote
+      if (lang === 'en') {
+        expect(text).toMatch(/wildcard|admin/i);
+        expect(text).toContain('least amount of data');
+      } else {
+        expect(text).toMatch(/wildcard|admin/i);
+        expect(text).toContain('least amount of data');
       }
     });
   }

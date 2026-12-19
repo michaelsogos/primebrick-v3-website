@@ -1,0 +1,367 @@
+---
+/**
+ * Section 7 — RBAC down to the field.
+ *
+ * The need-to-know proof: without the explicit column grant the value never
+ * leaves the owner service — the property is REMOVED from the response
+ * (never null, never a sentinel). The wildcard and the admin role never
+ * honor the fieldsecurity namespace: only explicit in-branch grants count,
+ * and bootstrap is an audited act. The recreation pairs the masked-table
+ * chrome (the real ShieldLock rendering + verbatim tooltip label) with the
+ * wire-level truth: two response fragments where the difference is not a
+ * masked value but an ABSENT key.
+ *
+ * Census file:line (2026-12-19):
+ *  - sdk http/entity-router.ts:522-556 — stripSecuredForUser: the ONE
+ *    stripping point at the wire boundary; grant absent -> property
+ *    REMOVED; isAdmin never consulted; bare `*` filtered out
+ *  - sdk http/entity-router.ts:558-591 — stripSecuredAuditDeltasForUser:
+ *    fact-of-change key survives, values collapse to empty objects
+ *  - be modules/system/fieldsecurity-inventory.ts:1-52 — census-derived
+ *    leaves fieldsecurity.{entity}.{column}.{read|export}; malformed rows
+ *    fail closed
+ *  - fe TableCell.svelte:309-328 — ShieldLock warning color + tooltip,
+ *    evaluated BEFORE every type branch: never "-", never blank, never "***"
+ *  - be db-meta/patches/20270103140000_i18n_secured_field_shield.sql —
+ *    verbatim labels in all seven languages
+ *  - PCI DSS v4.0.1 Req 7 verbatim: access to "only the least amount of
+ *    data needed to perform a job"
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      titleAccent: 'Il controllo arriva al singolo campo,',
+      titlePost: ' senza il permesso esplicito sulla colonna il valore non lascia il servizio — nemmeno per il wildcard, nemmeno per l\u2019admin.',
+      hook: 'Il need-to-know chiede che ognuno acceda solo al minimo dato necessario al suo lavoro. Qui la risposta esce dal servizio già senza le proprietà che chi legge non può vedere: il controllo non è una policy applicata dopo — è il confine stesso del dato.',
+      para: 'Il permesso ha la granularità della colonna — fieldsecurity.customer.email.read — e non conosce eccezioni: il wildcard che apre ogni altra porta qui non vale, il ruolo admin non viene nemmeno consultato. L\u2019accesso iniziale è un grant esplicito, auditato.',
+      facts: [
+        {
+          lead: 'Il permesso nasce dal censimento vivo.',
+          body: 'Ogni servizio pubblica nel registro l\u2019elenco delle colonne che protegge; i permessi si derivano da quell\u2019inventario vivo — leggere ed esportare sono due permessi distinti, perché vedere un valore a schermo e portarlo fuori in un file sono atti diversi. Una riga malformata non apre nulla: fallisce chiusa.',
+        },
+        {
+          lead: 'Assente significa protetto, mai vuoto.',
+          body: 'Senza il permesso la proprietà viene rimossa dalla risposta — mai null, mai una sentinella, mai asterischi. Null è un campo legittimamente vuoto; l\u2019assenza è la protezione. Tre stati nativi, zero ambiguità: chi legge il dato sa sempre cosa sta guardando.',
+        },
+        {
+          lead: 'Il superpotere non copre questo perimetro.',
+          body: 'Il guardiano non consulta mai il flag admin e filtra il wildcard prima di valutare: su questo namespace contano solo i permessi espliciti. L\u2019accesso iniziale è un grant concesso a mano e auditato — anche l\u2019account più potente passa dalla stessa porta.',
+        },
+        {
+          lead: 'Il fatto sopravvive, il valore no.',
+          body: 'Nella cronologia versioni chi legge vede quale campo protetto è cambiato — mentre i valori prima e dopo collassano in oggetti vuoti. L\u2019accountability resta intera; il contenuto non si affaccia mai.',
+        },
+        {
+          lead: 'PCI DSS lo chiama need-to-know.',
+          body: 'Il Requirement 7 chiede accesso "only to the least amount of data needed to perform a job". Qui è fisico: il controllo avviene al confine del servizio che possiede il dato, su ogni percorso di lettura — lista, dettaglio, export, audit. ISO 27002 lo chiama data masking, controllo nuovo del 2022 che gli auditor cercano attivamente: qui è il contratto stesso delle risposte.',
+        },
+      ],
+      headerCode: 'codice',
+      headerName: 'nome',
+      headerEmail: 'email',
+      headerCity: 'città',
+      tooltip: 'Campo protetto — non hai il permesso di visualizzare questo valore.',
+    }
+  : {
+      titleAccent: 'Control reaches the single field,',
+      titlePost: ' without the explicit column grant the value never leaves the service — not for the wildcard, not for the admin.',
+      hook: 'Need-to-know demands that everyone accesses only the minimum data needed for their job. Here the response leaves the service already without the properties the reader cannot see: the control is not a policy applied afterwards — it is the boundary of the data itself.',
+      para: 'The permission has column granularity — fieldsecurity.customer.email.read — and knows no exceptions: the wildcard that opens every other door is worthless here, the admin role is never even consulted. The initial access is an explicit, audited grant.',
+      facts: [
+        {
+          lead: 'The permission is born from the live census.',
+          body: 'Every service publishes the list of columns it protects in the registry; the permissions are derived from that live inventory — reading and exporting are two separate permissions, because seeing a value on screen and carrying it out in a file are different acts. A malformed row opens nothing: it fails closed.',
+        },
+        {
+          lead: 'Absent means protected, never empty.',
+          body: 'Without the grant the property is removed from the response — never null, never a sentinel, never asterisks. Null is a legitimately empty field; absence is protection. Three native states, zero ambiguity: whoever reads the data always knows what they are looking at.',
+        },
+        {
+          lead: 'The superpower does not cover this perimeter.',
+          body: 'The guard never consults the admin flag and filters the wildcard before evaluating: on this namespace only explicit grants count. The initial access is a hand-granted, audited grant — even the most powerful account passes through the same door.',
+        },
+        {
+          lead: 'The fact survives, the value does not.',
+          body: 'In version history the reader sees WHICH protected field changed — while the before/after values collapse into empty objects. Accountability stays whole; the content never peeks out.',
+        },
+        {
+          lead: 'PCI DSS calls it need-to-know.',
+          body: 'Requirement 7 demands access "only to the least amount of data needed to perform a job". Here it is physical: the check happens at the boundary of the service that owns the data, on every read path — list, detail, export, audit. ISO 27002 calls it data masking, a new 2022 control auditors actively look for: here it is the contract of the responses themselves.',
+        },
+      ],
+      headerCode: 'code',
+      headerName: 'name',
+      headerEmail: 'email',
+      headerCity: 'city',
+      tooltip: 'Protected field — you don\u2019t have permission to view this value.',
+    };
+
+// the stereotyped rows — the customer cast consistent with the earlier
+// sections (Elena Ferrari is the same person the attack timeline targets):
+// codes and emails are RFC-style stereotypes, the protected column carries
+// the shield-lock rendering stereotyped from the real TableCell chrome.
+const ROWS = [
+  { code: 'CUST-00041', email: 'one@example.com', nameWidth: '30%', cityWidth: '16%' },
+  { code: 'CUST-00042', email: 'two@example.com', nameWidth: '24%', cityWidth: '20%' },
+  { code: 'CUST-00043', email: 'three@example.com', nameWidth: '34%', cityWidth: '14%' },
+];
+const PERM_LEAF = 'fieldsecurity.customer.email.read';
+---
+<section class="px-6 py-24" data-proof="rbac-field-proof">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #e879f9, #c026d3); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong>
+      </p>
+      <p class="proof-para mt-4">{copy.para}</p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(232, 121, 249, 0.35); padding-left: 0.9rem;">
+            <dt class="proof-fact-lead">{fact.lead}</dt>
+            <dd class="proof-fact-body">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="min-w-0">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="rbac-field-proof">
+
+        <!-- the masked table — what the reader WITHOUT the grant sees:
+             the protected column is the shield-lock, never a value -->
+        <div class="rbac-table" data-rbac-table>
+          <div class="rbac-row rbac-head">
+            <span class="rbac-cell rbac-c-code">{copy.headerCode}</span>
+            <span class="rbac-cell rbac-c-name">{copy.headerName}</span>
+            <span class="rbac-cell rbac-c-email">{copy.headerEmail}</span>
+            <span class="rbac-cell rbac-c-city">{copy.headerCity}</span>
+          </div>
+          {ROWS.map((row, i) => (
+            <div class="rbac-row">
+              <span class="rbac-cell rbac-c-code rbac-mono">{row.code}</span>
+              <span class="rbac-cell rbac-c-name"><span data-skeleton class="skl skl-inline" style={`width: ${row.nameWidth};`}></span></span>
+              <span class="rbac-cell rbac-c-email rbac-shield-cell">
+                <span class="shield-wrap">
+                  <svg data-secured-shield class="ic-shieldlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9.807V6a1 1 0 0 0-1-1c-2 0-4.49-1.19-6.24-2.72a1.17 1.17 0 0 0-1.52 0C9.5 3.8 7 5 5 5a1 1 0 0 0-1 1v7c0 3.88 2.107 6.254 5 7.796"/><path d="M19 17v-2a2 2 0 0 0-4 0v2"/><rect width="8" height="5" x="13" y="17" rx="1"/></svg>
+                  {i === 0 && (
+                    <span class="rbac-tooltip" data-rbac-tooltip>{copy.tooltip}</span>
+                  )}
+                </span>
+              </span>
+              <span class="rbac-cell rbac-c-city"><span data-skeleton class="skl skl-inline" style={`width: ${row.cityWidth};`}></span></span>
+            </div>
+          ))}
+        </div>
+
+        <!-- the wire truth — the SAME row, the SAME endpoint: the granted
+             response carries the value, the denied response does not carry
+             the KEY. absence made visible, never described -->
+        <div class="wire-frags">
+          <div class="wire-frag">
+            <span class="wire-eval wire-ok"><span class="wire-mark">✓</span> {PERM_LEAF}</span>
+            <div class="wire-json" data-wire-granted><span class="wj-line"><span class="wj-punc">{'{'}</span></span><span class="wj-line"><span class="wj-key">  "code"</span><span class="wj-punc">:</span> <span class="wj-str">"CUST-00041"</span><span class="wj-punc">,</span></span><span class="wj-line"><span class="wj-key wj-hot">  "email"</span><span class="wj-punc wj-hot">:</span> <span class="wj-str wj-hot">"one@example.com"</span><span class="wj-punc wj-hot">,</span></span><span class="wj-line"><span class="wj-key">  "name"</span><span class="wj-punc">:</span> <span class="wj-str">"Elena Ferrari"</span></span><span class="wj-line"><span class="wj-punc">{'}'}</span></span></div>
+          </div>
+          <div class="wire-frag">
+            <span class="wire-eval wire-no"><span class="wire-mark">✗</span> {PERM_LEAF}</span>
+            <div class="wire-json" data-wire-denied><span class="wj-line"><span class="wj-punc">{'{'}</span></span><span class="wj-line"><span class="wj-key">  "code"</span><span class="wj-punc">:</span> <span class="wj-str">"CUST-00041"</span><span class="wj-punc">,</span></span><span class="wj-line"><span class="wj-key">  "name"</span><span class="wj-punc">:</span> <span class="wj-str">"Elena Ferrari"</span></span><span class="wj-line"><span class="wj-punc">{'}'}</span></span></div>
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .proof-fact-lead {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin: 0 0 0.3rem;
+  }
+  .proof-fact-body {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #94a3b8;
+    margin: 0;
+  }
+  .proof-grid {
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 1024px) {
+    .proof-grid {
+      grid-template-columns: 11fr 9fr;
+    }
+  }
+  .rec-frame {
+    container-type: inline-size;
+    border-radius: 1rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(2, 6, 23, 0.6);
+    overflow: hidden;
+  }
+  .rec-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 3.4cqi;
+    padding: 3.6cqi;
+    font-size: 3.35cqi;
+  }
+  .skl {
+    height: 0.72cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.25);
+  }
+  .skl-inline {
+    margin: 0;
+    flex-shrink: 1;
+    min-width: 2cqi;
+  }
+
+  /* the masked table — the entity-list anatomy stereotyped */
+  .rbac-table {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(51, 65, 85, 0.45);
+    border-radius: 1cqi;
+    overflow: visible;
+    background: rgba(15, 23, 42, 0.5);
+  }
+  .rbac-row {
+    display: grid;
+    grid-template-columns: 22% 30% 24% 24%;
+    align-items: center;
+    padding: 1.5cqi 2cqi;
+    border-top: 1px solid rgba(51, 65, 85, 0.3);
+    gap: 1.4cqi;
+  }
+  .rbac-row.rbac-head {
+    border-top: none;
+    background: rgba(30, 41, 59, 0.4);
+  }
+  .rbac-head .rbac-cell {
+    font-size: 0.52em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    font-weight: 600;
+  }
+  .rbac-cell {
+    font-size: 0.62em;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .rbac-mono {
+    font-family: ui-monospace, monospace;
+    font-size: 0.58em;
+    color: #94a3b8;
+  }
+  .rbac-shield-cell {
+    position: relative;
+  }
+  .shield-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+  .ic-shieldlock {
+    width: 2.6cqi;
+    height: 2.6cqi;
+    color: #fbbf24;
+    flex-shrink: 0;
+  }
+  .rbac-tooltip {
+    position: absolute;
+    top: calc(100% + 1cqi);
+    left: -14cqi;
+    z-index: 10;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-size: 0.52em;
+    line-height: 1.45;
+    font-weight: 500;
+    border-radius: 0.8cqi;
+    padding: 1.2cqi 1.6cqi;
+    width: 34cqi;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  /* the wire fragments — response bodies as they leave the service */
+  .wire-frags {
+    display: flex;
+    flex-direction: column;
+    gap: 2cqi;
+  }
+  .wire-frag {
+    display: flex;
+    flex-direction: column;
+    gap: 1cqi;
+  }
+  .wire-eval {
+    font-family: ui-monospace, monospace;
+    font-size: 0.55em;
+    display: flex;
+    align-items: center;
+    gap: 1cqi;
+    overflow-wrap: anywhere;
+  }
+  .wire-ok {
+    color: #34d399;
+  }
+  .wire-no {
+    color: #f87171;
+  }
+  .wire-mark {
+    font-weight: 700;
+  }
+  .wire-json {
+    font-family: ui-monospace, monospace;
+    font-size: 0.58em;
+    line-height: 1.75;
+    white-space: pre;
+    background: rgba(2, 6, 23, 0.75);
+    border: 1px solid rgba(51, 65, 85, 0.4);
+    border-radius: 0.9cqi;
+    padding: 1.6cqi 2cqi;
+    overflow-x: auto;
+  }
+  .wj-line {
+    display: block;
+  }
+  .wj-punc {
+    color: #64748b;
+  }
+  .wj-key {
+    color: #93c5fd;
+  }
+  .wj-str {
+    color: #cbd5e1;
+  }
+  .wj-hot {
+    color: #34d399;
+    font-weight: 700;
+  }
+</style>
