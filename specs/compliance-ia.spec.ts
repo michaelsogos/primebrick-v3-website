@@ -352,6 +352,29 @@ describe('privacy sections — one meaningful skeleton visual proof per section 
   }
 });
 
+describe('privacy closing block — the thesis lands at the bottom (user 2026-12-19)', () => {
+  const LINES: Record<string, string> = {
+    en: 'The laws change.',
+    it: 'Le leggi cambiano.',
+    de: 'Die Gesetze ändern sich.',
+    fr: 'Les lois changent.',
+    es: 'Las leyes cambian.',
+    pt: 'As leis mudam.',
+  };
+  for (const lang of LANGS) {
+    test(`/${lang}/compliance/privacy/ closes with the thesis block + repeated CTAs`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/privacy/`);
+      const html = await res.text();
+      expect(html).toContain('data-closing');
+      expect(html).toContain(LINES[lang]);
+      // the closing carries the home-canon CTA pair again — the page never strands the reader
+      const closing = html.slice(html.indexOf('data-closing'));
+      expect(closing).toContain('from-sky-500 to-indigo-500');
+      expect(closing).toContain('from-neutral-100 to-neutral-400');
+    });
+  }
+});
+
 describe('hero hierarchy — the super-hero dominates, section titles are subordinate (user 2026-12-19)', () => {
   const SECTOR_SLUGS_ALL = ['privacy', 'security', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
   for (const lang of LANGS) {

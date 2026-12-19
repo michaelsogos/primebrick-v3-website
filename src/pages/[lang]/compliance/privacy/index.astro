@@ -25,6 +25,7 @@ import InfrastructureBoundaryProof from '../../../../components/compliance/infra
 import ErasureCopiesProof from '../../../../components/compliance/erasure-copies-proof.astro';
 import OpenExitProof from '../../../../components/compliance/open-exit-proof.astro';
 import type { PrivacySectionKey } from '../../../../i18n/compliance/copy-privacy-sections';
+import { getPrivacyClosingCopy } from '../../../../i18n/compliance/copy-privacy-closing';
 
 const SECTION_VISUALS = {
   'ccpa-cpra': GpcFlowProof,
@@ -50,6 +51,7 @@ const t = translations[langCode] ?? translations.en;
 const cc = getComplianceCopy(langCode);
 const hero = getSectorHeroCopy(langCode, 'privacy')!;
 const gdpr = getGdprDeepCopy(langCode);
+const closing = getPrivacyClosingCopy(langCode);
 const sector = cc.sectors.privacy;
 const isEn = langCode === 'en';
 const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
@@ -157,6 +159,34 @@ const metaTitles: Record<LangCode, string> = {
           );
         })
       }
+
+      {/* ═══ CLOSING — the thesis lands, the page never strands the reader ═══ */}
+      <section class="border-t border-slate-800/70 px-6 py-24" data-closing>
+        <div class="mx-auto max-w-4xl text-center">
+          <p class="text-3xl font-bold leading-snug sm:text-4xl md:text-5xl" style="background-image:linear-gradient(to right,#7dd3fc,#f0abfc 50%,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent">
+            {closing.line1}<br />{closing.line2}
+          </p>
+          <p class="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-slate-400">{closing.support}</p>
+          <div class="mt-10 flex flex-wrap justify-center gap-4">
+            <a
+              href={`/${langCode}/contact/`}
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              {t.nav.contact}
+            </a>
+            <a
+              href="https://docs.primebrick.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neutral-100 to-neutral-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:from-white hover:to-neutral-300 hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /><path d="M16 12h2" /><path d="M16 8h2" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /><path d="M6 12h2" /><path d="M6 8h2" /></svg>
+              {t.finalCta.ctaDocs}
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
     <Footer currentLang={langCode} />
   </body>
