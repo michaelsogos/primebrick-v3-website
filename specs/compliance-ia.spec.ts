@@ -327,6 +327,31 @@ describe('privacy page completion — the five sections carry deep demand→mech
   }
 });
 
+describe('privacy sections — one meaningful skeleton visual proof per section (user 2026-12-19)', () => {
+  const PROOFS: Record<string, { proof: string; pins: string[] }> = {
+    'ccpa-cpra': { proof: 'gpc-flow', pins: ['Sec-GPC'] },
+    'iso-27701': { proof: 'audit-stream', pins: ['ANONYMIZE'] },
+    'iso-27018': { proof: 'infrastructure-boundary', pins: ['data-boundary'] },
+    'iso-27555': { proof: 'erasure-copies', pins: ['data-copy-frame'] },
+    'eu-data-act': { proof: 'open-exit', pins: ['.json'] },
+  };
+  for (const lang of LANGS) {
+    for (const [anchorId, { proof, pins }] of Object.entries(PROOFS)) {
+      test(`/${lang}/compliance/privacy/ #${anchorId} carries its skeleton visual ${proof}`, async () => {
+        const res = await fetch(`${BASE}/${lang}/compliance/privacy/`);
+        const html = await res.text();
+        const start = html.indexOf(`id="${anchorId}"`);
+        expect(start).toBeGreaterThan(-1);
+        const rest = html.slice(start);
+        expect(rest).toContain(`data-proof="${proof}"`);
+        for (const pin of pins) {
+          expect(rest).toContain(pin);
+        }
+      });
+    }
+  }
+});
+
 describe('hero hierarchy — the super-hero dominates, section titles are subordinate (user 2026-12-19)', () => {
   const SECTOR_SLUGS_ALL = ['privacy', 'security', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
   for (const lang of LANGS) {

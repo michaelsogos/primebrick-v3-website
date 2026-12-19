@@ -19,7 +19,20 @@ import CoverageMap from '../../../../components/compliance/coverage-map.astro';
 import Art32FleProof from '../../../../components/compliance/art32-fle-proof.astro';
 import Art17ErasureProof from '../../../../components/compliance/art17-erasure-proof.astro';
 import SectionMechanisms from '../../../../components/compliance/section-mechanisms.astro';
+import GpcFlowProof from '../../../../components/compliance/gpc-flow-proof.astro';
+import AuditStreamProof from '../../../../components/compliance/audit-stream-proof.astro';
+import InfrastructureBoundaryProof from '../../../../components/compliance/infrastructure-boundary-proof.astro';
+import ErasureCopiesProof from '../../../../components/compliance/erasure-copies-proof.astro';
+import OpenExitProof from '../../../../components/compliance/open-exit-proof.astro';
 import type { PrivacySectionKey } from '../../../../i18n/compliance/copy-privacy-sections';
+
+const SECTION_VISUALS = {
+  'ccpa-cpra': GpcFlowProof,
+  'iso-27701': AuditStreamProof,
+  'iso-27018': InfrastructureBoundaryProof,
+  'iso-27555': ErasureCopiesProof,
+  'eu-data-act': OpenExitProof,
+} as const;
 import { translations } from '../../../../i18n/translations';
 import '../../../../styles/global.css';
 
@@ -128,6 +141,7 @@ const metaTitles: Record<LangCode, string> = {
       {
         MEMBERS.filter((m) => m.key !== 'gdpr').map((member) => {
           const tile = cc.tiles[member.key];
+          const Visual = SECTION_VISUALS[member.key as PrivacySectionKey];
           return (
             <div id={member.anchor} class="scroll-mt-24 border-t border-slate-800/70">
               <section class="px-6 pt-16 pb-2">
@@ -138,6 +152,7 @@ const metaTitles: Record<LangCode, string> = {
                 </div>
               </section>
               <SectionMechanisms lang={langCode} section={member.key as PrivacySectionKey} />
+              <Visual lang={langCode} />
             </div>
           );
         })
