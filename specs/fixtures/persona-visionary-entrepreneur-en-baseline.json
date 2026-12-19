@@ -1,6 +1,6 @@
 {
   "url": "/en/use-cases/visionary-entrepreneur/",
-  "captured": "approved rendering baseline after global final CTA migration",
+  "captured": "deliberate re-capture 2026-12-19 — drift accounted: compliance megamenu nav (committed) + invented-quote removal (user decision all-5); zero unexplained drift",
   "fragments": [
     "PrimeBrick — Use Cases: Visionary Entrepreneur",
     "We're raising our seed round — investors, talk to us",
@@ -19,6 +19,22 @@
     "Ship code, not ceremony.",
     "SOC Team",
     "Evidence, not promises.",
+    "Compliances & Regulations",
+    "All compliances",
+    "Privacy & Data Protection",
+    "Personal data, regulated everywhere.",
+    "Security & Cyber Resilience",
+    "Frameworks demand provable control.",
+    "Health",
+    "America's most protected data.",
+    "FinTech",
+    "Money data, regulated three ways.",
+    "Education",
+    "Student records under control.",
+    "AI Governance",
+    "Young laws, one old demand: evidence.",
+    "Accessibility",
+    "Usable by everyone, by law.",
     "Virtual Tour",
     "All Demos",
     "The Shell",
@@ -193,8 +209,6 @@
     "Docker / K8s",
     "Terraform",
     "OpenAPI",
-    "We launched our MVP in three days. The AI features were running by week two. When we raised our seed round, investors saw a working product with real auth, real AI, and real compliance — not a slide deck. Primebrick bought us six months of runway we would have spent building infrastructure.",
-    "— Founder, AI-native SaaS startup",
     "Visionary Entrepreneur FAQ",
     "Can I really build a commercial product on an MIT-licensed framework?",
     "Yes. The MIT license explicitly allows commercial use, modification, and redistribution. You can build a product on Primebrick, sell it, and keep 100% of the revenue. Your product code is your IP. Primebrick is the foundation, like React or Express — you don't pay royalties to use it in a commercial product.",
@@ -241,7 +255,5 @@
     "MIT License",
     "&copy; 2026 Primebrick. MIT License.",
     "v{version}"
-  ],
-  "capturedAt": "2026-12-14T00:45:19.198Z",
-  "note": "re-captured 2026-12-14 after the user-approved global final CTA migration: contextual title/body preserved; legacy per-page CTA chrome intentionally replaced by GitHub/Docs/Contact"
+  ]
 }

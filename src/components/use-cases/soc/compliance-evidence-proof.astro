@@ -23,10 +23,8 @@ interface Props {
   lang: string;
 }
 const { lang } = Astro.props;
-const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titleAccent: 'Il report si scrive da sé,',
       titlePost: ' senza inventare o investire in costosi strumenti di analisi e consulenza.',
       hook: 'I report di compliance che hai visto sono stati scritti una volta — a mano, per un audit, vecchi dal giorno dopo. Questo si rigenera dal codice sorgente a ogni build: non può invecchiare, e mostra anche il suo rosso.',
@@ -53,8 +51,8 @@ const copy = it
           body: 'A4, impaginato, mappato sulle clausole — generato come PDF a ogni build e pubblicato con la documentazione. Quando l\u2019auditor chiede come è implementato un controllo, la risposta è un file e una riga, non una riunione.',
         },
       ],
-    }
-  : {
+    };
+const enCopy = {
       titleAccent: 'The report writes itself,',
       titlePost: ' without inventing evidence or investing in expensive analysis and consulting.',
       hook: 'Every compliance report you have ever been shown was written once — by hand, for an audit, aging from the day after. This one regenerates from the source code at every build: it cannot drift, and it shows its own red.',
@@ -82,6 +80,125 @@ const copy = it
         },
       ],
     };
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titleAccent: 'Der Report schreibt sich selbst,',
+      titlePost: ' ohne Nachweise zu erfinden oder in teure Analysen und Beratung zu investieren.',
+      hook: 'Die Compliance-Reports, die du gesehen hast, wurden einmal geschrieben — von Hand, für ein Audit, ab dem nächsten Tag veraltet. Dieser regeneriert sich bei jedem Build aus dem Quellcode: er kann nicht altern, und er zeigt auch sein Rot.',
+      para: 'Siebzehn Kontrollen, fünf Repositories, tausende Nachweise Datei-für-Zeile — der Scanner liest den echten Code der Plattform und produziert das Dokument, das du deinem Auditor übergibst. Kein Mensch schreibt es, kein Marketing retuschiert es: die Pipeline, die die Plattform baut, ist dieselbe, die ihre Evidenz schreibt.',
+      facts: [
+        {
+          lead: 'Der Scanner liest den Code, niemals Absichten.',
+          body: 'Siebzehn Kontrollen auf die exakten Klauseln der Frameworks gemappt — ISO 27001, NIS2, GDPR, CCPA, OWASP. Jedes Urteil trägt den file:line-Nachweis, den der Auditor öffnen und verifizieren kann — keine Attestierungen, keine Erklärungen.',
+        },
+        {
+          lead: 'Jeder Build regeneriert die Evidenz.',
+          body: 'Der Scan läuft innerhalb der Build-Kette — zuerst der Scanner, gleich danach das PDF. Veraltete Evidenz wird nicht korrigiert: sie wird gar nicht erst produziert, weil das Dokument, das du herunterlädst, die Pipeline geschrieben hat, die gerade die Plattform gebaut hat.',
+        },
+        {
+          lead: 'Er zeigt auch das Rot.',
+          body: 'Der aktuelle Report: vierzehn Kontrollen compliant, zwei partiell, eine non-compliant — sichtbar im Dokument, nach Severity gefärbt, niemals versteckt. Evidenz, der man vertrauen kann, weil sie sich nicht selbst schmeichelt: ein Scanner, der laut fehlschlägt, schlägt niemals leise fehl.',
+        },
+        {
+          lead: 'Fünf Repositories, eine einzige Posture.',
+          body: 'Backend, Frontend, Microservices, DAL, SDK — der Scan streicht die ganze Flotte und tausende Nachweise in einen Score pro Framework, mit Violations und nicht gepinnten Dependencies offen gezählt.',
+        },
+        {
+          lead: 'Der Report, den du deinem Auditor übergibst.',
+          body: 'A4, gesetzt, auf die Klauseln gemappt — bei jedem Build als PDF generiert und mit der Dokumentation publiziert. Wenn der Auditor fragt, wie eine Kontrolle implementiert ist, ist die Antwort eine Datei und eine Zeile, kein Meeting.',
+        },
+      ],
+    },
+  es: {
+      titleAccent: 'El informe se escribe solo,',
+      titlePost: ' sin inventar evidencia ni invertir en costosos análisis y consultoría.',
+      hook: 'Los informes de compliance que has visto fueron escritos una vez — a mano, para una auditoría, viejos desde el día siguiente. Este se regenera del código fuente en cada build: no puede envejecer, y muestra también su rojo.',
+      para: 'Diecisiete controles, cinco repositorios, miles de evidencias archivo-por-línea — el scanner lee el código real de la plataforma y produce el documento que entregas a tu auditor. Ningún humano lo escribe, ningún marketing lo retoca: la pipeline que construye la plataforma es la misma que escribe su evidencia.',
+      facts: [
+        {
+          lead: 'El scanner lee el código, nunca las intenciones.',
+          body: 'Diecisiete controles mapeados a las cláusulas exactas de los frameworks — ISO 27001, NIS2, GDPR, CCPA, OWASP. Cada veredicto lleva la evidencia archivo:línea que el auditor puede abrir y verificar — nada de atestaciones, nada de declaraciones.',
+        },
+        {
+          lead: 'Cada build regenera la evidencia.',
+          body: 'El escaneo corre dentro de la cadena de build — primero el scanner, inmediatamente después el PDF. La evidencia vieja no se corrige: directamente no se produce, porque el documento que descargas lo escribió la pipeline que acaba de construir la plataforma.',
+        },
+        {
+          lead: 'Muestra también el rojo.',
+          body: 'El informe actual: catorce controles compliant, dos parciales, uno non-compliant — visible en el documento, coloreado por severidad, nunca escondido. Evidencia en la que confiar porque no se halaga a sí misma: un scanner que falla ruidoso nunca falla silencioso.',
+        },
+        {
+          lead: 'Cinco repositorios, una sola postura.',
+          body: 'Backend, frontend, microservicios, DAL, SDK — el escaneo barre toda la flota y miles de evidencias en un puntaje por framework, con violaciones y dependencias no pineadas contadas al descubierto.',
+        },
+        {
+          lead: 'El informe que entregas a tu auditor.',
+          body: 'A4, maquetado, mapeado a las cláusulas — generado como PDF en cada build y publicado con la documentación. Cuando el auditor pregunta cómo está implementado un control, la respuesta es un archivo y una línea, no una reunión.',
+        },
+      ],
+    },
+  pt: {
+      titleAccent: 'O relatório se escreve sozinho,',
+      titlePost: ' sem inventar evidências nem investir em análises e consultoria caras.',
+      hook: 'Os relatórios de compliance que você viu foram escritos uma vez — à mão, para uma auditoria, velhos desde o dia seguinte. Este se regenera do código-fonte a cada build: não pode envelhecer, e mostra também o seu vermelho.',
+      para: 'Dezessete controles, cinco repositórios, milhares de evidências arquivo-por-linha — o scanner lê o código real da plataforma e produz o documento que você entrega ao seu auditor. Nenhum humano o escreve, nenhum marketing o retoca: a pipeline que constrói a plataforma é a mesma que escreve sua evidência.',
+      facts: [
+        {
+          lead: 'O scanner lê o código, nunca as intenções.',
+          body: 'Dezessete controles mapeados nas cláusulas exatas dos frameworks — ISO 27001, NIS2, GDPR, CCPA, OWASP. Cada veredito carrega a evidência arquivo:linha que o auditor pode abrir e verificar — nada de atestações, nada de declarações.',
+        },
+        {
+          lead: 'Cada build regenera a evidência.',
+          body: 'O escaneamento roda dentro da cadeia de build — primeiro o scanner, logo depois o PDF. A evidência velha não é corrigida: simplesmente não é produzida, porque o documento que você baixa foi escrito pela pipeline que acabou de construir a plataforma.',
+        },
+        {
+          lead: 'Mostra também o vermelho.',
+          body: 'O relatório atual: catorze controles compliant, dois parciais, um non-compliant — visível no documento, colorido por severidade, nunca escondido. Evidência em que confiar porque não se elogia sozinha: um scanner que falha ruidoso nunca falha silencioso.',
+        },
+        {
+          lead: 'Cinco repositórios, uma postura só.',
+          body: 'Backend, frontend, microsserviços, DAL, SDK — o escaneamento varre toda a frota e milhares de evidências em um placar por framework, com violações e dependências não pinadas contadas abertamente.',
+        },
+        {
+          lead: 'O relatório que você entrega ao seu auditor.',
+          body: 'A4, diagramado, mapeado nas cláusulas — gerado como PDF a cada build e publicado com a documentação. Quando o auditor pergunta como um controle está implementado, a resposta é um arquivo e uma linha, não uma reunião.',
+        },
+      ],
+    },
+  fr: {
+      titleAccent: 'Le rapport s\u2019écrit tout seul,',
+      titlePost: ' sans inventer de preuves ni investir dans de coûteuses analyses et conseil.',
+      hook: 'Les rapports de conformité que vous avez vus ont été écrits une fois — à la main, pour un audit, vieux dès le lendemain. Celui-ci se régénère du code source à chaque build : il ne peut pas vieillir, et il montre aussi son rouge.',
+      para: 'Dix-sept contrôles, cinq dépôts, des milliers de preuves fichier-par-ligne — le scanner lit le code réel de la plateforme et produit le document que vous remettez à votre auditeur. Aucun humain ne l\u2019écrit, aucun marketing ne le retouche : la pipeline qui construit la plateforme est la même qui en écrit la preuve.',
+      facts: [
+        {
+          lead: 'Le scanner lit le code, jamais les intentions.',
+          body: 'Dix-sept contrôles mappés sur les clauses exactes des frameworks — ISO 27001, NIS2, GDPR, CCPA, OWASP. Chaque verdict porte la preuve fichier:ligne que l\u2019auditeur peut ouvrir et vérifier — pas d\u2019attestations, pas de déclarations.',
+        },
+        {
+          lead: 'Chaque build régénère la preuve.',
+          body: 'Le scan tourne dans la chaîne de build — d\u2019abord le scanner, juste après le PDF. La preuve périmée n\u2019est pas corrigée : elle n\u2019est tout simplement pas produite, parce que le document que vous téléchargez a été écrit par la pipeline qui vient de construire la plateforme.',
+        },
+        {
+          lead: 'Il montre aussi le rouge.',
+          body: 'Le rapport actuel : quatorze contrôles compliant, deux partiels, un non-compliant — visible dans le document, coloré par sévérité, jamais caché. Une preuve digne de confiance parce qu\u2019elle ne se flatte pas elle-même : un scanner qui échoue bruyamment n\u2019échoue jamais silencieusement.',
+        },
+        {
+          lead: 'Cinq dépôts, une seule posture.',
+          body: 'Backend, frontend, microservices, DAL, SDK — le scan balaie toute la flotte et des milliers de preuves en un score par framework, avec violations et dépendances non épinglées comptées au grand jour.',
+        },
+        {
+          lead: 'Le rapport que vous remettez à votre auditeur.',
+          body: 'A4, mis en page, mappé sur les clauses — généré en PDF à chaque build et publié avec la documentation. Quand l\u2019auditeur demande comment un contrôle est implémenté, la réponse est un fichier et une ligne, pas une réunion.',
+        },
+      ],
+    },
+};
+const copy = COPY[lang] ?? COPY.en;
 
 /** Real numbers of the real report (scan 2026-10-28, public artifact) —
  *  they age by construction and the copy never leans on them: the frame

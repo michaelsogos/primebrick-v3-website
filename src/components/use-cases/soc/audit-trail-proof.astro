@@ -30,10 +30,8 @@ interface Props {
   lang: string;
 }
 const { lang } = Astro.props;
-const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titleAccent: 'L\u2019audit che non può mentire,',
       titlePost: ' senza fidarti sulla parola o investire in costosi strumenti di integrità dei log.',
       hook: 'OWASP chiede audit trail che resistano alla manomissione — tabelle append-only. Qui quel controllo non si può violare: l\u2019operazione non esiste.',
@@ -67,8 +65,8 @@ const copy = it
           body: 'Il registro vive in partizioni mensili che contengono dodici mesi di verità; quelle scadute vengono eliminate dallo scheduler — mai a mano, mai dimenticate. La finestra è esatta perché la tiene la macchina, non qualcuno.',
         },
       ],
-    }
-  : {
+    };
+const enCopy = {
       titleAccent: 'The audit that cannot lie,',
       titlePost: ' without taking anyone\u2019s word for it or investing in expensive log-integrity tooling.',
       hook: 'OWASP asks for audit trails that resist tampering — append-only database tables. Here that control cannot be violated: the operation does not exist.',
@@ -103,6 +101,153 @@ const copy = it
         },
       ],
     };
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titleAccent: 'Das Audit, das nicht lügen kann,',
+      titlePost: ' ohne sich auf Worte zu verlassen oder in teure Log-Integritätswerkzeuge zu investieren.',
+      hook: 'OWASP verlangt Audit-Trails, die Manipulation widerstehen — Append-only-Tabellen. Hier kann diese Kontrolle nicht verletzt werden: die Operation existiert nicht.',
+      para: 'Jede Mutation und ihre Evidenz committen in derselben Transaktion — es gibt kein Schreiben ohne seine Stimme, noch eine Stimme ohne ihr Schreiben. Der Audit-Trail ist kein Register, das die Plattform pflegt: er ist eine Eigenschaft dessen, wie Schreiben funktioniert. Und wenn eine Person gelöscht wird, bleibt ihre operative Signatur — Accountability ist keine Überwachung.',
+      panelTitle: 'Versionsverlauf',
+      by: 'von',
+      actions: {
+        insert: 'Erstellung',
+        update: 'Änderung',
+        anonymize: 'Löschung personenbezogener Daten',
+      },
+      facts: [
+        {
+          lead: 'Das Schreiben und seine Evidenz sind eine einzige Transaktion.',
+          body: 'Jede Mutation — Erstellung, Änderung, Löschung, Wiederherstellung — injiziert das an dieselbe Transaktion gebundene Audit-Gate: sie committen zusammen oder schlagen zusammen fehl. Ein nicht auditierter Schreibvorgang ist nicht verboten — er ist unmöglich.',
+        },
+        {
+          lead: 'Append-only ist die Abwesenheit der Operation.',
+          body: 'Keine Policy, keine Berechtigung: das Audit-Gate exponiert insert und nichts sonst — kein Code-Pfad kann eine Audit-Zeile aktualisieren oder löschen, weil die Operation nicht existiert. OWASP A09 benennt genau diese Kontrolle: Integrität gegen Manipulation oder Löschung, wie Append-only-Tabellen.',
+        },
+        {
+          lead: 'Eine Person zu löschen löscht niemals ihre Signatur.',
+          body: 'Die Attribution wird zum Zeitpunkt des Schreibens eingefroren — der auf jede Stimme geprägte Name überlebt die Löschung der Person. Der europäische Gerichtshof stimmt zu: operative Attribution ist gesetzliche Pflicht, kein zu vergessendes personenbezogenes Datum (EuGH C-484/24).',
+        },
+        {
+          lead: 'Auch das Audit respektiert den Vault.',
+          body: 'Für geschützte Felder registriert die Historie, dass der Wert sich geändert hat — niemals was er war oder was er wurde. Das Audit kennt jedes Ereignis und kein Geheimnis.',
+        },
+        {
+          lead: 'Die Aufbewahrung erfordert keine Disziplin.',
+          body: 'Das Register lebt in monatlichen Partitionen, die zwölf Monate Wahrheit enthalten; die abgelaufenen werden vom Scheduler eliminiert — niemals von Hand, niemals vergessen. Das Fenster ist exakt, weil die Maschine es hält, nicht jemand.',
+        },
+      ],
+    },
+  es: {
+      titleAccent: 'La auditoría que no puede mentir,',
+      titlePost: ' sin fiarte de la palabra de nadie ni invertir en costosas herramientas de integridad de logs.',
+      hook: 'OWASP pide audit trails que resistan la manipulación — tablas append-only. Aquí ese control no se puede violar: la operación no existe.',
+      para: 'Cada mutación y su evidencia commitean en la misma transacción — no existe escritura sin su voz, ni voz sin su escritura. El audit trail no es un registro que la plataforma mantiene: es una propiedad de cómo funciona el escribir. Y cuando una persona se elimina, su firma operativa permanece — accountability no es vigilancia.',
+      panelTitle: 'Historial de Versiones',
+      by: 'por',
+      actions: {
+        insert: 'Creación',
+        update: 'Modificación',
+        anonymize: 'Eliminación de datos personales',
+      },
+      facts: [
+        {
+          lead: 'La escritura y su evidencia son una sola transacción.',
+          body: 'Cada mutación — creación, modificación, eliminación, restauración — inyecta la puerta audit ligada a la misma transacción: commitean juntas o fallan juntas. Una escritura no auditada no está prohibida — es imposible.',
+        },
+        {
+          lead: 'Append-only es la ausencia de la operación.',
+          body: 'No una policy, no un permiso: la puerta audit expone insert y nada más — ningún camino de código puede actualizar o eliminar una fila audit porque la operación no existe. OWASP A09 nombra exactamente este control: integridad contra manipulación o borrado, como las tablas append-only.',
+        },
+        {
+          lead: 'Eliminar una persona nunca elimina su firma.',
+          body: 'La atribución se congela en el momento de la escritura — el nombre impreso en cada voz sobrevive a la eliminación de la persona. El tribunal europeo concuerda: la atribución operativa es obligación legal, no un dato personal a olvidar (TJUE C-484/24).',
+        },
+        {
+          lead: 'Incluso el audit respeta el vault.',
+          body: 'Para los campos protegidos el historial registra que el valor cambió — nunca qué era o en qué se convirtió. El audit conoce cada evento y ningún secreto.',
+        },
+        {
+          lead: 'La retención no requiere disciplina.',
+          body: 'El registro vive en particiones mensuales que contienen doce meses de verdad; las vencidas son eliminadas por el scheduler — nunca a mano, nunca olvidadas. La ventana es exacta porque la mantiene la máquina, no alguien.',
+        },
+      ],
+    },
+  pt: {
+      titleAccent: 'A auditoria que não pode mentir,',
+      titlePost: ' sem confiar na palavra de ninguém nem investir em ferramentas caras de integridade de logs.',
+      hook: 'OWASP pede audit trails que resistam à adulteração — tabelas append-only. Aqui esse controle não pode ser violado: a operação não existe.',
+      para: 'Cada mutação e sua evidência commitam na mesma transação — não existe escrita sem sua voz, nem voz sem sua escrita. O audit trail não é um registro que a plataforma mantém: é uma propriedade de como funciona o escrever. E quando uma pessoa é excluída, sua assinatura operativa permanece — accountability não é vigilância.',
+      panelTitle: 'Histórico de Versões',
+      by: 'por',
+      actions: {
+        insert: 'Criação',
+        update: 'Modificação',
+        anonymize: 'Exclusão de dados pessoais',
+      },
+      facts: [
+        {
+          lead: 'A escrita e sua evidência são uma transação só.',
+          body: 'Cada mutação — criação, modificação, exclusão, restauração — injeta a porta audit ligada à mesma transação: commitam juntas ou falham juntas. Uma escrita não auditada não é proibida — é impossível.',
+        },
+        {
+          lead: 'Append-only é a ausência da operação.',
+          body: 'Não uma policy, não uma permissão: a porta audit expõe insert e nada mais — nenhum caminho de código pode atualizar ou excluir uma linha audit porque a operação não existe. OWASP A09 nomeia exatamente este controle: integridade contra adulteração ou exclusão, como as tabelas append-only.',
+        },
+        {
+          lead: 'Excluir uma pessoa nunca exclui sua assinatura.',
+          body: 'A atribuição é congelada no momento da escrita — o nome impresso em cada voz sobrevive à exclusão da pessoa. O tribunal europeu concorda: a atribuição operativa é obrigação legal, não um dado pessoal a esquecer (TJUE C-484/24).',
+        },
+        {
+          lead: 'Até o audit respeita o vault.',
+          body: 'Para os campos protegidos o histórico registra que o valor mudou — nunca o que era ou no que se tornou. O audit conhece cada evento e nenhum segredo.',
+        },
+        {
+          lead: 'A retenção não exige disciplina.',
+          body: 'O registro vive em partições mensais que contêm doze meses de verdade; as vencidas são eliminadas pelo scheduler — nunca à mão, nunca esquecidas. A janela é exata porque quem a mantém é a máquina, não alguém.',
+        },
+      ],
+    },
+  fr: {
+      titleAccent: 'L\u2019audit qui ne peut pas mentir,',
+      titlePost: ' sans croire personne sur parole ni investir dans de coûteux outils d\u2019intégrité des logs.',
+      hook: 'OWASP demande des audit trails qui résistent à la manipulation — tables append-only. Ici ce contrôle ne peut pas être violé : l\u2019opération n\u2019existe pas.',
+      para: 'Chaque mutation et sa preuve committent dans la même transaction — il n\u2019existe pas d\u2019écriture sans sa voix, ni de voix sans son écriture. L\u2019audit trail n\u2019est pas un registre que la plateforme maintient : c\u2019est une propriété de la façon dont écrire fonctionne. Et quand une personne est supprimée, sa signature opérationnelle reste — l\u2019accountability n\u2019est pas de la surveillance.',
+      panelTitle: 'Historique des Versions',
+      by: 'par',
+      actions: {
+        insert: 'Création',
+        update: 'Modification',
+        anonymize: 'Suppression des données personnelles',
+      },
+      facts: [
+        {
+          lead: 'L\u2019écriture et sa preuve sont une seule transaction.',
+          body: 'Chaque mutation — création, modification, suppression, restauration — injecte la porte audit liée à la même transaction : elles committent ensemble ou échouent ensemble. Une écriture non auditée n\u2019est pas interdite — elle est impossible.',
+        },
+        {
+          lead: 'Append-only est l\u2019absence de l\u2019opération.',
+          body: 'Pas une policy, pas une permission : la porte audit expose insert et rien d\u2019autre — aucun chemin de code ne peut mettre à jour ou supprimer une ligne audit parce que l\u2019opération n\u2019existe pas. OWASP A09 nomme exactement ce contrôle : intégrité contre manipulation ou effacement, comme les tables append-only.',
+        },
+        {
+          lead: 'Supprimer une personne ne supprime jamais sa signature.',
+          body: 'L\u2019attribution est gelée au moment de l\u2019écriture — le nom imprimé sur chaque voix survit à la suppression de la personne. La cour européenne concorde : l\u2019attribution opérationnelle est une obligation légale, pas une donnée personnelle à oublier (CJUE C-484/24).',
+        },
+        {
+          lead: 'Même l\u2019audit respecte le vault.',
+          body: 'Pour les champs protégés l\u2019historique enregistre que la valeur a changé — jamais ce qu\u2019elle était ni ce qu\u2019elle est devenue. L\u2019audit connaît chaque événement et aucun secret.',
+        },
+        {
+          lead: 'La rétention ne demande pas de discipline.',
+          body: 'Le registre vit en partitions mensuelles qui contiennent douze mois de vérité ; celles expirées sont éliminées par le scheduler — jamais à la main, jamais oubliées. La fenêtre est exacte parce que c\u2019est la machine qui la tient, pas quelqu\u2019un.',
+        },
+      ],
+    },
+};
+const copy = COPY[lang] ?? COPY.en;
 
 /** Stereotyped artifacts — the same record whose row lies erased in the
  *  section-2 table: its version history tells its whole life. Actors are

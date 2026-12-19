@@ -27,10 +27,8 @@ interface Props {
   lang: string;
 }
 const { lang } = Astro.props;
-const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titleAccent: 'Compliance e cerimonia',
       titlePost: ' camminano insieme.',
       hook: 'Le master key sono obbligatorie per il disaster recovery totale — il bisogno di cui nessuno ti parla.',
@@ -73,8 +71,8 @@ const copy = it
           body: 'ISO 11568 la chiama dual control and split knowledge; PCI PIN richiede che nessun singolo individuo possa mai conoscere una chiave in chiaro. Questa cerimonia è quella dottrina, implementata.',
         },
       ],
-    }
-  : {
+    };
+const enCopy = {
       titleAccent: 'Compliance and ceremony',
       titlePost: ' walk together.',
       hook: 'Master keys are mandatory for total disaster recovery — the need nobody tells you about.',
@@ -118,6 +116,189 @@ const copy = it
         },
       ],
     };
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titleAccent: 'Compliance und Zeremonie',
+      titlePost: ' gehen Hand in Hand.',
+      hook: 'Master Keys sind für die totale Disaster Recovery zwingend — das Bedürfnis, von dem niemand zu dir spricht.',
+      paraA: 'Der Root Key entsteht ein einziges Mal, im Speicher. Genau einmal — während der Zeremonie selbst — sieht dein Operator ihn, gezwungen, ihn zu kopieren, um fortzufahren: nie wieder angezeigt, nie im Klartext persistiert. Die Zeremonie bricht ihn',
+      paraB: 'in menschliche Obhut, und beim Commit löscht die Plattform ihn für immer. Von diesem Moment an existiert er nur in den Menschen, die du gewählt hast — niemals in der Datenbank, niemals in den Backups, niemals bei uns.',
+      dlgTitle: 'Schutzzeremonie',
+      dlg1Title: 'Wähle drei Hüter',
+      recipientLabel: 'E-Mail des Hüters',
+      dlg1Go: 'Erzeuge und verteile die Teile',
+      cancel: 'Abbrechen',
+      dlg2Title: 'Kopiere jetzt deine Haupt-Passphrase',
+      dlg2Copy: 'Passphrase kopieren',
+      dlg3Title: 'Zustellbestätigungen',
+      confirmed: 'Bestätigt',
+      confirm: 'Bestätigen',
+      arithOpen: '2 von 3 → der Commit löst aus',
+      arithFail: '1 von 3 → nichts. mathematisch.',
+      completeTitle: 'Der Schutz ist jetzt aktiv',
+      scrubbed: 'beim Commit gelöscht',
+      ledgerNever: 'Material: niemals — nur wer, wann, welcher Share',
+      facts: [
+        {
+          lead: 'Einmal gesehen, dann nie wieder.',
+          body: 'Während der Zeremonie zeigt die Oberfläche die Passphrase genau einmal und erzwingt das Kopieren — ohne ist Fortfahren unmöglich. Nach dem Commit trägt sie nie wieder eine Oberfläche, ein Endpoint, ein Log.',
+        },
+        {
+          lead: 'Die Beweiscodes überleben einen Telefonanruf.',
+          body: 'Jeder Hüter bestätigt mit einem 8-Zeichen-Code — kurz genug, um ihn am Telefon zu diktieren. Das System verifiziert nur seinen Fingerabdruck: der Klartext-Code existiert an keinem Punkt der Plattform.',
+        },
+        {
+          lead: 'Weniger als 2 Shares ist unmöglich — nicht schwerer.',
+          body: 'Shamir-Sharing ist information-theoretic: ein einzelner Share trägt null Information über die Passphrase. Nicht rechnerisch schwer — mathematisch nichts.',
+        },
+        {
+          lead: 'Das System vergisst.',
+          body: 'Beim Commit löscht die Maschine die Passphrase und die bestätigten Shares, dann kehrt sie in den Leerlauf zurück — die Zeremonie endet mit null Custody-Material in der Plattform. Was bleibt, ist das forensische Register: wer, wann, welcher Share — niemals das Material.',
+        },
+        {
+          lead: 'Die Doktrin, die dein Auditor bereits kennt.',
+          body: 'ISO 11568 nennt es dual control und split knowledge; PCI PIN verlangt, dass kein einzelner Mensch je einen Klartext-Schlüssel kennen darf. Diese Zeremonie ist jene Doktrin, implementiert.',
+        },
+      ],
+    },
+  es: {
+      titleAccent: 'Cumplimiento y ceremonia',
+      titlePost: ' van de la mano.',
+      hook: 'Las master key son obligatorias para el disaster recovery total — la necesidad de la que nadie te habla.',
+      paraA: 'La root key nace una sola vez, en memoria. Exactamente una vez — durante la ceremonia misma — tu operador la ve, obligado a copiarla para proceder: nunca mostrada de nuevo, nunca persistida en claro. La ceremonia la rompe',
+      paraB: 'en custodia humana, y en el commit la plataforma la borra para siempre. Desde ese momento existe solo en las personas que has elegido — nunca en la base de datos, nunca en los backups, nunca en nosotros.',
+      dlgTitle: 'Ceremonia de protección',
+      dlg1Title: 'Elige tres custodios',
+      recipientLabel: 'Email del custodio',
+      dlg1Go: 'Crea y distribuye las piezas',
+      cancel: 'Cancelar',
+      dlg2Title: 'Copia ahora tu passphrase principal',
+      dlg2Copy: 'Copiar la passphrase',
+      dlg3Title: 'Confirmaciones de entrega',
+      confirmed: 'Confirmado',
+      confirm: 'Confirmar',
+      arithOpen: '2 de 3 → el commit se dispara',
+      arithFail: '1 de 3 → nada. matemáticamente.',
+      completeTitle: 'La protección ya está activa',
+      scrubbed: 'borrada en el commit',
+      ledgerNever: 'material: nunca — solo quién, cuándo, qué share',
+      facts: [
+        {
+          lead: 'Vista una vez, luego nunca más.',
+          body: 'Durante la ceremonia la superficie muestra la passphrase exactamente una vez y fuerza la copia — proceder es imposible sin ella. Después del commit, ninguna superficie, ningún endpoint, ningún log la lleva jamás.',
+        },
+        {
+          lead: 'Los códigos de prueba sobreviven a una llamada.',
+          body: 'Cada custodio confirma con un código de 8 caracteres — corto como para dictarlo por teléfono. El sistema verifica solo su huella: el código en claro no existe en ningún punto de la plataforma.',
+        },
+        {
+          lead: 'Menos de 2 shares es imposible — no más difícil.',
+          body: 'El sharing de Shamir es information-theoretic: un share solo lleva cero información sobre la passphrase. No computacionalmente difícil — matemáticamente nada.',
+        },
+        {
+          lead: 'El sistema olvida.',
+          body: 'En el commit la máquina borra la passphrase y los shares confirmados, luego vuelve a idle — la ceremonia termina con cero material de custodia en la plataforma. Lo que queda es el registro forense: quién, cuándo, qué share — nunca el material.',
+        },
+        {
+          lead: 'La doctrina que tu auditor ya conoce.',
+          body: 'ISO 11568 la llama dual control y split knowledge; PCI PIN exige que ningún individuo pueda jamás conocer una clave en claro. Esta ceremonia es esa doctrina, implementada.',
+        },
+      ],
+    },
+  pt: {
+      titleAccent: 'Conformidade e cerimônia',
+      titlePost: ' caminham juntas.',
+      hook: 'As master key são obrigatórias para o disaster recovery total — a necessidade de que ninguém te fala.',
+      paraA: 'A root key nasce uma só vez, em memória. Exatamente uma vez — durante a própria cerimônia — seu operador a vê, obrigado a copiá-la para prosseguir: nunca mostrada de novo, nunca persistida em claro. A cerimônia a quebra',
+      paraB: 'em custódia humana, e no commit a plataforma a apaga para sempre. A partir daí ela existe apenas nas pessoas que você escolheu — nunca no banco de dados, nunca nos backups, nunca conosco.',
+      dlgTitle: 'Cerimônia de proteção',
+      dlg1Title: 'Escolha três guardiões',
+      recipientLabel: 'Email do guardião',
+      dlg1Go: 'Criar e distribuir as partes',
+      cancel: 'Cancelar',
+      dlg2Title: 'Copie agora sua passphrase principal',
+      dlg2Copy: 'Copiar a passphrase',
+      dlg3Title: 'Confirmações de entrega',
+      confirmed: 'Confirmado',
+      confirm: 'Confirmar',
+      arithOpen: '2 de 3 → o commit dispara',
+      arithFail: '1 de 3 → nada. matematicamente.',
+      completeTitle: 'A proteção está agora ativa',
+      scrubbed: 'apagada no commit',
+      ledgerNever: 'material: nunca — apenas quem, quando, qual share',
+      facts: [
+        {
+          lead: 'Vista uma vez, depois nunca mais.',
+          body: 'Durante a cerimônia a superfície mostra a passphrase exatamente uma vez e força a cópia — prosseguir é impossível sem isso. Depois do commit, nenhuma superfície, nenhum endpoint, nenhum log a carrega jamais.',
+        },
+        {
+          lead: 'Os códigos de prova sobrevivem a um telefonema.',
+          body: 'Cada guardião confirma com um código de 8 caracteres — curto o bastante para ditar ao telefone. O sistema verifica apenas sua impressão digital: o código em claro não existe em nenhum ponto da plataforma.',
+        },
+        {
+          lead: 'Menos de 2 shares é impossível — não mais difícil.',
+          body: 'O sharing de Shamir é information-theoretic: um share sozinho carrega zero informação sobre a passphrase. Não computacionalmente difícil — matematicamente nada.',
+        },
+        {
+          lead: 'O sistema esquece.',
+          body: 'No commit a máquina apaga a passphrase e os shares confirmados, depois volta a idle — a cerimônia termina com zero material de custódia na plataforma. O que resta é o registro forense: quem, quando, qual share — nunca o material.',
+        },
+        {
+          lead: 'A doutrina que seu auditor já conhece.',
+          body: 'ISO 11568 a chama de dual control e split knowledge; PCI PIN exige que nenhum indivíduo possa jamais conhecer uma chave em claro. Esta cerimônia é aquela doutrina, implementada.',
+        },
+      ],
+    },
+  fr: {
+      titleAccent: 'Conformité et cérémonie',
+      titlePost: ' vont de pair.',
+      hook: 'Les master key sont obligatoires pour le disaster recovery total — le besoin dont personne ne vous parle.',
+      paraA: 'La root key naît une seule fois, en mémoire. Exactement une fois — pendant la cérémonie elle-même — votre opérateur la voit, contraint de la copier pour continuer : jamais montrée de nouveau, jamais persistée en clair. La cérémonie la brise',
+      paraB: 'en garde humaine, et au commit la plateforme l\u2019efface pour toujours. Dès ce moment elle n\u2019existe que dans les personnes que vous avez choisies — jamais dans la base de données, jamais dans les sauvegardes, jamais chez nous.',
+      dlgTitle: 'Cérémonie de protection',
+      dlg1Title: 'Choisissez trois gardiens',
+      recipientLabel: 'Email du gardien',
+      dlg1Go: 'Créer et distribuer les parts',
+      cancel: 'Annuler',
+      dlg2Title: 'Copiez maintenant votre passphrase principale',
+      dlg2Copy: 'Copier la passphrase',
+      dlg3Title: 'Confirmations de remise',
+      confirmed: 'Confirmé',
+      confirm: 'Confirmer',
+      arithOpen: '2 sur 3 → le commit se déclenche',
+      arithFail: '1 sur 3 → rien. mathématiquement.',
+      completeTitle: 'La protection est maintenant active',
+      scrubbed: 'effacée au commit',
+      ledgerNever: 'matériel : jamais — seulement qui, quand, quel share',
+      facts: [
+        {
+          lead: 'Vue une fois, puis jamais plus.',
+          body: 'Pendant la cérémonie la surface montre la passphrase exactement une fois et force la copie — continuer est impossible sans. Après le commit, aucune surface, aucun endpoint, aucun log ne la porte plus jamais.',
+        },
+        {
+          lead: 'Les codes de preuve survivent à un coup de téléphone.',
+          body: 'Chaque gardien confirme avec un code de 8 caractères — assez court pour être dicté au téléphone. Le système ne vérifie que son empreinte : le code en clair n\u2019existe nulle part dans la plateforme.',
+        },
+        {
+          lead: 'Moins de 2 shares est impossible — pas plus difficile.',
+          body: 'Le sharing de Shamir est information-theoretic : un share seul ne porte aucune information sur la passphrase. Pas computationnellement difficile — mathématiquement rien.',
+        },
+        {
+          lead: 'Le système oublie.',
+          body: 'Au commit la machine efface la passphrase et les shares confirmés, puis retourne à idle — la cérémonie se termine avec zéro matériel de garde dans la plateforme. Ce qui reste est le registre forensique : qui, quand, quel share — jamais le matériel.',
+        },
+        {
+          lead: 'La doctrine que votre auditeur connaît déjà.',
+          body: 'ISO 11568 l\u2019appelle dual control et split knowledge ; PCI PIN exige qu\u2019aucun individu ne puisse jamais connaître une clé en clair. Cette cérémonie est cette doctrine, implémentée.',
+        },
+      ],
+    },
+};
+const copy = COPY[lang] ?? COPY.en;
 
 /** Stereotyped artifacts — the real formats, never real material:
  *  passphrase shape: base64url of 24 bytes (32 chars); proof codes: 8 hex

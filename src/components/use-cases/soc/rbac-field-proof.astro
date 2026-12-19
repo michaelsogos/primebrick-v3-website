@@ -31,10 +31,8 @@ interface Props {
   lang: string;
 }
 const { lang } = Astro.props;
-const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titleAccent: 'Il controllo arriva al singolo campo,',
       titlePost: ' senza il permesso esplicito sulla colonna il valore non lascia il servizio — nemmeno per il wildcard, nemmeno per l\u2019admin.',
       hook: 'Il need-to-know chiede che ognuno acceda solo al minimo dato necessario al suo lavoro. Qui la risposta esce dal servizio già senza le proprietà che chi legge non può vedere: il controllo non è una policy applicata dopo — è il confine stesso del dato.',
@@ -66,8 +64,8 @@ const copy = it
       headerEmail: 'email',
       headerCity: 'città',
       tooltip: 'Campo protetto — non hai il permesso di visualizzare questo valore.',
-    }
-  : {
+    };
+const enCopy = {
       titleAccent: 'Control reaches the single field,',
       titlePost: ' without the explicit column grant the value never leaves the service — not for the wildcard, not for the admin.',
       hook: 'Need-to-know demands that everyone accesses only the minimum data needed for their job. Here the response leaves the service already without the properties the reader cannot see: the control is not a policy applied afterwards — it is the boundary of the data itself.',
@@ -100,6 +98,145 @@ const copy = it
       headerCity: 'city',
       tooltip: 'Protected field — you don\u2019t have permission to view this value.',
     };
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titleAccent: 'Die Kontrolle reicht bis zum einzelnen Feld,',
+      titlePost: ' ohne das explizite Spalten-Grant verlässt der Wert den Service nie — nicht für den Wildcard, nicht für den Admin.',
+      hook: 'Need-to-know verlangt, dass jeder nur auf das Minimum an Daten zugreift, das für seine Arbeit nötig ist. Hier verlässt die Antwort den Service bereits ohne die Properties, die der Leser nicht sehen darf: die Kontrolle ist keine nachträglich angewandte Policy — sie ist die Grenze des Datums selbst.',
+      para: 'Die Berechtigung hat die Granularität der Spalte — fieldsecurity.customer.email.read — und kennt keine Ausnahmen: der Wildcard, der jede andere Tür öffnet, gilt hier nicht, die Admin-Rolle wird nicht einmal konsultiert. Der Erstzugang ist ein explizites, auditiertes Grant.',
+      facts: [
+        {
+          lead: 'Die Berechtigung entsteht aus dem lebendigen Inventar.',
+          body: 'Jeder Service publiziert im Registry die Liste der Spalten, die er schützt; die Berechtigungen werden aus diesem lebendigen Inventar abgeleitet — lesen und exportieren sind zwei verschiedene Berechtigungen, weil ein Wert am Bildschirm zu sehen und ihn in einer Datei herauszutragen zwei verschiedene Handlungen sind. Eine malformierte Zeile öffnet nichts: sie schlägt geschlossen fehl.',
+        },
+        {
+          lead: 'Abwesend heißt geschützt, niemals leer.',
+          body: 'Ohne die Berechtigung wird die Property aus der Antwort entfernt — niemals null, niemals eine Sentinelle, niemals Asteriske. Null ist ein legitim leeres Feld; die Abwesenheit ist der Schutz. Drei native Zustände, null Mehrdeutigkeit: wer das Datum liest, weiß immer, was er betrachtet.',
+        },
+        {
+          lead: 'Die Superpower deckt diesen Perimeter nicht ab.',
+          body: 'Der Guard konsultiert nie das Admin-Flag und filtert den Wildcard vor der Bewertung heraus: in diesem Namespace zählen nur explizite Berechtigungen. Der Erstzugang ist ein von Hand gewährtes, auditieres Grant — auch der mächtigste Account geht durch dieselbe Tür.',
+        },
+        {
+          lead: 'Die Tatsache überlebt, der Wert nicht.',
+          body: 'In der Versionshistorie sieht der Leser, welches geschützte Feld sich geändert hat — während die Werte davor und danach zu leeren Objekten kollabieren. Die Accountability bleibt ganz; der Inhalt zeigt sich nie.',
+        },
+        {
+          lead: 'PCI DSS nennt es Need-to-know.',
+          body: 'Requirement 7 verlangt Zugriff "only to the least amount of data needed to perform a job". Hier ist er physisch: die Kontrolle geschieht an der Grenze des Services, der das Datum besitzt, auf jedem Lesepfad — Liste, Detail, Export, Audit. ISO 27002 nennt es Data Masking, eine neue Kontrolle von 2022, die Auditor aktiv suchen: hier ist sie der Vertrag der Antworten selbst.',
+        },
+      ],
+      headerCode: 'Code',
+      headerName: 'Name',
+      headerEmail: 'E-Mail',
+      headerCity: 'Stadt',
+      tooltip: 'Geschütztes Feld — Sie haben keine Berechtigung, diesen Wert anzuzeigen.',
+    },
+  es: {
+      titleAccent: 'El control llega al campo individual,',
+      titlePost: ' sin el permiso explícito sobre la columna el valor no sale del servicio — ni para el wildcard, ni para el admin.',
+      hook: 'El need-to-know exige que cada uno acceda solo al mínimo dato necesario para su trabajo. Aquí la respuesta sale del servicio ya sin las propiedades que quien lee no puede ver: el control no es una policy aplicada después — es la frontera misma del dato.',
+      para: 'El permiso tiene la granularidad de la columna — fieldsecurity.customer.email.read — y no conoce excepciones: el wildcard que abre cualquier otra puerta aquí no vale, el rol admin ni siquiera se consulta. El acceso inicial es un grant explícito, auditado.',
+      facts: [
+        {
+          lead: 'El permiso nace del censo vivo.',
+          body: 'Cada servicio publica en el registro la lista de columnas que protege; los permisos se derivan de ese inventario vivo — leer y exportar son dos permisos distintos, porque ver un valor en pantalla y sacarlo en un archivo son actos diferentes. Una fila malformada no abre nada: falla cerrada.',
+        },
+        {
+          lead: 'Ausente significa protegido, nunca vacío.',
+          body: 'Sin el permiso la propiedad se elimina de la respuesta — nunca null, nunca un centinela, nunca asteriscos. Null es un campo legítimamente vacío; la ausencia es la protección. Tres estados nativos, cero ambigüedad: quien lee el dato sabe siempre qué está mirando.',
+        },
+        {
+          lead: 'El superpoder no cubre este perímetro.',
+          body: 'El guardián nunca consulta el flag admin y filtra el wildcard antes de evaluar: en este namespace solo cuentan los permisos explícitos. El acceso inicial es un grant concedido a mano y auditado — incluso la cuenta más potente pasa por la misma puerta.',
+        },
+        {
+          lead: 'El hecho sobrevive, el valor no.',
+          body: 'En el historial de versiones quien lee ve qué campo protegido cambió — mientras los valores antes y después colapsan en objetos vacíos. La accountability queda entera; el contenido nunca se asoma.',
+        },
+        {
+          lead: 'PCI DSS lo llama need-to-know.',
+          body: 'El Requirement 7 exige acceso "only to the least amount of data needed to perform a job". Aquí es físico: el control ocurre en la frontera del servicio que posee el dato, en cada camino de lectura — lista, detalle, export, audit. ISO 27002 lo llama data masking, control nuevo de 2022 que los auditores buscan activamente: aquí es el contrato mismo de las respuestas.',
+        },
+      ],
+      headerCode: 'código',
+      headerName: 'nombre',
+      headerEmail: 'email',
+      headerCity: 'ciudad',
+      tooltip: 'Campo protegido — no tienes permiso para ver este valor.',
+    },
+  pt: {
+      titleAccent: 'O controle chega ao campo individual,',
+      titlePost: ' sem a permissão explícita na coluna o valor não sai do serviço — nem para o wildcard, nem para o admin.',
+      hook: 'O need-to-know exige que cada um acesse apenas o mínimo de dados necessário para seu trabalho. Aqui a resposta sai do serviço já sem as propriedades que quem lê não pode ver: o controle não é uma policy aplicada depois — é a fronteira do próprio dado.',
+      para: 'A permissão tem a granularidade da coluna — fieldsecurity.customer.email.read — e não conhece exceções: o wildcard que abre qualquer outra porta aqui não vale, o papel admin nem sequer é consultado. O acesso inicial é um grant explícito, auditado.',
+      facts: [
+        {
+          lead: 'A permissão nasce do censo vivo.',
+          body: 'Cada serviço publica no registro a lista de colunas que protege; as permissões derivam daquele inventário vivo — ler e exportar são duas permissões distintas, porque ver um valor na tela e levá-lo para fora em um arquivo são atos diferentes. Uma linha malformada não abre nada: falha fechada.',
+        },
+        {
+          lead: 'Ausente significa protegido, nunca vazio.',
+          body: 'Sem a permissão a propriedade é removida da resposta — nunca null, nunca uma sentinela, nunca asteriscos. Null é um campo legitimamente vazio; a ausência é a proteção. Três estados nativos, zero ambiguidade: quem lê o dado sabe sempre o que está vendo.',
+        },
+        {
+          lead: 'O superpoder não cobre este perímetro.',
+          body: 'O guardião nunca consulta o flag admin e filtra o wildcard antes de avaliar: neste namespace só contam as permissões explícitas. O acesso inicial é um grant concedido à mão e auditado — até a conta mais poderosa passa pela mesma porta.',
+        },
+        {
+          lead: 'O fato sobrevive, o valor não.',
+          body: 'No histórico de versões quem lê vê qual campo protegido mudou — enquanto os valores antes e depois colapsam em objetos vazios. A accountability fica inteira; o conteúdo nunca aparece.',
+        },
+        {
+          lead: 'PCI DSS chama isso de need-to-know.',
+          body: 'O Requirement 7 exige acesso "only to the least amount of data needed to perform a job". Aqui é físico: o controle acontece na fronteira do serviço que possui o dado, em cada caminho de leitura — lista, detalhe, export, audit. ISO 27002 chama de data masking, controle novo de 2022 que os auditores procuram ativamente: aqui é o próprio contrato das respostas.',
+        },
+      ],
+      headerCode: 'código',
+      headerName: 'nome',
+      headerEmail: 'email',
+      headerCity: 'cidade',
+      tooltip: 'Campo protegido — não tem permissão para ver este valor.',
+    },
+  fr: {
+      titleAccent: 'Le contrôle atteint le champ individuel,',
+      titlePost: ' sans la permission explicite sur la colonne la valeur ne quitte pas le service — ni pour le wildcard, ni pour l\u2019admin.',
+      hook: 'Le need-to-know exige que chacun n\u2019accède qu\u2019au minimum de données nécessaire à son travail. Ici la réponse quitte le service déjà sans les propriétés que le lecteur ne peut pas voir : le contrôle n\u2019est pas une policy appliquée après coup — c\u2019est la frontière même de la donnée.',
+      para: 'La permission a la granularité de la colonne — fieldsecurity.customer.email.read — et ne connaît aucune exception : le wildcard qui ouvre toutes les autres portes ne vaut pas ici, le rôle admin n\u2019est même pas consulté. L\u2019accès initial est un grant explicite, audité.',
+      facts: [
+        {
+          lead: 'La permission naît du recensement vivant.',
+          body: 'Chaque service publie dans le registre la liste des colonnes qu\u2019il protège ; les permissions se dérivent de cet inventaire vivant — lire et exporter sont deux permissions distinctes, parce que voir une valeur à l\u2019écran et l\u2019emporter dans un fichier sont des actes différents. Une ligne malformée n\u2019ouvre rien : elle échoue fermée.',
+        },
+        {
+          lead: 'Absent signifie protégé, jamais vide.',
+          body: 'Sans la permission la propriété est retirée de la réponse — jamais null, jamais une sentinelle, jamais d\u2019astérisques. Null est un champ légitimement vide ; l\u2019absence est la protection. Trois états natifs, zéro ambiguïté : qui lit la donnée sait toujours ce qu\u2019il regarde.',
+        },
+        {
+          lead: 'Le super-pouvoir ne couvre pas ce périmètre.',
+          body: 'Le gardien ne consulte jamais le flag admin et filtre le wildcard avant d\u2019évaluer : dans ce namespace seules comptent les permissions explicites. L\u2019accès initial est un grant accordé à la main et audité — même le compte le plus puissant passe par la même porte.',
+        },
+        {
+          lead: 'Le fait survit, la valeur non.',
+          body: 'Dans l\u2019historique des versions le lecteur voit quel champ protégé a changé — tandis que les valeurs avant et après s\u2019effondrent en objets vides. L\u2019accountability reste entière ; le contenu ne se montre jamais.',
+        },
+        {
+          lead: 'PCI DSS appelle cela need-to-know.',
+          body: 'Le Requirement 7 exige un accès "only to the least amount of data needed to perform a job". Ici il est physique : le contrôle se produit à la frontière du service qui possède la donnée, sur chaque chemin de lecture — liste, détail, export, audit. ISO 27002 l\u2019appelle data masking, contrôle nouveau de 2022 que les auditeurs cherchent activement : ici c\u2019est le contrat même des réponses.',
+        },
+      ],
+      headerCode: 'code',
+      headerName: 'nom',
+      headerEmail: 'email',
+      headerCity: 'ville',
+      tooltip: 'Champ protégé — vous n\u2019êtes pas autorisé à voir cette valeur.',
+    },
+};
+const copy = COPY[lang] ?? COPY.en;
 
 // the stereotyped rows — the customer cast consistent with the earlier
 // sections (Elena Ferrari is the same person the attack timeline targets):

@@ -28,7 +28,6 @@ export interface SocTeamPageCopy {
     bodyHtml: string;
   };
   capabilities: string[];
-  quote: { text: string; attribution: string };
   faqTitle: string;
   faq: Array<{ q: string; a: string }>;
   bottomCta: { title: string; body: string };
@@ -191,10 +190,6 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       'Trace IDs',
       'PDF reports',
     ],
-    quote: {
-      text: 'We used to spend two weeks before every audit updating spreadsheets that were already out of date. Now we download a PDF from the last build and forward it. The first time I handed the auditor a file:line report, they asked me if it was real.',
-      attribution: '— SOC lead, regulated fintech',
-    },
     faqTitle: 'SOC Team FAQ',
     faq: [
       {
@@ -366,10 +361,6 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       'Trace IDs',
       'Report PDF',
     ],
-    quote: {
-      text: 'We used to spend two weeks before every audit updating spreadsheets that were already out of date. Now we download a PDF from the last build and forward it. The first time I handed the auditor a file:line report, they asked me if it was real.',
-      attribution: '— SOC lead, regulated fintech',
-    },
     faqTitle: 'FAQ SOC Team',
     faq: [
       {
@@ -541,10 +532,6 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       'Trace-IDs',
       'PDF-Berichte',
     ],
-    quote: {
-      text: 'We used to spend two weeks before every audit updating spreadsheets that were already out of date. Now we download a PDF from the last build and forward it. The first time I handed the auditor a file:line report, they asked me if it was real.',
-      attribution: '— SOC lead, regulated fintech',
-    },
     faqTitle: 'SOC-Team FAQ',
     faq: [
       {
@@ -716,10 +703,6 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       'Trace IDs',
       'Informes PDF',
     ],
-    quote: {
-      text: 'We used to spend two weeks before every audit updating spreadsheets that were already out of date. Now we download a PDF from the last build and forward it. The first time I handed the auditor a file:line report, they asked me if it was real.',
-      attribution: '— SOC lead, regulated fintech',
-    },
     faqTitle: 'FAQ Equipo SOC',
     faq: [
       {
@@ -891,10 +874,6 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       'Trace IDs',
       'Relatórios PDF',
     ],
-    quote: {
-      text: 'We used to spend two weeks before every audit updating spreadsheets that were already out of date. Now we download a PDF from the last build and forward it. The first time I handed the auditor a file:line report, they asked me if it was real.',
-      attribution: '— SOC lead, regulated fintech',
-    },
     faqTitle: 'FAQ Equipe SOC',
     faq: [
       {
@@ -1066,10 +1045,6 @@ export const socTeamCopy: LangCopy<SocTeamPageCopy> = {
       'Trace IDs',
       'Rapports PDF',
     ],
-    quote: {
-      text: 'We used to spend two weeks before every audit updating spreadsheets that were already out of date. Now we download a PDF from the last build and forward it. The first time I handed the auditor a file:line report, they asked me if it was real.',
-      attribution: '— SOC lead, regulated fintech',
-    },
     faqTitle: 'FAQ Équipe SOC',
     faq: [
       {

@@ -22,7 +22,6 @@ export interface SolutionArchitectPageCopy {
     bodyHtml: string;
   };
   capabilities: string[];
-  quote: { text: string; attribution: string };
   faqTitle: string;
   faq: Array<{ q: string; a: string }>;
   bottomCta: { title: string; body: string };
@@ -171,10 +170,6 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       'MIT License',
       'Redis scaling',
     ],
-    quote: {
-      text: 'We moved from a single VPS to multi-region Kubernetes without changing a line of application code. The compliance reports are a build artifact now — I forward them to the auditor without reading them.',
-      attribution: '— Principal Architect, enterprise SaaS',
-    },
     faqTitle: 'Solution Architect FAQ',
     faq: [
       {
@@ -345,10 +340,6 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       'Licenza MIT',
       'Scaling con Redis',
     ],
-    quote: {
-      text: "Siamo passati da un singolo VPS a Kubernetes multi-region senza cambiare una riga di codice applicativo. Ora i report di compliance sono un artefatto di build — li giro all'auditor senza nemmeno leggerli.",
-      attribution: '— Principal Architect, SaaS enterprise',
-    },
     faqTitle: 'FAQ Solution Architect',
     faq: [
       {
@@ -519,10 +510,6 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       'MIT-Lizenz',
       'Skalierung mit Redis',
     ],
-    quote: {
-      text: 'Wir sind von einem einzelnen VPS zu Multi-Region-Kubernetes gewechselt, ohne eine Zeile Anwendungscode zu ändern. Die Compliance-Reports sind jetzt ein Build-Artefakt — ich leite sie an den Auditor weiter, ohne sie zu lesen.',
-      attribution: '— Principal Architect, Enterprise SaaS',
-    },
     faqTitle: 'Solution Architect FAQ',
     faq: [
       {
@@ -693,10 +680,6 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       'Licencia MIT',
       'Escalado con Redis',
     ],
-    quote: {
-      text: 'Pasamos de un único VPS a Kubernetes multi-region sin cambiar una línea de código de aplicación. Ahora los informes de compliance son un artefacto de build — se los reenvío al auditor sin leerlos.',
-      attribution: '— Principal Architect, enterprise SaaS',
-    },
     faqTitle: 'FAQ Solution Architect',
     faq: [
       {
@@ -867,10 +850,6 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       'Licença MIT',
       'Escalabilidade com Redis',
     ],
-    quote: {
-      text: 'Passámos de um único VPS para Kubernetes multi-region sem mudar uma linha de código da aplicação. Agora os relatórios de compliance são um artefacto de build — reencaminho-os para o auditor sem os ler.',
-      attribution: '— Principal Architect, enterprise SaaS',
-    },
     faqTitle: 'FAQ Solution Architect',
     faq: [
       {
@@ -1041,10 +1020,6 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       'Licence MIT',
       'Scaling avec Redis',
     ],
-    quote: {
-      text: "Nous sommes passés d'un VPS unique à Kubernetes multi-region sans changer une ligne de code applicatif. Les rapports de compliance sont maintenant un artefact de build — je les transmets à l'auditeur sans même les lire.",
-      attribution: '— Principal Architect, enterprise SaaS',
-    },
     faqTitle: 'FAQ Solution Architect',
     faq: [
       {

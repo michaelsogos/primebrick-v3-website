@@ -29,10 +29,8 @@ interface Props {
   lang: string;
 }
 const { lang } = Astro.props;
-const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titleAccent: 'L\u2019attaccante non scopre nulla,',
       titlePost: ' la piattaforma registra tutto.',
       hook: 'OWASP prescrive gli stessi messaggi per ogni esito — qui le risposte non sono solo simili: sono identiche al byte, perché il canale non conosce mai la ragione.',
@@ -66,8 +64,8 @@ const copy = it
       delBody: 'Questa azione non può essere annullata. L\u2019organizzazione e i suoi dati verranno rimossi.',
       delCancel: 'Annulla',
       delConfirm: 'Elimina',
-    }
-  : {
+    };
+const enCopy = {
       titleAccent: 'The attacker learns nothing,',
       titlePost: ' the platform records everything.',
       hook: 'OWASP prescribes the same messages for all outcomes — here the responses are not just similar: they are byte-identical, because the wire never learns the reason.',
@@ -102,6 +100,153 @@ const copy = it
       delCancel: 'Cancel',
       delConfirm: 'Delete',
     };
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titleAccent: 'Der Angreifer erfährt nichts,',
+      titlePost: ' die Plattform zeichnet alles auf.',
+      hook: 'OWASP schreibt dieselben Nachrichten für jeden Ausgang vor — hier sind die Antworten nicht nur ähnlich: sie sind byte-identisch, weil der Kanal den Grund niemals kennt.',
+      para: 'Jeder fehlgeschlagene Versuch produziert dieselbe identische Antwort — und eine forensische Zeile mit dem wahren Grund. Wenn die Sperrung auslöst, wird das Opfer benachrichtigt; und auch jenseits des Passworts verlangen die Operationen, die zählen, eine frische, einmalige Verifizierung, jedes Mal.',
+      facts: [
+        {
+          lead: 'Eine Antwort für jeden Fehlschlag.',
+          body: 'Falsches Passwort, nicht existierender Benutzer, gerade gesperrter Account — derselbe 401, Byte für Byte. Sogar die Passkey-Zeremonie prägt gefälschte, aber wohlgeformte Optionen für Benutzer, die nicht existieren: kein Orakel auf der gesamten Authentifizierungsoberfläche.',
+        },
+        {
+          lead: 'Das verlorene Detail überlebt dort, wo es gebraucht wird.',
+          body: 'Jeder Fehlschlag schreibt eine unveränderliche Zeile in die Tabelle der Authentifizierungsereignisse, mit dem maschinellen Grund verbatim: identische Zeilen im Kanal tragen verschiedene Wahrheiten in der Audit-Ebene. Die Tabelle ist selbst ein Audit-Log — es gibt kein update, es gibt kein delete.',
+        },
+        {
+          lead: 'Die Sperrung ist ein Ereignis, keine Log-Zeile.',
+          body: 'Wenn der Freeze auslöst, wird das governierte Ereignis USER_LOCKED ein einziges Mal pro Sperrfenster ausgelöst — und das Opfer wird benachrichtigt, in seiner Sprache. Wer den Angriff erleidet, weiß sofort Bescheid; wer ihn ausführt, weiß nichts.',
+        },
+        {
+          lead: 'Die zweite Mauer ist jedes Mal neu.',
+          body: 'Destruktive Operationen — eine Organisation löschen, die Rollen-Mappings bereinigen, Massenlöschungen — verlangen ein MFA-Step-up: eine einmalige Autorisierung, die an der Tür verbraucht wird. Die Session allein reicht nicht, nicht einmal eine gestohlene.',
+        },
+        {
+          lead: 'Die Kontrolle, die OWASP benennt.',
+          body: 'A07:2021 schreibt Härtung gegen Enumeration vor, "using the same messages for all outcomes", das Limit der fehlgeschlagenen Versuche, das Log jedes Fehlschlags mit Alert. Drei Vorschriften, drei Mechanismen — alle auf dem echten Stack verifiziert.',
+        },
+      ],
+      factorLabel: 'OTP-App auswählen',
+      dlgTitle: 'Identität verifizieren',
+      dlgGo: 'Verifizieren und fortfahren',
+      delTitle: 'Organisation löschen?',
+      delBody: 'Diese Aktion kann nicht rückgängig gemacht werden. Die Organisation und ihre Daten werden entfernt.',
+      delCancel: 'Abbrechen',
+      delConfirm: 'Löschen',
+    },
+  es: {
+      titleAccent: 'El atacante no descubre nada,',
+      titlePost: ' la plataforma lo registra todo.',
+      hook: 'OWASP prescribe los mismos mensajes para cada resultado — aquí las respuestas no son solo similares: son idénticas al byte, porque el canal nunca conoce la razón.',
+      para: 'Cada intento fallido produce la misma idéntica respuesta — y una línea forense con la razón verdadera. Cuando se dispara el bloqueo la víctima es avisada; e incluso más allá de la contraseña, las operaciones que importan piden una verificación fresca, de un solo uso, cada vez.',
+      facts: [
+        {
+          lead: 'Una respuesta para cada fallo.',
+          body: 'Contraseña incorrecta, usuario inexistente, cuenta recién bloqueada — el mismo 401, byte por byte. Incluso la ceremonia passkey acuña opciones falsas pero bien formadas para los usuarios que no existen: ningún oráculo en toda la superficie de autenticación.',
+        },
+        {
+          lead: 'El detalle perdido sobrevive donde hace falta.',
+          body: 'Cada fallo escribe una fila inmutable en la tabla de eventos de autenticación, con la razón máquina verbatim: filas idénticas en el canal llevan verdades diferentes en el plano de audit. La tabla es ella misma un log de audit — no existe update, no existe delete.',
+        },
+        {
+          lead: 'El bloqueo es un evento, no una línea de log.',
+          body: 'Cuando se dispara el freeze, el evento gobernado USER_LOCKED se emite una sola vez por ventana de bloqueo — y la víctima es notificada, en su idioma. Quien sufre el ataque lo sabe enseguida; quien lo ejecuta no sabe nada.',
+        },
+        {
+          lead: 'El segundo muro es nuevo cada vez.',
+          body: 'Las operaciones destructivas — eliminar una organización, purgar los mapeos de roles, eliminaciones masivas — requieren un step-up MFA: una autorización de un solo uso consumida en la puerta. La sesión sola no basta, ni siquiera una robada.',
+        },
+        {
+          lead: 'El control que OWASP nombra.',
+          body: 'A07:2021 prescribe hardening contra la enumeración "using the same messages for all outcomes", el límite de intentos fallidos, el log de cada fallo con alerta. Tres prescripciones, tres mecanismos — todos verificados en el stack real.',
+        },
+      ],
+      factorLabel: 'Seleccionar app OTP',
+      dlgTitle: 'Verifica tu identidad',
+      dlgGo: 'Verificar y continuar',
+      delTitle: '¿Eliminar la organización?',
+      delBody: 'Esta acción no se puede deshacer. La organización y sus datos serán eliminados.',
+      delCancel: 'Cancelar',
+      delConfirm: 'Eliminar',
+    },
+  pt: {
+      titleAccent: 'O atacante não descobre nada,',
+      titlePost: ' a plataforma registra tudo.',
+      hook: 'OWASP prescreve as mesmas mensagens para cada resultado — aqui as respostas não são apenas similares: são idênticas ao byte, porque o canal nunca conhece a razão.',
+      para: 'Cada tentativa falhada produz a mesma idêntica resposta — e uma linha forense com a razão verdadeira. Quando o bloqueio dispara a vítima é avisada; e mesmo além da senha, as operações que importam pedem uma verificação fresca, de uso único, a cada vez.',
+      facts: [
+        {
+          lead: 'Uma resposta para cada falha.',
+          body: 'Senha errada, usuário inexistente, conta recém-bloqueada — o mesmo 401, byte por byte. Até a cerimônia passkey cunha opções falsas mas bem formadas para os usuários que não existem: nenhum oráculo em toda a superfície de autenticação.',
+        },
+        {
+          lead: 'O detalhe perdido sobrevive onde é preciso.',
+          body: 'Cada falha escreve uma linha imutável na tabela de eventos de autenticação, com a razão máquina verbatim: linhas idênticas no canal carregam verdades diferentes no plano de audit. A tabela é ela mesma um log de audit — não existe update, não existe delete.',
+        },
+        {
+          lead: 'O bloqueio é um evento, não uma linha de log.',
+          body: 'Quando o freeze dispara, o evento governado USER_LOCKED é emitido uma única vez por janela de bloqueio — e a vítima é notificada, no seu idioma. Quem sofre o ataque fica sabendo na hora; quem ataca não fica sabendo de nada.',
+        },
+        {
+          lead: 'A segunda muralha é nova a cada vez.',
+          body: 'As operações destrutivas — excluir uma organização, purgar os mapeamentos de papéis, exclusões em massa — exigem um step-up MFA: uma autorização de uso único consumida na porta. A sessão sozinha não basta, nem mesmo uma roubada.',
+        },
+        {
+          lead: 'O controle que o OWASP nomeia.',
+          body: 'A07:2021 prescreve hardening contra enumeração "using the same messages for all outcomes", o limite de tentativas falhadas, o log de cada falha com alerta. Três prescrições, três mecanismos — todos verificados no stack real.',
+        },
+      ],
+      factorLabel: 'Selecionar app OTP',
+      dlgTitle: 'Verifique a sua identidade',
+      dlgGo: 'Verificar e continuar',
+      delTitle: 'Eliminar a organização?',
+      delBody: 'Esta ação não pode ser anulada. A organização e os seus dados serão removidos.',
+      delCancel: 'Cancelar',
+      delConfirm: 'Eliminar',
+    },
+  fr: {
+      titleAccent: 'L\u2019attaquant ne découvre rien,',
+      titlePost: ' la plateforme enregistre tout.',
+      hook: 'OWASP prescrit les mêmes messages pour chaque issue — ici les réponses ne sont pas seulement similaires : elles sont identiques à l\u2019octet, parce que le canal ne connaît jamais la raison.',
+      para: 'Chaque tentative échouée produit la même réponse identique — et une ligne forensique avec la vraie raison. Quand le blocage se déclenche, la victime est prévenue ; et même au-delà du mot de passe, les opérations qui comptent demandent une vérification fraîche, à usage unique, chaque fois.',
+      facts: [
+        {
+          lead: 'Une réponse pour chaque échec.',
+          body: 'Mot de passe erroné, utilisateur inexistant, compte fraîchement bloqué — le même 401, octet par octet. Même la cérémonie passkey frappe des options fausses mais bien formées pour les utilisateurs qui n\u2019existent pas : aucun oracle sur toute la surface d\u2019authentification.',
+        },
+        {
+          lead: 'Le détail perdu survit là où il sert.',
+          body: 'Chaque échec écrit une ligne immuable dans la table des événements d\u2019authentification, avec la raison machine verbatim : des lignes identiques sur le canal portent des vérités différentes dans le plan d\u2019audit. La table est elle-même un log d\u2019audit — pas d\u2019update, pas de delete.',
+        },
+        {
+          lead: 'Le blocage est un événement, pas une ligne de log.',
+          body: 'Quand le freeze se déclenche, l\u2019événement gouverné USER_LOCKED part une seule fois par fenêtre de blocage — et la victime est notifiée, dans sa langue. Qui subit l\u2019attaque le sait tout de suite ; qui la mène ne sait rien.',
+        },
+        {
+          lead: 'Le second mur est nouveau à chaque fois.',
+          body: 'Les opérations destructives — supprimer une organisation, purger les mappings de rôles, suppressions massives — exigent un step-up MFA : une autorisation à usage unique consommée à la porte. La session seule ne suffit pas, même volée.',
+        },
+        {
+          lead: 'Le contrôle qu\u2019OWASP nomme.',
+          body: 'A07:2021 prescrit le durcissement contre l\u2019énumération "using the same messages for all outcomes", la limite des tentatives échouées, le log de chaque échec avec alerte. Trois prescriptions, trois mécanismes — tous vérifiés sur le stack réel.',
+        },
+      ],
+      factorLabel: 'Sélectionner l\u2019application OTP',
+      dlgTitle: 'Vérifiez votre identité',
+      dlgGo: 'Vérifier et continuer',
+      delTitle: 'Supprimer l\u2019organisation ?',
+      delBody: 'Cette action ne peut pas être annulée. L\u2019organisation et ses données seront supprimées.',
+      delCancel: 'Annuler',
+      delConfirm: 'Supprimer',
+    },
+};
+const copy = COPY[lang] ?? COPY.en;
 
 const ATTEMPTS = [1, 2, 3];
 // census-shaped stereotype — auth_events columns verbatim (init_database.sql:23-33):

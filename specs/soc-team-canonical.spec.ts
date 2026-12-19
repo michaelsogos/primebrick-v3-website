@@ -1,17 +1,20 @@
 /**
- * SOC-deep preview — iteration contract (feature-website-soc-deep-treatment.md,
- * 2026-12-18). The preview is disposable scaffolding en/it only, but its
- * end-user truths are pinned from the first write:
+ * SOC use-case page — CANONICAL contract (feature-website-soc-deep-treatment.md,
+ * canonization sweep 2026-12-19). The preview is dead: the seven proof sections
+ * now live inside the real use-case page /[lang]/use-cases/soc-team/ ×6 languages,
+ * merged with the pre-existing page content (user binding: "senza perdere quello
+ * che già c'è" — mock window and compliance sample STAY by explicit decision).
  *
- *   - the ceremony proof section renders with its honest claims — the key
- *     no one can read, the system forgets, Shamir information-theoretic;
- *   - the evidence is verbatim-anchored: the COME window carries the real
- *     wiring reference (ceremony-machine.ts) and the real scrub call;
- *   - the normative citations are the verified ones (ISO 11568, PCI PIN) —
- *     never invented frameworks;
- *   - NO invented persona quotes anywhere — the user-ratified truth doctrine:
- *     a fabricated person "does not exist at all" → KO, everywhere, forever;
- *   - scaffolding is en/it only — the other languages must NOT render it.
+ * What this spec pins, end-user side:
+ *   - the seven proofs render inside the canonical page with every pin the
+ *     preview contract carried (ported verbatim — the bytes never changed);
+ *   - the merge loses NOTHING: mock window, what-changes, workflow, compliance
+ *     sample, capabilities, FAQ, persona nav are still there, in order;
+ *   - the invented persona quote is GONE — in this page and in all five
+ *     persona pages ×6 languages (user decision 2026-12-19, scope all-5);
+ *   - de/es/fr/pt render the proofs in their own language — positive probes,
+ *     byte-exact title accents, never fallback-to-english silence;
+ *   - the preview route is dead everywhere.
  *
  * Requires the harness server (dev default or ephemeral).
  */
@@ -33,10 +36,10 @@ async function visibleText(path: string): Promise<{ status: number; fragments: s
 const CEREMONY_MARKERS = ['Shamir', '2-of-3'];
 const NORM_MARKERS = ['ISO 11568', 'PCI PIN'];
 
-describe('soc-deep preview — the ceremony proof renders with honest evidence', () => {
+describe('soc-team canonical page — the ceremony proof renders with honest evidence', () => {
   for (const lang of ['en', 'it']) {
-    test(`/${lang}/preview/soc-deep/ renders 200 with the ceremony proof`, async () => {
-      const { status, fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+    test(`/${lang}/use-cases/soc-team/ renders 200 with the ceremony proof`, async () => {
+      const { status, fragments } = await visibleText(`/${lang}/use-cases/soc-team/`);
       expect(status).toBe(200);
       const text = fragments.join(' ');
       for (const marker of CEREMONY_MARKERS) {
@@ -47,8 +50,8 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       }
     });
 
-    test(`/${lang}/preview/soc-deep/ carries the iteration-3 title — the revelation is the wow`, async () => {
-      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+    test(`/${lang}/use-cases/soc-team/ carries the iteration-3 title — the revelation is the wow`, async () => {
+      const { fragments } = await visibleText(`/${lang}/use-cases/soc-team/`);
       const text = fragments.join(' ');
       // user direction 2026-12-18 (verbatim): "Compliance & Ceremony walk
       // together. Master keys are mandatory for total disaster recovery.
@@ -74,8 +77,8 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       }
     });
 
-    test(`/${lang}/preview/soc-deep/ iteration 5 — the ceremony is operational evidence, ZERO code`, async () => {
-      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+    test(`/${lang}/use-cases/soc-team/ iteration 5 — the ceremony is operational evidence, ZERO code`, async () => {
+      const { fragments } = await visibleText(`/${lang}/use-cases/soc-team/`);
       const text = fragments.join(' ');
       // user correction 2026-12-18: "il codice che cazzo c'entra? se metti
       // codice allora devi dire cosa fa il DEV non cosa ottiene" — the COME
@@ -100,8 +103,8 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       }
     });
 
-    test(`/${lang}/preview/soc-deep/ iteration 10 — ZERO recreation narration: visual self-explanation is total`, async () => {
-      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+    test(`/${lang}/use-cases/soc-team/ iteration 10 — ZERO recreation narration: visual self-explanation is total`, async () => {
+      const { fragments } = await visibleText(`/${lang}/use-cases/soc-team/`);
       const text = fragments.join(' ');
       // user verdict 2026-12-18 (verbatim): the caption is dead weight —
       // "via queste merde". The honesty evolution completes: pill (dead
@@ -113,12 +116,12 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       expect(text).not.toMatch(/[Rr]icostrui|[Rr]ecreated|[Rr]ecreation|[Rr]icreazione|[Rr]icostruzione/);
       expect(text).not.toMatch(/[Ss]tereotyped recreation/);
       expect(text).not.toMatch(/never a screenshot|mai uno screenshot/);
-      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const res = await fetch(`${BASE}/${lang}/use-cases/soc-team/`);
       const html = await res.text();
       expect(html).not.toContain('rec-caption');
     });
 
-    test(`/${lang}/preview/soc-deep/ iteration 6 — the REAL dialog is the evidence, visual self-explanation`, async () => {
+    test(`/${lang}/use-cases/soc-team/ iteration 6 — the REAL dialog is the evidence, visual self-explanation`, async () => {
       // user correction 2026-12-18: "usa le dialog o le sheet, più skeleton,
       // non si capisce niente, vedi dev use case!" + the ratified visual
       // doctrine (compliance-pages Part M4, verbatim on THIS artifact):
@@ -126,7 +129,7 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       // allora è una merda". The recreation medium flips from invented
       // act-rows to the REAL product artifact — KmsCeremonyDialog.svelte
       // (census: fe-v3, the guided BorderedDialog flow) — stereotyped.
-      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const res = await fetch(`${BASE}/${lang}/use-cases/soc-team/`);
       const html = await res.text();
 
       // 1. the ceremony steps render in the real product order —
@@ -154,7 +157,7 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
 
       // 4. the iteration-5 furniture is GONE — invented act-labels are
       //    narration, never artifacts.
-      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const { fragments } = await visibleText(`/${lang}/use-cases/soc-team/`);
       const text = fragments.join(' ');
       expect(text).not.toContain('THE OPERATOR SEES IT');
       expect(text).not.toContain('THE SHARES GO OUT');
@@ -166,7 +169,7 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       expect(html).not.toContain('effetto-chip');
     });
 
-    test(`/${lang}/preview/soc-deep/ section 2 — keys die, data dies: rotation + oblivion as real artifacts`, async () => {
+    test(`/${lang}/use-cases/soc-team/ section 2 — keys die, data dies: rotation + oblivion as real artifacts`, async () => {
       // section 2 of the plan (Part E): rotation reale + crypto-shredding +
       // the Art. 17 backup paradox. Census-verified truth (2026-12-18):
       //   - M9 rotation: rotating→sweeping→retired, retirement NEVER forced
@@ -178,9 +181,9 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       //     [[erased]] sentinel derived, never written
       //   - the paradox: backups carry ciphertext only — key destruction
       //     reaches backwards (NIST SP 800-57)
-      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const res = await fetch(`${BASE}/${lang}/use-cases/soc-team/`);
       const html = await res.text();
-      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const { fragments } = await visibleText(`/${lang}/use-cases/soc-team/`);
       const text = fragments.join(' ');
 
       // the title is the thesis — content wow, never rhetoric
@@ -225,7 +228,7 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       expect(text).toMatch(/Art(icle)?\.?\s*17|art\.?\s*17/i);
     });
 
-    test(`/${lang}/preview/soc-deep/ section 3 — the audit that cannot lie: atomic append, frozen attribution, retention`, async () => {
+    test(`/${lang}/use-cases/soc-team/ section 3 — the audit that cannot lie: atomic append, frozen attribution, retention`, async () => {
       // section 3 of the plan (Part E): append-per-costruzione + frozen
       // attribution + retention auto-enforced, A09:2021 framing. Census
       // verified 2026-12-18 (doc receipts in the plan):
@@ -243,9 +246,9 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       //   - OWASP A09:2021 verbatim: audit trail with integrity controls
       //     to prevent tampering or deletion, such as append-only database
       //     tables — the exact control, here inseparable from writing
-      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const res = await fetch(`${BASE}/${lang}/use-cases/soc-team/`);
       const html = await res.text();
-      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const { fragments } = await visibleText(`/${lang}/use-cases/soc-team/`);
       const text = fragments.join(' ');
 
       // the title is the thesis — impossibility grounded in construction
@@ -322,7 +325,7 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       expect(text).toContain('C-484/24');
     });
 
-    test(`/${lang}/preview/soc-deep/ section 4 — the report writes itself: scanner-generated compliance evidence`, async () => {
+    test(`/${lang}/use-cases/soc-team/ section 4 — the report writes itself: scanner-generated compliance evidence`, async () => {
       // section 4 of the plan (Part E): compliance evidence every build.
       // Census verified 2026-12-18 on the REAL artifacts:
       //   - compliance-scan.mjs (docs repo): 17 controls (NOT 15 — the plan
@@ -337,9 +340,9 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       //     the scanner fails loud, never silent
       //   - pdfmake A4 artifact: score banner, framework score table,
       //     status-colored control rows
-      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const res = await fetch(`${BASE}/${lang}/use-cases/soc-team/`);
       const html = await res.text();
-      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const { fragments } = await visibleText(`/${lang}/use-cases/soc-team/`);
       const text = fragments.join(' ');
 
       // the title is the revelation — no human writes this document
@@ -400,7 +403,7 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       }
     });
 
-    test(`/${lang}/preview/soc-deep/ section 5 — the attack timeline: uniform bytes, forensic truth, the second wall`, async () => {
+    test(`/${lang}/use-cases/soc-team/ section 5 — the attack timeline: uniform bytes, forensic truth, the second wall`, async () => {
       // census file:line (2026-12-18):
       //   - be-v3 auth-session.service.ts:510-527 — R18 uniform contract:
       //     the wire NEVER carries the verbatim reason — user-not-exists vs
@@ -420,9 +423,9 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       //     "Verify and continue"/"Verifica e continua", 6-digit OTP input
       //   - OWASP A07:2021 verbatim (github raw Top10): "the same messages
       //     for all outcomes" + "log all failures and alert administrators"
-      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const res = await fetch(`${BASE}/${lang}/use-cases/soc-team/`);
       const html = await res.text();
-      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const { fragments } = await visibleText(`/${lang}/use-cases/soc-team/`);
       const text = fragments.join(' ');
 
       // the title is the asymmetry — iteration-12 anatomy: full claim in the
@@ -506,8 +509,8 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       }
     });
 
-    test(`/${lang}/preview/soc-deep/ carries ZERO invented persona attributions`, async () => {
-      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+    test(`/${lang}/use-cases/soc-team/ carries ZERO invented persona attributions`, async () => {
+      const { fragments } = await visibleText(`/${lang}/use-cases/soc-team/`);
       const text = fragments.join(' ');
       // the KO pattern: quoted fake people — "…" — Role, Company attributions
       expect(text).not.toMatch(/SOC lead, regulated fintech/i);
@@ -520,7 +523,7 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
     // tonal two-stop of the same hue — never a cross-page repeat, never a
     // cheap reversal of a sibling. Pin: extract every title-accent gradient
     // across the page and assert cardinality + pairwise distinctness.
-    const res = await fetch(`${BASE}/it/preview/soc-deep/`);
+    const res = await fetch(`${BASE}/it/use-cases/soc-team/`);
     const html = await res.text();
     const gradients = [...html.matchAll(/data-title-accent[^>]*linear-gradient\(90deg,\s*([^;]+?)\)/g)].map((m) =>
       m[1].replace(/\s+/g, ''),
@@ -539,7 +542,7 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
   });
 
   for (const lang of ['en', 'it']) {
-    test(`/${lang}/preview/soc-deep/ section 6 — one trace, whole truth: the waterfall and the correlated logs`, async () => {
+    test(`/${lang}/use-cases/soc-team/ section 6 — one trace, whole truth: the waterfall and the correlated logs`, async () => {
       // census file:line (2026-12-18):
       //   - sdk telemetry/otel.ts:1-18 — context manager + W3C propagator
       //     ALWAYS registered, even when telemetry disabled: log correlation
@@ -555,9 +558,9 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       //     carries trace_id/span_id; log_format=json "for SIEM pipelines";
       //     no collector shipped: OTLP endpoint -> Datadog/Grafana/Elastic/
       //     Splunk; config in config_entries, hot restartTelemetry
-      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const res = await fetch(`${BASE}/${lang}/use-cases/soc-team/`);
       const html = await res.text();
-      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const { fragments } = await visibleText(`/${lang}/use-cases/soc-team/`);
       const text = fragments.join(' ');
 
       // the title — iteration-12 anatomy: full claim in the accent, white tail
@@ -602,7 +605,7 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       }
     });
 
-    test(`/${lang}/preview/soc-deep/ section 7 — rbac down to the field: the masked column and the wire contract`, async () => {
+    test(`/${lang}/use-cases/soc-team/ section 7 — rbac down to the field: the masked column and the wire contract`, async () => {
       // census file:line (2026-12-19):
       //   - sdk http/entity-router.ts:522-556 — stripSecuredForUser, the ONE
       //     stripping point at the owner-service wire boundary: grant absent
@@ -623,9 +626,9 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
       //     have permission to view this value."
       //   - PCI DSS v4.0.1 Req 7 verbatim: "Need to know" refers to providing
       //     access to only the least amount of data needed to perform a job
-      const res = await fetch(`${BASE}/${lang}/preview/soc-deep/`);
+      const res = await fetch(`${BASE}/${lang}/use-cases/soc-team/`);
       const html = await res.text();
-      const { fragments } = await visibleText(`/${lang}/preview/soc-deep/`);
+      const { fragments } = await visibleText(`/${lang}/use-cases/soc-team/`);
       const text = fragments.join(' ');
 
       // the title — factual register: the mechanism IS the claim
@@ -679,10 +682,131 @@ describe('soc-deep preview — the ceremony proof renders with honest evidence',
     });
   }
 
-  test('scaffolding is en/it only — de/es/pt/fr preview routes must NOT exist', async () => {
-    for (const lang of ['de', 'es', 'pt', 'fr']) {
+  test('the preview is dead — /preview/soc-deep/ returns 404 in every language it ever served', async () => {
+    for (const lang of ['en', 'it']) {
       const { status } = await visibleText(`/${lang}/preview/soc-deep/`);
-      expect(status).toBe(404);
+      expect(status, `preview must be dead for ${lang}`).toBe(404);
+    }
+  });
+
+  test('the merge loses nothing — the pre-existing sections survive around the proofs', async () => {
+    // user binding 2026-12-19: "senza perdere quello che già c'è". Pins are
+    // language-independent tokens of the surviving sections:
+    //   mock window rows (shared verbatim html across languages),
+    //   compliance sample build comment + norm token,
+    //   persona nav hrefs.
+    for (const lang of ['en', 'it', 'de', 'es', 'pt', 'fr']) {
+      const res = await fetch(`${BASE}/${lang}/use-cases/soc-team/`);
+      expect(res.status, `${lang} canonical page renders`).toBe(200);
+      const html = await res.text();
+      // the mock window survives — verbatim audit rows shared across languages
+      expect(html, `${lang} mock window rows`).toContain('actor: admin@acme');
+      expect(html).toContain('before: 5000');
+      // the compliance sample survives — build comment + norm token
+      expect(html, `${lang} compliance sample`).toContain('Compliance report');
+      expect(html).toContain('ISO 27001');
+      // persona nav survives — language-independent hrefs
+      expect(html, `${lang} persona nav`).toContain('/use-cases/developer/');
+      expect(html).toContain('/use-cases/visionary-entrepreneur/');
+      // ordering — the mock window comes BEFORE the proofs, the proofs before
+      // the copy sections: index algebra on real bytes
+      const iMock = html.indexOf('actor: admin@acme');
+      const iProof = html.indexOf('data-title-accent');
+      const iSample = html.indexOf('Compliance report');
+      expect(iMock, 'mock present').toBeGreaterThan(-1);
+      expect(iProof, 'proofs present').toBeGreaterThan(-1);
+      expect(iSample, 'sample present').toBeGreaterThan(-1);
+      expect(iMock < iProof, `${lang} mock window before proofs`).toBe(true);
+      expect(iProof < iSample, `${lang} proofs before compliance sample`).toBe(true);
+    }
+  });
+
+  test('the structural proof anatomy renders in ALL SIX languages — data markers are language-independent', async () => {
+    for (const lang of ['en', 'it', 'de', 'es', 'pt', 'fr']) {
+      const res = await fetch(`${BASE}/${lang}/use-cases/soc-team/`);
+      const html = await res.text();
+      // one accent gradient per proof section — all seven
+      const accents = html.match(/data-title-accent/g) ?? [];
+      expect(accents.length, `${lang} carries all seven proof titles`).toBeGreaterThanOrEqual(7);
+      // the language-independent anatomy of every proof
+      expect(html).toContain('data-trace-waterfall');
+      expect(html).toContain('data-log-stream');
+      expect(html).toContain('data-rbac-table');
+      expect(html).toContain('data-wire-granted');
+      expect(html).toContain('data-wire-denied');
+      expect(html).toContain('data-otp-dialog');
+      expect(html).toContain('data-delete-dialog');
+    }
+  });
+
+  test('de/es/fr/pt render every proof title in their OWN language — byte-exact accents, never silent fallback', async () => {
+    // positive probes — the strongest form of the x6 contract. The accents
+    // are the user-visible headlines; a fallback-to-english failure mode
+    // shows up here immediately because the bytes would be the english ones.
+    const PROBES: Record<string, string[]> = {
+      de: [
+        'Compliance und Zeremonie',
+        'Schlüssel sterben.',
+        'Das Audit, das nicht lügen kann,',
+        'Der Report schreibt sich selbst,',
+        'Der Angreifer erfährt nichts,',
+        'Eine Trace, die ganze Wahrheit,',
+        'Die Kontrolle reicht bis zum einzelnen Feld,',
+      ],
+      es: [
+        'Cumplimiento y ceremonia',
+        'Las claves mueren.',
+        'La auditoría que no puede mentir,',
+        'El informe se escribe solo,',
+        'El atacante no descubre nada,',
+        'Una sola traza, toda la verdad,',
+        'El control llega al campo individual,',
+      ],
+      fr: [
+        'Conformité et cérémonie',
+        'Les clés meurent.',
+        "L’audit qui ne peut pas mentir,",
+        "Le rapport s’écrit tout seul,",
+        "L’attaquant ne découvre rien,",
+        'Une seule trace, toute la vérité,',
+        'Le contrôle atteint le champ individuel,',
+      ],
+      pt: [
+        'Conformidade e cerimônia',
+        'As chaves morrem.',
+        'A auditoria que não pode mentir,',
+        'O relatório se escreve sozinho,',
+        'O atacante não descobre nada,',
+        'Um só trace, toda a verdade,',
+        'O controle chega ao campo individual,',
+      ],
+    };
+    for (const [lang, accents] of Object.entries(PROBES)) {
+      const { status, fragments } = await visibleText(`/${lang}/use-cases/soc-team/`);
+      expect(status).toBe(200);
+      const text = fragments.join(' ');
+      for (const accent of accents) {
+        expect(text, `${lang} missing in-language accent: ${accent}`).toContain(accent);
+      }
+      // negative probe — the ENGLISH accents must NOT be there (fallback detector)
+      expect(text, `${lang} must not fall back to english titles`).not.toContain('Keys die.');
+      expect(text).not.toContain('The report writes itself,');
+    }
+  });
+
+  test('the invented quote is GONE — all five persona pages, all six languages', async () => {
+    // user decision 2026-12-19 (scope all-5, explicit): the fabricated
+    // testimonial dies everywhere. <blockquote> was the quote anatomy —
+    // its absence is the mechanical pin, plus the invented-role patterns.
+    for (const page of ['soc-team', 'cto', 'solution-architect', 'tech-leader', 'visionary-entrepreneur']) {
+      for (const lang of ['en', 'it', 'de', 'es', 'pt', 'fr']) {
+        const res = await fetch(`${BASE}/${lang}/use-cases/${page}/`);
+        expect(res.status, `${page}/${lang} renders`).toBe(200);
+        const html = await res.text();
+        expect(html, `${page}/${lang} carries no blockquote`).not.toContain('<blockquote');
+        expect(html).not.toMatch(/SOC lead, regulated fintech/i);
+        expect(html).not.toMatch(/—\s*(CTO|CISO|CIO|VP|Head of|lead|engineer|architect|Founder|Manager),/i);
+      }
     }
   });
 });

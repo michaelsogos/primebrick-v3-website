@@ -25,10 +25,8 @@ interface Props {
   lang: string;
 }
 const { lang } = Astro.props;
-const it = lang === 'it';
 
-const copy = it
-  ? {
+const itCopy = {
       titleAccent: 'Una traccia sola, tutta la verità,',
       titlePost: ' dall\u2019HTTP al database — la storia è già collegata.',
       hook: 'Quando indaghi segui un id solo, mai mille frammenti. Lo stesso identificativo attraversa la frontiera HTTP, viaggia dentro gli header del messaggio NATS, arriva negli span del database — e ogni riga di log lo porta già dentro.',
@@ -55,8 +53,8 @@ const copy = it
           body: 'Nessun collector in bundle, nessuna dashboard proprietaria: punti l\u2019endpoint OTLP verso Datadog, Grafana, Elastic o Splunk — tutti ingestano OTLP. L\u2019evidenza resta in casa tua, nel tuo strumento, sotto il tuo controllo.',
         },
       ],
-    }
-  : {
+    };
+const enCopy = {
       titleAccent: 'One trace, the whole truth,',
       titlePost: ' from HTTP to the database — the story is already linked.',
       hook: 'When you investigate you follow a single id, never a thousand fragments. The same identifier crosses the HTTP boundary, travels inside the NATS message headers, reaches the database spans — and every log line already carries it.',
@@ -84,6 +82,125 @@ const copy = it
         },
       ],
     };
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+      titleAccent: 'Eine Trace, die ganze Wahrheit,',
+      titlePost: ' von HTTP bis zur Datenbank — die Geschichte ist bereits verknüpft.',
+      hook: 'Wenn du untersuchst, folgst du einer einzigen ID, niemals tausend Fragmenten. Dieselbe Kennung durchquert die HTTP-Grenze, reist in den Headern der NATS-Nachricht, erreicht die Datenbank-Spans — und jede Log-Zeile trägt sie bereits in sich.',
+      para: 'Korrelation ist keine Option, die man einschaltet: der W3C-Propagator ist immer registriert, auch wenn die Telemetrie ausgeschaltet ist. Die IDs fließen weiter, die Logs bleiben verknüpfbar — und wenn du dein APM anschließt, sind die Traces bereits da.',
+      facts: [
+        {
+          lead: 'Eine ID, die ganze Geschichte.',
+          body: 'Der W3C-Traceparent tritt mit der HTTP-Anfrage ein, wird in die Header der NATS-Nachricht injiziert, vom Consumer extrahiert: der Microservice-Span ist ein KIND des HTTP-Spans, kein Cousin, den man raten muss. Die Verwandtschaft ist mechanisch, sie existiert einfach.',
+        },
+        {
+          lead: 'Die Logs tragen die Trace in sich.',
+          body: 'Jede Log-Zeile trägt trace_id und span_id, wenn eine Trace aktiv ist — nicht durch Entwicklerdisziplin, sondern durch Konstruktion des Loggers. Das json-Format ist für SIEM-Pipelines gebaut: lies eine ID, finde die ganze Geschichte.',
+        },
+        {
+          lead: 'Aus heißt nicht blind.',
+          body: 'Deaktivierte Telemetrie bedeutet null Exporter-Overhead — aber Propagation und Korrelation funktionieren weiter. Die IDs fließen trotzdem: wenn du den Collector einschaltest, ist die Vergangenheit nicht verloren, weil der Mechanismus nie stehen geblieben ist.',
+        },
+        {
+          lead: 'Eine Konfiguration, heiß.',
+          body: 'Telemetrie wird an einem einzigen Punkt konfiguriert — der Tabelle der geteilten Konfigurationen — und die Pipeline baut sich ohne Prozessneustarts neu: der NATS-Broadcast verteilt sie an die Flotte, jeder Service wendet sie live erneut an.',
+        },
+        {
+          lead: 'Dein SIEM, nicht unseres.',
+          body: 'Kein gebündelter Collector, keine proprietären Dashboards: du richtest den OTLP-Endpunkt auf Datadog, Grafana, Elastic oder Splunk — alle nehmen OTLP entgegen. Die Evidenz bleibt in deinem Haus, in deinem Werkzeug, unter deiner Kontrolle.',
+        },
+      ],
+    },
+  es: {
+      titleAccent: 'Una sola traza, toda la verdad,',
+      titlePost: ' de HTTP a la base de datos — la historia ya está conectada.',
+      hook: 'Cuando investigas sigues un solo id, nunca mil fragmentos. El mismo identificador cruza la frontera HTTP, viaja dentro de las cabeceras del mensaje NATS, llega a los spans de la base de datos — y cada línea de log ya lo lleva dentro.',
+      para: 'La correlación no es una opción que se enciende: el propagador W3C está registrado siempre, incluso cuando la telemetría está apagada. Los ids siguen fluyendo, los logs permanecen conectables — y cuando conectas tu APM, las trazas ya están ahí.',
+      facts: [
+        {
+          lead: 'Un id, toda la historia.',
+          body: 'El traceparent W3C entra con la petición HTTP, se inyecta en las cabeceras del mensaje NATS, lo extrae el consumer: el span del microservicio es HIJO del span HTTP, no un primo que hay que adivinar. El parentesco es mecánico, simplemente existe.',
+        },
+        {
+          lead: 'Los logs llevan la traza dentro.',
+          body: 'Cada línea de log lleva trace_id y span_id cuando una traza está activa — no por disciplina de los desarrolladores, por construcción del logger. El formato json está pensado para pipelines SIEM: lee un id, encuentra la historia entera.',
+        },
+        {
+          lead: 'Apagado no significa ciego.',
+          body: 'telemetría deshabilitada significa cero overhead de los exporters — pero la propagación y la correlación siguen funcionando. Los ids fluyen de todos modos: cuando enciendes el collector, el pasado no se pierde porque el mecanismo nunca se detuvo.',
+        },
+        {
+          lead: 'Una configuración, en caliente.',
+          body: 'La telemetría se configura en un solo punto — la tabla de configuraciones compartidas — y la pipeline se regenera sin reiniciar procesos: el broadcast NATS la distribuye a la flota, cada servicio la reaplica en vivo.',
+        },
+        {
+          lead: 'Tu SIEM, no el nuestro.',
+          body: 'Ningún collector en bundle, ninguna dashboard propietaria: apuntas el endpoint OTLP hacia Datadog, Grafana, Elastic o Splunk — todos ingieren OTLP. La evidencia se queda en tu casa, en tu herramienta, bajo tu control.',
+        },
+      ],
+    },
+  pt: {
+      titleAccent: 'Um só trace, toda a verdade,',
+      titlePost: ' do HTTP ao banco de dados — a história já está conectada.',
+      hook: 'Ao investigar você segue um único id, nunca mil fragmentos. O mesmo identificador atravessa a fronteira HTTP, viaja dentro dos headers da mensagem NATS, chega aos spans do banco de dados — e cada linha de log já o carrega dentro.',
+      para: 'Correlação não é uma opção que se liga: o propagador W3C está registrado sempre, mesmo com a telemetria desligada. Os ids continuam fluindo, os logs permanecem conectáveis — e quando você conecta seu APM, os traces já estão lá.',
+      facts: [
+        {
+          lead: 'Um id, toda a história.',
+          body: 'O traceparent W3C entra com a requisição HTTP, é injetado nos headers da mensagem NATS, extraído pelo consumer: o span do microsserviço é FILHO do span HTTP, não um primo que você precisa adivinhar. O parentesco é mecânico, simplesmente existe.',
+        },
+        {
+          lead: 'Os logs carregam o trace dentro.',
+          body: 'Cada linha de log carrega trace_id e span_id quando um trace está ativo — não por disciplina dos desenvolvedores, por construção do logger. O formato json é pensado para pipelines SIEM: leia um id, encontre a história inteira.',
+        },
+        {
+          lead: 'Desligado não quer dizer cego.',
+          body: 'telemetria desabilitada significa zero overhead dos exporters — mas propagação e correlação continuam funcionando. Os ids fluem mesmo assim: quando você liga o collector, o passado não está perdido porque o mecanismo nunca parou.',
+        },
+        {
+          lead: 'Uma configuração, quente.',
+          body: 'A telemetria se configura em um ponto só — a tabela de configurações compartilhadas — e a pipeline se regenera sem reiniciar processos: o broadcast NATS a distribui para a frota, cada serviço a reaplica ao vivo.',
+        },
+        {
+          lead: 'Seu SIEM, não o nosso.',
+          body: 'Nenhum collector embutido, nenhuma dashboard proprietária: você aponta o endpoint OTLP para Datadog, Grafana, Elastic ou Splunk — todos ingerem OTLP. A evidência fica na sua casa, na sua ferramenta, sob seu controle.',
+        },
+      ],
+    },
+  fr: {
+      titleAccent: 'Une seule trace, toute la vérité,',
+      titlePost: ' de HTTP à la base de données — l\u2019histoire est déjà reliée.',
+      hook: 'Quand vous enquêtez, vous suivez un seul id, jamais mille fragments. Le même identifiant franchit la frontière HTTP, voyage dans les en-têtes du message NATS, arrive dans les spans de la base de données — et chaque ligne de log le porte déjà.',
+      para: 'La corrélation n\u2019est pas une option qu\u2019on allume : le propagateur W3C est enregistré en permanence, même quand la télémétrie est éteinte. Les ids continuent de circuler, les logs restent reliés — et quand vous branchez votre APM, les traces sont déjà là.',
+      facts: [
+        {
+          lead: 'Un id, toute l\u2019histoire.',
+          body: 'Le traceparent W3C entre avec la requête HTTP, est injecté dans les en-têtes du message NATS, extrait par le consumer : le span du microservice est ENFANT du span HTTP, pas un cousin qu\u2019il faut deviner. La parenté est mécanique, elle existe simplement.',
+        },
+        {
+          lead: 'Les logs portent la trace dedans.',
+          body: 'Chaque ligne de log porte trace_id et span_id quand une trace est active — pas par discipline des développeurs, par construction du logger. Le format json est pensé pour les pipelines SIEM : lisez un id, trouvez l\u2019histoire entière.',
+        },
+        {
+          lead: 'Éteint ne veut pas dire aveugle.',
+          body: 'télémétrie désactivée signifie zéro overhead des exporters — mais propagation et corrélation continuent de fonctionner. Les ids circulent quand même : quand vous allumez le collector, le passé n\u2019est pas perdu parce que le mécanisme ne s\u2019est jamais arrêté.',
+        },
+        {
+          lead: 'Une configuration, à chaud.',
+          body: 'La télémétrie se configure en un seul point — la table des configurations partagées — et la pipeline se régénère sans redémarrer les processus : le broadcast NATS la distribue à la flotte, chaque service la réapplique en direct.',
+        },
+        {
+          lead: 'Votre SIEM, pas le nôtre.',
+          body: 'Aucun collector embarqué, aucun dashboard propriétaire : vous pointez l\u2019endpoint OTLP vers Datadog, Grafana, Elastic ou Splunk — tous ingèrent OTLP. La preuve reste chez vous, dans votre outil, sous votre contrôle.',
+        },
+      ],
+    },
+};
+const copy = COPY[lang] ?? COPY.en;
 
 // the stereotyped waterfall — census-verbatim shapes. The victim flow is the
 // cross-section stereotype: the customer update whose audit row is written in
