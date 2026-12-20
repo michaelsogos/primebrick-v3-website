@@ -12,6 +12,7 @@
  * Same ratified layout as the caching proof section.
  */
 import DocChrome from './doc-chrome.astro';
+import PolyglotCodeTabs from '../../svelte/PolyglotCodeTabs.svelte';
 
 interface Props { lang: string }
 const { lang } = Astro.props;
@@ -200,6 +201,9 @@ const COPY: Record<string, CopyShape> = {
 };
 
 const copy = COPY[lang] ?? COPY.en;
+const pyComment = (text: string) => text.replace(/^\/\/\s*/, '# ');
+const pyWinNoteA = pyComment(copy.winNoteA);
+const pyWinNoteB = pyComment(copy.winNoteB);
 ---
 
 <section data-sse-proof class="px-6 py-24">
@@ -221,7 +225,8 @@ const copy = COPY[lang] ?? COPY.en;
         <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(34,211,238,0.3); background: rgba(34,211,238,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #67e8f9;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
           <DocChrome path="/sdk/dev/sse-standard" />
-          <pre data-sse-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+          <PolyglotCodeTabs client:load id="sse-route" lang={lang}>
+            <pre slot="ts" data-sse-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
 <div style="white-space: pre;">&lbrace;</div>
 <div style="white-space: pre;">  method: <span class="text-emerald-400">"POST"</span>,</div>
 <div style="white-space: pre;">  path: <span class="text-emerald-400">"/api/v1/actions/ai-chat"</span>,</div>
@@ -235,6 +240,21 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">  &rbrace;,</div>
 <div style="white-space: pre;">&rbrace;</div>
 </pre>
+            <pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">async def</span> <span class="text-sky-300">ai_chat</span>(ctx):</div>
+<div style="white-space: pre;">    sse = ctx[<span class="text-emerald-400">"sse"</span>]  <span class="text-slate-500">&#32;{pyWinNoteB}</span></div>
+<div style="white-space: pre;">    sse.<span class="text-sky-300">send</span>(&lbrace;<span class="text-emerald-400">"event"</span>: <span class="text-emerald-400">"text-delta"</span>, <span class="text-emerald-400">"data"</span>: &lbrace;<span class="text-emerald-400">"text"</span>: text&rbrace;&rbrace;)</div>
+<div style="white-space: pre;">    ...</div>
+<div style="white-space: pre;">    sse.<span class="text-sky-300">close</span>()</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;">route = RpcRoute(</div>
+<div style="white-space: pre;">    method=<span class="text-emerald-400">"POST"</span>,</div>
+<div style="white-space: pre;">    path=<span class="text-emerald-400">"/api/v1/actions/ai-chat"</span>,</div>
+<div style="white-space: pre;">    streaming=<span class="text-emerald-400">"sse"</span>,  <span class="text-slate-500">&#32;{pyWinNoteA}</span></div>
+<div style="white-space: pre;">    handler=ai_chat,</div>
+<div style="white-space: pre;">)</div>
+</pre>
+          </PolyglotCodeTabs>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
         <div class="mt-3" data-sse-flow style="position: relative; padding: 4px 0 96px;">

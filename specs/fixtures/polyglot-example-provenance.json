@@ -1,0 +1,113 @@
+{
+  "openapi-source": {
+    "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi",
+    "artifact": "src/components/use-cases/dev/openapi-proof.astro",
+    "languages": {
+      "ts": {
+        "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi",
+        "symbols": ["@Entity", "Deletable", "Auditable", "@Key", "@Unique", "@Column", "makeServiceRoutes"],
+        "local_refs": [
+          { "repo": "primebrick-dal-v3", "path": "src/meta/entity-decorators.ts", "line": 585, "contains": "export function Entity" },
+          { "repo": "primebrick-v3-sdk", "path": "src/http/service-routes.ts", "line": 132, "contains": "export function makeServiceRoutes" }
+        ]
+      },
+      "py": {
+        "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi",
+        "symbols": ["Column", "EntityDecl", "AUDIT_CREATED_AT", "DELETABLE_DELETED_AT", "make_service_routes"],
+        "local_refs": [
+          { "repo": "primebrick-v3-dal-py", "path": "src/primebrick_dal/entity.py", "line": 37, "contains": "class Column" },
+          { "repo": "primebrick-v3-dal-py", "path": "src/primebrick_dal/entity.py", "line": 103, "contains": "class EntityDecl" },
+          { "repo": "primebrick-v3-sdk-py", "path": "src/primebrick_sdk/service_routes.py", "line": 91, "contains": "def make_service_routes" }
+        ]
+      }
+    }
+  },
+  "sse-route": {
+    "meaning_key": "declared_sse_route_receives_a_stream_writer",
+    "artifact": "src/components/use-cases/dev/sse-proof.astro",
+    "languages": {
+      "ts": {
+        "meaning_key": "declared_sse_route_receives_a_stream_writer",
+        "symbols": ["streaming", "sse", "ctx.sse", "send", "close"],
+        "local_refs": [
+          { "repo": "primebrick-us-v3", "path": "nimue/src/controllers/http/composite-route.ts", "line": 84, "contains": "streaming: \"sse\"" },
+          { "repo": "primebrick-v3-sdk", "path": "src/http/rpc-router.ts", "line": 147, "contains": "sse?: SseWriter" }
+        ]
+      },
+      "py": {
+        "meaning_key": "declared_sse_route_receives_a_stream_writer",
+        "symbols": ["RpcRoute", "streaming", "ctx[\"sse\"]", "send", "close"],
+        "local_refs": [
+          { "repo": "primebrick-v3-sdk-py", "path": "src/primebrick_sdk/rpc_router.py", "line": 173, "contains": "streaming: str" },
+          { "repo": "primebrick-v3-sdk-py", "path": "src/primebrick_sdk/rpc_router.py", "line": 452, "contains": "if route.streaming == \"sse\"" }
+        ]
+      }
+    }
+  },
+  "typed-errors": {
+    "meaning_key": "business_logic_raises_a_complete_machine_readable_validation_error",
+    "artifact": "src/components/use-cases/dev/errors-proof.astro",
+    "languages": {
+      "ts": {
+        "meaning_key": "business_logic_raises_a_complete_machine_readable_validation_error",
+        "symbols": ["ValidationError", "internal_code", "extra", "issues"],
+        "local_refs": [
+          { "repo": "primebrick-v3-sdk", "path": "src/http/rpc-router.ts", "line": 407, "contains": "export class ValidationError" }
+        ]
+      },
+      "py": {
+        "meaning_key": "business_logic_raises_a_complete_machine_readable_validation_error",
+        "symbols": ["ValidationError", "internal_code", "extra", "issues"],
+        "local_refs": [
+          { "repo": "primebrick-v3-sdk-py", "path": "src/primebrick_sdk/rpc_router.py", "line": 49, "contains": "class ValidationError" }
+        ]
+      }
+    }
+  },
+  "s3-client": {
+    "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint",
+    "artifact": "src/components/use-cases/dev/s3-proof.astro",
+    "languages": {
+      "ts": {
+        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint",
+        "symbols": ["S3Client", "PutObjectCommand", "endpoint", "forcePathStyle", "Bucket", "Key", "Body"],
+        "local_refs": [
+          { "repo": "primebrick-workspace", "path": "scripts/object-storage-s4-4.test.mjs", "line": 88, "contains": "new S3Client" },
+          { "repo": "primebrick-workspace", "path": "scripts/object-storage-s4-4.test.mjs", "line": 98, "contains": "new PutObjectCommand" }
+        ]
+      },
+      "py": {
+        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint",
+        "symbols": ["boto3.client", "endpoint_url", "Config", "addressing_style", "put_object", "Bucket", "Key", "Body"],
+        "external_refs": [
+          {
+            "kind": "package-probe",
+            "label": "boto3 1.44.20 empirical constructor/model probe, 2026-12-20",
+            "note": "Installed in temp outside the repo; client accepted endpoint_url/region_name/Config(s3={addressing_style:path}); put_object exposed Body, Bucket and Key."
+          },
+          {
+            "kind": "vendor-documentation",
+            "label": "boto3 S3 put_object reference",
+            "url": "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/client/put_object.html"
+          }
+        ]
+      },
+      "cs": {
+        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint",
+        "symbols": ["AmazonS3Config", "ServiceURL", "ForcePathStyle", "AuthenticationRegion", "AmazonS3Client", "PutObjectRequest", "PutObjectAsync", "InputStream"],
+        "external_refs": [
+          {
+            "kind": "package-probe",
+            "label": "AWSSDK.S3 4.1.4.2 compile probe in primebrick-v3-sdk-cs:dev, 2026-12-20",
+            "note": "Compiled with 0 warnings/0 errors: AmazonS3Config ServiceURL/ForcePathStyle/AuthenticationRegion, AmazonS3Client credentials constructor, PutObjectRequest InputStream and await PutObjectAsync."
+          },
+          {
+            "kind": "vendor-documentation",
+            "label": "AWS SDK for .NET S3 documentation",
+            "url": "https://docs.aws.amazon.com/sdkfornet/v3/apidocs/items/S3/NS3.html"
+          }
+        ]
+      }
+    }
+  }
+}
