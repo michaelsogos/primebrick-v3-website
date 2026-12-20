@@ -112,7 +112,7 @@ const ROWS = it
 ---
 
 <section class="px-6 py-14" data-proof="cost-structure">
-  <div class="mx-auto max-w-7xl">
+  <div class="mx-auto max-w-5xl">
   <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
     <span data-title-accent style="background-image: linear-gradient(90deg, #4ade80, #16a34a); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
   </h2>
@@ -124,14 +124,6 @@ const ROWS = it
         <strong class="proof-hook">{copy.hook}</strong><br />
         {copy.para}
       </p>
-      <dl class="proof-facts">
-        {copy.facts.map((fact) => (
-          <div class="proof-fact" style="border-left: 2px solid rgba(74, 222, 128, 0.35); padding-left: 0.9rem;">
-            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
-            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
-          </div>
-        ))}
-      </dl>
     </div>
 
     <!-- right column — the honest cost table, recreated -->
@@ -184,6 +176,15 @@ const ROWS = it
       </div>
     </div>
   </div>
+
+  <dl class="proof-facts">
+    {copy.facts.map((fact) => (
+      <div class="proof-fact" style="border-left: 2px solid rgba(74, 222, 128, 0.35); padding-left: 0.9rem;">
+        <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+        <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+      </div>
+    ))}
+  </dl>
   </div>
 </section>
 
@@ -200,7 +201,7 @@ const ROWS = it
   }
 
   .proof-facts {
-    margin: 1.4rem 0 0;
+    margin: 1.6rem 0 0;
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -210,7 +211,7 @@ const ROWS = it
     .proof-facts {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.1rem 1.6rem;
+      gap: 1.2rem 2rem;
       align-items: start;
     }
   }

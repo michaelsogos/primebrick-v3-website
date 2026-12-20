@@ -222,12 +222,21 @@ describe('cto-deep preview — compact density geometry (iteration 2)', () => {
         const slice = sectionSlice(html, id);
         expect(slice).toContain('px-6 py-14');
         expect(slice).not.toContain('py-24');
-        expect(slice).toContain('max-w-7xl');
-        expect(slice).not.toContain('max-w-5xl');
+        // iteration 4: user directive — the width language of the site is
+        // max-w-5xl everywhere (visionary canonical, home, use-cases pages).
+        // The iteration-2 widening to max-w-7xl destroyed section widths;
+        // reverted to the canonical width. The height cure that remains is
+        // the dead-space kill, never the width break.
+        expect(slice).toContain('max-w-5xl');
+        expect(slice).not.toContain('max-w-7xl');
         expect(slice).toContain('items-start');
         expect(slice).not.toContain('items-stretch');
         expect(slice).toContain('proof-facts');
-        expect(slice).not.toContain('flex-direction: column; gap: 1.1rem;');
+        // iteration 4 final geometry (browser-verified before implementation):
+        // facts flow full-width BELOW the copy+panel grid — in document order
+        // they must come after the recreation, never inside the copy column
+        // where they inflate it into the dead-space driver.
+        expect(slice.indexOf('proof-facts')).toBeGreaterThan(slice.indexOf('data-proof-recreation'));
       });
     }
   }
@@ -246,8 +255,10 @@ describe('cto-deep preview — compact density geometry (iteration 2)', () => {
       const src = readFileSync(`src/components/preview/cto/${f}`, 'utf-8');
       expect(src, `${f} re-inflates with min-height`).not.toContain('min-height: 100%');
       expect(src, `${f} re-inflates with height`).not.toContain('height: 100%');
-      // the responsive two-column facts density rule must exist
-      expect(src, `${f} missing facts density grid`).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))');
+      // iteration 4 final geometry: facts flow full-width below the grid in
+      // a two-column layout — correct at full width (unlike inside the narrow
+      // copy column, where it crammed them into tall skinny rows).
+      expect(src, `${f} missing the full-width facts grid`).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))');
     }
   });
 });
