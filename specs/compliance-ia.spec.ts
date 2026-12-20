@@ -125,6 +125,73 @@ describe('overview /compliance/ — the L1 catalog in all six languages', () => 
   }
 });
 
+describe('overview /compliance/ — the family stamp (P29 deep treatment)', () => {
+  // user verbatim 2026-12-20: "non presentarmi una pagina così vuota dopo che
+  // hai visto come abbiamo fatto le altre" — the overview rises to the sector
+  // stamp: super-hero, family proof section, honest note, closing gradient.
+  const TAGLINE: Record<string, string> = {
+    en: 'Zero adjectives', it: 'Zero aggettivi', de: 'Null Adjektive',
+    fr: 'Zéro adjectif', es: 'Cero adjetivos', pt: 'Zero adjetivos',
+  };
+  const FAMILY_TITLE: Record<string, string> = {
+    en: 'One construction, twenty-nine', it: 'Una costruzione sola, ventinove', de: 'Eine Konstruktion, neunundzwanzig',
+    fr: 'Une seule construction, vingt-neuf', es: 'Una sola construcción, veintinueve', pt: 'Uma só construção, vinte e nove',
+  };
+  const P2_TITLE: Record<string, string> = {
+    en: 'Memory that cannot be rewritten', it: 'Memoria che non si riscrive', de: 'Gedächtnis, das sich nicht umschreiben lässt',
+    fr: 'Une mémoire qui ne se réécrit pas', es: 'Memoria que no se reescribe', pt: 'Memória que não se reescreve',
+  };
+  const P3_TITLE: Record<string, string> = {
+    en: 'The backup is ciphertext', it: 'Il backup è ciphertext', de: 'Das Backup ist Ciphertext',
+    fr: 'La sauvegarde est du ciphertext', es: 'El backup es ciphertext', pt: 'O backup é ciphertext',
+  };
+  const HONEST: Record<string, string> = {
+    en: 'certifications are issued to organizations by auditors', it: 'emesse alle organizzazioni dagli auditor',
+    de: 'werden Organisationen von Auditoren ausgestellt', fr: 'délivrées aux organisations par des auditeurs',
+    es: 'las emiten los auditores para las organizaciones', pt: 'emitidas para organizações por auditores',
+  };
+  const CLOSING: Record<string, string> = {
+    en: 'Mechanisms are built.', it: 'I meccanismi si costruiscono.', de: 'Mechanismen werden gebaut.',
+    fr: 'Les mécanismes se construisent.', es: 'Los mecanismos se construyen.', pt: 'Os mecanismos constroem-se.',
+  };
+  const SEC_TAGLINE: Record<string, string> = {
+    en: 'Every framework demands proof', it: 'Ogni framework chiede una prova', de: 'Jedes Framework verlangt einen Beweis',
+    fr: 'Chaque framework exige une preuve', es: 'Cada framework exige una prueba', pt: 'Cada framework exige uma prova',
+  };
+  const VERDICT: Record<string, string> = {
+    en: 'four answers every framework shares', it: 'quattro risposte che ogni framework condivide',
+    de: 'vier Antworten, die jedes Framework teilt', fr: 'quatre réponses que chaque cadre partage',
+    es: 'cuatro respuestas que cada marco comparte', pt: 'quatro respostas que cada framework partilha',
+  };
+
+  for (const lang of LANGS) {
+    test(`/${lang}/compliance/ carries the stamp: tagline, pillars, honest note, taglines, closing`, async () => {
+      const { status, fragments } = await visibleText(`/${lang}/compliance/`);
+      expect(status).toBe(200);
+      const text = fragments.join(' ');
+      expect(text, 'super-hero tagline missing').toContain(TAGLINE[lang]);
+      expect(text, 'family proof title missing').toContain(FAMILY_TITLE[lang]);
+      expect(text, 'pillar P2 (the stream) missing').toContain(P2_TITLE[lang]);
+      expect(text, 'pillar P3 (the envelope) missing').toContain(P3_TITLE[lang]);
+      expect(text, 'honest family note missing').toContain(HONEST[lang]);
+      expect(text, 'sector tagline missing from elevated headers').toContain(SEC_TAGLINE[lang]);
+      expect(text, 'pillars visual verdict missing').toContain(VERDICT[lang]);
+      expect(text, 'closing thesis missing').toContain(CLOSING[lang]);
+    });
+
+    test(`/${lang}/compliance/ geometry — the family proof renders before the catalog tiles`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/`);
+      const html = await res.text();
+      const iProof = html.indexOf(VERDICT[lang]);
+      const iTiles = html.indexOf(`href="/${lang}/compliance/privacy/#gdpr"`);
+      expect(iProof, 'pillars visual verdict must render').toBeGreaterThan(-1);
+      expect(iTiles, 'the catalog tiles must render').toBeGreaterThan(-1);
+      expect(iProof, 'the family proof must precede the catalog — doctrine first, navigation after').toBeLessThan(iTiles);
+      expect(html, 'the closing block carries the canon attribute').toContain('data-closing');
+    });
+  }
+});
+
 describe('sector page /compliance/privacy/ — super-hero + series of section heroes', () => {
   for (const lang of LANGS) {
     test(`/${lang}/compliance/privacy/ renders 200 with sector hero and all 6 sections`, async () => {
