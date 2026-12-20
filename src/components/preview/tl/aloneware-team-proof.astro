@@ -1,0 +1,184 @@
+---
+/**
+ * PREVIEW tl-deep — proof 5: aloneware in the tech-leader voice (en/it inline).
+ *
+ * Evidence discipline (same truth-pack as the ratified aloneware chapters):
+ *   - Censuswide study, 851 senior decision-makers, 8 countries, December 2026,
+ *     commissioned by Appian — attribution is part of the honesty
+ *   - GitClear, 623M changes analyzed — commissioned by nobody, it is the real code
+ * The persona translation: the tech leader's team ALREADY writes with AI tools
+ * every day — the question is not whether, it is inside which structure.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'Your team already writes with AI',
+  titlePost: ' — inside which structure?',
+  hook: 'This is not a forecast and it is not a policy question: your developers are using AI coding tools today, on your codebase, right now. The only decision still open is whether the generated code lands inside a structure that absorbs it — or inside one that amplifies it.',
+  para: 'Generated code is fast to write and slow to own: it duplicates instead of reusing, it invents local conventions instead of inheriting them, and it is never written twice the same way. Inside a structure like Primebrick the blast radius is bounded — the enforcement paths, the audit wiring and the contract generation constrain what any code can become, whoever or whatever wrote it. The question is not whether your team writes with AI. The question is what the AI-written code becomes the day after it is merged.',
+  stats: [
+    { num: '71%', label: 'faster to write, slower to market' },
+    { num: '82%', label: 'at least a tenth of innovation budget on repairs' },
+    { num: '73%', label: 'a shared architectural base would control TCO' },
+    { num: '×10', label: 'duplicated blocks in two years — real code' },
+  ],
+  evidenceLead: 'Where these numbers come from.',
+  evidence:
+    'The percentages are from a Censuswide study — 851 senior decision-makers, 8 countries — commissioned by Appian: a vendor with an interest, and we tell you because evaluating sources is part of your job. The GitClear numbers, instead, were commissioned by nobody: 623 million real changes analyzed, duplication up tenfold in two years, refactoring down 70%. The speed is in the writing; the cost is in the owning.',
+  closingLead: 'What this means for your team.',
+  closing:
+    'You cannot policy your way out of AI-generated code — your team will not slow down, and should not. What you can do is choose the structure it lands in: one where permissions, audit and contracts are enforced by construction, so the difference between senior-written and machine-written code stops being a risk you manage and becomes a detail you observe.',
+  statsCaption: 'Censuswide December 2026 (851 decision-makers, 8 countries) · GitClear, 623M changes',
+};
+const itCopy = {
+  titleAccent: 'Il tuo team scrive già con l\u2019AI',
+  titlePost: ' — dentro quale struttura?',
+  hook: 'Non è una previsione e non è una questione di policy: i tuoi sviluppatori usano strumenti di coding AI oggi, sulla tua codebase, adesso. L\u2019unica decisione ancora aperta è se il codice generato atterra dentro una struttura che lo assorbe — o dentro una che lo amplifica.',
+  para: 'Il codice generato è veloce da scrivere e lento da possedere: duplica invece di riusare, inventa convenzioni locali invece di ereditarle, e non viene mai scritto due volte nello stesso modo. Dentro una struttura come Primebrick il raggio d\u2019esplosione è delimitato — i percorsi di enforcement, il cablaggio dell\u2019audit e la generazione dei contratti vincolano ciò che qualsiasi codice può diventare, chiunque o qualunque cosa l\u2019abbia scritto. La domanda non è se il tuo team scrive con l\u2019AI. La domanda è cosa diventa il codice scritto dall\u2019AI il giorno dopo il merge.',
+  stats: [
+    { num: '71%', label: 'più veloce da scrivere, più lento sul mercato' },
+    { num: '82%', label: 'almeno un decimo del budget innovazione a riparare' },
+    { num: '73%', label: 'una base architetturale condivisa controllerebbe il TCO' },
+    { num: '×10', label: 'blocchi duplicati in due anni — codice reale' },
+  ],
+  evidenceLead: 'Da dove vengono questi numeri.',
+  evidence:
+    'Le percentuali vengono da uno studio Censuswide — 851 decisori senior, 8 paesi — commissionato da Appian: un vendor con un interesse, e te lo diciamo perché valutare le fonti fa parte del tuo lavoro. I numeri di GitClear invece non li ha commissionati nessuno: 623 milioni di modifiche reali analizzate, duplicazione decuplicata in due anni, refactoring crollato del 70%. La velocità è nello scrivere; il costo è nel possedere.',
+  closingLead: 'Cosa significa per il tuo team.',
+  closing:
+    'Non puoi uscire dal codice generato dall\u2019AI a colpi di policy — il tuo team non rallenterà, e non dovrebbe. Quello che puoi fare è scegliere la struttura in cui atterra: una dove permessi, audit e contratti sono enforced per costruzione, così la differenza tra codice scritto da un senior e codice scritto da una macchina smette di essere un rischio da gestire e diventa un dettaglio da osservare.',
+  statsCaption: 'Censuswide dicembre 2026 (851 decisori, 8 paesi) · GitClear, 623M modifiche',
+};
+const copy = lang === 'it' ? itCopy : enCopy;
+---
+
+<section class="px-6 py-24" data-proof="aloneware-team">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+          <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{copy.evidenceLead}</dt>
+          <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{copy.evidence}</dd>
+        </div>
+        <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+          <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{copy.closingLead}</dt>
+          <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{copy.closing}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="aloneware-team">
+
+        <div class="paper">
+          <div class="stats-grid">
+            {copy.stats.map((s) => (
+              <div class="stat-card">
+                <span class="stat-num">{s.num}</span>
+                <span class="stat-label">{s.label}</span>
+              </div>
+            ))}
+          </div>
+          <div class="paper-caption">{copy.statsCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(251, 191, 36, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+    height: 100%;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.27cqi;
+    flex: 1;
+  }
+  .stat-card {
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-top: 3px solid rgba(251, 191, 36, 0.5);
+    border-radius: 1.36cqi;
+    padding: 2.73cqi 2.27cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 1.36cqi;
+    justify-content: center;
+  }
+  .stat-num {
+    font-size: 6.37cqi;
+    font-weight: 700;
+    color: #fcd34d;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  .stat-label {
+    font-size: 2.39cqi;
+    color: #94a3b8;
+    line-height: 1.4;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .paper-caption {
+    font-size: 2.39cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>

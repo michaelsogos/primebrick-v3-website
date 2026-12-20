@@ -1,0 +1,207 @@
+---
+/**
+ * PREVIEW tl-deep — proof 4: honest onboarding (en/it inline copy).
+ *
+ * Census verdict: the old dashboard claimed 'Onboarding time: 2 hours to first
+ * PR' — a fabricated metric presented as measured. It stays dead. The honest
+ * substance that survives: one pattern to learn, the same shape everywhere,
+ * real convention docs (docs/ai/data-model-conventions.md, .devin/rules/).
+ * Copy discipline: no timeboxes, no percentages, no fabricated measurements.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'One pattern to learn',
+  titlePost: ' — not fifty.',
+  hook: 'We will not tell you how many hours onboarding takes: we have not measured it, and any page quoting you a precise number has not measured it either. What we can tell you is what there is to learn — because it is structural, and it can be counted.',
+  para: 'In a typical stack the new hire learns the framework, then the team\u2019s ORM habits, then the team\u2019s API habits, then the team\u2019s permission habits, then the team\u2019s audit habits — each a living oral tradition, different in every module. In Primebrick there is one shape: the entity declares schema, contract and audit; the module registers itself; the endpoint follows the same enforcement path as every other. Once you have read one, you have read the shape of all of them — the same shape everywhere, including the parts of the platform you have never opened.',
+  facts: [
+    {
+      lead: 'The path is real, and short to describe.',
+      body: 'Clone the platform, bring it up with the real compose files, open one entity, write your own following the same shape. The generation machinery produces the API, the audit wiring and the migration — the developer wrote the meaning, not the plumbing.',
+    },
+    {
+      lead: 'Conventions exist as documents — where documents belong.',
+      body: 'The data-model conventions are written down, precise and enforced by the machinery that reads the entities. The document describes the machine; the machine does not depend on anyone having read it.',
+    },
+    {
+      lead: 'Seniority transfers differently here.',
+      body: 'What a senior knows in a normal codebase — where the traps are, which module violates which convention — is mostly absent, because the traps are closed by construction. The seniority your team builds is domain knowledge, not archaeology.',
+    },
+  ],
+  paperHeader: 'the real path — no timer attached',
+  steps: [
+    { step: '01', what: 'clone, run the real compose files — the platform comes up' },
+    { step: '02', what: 'read one entity — schema, contract, audit in one scroll' },
+    { step: '03', what: 'write your own entity, same shape — the machinery generates the rest' },
+    { step: '04', what: 'the next module you open is the same shape everywhere' },
+  ],
+  paperCaption: 'no fabricated timer: what scales is the pattern, not the promise',
+};
+const itCopy = {
+  titleAccent: 'Un pattern da imparare',
+  titlePost: ' — non cinquanta.',
+  hook: 'Non ti diremo quante ore dura l\u2019onboarding: non l\u2019abbiamo misurato, e qualsiasi pagina che ti citi un numero preciso non l\u2019ha misurato nemmeno lei. Quello che possiamo dirti è cosa c\u2019è da imparare — perché è strutturale, e si può contare.',
+  para: 'In uno stack tipico il nuovo assunto impara il framework, poi le abitudini ORM del team, poi le abitudini API, poi le abitudini sui permessi, poi quelle sull\u2019audit — ognuna una tradizione orale vivente, diversa in ogni modulo. In Primebrick c\u2019è una forma sola: la entity dichiara schema, contratto e audit; il modulo si registra da solo; l\u2019endpoint segue lo stesso percorso di enforcement di tutti gli altri. Quando ne hai letta una, hai letto la forma di tutte — la stessa forma ovunque, incluse le parti della piattaforma che non hai mai aperto.',
+  facts: [
+    {
+      lead: 'Il percorso è reale, e corto da descrivere.',
+      body: 'Clona la piattaforma, falla salire con i compose file veri, apri una entity, scrivi la tua seguendo la stessa forma. La macchina di generazione produce API, cablaggio audit e migrazione — lo sviluppatore ha scritto il significato, non l\u2019impianto idraulico.',
+    },
+    {
+      lead: 'Le convenzioni esistono come documenti — dove i documenti devono stare.',
+      body: 'Le convenzioni del data model sono scritte, precise, e fatte rispettare dalla macchina che legge le entity. Il documento descrive la macchina; la macchina non dipende dal fatto che qualcuno l\u2019abbia letto.',
+    },
+    {
+      lead: 'La seniority si trasferisce in modo diverso qui.',
+      body: 'Quello che un senior sa in una codebase normale — dove sono le trappole, quale modulo viola quale convenzione — è per lo più assente, perché le trappole sono chiuse per costruzione. La seniority che il tuo team costruisce è conoscenza del dominio, non archeologia.',
+    },
+  ],
+  paperHeader: 'il percorso vero — senza timer attaccato',
+  steps: [
+    { step: '01', what: 'clona, lancia i compose file veri — la piattaforma sale' },
+    { step: '02', what: 'leggi una entity — schema, contratto, audit in una schermata' },
+    { step: '03', what: 'scrivi la tua entity, stessa forma — la macchina genera il resto' },
+    { step: '04', what: 'il prossimo modulo che apri è la stessa forma ovunque' },
+  ],
+  paperCaption: 'nessun timer inventato: ciò che scala è il pattern, non la promessa',
+};
+const copy = lang === 'it' ? itCopy : enCopy;
+---
+
+<section class="px-6 py-24" data-proof="onboarding-honest">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="onboarding-honest">
+
+        <div class="paper">
+          <div class="paper-header">
+            <span class="paper-brand">{copy.paperHeader}</span>
+          </div>
+
+          <div class="files">
+            {copy.steps.map((s) => (
+              <div class="step-row">
+                <span class="step-num">{s.step}</span>
+                <span class="step-what">{s.what}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(251, 191, 36, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .paper-header {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+  }
+  .paper-brand {
+    font-size: 2.95cqi;
+    color: #fcd34d;
+    letter-spacing: 0.02em;
+  }
+
+  .files {
+    display: flex;
+    flex-direction: column;
+    gap: 1.82cqi;
+  }
+  .step-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 2.27cqi;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-left: 3px solid rgba(251, 191, 36, 0.5);
+    border-radius: 1.36cqi;
+    padding: 1.82cqi 2.27cqi;
+    align-items: baseline;
+  }
+  .step-num {
+    font-size: 2.5cqi;
+    color: #fbbf24;
+    letter-spacing: 0.06em;
+  }
+  .step-what {
+    font-size: 2.5cqi;
+    color: #d9e2ec;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>

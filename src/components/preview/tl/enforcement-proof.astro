@@ -1,0 +1,240 @@
+---
+/**
+ * PREVIEW tl-deep — proof 1: enforcement is structural (en/it inline copy).
+ *
+ * Census-verified truth:
+ *   - enforceHttpRbac / enforceNatsRbac — sdk/src/auth/rbac-enforce.ts —
+ *     wrappers inside the HTTP route handlers and NATS subscribers, throwing
+ *     RbacDeniedError on denial. Both transports, same logic.
+ *   - audit delta-calculator lives inside the Repository write ops
+ *     (add/update/delete/restore/hardDelete) — dal-v3/src/audit/delta-calculator.ts
+ *   - @Cached(ttl?) decorator — sdk/src/cache/cache-decorators.ts:53
+ * Copy discipline: no fabricated decorator names, no percentages.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'You cannot forget it',
+  titlePost: ' — the framework applies it.',
+  hook: 'A convention your team must remember is a convention your team will eventually violate — under pressure, on a Friday, in a hurry. In Primebrick the standard is not opt-in: it is wired into the paths the code must pass through.',
+  para: 'The permission check is not a decorator the developer chooses to add: the router enforces it, on both transports — HTTP and NATS — with the same logic and the same error. The audit trail is not a logging habit: the repository write path itself computes the field-level delta, old value against new, on every write operation — add, update, delete, restore. Caching is not a pattern to reimplement: it is a decorator on the entity, and invalidation comes with it. Your team writes the business logic; the standard is already underneath.',
+  facts: [
+    {
+      lead: 'Permissions live in the router, not in memory.',
+      body: 'The enforcement functions sit inside the route handlers and message subscribers — there is no path to the data that skips them, because they are the path.',
+    },
+    {
+      lead: 'Audit is the write path, not a write-up.',
+      body: 'Every write operation computes what changed, field by field, before the transaction closes. Nobody on your team can produce an unaudited write — the operation itself produces the record.',
+    },
+    {
+      lead: 'One mistake less to make, per mechanism.',
+      body: 'Each mechanism the framework owns is one your team cannot get wrong. That is what scaling a team without scaling chaos actually means in practice.',
+    },
+  ],
+  paperHeader: 'what applies automatically — real artifacts',
+  rows: [
+    { artifact: 'enforceHttpRbac', what: 'permission check, HTTP transport' },
+    { artifact: 'enforceNatsRbac', what: 'same logic, NATS transport' },
+    { artifact: 'delta-calculator', what: 'field-level old/new, inside every write op' },
+    { artifact: '@Cached(ttl)', what: 'entity cache decorator, invalidation included' },
+  ],
+  devLabel: 'what your developer writes',
+  devLine: 'the business logic — the standard is already underneath',
+  paperCaption: 'the router enforces, the repository records — nobody opts out',
+};
+const itCopy = {
+  titleAccent: 'Non puoi dimenticartelo',
+  titlePost: ' — lo applica il framework.',
+  hook: 'Una convenzione che il team deve ricordare è una convenzione che il team prima o poi violerà — sotto pressione, di venerdì, di fretta. In Primebrick lo standard non è opt-in: è cablato nei percorsi che il codice deve attraversare.',
+  para: 'Il controllo permessi non è un decorator che lo sviluppatore sceglie di aggiungere: il router applica l\u2019enforcement, su entrambi i transport — HTTP e NATS — con la stessa logica e lo stesso errore. L\u2019audit trail non è un\u2019abitudine di logging: il write path stesso del repository calcola il delta campo per campo, valore vecchio contro nuovo, a ogni operazione di scrittura — insert, update, delete, restore. La cache non è un pattern da reimplementare: è un decorator sulla entity, e l\u2019invalidazione viene con esso. Il tuo team scrive la logica di business; lo standard è già sotto.',
+  facts: [
+    {
+      lead: 'I permessi vivono nel router, non nella memoria.',
+      body: 'Le funzioni di enforcement stanno dentro gli handler delle route e nei subscriber dei messaggi — non esiste un percorso verso i dati che le salti, perché sono loro il percorso.',
+    },
+    {
+      lead: 'L\u2019audit è il write path, non un resoconto.',
+      body: 'Ogni operazione di scrittura calcola cosa è cambiato, campo per campo, prima che la transazione chiuda. Nessuno nel tuo team può produrre una scrittura non auditata — è l\u2019operazione stessa a produrre il record.',
+    },
+    {
+      lead: 'Un errore in meno da fare, per meccanismo.',
+      body: 'Ogni meccanismo che il framework possiede è uno che il tuo team non può sbagliare. È questo che significa in pratica scalare un team senza scalare il caos.',
+    },
+  ],
+  paperHeader: 'cosa si applica da solo — artefatti veri',
+  rows: [
+    { artifact: 'enforceHttpRbac', what: 'controllo permessi, transport HTTP' },
+    { artifact: 'enforceNatsRbac', what: 'stessa logica, transport NATS' },
+    { artifact: 'delta-calculator', what: 'vecchio/nuovo campo per campo, dentro ogni write op' },
+    { artifact: '@Cached(ttl)', what: 'decorator cache sulla entity, invalidazione inclusa' },
+  ],
+  devLabel: 'cosa scrive il tuo sviluppatore',
+  devLine: 'la logica di business — lo standard è già sotto',
+  paperCaption: 'il router applica, il repository registra — nessuno fa opt-out',
+};
+const copy = lang === 'it' ? itCopy : enCopy;
+---
+
+<section class="px-6 py-24" data-proof="enforcement-structural">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="enforcement-structural">
+
+        <div class="paper">
+          <div class="paper-header">
+            <span class="paper-brand">{copy.paperHeader}</span>
+          </div>
+
+          <div class="files">
+            {copy.rows.map((r) => (
+              <div class="file-row">
+                <span class="file-name">{r.artifact}</span>
+                <span class="file-role">{r.what}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="running">
+            <span class="running-label">{copy.devLabel}</span>
+            <span class="running-text">{copy.devLine}</span>
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(251, 191, 36, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .paper-header {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+  }
+  .paper-brand {
+    font-size: 2.95cqi;
+    color: #fcd34d;
+    letter-spacing: 0.02em;
+  }
+
+  .files {
+    display: flex;
+    flex-direction: column;
+    gap: 1.82cqi;
+  }
+  .file-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.46cqi;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-left: 3px solid rgba(251, 191, 36, 0.5);
+    border-radius: 1.36cqi;
+    padding: 1.82cqi 2.27cqi;
+  }
+  .file-name {
+    font-size: 2.73cqi;
+    color: #38bdf8;
+    letter-spacing: 0.01em;
+    overflow-wrap: anywhere;
+  }
+  .file-role {
+    font-size: 2.5cqi;
+    color: #64748b;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .running {
+    display: flex;
+    flex-direction: column;
+    gap: 0.91cqi;
+    background: rgba(52, 211, 153, 0.06);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    border-radius: 1.82cqi;
+    padding: 2.27cqi 2.73cqi;
+  }
+  .running-label {
+    font-size: 2.27cqi;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #34d399;
+  }
+  .running-text {
+    font-size: 2.73cqi;
+    line-height: 1.45;
+    color: #d9e2ec;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>

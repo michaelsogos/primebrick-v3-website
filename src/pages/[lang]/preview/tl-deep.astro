@@ -1,0 +1,88 @@
+---
+/**
+ * PREVIEW tl-deep — single pass (feature-website-tech-leader-deep-treatment.md).
+ * Disposable scaffolding: en/it only, never linked from production nav,
+ * copy inline in the proof components. Canonization ×6 deletes this
+ * preview forever.
+ */
+import { LANGUAGES, type LangCode } from '../../../i18n/translations';
+import Head from '../../../components/astro/Head.astro';
+import Nav from '../../../components/astro/Nav.astro';
+import Footer from '../../../components/astro/Footer.astro';
+import EnforcementProof from '../../../components/preview/tl/enforcement-proof.astro';
+import MfaStepupProof from '../../../components/preview/tl/mfa-stepup-proof.astro';
+import EntityDocProof from '../../../components/preview/tl/entity-doc-proof.astro';
+import OnboardingProof from '../../../components/preview/tl/onboarding-proof.astro';
+import AlonewareTeamProof from '../../../components/preview/tl/aloneware-team-proof.astro';
+import ModulesProof from '../../../components/preview/tl/modules-proof.astro';
+import ComplianceProof from '../../../components/preview/tl/compliance-proof.astro';
+import '../../../styles/global.css';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return LANGUAGES.filter((l) => l.code === 'en' || l.code === 'it').map((lang) => ({
+    params: { lang: lang.code },
+  }));
+}
+
+const { lang } = Astro.params;
+const langCode = (lang ?? 'en') as LangCode;
+const it = langCode === 'it';
+
+const meta = it
+  ? {
+      title: 'PrimeBrick — Tech Leader (preview deep)',
+      description: 'Standard meccanici, non documenti — enforcement strutturale, cerimonia MFA, la entity come documentazione, onboarding onesto, il costo dell\u2019aloneware nel team. Preview di lavoro.',
+      badge: 'Preview / tl-deep — passata unica',
+      heroTagline: 'Lo standard non è un documento.',
+      heroIntro:
+        'Guidi un team che scrive codice — e sai che le convenzioni scritte in un documento muoiono nella prima settimana di pressione. La tesi di questa pagina è una sola: in Primebrick lo standard è la struttura dentro cui il codice viene scritto. Non lo descriviamo: te lo dimostriamo, meccanismo per meccanismo, con i nomi veri delle funzioni che lo applicano. Dove qualcosa non esiste, non lo trovi scritto.',
+    }
+  : {
+      title: 'PrimeBrick — Tech Leader (deep preview)',
+      description: 'Mechanical standards, not documents — structural enforcement, the MFA ceremony, the entity as documentation, honest onboarding, the cost of aloneware inside your team. Work-in-progress preview.',
+      badge: 'Preview / tl-deep — single pass',
+      heroTagline: 'The standard is not a document.',
+      heroIntro:
+        'You lead a team that writes code — and you know that conventions written in a document die in the first week of pressure. This page has one thesis: in Primebrick the standard is the structure the code is written inside. We do not describe it: we demonstrate it, mechanism by mechanism, with the real names of the functions that apply it. Where something does not exist, you will not find it written.',
+    };
+---
+
+<html lang={langCode}>
+  <head>
+    <Head lang={langCode} title={meta.title} description={meta.description} pagePath="preview/tl-deep" noindex={true} />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <Nav currentLang={langCode} />
+    <main>
+      <div class="px-6 pt-14">
+        <div class="mx-auto max-w-5xl">
+          <span class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 font-mono text-xs tracking-wide text-amber-300">
+            {meta.badge}
+          </span>
+        </div>
+      </div>
+
+      <section class="px-6 pb-10 pt-10">
+        <div class="mx-auto max-w-5xl">
+          <h1 class="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+            {meta.heroTagline}
+          </h1>
+          <p class="mt-6 max-w-3xl text-lg leading-relaxed text-slate-400">
+            {meta.heroIntro}
+          </p>
+        </div>
+      </section>
+
+      <EnforcementProof lang={langCode} />
+      <MfaStepupProof lang={langCode} />
+      <EntityDocProof lang={langCode} />
+      <OnboardingProof lang={langCode} />
+      <AlonewareTeamProof lang={langCode} />
+      <ModulesProof lang={langCode} />
+      <ComplianceProof lang={langCode} />
+    </main>
+    <Footer currentLang={langCode} />
+  </body>
+</html>

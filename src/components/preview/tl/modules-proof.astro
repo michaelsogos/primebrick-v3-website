@@ -1,0 +1,247 @@
+---
+/**
+ * PREVIEW tl-deep — proof 6: seven modules, honest count (en/it inline copy).
+ *
+ * Census-verified truth: be-v3/src/modules contains exactly seven module
+ * directories — auth, collaboration, docs-pack, mcp, proxy, secrets, system.
+ * The old page claimed '12+' — fabricated, dead. The mechanism that survives:
+ * entity-registry.ts in the mcp module + service-lifecycle wiring — modules
+ * register what they expose; the platform discovers it through machinery,
+ * not through a manually maintained index.
+ * Copy discipline: the count is the real count; the one-liners describe only
+ * what the verified file names support.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'Seven modules, real',
+  titlePost: ' — and yours registers the same way.',
+  hook: 'We counted them for you: seven. Not a marketing number — the actual directories in the backend repository, each a self-contained module you can open and read. The count matters less than the property: each one plugs into the platform through the same registration machinery, and so does the one your team will write.',
+  para: 'A Primebrick module is not a folder with conventions around it: it is a unit that registers what it exposes — entities, routes, events — into machinery built for that. The platform does not scan directories hoping to guess what exists; the module tells the registry, and the registry is what the rest of the platform consults. When your team writes the eighth module, it does not need a wiki page explaining how to wire it in: it follows the same shape as the seven already running, and the platform treats it the same way — same registration, same enforcement, same audit wiring.',
+  facts: [
+    {
+      lead: 'Extensibility is inheritance, not integration.',
+      body: 'Your module does not negotiate with the platform — it enters through the same door the platform\u2019s own modules use. What applies to auth applies to yours, because the machinery cannot tell them apart.',
+    },
+    {
+      lead: 'The registry is machinery, not documentation.',
+      body: 'What a module exposes is registered programmatically — the platform knows what exists because the module said so through code, not because someone updated a page.',
+    },
+    {
+      lead: 'Seven is the honest number today.',
+      body: 'It will grow — and the growth does not change the shape. The standard scales because adding a module is writing one more instance of a pattern, not negotiating a new one.',
+    },
+  ],
+  paperHeader: 'the seven — real directories, backend repository',
+  modules: [
+    { name: 'auth', what: 'identity, MFA machinery, API keys' },
+    { name: 'collaboration', what: 'real-time collaboration bus' },
+    { name: 'docs-pack', what: 'document packaging' },
+    { name: 'mcp', what: 'MCP server + the entity registry' },
+    { name: 'proxy', what: 'backend identity + service events' },
+    { name: 'secrets', what: 'vault custody integration' },
+    { name: 'system', what: 'migrations, access inventory' },
+  ],
+  eighthLabel: 'the eighth',
+  eighth: 'yours — self-registering through the same machinery',
+  paperCaption: 'the count is honest, the shape is the point',
+};
+const itCopy = {
+  titleAccent: 'Sette moduli, veri',
+  titlePost: ' — e il tuo si registra allo stesso modo.',
+  hook: 'Li abbiamo contati per te: sette. Non un numero di marketing — le directory effettive del repository backend, ognuna un modulo autonomo che puoi aprire e leggere. Il conteggio conta meno della proprietà: ognuno si innesta nella piattaforma attraverso la stessa macchina di auto-registrazione, e lo stesso farà quello che scriverà il tuo team.',
+  para: 'Un modulo Primebrick non è una cartella con convenzioni intorno: è un\u2019unità che registra ciò che espone — entity, route, eventi — dentro una macchina costruita per questo. La piattaforma non scansiona directory sperando di indovinare cosa esiste; il modulo lo dice al registry, e il registry è ciò che il resto della piattaforma consulta. Quando il tuo team scrive l\u2019ottavo modulo, non serve una wiki che spieghi come cablarlo: segue la stessa forma dei sette già in esecuzione, e la piattaforma lo tratta allo stesso modo — stessa registrazione, stesso enforcement, stesso cablaggio audit.',
+  facts: [
+    {
+      lead: 'L\u2019estendibilità è eredità, non integrazione.',
+      body: 'Il tuo modulo non negozia con la piattaforma — entra dalla stessa porta dei moduli della piattaforma stessa. Ciò che vale per auth vale per il tuo, perché la macchina non li sa distinguere.',
+    },
+    {
+      lead: 'Il registry è macchina, non documentazione.',
+      body: 'Ciò che un modulo espone è registrato programmaticamente — la piattaforma sa cosa esiste perché il modulo glielo ha detto in codice, non perché qualcuno ha aggiornato una pagina.',
+    },
+    {
+      lead: 'Sette è il numero onesto oggi.',
+      body: 'Crescerà — e la crescita non cambia la forma. Lo standard scala perché aggiungere un modulo è scrivere un\u2019istanza in più di un pattern, non negoziarne uno nuovo.',
+    },
+  ],
+  paperHeader: 'i sette — directory vere, repository backend',
+  modules: [
+    { name: 'auth', what: 'identità, macchina MFA, API key' },
+    { name: 'collaboration', what: 'bus di collaborazione real-time' },
+    { name: 'docs-pack', what: 'impacchettamento documenti' },
+    { name: 'mcp', what: 'server MCP + il registry delle entity' },
+    { name: 'proxy', what: 'identità backend + eventi di servizio' },
+    { name: 'secrets', what: 'integrazione custodia vault' },
+    { name: 'system', what: 'migrazioni, inventario accessi' },
+  ],
+  eighthLabel: 'l\u2019ottavo',
+  eighth: 'il tuo — auto-registrazione attraverso la stessa macchina',
+  paperCaption: 'il conteggio è onesto, la forma è il punto',
+};
+const copy = lang === 'it' ? itCopy : enCopy;
+---
+
+<section class="px-6 py-24" data-proof="modules-honest">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="modules-honest">
+
+        <div class="paper">
+          <div class="paper-header">
+            <span class="paper-brand">{copy.paperHeader}</span>
+          </div>
+
+          <div class="files">
+            {copy.modules.map((m) => (
+              <div class="file-row">
+                <span class="file-name">{m.name}</span>
+                <span class="file-role">{m.what}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="running">
+            <span class="running-label">{copy.eighthLabel}</span>
+            <span class="running-text">{copy.eighth}</span>
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(251, 191, 36, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.27cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .paper-header {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+  }
+  .paper-brand {
+    font-size: 2.73cqi;
+    color: #fcd34d;
+    letter-spacing: 0.02em;
+  }
+
+  .files {
+    display: flex;
+    flex-direction: column;
+    gap: 1.36cqi;
+  }
+  .file-row {
+    display: flex;
+    align-items: baseline;
+    gap: 2.27cqi;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-left: 3px solid rgba(251, 191, 36, 0.5);
+    border-radius: 1.36cqi;
+    padding: 1.59cqi 2.27cqi;
+  }
+  .file-name {
+    font-size: 2.73cqi;
+    color: #38bdf8;
+    letter-spacing: 0.01em;
+    min-width: 22%;
+  }
+  .file-role {
+    font-size: 2.39cqi;
+    color: #64748b;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    overflow-wrap: anywhere;
+  }
+
+  .running {
+    display: flex;
+    flex-direction: column;
+    gap: 0.91cqi;
+    background: rgba(52, 211, 153, 0.06);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    border-radius: 1.82cqi;
+    padding: 2.27cqi 2.73cqi;
+  }
+  .running-label {
+    font-size: 2.27cqi;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #34d399;
+  }
+  .running-text {
+    font-size: 2.73cqi;
+    line-height: 1.45;
+    color: #d9e2ec;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>

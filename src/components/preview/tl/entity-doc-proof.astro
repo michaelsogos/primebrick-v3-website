@@ -1,0 +1,229 @@
+---
+/**
+ * PREVIEW tl-deep — proof 3: the entity is the documentation (en/it inline copy).
+ *
+ * Census-verified truth — the visual recreates a REAL entity:
+ *   be-v3/src/modules/auth/user_mfa_factor_entity.ts — real decorators:
+ *   @PublicEntity("user_mfa_factors"), @AuditTrail(), extends Auditable(EntityBase),
+ *   @Key(), @Column({ pgType: "uuid" }).
+ * Copy discipline: the code shown is the real code, reduced — never idealized.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'One file tells',
+  titlePost: ' the whole pattern.',
+  hook: 'Onboarding a developer onto a codebase usually means archaeology: the schema is in one place, the permissions in another, the audit logic in a third, the API contract in a fourth — if you are lucky. In Primebrick the entity file carries all of it.',
+  para: 'What you see on the right is a real entity from the platform — the one tracking MFA factors — reduced for space but never idealized. Read it top to bottom: the public contract is declared on the class, the audit trail is declared on the class, the key and the columns are declared on the fields. A new hire reads one file and knows what the table is, who can reach it, what gets recorded, and what shape the API takes — because the API, the audit and the contract are generated from this file, not documented next to it.',
+  facts: [
+    {
+      lead: 'The file is the contract.',
+      body: 'The public exposure is declared where the data is defined — the generated API cannot drift from the schema, because both come from the same declaration.',
+    },
+    {
+      lead: 'The file is the audit policy.',
+      body: 'The audit declaration is visible in the same scroll as the fields it covers — a reviewer does not need to trust a wiki page, they can read the wiring.',
+    },
+    {
+      lead: 'The file is the onboarding.',
+      body: 'One pattern, visible in full, in one place. The new developer does not learn fifty documents — they learn one shape, then recognize it everywhere.',
+    },
+  ],
+  paperHeader: 'user_mfa_factor_entity.ts — the real one, reduced',
+  annotations: {
+    publicEntity: 'the public contract — the API is generated from this',
+    auditTrail: 'every write recorded — declared, not remembered',
+    auditable: 'audit fields inherited — who, when, what',
+    key: 'the primary key — type declared',
+    column: 'a column — type and nullability declared',
+  },
+  paperCaption: 'schema, contract, audit, key — one scroll, one truth',
+};
+const itCopy = {
+  titleAccent: 'Un file racconta',
+  titlePost: ' l\u2019intero pattern.',
+  hook: 'Fare onboarding di uno sviluppatore su una codebase di solito è archeologia: lo schema è in un posto, i permessi in un altro, la logica di audit in un terzo, il contratto API in un quarto — se va bene. In Primebrick il file entity li porta tutti.',
+  para: 'Quello che vedi a destra è una entity vera della piattaforma — quella che traccia i fattori MFA — ridotta per spazio ma mai idealizzata. Leggila dall\u2019alto in basso: il contratto pubblico è dichiarato sulla classe, l\u2019audit trail è dichiarato sulla classe, la chiave e le colonne sono dichiarate sui campi. Un nuovo assunto legge un file e sa cosa è la tabella, chi la può raggiungere, cosa viene registrato e che forma prende l\u2019API — perché l\u2019API, l\u2019audit e il contratto sono generati da questo file, non documentati accanto.',
+  facts: [
+    {
+      lead: 'Il file è il contratto.',
+      body: 'L\u2019esposizione pubblica è dichiarata dove il dato è definito — l\u2019API generata non può divergere dallo schema, perché entrambe nascono dalla stessa dichiarazione.',
+    },
+    {
+      lead: 'Il file è la politica di audit.',
+      body: 'La dichiarazione di audit è visibile nella stessa schermata dei campi che copre — un reviewer non deve fidarsi di una wiki, può leggere il cablaggio.',
+    },
+    {
+      lead: 'Il file è l\u2019onboarding.',
+      body: 'Un pattern, visibile per intero, in un posto solo. Lo sviluppatore nuovo non impara cinquanta documenti — impara una forma, poi la riconosce ovunque.',
+    },
+  ],
+  paperHeader: 'user_mfa_factor_entity.ts — quella vera, ridotta',
+  annotations: {
+    publicEntity: 'il contratto pubblico — l\u2019API è generata da questo',
+    auditTrail: 'ogni scrittura registrata — dichiarato, non ricordato',
+    auditable: 'campi di audit ereditati — chi, quando, cosa',
+    key: 'la chiave primaria — tipo dichiarato',
+    column: 'una colonna — tipo e nullability dichiarati',
+  },
+  paperCaption: 'schema, contratto, audit, chiave — una schermata, una verità',
+};
+const copy = lang === 'it' ? itCopy : enCopy;
+
+/* The real entity, reduced — from be-v3/src/modules/auth/user_mfa_factor_entity.ts.
+   Each line carries the annotation key it illustrates. */
+const lines: Array<{ code: string; note?: keyof typeof copy.annotations; indent?: number }> = [
+  { code: '@PublicEntity("user_mfa_factors")', note: 'publicEntity' },
+  { code: '@AuditTrail()', note: 'auditTrail' },
+  { code: 'export class UserMfaFactorEntity', indent: 0 },
+  { code: '  extends Auditable(EntityBase) {', note: 'auditable' },
+  { code: '@Key()', note: 'key', indent: 1 },
+  { code: '@Column({ pgType: "uuid" })', indent: 1 },
+  { code: 'uuid!: UUID;', indent: 1 },
+  { code: '@Column({ pgType: "uuid", nullable: false })', note: 'column', indent: 1 },
+  { code: 'user_profile_uuid!: UUID;', indent: 1 },
+  { code: '}', indent: 0 },
+];
+---
+
+<section class="px-6 py-24" data-proof="entity-is-documentation">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="entity-is-documentation">
+
+        <div class="paper">
+          <div class="paper-header">
+            <span class="paper-brand">{copy.paperHeader}</span>
+          </div>
+
+          <div class="files">
+            {lines.map((l) => (
+              <div class={l.note ? 'code-row annotated' : 'code-row'}>
+                <span class="code-line" style={l.indent ? `padding-left: ${l.indent * 1.4}em;` : ''}>{l.code}</span>
+                {l.note && <span class="code-note">{copy.annotations[l.note]}</span>}
+              </div>
+            ))}
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(251, 191, 36, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.27cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .paper-header {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+  }
+  .paper-brand {
+    font-size: 2.73cqi;
+    color: #fcd34d;
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .files {
+    display: flex;
+    flex-direction: column;
+    gap: 0.91cqi;
+  }
+  .code-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.23cqi;
+    padding: 0.91cqi 1.36cqi;
+    border-radius: 0.91cqi;
+  }
+  .code-row.annotated {
+    background: rgba(251, 191, 36, 0.05);
+    border-left: 2px solid rgba(251, 191, 36, 0.5);
+  }
+  .code-line {
+    font-size: 2.5cqi;
+    color: #7dd3fc;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+  }
+  .code-row.annotated .code-line {
+    color: #fcd34d;
+  }
+  .code-note {
+    font-size: 2.16cqi;
+    color: #94a3b8;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.35;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>
