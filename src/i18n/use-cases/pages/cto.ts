@@ -62,7 +62,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Pass audits with generated reports',
         icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
-        body: 'Security, accessibility and compliance posture reports are generated from real scan data, not self-assessment spreadsheets. Hand the PDF to your auditor and point to the file:line evidence. ISO 27001, NIS2, OWASP and VPAT accessibility reports all update on every build.',
+        body: 'Security, accessibility and compliance posture reports are generated from real scan data, not self-assessment spreadsheets. Hand the PDF to your auditor and point to the file:line evidence. ISO 27001, NIS2, OWASP and the VPAT accessibility report are generated from scan data — never written by hand.',
       },
       {
         title: 'Scale from MVP to enterprise',
@@ -204,7 +204,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       },
       {
         q: 'How do you handle accessibility compliance?',
-        a: 'Primebrick ships with a VPAT and the admin UI is built to WCAG 2.1 AA. The compliance scanner checks for common accessibility issues in the generated components. You get the VPAT as a PDF, ready to hand to procurement or legal.',
+        a: 'Primebrick scans itself: automated axe-core audits run over the rendered routes of the admin UI itself, and the VPAT is generated from that real scan data — a PDF ready to hand to procurement or legal. It is a self-certification pipeline: it measures the UI of the platform itself, and the report is public, dated, and honest about what it does not cover.',
       },
       {
         q: 'Can we get a support contract, or is it community-only?',
@@ -251,7 +251,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Supera gli audit con report generati',
         icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
-        body: "I report su sicurezza, accessibilità e postura di compliance sono generati da dati di scansione reali, non da fogli di calcolo di autovalutazione. Consegna il PDF all'auditor e indica le evidenze file:line. I report ISO 27001, NIS2, OWASP e il VPAT di accessibilità si aggiornano a ogni build.",
+        body: "I report su sicurezza, accessibilità e postura di compliance sono generati da dati di scansione reali, non da fogli di calcolo di autovalutazione. Consegna il PDF all'auditor e indica le evidenze file:line. I report ISO 27001, NIS2, OWASP e il VPAT di accessibilità sono generati da dati di scansione — mai scritti a mano.",
       },
       {
         title: "Scala dal MVP all'enterprise",
@@ -393,7 +393,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       },
       {
         q: "Come gestite la compliance sull'accessibilità?",
-        a: "Primebrick include un VPAT e l'admin UI è costruita secondo lo standard WCAG 2.1 AA. Lo scanner di compliance rileva i problemi di accessibilità più comuni nei componenti generati. Ricevi il VPAT in PDF, pronto da consegnare a procurement o legal.",
+        a: "Primebrick scansiona se stesso: audit automatizzati axe-core vengono eseguiti sulle route renderizzate dell'admin UI stessa, e il VPAT è generato da quei dati di scansione reali — un PDF pronto da consegnare a procurement o legal. È una pipeline di auto-certificazione: misura la UI della piattaforma stessa, e il report è pubblico, datato e onesto su ciò che non copre.",
       },
       {
         q: 'Possiamo avere un contratto di supporto o il supporto è solo community?',
@@ -440,7 +440,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Bestehe Audits mit generierten Reports',
         icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
-        body: 'Reports zu Sicherheit, Barrierefreiheit und Compliance-Posture werden aus echten Scan-Daten generiert, nicht aus Self-Assessment-Tabellen. Gib das PDF deinem Auditor und verweise auf die file:line-Nachweise. Die Reports zu ISO 27001, NIS2, OWASP und der VPAT-Report zu Barrierefreiheit werden bei jedem Build aktualisiert.',
+        body: 'Reports zu Sicherheit, Barrierefreiheit und Compliance-Posture werden aus echten Scan-Daten generiert, nicht aus Self-Assessment-Tabellen. Gib das PDF deinem Auditor und verweise auf die file:line-Nachweise. Die Reports zu ISO 27001, NIS2, OWASP und der VPAT-Report zu Barrierefreiheit werden aus Scan-Daten generiert — nie von Hand geschrieben.',
       },
       {
         title: 'Skaliere vom MVP zum Enterprise',
@@ -582,7 +582,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       },
       {
         q: 'Wie handhabt Primebrick Compliance für Barrierefreiheit?',
-        a: 'Primebrick wird mit einem VPAT ausgeliefert, und die Admin UI ist nach WCAG 2.1 AA gebaut. Der Compliance-Scanner prüft die generierten Komponenten auf häufige Probleme mit Barrierefreiheit. Du erhältst das VPAT als PDF, bereit für Procurement oder Legal.',
+        a: 'Primebrick scannt sich selbst: automatisierte axe-core-Audits laufen über die gerenderten Routen der Admin UI selbst, und das VPAT wird aus diesen echten Scan-Daten generiert — ein PDF, bereit für Procurement oder Legal. Es ist eine Selbstzertifizierungs-Pipeline: sie misst die UI der Plattform selbst, und der Report ist öffentlich, datiert und ehrlich über das, was er nicht abdeckt.',
       },
       {
         q: 'Können wir einen Supportvertrag bekommen, oder gibt es nur Community-Support?',
@@ -629,7 +629,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Supera auditorías con reports generados',
         icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
-        body: 'Los reports de seguridad, accesibilidad y postura de compliance se generan a partir de datos reales de escaneo, no de hojas de cálculo de autoevaluación. Entrega el PDF a tu auditor y señala la evidencia file:line. Los reports ISO 27001, NIS2, OWASP y el VPAT de accesibilidad se actualizan en cada build.',
+        body: 'Los reports de seguridad, accesibilidad y postura de compliance se generan a partir de datos reales de escaneo, no de hojas de cálculo de autoevaluación. Entrega el PDF a tu auditor y señala la evidencia file:line. Los reports ISO 27001, NIS2, OWASP y el VPAT de accesibilidad se generan a partir de datos de escaneo — nunca escritos a mano.',
       },
       {
         title: 'Escala del MVP a enterprise',
@@ -771,7 +771,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       },
       {
         q: '¿Cómo gestiona Primebrick el compliance de accesibilidad?',
-        a: 'Primebrick incluye un VPAT y la admin UI está construida según WCAG 2.1 AA. El scanner de compliance detecta los problemas de accesibilidad más comunes en los componentes generados. Recibes el VPAT en PDF, listo para entregar a procurement o legal.',
+        a: 'Primebrick se escanea a sí mismo: auditorías automatizadas axe-core se ejecutan sobre las rutas renderizadas de la propia admin UI, y el VPAT se genera a partir de esos datos reales de escaneo — un PDF listo para entregar a procurement o legal. Es una pipeline de autocertificación: mide la UI de la propia plataforma, y el informe es público, fechado y honesto sobre lo que no cubre.',
       },
       {
         q: '¿Podemos conseguir un contrato de soporte o es solo community?',
@@ -818,7 +818,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Passa nas auditorias com reports gerados',
         icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
-        body: 'Os reports de segurança, acessibilidade e postura de compliance são gerados a partir de dados reais do scanner, não de folhas de cálculo de autoavaliação. Entrega o PDF ao teu auditor e aponta para a evidência file:line. Os reports ISO 27001, NIS2, OWASP e o VPAT de acessibilidade são atualizados em cada build.',
+        body: 'Os reports de segurança, acessibilidade e postura de compliance são gerados a partir de dados reais do scanner, não de folhas de cálculo de autoavaliação. Entrega o PDF ao teu auditor e aponta para a evidência file:line. Os reports ISO 27001, NIS2, OWASP e o VPAT de acessibilidade são gerados a partir de dados de varredura — nunca escritos à mão.',
       },
       {
         title: 'Escala do MVP para enterprise',
@@ -960,7 +960,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       },
       {
         q: 'Como é que a Primebrick trata da compliance de acessibilidade?',
-        a: 'Primebrick inclui um VPAT e a admin UI é construída segundo a norma WCAG 2.1 AA. O scanner de compliance deteta os problemas de acessibilidade mais comuns nos componentes gerados. Recebes o VPAT em PDF, pronto para entregar a procurement ou legal.',
+        a: 'Primebrick varre-se a si próprio: auditorias automatizadas axe-core são executadas sobre as rotas renderizadas da própria admin UI, e o VPAT é gerado a partir desses dados reais de varredura — um PDF pronto para entregar a procurement ou legal. É uma pipeline de autocertificação: mede a UI da própria plataforma, e o relatório é público, datado e honesto sobre o que não cobre.',
       },
       {
         q: 'Podemos ter um contrato de suporte ou o suporte vem apenas da community?',
@@ -1007,7 +1007,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Réussis les audits avec des reports générés',
         icon: '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
-        body: "Les reports sur la sécurité, l'accessibilité et la posture de compliance sont générés à partir de données réelles issues du scanner, pas de tableurs d'auto-évaluation. Remets le PDF à ton auditeur et pointe les preuves file:line. Les reports ISO 27001, NIS2, OWASP et le VPAT d'accessibilité se mettent à jour à chaque build.",
+        body: "Les reports sur la sécurité, l'accessibilité et la posture de compliance sont générés à partir de données réelles issues du scanner, pas de tableurs d'auto-évaluation. Remets le PDF à ton auditeur et pointe les preuves file:line. Les reports ISO 27001, NIS2, OWASP et le VPAT d'accessibilité sont générés à partir de données de scan — jamais écrits à la main.",
       },
       {
         title: "Passe du MVP à l'enterprise",
@@ -1149,7 +1149,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       },
       {
         q: "Comment Primebrick gère-t-il la compliance en matière d'accessibilité ?",
-        a: "Primebrick est livré avec un VPAT et l'admin UI est construite selon la norme WCAG 2.1 AA. Le scanner de compliance détecte les problèmes d'accessibilité les plus courants dans les composants générés. Tu reçois le VPAT en PDF, prêt à remettre aux achats ou au service juridique.",
+        a: "Primebrick se scanne lui-même : des audits automatisés axe-core s'exécutent sur les routes rendues de l'admin UI elle-même, et le VPAT est généré à partir de ces données de scan réelles — un PDF prêt à remettre aux achats ou au service juridique. C'est une pipeline d'auto-certification : elle mesure l'UI de la plateforme elle-même, et le rapport est public, daté et honnête sur ce qu'il ne couvre pas.",
       },
       {
         q: 'Peut-on obtenir un contrat de support, ou est-ce uniquement community ?',

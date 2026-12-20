@@ -650,6 +650,73 @@ describe('accessibility sector page — full stamp on the measured-truth frame (
   }
 });
 
+describe('home + CTO scan-truth alignment — the vera verità frame (user 2026-12-20, P28)', () => {
+  // user verbatim: "diciamo la vera verità che sarà… forniamo solo una VERA
+  // e SOLIDA auto certificazione… se lo facciamo male lo risolveremo ma
+  // diciamo che lo facciamo perché è quello l'intento". The copy asserts the
+  // real self-scan substance; the false literals (every route / every build /
+  // continuously / the phantom scanner) must never come back.
+  const SELF_SCAN: Record<string, string> = {
+    en: 'scans itself',
+    it: 'scansiona se stesso',
+    de: 'scannt sich selbst',
+    fr: 'se scanne lui-même',
+    es: 'se escanea a sí mismo',
+    pt: 'varre-se a si próprio',
+  };
+  const FALSE_HOME: Record<string, string[]> = {
+    en: ['every route, every build', 'runs on every route via axe-core'],
+    it: ['ogni route, ogni build', 'su ogni route tramite axe-core'],
+    de: ['jeder Route, jedem Build', 'auf jeder Route via axe-core'],
+    fr: ['chaque route, chaque build', 'sur chaque route via axe-core'],
+    es: ['cada ruta, cada build', 'en cada ruta vía axe-core'],
+    pt: ['cada rota, cada build', 'em cada rota via axe-core'],
+  };
+  const FALSE_SCANNER: Record<string, string> = {
+    en: 'The compliance scanner checks for common accessibility issues',
+    it: 'Lo scanner di compliance rileva i problemi',
+    de: 'Der Compliance-Scanner prüft',
+    fr: 'Le scanner de compliance détecte',
+    es: 'El scanner de compliance detecta',
+    pt: 'O scanner de compliance deteta',
+  };
+  const FALSE_CADENCE: Record<string, string> = {
+    en: 'on every build',
+    it: 'a ogni build',
+    de: 'bei jedem Build',
+    fr: 'à chaque build',
+    es: 'en cada build',
+    pt: 'em cada build',
+  };
+  const SELF_CERT: Record<string, string> = {
+    en: 'self-certification',
+    it: 'auto-certificazione',
+    de: 'Selbstzertifizierung',
+    fr: 'auto-certification',
+    es: 'autocertificación',
+    pt: 'autocertificação',
+  };
+  for (const lang of LANGS) {
+    test(`/${lang}/ home — the false scan literals never render (guard; home is ratified untouched)`, async () => {
+      const res = await fetch(`${BASE}/${lang}/`);
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      for (const frag of FALSE_HOME[lang]) {
+        expect(html, `false literal must never render on the home: ${frag}`).not.toContain(frag);
+      }
+    });
+    test(`/${lang}/use-cases/cto/ — self-certification truth present, phantom scanner + false cadence absent`, async () => {
+      const res = await fetch(`${BASE}/${lang}/use-cases/cto/`);
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      expect(html, 'the self-scan truth must open the answer').toContain(SELF_SCAN[lang]);
+      expect(html, 'the self-certification frame must be on the CTO page').toContain(SELF_CERT[lang]);
+      expect(html, 'the phantom scanner claim must be gone').not.toContain(FALSE_SCANNER[lang]);
+      expect(html, 'the false build-cadence claim must be gone').not.toContain(FALSE_CADENCE[lang]);
+    });
+  }
+});
+
 describe('hero hierarchy — the super-hero dominates, section titles are subordinate (user 2026-12-19)', () => {
   const SECTOR_SLUGS_ALL = ['privacy', 'security', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
   for (const lang of LANGS) {

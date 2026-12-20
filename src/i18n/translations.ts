@@ -232,9 +232,9 @@ export const translations = {
     accessibility: {
       badge: 'Accessibility',
       title: 'WCAG, VPAT & ARIA. Tested, not promised.',
-      text: 'Primebrick is built accessibility-first. Automated WCAG 2.x + ARIA auditing runs on every route via axe-core. A downloadable VPAT 2.5 INT conformance report covers WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508, and EN 301 549 — so your compliance team has real evidence, not marketing claims.',
+      text: 'Primebrick scans itself. Automated WCAG 2.x + ARIA auditing with axe-core runs over its own rendered routes, and the downloadable VPAT 2.5 INT conformance report is generated from that real scan data — covering WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508, and EN 301 549. A solid, public self-certification: your compliance team gets real evidence, not marketing claims.',
       cards: [
-        { title: 'WCAG 2.2 A/AA/AAA', text: 'Automated axe-core scans on every route, every build. Level A, AA, and AAA success criteria tested continuously.' },
+        { title: 'WCAG 2.2 A/AA/AAA', text: 'Automated axe-core scans over the rendered routes of the product itself — the platform scans itself, measuring Level A, AA, and AAA success criteria against the real rendered UI.' },
         { title: 'VPAT 2.5 INT Report', text: 'Downloadable Voluntary Product Accessibility Template covering WCAG, Section 508, and EN 301 549. Generated from real scan data.' },
         { title: 'ARIA compliance', text: 'Full ARIA roles, states, and properties validated. Screen-reader-compatible components out of the box.' },
         { title: 'Section 508 & EN 301 549', text: 'US Section 508 (Chapters 3–6) and EU EN 301 549 (Clauses 4–13) covered in the INT edition report.' },
@@ -821,9 +821,9 @@ export const translations = {
     accessibility: {
       badge: 'Accessibilità',
       title: 'WCAG, VPAT & ARIA. Testato, non promesso.',
-      text: 'Primebrick è costruito accessibilità-prima. L\'auditing automatizzato WCAG 2.x + ARIA viene eseguito su ogni route tramite axe-core. Un report di conformità VPAT 2.5 INT scaricabile copre WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508, ed EN 301 549 — così il tuo team di conformità ha prove reali, non claim di marketing.',
+      text: 'Primebrick scansiona se stesso. L\'auditing automatizzato WCAG 2.x + ARIA con axe-core viene eseguito sulle route renderizzate del prodotto stesso, e il report di conformità VPAT 2.5 INT scaricabile è generato da quei dati di scansione reali — copre WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508 ed EN 301 549. Un\'auto-certificazione solida e pubblica: il tuo team di conformità ha prove reali, non claim di marketing.',
       cards: [
-        { title: 'WCAG 2.2 A/AA/AAA', text: 'Scansioni axe-core automatizzate su ogni route, ogni build. Criteri di successo livello A, AA e AAA testati continuamente.' },
+        { title: 'WCAG 2.2 A/AA/AAA', text: 'Scansioni axe-core automatizzate sulle route renderizzate del prodotto stesso — la piattaforma scansiona se stessa, misurando i criteri di successo di livello A, AA e AAA sulla UI reale renderizzata.' },
         { title: 'Report VPAT 2.5 INT', text: 'Voluntary Product Accessibility Template scaricabile che copre WCAG, Section 508, ed EN 301 549. Generato da dati di scansione reali.' },
         { title: 'Conformità ARIA', text: 'Ruoli, stati e proprietà ARIA completamente validati. Componenti compatibili con screen reader fin da subito.' },
         { title: 'Section 508 & EN 301 549', text: 'US Section 508 (Capitoli 3–6) ed EU EN 301 549 (Clausole 4–13) coperti nel report edizione INT.' },
@@ -1410,9 +1410,9 @@ export const translations = {
     accessibility: {
       badge: 'Barrierefreiheit',
       title: 'WCAG, VPAT & ARIA. Getestet, nicht versprochen.',
-      text: 'Primebrick wird barrierefreiheits-orientiert gebaut. Automatisches WCAG 2.x + ARIA-Auditing läuft auf jeder Route via axe-core. Ein herunterladbarer VPAT 2.5 INT-Konformitätsbericht deckt WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508 und EN 301 549 ab — damit Ihr Compliance-Team echte Nachweise hat, keine Marketing-Behauptungen.',
+      text: 'Primebrick scannt sich selbst. Automatisches WCAG 2.x + ARIA-Auditing mit axe-core läuft über die eigenen gerenderten Routen des Produkts, und der herunterladbare VPAT 2.5 INT-Konformitätsbericht wird aus diesen echten Scan-Daten generiert — er deckt WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508 und EN 301 549 ab. Eine solide, öffentliche Selbstzertifizierung: Ihr Compliance-Team bekommt echte Nachweise, keine Marketing-Behauptungen.',
       cards: [
-        { title: 'WCAG 2.2 A/AA/AAA', text: 'Automatisierte axe-core-Scans auf jeder Route, jedem Build. Erfolgskriterien Level A, AA und AAA werden kontinuierlich getestet.' },
+        { title: 'WCAG 2.2 A/AA/AAA', text: 'Automatisierte axe-core-Scans über die eigenen gerenderten Routen des Produkts — die Plattform scannt sich selbst und misst die Erfolgskriterien der Level A, AA und AAA an der echten gerenderten UI.' },
         { title: 'VPAT 2.5 INT-Bericht', text: 'Herunterladbares Voluntary Product Accessibility Template, das WCAG, Section 508 und EN 301 549 abdeckt. Aus echten Scan-Daten generiert.' },
         { title: 'ARIA-Konformität', text: 'Vollständige ARIA-Rollen, -Zustände und -Eigenschaften validiert. Screen-Reader-kompatible Komponenten sofort einsatzbereit.' },
         { title: 'Section 508 & EN 301 549', text: 'US Section 508 (Kapitel 3–6) und EU EN 301 549 (Klauseln 4–13) im INT-Edition-Bericht abgedeckt.' },
@@ -1999,9 +1999,9 @@ export const translations = {
     accessibility: {
       badge: 'Accesibilidad',
       title: 'WCAG, VPAT & ARIA. Probado, no prometido.',
-      text: 'Primebrick está construido accesibilidad-primero. La auditoría automatizada WCAG 2.x + ARIA se ejecuta en cada ruta vía axe-core. Un informe de conformidad VPAT 2.5 INT descargable cubre WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508, y EN 301 549 — para que tu equipo de cumplimiento tenga evidencia real, no afirmaciones de marketing.',
+      text: 'Primebrick se escanea a sí mismo. La auditoría automatizada WCAG 2.x + ARIA con axe-core se ejecuta sobre las rutas renderizadas del propio producto, y el informe de conformidad VPAT 2.5 INT descargable se genera a partir de esos datos reales de escaneo — cubre WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508 y EN 301 549. Una autocertificación sólida y pública: tu equipo de cumplimiento obtiene evidencia real, no afirmaciones de marketing.',
       cards: [
-        { title: 'WCAG 2.2 A/AA/AAA', text: 'Escaneos axe-core automatizados en cada ruta, cada build. Criterios de éxito nivel A, AA y AAA probados continuamente.' },
+        { title: 'WCAG 2.2 A/AA/AAA', text: 'Escaneos axe-core automatizados sobre las rutas renderizadas del propio producto — la plataforma se escanea a sí misma, midiendo los criterios de éxito de nivel A, AA y AAA sobre la UI real renderizada.' },
         { title: 'Informe VPAT 2.5 INT', text: 'Voluntary Product Accessibility Template descargable que cubre WCAG, Section 508, y EN 301 549. Generado a partir de datos de escaneo reales.' },
         { title: 'Conformidad ARIA', text: 'Roles, estados y propiedades ARIA completamente validados. Componentes compatibles con lectores de pantalla listos para usar.' },
         { title: 'Section 508 & EN 301 549', text: 'US Section 508 (Capítulos 3–6) y EU EN 301 549 (Cláusulas 4–13) cubiertos en el informe edición INT.' },
@@ -2588,9 +2588,9 @@ export const translations = {
     accessibility: {
       badge: 'Acessibilidade',
       title: 'WCAG, VPAT & ARIA. Testado, não prometido.',
-      text: 'Primebrick é construído acessibilidade-primeiro. A auditoria automatizada WCAG 2.x + ARIA é executada em cada rota via axe-core. Um relatório de conformidade VPAT 2.5 INT descarregável cobre WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508, e EN 301 549 — para que a sua equipa de conformidade tenha evidência real, não afirmações de marketing.',
+      text: 'Primebrick varre-se a si próprio. A auditoria automatizada WCAG 2.x + ARIA com axe-core é executada sobre as rotas renderizadas do próprio produto, e o relatório de conformidade VPAT 2.5 INT descarregável é gerado a partir desses dados reais de varredura — cobre WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508 e EN 301 549. Uma autocertificação sólida e pública: a sua equipa de conformidade obtém evidência real, não afirmações de marketing.',
       cards: [
-        { title: 'WCAG 2.2 A/AA/AAA', text: 'Scans axe-core automatizados em cada rota, cada build. Critérios de sucesso nível A, AA e AAA testados continuamente.' },
+        { title: 'WCAG 2.2 A/AA/AAA', text: 'Scans axe-core automatizados sobre as rotas renderizadas do próprio produto — a plataforma varre-se a si mesma, medindo os critérios de sucesso de nível A, AA e AAA na UI real renderizada.' },
         { title: 'Relatório VPAT 2.5 INT', text: 'Voluntary Product Accessibility Template descarregável que cobre WCAG, Section 508, e EN 301 549. Gerado a partir de dados de scan reais.' },
         { title: 'Conformidade ARIA', text: 'Funções, estados e propriedades ARIA totalmente validados. Componentes compatíveis com leitores de ecrã prontos a usar.' },
         { title: 'Section 508 & EN 301 549', text: 'US Section 508 (Capítulos 3–6) e EU EN 301 549 (Cláusulas 4–13) cobertos no relatório edição INT.' },
@@ -3177,9 +3177,9 @@ export const translations = {
     accessibility: {
       badge: 'Accessibilité',
       title: 'WCAG, VPAT & ARIA. Testé, non promis.',
-      text: 'Primebrick est conçu accessibilité-d\'abord. L\'audit automatique WCAG 2.x + ARIA s\'exécute sur chaque route via axe-core. Un rapport de conformité VPAT 2.5 INT téléchargeable couvre WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508, et EN 301 549 — pour que votre équipe de conformité ait des preuves réelles, pas des affirmations marketing.',
+      text: 'Primebrick se scanne lui-même. L\'audit automatisé WCAG 2.x + ARIA avec axe-core s\'exécute sur les routes rendues du produit lui-même, et le rapport de conformité VPAT 2.5 INT téléchargeable est généré à partir de ces données de scan réelles — il couvre WCAG 2.0/2.1/2.2 (A/AA/AAA), Section 508 et EN 301 549. Une auto-certification solide et publique : votre équipe de conformité obtient des preuves réelles, pas des affirmations marketing.',
       cards: [
-        { title: 'WCAG 2.2 A/AA/AAA', text: 'Scans axe-core automatisés sur chaque route, chaque build. Critères de succès niveau A, AA et AAA testés en continu.' },
+        { title: 'WCAG 2.2 A/AA/AAA', text: 'Scans axe-core automatisés sur les routes rendues du produit lui-même — la plateforme se scanne elle-même, mesurant les critères de succès de niveau A, AA et AAA sur l\'UI réelle rendue.' },
         { title: 'Rapport VPAT 2.5 INT', text: 'Voluntary Product Accessibility Template téléchargeable couvrant WCAG, Section 508, et EN 301 549. Généré à partir de données de scan réelles.' },
         { title: 'Conformité ARIA', text: 'Rôles, états et propriétés ARIA entièrement validés. Composants compatibles avec les lecteurs d\'écran prêts à l\'emploi.' },
         { title: 'Section 508 & EN 301 549', text: 'US Section 508 (Chapitres 3–6) et EU EN 301 549 (Clauses 4–13) couverts dans le rapport édition INT.' },
