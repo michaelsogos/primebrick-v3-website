@@ -42,7 +42,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
   en: {
     metaTitle: 'PrimeBrick — Use Cases: Visionary Entrepreneur',
     metaDescription:
-      'Primebrick for Visionary Entrepreneurs: turn the idea into infrastructure. AI-native backoffice, multi-tenant SaaS, MIT license, own the stack.',
+      'Primebrick for Visionary Entrepreneurs: turn the idea into infrastructure. AI-native backoffice, multi-tenant SaaS readiness, MIT license, own the stack.',
     personaBadge: 'Persona 05 / 06',
     heroTagline: 'Turn the idea into infrastructure.',
     heroIntro:
@@ -54,7 +54,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
         { when: 'Day 1', what: 'Idea' },
         { when: 'Day 3', what: 'MVP' },
         { when: 'Week 2', what: 'AI features' },
-        { when: 'Month 2', what: 'Multi-tenant SaaS' },
+        { when: 'Month 2', what: 'Multi-tenant roadmap' },
         { when: 'Scale', what: 'Enterprise' },
       ],
     },
@@ -72,7 +72,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Scale to multi-tenant SaaS',
         icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
-        body: 'Built-in logical and physical tenant isolation, plus a ConfigTable that renders settings automatically for every organization. Go from single-tenant MVP to multi-tenant SaaS without rewriting your data layer.',
+        body: 'The tenant key is already resolved at every sign-in and rides every internal request — the identity layer was designed for tenancy from the start. Automatic isolation in the data layer is engineered roadmap, not a feature today — and the road is short precisely because the plumbing already exists.',
       },
       {
         title: 'Fund product, not license fees',
@@ -87,7 +87,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Your AI is a moat, not a liability',
         icon: '<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>',
-        body: "A private LLM container and pgvector mean your AI features run on your infrastructure, trained on your data, with no data leaving your servers. In a world where every competitor is calling the same OpenAI API, your AI that actually knows your customers' data is a differentiator.",
+        body: "A private LLM container and pgvector mean your AI features run on your infrastructure, grounded in your data, with no data leaving your servers. In a world where every competitor is calling the same OpenAI API, your AI that actually knows your customers' data is a differentiator.",
       },
       {
         title: 'Pitch with a working product, not a slide deck',
@@ -97,7 +97,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Pivot without re-platforming',
         icon: '<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>',
-        body: 'The same codebase runs from MVP to enterprise. If you pivot your product, you keep your infrastructure. If you change your target market, you keep your compliance. If you go from self-hosted to SaaS, you flip a config. The framework absorbs the pivots.',
+        body: 'The same codebase runs from MVP to enterprise. If you pivot your product, you keep your infrastructure. If you change your target market, you keep your compliance. The framework absorbs the pivots.',
       },
     ],
     playbook: {
@@ -105,8 +105,8 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       phases: [
         {
           label: 'Phase 1 · Days 1–3',
-          title: 'Scaffold and ship MVP',
-          bullets: ['Scaffold the app', 'Add your first entity + CRUD', 'Ship to beta users on day 3'],
+          title: 'Boot and ship the MVP',
+          bullets: ['Boot the platform — clone, compose, migrate', 'Add your first entity + CRUD', 'Ship to beta users on day 3'],
         },
         {
           label: 'Phase 2 · Weeks 1–4',
@@ -117,8 +117,8 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
           label: 'Phase 3 · Months 2–4',
           title: 'Go multi-tenant',
           bullets: [
-            'Enable logical tenant isolation',
-            'Add ConfigTable per-tenant settings',
+            'Tenant enforcement ships on the platform roadmap',
+            'The tenant key already rides every request',
             'Onboard your first enterprise customer',
           ],
         },
@@ -165,7 +165,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
         {
           label: 'Time to market',
           proprietary: { value: '8–12 weeks', valueNote: '(our estimate)' },
-          primebrick: { value: '2–5 days' },
+          primebrick: { value: '2–5 days', valueNote: '(our estimate)' },
         },
       ],
       total: { label: 'Year-1 cost', proprietaryValue: '~$132k–$244k', primebrickValue: '$1,200–$6,000/yr' },
@@ -199,7 +199,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       'Private LLM container',
       'pgvector',
       'Agentic GUI',
-      'Multi-tenant isolation',
+      'Multi-tenant roadmap',
       'ConfigTable',
       'MIT License',
       'Self-hostable',
@@ -221,11 +221,11 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       },
       {
         q: 'How fast can I really go from idea to working backoffice?',
-        a: 'Days, not weeks. The scaffold command gives you a running backoffice with auth, RBAC, CRUD and an admin UI in minutes. Add your first entity, generate the CRUD, and you have a working product. The timeline in the trajectory diagram is what teams actually experience, not a marketing best-case scenario.',
+        a: 'Days, not weeks. The honest sequence: clone the repositories, docker compose up for the database, identity and services, one setup script, the migrations — hours the first time, documented and scripted. Then the acceleration: you write your first entity, and the table, the CRUD API and the admin pages derive without you writing them — that part is minutes.',
       },
       {
         q: 'What happens when I need to scale to multiple tenants?',
-        a: "You enable tenant isolation in the framework config. The data layer already supports tenant context — you don't rewrite your entities or your services. The ConfigTable component renders per-tenant settings automatically. Going from single-tenant to multi-tenant is a configuration change and a deployment, not a rewrite.",
+        a: "Today, the tenant key is already resolved at every sign-in and rides every internal request to every service — the identity layer was designed for tenancy from the start. What does not exist yet is enforcement in the data layer: the automatic filtering that isolates one organization's records from another's. That is planned roadmap, tracked in a dedicated architecture plan. When it ships, your product adopts it as an upgrade — and until then, this page will not call it a feature.",
       },
       {
         q: 'Do I need to hire a platform team to run this?',
@@ -240,7 +240,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
   it: {
     metaTitle: "PrimeBrick — Casi d'Uso: Imprenditore Visionario",
     metaDescription:
-      "Primebrick per l'Imprenditore Visionario: trasforma l'idea in infrastruttura. Backoffice AI-native, SaaS multi-tenant, licenza MIT, il tuo stack è tuo.",
+      "Primebrick per l'Imprenditore Visionario: trasforma l'idea in infrastruttura. Backoffice AI-native, readiness SaaS multi-tenant, licenza MIT, il tuo stack è tuo.",
     personaBadge: 'Profilo 05 / 06',
     heroTagline: "Trasforma l'idea in infrastruttura.",
     heroIntro:
@@ -252,7 +252,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
         { when: 'Giorno 1', what: 'Idea' },
         { when: 'Giorno 3', what: 'MVP' },
         { when: 'Settimana 2', what: 'Funzionalità AI' },
-        { when: 'Mese 2', what: 'Multi-tenant SaaS' },
+        { when: 'Mese 2', what: 'Multi-tenant roadmap' },
         { when: 'Scale', what: 'Enterprise' },
       ],
     },
@@ -270,7 +270,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Scala verso il SaaS multi-tenant',
         icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
-        body: "Isolamento logico e fisico dei tenant integrato, più una ConfigTable che renderizza automaticamente le impostazioni per ogni organizzazione. Passa da MVP single-tenant a SaaS multi-tenant senza riscrivere il data layer.",
+        body: "La chiave tenant è già risolta a ogni accesso e viaggia in ogni richiesta interna — il layer di identità è progettato per la tenancy fin dall'inizio. L'isolamento automatico nel data layer è roadmap ingegnerizzata, non una feature oggi — e la strada è corta proprio perché il plumbing esiste già.",
       },
       {
         title: 'Investi nel prodotto, non nelle licenze',
@@ -285,7 +285,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'La tua AI è un moat, non una passività',
         icon: '<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>',
-        body: "Un LLM container privato e pgvector: le tue funzionalità AI girano sulla tua infrastruttura, addestrate sui tuoi dati, senza che nulla esca dai tuoi server. In un mondo in cui ogni concorrente chiama la stessa API di OpenAI, un'AI che conosce davvero i dati dei tuoi clienti è ciò che ti differenzia.",
+        body: "Un LLM container privato e pgvector: le tue funzionalità AI girano sulla tua infrastruttura, ancorate ai tuoi dati, senza che nulla esca dai tuoi server. In un mondo in cui ogni concorrente chiama la stessa API di OpenAI, un'AI che conosce davvero i dati dei tuoi clienti è ciò che ti differenzia.",
       },
       {
         title: 'Fai pitch con un prodotto funzionante, non con slide',
@@ -295,7 +295,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Pivot senza riscrivere la piattaforma',
         icon: '<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>',
-        body: "Lo stesso codebase va dal MVP all'enterprise. Se pivoti il prodotto, mantieni l'infrastruttura. Se cambi mercato di riferimento, mantieni la compliance. Se passi da self-hosted a SaaS, ti basta cambiare una config. Il framework assorbe i pivot.",
+        body: "Lo stesso codebase va dal MVP all'enterprise. Se pivoti il prodotto, mantieni l'infrastruttura. Se cambi mercato di riferimento, mantieni la compliance. Il framework assorbe i pivot.",
       },
     ],
     playbook: {
@@ -303,8 +303,8 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       phases: [
         {
           label: 'Fase 1 · Giorni 1–3',
-          title: "Genera e rilascia l'MVP",
-          bullets: ["Genera l'applicazione", 'Aggiungi la prima entity + CRUD', 'Rilascia agli utenti beta al giorno 3'],
+          title: "Avvia e rilascia l'MVP",
+          bullets: ['Avvia la piattaforma — clone, compose, migrazioni', 'Aggiungi la prima entity + CRUD', 'Rilascia agli utenti beta al giorno 3'],
         },
         {
           label: 'Fase 2 · Settimane 1–4',
@@ -315,8 +315,8 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
           label: 'Fase 3 · Mesi 2–4',
           title: 'Passa al multi-tenant',
           bullets: [
-            "Abilita l'isolamento logico dei tenant",
-            'Aggiungi le impostazioni per-tenant con ConfigTable',
+            'Il tenant enforcement esce con la roadmap di piattaforma',
+            'La chiave tenant già viaggia in ogni richiesta',
             'Fai onboarding del primo cliente enterprise',
           ],
         },
@@ -363,7 +363,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
         {
           label: 'Time to market',
           proprietary: { value: '8–12 settimane', valueNote: '(nostra stima)' },
-          primebrick: { value: '2–5 giorni' },
+          primebrick: { value: '2–5 giorni', valueNote: '(nostra stima)' },
         },
       ],
       total: { label: 'Costo del primo anno', proprietaryValue: '~$132k–$244k', primebrickValue: '$1,200–$6,000/anno' },
@@ -397,7 +397,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       'LLM container privato',
       'pgvector',
       'Agentic GUI',
-      'Isolamento multi-tenant',
+      'Roadmap multi-tenant',
       'ConfigTable',
       'Licenza MIT',
       'Self-hosted',
@@ -419,11 +419,11 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       },
       {
         q: "Quanto velocemente posso davvero passare dall'idea a un backoffice funzionante?",
-        a: "Giorni, non settimane. Il comando di scaffold ti dà un backoffice in esecuzione con auth, RBAC, CRUD e admin UI in minuti. Aggiungi la tua prima entity, genera il CRUD e hai un prodotto funzionante. La timeline nel diagramma di traiettoria è ciò che i team sperimentano davvero, non uno scenario best-case da marketing.",
+        a: "Giorni, non settimane. La sequenza onesta: cloni i repository, docker compose up per database, identità e servizi, uno script di setup, le migrazioni — ore la prima volta, documentata e scriptata. Poi l'accelerazione: scrivi la tua prima entity e la tabella, le API CRUD e le pagine admin derivano senza che tu le scriva — quella parte sono minuti.",
       },
       {
         q: 'Cosa succede quando devo scalare a più tenant?',
-        a: "Abiliti l'isolamento dei tenant nella config del framework. Il data layer supporta già il contesto tenant — non riscrivi le tue entity né i tuoi servizi. Il componente ConfigTable renderizza automaticamente le impostazioni per-tenant. Passare da single-tenant a multi-tenant è un cambio di configurazione e un deploy, non una riscrittura.",
+        a: "Oggi la chiave tenant è già risolta a ogni accesso e viaggia in ogni richiesta interna verso ogni servizio — il layer di identità è progettato per la tenancy fin dall'inizio. Quello che non esiste ancora è l'enforcement nel data layer: il filtraggio automatico che isola i record di un'organizzazione da quelli di un'altra. È roadmap pianificata, tracciata in un piano architetturale dedicato. Quando esce, il tuo prodotto la adotta come aggiornamento — e fino ad allora questa pagina non la chiamerà una feature.",
       },
       {
         q: 'Devo assumere un platform team per gestire tutto questo?',
@@ -438,11 +438,11 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
   de: {
     metaTitle: 'PrimeBrick — Anwendungsfälle: Visionärer Gründer',
     metaDescription:
-      'Primebrick für Visionäre Gründer: Verwandle die Idee in Infrastruktur. AI-natives Backoffice, multi-tenant SaaS, MIT-Lizenz, volle Kontrolle über den Stack.',
+      'Primebrick für Visionäre Gründer: Verwandle die Idee in Infrastruktur. AI-natives Backoffice, Multi-Tenant-SaaS-Readiness, MIT-Lizenz, volle Kontrolle über den Stack.',
     personaBadge: 'Profil 05 / 06',
     heroTagline: 'Verwandle die Idee in Infrastruktur.',
     heroIntro:
-      'Du musst schnell validieren und noch schneller skalieren. Primebrick verwandelt dein Backoffice von einer Kostenstelle in einen Wettbewerbsvorteil: private AI, multi-tenant SaaS ab dem ersten Tag und eine Architektur, die mit deinem Anspruch wächst — ohne Lizenzgebühren, die deinen Runway auffressen.',
+      'Du musst schnell validieren und noch schneller skalieren. Primebrick verwandelt dein Backoffice von einer Kostenstelle in einen Wettbewerbsvorteil: private AI, Multi-Tenant-SaaS-Readiness und eine Architektur, die mit deinem Anspruch wächst — ohne Lizenzgebühren, die deinen Runway auffressen.',
     trajectory: {
       comment: '// Von der Idee zur Skalierung — die Primebrick-Trajektorie',
       licenseNote: 'Lizenzkosten bei jedem Schritt: $0 (MIT)',
@@ -450,7 +450,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
         { when: 'Tag 1', what: 'Idee' },
         { when: 'Tag 3', what: 'MVP' },
         { when: 'Woche 2', what: 'AI-Features' },
-        { when: 'Monat 2', what: 'Multi-tenant SaaS' },
+        { when: 'Monat 2', what: 'Multi-tenant roadmap' },
         { when: 'Scale', what: 'Enterprise' },
       ],
     },
@@ -468,7 +468,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Skaliere zu einem multi-tenant SaaS',
         icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
-        body: 'Integrierte logische und physische Tenant-Isolation plus eine ConfigTable, die Einstellungen automatisch für jede Organisation rendert. Wechsle vom single-tenant MVP zum multi-tenant SaaS, ohne deinen Data Layer neu zu schreiben.',
+        body: 'Der Tenant-Schlüssel wird bereits bei jedem Sign-in aufgelöst und reist in jeder internen Anfrage mit — der Identity-Layer wurde von Anfang an für Tenancy entworfen. Die automatische Isolation im Data Layer ist geplante Roadmap, heute kein Feature — und der Weg ist kurz, gerade weil das Plumbing bereits existiert.',
       },
       {
         title: 'Investiere ins Produkt, nicht in Lizenzgebühren',
@@ -483,7 +483,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Deine AI ist ein Moat, kein Risiko',
         icon: '<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>',
-        body: 'Ein privater LLM-Container und pgvector bedeuten: Deine AI-Features laufen auf deiner Infrastruktur und werden mit deinen Daten trainiert, ohne dass Daten deine Server verlassen. In einer Welt, in der jeder Wettbewerber dieselbe OpenAI-API aufruft, ist eine AI, die die Daten deiner Kunden wirklich kennt, ein Differenzierungsmerkmal.',
+        body: 'Ein privater LLM-Container und pgvector bedeuten: Deine AI-Features laufen auf deiner Infrastruktur und sind in deinen Daten verankert, ohne dass Daten deine Server verlassen. In einer Welt, in der jeder Wettbewerber dieselbe OpenAI-API aufruft, ist eine AI, die die Daten deiner Kunden wirklich kennt, ein Differenzierungsmerkmal.',
       },
       {
         title: 'Pitche mit einem funktionierenden Produkt, nicht mit Slides',
@@ -493,7 +493,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Pivot ohne Re-Platforming',
         icon: '<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>',
-        body: 'Dieselbe Codebase trägt dich vom MVP bis in den Enterprise-Maßstab. Wenn du mit dem Produkt pivotest, behältst du deine Infrastruktur. Wenn du deinen Zielmarkt änderst, behältst du deine Compliance. Wenn du von self-hosted zu SaaS wechselst, stellst du nur eine Config um. Das Framework absorbiert die Pivots.',
+        body: 'Dieselbe Codebase trägt dich vom MVP bis in den Enterprise-Maßstab. Wenn du mit dem Produkt pivotest, behältst du deine Infrastruktur. Wenn du deinen Zielmarkt änderst, behältst du deine Compliance. Das Framework absorbiert die Pivots.',
       },
     ],
     playbook: {
@@ -501,8 +501,8 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       phases: [
         {
           label: 'Phase 1 · Tage 1–3',
-          title: 'Generiere und liefere das MVP aus',
-          bullets: ['Generiere die App', 'Füge deine erste Entity + CRUD hinzu', 'Liefere am Tag 3 an Beta-Nutzer aus'],
+          title: 'Starte und liefere das MVP aus',
+          bullets: ['Starte die Plattform — clone, compose, Migrationen', 'Füge deine erste Entity + CRUD hinzu', 'Liefere am Tag 3 an Beta-Nutzer aus'],
         },
         {
           label: 'Phase 2 · Wochen 1–4',
@@ -513,8 +513,8 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
           label: 'Phase 3 · Monate 2–4',
           title: 'Wechsle zu multi-tenant',
           bullets: [
-            'Aktiviere logische Tenant-Isolation',
-            'Füge per-tenant-Einstellungen mit ConfigTable hinzu',
+            'Die Tenant-Durchsetzung kommt mit der Plattform-Roadmap',
+            'Der Tenant-Schlüssel reist bereits in jeder Anfrage mit',
             'Onboarde deinen ersten Enterprise-Kunden',
           ],
         },
@@ -561,7 +561,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
         {
           label: 'Time to market',
           proprietary: { value: '8–12 Wochen', valueNote: '(unsere Schätzung)' },
-          primebrick: { value: '2–5 Tage' },
+          primebrick: { value: '2–5 Tage', valueNote: '(unsere Schätzung)' },
         },
       ],
       total: { label: 'Kosten im ersten Jahr', proprietaryValue: '~$132k–$244k', primebrickValue: '$1,200–$6,000/Jahr' },
@@ -595,7 +595,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       'Privater LLM-Container',
       'pgvector',
       'Agentic GUI',
-      'Multi-tenant-Isolation',
+      'Multi-Tenant-Roadmap',
       'ConfigTable',
       'MIT-Lizenz',
       'Self-hosted',
@@ -617,11 +617,11 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       },
       {
         q: 'Wie schnell komme ich wirklich von der Idee zu einem funktionierenden Backoffice?',
-        a: 'Tage, nicht Wochen. Der Scaffold-Befehl gibt dir in Minuten ein laufendes Backoffice mit Auth, RBAC, CRUD und Admin UI. Füge deine erste Entity hinzu, generiere den CRUD und du hast ein funktionierendes Produkt. Die Timeline im Diagramm zur Trajektorie ist das, was Teams wirklich erleben, kein Best-Case-Szenario aus dem Marketing.',
+        a: 'Tage, nicht Wochen. Die ehrliche Sequenz: Repositories klonen, docker compose up für Datenbank, Identität und Services, ein Setup-Skript, die Migrationen — Stunden beim ersten Mal, dokumentiert und skriptgestützt. Dann die Beschleunigung: du schreibst deine erste Entity, und die Tabelle, die CRUD-API und die Admin-Seiten leiten sich ab, ohne dass du sie schreibst — dieser Teil sind Minuten.',
       },
       {
         q: 'Was passiert, wenn ich auf mehrere Tenants skalieren muss?',
-        a: 'Du aktivierst die Tenant-Isolation in der Framework-Config. Der Data Layer unterstützt den Tenant-Kontext bereits — du schreibst weder deine Entities noch deine Services neu. Die ConfigTable rendert per-tenant-Einstellungen automatisch. Der Wechsel von single-tenant zu multi-tenant ist eine Konfigurationsänderung und ein Deploy, keine Neuschreibung.',
+        a: 'Heute wird der Tenant-Schlüssel bereits bei jedem Sign-in aufgelöst und reist in jeder internen Anfrage zu jedem Service mit — der Identity-Layer wurde von Anfang an für Tenancy entworfen. Was noch nicht existiert, ist die Durchsetzung im Data Layer: die automatische Filterung, die die Datensätze einer Organisation von denen einer anderen isoliert. Das ist geplante Roadmap, verfolgt in einem eigenen Architekturplan. Wenn sie ausgeliefert wird, übernimmt dein Produkt sie als Upgrade — und bis dahin wird diese Seite sie nicht ein Feature nennen.',
       },
       {
         q: 'Muss ich ein Platform Team einstellen, um das zu betreiben?',
@@ -636,11 +636,11 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
   es: {
     metaTitle: 'PrimeBrick — Casos de uso: Emprendedor Visionario',
     metaDescription:
-      'Primebrick para Emprendedores Visionarios: convierte la idea en infraestructura. Backoffice AI-native, SaaS multi-tenant, licencia MIT, control total del stack.',
+      'Primebrick para Emprendedores Visionarios: convierte la idea en infraestructura. Backoffice AI-native, readiness SaaS multi-tenant, licencia MIT, control total del stack.',
     personaBadge: 'Perfil 05 / 06',
     heroTagline: 'Convierte la idea en infraestructura.',
     heroIntro:
-      'Tienes que validar rápido y escalar aún más rápido. Primebrick convierte tu backoffice de centro de costes en ventaja competitiva: AI privada, SaaS multi-tenant desde el primer día y una arquitectura que crece con tu ambición — sin licencias que consuman tu runway.',
+      'Tienes que validar rápido y escalar aún más rápido. Primebrick convierte tu backoffice de centro de costes en ventaja competitiva: AI privada, readiness SaaS multi-tenant y una arquitectura que crece con tu ambición — sin licencias que consuman tu runway.',
     trajectory: {
       comment: '// De la idea a la escala — la trayectoria Primebrick',
       licenseNote: 'Coste de licencia en cada paso: $0 (MIT)',
@@ -648,7 +648,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
         { when: 'Día 1', what: 'Idea' },
         { when: 'Día 3', what: 'MVP' },
         { when: 'Semana 2', what: 'Funcionalidades AI' },
-        { when: 'Mes 2', what: 'Multi-tenant SaaS' },
+        { when: 'Mes 2', what: 'Multi-tenant roadmap' },
         { when: 'Scale', what: 'Enterprise' },
       ],
     },
@@ -666,7 +666,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Escala hacia un SaaS multi-tenant',
         icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
-        body: 'Aislamiento lógico y físico de tenants integrado, más una ConfigTable que renderiza automáticamente la configuración de cada organización. Pasa de un MVP single-tenant a un SaaS multi-tenant sin reescribir tu data layer.',
+        body: 'La clave tenant ya se resuelve en cada acceso y viaja en cada petición interna — la capa de identidad fue diseñada para la tenancy desde el principio. El aislamiento automático en la capa de datos es roadmap planificada, no una feature hoy — y el camino es corto precisamente porque el plumbing ya existe.',
       },
       {
         title: 'Invierte en producto, no en licencias',
@@ -681,7 +681,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Tu AI es un moat, no un riesgo',
         icon: '<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>',
-        body: 'Un LLM container privado y pgvector significan que tus funcionalidades AI se ejecutan en tu infraestructura, entrenadas con tus datos, sin que nada salga de tus servidores. En un mundo donde cada competidor llama a la misma API de OpenAI, una AI que realmente conoce los datos de tus clientes es un factor de diferenciación.',
+        body: 'Un LLM container privado y pgvector significan que tus funcionalidades AI se ejecutan en tu infraestructura, ancladas en tus datos, sin que nada salga de tus servidores. En un mundo donde cada competidor llama a la misma API de OpenAI, una AI que realmente conoce los datos de tus clientes es un factor de diferenciación.',
       },
       {
         title: 'Haz tu pitch con un producto funcionando, no con slides',
@@ -691,7 +691,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Pivota sin rehacer la plataforma',
         icon: '<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>',
-        body: 'El mismo codebase va del MVP al enterprise. Si pivotas tu producto, conservas tu infraestructura. Si cambias tu mercado objetivo, conservas tu compliance. Si pasas de self-hosted a SaaS, cambias una config. El framework absorbe los pivots.',
+        body: 'El mismo codebase va del MVP al enterprise. Si pivotas tu producto, conservas tu infraestructura. Si cambias tu mercado objetivo, conservas tu compliance. El framework absorbe los pivots.',
       },
     ],
     playbook: {
@@ -699,8 +699,8 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       phases: [
         {
           label: 'Fase 1 · Días 1–3',
-          title: 'Genera la aplicación y entrega el MVP',
-          bullets: ['Genera la aplicación', 'Añade tu primera entity + CRUD', 'Entrega a usuarios beta el día 3'],
+          title: 'Arranca y entrega el MVP',
+          bullets: ['Arranca la plataforma — clone, compose, migraciones', 'Añade tu primera entity + CRUD', 'Entrega a usuarios beta el día 3'],
         },
         {
           label: 'Fase 2 · Semanas 1–4',
@@ -711,8 +711,8 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
           label: 'Fase 3 · Meses 2–4',
           title: 'Pasa a multi-tenant',
           bullets: [
-            'Activa el aislamiento lógico de tenants',
-            'Añade configuración per-tenant con ConfigTable',
+            'El enforcement tenant sale con la roadmap de plataforma',
+            'La clave tenant ya viaja en cada petición',
             'Haz el onboarding de tu primer cliente enterprise',
           ],
         },
@@ -759,7 +759,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
         {
           label: 'Time to market',
           proprietary: { value: '8–12 semanas', valueNote: '(nuestra estimación)' },
-          primebrick: { value: '2–5 días' },
+          primebrick: { value: '2–5 días', valueNote: '(nuestra estimación)' },
         },
       ],
       total: { label: 'Coste del primer año', proprietaryValue: '~$132k–$244k', primebrickValue: '$1,200–$6,000/año' },
@@ -793,7 +793,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       'LLM container privado',
       'pgvector',
       'Agentic GUI',
-      'Aislamiento multi-tenant',
+      'Roadmap multi-tenant',
       'ConfigTable',
       'Licencia MIT',
       'Self-hosted',
@@ -815,11 +815,11 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       },
       {
         q: '¿Con qué rapidez puedo pasar realmente de la idea a un backoffice funcionando?',
-        a: 'Días, no semanas. El comando de scaffold te da un backoffice funcionando con auth, RBAC, CRUD y admin UI en minutos. Añade tu primera entity, genera el CRUD y tienes un producto funcionando. La timeline del diagrama de trayectoria es lo que los equipos realmente experimentan, no un escenario best-case de marketing.',
+        a: 'Días, no semanas. La secuencia honesta: clonas los repositorios, docker compose up para la base de datos, la identidad y los servicios, un script de setup, las migraciones — horas la primera vez, documentada y scriptada. Luego la aceleración: escribes tu primera entity, y la tabla, la API CRUD y las páginas de administración derivan sin que las escribas — esa parte son minutos.',
       },
       {
         q: '¿Qué pasa cuando necesito escalar a varios tenants?',
-        a: 'Activas el aislamiento de tenants en la config del framework. El data layer ya soporta el contexto de tenant — no reescribes tus entities ni tus servicios. El componente ConfigTable renderiza automáticamente la configuración per-tenant. Pasar de single-tenant a multi-tenant es un cambio de configuración y un deploy, no una reescritura.',
+        a: 'Hoy, la clave tenant ya se resuelve en cada acceso y viaja en cada petición interna hacia cada servicio — la capa de identidad fue diseñada para la tenancy desde el principio. Lo que aún no existe es el enforcement en la capa de datos: el filtrado automático que aísla los registros de una organización de los de otra. Eso es roadmap planificada, seguida en un plan de arquitectura dedicado. Cuando salga, tu producto lo adopta como actualización — y hasta entonces, esta página no lo llamará una feature.',
       },
       {
         q: '¿Necesito contratar a un platform team para operar esto?',
@@ -834,11 +834,11 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
   pt: {
     metaTitle: 'PrimeBrick — Casos de uso: Empreendedor Visionário',
     metaDescription:
-      'Primebrick para Empreendedores Visionários: transforma a ideia em infraestrutura. Backoffice AI-native, SaaS multi-tenant, licença MIT, controlo total do stack.',
+      'Primebrick para Empreendedores Visionários: transforma a ideia em infraestrutura. Backoffice AI-native, readiness SaaS multi-tenant, licença MIT, controlo total do stack.',
     personaBadge: 'Perfil 05 / 06',
     heroTagline: 'Transforma a ideia em infraestrutura.',
     heroIntro:
-      'Tens de validar depressa e escalar ainda mais depressa. A Primebrick transforma o teu backoffice de centro de custos em vantagem competitiva: AI privada, SaaS multi-tenant desde o primeiro dia e uma arquitetura que cresce com a tua ambição — sem licenças a consumir o teu runway.',
+      'Tens de validar depressa e escalar ainda mais depressa. A Primebrick transforma o teu backoffice de centro de custos em vantagem competitiva: AI privada, readiness SaaS multi-tenant e uma arquitetura que cresce com a tua ambição — sem licenças a consumir o teu runway.',
     trajectory: {
       comment: '// Da ideia à escala — a trajetória Primebrick',
       licenseNote: 'Custo de licença em cada passo: $0 (MIT)',
@@ -846,7 +846,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
         { when: 'Dia 1', what: 'Ideia' },
         { when: 'Dia 3', what: 'MVP' },
         { when: 'Semana 2', what: 'Funcionalidades AI' },
-        { when: 'Mês 2', what: 'Multi-tenant SaaS' },
+        { when: 'Mês 2', what: 'Multi-tenant roadmap' },
         { when: 'Scale', what: 'Enterprise' },
       ],
     },
@@ -864,7 +864,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Escala para um SaaS multi-tenant',
         icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
-        body: 'Isolamento lógico e físico de tenants integrado, mais uma ConfigTable que renderiza automaticamente as definições de cada organização. Passa de um MVP single-tenant para um SaaS multi-tenant sem reescrever a tua data layer.',
+        body: 'A chave tenant já é resolvida a cada acesso e viaja em cada pedido interno — a camada de identidade foi desenhada para tenancy desde o início. O isolamento automático na camada de dados é roadmap planejada, não uma feature hoy — e o caminho é curto precisamente porque o plumbing já existe.',
       },
       {
         title: 'Investe no produto, não em licenças',
@@ -879,7 +879,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'A tua AI é um moat, não um risco',
         icon: '<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>',
-        body: 'Um LLM container privado e pgvector significam que as tuas funcionalidades AI correm na tua infraestrutura, treinadas com os teus dados, sem que nada saia dos teus servidores. Num mundo em que cada concorrente chama a mesma API da OpenAI, uma AI que conhece realmente os dados dos teus clientes é um fator de diferenciação.',
+        body: 'Um LLM container privado e pgvector significam que as tuas funcionalidades AI correm na tua infraestrutura, ancoradas nos teus dados, sem que nada saia dos teus servidores. Num mundo em que cada concorrente chama a mesma API da OpenAI, uma AI que conhece realmente os dados dos teus clientes é um fator de diferenciação.',
       },
       {
         title: 'Faz o teu pitch com um produto a funcionar, não com slides',
@@ -889,7 +889,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Pivota sem refazer a plataforma',
         icon: '<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>',
-        body: 'O mesmo codebase vai do MVP ao enterprise. Se pivotares o produto, manténs a infraestrutura. Se mudares o mercado-alvo, manténs o compliance. Se passares de self-hosted para SaaS, mudas uma config. O framework absorve os pivots.',
+        body: 'O mesmo codebase vai do MVP ao enterprise. Se pivotares o produto, manténs a infraestrutura. Se mudares o mercado-alvo, manténs o compliance. O framework absorve os pivots.',
       },
     ],
     playbook: {
@@ -897,8 +897,8 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       phases: [
         {
           label: 'Fase 1 · Dias 1–3',
-          title: 'Gera a aplicação e entrega o MVP',
-          bullets: ['Gera a aplicação', 'Adiciona a tua primeira entity + CRUD', 'Entrega a utilizadores beta no dia 3'],
+          title: 'Arranca e entrega o MVP',
+          bullets: ['Arranca a plataforma — clone, compose, migrações', 'Adiciona a tua primeira entity + CRUD', 'Entrega a utilizadores beta no dia 3'],
         },
         {
           label: 'Fase 2 · Semanas 1–4',
@@ -909,8 +909,8 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
           label: 'Fase 3 · Meses 2–4',
           title: 'Passa para multi-tenant',
           bullets: [
-            'Ativa o isolamento lógico de tenants',
-            'Adiciona definições per-tenant com ConfigTable',
+            'O enforcement tenant sai com a roadmap de plataforma',
+            'A chave tenant já viaja em cada pedido',
             'Faz o onboarding do teu primeiro cliente enterprise',
           ],
         },
@@ -957,7 +957,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
         {
           label: 'Time to market',
           proprietary: { value: '8–12 semanas', valueNote: '(a nossa estimativa)' },
-          primebrick: { value: '2–5 dias' },
+          primebrick: { value: '2–5 dias', valueNote: '(a nossa estimativa)' },
         },
       ],
       total: { label: 'Custo do primeiro ano', proprietaryValue: '~$132k–$244k', primebrickValue: '$1,200–$6,000/ano' },
@@ -991,7 +991,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       'LLM container privado',
       'pgvector',
       'Agentic GUI',
-      'Isolamento multi-tenant',
+      'Roadmap multi-tenant',
       'ConfigTable',
       'Licença MIT',
       'Self-hosted',
@@ -1013,11 +1013,11 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       },
       {
         q: 'Com que rapidez posso realmente passar da ideia a um backoffice a funcionar?',
-        a: 'Dias, não semanas. O comando de scaffold dá-te um backoffice a funcionar com auth, RBAC, CRUD e admin UI em minutos. Adiciona a tua primeira entity, gera o CRUD e tens um produto a funcionar. A timeline no diagrama de trajetória é o que as equipas realmente vivem, não um cenário best-case de marketing.',
+        a: 'Dias, não semanas. A sequência honesta: clonas os repositórios, docker compose up para a base de dados, a identidade e os serviços, um script de setup, as migrações — horas na primeira vez, documentada e scriptada. Depois a aceleração: escreves a tua primeira entity, e a tabela, a API CRUD e as páginas de administração derivam sem que as escrevas — essa parte são minutos.',
       },
       {
         q: 'O que acontece quando preciso de escalar para vários tenants?',
-        a: 'Ativas o isolamento de tenants na config do framework. A data layer já suporta o contexto de tenant — não reescreves as tuas entities nem os teus serviços. O componente ConfigTable renderiza automaticamente as definições per-tenant. Passar de single-tenant para multi-tenant é uma alteração de configuração e um deploy, não uma reescrita.',
+        a: 'Hoje, a chave tenant já é resolvida a cada acesso e viaja em cada pedido interno para cada serviço — a camada de identidade foi desenhada para tenancy desde o início. O que ainda não existe é o enforcement na camada de dados: a filtragem automática que isola os registos de uma organização dos de outra. Isso é roadmap planejada, acompanhada num plano de arquitetura dedicado. Quando sair, o teu produto adota-o como atualização — e até lá, esta página não lhe chamará uma feature.',
       },
       {
         q: 'Preciso de contratar uma platform team para operar isto?',
@@ -1032,11 +1032,11 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
   fr: {
     metaTitle: "PrimeBrick — Cas d'usage : Entrepreneur Visionnaire",
     metaDescription:
-      "Primebrick pour les Entrepreneurs Visionnaires : transforme l'idée en infrastructure. Backoffice AI-native, SaaS multi-tenant, licence MIT, contrôle total du stack.",
+      "Primebrick pour les Entrepreneurs Visionnaires : transforme l'idée en infrastructure. Backoffice AI-native, readiness SaaS multi-tenant, licence MIT, contrôle total du stack.",
     personaBadge: 'Profil 05 / 06',
     heroTagline: "Transforme l'idée en infrastructure.",
     heroIntro:
-      "Tu dois valider vite et scaler encore plus vite. Primebrick transforme ton backoffice de centre de coûts en avantage compétitif : AI privée, SaaS multi-tenant dès le premier jour et une architecture qui grandit avec ton ambition — sans frais de licence qui rongent ton runway.",
+      "Tu dois valider vite et scaler encore plus vite. Primebrick transforme ton backoffice de centre de coûts en avantage compétitif : AI privée, readiness SaaS multi-tenant et une architecture qui grandit avec ton ambition — sans frais de licence qui rongent ton runway.",
     trajectory: {
       comment: "// De l'idée à l'échelle — la trajectoire Primebrick",
       licenseNote: 'Coût de licence à chaque étape : $0 (MIT)',
@@ -1044,7 +1044,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
         { when: 'Jour 1', what: 'Idée' },
         { when: 'Jour 3', what: 'MVP' },
         { when: 'Semaine 2', what: 'Fonctionnalités AI' },
-        { when: 'Mois 2', what: 'Multi-tenant SaaS' },
+        { when: 'Mois 2', what: 'Multi-tenant roadmap' },
         { when: 'Scale', what: 'Enterprise' },
       ],
     },
@@ -1062,7 +1062,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Scale vers un SaaS multi-tenant',
         icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
-        body: "Isolation logique et physique des tenants intégrée, plus une ConfigTable qui rend automatiquement les paramètres de chaque organisation. Passe d'un MVP single-tenant à un SaaS multi-tenant sans réécrire ta data layer.",
+        body: "La clé tenant est déjà résolue à chaque connexion et voyage dans chaque requête interne — la couche d'identité a été conçue pour la tenancy dès le début. L'isolation automatique dans la couche de données est une roadmap planifiée, pas une feature aujourd'hui — et le chemin est court précisément parce que le plumbing existe déjà.",
       },
       {
         title: 'Investis dans le produit, pas dans les licences',
@@ -1077,7 +1077,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: "Ton AI est un moat, pas un risque",
         icon: '<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>',
-        body: "Un LLM container privé et pgvector signifient que tes fonctionnalités AI tournent sur ton infrastructure, entraînées avec tes données, sans qu'aucune donnée ne quitte tes serveurs. Dans un monde où chaque concurrent appelle la même API OpenAI, une AI qui connaît vraiment les données de tes clients est un facteur de différenciation.",
+        body: "Un LLM container privé et pgvector signifient que tes fonctionnalités AI tournent sur ton infrastructure, ancrées dans tes données, sans qu'aucune donnée ne quitte tes serveurs. Dans un monde où chaque concurrent appelle la même API OpenAI, une AI qui connaît vraiment les données de tes clients est un facteur de différenciation.",
       },
       {
         title: 'Fais ton pitch avec un produit qui fonctionne, pas avec des slides',
@@ -1087,7 +1087,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       {
         title: 'Pivote sans re-platforming',
         icon: '<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>',
-        body: "Le même codebase va du MVP au niveau enterprise. Si ton produit pivote, tu gardes ton infrastructure. Si tu changes de marché cible, tu gardes ta compliance. Si tu passes de self-hosted à SaaS, tu bascules une config. Le framework absorbe les pivots.",
+        body: "Le même codebase va du MVP au niveau enterprise. Si ton produit pivote, tu gardes ton infrastructure. Si tu changes de marché cible, tu gardes ta compliance. Le framework absorbe les pivots.",
       },
     ],
     playbook: {
@@ -1095,8 +1095,8 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       phases: [
         {
           label: 'Phase 1 · Jours 1–3',
-          title: "Génère l'application et livre le MVP",
-          bullets: ["Génère l'application", 'Ajoute ta première entity + CRUD', 'Livre aux utilisateurs bêta le jour 3'],
+          title: "Démarre et livre le MVP",
+          bullets: ['Démarre la plateforme — clone, compose, migrations', 'Ajoute ta première entity + CRUD', 'Livre aux utilisateurs bêta le jour 3'],
         },
         {
           label: 'Phase 2 · Semaines 1–4',
@@ -1107,8 +1107,8 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
           label: 'Phase 3 · Mois 2–4',
           title: 'Passe au multi-tenant',
           bullets: [
-            "Active l'isolation logique des tenants",
-            'Ajoute les paramètres per-tenant avec ConfigTable',
+            "L'enforcement tenant sort avec la roadmap plateforme",
+            'La clé tenant voyage déjà dans chaque requête',
             "Fais l'onboarding de ton premier client enterprise",
           ],
         },
@@ -1155,7 +1155,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
         {
           label: 'Time to market',
           proprietary: { value: '8–12 semaines', valueNote: '(notre estimation)' },
-          primebrick: { value: '2–5 jours' },
+          primebrick: { value: '2–5 jours', valueNote: '(notre estimation)' },
         },
       ],
       total: { label: 'Coût de la première année', proprietaryValue: '~$132k–$244k', primebrickValue: '$1,200–$6,000/an' },
@@ -1189,7 +1189,7 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       'LLM container privé',
       'pgvector',
       'Agentic GUI',
-      'Isolation multi-tenant',
+      'Roadmap multi-tenant',
       'ConfigTable',
       'Licence MIT',
       'Self-hosted',
@@ -1211,11 +1211,11 @@ export const visionaryEntrepreneurCopy: LangCopy<VisionaryEntrepreneurPageCopy> 
       },
       {
         q: "À quelle vitesse puis-je vraiment passer de l'idée à un backoffice qui fonctionne ?",
-        a: "En jours, pas en semaines. La commande de scaffold te donne un backoffice qui tourne avec auth, RBAC, CRUD et admin UI en quelques minutes. Ajoute ta première entity, génère le CRUD et tu as un produit qui fonctionne. La timeline du diagramme de trajectoire est ce que les équipes vivent réellement, pas un scénario best-case de marketing.",
+        a: "En jours, pas en semaines. La séquence honnête : tu clones les dépôts, docker compose up pour la base de données, l'identité et les services, un script de setup, les migrations — des heures la première fois, documentée et scriptée. Puis l'accélération : tu écris ta première entity, et la table, l'API CRUD et les pages d'administration en dérivent sans que tu les écrives — cette partie-là se compte en minutes.",
       },
       {
         q: 'Que se passe-t-il quand je dois scaler vers plusieurs tenants ?',
-        a: "Tu actives l'isolation des tenants dans la config du framework. La data layer supporte déjà le contexte tenant — tu ne réécris ni tes entities ni tes services. Le composant ConfigTable rend automatiquement les paramètres per-tenant. Passer de single-tenant à multi-tenant est un changement de configuration et un deploy, pas une réécriture.",
+        a: "Aujourd'hui, la clé tenant est déjà résolue à chaque connexion et voyage dans chaque requête interne vers chaque service — la couche d'identité a été conçue pour la tenancy dès le début. Ce qui n'existe pas encore, c'est l'enforcement dans la couche de données : le filtrage automatique qui isole les enregistrements d'une organisation de ceux d'une autre. C'est une roadmap planifiée, suivie dans un plan d'architecture dédié. Quand elle sort, ton produit l'adopte comme une mise à jour — et d'ici là, cette page ne l'appellera pas une feature.",
       },
       {
         q: 'Est-ce que je dois embaucher une platform team pour faire tourner tout ça ?',

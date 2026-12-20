@@ -1,17 +1,25 @@
 ---
 /**
- * Compliance overview — "Tutte le compliances". FINAL artifact (user directive
- * 2026-12-18: no previews for new pages — definitive from the first write).
- * The family catalog: 7 ratified sectors, 29 acronym tiles. Tiles whose pages
- * do not exist yet render inert — honest state, zero fake navigation; each
- * tile lights up when its page canonizes.
+ * Compliance overview — "Tutte le compliances". The family stamp (P29, user
+ * verbatim 2026-12-20: "non presentarmi una pagina così vuota dopo che hai
+ * visto come abbiamo fatto le altre"): the entrance of the catalog rises to
+ * the sector-page standard — super-hero with the zero-adjectives thesis, the
+ * family proof section (four pillar mechanism entries + the signature
+ * four-pillars visual + the honest note: no page here is a certificate),
+ * then the catalog proper — the ratified tile grid shape, headers elevated
+ * with each sector's tagline — and the closing thesis. Tiles link to section
+ * anchors inside the seven sector pages, all live.
  */
 import { LANGUAGES, type LangCode } from '../../../i18n/translations';
 import { getComplianceCopy, type ComplianceKey, type SectorKey } from '../../../i18n/compliance';
+import { getSectorHeroCopy } from '../../../i18n/compliance/copy-sector-heroes';
+import { getOverviewDeepCopy } from '../../../i18n/compliance/copy-overview-deep';
 import Head from '../../../components/astro/Head.astro';
 import TopBanner from '../../../components/astro/TopBanner.astro';
 import Nav from '../../../components/astro/Nav.astro';
 import Footer from '../../../components/astro/Footer.astro';
+import MechanismEntries from '../../../components/compliance/mechanism-entries.astro';
+import FourPillarsProof from '../../../components/compliance/four-pillars-proof.astro';
 import { translations } from '../../../i18n/translations';
 import '../../../styles/global.css';
 
@@ -27,6 +35,7 @@ const { lang } = Astro.params;
 const langCode = (lang ?? 'en') as LangCode;
 const t = translations[langCode] ?? translations.en;
 const cc = getComplianceCopy(langCode);
+const deep = getOverviewDeepCopy(langCode);
 const isEn = langCode === 'en';
 const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
 
@@ -102,34 +111,64 @@ const accentMap: Record<string, { text: string; bg: string; border: string }> = 
     <Nav currentLang={langCode} />
 
     <main class="relative z-10">
-      {/* hero */}
-      <section class="px-6 pt-20 pb-12">
-        <div class="mx-auto max-w-6xl">
-          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-medium text-blue-300">
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            {cc.overview.badge}
+      {/* ═══ SUPER-HERO — the family identity: zero adjectives, ever ═══ */}
+      <section class="px-6 pt-20 pb-16">
+        <div class="mx-auto max-w-5xl">
+          <p class="font-mono text-xs tracking-widest text-blue-400/80 uppercase">{cc.overview.badge}</p>
+          <h1 class="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{cc.overview.heroTitle}</h1>
+          <p class="mt-6 max-w-3xl text-2xl font-medium text-blue-300">{deep.heroTagline}</p>
+          <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">{cc.overview.heroSubtitle}</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href={`/${langCode}/contact/`}
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              {t.nav.contact}
+            </a>
+            <a
+              href="https://docs.primebrick.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neutral-100 to-neutral-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:from-white hover:to-neutral-300 hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /><path d="M16 12h2" /><path d="M16 8h2" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /><path d="M6 12h2" /><path d="M6 8h2" /></svg>
+              {t.finalCta.ctaDocs}
+            </a>
           </div>
-          <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{cc.overview.heroTitle}</h1>
-          <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-400">{cc.overview.heroSubtitle}</p>
         </div>
       </section>
 
-      {/* sectors */}
+      {/* ═══ FAMILY PROOF — one construction: the four pillars + the honest note ═══ */}
+      <div class="border-t border-slate-800/70">
+        <section class="px-6 pt-16 pb-2">
+          <div class="mx-auto max-w-5xl">
+            <h2 class="text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">{deep.familyTitle}</h2>
+            <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-400">{deep.familyIntro}</p>
+          </div>
+        </section>
+        <MechanismEntries entries={deep.pillars} whatLabel={deep.whatLabel} howLabel={deep.howLabel} scopeNote={deep.scopeNote} refClass="text-blue-400" />
+        <FourPillarsProof lang={langCode} />
+      </div>
+
+      {/* ═══ THE CATALOG — 7 sectors, 29 tiles: the ratified shape, headers elevated ═══ */}
       {
         SECTOR_ORDER.map((sectorKey) => {
           const sector = cc.sectors[sectorKey];
+          const sectorHero = getSectorHeroCopy(langCode, sectorKey);
           const accent = SECTOR_ACCENT[sectorKey];
           const a = accentMap[accent];
           return (
-            <section class="px-6 pb-14">
+            <section class="px-6 pb-14 border-t border-slate-800/70 pt-14">
               <div class="mx-auto max-w-6xl">
-                <div class="flex items-center gap-3">
+                <div class="flex items-start gap-3">
                   <span class={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${a.bg} ${a.text}`}>
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={SECTOR_ICON[sectorKey]} />
                   </span>
                   <div>
-                    <h2 class="text-xl font-semibold text-slate-100">{sector.name}</h2>
-                    <p class="text-sm text-slate-500">{sector.intro}</p>
+                    <h2 class="text-2xl font-semibold text-slate-100">{sector.name}</h2>
+                    {sectorHero && <p class={`mt-1 text-base font-medium ${a.text}`}>{sectorHero.tagline}</p>}
+                    <p class="mt-1 text-sm text-slate-500">{sector.intro}</p>
                   </div>
                 </div>
                 <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -166,6 +205,34 @@ const accentMap: Record<string, { text: string; bg: string; border: string }> = 
           );
         })
       }
+
+      {/* ═══ CLOSING — the family thesis lands ═══ */}
+      <section class="border-t border-slate-800/70 px-6 py-24" data-closing>
+        <div class="mx-auto max-w-4xl text-center">
+          <p class="text-3xl font-bold leading-snug sm:text-4xl md:text-5xl" style="background-image:linear-gradient(to right,#60a5fa,#f0abfc 50%,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent">
+            {deep.closing.line1}<br />{deep.closing.line2}
+          </p>
+          <p class="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-slate-400">{deep.closing.support}</p>
+          <div class="mt-10 flex flex-wrap justify-center gap-4">
+            <a
+              href={`/${langCode}/contact/`}
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              {t.nav.contact}
+            </a>
+            <a
+              href="https://docs.primebrick.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neutral-100 to-neutral-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:from-white hover:to-neutral-300 hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /><path d="M16 12h2" /><path d="M16 8h2" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /><path d="M6 12h2" /><path d="M6 8h2" /></svg>
+              {t.finalCta.ctaDocs}
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
     <Footer currentLang={langCode} />
   </body>

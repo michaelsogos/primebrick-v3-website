@@ -1,0 +1,388 @@
+---
+/**
+ * Runway-math proof — visionary-deep preview section 3 (scaffolding,
+ * copy inline en+it per the preview doctrine; ×6 arrives at canonization).
+ *
+ * Census-verified truth (2026-12-20, receipts in the plan):
+ *   - the funding math of the existing page is NOT invented: it carries a
+ *     "Sources & methodology" block with real external sources (Glassdoor,
+ *     AWS RDS, DigitalOcean, an independent CIAM directory, Artificial
+ *     Analysis) and declared assumptions — already pinned by three specs
+ *     (funding-comparative-table, funding-footnotes, funding-sources-layout)
+ *   - the proof ELEVATES the existing table — never rewrites its numbers:
+ *     the recreation reproduces the real rows and the real year-1 total,
+ *     with the sources visible in the frame.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'What year one costs,',
+  titlePost: ' with the sources.',
+  hook: 'Runway is the only number a founder cannot negotiate with. So this comparison does not ask you to believe it: every figure carries its source, every assumption is declared — you can audit the arithmetic before you trust it.',
+  para: 'The alternative to Primebrick is never free either: it is per-seat SaaS subscriptions that scale with your headcount, usage-metered AI APIs, and the platform engineer you hire to glue them together. Year one, honestly counted.',
+  facts: [
+    {
+      lead: 'Per-seat pricing scales against you.',
+      body: 'Admin panels and auth providers charge per user, per month — the bill grows exactly when your team and your customer base grow. Success becomes a cost center by construction.',
+    },
+    {
+      lead: 'The platform engineer is the hidden line.',
+      body: 'Someone has to build and run the glue between the SaaS pieces — a full-time salary before the first line of product. Glassdoor median, US: six figures. Here, that work is the platform itself.',
+    },
+    {
+      lead: 'The assumptions are in the open.',
+      body: 'The AI figure is a declared startup-scale usage assumption, not a list price. Time-to-market is labelled as our estimate. Salary ranges cite Glassdoor, infrastructure cites AWS and DigitalOcean pricing. Audit the arithmetic — that is what it is for.',
+    },
+    {
+      lead: 'What this means for your pitch.',
+      body: 'Runway redirected is runway you can spend on the product engineers who build your difference. The same funding buys a longer company — or a faster one.',
+    },
+  ],
+};
+const itCopy = {
+  titleAccent: 'Quanto costa il primo anno,',
+  titlePost: ' con le fonti.',
+  hook: 'La runway è l’unico numero con cui un fondatore non può negoziare. Quindi questo confronto non ti chiede di credergli: ogni cifra porta la sua fonte, ogni assunzione è dichiarata — puoi verificare l’aritmetica prima di fidarti.',
+  para: 'L’alternativa a Primebrick non è gratis nemmeno lei: sono abbonamenti SaaS per-posto che scalano col tuo organico, API AI tariffate a uso, e il platform engineer che assumi per incollarle insieme. Il primo anno, contato onestamente.',
+  facts: [
+    {
+      lead: 'Il prezzo per-posto scala contro di te.',
+      body: 'Pannelli admin e provider auth fatturano per utente, per mese — il conto cresce esattamente quando crescono il tuo team e la tua base clienti. Il successo diventa un costo per costruzione.',
+    },
+    {
+      lead: 'Il platform engineer è la riga nascosta.',
+      body: 'Qualcuno deve costruire e mantenere la colla tra i pezzi SaaS — uno stipendio full-time prima della prima riga di prodotto. Mediana Glassdoor, USA: sei cifre. Qui, quel lavoro è la piattaforma stessa.',
+    },
+    {
+      lead: 'Le assunzioni sono allo scoperto.',
+      body: 'La cifra AI è un’assunzione d’uso dichiarata scala-startup, non un prezzo di listino. Il time-to-market è etichettato come stima nostra. Gli stipendi citano Glassdoor, l’infrastruttura i listini AWS e DigitalOcean. Verifica l’aritmetica — è fatta apposta.',
+    },
+    {
+      lead: 'Cosa significa per il tuo pitch.',
+      body: 'Runway reindirizzata è runway che puoi spendere nei product engineer che costruiscono la tua differenza. Gli stessi soldi comprano un’azienda più lunga — o più veloce.',
+    },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+    titleAccent: 'Was das erste Jahr kostet,',
+    titlePost: ' mit den Quellen.',
+    hook: 'Runway ist die einzige Zahl, mit der ein Gründer nicht verhandeln kann. Also verlangt dieser Vergleich keinen Glauben: jede Zahl trägt ihre Quelle, jede Annahme ist deklariert — du kannst die Arithmetik prüfen, bevor du ihr vertraust.',
+    para: 'Die Alternative zu Primebrick ist ebenfalls nie gratis: es sind SaaS-Abos pro Platz, die mit deinem Headcount skalieren, nutzungsgemessene KI-APIs und der Platform Engineer, den du einstellst, um sie zusammenzukleben. Das erste Jahr, ehrlich gezählt.',
+    facts: [
+      {
+        lead: 'Preise pro Platz skalieren gegen dich.',
+        body: 'Admin-Panels und Auth-Anbieter rechnen pro Nutzer, pro Monat ab — die Rechnung wächst genau dann, wenn dein Team und deine Kundenbasis wachsen. Erfolg wird per Konstruktion zum Kostenfaktor.',
+      },
+      {
+        lead: 'Der Platform Engineer ist die versteckte Zeile.',
+        body: 'Irgendjemand muss den Klebstoff zwischen den SaaS-Teilen bauen und betreiben — ein Vollzeitgehalt vor der ersten Produktzeile. Glassdoor-Median, USA: sechsstellig. Hier ist diese Arbeit die Plattform selbst.',
+      },
+      {
+        lead: 'Die Annahmen liegen offen.',
+        body: 'Die KI-Zahl ist eine deklarierte Nutzungsannahme im Startup-Maßstab, kein Listenpreis. Die Time-to-Market ist als unsere Schätzung gekennzeichnet. Gehälter zitieren Glassdoor, Infrastruktur die Listen von AWS und DigitalOcean. Prüfe die Arithmetik — dafür ist sie da.',
+      },
+      {
+        lead: 'Was das für deinen Pitch bedeutet.',
+        body: 'Umgeleitete Runway ist Runway, die du in die Product Engineers investieren kannst, die deinen Unterschied bauen. Dasselbe Geld kauft ein längeres Unternehmen — oder ein schnelleres.',
+      },
+    ],
+  },
+  es: {
+    titleAccent: 'Cuánto cuesta el primer año,',
+    titlePost: ' con las fuentes.',
+    hook: 'La runway es el único número con el que un fundador no puede negociar. Así que esta comparación no te pide que la creas: cada cifra lleva su fuente, cada suposición está declarada — puedes auditar la aritmética antes de confiar.',
+    para: 'La alternativa a Primebrick tampoco es gratis: son suscripciones SaaS por asiento que escalan con tu plantilla, APIs de IA tarifadas por uso, y el platform engineer que contratas para pegarlas. El primer año, contado honestamente.',
+    facts: [
+      {
+        lead: 'El precio por asiento escala contra ti.',
+        body: 'Los paneles de administración y los proveedores de auth facturan por usuario, por mes — la cuenta crece exactamente cuando crecen tu equipo y tu base de clientes. El éxito se convierte en centro de costes por construcción.',
+      },
+      {
+        lead: 'El platform engineer es la línea oculta.',
+        body: 'Alguien tiene que construir y mantener el pegamento entre las piezas SaaS — un salario a tiempo completo antes de la primera línea de producto. Mediana Glassdoor, EE. UU.: seis cifras. Aquí, ese trabajo es la propia plataforma.',
+      },
+      {
+        lead: 'Las suposiciones están a la vista.',
+        body: 'La cifra de IA es una suposición de uso declarada a escala startup, no un precio de lista. El time-to-market está etiquetado como estimación nuestra. Los salarios citan Glassdoor, la infraestructura los listados de AWS y DigitalOcean. Audita la aritmética — para eso está.',
+      },
+      {
+        lead: 'Lo que esto significa para tu pitch.',
+        body: 'Runway redirigida es runway que puedes gastar en los product engineers que construyen tu diferencia. El mismo dinero compra una empresa más larga — o más rápida.',
+      },
+    ],
+  },
+  pt: {
+    titleAccent: 'Quanto custa o primeiro ano,',
+    titlePost: ' com as fontes.',
+    hook: 'A runway é o único número com o qual um fundador não pode negociar. Por isso esta comparação não te pede para acreditar: cada cifra traz a sua fonte, cada suposição está declarada — podes auditar a aritmética antes de confiar.',
+    para: 'A alternativa à Primebrick também nunca é grátis: são assinaturas SaaS por lugar que escalam com o teu headcount, APIs de IA tarifadas por uso, e o platform engineer que contratas para as colar. O primeiro ano, contado honestamente.',
+    facts: [
+      {
+        lead: 'O preço por lugar escala contra ti.',
+        body: 'Painéis de administração e provedores de auth faturam por usuário, por mês — a conta cresce exatamente quando crescem a tua equipe e a tua base de clientes. O sucesso torna-se um centro de custos por construção.',
+      },
+      {
+        lead: 'O platform engineer é a linha escondida.',
+        body: 'Alguém tem de construir e manter a cola entre as peças SaaS — um salário full-time antes da primeira linha de produto. Mediana Glassdoor, EUA: seis dígitos. Aqui, esse trabalho é a própria plataforma.',
+      },
+      {
+        lead: 'As suposições estão à vista.',
+        body: 'A cifra de IA é uma suposição de uso declarada em escala startup, não um preço de tabela. O time-to-market está etiquetado como estimativa nossa. Os salários citam a Glassdoor, a infraestrutura os preçários da AWS e da DigitalOcean. Audita a aritmética — é para isso que serve.',
+      },
+      {
+        lead: 'O que isto significa para o teu pitch.',
+        body: 'Runway redirecionada é runway que podes gastar nos product engineers que constroem a tua diferença. O mesmo dinheiro compra uma empresa mais longa — ou mais rápida.',
+      },
+    ],
+  },
+  fr: {
+    titleAccent: 'Ce que coûte la première année,',
+    titlePost: ' avec les sources.',
+    hook: 'La runway est le seul chiffre avec lequel un fondateur ne peut pas négocier. Alors cette comparaison ne te demande pas d’y croire : chaque chiffre porte sa source, chaque hypothèse est déclarée — tu peux vérifier l’arithmétique avant de la croire.',
+    para: 'L’alternative à Primebrick n’est jamais gratuite non plus : ce sont des abonnements SaaS par siège qui montent avec tes effectifs, des API IA facturées à l’usage, et le platform engineer que tu embauches pour les coller ensemble. La première année, comptée honnêtement.',
+    facts: [
+      {
+        lead: 'Le prix par siège joue contre toi.',
+        body: 'Panneaux d’admin et fournisseurs d’auth facturent par utilisateur, par mois — la note grimpe exactement quand ton équipe et ta base clients grandissent. Le succès devient un centre de coûts par construction.',
+      },
+      {
+        lead: 'Le platform engineer est la ligne cachée.',
+        body: 'Quelqu’un doit construire et faire tourner la colle entre les morceaux SaaS — un salaire plein temps avant la première ligne de produit. Médiane Glassdoor, US : six chiffres. Ici, ce travail est la plateforme elle-même.',
+      },
+      {
+        lead: 'Les hypothèses sont à découvert.',
+        body: 'Le chiffre IA est une hypothèse d’usage déclarée à l’échelle startup, pas un prix catalogue. Le time-to-market est étiqueté comme notre estimation. Les salaires citent Glassdoor, l’infrastructure les tarifs AWS et DigitalOcean. Vérifie l’arithmétique — elle est faite pour ça.',
+      },
+      {
+        lead: 'Ce que cela signifie pour ton pitch.',
+        body: 'De la runway redirigée, c’est de la runway que tu peux dépenser dans les product engineers qui construisent ta différence. Le même argent achète une entreprise plus longue — ou plus rapide.',
+      },
+    ],
+  },
+};
+const copy = COPY[lang] ?? enCopy;
+
+/* the real rows — reproduced faithfully from the sourced funding table;
+   never re-estimated, never re-rounded */
+const ROWS = [
+  { label: 'Admin panel SaaS (10 seats)', prop: '$50–$650/mo', pb: '$0' },
+  { label: 'Auth', prop: '$500/mo', pb: '$0 — built in' },
+  { label: 'AI API', prop: '$2,000/mo', pb: '$0 — self-hosted' },
+  { label: 'Platform engineer (1 FTE)', prop: '$100k–$200k/yr', pb: '$0 — not needed' },
+  { label: 'Infrastructure', prop: '$100–$500/mo', pb: '$100–$500/mo' },
+];
+
+const it2 = lang === 'it';
+const table = it2
+  ? { item: 'Voce', propTitle: 'Stack SaaS proprietario', pbTitle: 'Primebrick', totalLabel: 'Costo anno-1', totalProp: '~$132k–$244k', totalPb: '$1.200–$6.000/anno' }
+  : { item: 'Item', propTitle: 'Proprietary SaaS stack', pbTitle: 'Primebrick', totalLabel: 'Year-1 cost', totalProp: '~$132k–$244k', totalPb: '$1,200–$6,000/yr' };
+const SOURCES = ['Glassdoor', 'AWS RDS', 'DigitalOcean', 'Artificial Analysis', 'CIAM directory'];
+---
+
+<section class="px-6 py-24" data-proof="runway-math">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #34d399, #059669); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(52, 211, 153, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the comparative table with its sources, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="runway-math">
+
+        <!-- the paper — the year-one arithmetic, sources in the open -->
+        <div class="paper" data-funding-table>
+          <div class="paper-header">
+            <span class="paper-brand">{it2 ? 'La matematica della runway — anno 1' : 'The runway math — year one'}</span>
+            <div data-skeleton class="skl-light" style="width: 8cqi;"></div>
+          </div>
+
+          <div class="ft-grid" data-funding-rows>
+            <div class="ft-row ft-head">
+              <span>{table.item}</span>
+              <span>{table.propTitle}</span>
+              <span>{table.pbTitle}</span>
+            </div>
+            {ROWS.map((row) => (
+              <div class="ft-row" data-funding-row>
+                <span class="ft-label">{row.label}</span>
+                <span class="ft-prop">{row.prop}</span>
+                <span class:list={['ft-pb', row.pb.startsWith('$0') ? 'ft-zero' : 'ft-fixed']}>{row.pb}</span>
+              </div>
+            ))}
+            <div class="ft-row ft-total" data-funding-total>
+              <span class="ft-label">{table.totalLabel}</span>
+              <span class="ft-prop">{table.totalProp}</span>
+              <span class="ft-pb ft-zero">{table.totalPb}</span>
+            </div>
+          </div>
+
+          <div class="src-strip" data-source-strip>
+            <span class="src-label">{it2 ? 'Fonti:' : 'Sources:'}</span>
+            {SOURCES.map((src) => (
+              <span class="src-chip" data-source-chip>{src}</span>
+            ))}
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .rec-frame {
+    container-type: inline-size;
+    border-radius: 1rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(2, 6, 23, 0.6);
+    overflow: hidden;
+  }
+  .rec-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 3cqi;
+    padding: 3.4cqi;
+    font-size: 2.95cqi;
+  }
+  .skl-light {
+    height: 0.72cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.25);
+    margin-left: auto;
+  }
+
+  /* ── the paper — the arithmetic document, light inside the dark frame ── */
+  .paper {
+    background: #f1f5f9;
+    border-radius: 1.2cqi;
+    padding: 2.6cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8cqi;
+    box-shadow: 0 1cqi 3cqi rgba(0, 0, 0, 0.45);
+  }
+  .paper-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(100, 116, 139, 0.25);
+    padding-bottom: 1.2cqi;
+  }
+  .paper-brand {
+    font-size: 0.55em;
+    color: #64748b;
+    letter-spacing: 0.02em;
+  }
+  .ft-grid {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(100, 116, 139, 0.3);
+    border-radius: 0.9cqi;
+    overflow: hidden;
+  }
+  .ft-row {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr 0.9fr;
+    gap: 1cqi;
+    padding: 0.9cqi 1.2cqi;
+    font-size: 0.52em;
+    align-items: center;
+    border-top: 1px solid rgba(100, 116, 139, 0.18);
+  }
+  .ft-row.ft-head {
+    border-top: none;
+    background: rgba(100, 116, 139, 0.12);
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 0.44em;
+  }
+  .ft-label {
+    color: #334155;
+    font-weight: 600;
+  }
+  .ft-prop {
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+  }
+  .ft-pb {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .ft-zero {
+    color: #059669;
+  }
+  .ft-fixed {
+    color: #b45309;
+  }
+  .ft-total {
+    background: rgba(5, 150, 105, 0.08);
+    border-top: 2px solid rgba(5, 150, 105, 0.3);
+  }
+  .ft-total .ft-label,
+  .ft-total .ft-prop {
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .src-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7cqi;
+  }
+  .src-label {
+    font-size: 0.46em;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .src-chip {
+    font-size: 0.46em;
+    color: #0369a1;
+    background: rgba(2, 132, 199, 0.09);
+    border: 1px solid rgba(2, 132, 199, 0.25);
+    border-radius: 99px;
+    padding: 0.3cqi 0.9cqi;
+    font-weight: 600;
+  }
+</style>
