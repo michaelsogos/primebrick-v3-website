@@ -150,9 +150,21 @@ describe('cto-deep preview — byte-exact copy pins per section (en)', () => {
     // vendor not your processes, closed and non-extensible) and Primebrick
     // (no certificates lent — every standard supported empirically).
     expect(text).toContain('three different worlds');
-    expect(text).toContain('no HIPAA');
+    // iteration 5c: user directive — never the chat verbatim. The three worlds
+    // are described in full professional language: home-made is total control
+    // at total cost almost never done right; closed platforms lend the
+    // vendor's certification — it covers their product, never your processes,
+    // coverage always partial; Primebrick lends no certificates but supports
+    // every standard empirically, open and extensible.
+    expect(text).toContain('total control at total cost');
+    expect(text).toContain('the certification is the vendor');
+    expect(text).toContain('HIPAA almost never included');
+    expect(text).toContain('no borrowed certificates');
     expect(text).toContain('empirically');
-    expect(text).toContain('non-extensible');
+    expect(text).toContain('you cannot extend');
+    // the verbatim chat phrasing is dead
+    expect(text).not.toContain('their own contracted certifications');
+    expect(text).not.toContain('no HIPAA —');
   });
 });
 

@@ -36,7 +36,7 @@ const enCopy = {
     },
     {
       lead: 'Compliance: three different worlds.',
-      body: 'Home-made means implementing everything — the highest cost, and almost never done the way it should be. Closed platforms lend you their own contracted certifications — never all of them, no HIPAA — certifying the vendor, never your processes, inside a box you cannot extend. Primebrick lends no certificates: every standard is supported empirically, with evidence regenerated at every build — and your organization\u2019s processes remain honestly yours.',
+      body: 'Building everything in-house means total control at total cost — and it is almost never done the way it should be. Closed platforms cover you with the vendor\u2019s certification: it concerns their product, never your processes — and coverage is always partial. Primebrick lends no certificates: every standard is supported empirically, with evidence regenerated at every build — and your organization\u2019s processes remain honestly yours.',
     },
     {
       lead: 'What this means for your budget.',
@@ -64,7 +64,7 @@ const itCopy = {
     },
     {
       lead: 'Compliance: tre mondi diversi.',
-      body: 'Home-made significa implementare tutto — il costo più alto, e quasi mai fatto come dovrebbe essere. Le piattaforme chiuse ti prestano le certificazioni che loro stesse hanno contratto — mai tutte, HIPAA no — certificano il fornitore, mai i tuoi processi, dentro una scatola che non puoi estendere. Primebrick non presta certificati: tutti gli standard sono supportati empiricamente, con evidenza rigenerata a ogni build — e i processi della tua organizzazione restano onestamente tuoi.',
+      body: 'Costruire tutto in casa significa controllo totale al costo totale — e quasi mai è fatto come dovrebbe essere. Le piattaforme chiuse ti coprono con la certificazione del fornitore: riguarda il loro prodotto, mai i tuoi processi — e la copertura è sempre parziale. Primebrick non presta certificati: ogni standard è supportato empiricamente, con evidenza rigenerata a ogni build — e i processi della tua organizzazione restano onestamente tuoi.',
     },
     {
       lead: 'Cosa significa per il tuo budget.',
@@ -82,17 +82,17 @@ const WORLDS = it
   ? {
       title: 'compliance — tre mondi diversi',
       cells: [
-        { label: 'home-made', text: 'tutto da implementare — il costo più alto, e quasi mai fatto come dovrebbe essere' },
-        { label: 'piattaforme chiuse', text: 'le certificazioni che loro stesse hanno contratto — mai tutte, HIPAA no — certificano il fornitore, mai i tuoi processi. Chiuse, non estendibili' },
-        { label: 'Primebrick', text: 'nessuna certificazione in prestito — tutti gli standard supportati empiricamente, evidenza rigenerata a ogni build' },
+        { label: 'home-made', text: 'controllo totale al costo totale — ogni controllo va progettato, costruito e mantenuto in casa. In teoria copertura completa; in pratica il mondo più costoso dei tre, e quasi mai realizzato come dovrebbe essere' },
+        { label: 'piattaforme chiuse', text: 'la certificazione è del fornitore, non tua — copre il loro prodotto, mai i tuoi processi né la tua organizzazione. La copertura resta sempre parziale — HIPAA quasi mai inclusa — dentro una scatola chiusa che non puoi estendere' },
+        { label: 'Primebrick', text: 'nessun certificato in prestito — ogni standard supportato empiricamente: controlli verificati nel codice, evidenza file-e-riga rigenerata a ogni build. Aperta ed estendibile — la conformità si costruisce su artefatti' },
       ],
     }
   : {
       title: 'compliance — three different worlds',
       cells: [
-        { label: 'home-made', text: 'everything to implement — the highest cost, and almost never done the way it should be' },
-        { label: 'closed platforms', text: 'their own contracted certifications — never all of them, no HIPAA — certify the vendor, never your processes. Closed, non-extensible' },
-        { label: 'Primebrick', text: 'no certificates lent — every standard supported empirically, evidence regenerated at every build' },
+        { label: 'home-made', text: 'total control at total cost — every control is designed, built and maintained in-house. In theory full coverage; in practice the most expensive of the three worlds, and almost never done the way it should be' },
+        { label: 'closed platforms', text: 'the certification is the vendor\u2019s, not yours — it covers their product, never your processes or your organization. Coverage is always partial — HIPAA almost never included — inside a closed box you cannot extend' },
+        { label: 'Primebrick', text: 'no borrowed certificates — every standard supported empirically: controls verified in code, file-and-line evidence regenerated at every build. Open and extensible — compliance built on artifacts' },
       ],
     };
 
@@ -306,7 +306,7 @@ const ROWS = it
   .world-cell {
     border: 1px solid rgba(148, 163, 184, 0.16);
     border-radius: 1.82cqi;
-    padding: 1.82cqi 2.05cqi;
+    padding: 2.27cqi 2.27cqi;
     background: rgba(15, 23, 42, 0.4);
   }
   .world-cell:last-child {
@@ -323,9 +323,9 @@ const ROWS = it
     color: #4ade80;
   }
   .world-text {
-    font-size: 2.23cqi;
-    line-height: 1.45;
-    color: #94a3b8;
+    font-size: 2.35cqi;
+    line-height: 1.55;
+    color: #a5b4c8;
   }
 
   .src-chips {
