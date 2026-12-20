@@ -11,6 +11,12 @@ import Head from '../../../components/astro/Head.astro';
 import Nav from '../../../components/astro/Nav.astro';
 import Footer from '../../../components/astro/Footer.astro';
 import LayerSpineProof from '../../../components/preview/sa/layer-spine-proof.astro';
+import ObservabilityProof from '../../../components/preview/sa/observability-proof.astro';
+import EncryptionProof from '../../../components/preview/sa/encryption-proof.astro';
+import MultiTenantProof from '../../../components/preview/sa/multi-tenant-proof.astro';
+import DeployProof from '../../../components/preview/sa/deploy-proof.astro';
+import AlonewareProof from '../../../components/preview/sa/aloneware-proof.astro';
+import ComplianceEvidenceProof from '../../../components/preview/sa/compliance-evidence-proof.astro';
 import '../../../styles/global.css';
 
 export const prerender = true;
@@ -71,6 +77,12 @@ const meta = it
       </section>
 
       <LayerSpineProof lang={langCode} />
+      <ObservabilityProof lang={langCode} />
+      <EncryptionProof lang={langCode} />
+      <MultiTenantProof lang={langCode} />
+      <DeployProof lang={langCode} />
+      <AlonewareProof lang={langCode} />
+      <ComplianceEvidenceProof lang={langCode} />
     </main>
     <Footer currentLang={langCode} hideFinalCta={true} />
   </body>

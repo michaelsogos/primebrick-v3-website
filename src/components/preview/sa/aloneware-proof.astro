@@ -1,0 +1,240 @@
+---
+/**
+ * Aloneware proof — sa-deep preview, candidate 6/7 ratified SA1 (F4, non-opzionale).
+ * The architect-voice chapter of the ai-debt narrative: the build-from-scratch-
+ * with-AI option is an architectural decision with a ten-year maintenance tail,
+ * and the architect is the one who inherits it.
+ *
+ * Evidence discipline (truth-pack ratified in feature-website-ai-debt-narrative):
+ *   - Appian–Censuswide study, 851 senior decision-makers, 8 countries,
+ *     published December 2026 — honestly attributed as commissioned by Appian
+ *     and conducted by Censuswide:
+ *       · 71% — AI-built software faster to build, slower to market
+ *       · 82% — already spend ≥10% of innovation budget testing/repairing/
+ *               maintaining software built outside a platform
+ *       · 73% — a shared architectural base would improve TCO control
+ *   - GitClear, 623M changes analyzed: duplicated blocks ~×10 in two years,
+ *     refactoring −70%
+ *   - METR excluded per its own updated position. Numbers are never x10/x20
+ *     literal claims — the measured evidence is stronger and real.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      titleAccent: 'Ogni scorciatoia diventa',
+      titlePost: ' il tuo problema dei prossimi dieci anni.',
+      hook: 'C\u2019è un\u2019alternativa a questa pagina, e la conosci: costruire da zero con l\u2019AI. Il prototipo esce in un weekend — e poi qualcuno deve possedere quel codice per dieci anni. Quel qualcuno sei tu.',
+      para: 'Le misure su scala industriale raccontano la stessa storia da tre angoli diversi. Il 71% dei decisori senior riporta che il software costruito con AI è più veloce da scrivere ma più lento ad arrivare sul mercato. L\u201982% già spende almeno un decimo del budget innovazione a testare, riparare e mantenere software costruito fuori da una piattaforma. E il dato che parla direttamente al tuo tavolo: il 73% dice che una base architetturale condivisa migliorerebbe il controllo del TCO. Intanto, nel codice reale: i blocchi duplicati sono decuplicati in due anni mentre il refactoring crolla del 70%.',
+      facts: [
+        {
+          lead: 'Il 73% chiede esattamente questa pagina.',
+          body: 'Una base architetturale condivisa per controllare il TCO — è letteralmente la domanda del tuo lavoro, misurata su 851 decisori senior in 8 paesi (studio Appian–Censuswide, dicembre 2026).',
+        },
+        {
+          lead: 'Il debito si accumula più in fretta del valore.',
+          body: 'GitClear ha analizzato 623 milioni di modifiche: duplicazione decuplicata in due anni, refactoring crollato del 70%. La velocità è nello scrivere; il costo è nel possedere.',
+        },
+        {
+          lead: 'L\u2019attribuzione onesta.',
+          body: 'Lo studio è commissionato da Appian e condotto da Censuswide — te lo diciamo perché la valutazione delle fonti è il tuo mestiere. I numeri di GitClear invece non li ha commissionati nessuno: sono il codice reale.',
+        },
+        {
+          lead: 'La risposta non è meno AI — è l\u2019architettura.',
+          body: 'Primebrick è costruita per l\u2019era dell\u2019AI: la piattaforma tiene la struttura, le macchine scrivono dentro i confini. L\u2019accelerazione resta — il debito no, perché il debito nasce dove manca l\u2019architettura.',
+        },
+      ],
+      stats: [
+        { num: '71%', label: 'più veloce da scrivere, più lento sul mercato' },
+        { num: '82%', label: 'almeno un decimo del budget innovazione a riparare' },
+        { num: '73%', label: 'una base architetturale condivisa controllerebbe il TCO' },
+        { num: '×10', label: 'blocchi duplicati in due anni — codice reale' },
+      ],
+      sourceLabel: 'fonti',
+      source: 'Appian–Censuswide dicembre 2026 (851 decisori, 8 paesi) · GitClear, 623M modifiche',
+      paperCaption: 'la velocità è nello scrivere — il costo è nel possedere',
+    }
+  : {
+      titleAccent: 'Every shortcut becomes',
+      titlePost: ' your problem for the next ten years.',
+      hook: 'There is an alternative to this page, and you know it: build from scratch with AI. The prototype ships in a weekend — and then someone has to own that code for ten years. That someone is you.',
+      para: 'Industrial-scale measurements tell the same story from three different angles. 71% of senior decision-makers report AI-built software is faster to write but slower to reach the market. 82% already spend at least a tenth of their innovation budget testing, repairing and maintaining software built outside a platform. And the datum speaking straight to your desk: 73% say a shared architectural base would improve TCO control. Meanwhile, in the real code: duplicated blocks multiplied tenfold in two years while refactoring collapsed by 70%.',
+      facts: [
+        {
+          lead: 'The 73% is asking for exactly this page.',
+          body: 'A shared architectural base to control TCO — literally the question of your job, measured across 851 senior decision-makers in 8 countries (Appian–Censuswide study, December 2026).',
+        },
+        {
+          lead: 'Debt accumulates faster than value.',
+          body: 'GitClear analyzed 623 million changes: duplication up tenfold in two years, refactoring down 70%. The speed is in the writing; the cost is in the owning.',
+        },
+        {
+          lead: 'The honest attribution.',
+          body: 'The study was commissioned by Appian and conducted by Censuswide — we tell you because evaluating sources is your trade. The GitClear numbers, instead, were commissioned by nobody: they are the real code.',
+        },
+        {
+          lead: 'The answer is not less AI — it is architecture.',
+          body: 'Primebrick is built for the AI era: the platform holds the structure, machines write inside the boundaries. The acceleration stays — the debt does not, because debt is born where architecture is missing.',
+        },
+      ],
+      stats: [
+        { num: '71%', label: 'faster to write, slower to market' },
+        { num: '82%', label: 'at least a tenth of innovation budget on repairs' },
+        { num: '73%', label: 'a shared architectural base would control TCO' },
+        { num: '×10', label: 'duplicated blocks in two years — real code' },
+      ],
+      sourceLabel: 'sources',
+      source: 'Appian–Censuswide December 2026 (851 decision-makers, 8 countries) · GitClear, 623M changes',
+      paperCaption: 'the speed is in the writing — the cost is in the owning',
+    };
+---
+
+<section class="px-6 py-24" data-proof="aloneware">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fb7185, #e11d48); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 113, 133, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="aloneware">
+
+        <div class="paper">
+          <div class="stats">
+            {copy.stats.map((stat) => (
+              <div class="stat">
+                <span class="stat-num">{stat.num}</span>
+                <span class="stat-label">{stat.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="source">
+            <span class="source-label">{copy.sourceLabel}</span>
+            <span class="source-text">{copy.source}</span>
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(251, 113, 133, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .stats {
+    display: flex;
+    flex-direction: column;
+    gap: 2.27cqi;
+  }
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 2.73cqi;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-left: 3px solid rgba(251, 113, 133, 0.55);
+    border-radius: 1.36cqi;
+    padding: 2.27cqi 2.73cqi;
+  }
+  .stat-num {
+    font-size: 5.45cqi;
+    font-weight: 800;
+    color: #fb7185;
+    letter-spacing: -0.02em;
+    min-width: 12cqi;
+  }
+  .stat-label {
+    font-size: 2.73cqi;
+    line-height: 1.4;
+    color: #d9e2ec;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .source {
+    display: flex;
+    flex-direction: column;
+    gap: 0.91cqi;
+    border-top: 1px dashed rgba(148, 163, 184, 0.25);
+    padding-top: 2.27cqi;
+  }
+  .source-label {
+    font-size: 2.27cqi;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+  .source-text {
+    font-size: 2.5cqi;
+    line-height: 1.5;
+    color: #94a3b8;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>

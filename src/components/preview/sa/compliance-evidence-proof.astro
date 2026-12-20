@@ -1,0 +1,234 @@
+---
+/**
+ * Compliance-evidence proof — sa-deep preview, candidate 7/7 ratified SA1.
+ * Method already ratified in the cto lane (audit-evidence proof):
+ *   - the scanner is REAL: the published artifact shows a score AND
+ *     non-compliant rows — a vanity scanner would show neither
+ *   - machine-written, never hand-written; regenerating it is a scan,
+ *     not a consulting project
+ *   - the scanDate printed on the document is a feature: the artifact admits
+ *     its own age instead of faking freshness
+ *   - census KO enforced: never any cadence promise — "on every build" is a
+ *     fabrication (artefact scanDate 2026-10-28 disproves it empirically)
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+const it = lang === 'it';
+
+const copy = it
+  ? {
+      titleAccent: 'L\u2019artefatto ammette',
+      titlePost: ' la propria età.',
+      hook: 'L\u2019evidenza di compliance di quasi tutti i vendor è uno spreadsheet compilato a mano prima di un audit — e invecchia come fiction dalla prima riga. Quella di Primebrick è scritta da una macchina, e la differenza la vedi in un dettaglio che nessuno spreadsheet avrebbe mai il coraggio di mostrare.',
+      para: 'Il dettaglio: la data di scansione è stampata sul documento. L\u2019artefatto ammette la propria età invece di fingere freschezza — perché chi scrive a macchina non ha motivo di mentire: rigenerare è una scansione, non un progetto di consulenza. E dentro il documento trovi ciò che uno scanner vero produce: un punteggio, e accanto le righe non conformi. Uno scanner di facciata non ne mostrerebbe nessuna.',
+      facts: [
+        {
+          lead: 'Scritto a macchina, mai a mano.',
+          body: 'Lo scanner legge il codice e produce l\u2019artefatto: controlli, evidenze, righe non conformi. Nessuno compila celle — quindi nessuno può abbellirle.',
+        },
+        {
+          lead: 'Le righe non conformi ci sono, e si vedono.',
+          body: 'È la prova che lo scanner è reale: un documento senza non-conformità sarebbe marketing. L\u2019evidenza vera include ciò che non passa — altrimenti non è evidenza.',
+        },
+        {
+          lead: 'La datastamp è una feature, non un imbarazzo.',
+          body: 'La data di scansione sul documento ti dice esattamente quanto è fresco ciò che leggi. Fidati di chi ammette l\u2019età dei propri artefatti: è lo stesso istinto che cerchi in un\u2019architettura.',
+        },
+        {
+          lead: 'Rigenerare costa una scansione.',
+          body: 'Quando l\u2019evidenza serve fresca, si rilancia lo scanner — non si apre un progetto. È la differenza tra compliance come proprietà del sistema e compliance come evento.',
+        },
+      ],
+      paperHeader: 'compliance scan — artefatto reale',
+      scanRows: [
+        { control: 'session management', status: 'conforme' },
+        { control: 'secrets custody', status: 'conforme' },
+        { control: 'audit trail completeness', status: 'conforme' },
+        { control: 'upload content validation', status: 'non conforme — 2 righe' },
+      ],
+      stampLabel: 'scan date — ammette la propria età',
+      paperCaption: 'l\u2019età dichiarata è la firma dell\u2019onestà',
+    }
+  : {
+      titleAccent: 'The artifact admits',
+      titlePost: ' its own age.',
+      hook: 'Almost every vendor\u2019s compliance evidence is a spreadsheet filled in by hand before an audit — and it ages into fiction from the first row. Primebrick\u2019s is written by a machine, and you can see the difference in one detail no spreadsheet would ever dare to show.',
+      para: 'The detail: the scan date is printed on the document. The artifact admits its own age instead of faking freshness — because whoever writes by machine has no reason to lie: regenerating is a scan, not a consulting project. And inside the document you find what a real scanner produces: a score, and next to it the non-compliant rows. A vanity scanner would show none.',
+      facts: [
+        {
+          lead: 'Machine-written, never hand-written.',
+          body: 'The scanner reads the code and produces the artifact: controls, evidence, non-compliant rows. Nobody fills in cells — so nobody can embellish them.',
+        },
+        {
+          lead: 'The non-compliant rows are there, and visible.',
+          body: 'That is the proof the scanner is real: a document without non-conformities would be marketing. Real evidence includes what does not pass — otherwise it is not evidence.',
+        },
+        {
+          lead: 'The datestamp is a feature, not an embarrassment.',
+          body: 'The scan date on the document tells you exactly how fresh what you read is. Trust whoever admits the age of their artifacts: it is the same instinct you look for in an architecture.',
+        },
+        {
+          lead: 'Regenerating costs a scan.',
+          body: 'When evidence needs to be fresh, the scanner runs again — no project opens. It is the difference between compliance as a property of the system and compliance as an event.',
+        },
+      ],
+      paperHeader: 'compliance scan — real artifact',
+      scanRows: [
+        { control: 'session management', status: 'compliant' },
+        { control: 'secrets custody', status: 'compliant' },
+        { control: 'audit trail completeness', status: 'compliant' },
+        { control: 'upload content validation', status: 'non-compliant — 2 rows' },
+      ],
+      stampLabel: 'scan date — admits its own age',
+      paperCaption: 'the declared age is the signature of honesty',
+    };
+---
+
+<section class="px-6 py-24" data-proof="compliance-evidence">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #60a5fa, #2563eb); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(96, 165, 250, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="compliance-evidence">
+
+        <div class="paper">
+          <div class="paper-header">
+            <span class="paper-brand">{copy.paperHeader}</span>
+            <span class="paper-stamp" data-scan-stamp>{copy.stampLabel}</span>
+          </div>
+
+          <div class="rows">
+            {copy.scanRows.map((row) => (
+              <div class="row">
+                <span class="row-control">{row.control}</span>
+                <span class={`row-status${row.status.startsWith('non') ? ' row-status--bad' : ''}`}>{row.status}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(96, 165, 250, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .paper-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.36cqi;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+  }
+  .paper-brand {
+    font-size: 2.95cqi;
+    color: #93c5fd;
+    letter-spacing: 0.02em;
+  }
+  .paper-stamp {
+    font-size: 2.5cqi;
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px dashed rgba(251, 191, 36, 0.4);
+    border-radius: 1.36cqi;
+    padding: 1.36cqi 1.82cqi;
+    align-self: flex-start;
+  }
+
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 1.36cqi;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2.73cqi;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 1.36cqi;
+    padding: 1.82cqi 2.27cqi;
+  }
+  .row-control {
+    font-size: 2.73cqi;
+    color: #d9e2ec;
+  }
+  .row-status {
+    font-size: 2.5cqi;
+    color: #34d399;
+    white-space: nowrap;
+  }
+  .row-status--bad {
+    color: #fb7185;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>
