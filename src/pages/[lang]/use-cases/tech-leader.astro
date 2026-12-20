@@ -7,6 +7,13 @@ import Head from '../../../components/astro/Head.astro';
 import TopBanner from '../../../components/astro/TopBanner.astro';
 import Nav from '../../../components/astro/Nav.astro';
 import Footer from '../../../components/astro/Footer.astro';
+import EnforcementProof from '../../../components/use-cases/tech-leader/enforcement-proof.astro';
+import MfaStepupProof from '../../../components/use-cases/tech-leader/mfa-stepup-proof.astro';
+import EntityDocProof from '../../../components/use-cases/tech-leader/entity-doc-proof.astro';
+import OnboardingProof from '../../../components/use-cases/tech-leader/onboarding-proof.astro';
+import AlonewareTeamProof from '../../../components/use-cases/tech-leader/aloneware-team-proof.astro';
+import ModulesProof from '../../../components/use-cases/tech-leader/modules-proof.astro';
+import ComplianceProof from '../../../components/use-cases/tech-leader/compliance-proof.astro';
 import '../../../styles/global.css';
 
 export const prerender = true;
@@ -70,18 +77,13 @@ const prevPersonaHref = `${useCasesHref}solution-architect/`;
         </div>
       </section>
 
-      <section class="px-6 pb-16">
-        <div class="mx-auto max-w-5xl">
-          <div class="overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl backdrop-blur-sm p-6">
-            <div class="text-xs font-mono text-indigo-400 mb-4">{page.dashboard.comment}</div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {page.dashboard.items.map((item) => (
-                <div class="rounded-xl border border-slate-800/50 bg-slate-900/50 p-4"><div class="text-xs text-slate-500">{item.label}</div><div class="mt-1 text-2xl font-bold text-indigo-400">{item.value}</div><div class="text-xs text-slate-500">{item.note}</div></div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <EnforcementProof lang={langCode} />
+      <MfaStepupProof lang={langCode} />
+      <EntityDocProof lang={langCode} />
+      <OnboardingProof lang={langCode} />
+      <AlonewareTeamProof lang={langCode} />
+      <ModulesProof lang={langCode} />
+      <ComplianceProof lang={langCode} />
 
       <section class="px-6 py-16 border-t border-slate-800/30">
         <div class="mx-auto max-w-5xl">

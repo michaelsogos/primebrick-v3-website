@@ -1,0 +1,272 @@
+---
+/**
+ * Aloneware-team proof — tech-leader canonical section 5.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ *
+ * Evidence discipline (same truth-pack as the ratified aloneware chapters):
+ *   - Censuswide study, 851 senior decision-makers, 8 countries, December 2026,
+ *     commissioned by Appian — attribution is part of the honesty
+ *   - GitClear, 623M changes analyzed — commissioned by nobody, it is the real code
+ * Persona translation: the tech leader's team ALREADY writes with AI tools
+ * every day — the question is not whether, it is inside which structure.
+ * German doctrine: KI, never bare "AI".
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'Your team already writes with AI',
+  titlePost: ' — inside which structure?',
+  hook: 'This is not a forecast and it is not a policy question: your developers are using AI coding tools today, on your codebase, right now. The only decision still open is whether the generated code lands inside a structure that absorbs it — or inside one that amplifies it.',
+  para: 'Generated code is fast to write and slow to own: it duplicates instead of reusing, it invents local conventions instead of inheriting them, and it is never written twice the same way. Inside a structure like Primebrick the blast radius is bounded — the enforcement paths, the audit wiring and the contract generation constrain what any code can become, whoever or whatever wrote it. The question is not whether your team writes with AI. The question is what the AI-written code becomes the day after it is merged.',
+  stats: [
+    { num: '71%', label: 'faster to write, slower to market' },
+    { num: '82%', label: 'at least a tenth of innovation budget on repairs' },
+    { num: '73%', label: 'a shared architectural base would control TCO' },
+    { num: '×10', label: 'duplicated blocks in two years — real code' },
+  ],
+  evidenceLead: 'Where these numbers come from.',
+  evidence:
+    'The percentages are from a Censuswide study — 851 senior decision-makers, 8 countries — commissioned by Appian: a vendor with an interest, and we tell you because evaluating sources is part of your job. The GitClear numbers, instead, were commissioned by nobody: 623 million real changes analyzed, duplication up tenfold in two years, refactoring down 70%. The speed is in the writing; the cost is in the owning.',
+  closingLead: 'What this means for your team.',
+  closing:
+    'You cannot policy your way out of AI-generated code — your team will not slow down, and should not. What you can do is choose the structure it lands in: one where permissions, audit and contracts are enforced by construction, so the difference between senior-written and machine-written code stops being a risk you manage and becomes a detail you observe.',
+  statsCaption: 'Censuswide December 2026 (851 decision-makers, 8 countries) · GitClear, 623M changes',
+};
+const itCopy = {
+  titleAccent: 'Il tuo team scrive già con l\u2019AI',
+  titlePost: ' — dentro quale struttura?',
+  hook: 'Non è una previsione e non è una questione di policy: i tuoi sviluppatori usano strumenti di coding AI oggi, sulla tua codebase, adesso. L\u2019unica decisione ancora aperta è se il codice generato atterra dentro una struttura che lo assorbe — o dentro una che lo amplifica.',
+  para: 'Il codice generato è veloce da scrivere e lento da possedere: duplica invece di riusare, inventa convenzioni locali invece di ereditarle, e non viene mai scritto due volte nello stesso modo. Dentro una struttura come Primebrick il raggio d\u2019esplosione è delimitato — i percorsi di enforcement, il cablaggio dell\u2019audit e la generazione dei contratti vincolano ciò che qualsiasi codice può diventare, chiunque o qualunque cosa l\u2019abbia scritto. La domanda non è se il tuo team scrive con l\u2019AI. La domanda è cosa diventa il codice scritto dall\u2019AI il giorno dopo il merge.',
+  stats: [
+    { num: '71%', label: 'più veloce da scrivere, più lento sul mercato' },
+    { num: '82%', label: 'almeno un decimo del budget innovazione a riparare' },
+    { num: '73%', label: 'una base architetturale condivisa controllerebbe il TCO' },
+    { num: '×10', label: 'blocchi duplicati in due anni — codice reale' },
+  ],
+  evidenceLead: 'Da dove vengono questi numeri.',
+  evidence:
+    'Le percentuali vengono da uno studio Censuswide — 851 decisori senior, 8 paesi — commissionato da Appian: un vendor con un interesse, e te lo diciamo perché valutare le fonti fa parte del tuo lavoro. I numeri di GitClear invece non li ha commissionati nessuno: 623 milioni di modifiche reali analizzate, duplicazione decuplicata in due anni, refactoring crollato del 70%. La velocità è nello scrivere; il costo è nel possedere.',
+  closingLead: 'Cosa significa per il tuo team.',
+  closing:
+    'Non puoi uscire dal codice generato dall\u2019AI a colpi di policy — il tuo team non rallenterà, e non dovrebbe. Quello che puoi fare è scegliere la struttura in cui atterra: una dove permessi, audit e contratti sono enforced per costruzione, così la differenza tra codice scritto da un senior e codice scritto da una macchina smette di essere un rischio da gestire e diventa un dettaglio da osservare.',
+  statsCaption: 'Censuswide dicembre 2026 (851 decisori, 8 paesi) · GitClear, 623M modifiche',
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'Dein Team schreibt bereits mit KI',
+  titlePost: ' — innerhalb welcher Struktur?',
+  hook: 'Das ist keine Prognose und keine Richtlinienfrage: deine Entwickler nutzen KI-Coding-Tools heute, auf deiner Codebase, jetzt gerade. Die einzige noch offene Entscheidung ist, ob der generierte Code in einer Struktur landet, die ihn absorbiert — oder in einer, die ihn verstärkt.',
+  para: 'Generierter Code ist schnell geschrieben und langsam im Besitz: er dupliziert statt wiederzuverwenden, erfindet lokale Konventionen statt sie zu erben, und wird nie zweimal auf dieselbe Weise geschrieben. Innerhalb einer Struktur wie Primebrick ist der Explosionsradius begrenzt — die Enforcement-Pfade, die Audit-Verdrahtung und die Vertragsgenerierung begrenzen, was jeder Code werden kann, egal wer oder was ihn geschrieben hat. Die Frage ist nicht, ob dein Team mit KI schreibt. Die Frage ist, was der KI-geschriebene Code am Tag nach dem Merge wird.',
+  stats: [
+    { num: '71%', label: 'schneller zu schreiben, langsamer auf dem Markt' },
+    { num: '82%', label: 'mindestens ein Zehntel des Innovationsbudgets für Reparaturen' },
+    { num: '73%', label: 'eine gemeinsame Architekturbasis würde den TCO kontrollieren' },
+    { num: '×10', label: 'duplizierte Blöcke in zwei Jahren — realer Code' },
+  ],
+  evidenceLead: 'Woher diese Zahlen kommen.',
+  evidence:
+    'Die Prozentsätze stammen aus einer Censuswide-Studie — 851 Senior-Entscheider, 8 Länder — in Auftrag gegeben von Appian: ein Anbieter mit einem Interesse, und wir sagen es dir, weil Quellenbewertung Teil deiner Arbeit ist. Die GitClear-Zahlen dagegen hat niemand in Auftrag gegeben: 623 Millionen reale Änderungen analysiert, Duplikation verzehnfacht in zwei Jahren, Refactoring um 70% eingebrochen. Die Geschwindigkeit liegt im Schreiben; die Kosten liegen im Besitzen.',
+  closingLead: 'Was das für dein Team bedeutet.',
+  closing:
+    'Du kannst dich nicht mit Richtlinien aus dem KI-generierten Code herausregulieren — dein Team wird nicht langsamer werden, und sollte es nicht. Was du tun kannst, ist die Struktur zu wählen, in der er landet: eine, in der Berechtigungen, Audit und Verträge per Konstruktion erzwungen werden, so dass der Unterschied zwischen senior-geschriebenem und maschinell geschriebenem Code aufhört, ein Risiko zu sein, das du managst, und zu einem Detail wird, das du beobachtest.',
+  statsCaption: 'Censuswide Dezember 2026 (851 Entscheider, 8 Länder) · GitClear, 623M Änderungen',
+};
+const esCopy: CopyShape = {
+  titleAccent: 'Tu equipo ya escribe con IA',
+  titlePost: ' — ¿dentro de qué estructura?',
+  hook: 'No es una previsión ni una cuestión de política: tus desarrolladores usan herramientas de coding con IA hoy, en tu codebase, ahora mismo. La única decisión aún abierta es si el código generado aterriza dentro de una estructura que lo absorbe — o dentro de una que lo amplifica.',
+  para: 'El código generado es rápido de escribir y lento de poseer: duplica en lugar de reusar, inventa convenciones locales en lugar de heredarlas, y nunca se escribe dos veces del mismo modo. Dentro de una estructura como Primebrick el radio de explosión está acotado — los caminos de enforcement, el cableado de auditoría y la generación de contratos limitan lo que cualquier código puede llegar a ser, sea quien sea o lo que sea que lo escribió. La pregunta no es si tu equipo escribe con IA. La pregunta es en qué se convierte el código escrito por IA el día después del merge.',
+  stats: [
+    { num: '71%', label: 'más rápido de escribir, más lento al mercado' },
+    { num: '82%', label: 'al menos una décima del presupuesto de innovación en reparar' },
+    { num: '73%', label: 'una base arquitectónica compartida controlaría el TCO' },
+    { num: '×10', label: 'bloques duplicados en dos años — código real' },
+  ],
+  evidenceLead: 'De dónde vienen estos números.',
+  evidence:
+    'Los porcentajes vienen de un estudio Censuswide — 851 decisores senior, 8 países — comisionado por Appian: un vendor con un interés, y te lo decimos porque evaluar fuentes es parte de tu trabajo. Los números de GitClear, en cambio, no los comisionó nadie: 623 millones de cambios reales analizados, duplicación multiplicada por diez en dos años, refactoring caído un 70%. La velocidad está en el escribir; el coste está en el poseer.',
+  closingLead: 'Qué significa para tu equipo.',
+  closing:
+    'No puedes salir del código generado por IA a base de políticas — tu equipo no se ralentizará, y no debería. Lo que sí puedes hacer es elegir la estructura en la que aterriza: una donde permisos, auditoría y contratos son forzados por construcción, de modo que la diferencia entre código escrito por un senior y código escrito por una máquina deja de ser un riesgo que gestionas y se convierte en un detalle que observas.',
+  statsCaption: 'Censuswide diciembre 2026 (851 decisores, 8 países) · GitClear, 623M cambios',
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'Sua equipe já escreve com IA',
+  titlePost: ' — dentro de qual estrutura?',
+  hook: 'Não é uma previsão nem uma questão de política: seus desenvolvedores usam ferramentas de coding com IA hoje, na sua codebase, agora mesmo. A única decisão ainda aberta é se o código gerado aterra dentro de uma estrutura que o absorve — ou dentro de uma que o amplifica.',
+  para: 'Código gerado é rápido de escrever e lento de possuir: duplica em vez de reusar, inventa convenções locais em vez de herdá-las, e nunca é escrito duas vezes do mesmo modo. Dentro de uma estrutura como o Primebrick o raio de explosão é limitado — os caminhos de enforcement, a cablagem de auditoria e a geração de contratos restringem o que qualquer código pode tornar-se, quem quer que ou o que quer que o tenha escrito. A questão não é se a sua equipe escreve com IA. A questão é no que o código escrito por IA se torna no dia seguinte ao merge.',
+  stats: [
+    { num: '71%', label: 'mais rápido de escrever, mais lento no mercado' },
+    { num: '82%', label: 'pelo menos um décimo do orçamento de inovação em reparos' },
+    { num: '73%', label: 'uma base arquitetônica compartilhada controlaria o TCO' },
+    { num: '×10', label: 'blocos duplicados em dois anos — código real' },
+  ],
+  evidenceLead: 'De onde vêm estes números.',
+  evidence:
+    'As percentagens vêm de um estudo Censuswide — 851 decisores sénior, 8 países — comissionado pela Appian: um fornecedor com um interesse, e dizemos-lhe porque avaliar fontes faz parte do seu trabalho. Os números da GitClear, por outro lado, não foram comissionados por ninguém: 623 milhões de mudanças reais analisadas, duplicação multiplicada por dez em dois anos, refactoring caído 70%. A velocidade está no escrever; o custo está no possuir.',
+  closingLead: 'O que isto significa para a sua equipe.',
+  closing:
+    'Você não sai do código gerado por IA à base de políticas — a sua equipe não vai abrandar, e não deve. O que pode fazer é escolher a estrutura em que ele aterra: uma onde permissões, auditoria e contratos são forçados por construção, de modo que a diferença entre código escrito por um sénior e código escrito por uma máquina deixa de ser um risco que você gere e passa a ser um detalhe que observa.',
+  statsCaption: 'Censuswide dezembro 2026 (851 decisores, 8 países) · GitClear, 623M mudanças',
+};
+const frCopy: CopyShape = {
+  titleAccent: 'Votre équipe écrit déjà avec l\u2019IA',
+  titlePost: ' — dans quelle structure ?',
+  hook: 'Ce n\u2019est ni une prévision ni une question de politique : vos développeurs utilisent des outils de coding IA aujourd\u2019hui, sur votre codebase, maintenant. La seule décision encore ouverte est de savoir si le code généré atterrit dans une structure qui l\u2019absorbe — ou dans une qui l\u2019amplifie.',
+  para: 'Le code généré est rapide à écrire et lent à posséder : il duplique au lieu de réutiliser, invente des conventions locales au lieu de les hériter, et n\u2019est jamais écrit deux fois de la même façon. Dans une structure comme Primebrick le rayon de l\u2019explosion est borné — les chemins d\u2019enforcement, le câblage d\u2019audit et la génération de contrats contraignent ce que tout code peut devenir, qui ou quoi que ce soit qui l\u2019ait écrit. La question n\u2019est pas de savoir si votre équipe écrit avec l\u2019IA. La question est ce que devient le code écrit par l\u2019IA le lendemain du merge.',
+  stats: [
+    { num: '71%', label: 'plus rapide à écrire, plus lent sur le marché' },
+    { num: '82%', label: 'au moins un dixième du budget innovation à réparer' },
+    { num: '73%', label: 'une base architecturale partagée contrôlerait le TCO' },
+    { num: '×10', label: 'blocs dupliqués en deux ans — code réel' },
+  ],
+  evidenceLead: 'D\u2019où viennent ces chiffres.',
+  evidence:
+    'Les pourcentages viennent d\u2019une étude Censuswide — 851 décideurs senior, 8 pays — commandée par Appian : un éditeur qui a un intérêt, et nous vous le disons parce qu\u2019évaluer les sources fait partie de votre métier. Les chiffres de GitClear, eux, n\u2019ont été commandés par personne : 623 millions de changements réels analysés, duplication multipliée par dix en deux ans, refactoring en chute de 70%. La vitesse est dans l\u2019écriture ; le coût est dans la possession.',
+  closingLead: 'Ce que cela signifie pour votre équipe.',
+  closing:
+    'Vous ne sortirez pas du code généré par l\u2019IA à coups de règlements — votre équipe ne ralentira pas, et ne devrait pas. Ce que vous pouvez faire, c\u2019est choisir la structure dans laquelle il atterrit : une où permissions, audit et contrats sont forcés par construction, de sorte que la différence entre le code écrit par un senior et celui écrit par une machine cesse d\u2019être un risque que vous gérez et devienne un détail que vous observez.',
+  statsCaption: 'Censuswide décembre 2026 (851 décideurs, 8 pays) · GitClear, 623M changements',
+};
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+---
+
+<section class="px-6 py-24" data-proof="aloneware-team">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+          <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{copy.evidenceLead}</dt>
+          <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{copy.evidence}</dd>
+        </div>
+        <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+          <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{copy.closingLead}</dt>
+          <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{copy.closing}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="aloneware-team">
+
+        <div class="paper">
+          <div class="stats-grid">
+            {copy.stats.map((s) => (
+              <div class="stat-card">
+                <span class="stat-num">{s.num}</span>
+                <span class="stat-label">{s.label}</span>
+              </div>
+            ))}
+          </div>
+          <div class="paper-caption">{copy.statsCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(251, 191, 36, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+    height: 100%;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.27cqi;
+    flex: 1;
+  }
+  .stat-card {
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-top: 3px solid rgba(251, 191, 36, 0.5);
+    border-radius: 1.36cqi;
+    padding: 2.73cqi 2.27cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 1.36cqi;
+    justify-content: center;
+  }
+  .stat-num {
+    font-size: 6.37cqi;
+    font-weight: 700;
+    color: #fcd34d;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  .stat-label {
+    font-size: 2.39cqi;
+    color: #94a3b8;
+    line-height: 1.4;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .paper-caption {
+    font-size: 2.39cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>

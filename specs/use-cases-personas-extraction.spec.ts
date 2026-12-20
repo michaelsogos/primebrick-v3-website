@@ -78,6 +78,21 @@ describe('EN invariance — extraction must not change what English visitors rea
   // drift was accounted fragment-by-fragment: +16 compliance megamenu nav entries
   // (committed lane work), -2 quote fragments per page (invented testimonial —
   // user decision 2026-12-19, scope all-5). Zero unexplained drift.
+  // The tech-leader baseline was re-captured on 2026-12-20 after the TL3
+  // canonical merge (feature-website-tech-leader-deep-treatment), drift accounted
+  // fragment-by-fragment before capture: +190 fragments for the seven ratified
+  // proof sections and the cured copy (user binding "senza perdere niente"),
+  // -44 removed and every one a ratified truth cure: the fake metrics dashboard
+  // dies whole (12 fragments — '2 hours'/'100%'/'12+' fabrications and the panel
+  // format itself), generate-crud CLI references die ×3, '@RBAC'/'@Auditable'
+  // imprecise forms corrected to router-enforcement/'@AuditTrail' ×4, public-ADRs
+  // chip and mentions die ×2, codemods die ×1, passkey overclaim dies ×1,
+  // agentic-GUI present-tense cured to roadmap-honest ×5, 'Day 1 · Hour N'
+  // fabricated timeboxes corrected to honest step labels ×4, 'onboarding in
+  // hours' precision dies ×2, the bottomCta personal-onboarding promise dies ×1,
+  // 'on every build' compliance cadence dies ×1, 'CRUD UI' corrected to 'CRUD
+  // API' ×2. Zero unexplained drift. Byte-exactness of the merged page is
+  // equally owned by tl-canonical.spec.ts.
   for (const { key } of personas.filter((p) => p.key !== 'developer' && p.key !== 'soc-team' && p.key !== 'visionary-entrepreneur' && p.key !== 'cto')) {
     test(`/en/use-cases/${key}/ visible text identical to pre-extraction baseline`, async () => {
       const baseline = JSON.parse(readFileSync(`specs/fixtures/persona-${key}-en-baseline.json`, 'utf8')) as {
