@@ -11,6 +11,7 @@
  * Requires the dev server on http://localhost:4321 (override with BASE_URL).
  */
 import { describe, test, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { resolveBase } from './support/base-url.mjs';
 
 const BASE = resolveBase();
@@ -161,4 +162,67 @@ describe('cto-deep preview — scaffolding isolation', () => {
       expect(status).toBe(404);
     });
   }
+});
+
+describe('cto-deep preview — compact density geometry (iteration 2)', () => {
+  // Iteration 2 ratifies the end-user density contract: sections must fit the
+  // reading rhythm of one viewport each — no stretched dead panels, no narrow
+  // column squeezing, no marketing-era padding inflation.
+  //
+  // Two layers, each sound in its own plane:
+  //  - markup pins on the RENDERED section slices (what the visitor's browser
+  //    receives) — utility-class presence is meaningful only inside the proof
+  //    section markup, because Tailwind emits every used utility site-wide
+  //    into the shared stylesheet and naive whole-page pins lie.
+  //  - cascade pins on the COMPONENT SOURCES — Astro serves component styles
+  //    as module scripts in dev, so percentage-height stretching cannot be
+  //    pinned on rendered HTML at all; the source is the only honest plane.
+  // The pixel-level proof lives in the browser measurement ledgered in the
+  // lane plan (prova del 9, iteration 2).
+
+  function sectionSlice(html: string, id: string): string {
+    const pin = html.indexOf(`data-proof="${id}"`);
+    expect(pin, `missing section ${id}`).toBeGreaterThan(-1);
+    const start = html.lastIndexOf('<section', pin);
+    const end = html.indexOf('</section>', pin);
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(pin);
+    return html.slice(start, end);
+  }
+
+  for (const lang of ['en', 'it']) {
+    for (const id of SECTIONS) {
+      test(`/${lang}/ section ${id}: compact padding, wide container, no stretch in the rendered markup`, async () => {
+        const { html } = await getHtml(`/${lang}/preview/cto-deep/`);
+        const slice = sectionSlice(html, id);
+        expect(slice).toContain('px-6 py-14');
+        expect(slice).not.toContain('py-24');
+        expect(slice).toContain('max-w-7xl');
+        expect(slice).not.toContain('max-w-5xl');
+        expect(slice).toContain('items-start');
+        expect(slice).not.toContain('items-stretch');
+        expect(slice).toContain('proof-facts');
+        expect(slice).not.toContain('flex-direction: column; gap: 1.1rem;');
+      });
+    }
+  }
+
+  test('component sources: no percentage-height stretching anywhere in the recreation cascade', () => {
+    const files = [
+      'audit-evidence-proof.astro',
+      'encryption-structure-proof.astro',
+      'license-risk-proof.astro',
+      'ai-perimeter-proof.astro',
+      'observability-proof.astro',
+      'tenant-roadmap-proof.astro',
+      'cost-structure-proof.astro',
+    ];
+    for (const f of files) {
+      const src = readFileSync(`src/components/preview/cto/${f}`, 'utf-8');
+      expect(src, `${f} re-inflates with min-height`).not.toContain('min-height: 100%');
+      expect(src, `${f} re-inflates with height`).not.toContain('height: 100%');
+      // the responsive two-column facts density rule must exist
+      expect(src, `${f} missing facts density grid`).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))');
+    }
+  });
 });
