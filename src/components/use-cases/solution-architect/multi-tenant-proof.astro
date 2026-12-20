@@ -1,0 +1,404 @@
+---
+/**
+ * Multi-tenant-honest proof — solution-architect canonical section 4.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ *
+ * Truth ratified in the cto lane, binding here:
+ *   - multi-tenant = PRODUCTION CODE: organizations are first-class audited
+ *     entities (be-v3 modules/auth/services/organizations.service.ts,
+ *     Casdoor-orchestrated), tenant resolved at login
+ *   - physical isolation enforcement in the data layer = ROADMAP — designed,
+ *     not shipped, and this page says it out loud
+ *   - census KO: zero tenant_id in dal-v3 — the old FAQ claim "the DAL handles
+ *     tenant context automatically" was a fabrication and stays dead
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'In production today',
+  titlePost: ', on the roadmap tomorrow — said out loud.',
+  hook: 'Every enterprise platform claims to be multi-tenant. The question an architect asks is different: what is in production today and what is a slide? Here the answer is written in two columns — and the second column is the reason you can trust the first one.',
+  para: 'In production today: organizations are first-class audited entities, orchestrated through the identity layer; the tenant resolves at login — who you are decides what you see, by construction, on every surface of the platform. On the roadmap, and we say it: physical isolation enforcement in the data layer — the guarantee that not even a wrong query can ever cross tenant boundaries. The design exists, the code does not yet. We would rather you know now than find out later.',
+  facts: [
+    {
+      lead: 'Organizations are real.',
+      body: 'First-class entities with full audit trail, orchestrated through the platform identity layer — not a flag on a users table.',
+    },
+    {
+      lead: 'The tenant resolves at login.',
+      body: 'Identity determines context before any business logic runs: who you are decides what you see, in production, today.',
+    },
+    {
+      lead: 'The roadmap is physical.',
+      body: 'Data-layer isolation enforcement — the defense in depth against the wrong query — is designed and not yet shipped. We tell you because your evaluation depends on it.',
+    },
+    {
+      lead: 'Why this page admits it.',
+      body: 'An architect does not evaluate completeness: he evaluates trajectory and honesty. Who fakes completeness today hides the boundaries tomorrow — and you inherit both.',
+    },
+  ],
+  prodLabel: 'in production today',
+  prodItems: [
+    'audited first-class organizations',
+    'tenant resolved at login',
+    'identity context on every surface',
+  ],
+  roadLabel: 'on the roadmap — said openly',
+  roadItems: [
+    'physical enforcement in the data layer',
+    'defense in depth against the wrong query',
+  ],
+  paperCaption: 'the second column is the proof the first one is true',
+};
+const itCopy = {
+  titleAccent: 'In produzione oggi',
+  titlePost: ', in roadmap domani — detto ad alta voce.',
+  hook: 'Ogni piattaforma enterprise dice di essere multi-tenant. La domanda che fa l’architetto è un’altra: cosa è in produzione oggi e cosa è una slide? Qui la risposta è scritta in due colonne — e la seconda colonna è il motivo per cui puoi fidarti della prima.',
+  para: 'In produzione oggi: le organizzazioni sono entità di prima classe, auditate, orchestrate attraverso il layer di identità; il tenant si risolve al login — chi sei decide cosa vedi, per costruzione, in ogni superficie della piattaforma. In roadmap, e lo diciamo: l’enforcement dell’isolamento fisico nel data layer — la garanzia che neanche una query sbagliata possa mai attraversare i confini del tenant. Il design esiste, il codice no ancora. Preferiamo che tu lo sappia adesso piuttosto che scoprirlo dopo.',
+  facts: [
+    {
+      lead: 'Le organizzazioni sono reali.',
+      body: 'Entità di prima classe con audit trail completo, orchestrate attraverso il layer di identità della piattaforma — non un flag su una tabella utenti.',
+    },
+    {
+      lead: 'Il tenant si risolve al login.',
+      body: 'L’identità determina il contesto prima che qualsiasi logica di business giri: chi sei decide cosa vedi, in produzione, oggi.',
+    },
+    {
+      lead: 'La roadmap è fisica.',
+      body: 'L’enforcement dell’isolamento nel data layer — la difesa in profondità contro la query sbagliata — è progettato e non ancora rilasciato. Te lo diciamo perché la tua valutazione dipende da questo.',
+    },
+    {
+      lead: 'Perché questa pagina lo ammette.',
+      body: 'Un architetto non valuta la completezza: valuta la traiettoria e l’onestà. Chi finge completezza oggi ti nasconde i confini domani — e tu erediti entrambi.',
+    },
+  ],
+  prodLabel: 'in produzione oggi',
+  prodItems: [
+    'organizzazioni auditate, prima classe',
+    'tenant risolto al login',
+    'contesto identità in ogni superficie',
+  ],
+  roadLabel: 'in roadmap — detto apertamente',
+  roadItems: [
+    'enforcement fisico nel data layer',
+    'difesa in profondità anti-query-sbagliata',
+  ],
+  paperCaption: 'la seconda colonna è la prova che la prima è vera',
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'In Produktion heute',
+  titlePost: ', auf der Roadmap morgen — laut ausgesprochen.',
+  hook: 'Jede Enterprise-Plattform behauptet, multi-tenant zu sein. Die Frage eines Architekten ist eine andere: was ist heute in Produktion und was ist eine Folie? Hier steht die Antwort in zwei Spalten — und die zweite Spalte ist der Grund, warum du der ersten vertrauen kannst.',
+  para: 'In Produktion heute: Organisationen sind auditierte First-Class-Entitäten, orchestriert über den Identity-Layer; der Tenant wird beim Login aufgelöst — wer du bist entscheidet, was du siehst, per Konstruktion, auf jeder Oberfläche der Plattform. Auf der Roadmap, und wir sagen es: die Enforcement der physischen Isolation in der Datenschicht — die Garantie, dass nicht einmal eine falsche Query jemals Tenant-Grenzen überschreiten kann. Das Design existiert, der Code noch nicht. Wir wollen, dass du es jetzt weißt, statt es später herauszufinden.',
+  facts: [
+    {
+      lead: 'Organisationen sind real.',
+      body: 'First-Class-Entitäten mit vollständigem Audit-Trail, orchestriert über den Identity-Layer der Plattform — kein Flag auf einer Users-Tabelle.',
+    },
+    {
+      lead: 'Der Tenant wird beim Login aufgelöst.',
+      body: 'Identität bestimmt den Kontext, bevor irgendeine Geschäftslogik läuft: wer du bist entscheidet, was du siehst — in Produktion, heute.',
+    },
+    {
+      lead: 'Die Roadmap ist physisch.',
+      body: 'Die Isolation-Enforcement in der Datenschicht — die Tiefenverteidigung gegen die falsche Query — ist designed und noch nicht ausgeliefert. Wir sagen es dir, weil deine Bewertung davon abhängt.',
+    },
+    {
+      lead: 'Warum diese Seite es zugibt.',
+      body: 'Ein Architekt bewertet nicht Vollständigkeit: er bewertet Trajektorie und Ehrlichkeit. Wer heute Vollständigkeit vortäuscht, versteckt morgen die Grenzen — und du erbst beides.',
+    },
+  ],
+  prodLabel: 'in Produktion heute',
+  prodItems: [
+    'auditierte First-Class-Organisationen',
+    'Tenant beim Login aufgelöst',
+    'Identitätskontext auf jeder Oberfläche',
+  ],
+  roadLabel: 'auf der Roadmap — offen gesagt',
+  roadItems: [
+    'physische Enforcement in der Datenschicht',
+    'Tiefenverteidigung gegen die falsche Query',
+  ],
+  paperCaption: 'die zweite Spalte ist der Beweis, dass die erste wahr ist',
+};
+const esCopy: CopyShape = {
+  titleAccent: 'En producción hoy',
+  titlePost: ', en el roadmap mañana — dicho en voz alta.',
+  hook: 'Toda plataforma enterprise afirma ser multi-tenant. La pregunta que hace un arquitecto es otra: ¿qué está en producción hoy y qué es una diapositiva? Aquí la respuesta está escrita en dos columnas — y la segunda columna es la razón por la que puedes confiar en la primera.',
+  para: 'En producción hoy: las organizaciones son entidades auditadas de primera clase, orquestadas a través del layer de identidad; el tenant se resuelve en el login — quién eres decide lo que ves, por construcción, en cada superficie de la plataforma. En el roadmap, y lo decimos: el enforcement del aislamiento físico en la capa de datos — la garantía de que ni siquiera una query equivocada pueda jamás cruzar los límites del tenant. El diseño existe, el código todavía no. Preferimos que lo sepas ahora a que lo descubras después.',
+  facts: [
+    {
+      lead: 'Las organizaciones son reales.',
+      body: 'Entidades de primera clase con audit trail completo, orquestadas a través del layer de identidad de la plataforma — no un flag en una tabla de usuarios.',
+    },
+    {
+      lead: 'El tenant se resuelve en el login.',
+      body: 'La identidad determina el contexto antes de que corra cualquier lógica de negocio: quién eres decide lo que ves, en producción, hoy.',
+    },
+    {
+      lead: 'El roadmap es físico.',
+      body: 'El enforcement del aislamiento en la capa de datos — la defensa en profundidad contra la query equivocada — está diseñado y aún no entregado. Te lo decimos porque tu evaluación depende de ello.',
+    },
+    {
+      lead: 'Por qué esta página lo admite.',
+      body: 'Un arquitecto no evalúa completitud: evalúa trayectoria y honestidad. Quien finge completitud hoy te esconde los límites mañana — y tú heredas ambos.',
+    },
+  ],
+  prodLabel: 'en producción hoy',
+  prodItems: [
+    'organizaciones auditadas de primera clase',
+    'tenant resuelto en el login',
+    'contexto de identidad en cada superficie',
+  ],
+  roadLabel: 'en el roadmap — dicho abiertamente',
+  roadItems: [
+    'enforcement físico en la capa de datos',
+    'defensa en profundidad contra la query equivocada',
+  ],
+  paperCaption: 'la segunda columna es la prueba de que la primera es verdad',
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'Em produção hoje',
+  titlePost: ', no roadmap amanhã — dito em voz alta.',
+  hook: 'Toda plataforma enterprise afirma ser multi-tenant. A pergunta que um arquiteto faz é outra: o que está em produção hoje e o que é um slide? Aqui a resposta está escrita em duas colunas — e a segunda coluna é a razão pela qual você pode confiar na primeira.',
+  para: 'Em produção hoje: organizações são entidades auditadas de primeira classe, orquestradas através da camada de identidade; o tenant se resolve no login — quem você é decide o que você vê, por construção, em cada superfície da plataforma. No roadmap, e nós dizemos: o enforcement do isolamento físico na camada de dados — a garantia de que nem mesmo uma query errada possa jamais cruzar os limites do tenant. O design existe, o código ainda não. Preferimos que você saiba agora a descobrir depois.',
+  facts: [
+    {
+      lead: 'As organizações são reais.',
+      body: 'Entidades de primeira classe com audit trail completo, orquestradas através da camada de identidade da plataforma — não um flag numa tabela de usuários.',
+    },
+    {
+      lead: 'O tenant se resolve no login.',
+      body: 'A identidade determina o contexto antes que qualquer lógica de negócio rode: quem você é decide o que você vê, em produção, hoje.',
+    },
+    {
+      lead: 'O roadmap é físico.',
+      body: 'O enforcement do isolamento na camada de dados — a defesa em profundidade contra a query errada — está desenhado e ainda não entregue. Dizemos porque sua avaliação depende disso.',
+    },
+    {
+      lead: 'Por que esta página admite.',
+      body: 'Um arquiteto não avalia completude: avalia trajetória e honestidade. Quem finge completude hoje esconde os limites amanhã — e você herda ambos.',
+    },
+  ],
+  prodLabel: 'em produção hoje',
+  prodItems: [
+    'organizações auditadas de primeira classe',
+    'tenant resolvido no login',
+    'contexto de identidade em cada superfície',
+  ],
+  roadLabel: 'no roadmap — dito abertamente',
+  roadItems: [
+    'enforcement físico na camada de dados',
+    'defesa em profundidade contra a query errada',
+  ],
+  paperCaption: 'a segunda coluna é a prova de que a primeira é verdade',
+};
+const frCopy: CopyShape = {
+  titleAccent: 'En production aujourd’hui',
+  titlePost: ', sur la roadmap demain — dit à voix haute.',
+  hook: 'Toute plateforme enterprise prétend être multi-tenant. La question que pose un architecte est différente : qu’est-ce qui est en production aujourd’hui et qu’est-ce qui est une slide ? Ici la réponse est écrite en deux colonnes — et la deuxième colonne est la raison pour laquelle tu peux faire confiance à la première.',
+  para: 'En production aujourd’hui : les organisations sont des entités auditées de première classe, orchestrées à travers la couche identité ; le tenant se résout au login — qui tu es décide ce que tu vois, par construction, sur chaque surface de la plateforme. Sur la roadmap, et nous le disons : l’enforcement de l’isolation physique dans la couche données — la garantie que même pas une requête erronée ne puisse jamais traverser les frontières du tenant. Le design existe, le code pas encore. Nous préférons que tu le saches maintenant plutôt que tu le découvres plus tard.',
+  facts: [
+    {
+      lead: 'Les organisations sont réelles.',
+      body: 'Entités de première classe avec audit trail complet, orchestrées à travers la couche identité de la plateforme — pas un flag sur une table users.',
+    },
+    {
+      lead: 'Le tenant se résout au login.',
+      body: 'L’identité détermine le contexte avant que tourne la moindre logique métier : qui tu es décide ce que tu vois, en production, aujourd’hui.',
+    },
+    {
+      lead: 'La roadmap est physique.',
+      body: 'L’enforcement de l’isolation dans la couche données — la défense en profondeur contre la requête erronée — est designé et pas encore livré. Nous te le disons parce que ton évaluation en dépend.',
+    },
+    {
+      lead: 'Pourquoi cette page l’admet.',
+      body: 'Un architecte n’évalue pas la complétude : il évalue la trajectoire et l’honnêteté. Qui simule la complétude aujourd’hui te cache les frontières demain — et tu hérites des deux.',
+    },
+  ],
+  prodLabel: 'en production aujourd’hui',
+  prodItems: [
+    'organisations auditées de première classe',
+    'tenant résolu au login',
+    'contexte identité sur chaque surface',
+  ],
+  roadLabel: 'sur la roadmap — dit ouvertement',
+  roadItems: [
+    'enforcement physique dans la couche données',
+    'défense en profondeur contre la requête erronée',
+  ],
+  paperCaption: 'la deuxième colonne est la preuve que la première est vraie',
+};
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+---
+
+<section class="px-6 py-24" data-proof="multi-tenant-honest">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #38bdf8, #0284c7); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(56, 189, 248, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="multi-tenant-honest">
+
+        <div class="paper">
+          <div class="panel panel--prod">
+            <span class="panel-label panel-label--prod">{copy.prodLabel}</span>
+            <ul class="panel-list">
+              {copy.prodItems.map((item) => (
+                <li class="panel-item panel-item--prod">{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="panel panel--road">
+            <span class="panel-label panel-label--road">{copy.roadLabel}</span>
+            <ul class="panel-list">
+              {copy.roadItems.map((item) => (
+                <li class="panel-item panel-item--road">{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 3.18cqi;
+  }
+
+  .panel {
+    border-radius: 1.82cqi;
+    padding: 2.73cqi 3.18cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 1.82cqi;
+  }
+  .panel--prod {
+    background: rgba(52, 211, 153, 0.07);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+  }
+  .panel--road {
+    background: rgba(251, 191, 36, 0.05);
+    border: 1px dashed rgba(251, 191, 36, 0.4);
+  }
+  .panel-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 2.5cqi;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  .panel-label--prod {
+    color: #34d399;
+  }
+  .panel-label--road {
+    color: #fbbf24;
+  }
+  .panel-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.36cqi;
+  }
+  .panel-item {
+    font-size: 2.95cqi;
+    line-height: 1.5;
+    color: #d9e2ec;
+    padding-left: 2.73cqi;
+    position: relative;
+  }
+  .panel-item::before {
+    position: absolute;
+    left: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .panel-item--prod::before {
+    content: '✓';
+    color: #34d399;
+  }
+  .panel-item--road::before {
+    content: '→';
+    color: #fbbf24;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+</style>

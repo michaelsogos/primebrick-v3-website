@@ -1,0 +1,381 @@
+---
+/**
+ * Aloneware proof — solution-architect canonical section 6.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ * The architect-voice chapter of the ai-debt narrative.
+ *
+ * Evidence discipline (truth-pack ratified in feature-website-ai-debt-narrative):
+ *   - Appian–Censuswide study, 851 senior decision-makers, 8 countries,
+ *     published December 2026 — honestly attributed as commissioned by Appian
+ *     and conducted by Censuswide:
+ *       · 71% — AI-built software faster to build, slower to market
+ *       · 82% — already spend ≥10% of innovation budget testing/repairing/
+ *               maintaining software built outside a platform
+ *       · 73% — a shared architectural base would improve TCO control
+ *   - GitClear, 623M changes analyzed: duplicated blocks ~×10 in two years,
+ *     refactoring −70%
+ *   - METR excluded per its own updated position. Never literal x10/x20 speed
+ *     claims — the measured evidence is stronger and real.
+ *   - German terminology mandate: KI, never bare generic "AI".
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'Every shortcut becomes',
+  titlePost: ' your problem for the next ten years.',
+  hook: 'There is an alternative to this page, and you know it: build from scratch with AI. The prototype ships in a weekend — and then someone has to own that code for ten years. That someone is you.',
+  para: 'Industrial-scale measurements tell the same story from three different angles. 71% of senior decision-makers report AI-built software is faster to write but slower to reach the market. 82% already spend at least a tenth of their innovation budget testing, repairing and maintaining software built outside a platform. And the datum speaking straight to your desk: 73% say a shared architectural base would improve TCO control. Meanwhile, in the real code: duplicated blocks multiplied tenfold in two years while refactoring collapsed by 70%.',
+  facts: [
+    {
+      lead: 'The 73% is asking for exactly this page.',
+      body: 'A shared architectural base to control TCO — literally the question of your job, measured across 851 senior decision-makers in 8 countries (Appian–Censuswide study, December 2026).',
+    },
+    {
+      lead: 'Debt accumulates faster than value.',
+      body: 'GitClear analyzed 623 million changes: duplication up tenfold in two years, refactoring down 70%. The speed is in the writing; the cost is in the owning.',
+    },
+    {
+      lead: 'The honest attribution.',
+      body: 'The study was commissioned by Appian and conducted by Censuswide — we tell you because evaluating sources is your trade. The GitClear numbers, instead, were commissioned by nobody: they are the real code.',
+    },
+    {
+      lead: 'The answer is not less AI — it is architecture.',
+      body: 'Primebrick is built for the AI era: the platform holds the structure, machines write inside the boundaries. The acceleration stays — the debt does not, because debt is born where architecture is missing.',
+    },
+  ],
+  stats: [
+    { num: '71%', label: 'faster to write, slower to market' },
+    { num: '82%', label: 'at least a tenth of innovation budget on repairs' },
+    { num: '73%', label: 'a shared architectural base would control TCO' },
+    { num: '×10', label: 'duplicated blocks in two years — real code' },
+  ],
+  sourceLabel: 'sources',
+  source: 'Appian–Censuswide December 2026 (851 decision-makers, 8 countries) · GitClear, 623M changes',
+  paperCaption: 'the speed is in the writing — the cost is in the owning',
+};
+const itCopy = {
+  titleAccent: 'Ogni scorciatoia diventa',
+  titlePost: ' il tuo problema dei prossimi dieci anni.',
+  hook: 'C’è un’alternativa a questa pagina, e la conosci: costruire da zero con l’AI. Il prototipo esce in un weekend — e poi qualcuno deve possedere quel codice per dieci anni. Quel qualcuno sei tu.',
+  para: 'Le misure su scala industriale raccontano la stessa storia da tre angoli diversi. Il 71% dei decisori senior riporta che il software costruito con AI è più veloce da scrivere ma più lento ad arrivare sul mercato. L’82% già spende almeno un decimo del budget innovazione a testare, riparare e mantenere software costruito fuori da una piattaforma. E il dato che parla direttamente al tuo tavolo: il 73% dice che una base architetturale condivisa migliorerebbe il controllo del TCO. Intanto, nel codice reale: i blocchi duplicati sono decuplicati in due anni mentre il refactoring crolla del 70%.',
+  facts: [
+    {
+      lead: 'Il 73% chiede esattamente questa pagina.',
+      body: 'Una base architetturale condivisa per controllare il TCO — è letteralmente la domanda del tuo lavoro, misurata su 851 decisori senior in 8 paesi (studio Appian–Censuswide, dicembre 2026).',
+    },
+    {
+      lead: 'Il debito si accumula più in fretta del valore.',
+      body: 'GitClear ha analizzato 623 milioni di modifiche: duplicazione decuplicata in due anni, refactoring crollato del 70%. La velocità è nello scrivere; il costo è nel possedere.',
+    },
+    {
+      lead: 'L’attribuzione onesta.',
+      body: 'Lo studio è commissionato da Appian e condotto da Censuswide — te lo diciamo perché la valutazione delle fonti è il tuo mestiere. I numeri di GitClear invece non li ha commissionati nessuno: sono il codice reale.',
+    },
+    {
+      lead: 'La risposta non è meno AI — è l’architettura.',
+      body: 'Primebrick è costruita per l’era dell’AI: la piattaforma tiene la struttura, le macchine scrivono dentro i confini. L’accelerazione resta — il debito no, perché il debito nasce dove manca l’architettura.',
+    },
+  ],
+  stats: [
+    { num: '71%', label: 'più veloce da scrivere, più lento sul mercato' },
+    { num: '82%', label: 'almeno un decimo del budget innovazione a riparare' },
+    { num: '73%', label: 'una base architetturale condivisa controllerebbe il TCO' },
+    { num: '×10', label: 'blocchi duplicati in due anni — codice reale' },
+  ],
+  sourceLabel: 'fonti',
+  source: 'Appian–Censuswide dicembre 2026 (851 decisori, 8 paesi) · GitClear, 623M modifiche',
+  paperCaption: 'la velocità è nello scrivere — il costo è nel possedere',
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'Jede Abkürzung wird',
+  titlePost: ' dein Problem für die nächsten zehn Jahre.',
+  hook: 'Es gibt eine Alternative zu dieser Seite, und du kennst sie: von Grund auf mit KI bauen. Der Prototyp entsteht an einem Wochenende — und dann muss jemand diesen Code zehn Jahre besitzen. Dieser jemand bist du.',
+  para: 'Messungen auf industrieller Skala erzählen dieselbe Geschichte aus drei verschiedenen Winkeln. 71% der Senior-Entscheider berichten, dass mit KI gebaute Software schneller zu schreiben, aber langsamer auf dem Markt ist. 82% geben bereits mindestens ein Zehntel ihres Innovationsbudgets für das Testen, Reparieren und Warten von Software aus, die außerhalb einer Plattform gebaut wurde. Und der Wert, der direkt an deinen Tisch spricht: 73% sagen, dass eine gemeinsame Architekturbasis die TCO-Kontrolle verbessern würde. Unterdessen, im realen Code: duplizierte Blöcke haben sich in zwei Jahren verzehnfacht, während Refactoring um 70% eingebrochen ist.',
+  facts: [
+    {
+      lead: 'Die 73% fragen genau diese Seite.',
+      body: 'Eine gemeinsame Architekturbasis zur TCO-Kontrolle — buchstäblich die Frage deines Jobs, gemessen an 851 Senior-Entscheidern in 8 Ländern (Appian–Censuswide-Studie, Dezember 2026).',
+    },
+    {
+      lead: 'Schulden akkumulieren schneller als Wert.',
+      body: 'GitClear hat 623 Millionen Änderungen analysiert: Duplikation verzehnfacht in zwei Jahren, Refactoring um 70% eingebrochen. Die Geschwindigkeit liegt im Schreiben; die Kosten liegen im Besitzen.',
+    },
+    {
+      lead: 'Die ehrliche Zuschreibung.',
+      body: 'Die Studie wurde von Appian in Auftrag gegeben und von Censuswide durchgeführt — wir sagen es dir, weil Quellenbewertung dein Handwerk ist. Die GitClear-Zahlen dagegen hat niemand in Auftrag gegeben: sie sind der reale Code.',
+    },
+    {
+      lead: 'Die Antwort ist nicht weniger KI — sie ist Architektur.',
+      body: 'Primebrick ist für die KI-Ära gebaut: die Plattform hält die Struktur, Maschinen schreiben innerhalb der Grenzen. Die Beschleunigung bleibt — die Schulden nicht, denn Schulden entstehen dort, wo Architektur fehlt.',
+    },
+  ],
+  stats: [
+    { num: '71%', label: 'schneller zu schreiben, langsamer auf dem Markt' },
+    { num: '82%', label: 'mindestens ein Zehntel des Innovationsbudgets für Reparaturen' },
+    { num: '73%', label: 'eine gemeinsame Architekturbasis würde den TCO kontrollieren' },
+    { num: '×10', label: 'duplizierte Blöcke in zwei Jahren — realer Code' },
+  ],
+  sourceLabel: 'Quellen',
+  source: 'Appian–Censuswide Dezember 2026 (851 Entscheider, 8 Länder) · GitClear, 623M Änderungen',
+  paperCaption: 'die Geschwindigkeit liegt im Schreiben — die Kosten im Besitzen',
+};
+const esCopy: CopyShape = {
+  titleAccent: 'Cada atajo se convierte en',
+  titlePost: ' tu problema de los próximos diez años.',
+  hook: 'Hay una alternativa a esta página, y la conoces: construir desde cero con AI. El prototipo sale en un fin de semana — y luego alguien tiene que poseer ese código durante diez años. Ese alguien eres tú.',
+  para: 'Las mediciones a escala industrial cuentan la misma historia desde tres ángulos distintos. El 71% de los decisores senior reporta que el software construido con AI es más rápido de escribir pero más lento en llegar al mercado. El 82% ya gasta al menos una décima parte del presupuesto de innovación en testear, reparar y mantener software construido fuera de una plataforma. Y el dato que habla directamente a tu mesa: el 73% dice que una base arquitectónica compartida mejoraría el control del TCO. Mientras tanto, en el código real: los bloques duplicados se multiplicaron por diez en dos años mientras el refactoring colapsaba un 70%.',
+  facts: [
+    {
+      lead: 'El 73% pide exactamente esta página.',
+      body: 'Una base arquitectónica compartida para controlar el TCO — literalmente la pregunta de tu trabajo, medida en 851 decisores senior en 8 países (estudio Appian–Censuswide, diciembre 2026).',
+    },
+    {
+      lead: 'La deuda se acumula más rápido que el valor.',
+      body: 'GitClear analizó 623 millones de cambios: duplicación multiplicada por diez en dos años, refactoring caído un 70%. La velocidad está en el escribir; el coste está en el poseer.',
+    },
+    {
+      lead: 'La atribución honesta.',
+      body: 'El estudio fue comisionado por Appian y conducido por Censuswide — te lo decimos porque evaluar fuentes es tu oficio. Los números de GitClear, en cambio, no los comisionó nadie: son el código real.',
+    },
+    {
+      lead: 'La respuesta no es menos AI — es arquitectura.',
+      body: 'Primebrick está construida para la era de la AI: la plataforma sostiene la estructura, las máquinas escriben dentro de los límites. La aceleración queda — la deuda no, porque la deuda nace donde falta arquitectura.',
+    },
+  ],
+  stats: [
+    { num: '71%', label: 'más rápido de escribir, más lento al mercado' },
+    { num: '82%', label: 'al menos una décima del presupuesto de innovación en reparar' },
+    { num: '73%', label: 'una base arquitectónica compartida controlaría el TCO' },
+    { num: '×10', label: 'bloques duplicados en dos años — código real' },
+  ],
+  sourceLabel: 'fuentes',
+  source: 'Appian–Censuswide diciembre 2026 (851 decisores, 8 países) · GitClear, 623M cambios',
+  paperCaption: 'la velocidad está en el escribir — el coste en el poseer',
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'Todo atalho se torna',
+  titlePost: ' o seu problema dos próximos dez anos.',
+  hook: 'Existe uma alternativa a esta página, e você a conhece: construir do zero com IA. O protótipo sai num fim de semana — e depois alguém tem que possuir aquele código por dez anos. Esse alguém é você.',
+  para: 'Medições em escala industrial contam a mesma história de três ângulos diferentes. 71% dos decisores seniores relatam que software construído com IA é mais rápido de escrever mas mais lento para chegar ao mercado. 82% já gastam pelo menos um décimo do orçamento de inovação testando, reparando e mantendo software construído fora de uma plataforma. E o dado que fala direto com sua mesa: 73% dizem que uma base arquitetônica compartilhada melhoraria o controle do TCO. Enquanto isso, no código real: blocos duplicados multiplicaram por dez em dois anos enquanto o refactoring desabou 70%.',
+  facts: [
+    {
+      lead: 'Os 73% pedem exatamente esta página.',
+      body: 'Uma base arquitetônica compartilhada para controlar o TCO — literalmente a pergunta do seu trabalho, medida em 851 decisores seniores em 8 países (estudo Appian–Censuswide, dezembro 2026).',
+    },
+    {
+      lead: 'A dívida se acumula mais rápido que o valor.',
+      body: 'GitClear analisou 623 milhões de mudanças: duplicação multiplicada por dez em dois anos, refactoring caído 70%. A velocidade está no escrever; o custo está no possuir.',
+    },
+    {
+      lead: 'A atribuição honesta.',
+      body: 'O estudo foi comissionado pela Appian e conduzido pela Censuswide — dizemos porque avaliar fontes é o seu ofício. Os números do GitClear, por outro lado, não foram comissionados por ninguém: são o código real.',
+    },
+    {
+      lead: 'A resposta não é menos IA — é arquitetura.',
+      body: 'Primebrick é construída para a era da IA: a plataforma segura a estrutura, as máquinas escrevem dentro dos limites. A aceleração fica — a dívida não, porque a dívida nasce onde falta arquitetura.',
+    },
+  ],
+  stats: [
+    { num: '71%', label: 'mais rápido de escrever, mais lento no mercado' },
+    { num: '82%', label: 'pelo menos um décimo do orçamento de inovação em reparos' },
+    { num: '73%', label: 'uma base arquitetônica compartilhada controlaria o TCO' },
+    { num: '×10', label: 'blocos duplicados em dois anos — código real' },
+  ],
+  sourceLabel: 'fontes',
+  source: 'Appian–Censuswide dezembro 2026 (851 decisores, 8 países) · GitClear, 623M mudanças',
+  paperCaption: 'a velocidade está no escrever — o custo está no possuir',
+};
+const frCopy: CopyShape = {
+  titleAccent: 'Chaque raccourci devient',
+  titlePost: ' ton problème des dix prochaines années.',
+  hook: 'Il existe une alternative à cette page, et tu la connais : construire de zéro avec l’IA. Le prototype sort en un week-end — et ensuite quelqu’un doit posséder ce code pendant dix ans. Ce quelqu’un, c’est toi.',
+  para: 'Les mesures à échelle industrielle racontent la même histoire sous trois angles différents. 71% des décideurs senior rapportent que le logiciel construit avec l’IA est plus rapide à écrire mais plus lent à arriver sur le marché. 82% dépensent déjà au moins un dixième de leur budget innovation à tester, réparer et maintenir du logiciel construit hors d’une plateforme. Et la donnée qui parle directement à ta table : 73% disent qu’une base architecturale partagée améliorerait le contrôle du TCO. Pendant ce temps, dans le code réel : les blocs dupliqués ont été multipliés par dix en deux ans pendant que le refactoring s’effondrait de 70%.',
+  facts: [
+    {
+      lead: 'Les 73% demandent exactement cette page.',
+      body: 'Une base architecturale partagée pour contrôler le TCO — littéralement la question de ton métier, mesurée sur 851 décideurs senior dans 8 pays (étude Appian–Censuswide, décembre 2026).',
+    },
+    {
+      lead: 'La dette s’accumule plus vite que la valeur.',
+      body: 'GitClear a analysé 623 millions de changements : duplication multipliée par dix en deux ans, refactoring effondré de 70%. La vitesse est dans l’écrire ; le coût est dans le posséder.',
+    },
+    {
+      lead: 'L’attribution honnête.',
+      body: 'L’étude a été commanditée par Appian et conduite par Censuswide — nous te le disons parce qu’évaluer les sources est ton métier. Les chiffres de GitClear, eux, n’ont été commandités par personne : ce sont le code réel.',
+    },
+    {
+      lead: 'La réponse n’est pas moins d’IA — c’est l’architecture.',
+      body: 'Primebrick est construite pour l’ère de l’IA : la plateforme tient la structure, les machines écrivent dans les frontières. L’accélération reste — la dette non, parce que la dette naît là où l’architecture manque.',
+    },
+  ],
+  stats: [
+    { num: '71%', label: 'plus rapide à écrire, plus lent sur le marché' },
+    { num: '82%', label: 'au moins un dixième du budget innovation à réparer' },
+    { num: '73%', label: 'une base architecturale partagée contrôlerait le TCO' },
+    { num: '×10', label: 'blocs dupliqués en deux ans — code réel' },
+  ],
+  sourceLabel: 'sources',
+  source: 'Appian–Censuswide décembre 2026 (851 décideurs, 8 pays) · GitClear, 623M changements',
+  paperCaption: 'la vitesse est dans l’écrire — le coût dans le posséder',
+};
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+---
+
+<section class="px-6 py-24" data-proof="aloneware">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fb7185, #e11d48); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 113, 133, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="aloneware">
+
+        <div class="paper">
+          <div class="stats">
+            {copy.stats.map((stat) => (
+              <div class="stat">
+                <span class="stat-num">{stat.num}</span>
+                <span class="stat-label">{stat.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="source">
+            <span class="source-label">{copy.sourceLabel}</span>
+            <span class="source-text">{copy.source}</span>
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(251, 113, 133, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .stats {
+    display: flex;
+    flex-direction: column;
+    gap: 2.27cqi;
+  }
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 2.73cqi;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-left: 3px solid rgba(251, 113, 133, 0.55);
+    border-radius: 1.36cqi;
+    padding: 2.27cqi 2.73cqi;
+  }
+  .stat-num {
+    font-size: 5.45cqi;
+    font-weight: 800;
+    color: #fb7185;
+    letter-spacing: -0.02em;
+    min-width: 12cqi;
+  }
+  .stat-label {
+    font-size: 2.73cqi;
+    line-height: 1.4;
+    color: #d9e2ec;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .source {
+    display: flex;
+    flex-direction: column;
+    gap: 0.91cqi;
+    border-top: 1px dashed rgba(148, 163, 184, 0.25);
+    padding-top: 2.27cqi;
+  }
+  .source-label {
+    font-size: 2.27cqi;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+  .source-text {
+    font-size: 2.5cqi;
+    line-height: 1.5;
+    color: #94a3b8;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>

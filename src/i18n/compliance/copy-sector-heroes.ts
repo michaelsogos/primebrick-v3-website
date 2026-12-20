@@ -50,15 +50,15 @@ const en: Partial<Record<SectorKey, SectorHeroCopy>> = {
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
-    tagline: 'The youngest laws on Earth. The oldest demand: evidence.',
+    tagline: 'Even AI, the new world, already has its own laws.',
     intro:
-      'AI governance is being written right now — the EU AI Act is the first binding law on artificial intelligence, and the ISO and NIST frameworks build the management systems around it. They converge on one demand: know what your AI does, prove how it is controlled. Audit trails, versioning, evidence by construction — the substrate these laws assume — are how this platform already works. The sections below walk each framework.',
+      'PrimeBrick’s assistant never executes an action by itself — every write passes through an explicit human confirmation, inside a loop hard-bounded at eight steps, and every event lands in a write-once audit stream. The default model infers locally, inside your own deployment. These are architectural facts with receipts, not AI Act compliance: what the five frameworks demand beyond architecture is written in the open below.',
   },
   accessibility: {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Not a legal checkbox. The product itself, usable by everyone.',
     intro:
-      'Accessibility is the only family in this catalog that is not about data — it is about whether people can use the product at all. WCAG is the technical standard, the VPAT is the document buyers demand, Section 508 and EN 301 549 make it law in US federal procurement and across Europe. Uniquely in this catalog, the evidence is already public: our own conformance pipeline runs on every scan. The sections below walk each standard.',
+      'PrimeBrick scans its own rendered routes with axe-core against cumulative WCAG rule sets, generates the VPAT — the document buyers ask for — from the measurement itself, and publishes it where anyone can read the violations before the marketing. The current report is dated and carries 73 violations across 18 routes; the scans run manually today. That is the truth this page is built on: an instrument that measures the distance honestly is worth more than any badge. The sections below walk WCAG, the VPAT, Section 508 and EN 301 549 — one evidence chain, four frameworks.',
   },
 };
 
@@ -95,15 +95,15 @@ const it: Partial<Record<SectorKey, SectorHeroCopy>> = {
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
-    tagline: "Le leggi più giovani della Terra. La richiesta più vecchia: evidenza.",
+    tagline: "Anche l’AI, il nuovo mondo, ha già le proprie leggi.",
     intro:
-      "La governance dell'AI si sta scrivendo adesso — l'AI Act europeo è la prima legge vincolante sull'intelligenza artificiale, e i framework ISO e NIST costruiscono i sistemi di gestione intorno. Convergono su una richiesta sola: sapere cosa fa la tua AI, provare come la controlli. Audit trail, versionamento, evidenza per costruzione — il substrato che queste leggi assumono esistere — è già come questa piattaforma funziona. Le sezioni qui sotto percorrono ogni framework.",
+      "L’assistente di PrimeBrick non esegue mai un’azione da solo — ogni scrittura passa per una conferma umana esplicita, dentro un loop con limite rigido di otto passi, e ogni evento atterra in una scia di audit write-once. Il modello di default inferisce in locale, dentro il tuo stesso deployment. Questi sono fatti architetturali con ricevute, non compliance AI Act: ciò che i cinque framework chiedono oltre all’architettura è scritto alla luce del sole qui sotto.",
   },
   accessibility: {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Non una casella legale da spuntare. Il prodotto stesso, usabile da tutti.',
     intro:
-      "L'accessibilità è l'unica famiglia di questo catalogo che non riguarda i dati — riguarda se le persone possono usare il prodotto o no. WCAG è lo standard tecnico, la VPAT è il documento che gli acquirenti chiedono, Section 508 e EN 301 549 la rendono legge negli appalti federali americani e in Europa. Unico caso nel catalogo: l'evidenza è già pubblica — la nostra pipeline di conformità gira a ogni scansione. Le sezioni qui sotto percorrono ogni standard.",
+      'PrimeBrick scansiona le proprie rotte renderizzate con axe-core contro i ruleset cumulativi delle WCAG, genera la VPAT — il documento che gli acquirenti chiedono — dalla misura stessa, e la pubblica dove chiunque può leggere le violazioni prima del marketing. Il report corrente è datato e porta 73 violazioni su 18 rotte; le scansioni girano manualmente oggi. Questa è la verità su cui è costruita questa pagina: uno strumento che misura la distanza onestamente vale più di qualsiasi medaglia. Le sezioni qui sotto percorrono WCAG, la VPAT, Section 508 ed EN 301 549 — una catena di evidenza, quattro framework.',
   },
 };
 
@@ -140,15 +140,15 @@ const de: Partial<Record<SectorKey, SectorHeroCopy>> = {
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
-    tagline: 'Die jüngsten Gesetze der Erde. Die älteste Forderung: Evidenz.',
+    tagline: 'Auch die KI, die neue Welt, hat bereits ihre eigenen Gesetze.',
     intro:
-      'KI-Governance wird gerade jetzt geschrieben — der EU AI Act ist das erste verbindliche Gesetz über künstliche Intelligenz, und die ISO- und NIST-Frameworks bauen die Managementsysteme darum. Sie konvergieren auf eine Forderung: wisse, was deine KI tut, beweise, wie du sie kontrollierst. Audit-Trails, Versionierung, Evidenz durch Konstruktion — das Substrat, das diese Gesetze voraussetzen — ist bereits die Arbeitsweise dieser Plattform. Die folgenden Abschnitte durchlaufen jedes Framework.',
+      "PrimeBricks Assistent führt nie eine Aktion von selbst aus — jeder Schreibvorgang durchläuft eine explizite menschliche Bestätigung, innerhalb einer hart auf acht Schritte begrenzten Schleife, und jedes Ereignis landet in einem Write-once-Audit-Stream. Das Standardmodell inferiert lokal, in deinem eigenen Deployment. Dies sind architektonische Fakten mit Belegen, keine AI-Act-Compliance: Was die fünf Frameworks über die Architektur hinaus verlangen, steht unten offen geschrieben.",
   },
   accessibility: {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Kein legales Häkchen. Das Produkt selbst, für alle nutzbar.',
     intro:
-      'Barrierefreiheit ist die einzige Familie in diesem Katalog, die nicht um Daten geht — es geht darum, ob Menschen das Produkt überhaupt benutzen können. WCAG ist der technische Standard, die VPAT ist das Dokument, das Käufer verlangen, Section 508 und EN 301 549 machen es im US-Bundesbeschaffungswesen und in Europa zum Gesetz. Einzigartig im Katalog: Die Evidenz ist bereits öffentlich — unsere eigene Konformitäts-Pipeline läuft bei jedem Scan. Die folgenden Abschnitte durchlaufen jeden Standard.',
+      'PrimeBrick scannt seine eigenen gerenderten Routen mit axe-core gegen kumulative WCAG-Regelsets, generiert die VPAT — das Dokument, das Käufer verlangen — aus der Messung selbst und veröffentlicht sie dort, wo jeder die Verstöße vor dem Marketing lesen kann. Der aktuelle Report ist datiert und trägt 73 Verstöße auf 18 Routen; die Scans laufen heute manuell. Das ist die Wahrheit, auf der diese Seite gebaut ist: ein Instrument, das die Distanz ehrlich misst, ist mehr wert als jede Medaille. Die Abschnitte unten durchlaufen WCAG, die VPAT, Section 508 und EN 301 549 — eine Evidenzkette, vier Frameworks.',
   },
 };
 
@@ -185,15 +185,15 @@ const fr: Partial<Record<SectorKey, SectorHeroCopy>> = {
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
-    tagline: 'Les lois les plus jeunes de la planète. La plus vieille exigence : la preuve.',
+    tagline: 'Même l’IA, le nouveau monde, a déjà ses propres lois.',
     intro:
-      'La gouvernance de l’IA s’écrit en ce moment même — l’AI Act européen est la première loi contraignante sur l’intelligence artificielle, et les frameworks ISO et NIST construisent les systèmes de management autour. Ils convergent sur une seule exigence : savoir ce que fait votre IA, prouver comment vous la contrôlez. Audit trails, versioning, preuve par construction — le substrat que ces lois supposent exister — est déjà la façon dont cette plateforme fonctionne. Les sections ci-dessous parcourent chaque framework.',
+      "L’assistant de PrimeBrick n’exécute jamais une action de lui-même — chaque écriture passe par une confirmation humaine explicite, dans une boucle bornée durement à huit étapes, et chaque événement atterrit dans une piste d’audit write-once. Le modèle par défaut infère localement, dans ton propre déploiement. Ce sont des faits architecturaux avec reçus, pas une conformité AI Act : ce que les cinq frameworks exigent au-delà de l’architecture est écrit au grand jour ci-dessous.",
   },
   accessibility: {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Pas une case légale à cocher. Le produit lui-même, utilisable par tous.',
     intro:
-      'L’accessibilité est la seule famille de ce catalogue qui ne concerne pas les données — elle concerne la capacité des personnes à utiliser le produit, tout simplement. WCAG est le standard technique, la VPAT est le document que les acheteurs exigent, Section 508 et EN 301 549 en font la loi dans les marchés publics fédéraux américains et en Europe. Unique dans ce catalogue : la preuve est déjà publique — notre propre pipeline de conformité tourne à chaque scan. Les sections ci-dessous parcourent chaque standard.',
+      'PrimeBrick scanne ses propres routes rendues avec axe-core contre les ensembles de règles cumulatifs des WCAG, génère la VPAT — le document que les acheteurs exigent — à partir de la mesure elle-même, et la publie là où chacun peut lire les violations avant le marketing. Le rapport actuel est daté et porte 73 violations sur 18 routes ; les scans tournent manuellement aujourd’hui. C’est la vérité sur laquelle cette page est construite : un instrument qui mesure la distance honnêtement vaut plus que n’importe quelle médaille. Les sections ci-dessous parcourent les WCAG, la VPAT, Section 508 et EN 301 549 — une chaîne de preuve, quatre cadres.',
   },
 };
 
@@ -230,15 +230,15 @@ const es: Partial<Record<SectorKey, SectorHeroCopy>> = {
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
-    tagline: 'Las leyes más jóvenes de la Tierra. La exigencia más vieja: evidencia.',
+    tagline: 'Incluso la IA, el nuevo mundo, ya tiene sus propias leyes.',
     intro:
-      'La gobernanza de la IA se está escribiendo ahora mismo — el AI Act europeo es la primera ley vinculante sobre inteligencia artificial, y los frameworks ISO y NIST construyen los sistemas de gestión a su alrededor. Convergen en una sola exigencia: saber qué hace tu IA, probar cómo la controlas. Audit trails, versionado, evidencia por construcción — el sustrato que estas leyes asumen — ya es cómo funciona esta plataforma. Las secciones siguientes recorren cada framework.',
+      "El asistente de PrimeBrick nunca ejecuta una acción por sí solo — cada escritura pasa por una confirmación humana explícita, dentro de un bucle con límite duro de ocho pasos, y cada evento aterriza en una traza de auditoría write-once. El modelo por defecto infiere en local, dentro de tu propio deployment. Estos son hechos arquitectónicos con recibos, no cumplimiento del AI Act: lo que los cinco frameworks exigen más allá de la arquitectura está escrito a la luz del día abajo.",
   },
   accessibility: {
     eyebrow: 'Compliances & Regulations',
     tagline: 'No una casilla legal que marcar. El producto mismo, usable por todos.',
     intro:
-      'La accesibilidad es la única familia de este catálogo que no trata de datos — trata de si las personas pueden usar el producto o no. WCAG es el estándar técnico, la VPAT es el documento que los compradores piden, Section 508 y EN 301 549 lo convierten en ley en la contratación federal americana y en Europa. Único caso del catálogo: la evidencia ya es pública — nuestra propia pipeline de conformidad corre en cada escaneo. Las secciones siguientes recorren cada estándar.',
+      'PrimeBrick escanea sus propias rutas renderizadas con axe-core contra los conjuntos de reglas acumulativos de las WCAG, genera la VPAT — el documento que los compradores piden — desde la propia medición, y la publica donde cualquiera puede leer las violaciones antes del marketing. El informe actual está fechado y lleva 73 violaciones en 18 rutas; los escaneos corren manualmente hoy. Esa es la verdad sobre la que está construida esta página: un instrumento que mide la distancia honestamente vale más que cualquier medalla. Las secciones de abajo recorren las WCAG, la VPAT, Section 508 y EN 301 549 — una cadena de evidencia, cuatro marcos.',
   },
 };
 
@@ -275,15 +275,15 @@ const pt: Partial<Record<SectorKey, SectorHeroCopy>> = {
   },
   'ai-governance': {
     eyebrow: 'Compliances & Regulations',
-    tagline: 'As leis mais jovens da Terra. A exigência mais velha: evidência.',
+    tagline: 'Mesmo a IA, o novo mundo, já tem as suas próprias leis.',
     intro:
-      'A governança da IA está a ser escrita agora mesmo — o AI Act europeu é a primeira lei vinculante sobre inteligência artificial, e os frameworks ISO e NIST constroem os sistemas de gestão à sua volta. Convergem numa só exigência: saber o que a tua IA faz, provar como a controlas. Audit trails, versionamento, evidência por construção — o substrato que estas leis assumem — já é como esta plataforma funciona. As secções abaixo percorrem cada framework.',
+      "O assistente do PrimeBrick nunca executa uma ação sozinho — cada escrita passa por uma confirmação humana explícita, dentro de um loop com limite rígido de oito passos, e cada evento aterra num rasto de auditoria write-once. O modelo por omissão infere localmente, dentro do teu próprio deployment. Estes são factos arquiteturais com recibos, não conformidade AI Act: o que os cinco frameworks exigem para além da arquitetura está escrito à luz do dia abaixo.",
   },
   accessibility: {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Não uma caixa legal para assinalar. O produto mesmo, utilizável por todos.',
     intro:
-      'A acessibilidade é a única família deste catálogo que não é sobre dados — é sobre se as pessoas conseguem usar o produto ou não. A WCAG é o standard técnico, a VPAT é o documento que os compradores exigem, a Section 508 e a EN 301 549 tornam-na lei na contratação federal americana e na Europa. Caso único no catálogo: a evidência já é pública — a nossa própria pipeline de conformidade corre a cada scan. As secções abaixo percorrem cada standard.',
+      'A PrimeBrick varre as suas próprias rotas renderizadas com axe-core contra os conjuntos de regras cumulativos das WCAG, gera a VPAT — o documento que os compradores exigem — a partir da própria medição, e publica-a onde qualquer pessoa pode ler as violações antes do marketing. O relatório atual é datado e carrega 73 violações em 18 rotas; as varreduras correm manualmente hoje. Essa é a verdade sobre a qual esta página está construída: um instrumento que mede a distância honestamente vale mais do que qualquer medalha. As secções abaixo percorrem as WCAG, a VPAT, a Section 508 e a EN 301 549 — uma cadeia de evidência, quatro quadros.',
   },
 };
 

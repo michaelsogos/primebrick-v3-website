@@ -1,0 +1,356 @@
+---
+/**
+ * Entity-is-documentation proof — tech-leader canonical section 3.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ *
+ * Census-verified truth — the visual recreates a REAL entity:
+ *   be-v3/src/modules/auth/user_mfa_factor_entity.ts — real decorators:
+ *   @PublicEntity("user_mfa_factors"), @AuditTrail(), extends Auditable(EntityBase),
+ *   @Key(), @Column({ pgType: "uuid" }).
+ * Copy discipline: the code shown is the real code, reduced — never idealized.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'One file tells',
+  titlePost: ' the whole pattern.',
+  hook: 'Onboarding a developer onto a codebase usually means archaeology: the schema is in one place, the permissions in another, the audit logic in a third, the API contract in a fourth — if you are lucky. In Primebrick the entity file carries all of it.',
+  para: 'What you see on the right is a real entity from the platform — the one tracking MFA factors — reduced for space but never idealized. Read it top to bottom: the public contract is declared on the class, the audit trail is declared on the class, the key and the columns are declared on the fields. A new hire reads one file and knows what the table is, who can reach it, what gets recorded, and what shape the API takes — because the API, the audit and the contract are generated from this file, not documented next to it.',
+  facts: [
+    {
+      lead: 'The file is the contract.',
+      body: 'The public exposure is declared where the data is defined — the generated API cannot drift from the schema, because both come from the same declaration.',
+    },
+    {
+      lead: 'The file is the audit policy.',
+      body: 'The audit declaration is visible in the same scroll as the fields it covers — a reviewer does not need to trust a wiki page, they can read the wiring.',
+    },
+    {
+      lead: 'The file is the onboarding.',
+      body: 'One pattern, visible in full, in one place. The new developer does not learn fifty documents — they learn one shape, then recognize it everywhere.',
+    },
+  ],
+  paperHeader: 'user_mfa_factor_entity.ts — the real one, reduced',
+  annotations: {
+    publicEntity: 'the public contract — the API is generated from this',
+    auditTrail: 'every write recorded — declared, not remembered',
+    auditable: 'audit fields inherited — who, when, what',
+    key: 'the primary key — type declared',
+    column: 'a column — type and nullability declared',
+  },
+  paperCaption: 'schema, contract, audit, key — one scroll, one truth',
+};
+const itCopy = {
+  titleAccent: 'Un file racconta',
+  titlePost: ' l\u2019intero pattern.',
+  hook: 'Fare onboarding di uno sviluppatore su una codebase di solito è archeologia: lo schema è in un posto, i permessi in un altro, la logica di audit in un terzo, il contratto API in un quarto — se va bene. In Primebrick il file entity li porta tutti.',
+  para: 'Quello che vedi a destra è una entity vera della piattaforma — quella che traccia i fattori MFA — ridotta per spazio ma mai idealizzata. Leggila dall\u2019alto in basso: il contratto pubblico è dichiarato sulla classe, l\u2019audit trail è dichiarato sulla classe, la chiave e le colonne sono dichiarate sui campi. Un nuovo assunto legge un file e sa cosa è la tabella, chi la può raggiungere, cosa viene registrato e che forma prende l\u2019API — perché l\u2019API, l\u2019audit e il contratto sono generati da questo file, non documentati accanto.',
+  facts: [
+    {
+      lead: 'Il file è il contratto.',
+      body: 'L\u2019esposizione pubblica è dichiarata dove il dato è definito — l\u2019API generata non può divergere dallo schema, perché entrambe nascono dalla stessa dichiarazione.',
+    },
+    {
+      lead: 'Il file è la politica di audit.',
+      body: 'La dichiarazione di audit è visibile nella stessa schermata dei campi che copre — un reviewer non deve fidarsi di una wiki, può leggere il cablaggio.',
+    },
+    {
+      lead: 'Il file è l\u2019onboarding.',
+      body: 'Un pattern, visibile per intero, in un posto solo. Lo sviluppatore nuovo non impara cinquanta documenti — impara una forma, poi la riconosce ovunque.',
+    },
+  ],
+  paperHeader: 'user_mfa_factor_entity.ts — quella vera, ridotta',
+  annotations: {
+    publicEntity: 'il contratto pubblico — l\u2019API è generata da questo',
+    auditTrail: 'ogni scrittura registrata — dichiarato, non ricordato',
+    auditable: 'campi di audit ereditati — chi, quando, cosa',
+    key: 'la chiave primaria — tipo dichiarato',
+    column: 'una colonna — tipo e nullability dichiarati',
+  },
+  paperCaption: 'schema, contratto, audit, chiave — una schermata, una verità',
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'Eine Datei erzählt',
+  titlePost: ' das ganze Muster.',
+  hook: 'Einen Entwickler in eine Codebase einzuarbeiten bedeutet meist Archäologie: das Schema ist an einem Ort, die Berechtigungen an einem anderen, die Audit-Logik an einem dritten, der API-Vertrag an einem vierten — wenn du Glück hast. In Primebrick trägt die Entity-Datei all das in sich.',
+  para: 'Was du rechts siehst, ist eine echte Entity der Plattform — diejenige, die MFA-Faktoren verfolgt — aus Platzgründen gekürzt, aber nie idealisiert. Lies sie von oben nach unten: der öffentliche Vertrag ist an der Klasse deklariert, der Audit-Trail ist an der Klasse deklariert, der Schlüssel und die Spalten sind an den Feldern deklariert. Ein Neueinstieg liest eine Datei und weiß, was die Tabelle ist, wer sie erreichen kann, was aufgezeichnet wird und welche Form die API annimmt — weil API, Audit und Vertrag aus dieser Datei generiert werden, nicht daneben dokumentiert.',
+  facts: [
+    {
+      lead: 'Die Datei ist der Vertrag.',
+      body: 'Die öffentliche Exposition ist dort deklariert, wo die Daten definiert sind — die generierte API kann nicht vom Schema abdriften, weil beide aus derselben Deklaration stammen.',
+    },
+    {
+      lead: 'Die Datei ist die Audit-Richtlinie.',
+      body: 'Die Audit-Deklaration ist im selben Bildlauf sichtbar wie die Felder, die sie abdeckt — ein Reviewer muss keiner Wiki-Seite vertrauen, er kann die Verdrahtung lesen.',
+    },
+    {
+      lead: 'Die Datei ist das Onboarding.',
+      body: 'Ein Muster, vollständig sichtbar, an einem Ort. Der neue Entwickler lernt nicht fünfzig Dokumente — er lernt eine Form und erkennt sie überall wieder.',
+    },
+  ],
+  paperHeader: 'user_mfa_factor_entity.ts — die echte, gekürzt',
+  annotations: {
+    publicEntity: 'der öffentliche Vertrag — die API wird daraus generiert',
+    auditTrail: 'jede Schreibung aufgezeichnet — deklariert, nicht erinnert',
+    auditable: 'Audit-Felder geerbt — wer, wann, was',
+    key: 'der Primärschlüssel — Typ deklariert',
+    column: 'eine Spalte — Typ und Nullbarkeit deklariert',
+  },
+  paperCaption: 'Schema, Vertrag, Audit, Schlüssel — ein Bildlauf, eine Wahrheit',
+};
+const esCopy: CopyShape = {
+  titleAccent: 'Un archivo cuenta',
+  titlePost: ' todo el patrón.',
+  hook: 'Incorporar a un desarrollador a una codebase suele ser arqueología: el esquema está en un sitio, los permisos en otro, la lógica de auditoría en un tercero, el contrato API en un cuarto — si tienes suerte. En Primebrick el archivo entity lo lleva todo.',
+  para: 'Lo que ves a la derecha es una entity real de la plataforma — la que registra los factores MFA — reducida por espacio pero nunca idealizada. Léela de arriba abajo: el contrato público está declarado en la clase, el audit trail está declarado en la clase, la clave y las columnas están declaradas en los campos. Un nuevo incorporado lee un archivo y sabe qué es la tabla, quién puede alcanzarla, qué se registra y qué forma toma la API — porque la API, la auditoría y el contrato se generan desde este archivo, no se documentan junto a él.',
+  facts: [
+    {
+      lead: 'El archivo es el contrato.',
+      body: 'La exposición pública está declarada donde se define el dato — la API generada no puede derivar del esquema, porque ambas nacen de la misma declaración.',
+    },
+    {
+      lead: 'El archivo es la política de auditoría.',
+      body: 'La declaración de auditoría es visible en la misma pantalla que los campos que cubre — un revisor no necesita confiar en una wiki, puede leer el cableado.',
+    },
+    {
+      lead: 'El archivo es el onboarding.',
+      body: 'Un patrón, visible por completo, en un solo lugar. El desarrollador nuevo no aprende cincuenta documentos — aprende una forma, luego la reconoce en todas partes.',
+    },
+  ],
+  paperHeader: 'user_mfa_factor_entity.ts — la real, reducida',
+  annotations: {
+    publicEntity: 'el contrato público — la API se genera de esto',
+    auditTrail: 'cada escritura registrada — declarado, no recordado',
+    auditable: 'campos de auditoría heredados — quién, cuándo, qué',
+    key: 'la clave primaria — tipo declarado',
+    column: 'una columna — tipo y nulabilidad declarados',
+  },
+  paperCaption: 'esquema, contrato, auditoría, clave — una pantalla, una verdad',
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'Um arquivo conta',
+  titlePost: ' todo o padrão.',
+  hook: 'Integrar um desenvolvedor numa codebase costuma ser arqueologia: o esquema está num lugar, as permissões noutro, a lógica de auditoria num terceiro, o contrato da API num quarto — se tiver sorte. No Primebrick o arquivo entity carrega tudo isso.',
+  para: 'O que você vê à direita é uma entity real da plataforma — a que regista os fatores MFA — reduzida por espaço mas nunca idealizada. Leia de cima a baixo: o contrato público está declarado na classe, a trilha de auditoria está declarada na classe, a chave e as colunas estão declaradas nos campos. Um recém-chegado lê um arquivo e sabe o que é a tabela, quem pode alcançá-la, o que é registado e que forma a API toma — porque a API, a auditoria e o contrato são gerados deste arquivo, não documentados ao lado dele.',
+  facts: [
+    {
+      lead: 'O arquivo é o contrato.',
+      body: 'A exposição pública está declarada onde o dado é definido — a API gerada não pode divergir do esquema, porque ambas nascem da mesma declaração.',
+    },
+    {
+      lead: 'O arquivo é a política de auditoria.',
+      body: 'A declaração de auditoria é visível na mesma tela dos campos que cobre — um revisor não precisa confiar numa wiki, pode ler a cablagem.',
+    },
+    {
+      lead: 'O arquivo é o onboarding.',
+      body: 'Um padrão, visível por inteiro, num só lugar. O desenvolvedor novo não aprende cinquenta documentos — aprende uma forma, depois reconhece-a em todo o lado.',
+    },
+  ],
+  paperHeader: 'user_mfa_factor_entity.ts — a real, reduzida',
+  annotations: {
+    publicEntity: 'o contrato público — a API é gerada disto',
+    auditTrail: 'cada escrita registada — declarado, não lembrado',
+    auditable: 'campos de auditoria herdados — quem, quando, o quê',
+    key: 'a chave primária — tipo declarado',
+    column: 'uma coluna — tipo e nulabilidade declarados',
+  },
+  paperCaption: 'esquema, contrato, auditoria, chave — uma tela, uma verdade',
+};
+const frCopy: CopyShape = {
+  titleAccent: 'Un fichier raconte',
+  titlePost: ' tout le motif.',
+  hook: 'Onboarder un développeur sur une codebase relève d\u2019ordinaire de l\u2019archéologie : le schéma est à un endroit, les permissions à un autre, la logique d\u2019audit à un troisième, le contrat d\u2019API à un quatrième — avec de la chance. Dans Primebrick le fichier entity porte tout cela.',
+  para: 'Ce que vous voyez à droite est une entity réelle de la plateforme — celle qui trace les facteurs MFA — réduite faute de place mais jamais idéalisée. Lisez-la de haut en bas : le contrat public est déclaré sur la classe, la piste d\u2019audit est déclarée sur la classe, la clé et les colonnes sont déclarées sur les champs. Un nouvel arrivant lit un fichier et sait ce qu\u2019est la table, qui peut l\u2019atteindre, ce qui est enregistré et quelle forme prend l\u2019API — parce que l\u2019API, l\u2019audit et le contrat sont générés depuis ce fichier, pas documentés à côté.',
+  facts: [
+    {
+      lead: 'Le fichier est le contrat.',
+      body: 'L\u2019exposition publique est déclarée là où la donnée est définie — l\u2019API générée ne peut pas dériver du schéma, parce que les deux naissent de la même déclaration.',
+    },
+    {
+      lead: 'Le fichier est la politique d\u2019audit.',
+      body: 'La déclaration d\u2019audit est visible dans le même écran que les champs qu\u2019elle couvre — un relecteur n\u2019a pas besoin de croire une wiki, il peut lire le câblage.',
+    },
+    {
+      lead: 'Le fichier est l\u2019onboarding.',
+      body: 'Un motif, visible en entier, en un seul endroit. Le nouveau développeur n\u2019apprend pas cinquante documents — il apprend une forme, puis la reconnaît partout.',
+    },
+  ],
+  paperHeader: 'user_mfa_factor_entity.ts — la vraie, réduite',
+  annotations: {
+    publicEntity: 'le contrat public — l\u2019API est générée de ceci',
+    auditTrail: 'chaque écriture enregistrée — déclaré, pas souvenu',
+    auditable: 'champs d\u2019audit hérités — qui, quand, quoi',
+    key: 'la clé primaire — type déclaré',
+    column: 'une colonne — type et nullabilité déclarés',
+  },
+  paperCaption: 'schéma, contrat, audit, clé — un écran, une vérité',
+};
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+
+/* The real entity, reduced — from be-v3/src/modules/auth/user_mfa_factor_entity.ts.
+   Each line carries the annotation key it illustrates. */
+const lines: Array<{ code: string; note?: keyof typeof copy.annotations; indent?: number }> = [
+  { code: '@PublicEntity("user_mfa_factors")', note: 'publicEntity' },
+  { code: '@AuditTrail()', note: 'auditTrail' },
+  { code: 'export class UserMfaFactorEntity', indent: 0 },
+  { code: '  extends Auditable(EntityBase) {', note: 'auditable' },
+  { code: '@Key()', note: 'key', indent: 1 },
+  { code: '@Column({ pgType: "uuid" })', indent: 1 },
+  { code: 'uuid!: UUID;', indent: 1 },
+  { code: '@Column({ pgType: "uuid", nullable: false })', note: 'column', indent: 1 },
+  { code: 'user_profile_uuid!: UUID;', indent: 1 },
+  { code: '}', indent: 0 },
+];
+---
+
+<section class="px-6 py-24" data-proof="entity-is-documentation">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="entity-is-documentation">
+
+        <div class="paper">
+          <div class="paper-header">
+            <span class="paper-brand">{copy.paperHeader}</span>
+          </div>
+
+          <div class="files">
+            {lines.map((l) => (
+              <div class={l.note ? 'code-row annotated' : 'code-row'}>
+                <span class="code-line" style={l.indent ? `padding-left: ${l.indent * 1.4}em;` : ''}>{l.code}</span>
+                {l.note && <span class="code-note">{copy.annotations[l.note]}</span>}
+              </div>
+            ))}
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(251, 191, 36, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.27cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .paper-header {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+  }
+  .paper-brand {
+    font-size: 2.73cqi;
+    color: #fcd34d;
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .files {
+    display: flex;
+    flex-direction: column;
+    gap: 0.91cqi;
+  }
+  .code-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.23cqi;
+    padding: 0.91cqi 1.36cqi;
+    border-radius: 0.91cqi;
+  }
+  .code-row.annotated {
+    background: rgba(251, 191, 36, 0.05);
+    border-left: 2px solid rgba(251, 191, 36, 0.5);
+  }
+  .code-line {
+    font-size: 2.5cqi;
+    color: #7dd3fc;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+  }
+  .code-row.annotated .code-line {
+    color: #fcd34d;
+  }
+  .code-note {
+    font-size: 2.16cqi;
+    color: #94a3b8;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.35;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>

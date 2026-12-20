@@ -11,16 +11,6 @@ export interface SolutionArchitectPageCopy {
     layers: Array<{ title: string; body: string }>;
   };
   changes: Array<{ title: string; body: string; icon: string }>;
-  deploymentMatrix: {
-    title: string;
-    headers: { target: string; when: string; config: string; codeChanges: string };
-    rows: Array<{ target: string; when: string; config: string; codeChanges: string }>;
-  };
-  compliance: {
-    title: string;
-    comment: string;
-    bodyHtml: string;
-  };
   capabilities: string[];
   faqTitle: string;
   faq: Array<{ q: string; a: string }>;
@@ -31,11 +21,11 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
   en: {
     metaTitle: 'PrimeBrick — Use Cases: Solution Architect',
     metaDescription:
-      'Primebrick for Solution Architects: layered modular architecture, multi-cloud deployment, compliance from code to auditor.',
+      'Primebrick for Solution Architects: layered modular architecture, deployment as a property of standard containers, compliance evidence written by machines.',
     personaBadge: 'Persona 03 / 06',
     heroTagline: 'Architecture that survives.',
     heroIntro:
-      'You design systems that last. Primebrick gives you a layered, modular architecture with clear boundaries, multi-cloud deployment, and compliance built into the build pipeline. No rewrites when you scale, no re-platforming when you change clouds, no audit panic when the regulator calls.',
+      'You design systems that last. Primebrick gives you a layered, modular architecture with clear boundaries, infrastructure that is boring on purpose, and compliance evidence written by machines. No rewrites when you scale, no audit panic when the regulator calls.',
     architecture: {
       comment: '// Architecture overview — 5 layers',
       layers: [
@@ -45,7 +35,7 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         },
         {
           title: 'API Layer',
-          body: 'REST + OpenAPI, auto-generated from schema. RBAC enforced on every route.',
+          body: 'REST + OpenAPI, generated from the schema. RBAC structural — routes declare their guard.',
         },
         {
           title: 'Domain Layer',
@@ -57,7 +47,7 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         },
         {
           title: 'Infrastructure Layer',
-          body: 'Docker, K8s on AWS (ECS/EKS), Azure Container Apps, GCP Cloud Run, Alibaba Cloud ACK. OpenTelemetry, health checks, compliance scanner.',
+          body: 'Standard docker containers for every component — the platform, microservices, private LLM, antivirus scanner. OpenTelemetry, health checks, compliance scanner.',
         },
       ],
     },
@@ -68,29 +58,29 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         body: 'Presentation, API, Domain, Data, Infrastructure — each layer has a clear contract. Dependencies point inward. You can swap any layer without rewriting the others. The architecture is documented, enforced by the framework, and visible in the code structure.',
       },
       {
-        title: 'Multi-cloud, multi-region, no rewrites',
+        title: 'Containers by construction, not cloud contracts',
         icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
-        body: 'Deploy to Docker, Kubernetes, AWS (ECS/EKS), Azure Container Apps, GCP Cloud Run, or Alibaba Cloud ACK. The same codebase runs on a laptop, a single VPS, or a multi-region Kubernetes cluster. Move clouds without rewriting application code — change the deployment config, not the architecture.',
+        body: 'Every component ships as a standard docker container — so the same codebase runs on a laptop, a VPS, or your orchestrator. Moving infrastructure is an operational detail, not a rewrite. We ship the property, never untested cloud-specific templates.',
       },
       {
         title: 'Compliance from code to auditor',
         icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-        body: 'ISO 27001, NIS2, OWASP mappings are generated from scan data on every build. The reports include file:line evidence — not self-assessment. Hand the PDF to the auditor, point to the source. Reproducible, verifiable, always current.',
+        body: 'ISO 27001, NIS2, OWASP mappings are written by the scanner — machine-generated, never hand-compiled. Reports include file:line evidence, and the scan date printed on the document admits its own freshness. Reproducible, verifiable, honest about age.',
       },
       {
-        title: 'Multi-tenancy without re-platforming',
+        title: 'Multi-tenancy, said honestly',
         icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
-        body: 'Logical and physical tenant isolation built into the data layer. Go from single-tenant to multi-tenant by changing a config, not by rewriting your entities. Per-tenant settings via ConfigTable. Data residency per tenant for multi-region deployments.',
+        body: 'Organizations are first-class audited entities and the tenant resolves at login — production truth today. Physical isolation enforcement in the data layer is designed and on the roadmap, said openly. Per-tenant settings via ConfigTable.',
       },
       {
         title: 'AI-native architecture',
         icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
-        body: 'Private LLM container, pgvector for embeddings, agentic development GUI. The AI stack is part of the architecture, not a bolt-on. Your AI features run on your infrastructure, with no data sent to third-party APIs. Design for AI from day one.',
+        body: 'Private LLM container, pgvector for embeddings. The AI stack is part of the architecture, not a bolt-on: your AI features run on your infrastructure, with no data sent to third-party APIs. Design for AI from day one.',
       },
       {
         title: 'Open architecture, open source',
         icon: '<path d="M4 7h16M4 12h16M4 17h10"/>',
-        body: 'MIT-licensed, public ADRs, public code. Every architectural decision is documented and reversible. No black-box framework, no "trust us." You can read, modify, and fork every layer. The architecture is transparent by design.',
+        body: 'MIT-licensed, public code. Every architectural decision is documented and reversible. No black-box framework, no "trust us." You can read, modify, and fork every layer. The architecture is transparent by design.',
       },
       {
         title: 'Observability built in',
@@ -100,73 +90,19 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       {
         title: 'No vendor lock-in',
         icon: '<path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8"/>',
-        body: "MIT license, self-hostable, multi-cloud. You own the architecture, the code, and the deployment. No vendor can change pricing, deprecate a feature, or cut off access. Your architecture decisions are yours, not your vendor's.",
+        body: "MIT license, self-hostable, runs wherever containers run. You own the architecture, the code, and the deployment. No vendor can change pricing, deprecate a feature, or cut off access. Your architecture decisions are yours, not your vendor's.",
       },
     ],
-    deploymentMatrix: {
-      title: 'Deployment matrix',
-      headers: { target: 'Target', when: 'When', config: 'Config', codeChanges: 'Code changes' },
-      rows: [
-        { target: 'Single VPS / Docker', when: 'MVP, low traffic', config: 'docker-compose.yml', codeChanges: 'None' },
-        { target: 'Kubernetes', when: 'Scale, multi-instance', config: 'Helm chart / K8s manifests', codeChanges: 'None' },
-        {
-          target: 'Azure Container Apps',
-          when: 'Serverless containers, auto-scale',
-          config: 'Bicep / ARM templates',
-          codeChanges: 'None',
-        },
-        {
-          target: 'AWS ECS / EKS',
-          when: 'Managed containers, scale',
-          config: 'CloudFormation / Terraform',
-          codeChanges: 'None',
-        },
-        {
-          target: 'GCP Cloud Run',
-          when: 'Serverless containers, pay-per-use',
-          config: 'Terraform / gcloud deploy',
-          codeChanges: 'None',
-        },
-        { target: 'Alibaba Cloud ACK', when: 'APAC regions, compliance', config: 'ROS / Terraform', codeChanges: 'None' },
-        {
-          target: 'Multi-region K8s',
-          when: 'Enterprise, data residency',
-          config: 'Terraform templates',
-          codeChanges: 'None',
-        },
-      ],
-    },
-    compliance: {
-      title: 'Compliance from code to auditor',
-      comment: '// Compliance report — build #4827',
-      bodyHtml: `<span class="text-violet-400">ISO 27001 · Annex A.5.15 — Access control</span>
-  Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/modules/customers/customer.entity.ts:14
-            @RBAC(&lbrace; read: ['admin', 'sales'], write: ['admin'] &rbrace;)
-
-<span class="text-violet-400">NIS2 · Art. 21(2)(d) — Access control &amp; management</span>
-  Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/modules/auth/rbac.guard.ts:8
-            MFA enforced on privileged roles
-
-<span class="text-violet-400">OWASP · A01:2021 — Broken Access Control</span>
-  Status:   <span class="text-emerald-400">PASS</span>
-  Evidence: src/sdk/permissions.check.ts:22
-            Every route guarded by RBAC decorator`,
-    },
     capabilities: [
       'Layered architecture',
       'Multi-tenancy',
-      'Multi-cloud deploy',
-      'Docker / K8s / Multi-cloud',
-      'Terraform templates',
+      'Docker containers',
       'OpenTelemetry',
       'Compliance scanner',
       'ISO 27001 / NIS2 / OWASP',
       'pgvector',
       'Private LLM',
       'ConfigTable',
-      'Public ADRs',
       'MIT License',
       'Redis scaling',
     ],
@@ -178,11 +114,11 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       },
       {
         q: 'How does multi-tenancy work at the data layer?',
-        a: "Primebrick supports both logical (shared database, tenant_id column) and physical (separate schema or database per tenant) isolation. The DAL handles tenant context automatically — you don't write tenant_id filters by hand. Per-tenant settings are stored in config_entries and rendered by ConfigTable.",
+        a: "Organizations are first-class audited entities and the tenant resolves at login — that is production today. Per-tenant settings live in config_entries and render through ConfigTable. Physical isolation enforcement in the data layer is designed and on the roadmap: we say it openly because your evaluation depends on it.",
       },
       {
         q: 'How do I handle data residency requirements?',
-        a: "For multi-region deployments, Primebrick supports per-tenant region pinning. Each tenant's data stays in the region you specify (e.g., EU tenants in EU regions, US tenants in US regions). The Terraform templates include multi-region configurations with data residency rules.",
+        a: "Primebrick is self-hosted — your data lives where you decide to run it, the strongest residency guarantee there is. For multi-region operations you deploy per-region instances: residency is an operational choice you own, not a vendor promise.",
       },
       {
         q: "What's the observability story?",
@@ -190,22 +126,22 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       },
       {
         q: 'How extensible is the compliance scanner?',
-        a: 'The scanner ships with ISO 27001, NIS2, and OWASP mappings. You can add custom control catalogs — internal policies, industry-specific regulations, customer-specific requirements. Each control maps to file:line evidence in the source. The report format is extensible and can be customized for specific auditors.',
+        a: 'The scanner ships with ISO 27001, NIS2, and OWASP mappings. Each control maps to file:line evidence in the source, and the report is machine-generated — reproducible by rerunning the scan, never edited by hand.',
       },
     ],
     bottomCta: {
       title: 'Ready to design architecture that survives?',
-      body: "Read the architecture docs or get in touch — we'll walk you through the layers.",
+      body: "Read the architecture docs or get in touch — the code is open, the evidence is public.",
     },
   },
   it: {
     metaTitle: "PrimeBrick — Casi d'Uso: Solution Architect",
     metaDescription:
-      "Primebrick per il Solution Architect: architettura modulare a layer, deployment multi-cloud, compliance dal codice all'auditor.",
+      "Primebrick per il Solution Architect: architettura modulare a layer, deployment come proprietà di container standard, evidenza di compliance scritta dalle macchine.",
     personaBadge: 'Profilo 03 / 06',
     heroTagline: 'Architettura che sopravvive.',
     heroIntro:
-      "Progetti sistemi fatti per durare. Primebrick ti dà un'architettura modulare a layer con confini chiari, deployment multi-cloud e compliance integrata nella pipeline di build. Nessuna riscrittura quando scali, nessun re-platforming quando cambi cloud, nessun panico da audit quando chiama il regolatore.",
+      "Progetti sistemi fatti per durare. Primebrick ti dà un'architettura modulare a layer con confini chiari, infrastruttura deliberatamente noiosa ed evidenza di compliance scritta dalle macchine. Nessuna riscrittura quando scali, nessun panico da audit quando chiama il regolatore.",
     architecture: {
       comment: "// Panoramica dell'architettura — 5 layer",
       layers: [
@@ -215,7 +151,7 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         },
         {
           title: 'API Layer',
-          body: 'REST + OpenAPI, generata automaticamente dallo schema. RBAC applicato su ogni route.',
+          body: 'REST + OpenAPI, generata dallo schema. RBAC strutturale — le route dichiarano la propria guardia.',
         },
         {
           title: 'Domain Layer',
@@ -227,7 +163,7 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         },
         {
           title: 'Infrastructure Layer',
-          body: 'Docker, K8s su AWS (ECS/EKS), Azure Container Apps, GCP Cloud Run, Alibaba Cloud ACK. OpenTelemetry, health check, scanner di compliance.',
+          body: 'Container docker standard per ogni componente — la piattaforma, i microservizi, l\'LLM privato, lo scanner antivirus. OpenTelemetry, health check, scanner di compliance.',
         },
       ],
     },
@@ -238,29 +174,29 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         body: "Presentation, API, Domain, Data, Infrastructure — ogni layer ha un contratto chiaro. Le dipendenze puntano verso l'interno. Puoi sostituire qualsiasi layer senza riscrivere gli altri. L'architettura è documentata, imposta dal framework e visibile nella struttura del codice.",
       },
       {
-        title: 'Multi-cloud, multi-region, nessuna riscrittura',
+        title: 'Container per costruzione, non contratti cloud',
         icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
-        body: "Fai deploy su Docker, Kubernetes, AWS (ECS/EKS), Azure Container Apps, GCP Cloud Run o Alibaba Cloud ACK. Lo stesso codebase gira su un laptop, un singolo VPS o un cluster Kubernetes multi-region. Cambia cloud senza riscrivere codice applicativo — modifichi la configurazione di deployment, non l'architettura.",
+        body: "Ogni componente è un container docker standard — quindi lo stesso codebase gira su un laptop, un VPS o il tuo orchestratore. Spostare infrastruttura è un dettaglio operativo, non una riscrittura. Spediamo la proprietà, mai template cloud-specifici non testati.",
       },
       {
         title: "Compliance dal codice all'auditor",
         icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-        body: "Le mappature ISO 27001, NIS2 e OWASP sono generate dai dati di scansione a ogni build. I report includono evidenze file:line — non autovalutazioni. Consegna il PDF all'auditor e indica direttamente il codice sorgente. Riproducibile, verificabile, sempre aggiornato.",
+        body: "Le mappature ISO 27001, NIS2 e OWASP sono scritte dallo scanner — generate a macchina, mai compilate a mano. I report includono evidenze file:line, e la data di scansione stampata sul documento ammette la propria freschezza. Riproducibile, verificabile, onesto sulla propria età.",
       },
       {
-        title: 'Multi-tenancy senza re-platforming',
+        title: 'Multi-tenancy, detta onestamente',
         icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
-        body: 'Isolamento logico e fisico dei tenant integrato nel data layer. Passa da single-tenant a multi-tenant cambiando una config, non riscrivendo le tue entity. Impostazioni per-tenant con ConfigTable. Data residency per tenant nei deployment multi-region.',
+        body: 'Le organizzazioni sono entità auditate di prima classe e il tenant si risolve al login — verità di produzione oggi. L\'enforcement fisico dell\'isolamento nel data layer è progettato e in roadmap, detto apertamente. Impostazioni per-tenant con ConfigTable.',
       },
       {
         title: 'Architettura AI-native',
         icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
-        body: "LLM container privato, pgvector per gli embeddings, GUI di sviluppo agentico. Lo stack AI è parte dell'architettura, non un'aggiunta posticcia. Le tue funzionalità AI girano sulla tua infrastruttura, senza inviare dati ad API di terze parti. Progetta per l'AI fin dal giorno uno.",
+        body: "LLM container privato, pgvector per gli embeddings. Lo stack AI è parte dell'architettura, non un'aggiunta posticcia: le tue funzionalità AI girano sulla tua infrastruttura, senza inviare dati ad API di terze parti. Progetta per l'AI fin dal giorno uno.",
       },
       {
         title: 'Architettura aperta, open source',
         icon: '<path d="M4 7h16M4 12h16M4 17h10"/>',
-        body: "Licenza MIT, ADR pubblici, codice pubblico. Ogni decisione architetturale è documentata e reversibile. Nessun framework black-box, nessun \"fidati di noi\". Puoi leggere, modificare e fare fork di ogni layer. L'architettura è trasparente per scelta progettuale.",
+        body: "Licenza MIT, codice pubblico. Ogni decisione architetturale è documentata e reversibile. Nessun framework black-box, nessun \"fidati di noi\". Puoi leggere, modificare e fare fork di ogni layer. L'architettura è trasparente per scelta progettuale.",
       },
       {
         title: 'Osservabilità integrata',
@@ -270,73 +206,19 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       {
         title: 'Nessun vendor lock-in',
         icon: '<path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8"/>',
-        body: "Licenza MIT, self-hosted, multi-cloud. Possiedi l'architettura, il codice e il deployment. Nessun vendor può cambiare i prezzi, deprecare una funzionalità o tagliarti l'accesso. Le tue decisioni architetturali sono tue, non del tuo vendor.",
+        body: "Licenza MIT, self-hosted, gira ovunque girino i container. Possiedi l'architettura, il codice e il deployment. Nessun vendor può cambiare i prezzi, deprecare una funzionalità o tagliarti l'accesso. Le tue decisioni architetturali sono tue, non del tuo vendor.",
       },
     ],
-    deploymentMatrix: {
-      title: 'Matrice di deployment',
-      headers: { target: 'Target', when: 'Quando', config: 'Config', codeChanges: 'Modifiche al codice' },
-      rows: [
-        { target: 'VPS singolo / Docker', when: 'MVP, traffico basso', config: 'docker-compose.yml', codeChanges: 'Nessuna' },
-        { target: 'Kubernetes', when: 'Scalabilità, multi-instance', config: 'Chart Helm / manifest K8s', codeChanges: 'Nessuna' },
-        {
-          target: 'Azure Container Apps',
-          when: 'Container serverless, autoscaling',
-          config: 'Template Bicep / ARM',
-          codeChanges: 'Nessuna',
-        },
-        {
-          target: 'AWS ECS / EKS',
-          when: 'Container gestiti, scalabilità',
-          config: 'CloudFormation / Terraform',
-          codeChanges: 'Nessuna',
-        },
-        {
-          target: 'GCP Cloud Run',
-          when: 'Container serverless, pay-per-use',
-          config: 'Terraform / gcloud deploy',
-          codeChanges: 'Nessuna',
-        },
-        { target: 'Alibaba Cloud ACK', when: 'Regioni APAC, compliance', config: 'ROS / Terraform', codeChanges: 'Nessuna' },
-        {
-          target: 'K8s multi-region',
-          when: 'Enterprise, data residency',
-          config: 'Template Terraform',
-          codeChanges: 'Nessuna',
-        },
-      ],
-    },
-    compliance: {
-      title: "Compliance dal codice all'auditor",
-      comment: '// Report di compliance — build #4827',
-      bodyHtml: `<span class="text-violet-400">ISO 27001 · Allegato A.5.15 — Controllo degli accessi</span>
-  Stato:   <span class="text-emerald-400">PASS</span>
-  Evidenza: src/modules/customers/customer.entity.ts:14
-            @RBAC(&lbrace; read: ['admin', 'sales'], write: ['admin'] &rbrace;)
-
-<span class="text-violet-400">NIS2 · Art. 21(2)(d) — Controllo &amp; gestione degli accessi</span>
-  Stato:   <span class="text-emerald-400">PASS</span>
-  Evidenza: src/modules/auth/rbac.guard.ts:8
-            MFA obbligatoria sui ruoli privilegiati
-
-<span class="text-violet-400">OWASP · A01:2021 — Controllo degli accessi compromesso</span>
-  Stato:   <span class="text-emerald-400">PASS</span>
-  Evidenza: src/sdk/permissions.check.ts:22
-            Ogni route protetta dal decorator RBAC`,
-    },
     capabilities: [
       'Architettura a layer',
       'Multi-tenancy',
-      'Deploy multi-cloud',
-      'Docker / K8s / Multi-cloud',
-      'Template Terraform',
+      'Container Docker',
       'OpenTelemetry',
       'Scanner di compliance',
       'ISO 27001 / NIS2 / OWASP',
       'pgvector',
       'LLM privato',
       'ConfigTable',
-      'ADR pubblici',
       'Licenza MIT',
       'Scaling con Redis',
     ],
@@ -348,11 +230,11 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       },
       {
         q: 'Come funziona la multi-tenancy nel data layer?',
-        a: "Primebrick supporta sia l'isolamento logico (database condiviso, colonna tenant_id) sia quello fisico (schema o database separato per tenant). Il DAL gestisce automaticamente il contesto tenant — non scrivi a mano i filtri su tenant_id. Le impostazioni per-tenant sono salvate in config_entries e renderizzate da ConfigTable.",
+        a: "Le organizzazioni sono entità auditate di prima classe e il tenant si risolve al login — questa è la produzione oggi. Le impostazioni per-tenant vivono in config_entries e si renderizzano con ConfigTable. L'enforcement fisico dell'isolamento nel data layer è progettato e in roadmap: lo diciamo apertamente perché la tua valutazione dipende da questo.",
       },
       {
         q: 'Come gestisco i requisiti di data residency?',
-        a: 'Nei deployment multi-region, Primebrick supporta il region pinning per tenant. I dati di ogni tenant restano nella regione che specifichi (per esempio tenant europei in regioni europee, tenant statunitensi in regioni statunitensi). I template Terraform includono configurazioni multi-region con regole di data residency.',
+        a: 'Primebrick è self-hosted — i tuoi dati vivono dove decidi tu di farla girare, la garanzia di residency più forte che esista. Per operazioni multi-region fai deploy di istanze per regione: la residency è una scelta operativa tua, non una promessa del vendor.',
       },
       {
         q: "Come è gestita l'osservabilità?",
@@ -360,22 +242,22 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       },
       {
         q: 'Quanto è estensibile lo scanner di compliance?',
-        a: "Lo scanner include mappature per ISO 27001, NIS2 e OWASP. Puoi aggiungere cataloghi di controlli personalizzati — policy interne, normative di settore, requisiti specifici dei clienti. Ogni controllo è collegato a un'evidenza file:line nel codice sorgente. Il formato del report è estensibile e può essere personalizzato per auditor specifici.",
+        a: "Lo scanner include mappature per ISO 27001, NIS2 e OWASP. Ogni controllo è collegato a un'evidenza file:line nel codice sorgente, e il report è generato a macchina — riproducibile rilanciando la scansione, mai editato a mano.",
       },
     ],
     bottomCta: {
       title: "Pronto a progettare un'architettura che sopravvive?",
-      body: "Leggi la documentazione sull'architettura o contattaci — ti guidiamo attraverso i layer.",
+      body: "Leggi la documentazione sull'architettura o contattaci — il codice è aperto, l'evidenza è pubblica.",
     },
   },
   de: {
     metaTitle: 'PrimeBrick — Anwendungsfälle: Solution Architect',
     metaDescription:
-      'Primebrick für Solution Architects: modulare Layer-Architektur, Multi-Cloud-Deployment, Compliance vom Code bis zum Auditor.',
+      'Primebrick für Solution Architects: modulare Layer-Architektur, Deployment als Eigenschaft von Standard-Containern, Compliance-Evidenz von Maschinen geschrieben.',
     personaBadge: 'Profil 03 / 06',
     heroTagline: 'Architektur, die Bestand hat.',
     heroIntro:
-      'Du entwirfst Systeme, die Bestand haben. Primebrick gibt dir eine modulare Layer-Architektur mit klaren Grenzen, Multi-Cloud-Deployment und Compliance direkt in der Build-Pipeline. Keine Rewrites, wenn du skalierst, kein Re-Platforming, wenn du die Cloud wechselst, keine Audit-Panik, wenn die Aufsichtsbehörde anruft.',
+      'Du entwirfst Systeme, die Bestand haben. Primebrick gibt dir eine modulare Layer-Architektur mit klaren Grenzen, eine bewusst langweilige Infrastruktur und Compliance-Evidenz, die Maschinen schreiben. Keine Rewrites, wenn du skalierst, keine Audit-Panik, wenn die Aufsichtsbehörde anruft.',
     architecture: {
       comment: '// Architekturübersicht — 5 Layer',
       layers: [
@@ -385,7 +267,7 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         },
         {
           title: 'API Layer',
-          body: 'REST + OpenAPI, automatisch aus dem Schema generiert. RBAC auf jeder Route durchgesetzt.',
+          body: 'REST + OpenAPI, aus dem Schema generiert. RBAC strukturell — Routes deklarieren ihre Guard.',
         },
         {
           title: 'Domain Layer',
@@ -397,7 +279,7 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         },
         {
           title: 'Infrastructure Layer',
-          body: 'Docker, K8s auf AWS (ECS/EKS), Azure Container Apps, GCP Cloud Run, Alibaba Cloud ACK. OpenTelemetry, Health Checks, Compliance-Scanner.',
+          body: 'Standard-Docker-Container für jede Komponente — die Plattform, Microservices, privates LLM, Antivirus-Scanner. OpenTelemetry, Health Checks, Compliance-Scanner.',
         },
       ],
     },
@@ -408,29 +290,29 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         body: 'Presentation, API, Domain, Data, Infrastructure — jeder Layer hat einen klaren Vertrag. Abhängigkeiten zeigen nach innen. Du kannst jeden Layer austauschen, ohne die anderen neu zu schreiben. Die Architektur ist dokumentiert, wird vom Framework erzwungen und ist in der Codestruktur sichtbar.',
       },
       {
-        title: 'Multi-Cloud, Multi-Region, keine Rewrites',
+        title: 'Container per Konstruktion, nicht per Cloud-Vertrag',
         icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
-        body: 'Deploye auf Docker, Kubernetes, AWS (ECS/EKS), Azure Container Apps, GCP Cloud Run oder Alibaba Cloud ACK. Dieselbe Codebase läuft auf einem Laptop, einem einzelnen VPS oder einem Multi-Region-Kubernetes-Cluster. Wechsle die Cloud, ohne Anwendungscode neu zu schreiben — du änderst die Deployment-Konfiguration, nicht die Architektur.',
+        body: 'Jede Komponente ist ein Standard-Docker-Container — daher läuft dieselbe Codebase auf einem Laptop, einem VPS oder deinem Orchestrator. Infrastruktur zu wechseln ist ein operatives Detail, kein Rewrite. Wir liefern die Eigenschaft, nie ungetestete cloud-spezifische Templates.',
       },
       {
         title: 'Compliance vom Code bis zum Auditor',
         icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-        body: 'ISO-27001-, NIS2- und OWASP-Mappings werden bei jedem Build aus Scandaten generiert. Die Reports enthalten file:line-Nachweise — keine Selbsteinschätzung. Gib das PDF an den Auditor weiter und verweise auf den Quellcode. Reproduzierbar, verifizierbar, immer aktuell.',
+        body: 'ISO-27001-, NIS2- und OWASP-Mappings werden vom Scanner geschrieben — maschinell generiert, nie von Hand kompiliert. Die Reports enthalten file:line-Nachweise, und das auf dem Dokument gedruckte Scan-Datum gibt seine eigene Frische zu. Reproduzierbar, verifizierbar, ehrlich über das eigene Alter.',
       },
       {
-        title: 'Multi-Tenancy ohne Re-Platforming',
+        title: 'Multi-Tenancy, ehrlich gesagt',
         icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
-        body: 'Logische und physische Tenant-Isolation sind im Data Layer eingebaut. Wechsle von Single-Tenant zu Multi-Tenant, indem du eine Config änderst, nicht indem du deine Entities neu schreibst. Tenant-spezifische Einstellungen über ConfigTable. Data Residency pro Tenant für Multi-Region-Deployments.',
+        body: 'Organisationen sind auditierte First-Class-Entities und der Tenant wird beim Login aufgelöst — Produktionswahrheit heute. Die physische Isolations-Enforcement im Data Layer ist entworfen und in der Roadmap, offen gesagt. Tenant-spezifische Einstellungen über ConfigTable.',
       },
       {
-        title: 'AI-native Architektur',
+        title: 'KI-native Architektur',
         icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
-        body: 'Privater LLM-Container, pgvector für Embeddings, GUI für agentische Entwicklung. Der AI-Stack ist Teil der Architektur, kein nachträglicher Aufsatz. Deine AI-Features laufen auf deiner Infrastruktur, ohne Daten an Drittanbieter-APIs zu senden. Entwirf für AI vom ersten Tag an.',
+        body: 'Privater LLM-Container, pgvector für Embeddings. Der KI-Stack ist Teil der Architektur, kein nachträglicher Aufsatz: deine KI-Features laufen auf deiner Infrastruktur, ohne Daten an Drittanbieter-APIs zu senden. Entwirf für KI vom ersten Tag an.',
       },
       {
         title: 'Offene Architektur, Open Source',
         icon: '<path d="M4 7h16M4 12h16M4 17h10"/>',
-        body: 'MIT-lizenziert, öffentliche ADRs, öffentlicher Code. Jede Architekturentscheidung ist dokumentiert und reversibel. Kein Black-Box-Framework, kein „Vertrau uns“. Du kannst jeden Layer lesen, ändern und forken. Die Architektur ist von Grund auf transparent.',
+        body: 'MIT-lizenziert, öffentlicher Code. Jede Architekturentscheidung ist dokumentiert und reversibel. Kein Black-Box-Framework, kein „Vertrau uns“. Du kannst jeden Layer lesen, ändern und forken. Die Architektur ist von Grund auf transparent.',
       },
       {
         title: 'Observability integriert',
@@ -440,73 +322,19 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       {
         title: 'Kein Vendor Lock-in',
         icon: '<path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8"/>',
-        body: 'MIT-Lizenz, self-hosted, Multi-Cloud. Du besitzt die Architektur, den Code und das Deployment. Kein Vendor kann Preise ändern, ein Feature als deprecated markieren oder den Zugriff abschalten. Deine Architekturentscheidungen gehören dir, nicht deinem Vendor.',
+        body: 'MIT-Lizenz, self-hosted, läuft überall, wo Container laufen. Du besitzt die Architektur, den Code und das Deployment. Kein Vendor kann Preise ändern, ein Feature als deprecated markieren oder den Zugriff abschalten. Deine Architekturentscheidungen gehören dir, nicht deinem Vendor.',
       },
     ],
-    deploymentMatrix: {
-      title: 'Deployment-Matrix',
-      headers: { target: 'Target', when: 'Wann', config: 'Config', codeChanges: 'Codeänderungen' },
-      rows: [
-        { target: 'Einzelner VPS / Docker', when: 'MVP, wenig Traffic', config: 'docker-compose.yml', codeChanges: 'Keine' },
-        { target: 'Kubernetes', when: 'Skalierung, Multi-Instance', config: 'Helm-Chart / K8s-Manifeste', codeChanges: 'Keine' },
-        {
-          target: 'Azure Container Apps',
-          when: 'Serverless Container, Autoscaling',
-          config: 'Bicep-/ARM-Templates',
-          codeChanges: 'Keine',
-        },
-        {
-          target: 'AWS ECS / EKS',
-          when: 'Managed Container, Skalierung',
-          config: 'CloudFormation / Terraform',
-          codeChanges: 'Keine',
-        },
-        {
-          target: 'GCP Cloud Run',
-          when: 'Serverless Container, Pay-per-use',
-          config: 'Terraform / gcloud deploy',
-          codeChanges: 'Keine',
-        },
-        { target: 'Alibaba Cloud ACK', when: 'APAC-Regionen, Compliance', config: 'ROS / Terraform', codeChanges: 'Keine' },
-        {
-          target: 'Multi-Region K8s',
-          when: 'Enterprise, Data Residency',
-          config: 'Terraform-Templates',
-          codeChanges: 'Keine',
-        },
-      ],
-    },
-    compliance: {
-      title: 'Compliance vom Code bis zum Auditor',
-      comment: '// Compliance-Report — Build #4827',
-      bodyHtml: `<span class="text-violet-400">ISO 27001 · Anhang A.5.15 — Zugriffskontrolle</span>
-  Status:   <span class="text-emerald-400">PASS</span>
-  Nachweis: src/modules/customers/customer.entity.ts:14
-            @RBAC(&lbrace; read: ['admin', 'sales'], write: ['admin'] &rbrace;)
-
-<span class="text-violet-400">NIS2 · Art. 21(2)(d) — Zugriffskontrolle &amp; Zugriffsmanagement</span>
-  Status:   <span class="text-emerald-400">PASS</span>
-  Nachweis: src/modules/auth/rbac.guard.ts:8
-            MFA für privilegierte Rollen erzwungen
-
-<span class="text-violet-400">OWASP · A01:2021 — Mangelhafte Zugriffskontrolle</span>
-  Status:   <span class="text-emerald-400">PASS</span>
-  Nachweis: src/sdk/permissions.check.ts:22
-            Jede Route durch RBAC-Decorator abgesichert`,
-    },
     capabilities: [
       'Layer-Architektur',
       'Multi-Tenancy',
-      'Multi-Cloud-Deploy',
-      'Docker / K8s / Multi-Cloud',
-      'Terraform-Templates',
+      'Docker-Container',
       'OpenTelemetry',
       'Compliance-Scanner',
       'ISO 27001 / NIS2 / OWASP',
       'pgvector',
       'Privates LLM',
       'ConfigTable',
-      'Öffentliche ADRs',
       'MIT-Lizenz',
       'Skalierung mit Redis',
     ],
@@ -518,11 +346,11 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       },
       {
         q: 'Wie funktioniert Multi-Tenancy im Data Layer?',
-        a: 'Primebrick unterstützt sowohl logische (gemeinsame Datenbank, tenant_id-Spalte) als auch physische Isolation (separates Schema oder separate Datenbank pro Tenant). Der DAL verwaltet den Tenant-Kontext automatisch — du schreibst tenant_id-Filter nicht von Hand. Tenant-spezifische Einstellungen werden in config_entries gespeichert und von ConfigTable gerendert.',
+        a: 'Organisationen sind auditierte First-Class-Entities und der Tenant wird beim Login aufgelöst — das ist heute Produktion. Tenant-spezifische Einstellungen leben in config_entries und werden von ConfigTable gerendert. Die physische Isolations-Enforcement im Data Layer ist entworfen und in der Roadmap: wir sagen es offen, weil deine Bewertung davon abhängt.',
       },
       {
         q: 'Wie gehe ich mit Data-Residency-Anforderungen um?',
-        a: 'Bei Multi-Region-Deployments unterstützt Primebrick Region-Pinning pro Tenant. Die Daten jedes Tenants bleiben in der Region, die du festlegst (z. B. EU-Tenants in EU-Regionen, US-Tenants in US-Regionen). Die Terraform-Templates enthalten Multi-Region-Konfigurationen mit Data-Residency-Regeln.',
+        a: 'Primebrick ist self-hosted — deine Daten leben dort, wo du sie betreibst, die stärkste Residency-Garantie, die es gibt. Für Multi-Region-Betrieb deployst du Instanzen pro Region: Residency ist eine operative Entscheidung in deiner Hand, kein Vendor-Versprechen.',
       },
       {
         q: 'Wie ist Observability umgesetzt?',
@@ -530,22 +358,22 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       },
       {
         q: 'Wie erweiterbar ist der Compliance-Scanner?',
-        a: 'Der Scanner wird mit Mappings für ISO 27001, NIS2 und OWASP ausgeliefert. Du kannst eigene Kontrollkataloge hinzufügen — interne Policies, branchenspezifische Vorschriften, kundenspezifische Anforderungen. Jede Kontrolle ist einem file:line-Nachweis im Quellcode zugeordnet. Das Report-Format ist erweiterbar und kann für spezifische Auditoren angepasst werden.',
+        a: 'Der Scanner wird mit Mappings für ISO 27001, NIS2 und OWASP ausgeliefert. Jede Kontrolle ist einem file:line-Nachweis im Quellcode zugeordnet, und der Report ist maschinell generiert — reproduzierbar durch erneuten Scan, nie von Hand editiert.',
       },
     ],
     bottomCta: {
       title: 'Bereit, eine Architektur zu entwerfen, die Bestand hat?',
-      body: 'Lies die Architektur-Docs oder nimm Kontakt auf — wir führen dich durch die Layer.',
+      body: 'Lies die Architektur-Docs oder nimm Kontakt auf — der Code ist offen, die Evidenz ist öffentlich.',
     },
   },
   es: {
     metaTitle: 'PrimeBrick — Casos de uso: Solution Architect',
     metaDescription:
-      'Primebrick para Solution Architects: arquitectura modular por layers, deployment multi-cloud y compliance del código al auditor.',
+      'Primebrick para Solution Architects: arquitectura modular por layers, deployment como propiedad de contenedores estándar, evidencia de compliance escrita por máquinas.',
     personaBadge: 'Perfil 03 / 06',
     heroTagline: 'Arquitectura que sobrevive.',
     heroIntro:
-      'Diseñas sistemas que duran. Primebrick te da una arquitectura modular por layers con límites claros, deployment multi-cloud y compliance integrado en la pipeline de build. Sin rewrites cuando escalas, sin re-platforming cuando cambias de cloud, sin pánico de auditoría cuando llama el regulador.',
+      'Diseñas sistemas que duran. Primebrick te da una arquitectura modular por layers con límites claros, una infraestructura deliberadamente aburrida y evidencia de compliance escrita por máquinas. Sin rewrites cuando escalas, sin pánico de auditoría cuando llama el regulador.',
     architecture: {
       comment: '// Panorámica de la arquitectura — 5 layers',
       layers: [
@@ -555,7 +383,7 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         },
         {
           title: 'API Layer',
-          body: 'REST + OpenAPI, generada automáticamente desde el schema. RBAC aplicado en cada route.',
+          body: 'REST + OpenAPI, generada desde el schema. RBAC estructural — las routes declaran su guardia.',
         },
         {
           title: 'Domain Layer',
@@ -567,7 +395,7 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         },
         {
           title: 'Infrastructure Layer',
-          body: 'Docker, K8s en AWS (ECS/EKS), Azure Container Apps, GCP Cloud Run, Alibaba Cloud ACK. OpenTelemetry, health checks, scanner de compliance.',
+          body: 'Contenedores docker estándar para cada componente — la plataforma, microservicios, LLM privado, scanner antivirus. OpenTelemetry, health checks, scanner de compliance.',
         },
       ],
     },
@@ -578,29 +406,29 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         body: 'Presentation, API, Domain, Data, Infrastructure — cada layer tiene un contrato claro. Las dependencias apuntan hacia dentro. Puedes sustituir cualquier layer sin reescribir los demás. La arquitectura está documentada, el framework la impone y es visible en la estructura del código.',
       },
       {
-        title: 'Multi-cloud, multi-region, sin rewrites',
+        title: 'Contenedores por construcción, no contratos cloud',
         icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
-        body: 'Haz deploy en Docker, Kubernetes, AWS (ECS/EKS), Azure Container Apps, GCP Cloud Run o Alibaba Cloud ACK. El mismo codebase funciona en un laptop, un único VPS o un cluster Kubernetes multi-region. Cambia de cloud sin reescribir código de aplicación — modificas la configuración de deployment, no la arquitectura.',
+        body: 'Cada componente es un contenedor docker estándar — así que el mismo codebase corre en un laptop, un VPS o tu orquestador. Mover infraestructura es un detalle operativo, no un rewrite. Distribuimos la propiedad, nunca templates cloud-específicos no testeados.',
       },
       {
         title: 'Compliance del código al auditor',
         icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-        body: 'Los mapeos de ISO 27001, NIS2 y OWASP se generan a partir de los datos de escaneo en cada build. Los informes incluyen evidencia file:line — no autoevaluaciones. Entrega el PDF al auditor y señala directamente el código fuente. Reproducible, verificable, siempre actualizado.',
+        body: 'Los mapeos ISO 27001, NIS2 y OWASP los escribe el scanner — generados a máquina, nunca compilados a mano. Los informes incluyen evidencia file:line, y la fecha de escaneo impresa en el documento admite su propia frescura. Reproducible, verificable, honesto sobre su edad.',
       },
       {
-        title: 'Multi-tenancy sin re-platforming',
+        title: 'Multi-tenancy, dicha con honestidad',
         icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
-        body: 'Aislamiento lógico y físico de tenants integrado en el data layer. Pasa de single-tenant a multi-tenant cambiando una config, no reescribiendo tus entities. Configuración por tenant con ConfigTable. Data residency por tenant en deployments multi-region.',
+        body: 'Las organizaciones son entidades auditadas de primera clase y el tenant se resuelve en el login — verdad de producción hoy. El enforcement físico del aislamiento en el data layer está diseñado y en roadmap, dicho abiertamente. Configuración por tenant con ConfigTable.',
       },
       {
         title: 'Arquitectura AI-native',
         icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
-        body: 'LLM container privado, pgvector para embeddings, GUI de desarrollo agéntico. El stack de AI forma parte de la arquitectura, no es un añadido posterior. Tus funcionalidades de AI se ejecutan en tu infraestructura, sin enviar datos a APIs de terceros. Diseña para la AI desde el día uno.',
+        body: 'LLM container privado, pgvector para embeddings. El stack de AI forma parte de la arquitectura, no es un añadido posterior: tus funcionalidades de AI se ejecutan en tu infraestructura, sin enviar datos a APIs de terceros. Diseña para la AI desde el día uno.',
       },
       {
         title: 'Arquitectura abierta, open source',
         icon: '<path d="M4 7h16M4 12h16M4 17h10"/>',
-        body: 'Licencia MIT, ADRs públicos, código público. Cada decisión arquitectónica está documentada y es reversible. Ningún framework black-box, ningún «confía en nosotros». Puedes leer, modificar y hacer un fork de cada layer. La arquitectura es transparente por diseño.',
+        body: 'Licencia MIT, código público. Cada decisión arquitectónica está documentada y es reversible. Ningún framework black-box, ningún «confía en nosotros». Puedes leer, modificar y hacer un fork de cada layer. La arquitectura es transparente por diseño.',
       },
       {
         title: 'Observabilidad integrada',
@@ -610,73 +438,19 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       {
         title: 'Sin vendor lock-in',
         icon: '<path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8"/>',
-        body: 'Licencia MIT, self-hosted, multi-cloud. Tú posees la arquitectura, el código y el deployment. Ningún vendor puede cambiar los precios, deprecar una funcionalidad o cortarte el acceso. Tus decisiones de arquitectura son tuyas, no de tu vendor.',
+        body: 'Licencia MIT, self-hosted, corre donde corren contenedores. Tú posees la arquitectura, el código y el deployment. Ningún vendor puede cambiar los precios, deprecar una funcionalidad o cortarte el acceso. Tus decisiones de arquitectura son tuyas, no de tu vendor.',
       },
     ],
-    deploymentMatrix: {
-      title: 'Matriz de deployment',
-      headers: { target: 'Target', when: 'Cuándo', config: 'Config', codeChanges: 'Cambios de código' },
-      rows: [
-        { target: 'VPS único / Docker', when: 'MVP, poco tráfico', config: 'docker-compose.yml', codeChanges: 'Ninguno' },
-        { target: 'Kubernetes', when: 'Escalabilidad, multi-instance', config: 'Chart Helm / manifests K8s', codeChanges: 'Ninguno' },
-        {
-          target: 'Azure Container Apps',
-          when: 'Contenedores serverless, autoscaling',
-          config: 'Templates Bicep / ARM',
-          codeChanges: 'Ninguno',
-        },
-        {
-          target: 'AWS ECS / EKS',
-          when: 'Contenedores gestionados, escalabilidad',
-          config: 'CloudFormation / Terraform',
-          codeChanges: 'Ninguno',
-        },
-        {
-          target: 'GCP Cloud Run',
-          when: 'Contenedores serverless, pay-per-use',
-          config: 'Terraform / gcloud deploy',
-          codeChanges: 'Ninguno',
-        },
-        { target: 'Alibaba Cloud ACK', when: 'Regiones APAC, compliance', config: 'ROS / Terraform', codeChanges: 'Ninguno' },
-        {
-          target: 'K8s multi-region',
-          when: 'Enterprise, data residency',
-          config: 'Templates Terraform',
-          codeChanges: 'Ninguno',
-        },
-      ],
-    },
-    compliance: {
-      title: 'Compliance del código al auditor',
-      comment: '// Informe de compliance — build #4827',
-      bodyHtml: `<span class="text-violet-400">ISO 27001 · Anexo A.5.15 — Control de acceso</span>
-  Estado:   <span class="text-emerald-400">PASS</span>
-  Evidencia: src/modules/customers/customer.entity.ts:14
-            @RBAC(&lbrace; read: ['admin', 'sales'], write: ['admin'] &rbrace;)
-
-<span class="text-violet-400">NIS2 · Art. 21(2)(d) — Control &amp; gestión de accesos</span>
-  Estado:   <span class="text-emerald-400">PASS</span>
-  Evidencia: src/modules/auth/rbac.guard.ts:8
-            MFA obligatoria en roles privilegiados
-
-<span class="text-violet-400">OWASP · A01:2021 — Pérdida de control de acceso</span>
-  Estado:   <span class="text-emerald-400">PASS</span>
-  Evidencia: src/sdk/permissions.check.ts:22
-            Cada route protegida por el decorator RBAC`,
-    },
     capabilities: [
       'Arquitectura por layers',
       'Multi-tenancy',
-      'Deploy multi-cloud',
-      'Docker / K8s / Multi-cloud',
-      'Templates Terraform',
+      'Contenedores Docker',
       'OpenTelemetry',
       'Scanner de compliance',
       'ISO 27001 / NIS2 / OWASP',
       'pgvector',
       'LLM privado',
       'ConfigTable',
-      'ADRs públicos',
       'Licencia MIT',
       'Escalado con Redis',
     ],
@@ -688,11 +462,11 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       },
       {
         q: '¿Cómo funciona la multi-tenancy en el data layer?',
-        a: 'Primebrick soporta tanto el aislamiento lógico (base de datos compartida, columna tenant_id) como el físico (schema o base de datos separada por tenant). El DAL gestiona automáticamente el contexto de tenant — no escribes a mano filtros de tenant_id. La configuración por tenant se guarda en config_entries y se renderiza con ConfigTable.',
+        a: 'Las organizaciones son entidades auditadas de primera clase y el tenant se resuelve en el login — eso es producción hoy. La configuración por tenant vive en config_entries y se renderiza con ConfigTable. El enforcement físico del aislamiento en el data layer está diseñado y en roadmap: lo decimos abiertamente porque tu evaluación depende de ello.',
       },
       {
         q: '¿Cómo gestiono los requisitos de data residency?',
-        a: 'En deployments multi-region, Primebrick soporta region pinning por tenant. Los datos de cada tenant permanecen en la región que especifiques (por ejemplo, tenants europeos en regiones europeas, tenants estadounidenses en regiones estadounidenses). Los templates Terraform incluyen configuraciones multi-region con reglas de data residency.',
+        a: 'Primebrick es self-hosted — tus datos viven donde decides ejecutarlos, la garantía de residency más fuerte que existe. Para operaciones multi-region despliegas instancias por región: la residency es una decisión operativa tuya, no una promesa del vendor.',
       },
       {
         q: '¿Cómo está resuelta la observabilidad?',
@@ -700,22 +474,22 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       },
       {
         q: '¿Hasta qué punto es extensible el scanner de compliance?',
-        a: 'El scanner incluye mapeos para ISO 27001, NIS2 y OWASP. Puedes añadir catálogos de controles personalizados — policies internas, normativas sectoriales, requisitos específicos de clientes. Cada control está vinculado a evidencia file:line en el código fuente. El formato del informe es extensible y puede personalizarse para auditores específicos.',
+        a: 'El scanner incluye mapeos para ISO 27001, NIS2 y OWASP. Cada control está vinculado a evidencia file:line en el código fuente, y el informe se genera a máquina — reproducible relanzando el escaneo, nunca editado a mano.',
       },
     ],
     bottomCta: {
       title: '¿Listo para diseñar una arquitectura que sobrevive?',
-      body: 'Lee la documentación de arquitectura o ponte en contacto — te guiamos por los layers.',
+      body: 'Lee la documentación de arquitectura o ponte en contacto — el código es abierto, la evidencia es pública.',
     },
   },
   pt: {
     metaTitle: 'PrimeBrick — Casos de uso: Solution Architect',
     metaDescription:
-      'Primebrick para Solution Architects: arquitetura modular por layers, deployment multi-cloud e compliance do código ao auditor.',
+      'Primebrick para Solution Architects: arquitetura modular por layers, deployment como propriedade de contêineres padrão, evidência de compliance escrita por máquinas.',
     personaBadge: 'Perfil 03 / 06',
     heroTagline: 'Arquitetura que sobrevive.',
     heroIntro:
-      'Desenhas sistemas feitos para durar. A Primebrick dá-te uma arquitetura modular por layers com limites claros, deployment multi-cloud e compliance integrado na pipeline de build. Sem rewrites quando escalares, sem re-platforming quando mudares de cloud, sem pânico de auditoria quando o regulador ligar.',
+      'Desenhas sistemas feitos para durar. A Primebrick dá-te uma arquitetura modular por layers com limites claros, uma infraestrutura deliberadamente aborrecida e evidência de compliance escrita por máquinas. Sem rewrites quando escalares, sem pânico de auditoria quando o regulador ligar.',
     architecture: {
       comment: '// Visão geral da arquitetura — 5 layers',
       layers: [
@@ -725,7 +499,7 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         },
         {
           title: 'API Layer',
-          body: 'REST + OpenAPI, gerada automaticamente a partir do schema. RBAC aplicado em cada route.',
+          body: 'REST + OpenAPI, gerada a partir do schema. RBAC estrutural — as routes declaram a sua guarda.',
         },
         {
           title: 'Domain Layer',
@@ -737,7 +511,7 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         },
         {
           title: 'Infrastructure Layer',
-          body: 'Docker, K8s na AWS (ECS/EKS), Azure Container Apps, GCP Cloud Run, Alibaba Cloud ACK. OpenTelemetry, health checks, scanner de compliance.',
+          body: 'Contêineres docker padrão para cada componente — a plataforma, microsserviços, LLM privado, scanner antivírus. OpenTelemetry, health checks, scanner de compliance.',
         },
       ],
     },
@@ -748,29 +522,29 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         body: 'Presentation, API, Domain, Data, Infrastructure — cada layer tem um contrato claro. As dependências apontam para dentro. Podes substituir qualquer layer sem reescrever os outros. A arquitetura está documentada, é imposta pelo framework e é visível na estrutura do código.',
       },
       {
-        title: 'Multi-cloud, multi-region, sem rewrites',
+        title: 'Contêineres por construção, não contratos cloud',
         icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
-        body: 'Faz deploy em Docker, Kubernetes, AWS (ECS/EKS), Azure Container Apps, GCP Cloud Run ou Alibaba Cloud ACK. O mesmo codebase corre num portátil, num único VPS ou num cluster Kubernetes multi-region. Muda de cloud sem reescrever código da aplicação — alteras a configuração de deployment, não a arquitetura.',
+        body: 'Cada componente é um contêiner docker padrão — por isso o mesmo codebase corre num portátil, num VPS ou no teu orquestrador. Mover infraestrutura é um detalhe operacional, não um rewrite. Distribuímos a propriedade, nunca templates cloud-específicos não testados.',
       },
       {
         title: 'Compliance do código ao auditor',
         icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-        body: 'Os mapeamentos ISO 27001, NIS2 e OWASP são gerados a partir dos dados de scan em cada build. Os relatórios incluem evidência file:line — não autoavaliações. Entrega o PDF ao auditor e aponta diretamente para o código-fonte. Reproduzível, verificável, sempre atualizado.',
+        body: 'Os mapeamentos ISO 27001, NIS2 e OWASP são escritos pelo scanner — gerados a máquina, nunca compilados à mão. Os relatórios incluem evidência file:line, e a data de escaneamento impressa no documento admite a sua própria frescura. Reproduzível, verificável, honesto sobre a sua idade.',
       },
       {
-        title: 'Multi-tenancy sem re-platforming',
+        title: 'Multi-tenancy, dita com honestidade',
         icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
-        body: 'Isolamento lógico e físico de tenants integrado no data layer. Passa de single-tenant para multi-tenant alterando uma config, não reescrevendo as tuas entities. Definições por tenant com ConfigTable. Data residency por tenant em deployments multi-region.',
+        body: 'As organizações são entidades auditadas de primeira classe e o tenant resolve-se no login — verdade de produção hoje. O enforcement físico do isolamento no data layer está desenhado e no roadmap, dito abertamente. Definições por tenant com ConfigTable.',
       },
       {
         title: 'Arquitetura AI-native',
         icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
-        body: 'LLM container privado, pgvector para embeddings, GUI de desenvolvimento agénico. O stack de AI faz parte da arquitetura, não é um acrescento posterior. As tuas funcionalidades de AI correm na tua infraestrutura, sem enviar dados a APIs de terceiros. Desenha para a AI desde o dia um.',
+        body: 'LLM container privado, pgvector para embeddings. O stack de AI faz parte da arquitetura, não é um acrescento posterior: as tuas funcionalidades de AI correm na tua infraestrutura, sem enviar dados a APIs de terceiros. Desenha para a AI desde o dia um.',
       },
       {
         title: 'Arquitetura aberta, open source',
         icon: '<path d="M4 7h16M4 12h16M4 17h10"/>',
-        body: 'Licença MIT, ADRs públicos, código público. Cada decisão arquitetónica está documentada e é reversível. Nenhum framework black-box, nenhum «confia em nós». Podes ler, modificar e fazer um fork de cada layer. A arquitetura é transparente por conceção.',
+        body: 'Licença MIT, código público. Cada decisão arquitetónica está documentada e é reversível. Nenhum framework black-box, nenhum «confia em nós». Podes ler, modificar e fazer um fork de cada layer. A arquitetura é transparente por conceção.',
       },
       {
         title: 'Observabilidade integrada',
@@ -780,73 +554,19 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       {
         title: 'Sem vendor lock-in',
         icon: '<path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8"/>',
-        body: 'Licença MIT, self-hosted, multi-cloud. És dono da arquitetura, do código e do deployment. Nenhum vendor pode mudar preços, deprecar uma funcionalidade ou cortar-te o acesso. As tuas decisões de arquitetura são tuas, não do teu vendor.',
+        body: 'Licença MIT, self-hosted, corre onde contêineres correm. És dono da arquitetura, do código e do deployment. Nenhum vendor pode mudar preços, deprecar uma funcionalidade ou cortar-te o acesso. As tuas decisões de arquitetura são tuas, não do teu vendor.',
       },
     ],
-    deploymentMatrix: {
-      title: 'Matriz de deployment',
-      headers: { target: 'Target', when: 'Quando', config: 'Config', codeChanges: 'Alterações ao código' },
-      rows: [
-        { target: 'VPS único / Docker', when: 'MVP, tráfego reduzido', config: 'docker-compose.yml', codeChanges: 'Nenhuma' },
-        { target: 'Kubernetes', when: 'Escalabilidade, multi-instance', config: 'Chart Helm / manifests K8s', codeChanges: 'Nenhuma' },
-        {
-          target: 'Azure Container Apps',
-          when: 'Containers serverless, autoscaling',
-          config: 'Templates Bicep / ARM',
-          codeChanges: 'Nenhuma',
-        },
-        {
-          target: 'AWS ECS / EKS',
-          when: 'Containers geridos, escalabilidade',
-          config: 'CloudFormation / Terraform',
-          codeChanges: 'Nenhuma',
-        },
-        {
-          target: 'GCP Cloud Run',
-          when: 'Containers serverless, pay-per-use',
-          config: 'Terraform / gcloud deploy',
-          codeChanges: 'Nenhuma',
-        },
-        { target: 'Alibaba Cloud ACK', when: 'Regiões APAC, compliance', config: 'ROS / Terraform', codeChanges: 'Nenhuma' },
-        {
-          target: 'K8s multi-region',
-          when: 'Enterprise, data residency',
-          config: 'Templates Terraform',
-          codeChanges: 'Nenhuma',
-        },
-      ],
-    },
-    compliance: {
-      title: 'Compliance do código ao auditor',
-      comment: '// Relatório de compliance — build #4827',
-      bodyHtml: `<span class="text-violet-400">ISO 27001 · Anexo A.5.15 — Controlo de acesso</span>
-  Estado:   <span class="text-emerald-400">PASS</span>
-  Evidência: src/modules/customers/customer.entity.ts:14
-            @RBAC(&lbrace; read: ['admin', 'sales'], write: ['admin'] &rbrace;)
-
-<span class="text-violet-400">NIS2 · Art. 21(2)(d) — Controlo &amp; gestão de acessos</span>
-  Estado:   <span class="text-emerald-400">PASS</span>
-  Evidência: src/modules/auth/rbac.guard.ts:8
-            MFA obrigatória em roles privilegiados
-
-<span class="text-violet-400">OWASP · A01:2021 — Controlo de acesso comprometido</span>
-  Estado:   <span class="text-emerald-400">PASS</span>
-  Evidência: src/sdk/permissions.check.ts:22
-            Cada route protegida pelo decorator RBAC`,
-    },
     capabilities: [
       'Arquitetura por layers',
       'Multi-tenancy',
-      'Deploy multi-cloud',
-      'Docker / K8s / Multi-cloud',
-      'Templates Terraform',
+      'Contêineres Docker',
       'OpenTelemetry',
       'Scanner de compliance',
       'ISO 27001 / NIS2 / OWASP',
       'pgvector',
       'LLM privado',
       'ConfigTable',
-      'ADRs públicos',
       'Licença MIT',
       'Escalabilidade com Redis',
     ],
@@ -858,11 +578,11 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       },
       {
         q: 'Como funciona a multi-tenancy no data layer?',
-        a: 'A Primebrick suporta isolamento lógico (base de dados partilhada, coluna tenant_id) e físico (schema ou base de dados separada por tenant). O DAL gere automaticamente o contexto de tenant — não escreves filtros de tenant_id à mão. As definições por tenant são guardadas em config_entries e renderizadas pelo ConfigTable.',
+        a: 'As organizações são entidades auditadas de primeira classe e o tenant resolve-se no login — isso é produção hoje. As definições por tenant vivem em config_entries e renderizam pelo ConfigTable. O enforcement físico do isolamento no data layer está desenhado e no roadmap: dizemo-lo abertamente porque a tua avaliação depende disso.',
       },
       {
         q: 'Como lido com os requisitos de data residency?',
-        a: 'Em deployments multi-region, a Primebrick suporta region pinning por tenant. Os dados de cada tenant ficam na região que especificares (por exemplo, tenants europeus em regiões europeias, tenants dos EUA em regiões dos EUA). Os templates Terraform incluem configurações multi-region com regras de data residency.',
+        a: 'A Primebrick é self-hosted — os teus dados vivem onde decides executá-los, a garantia de residency mais forte que existe. Para operações multi-region fazes deploy de instâncias por região: a residency é uma decisão operacional tua, não uma promessa do vendor.',
       },
       {
         q: 'Como está resolvida a observabilidade?',
@@ -870,22 +590,22 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       },
       {
         q: 'Até que ponto é extensível o scanner de compliance?',
-        a: 'O scanner inclui mapeamentos para ISO 27001, NIS2 e OWASP. Podes adicionar catálogos de controlos personalizados — policies internas, regulamentação específica do setor, requisitos específicos de clientes. Cada controlo está ligado a evidência file:line no código-fonte. O formato do relatório é extensível e pode ser personalizado para auditores específicos.',
+        a: 'O scanner inclui mapeamentos para ISO 27001, NIS2 e OWASP. Cada controlo está ligado a evidência file:line no código-fonte, e o relatório é gerado a máquina — reproduzível relançando o scan, nunca editado à mão.',
       },
     ],
     bottomCta: {
       title: 'Pronto para desenhar uma arquitetura que sobrevive?',
-      body: 'Lê a documentação de arquitetura ou entra em contacto — guiamos-te pelos layers.',
+      body: 'Lê a documentação de arquitetura ou entra em contacto — o código é aberto, a evidência é pública.',
     },
   },
   fr: {
     metaTitle: "PrimeBrick — Cas d'usage : Solution Architect",
     metaDescription:
-      "Primebrick pour les Solution Architects : architecture modulaire par layers, deployment multi-cloud et une compliance qui va du code à l'auditeur.",
+      "Primebrick pour les Solution Architects : architecture modulaire par layers, deployment comme propriété de conteneurs standards, évidence de compliance écrite par les machines.",
     personaBadge: 'Profil 03 / 06',
     heroTagline: 'Une architecture qui survit.',
     heroIntro:
-      "Tu conçois des systèmes qui durent. Primebrick te donne une architecture modulaire par layers avec des frontières claires, du deployment multi-cloud et une compliance intégrée à la pipeline de build. Pas de rewrite quand tu scales, pas de re-platforming quand tu changes de cloud, pas de panique audit quand le régulateur appelle.",
+      "Tu conçois des systèmes qui durent. Primebrick te donne une architecture modulaire par layers avec des frontières claires, une infrastructure délibérément ennuyeuse et une évidence de compliance écrite par les machines. Pas de rewrite quand tu scales, pas de panique audit quand le régulateur appelle.",
     architecture: {
       comment: "// Vue d'ensemble de l'architecture — 5 layers",
       layers: [
@@ -895,7 +615,7 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         },
         {
           title: 'API Layer',
-          body: 'REST + OpenAPI, générée automatiquement à partir du schema. RBAC appliqué sur chaque route.',
+          body: 'REST + OpenAPI, générée à partir du schema. RBAC structurel — les routes déclarent leur garde.',
         },
         {
           title: 'Domain Layer',
@@ -907,7 +627,7 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         },
         {
           title: 'Infrastructure Layer',
-          body: 'Docker, K8s sur AWS (ECS/EKS), Azure Container Apps, GCP Cloud Run, Alibaba Cloud ACK. OpenTelemetry, health checks, scanner de compliance.',
+          body: 'Conteneurs docker standards pour chaque composant — la plateforme, microservices, LLM privé, scanner antivirus. OpenTelemetry, health checks, scanner de compliance.',
         },
       ],
     },
@@ -918,29 +638,29 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
         body: "Presentation, API, Domain, Data, Infrastructure — chaque layer a un contrat clair. Les dépendances pointent vers l'intérieur. Tu peux remplacer n'importe quel layer sans réécrire les autres. L'architecture est documentée, imposée par le framework et visible dans la structure du code.",
       },
       {
-        title: 'Multi-cloud, multi-region, sans rewrite',
+        title: 'Conteneurs par construction, pas contrats cloud',
         icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
-        body: "Fais un deploy sur Docker, Kubernetes, AWS (ECS/EKS), Azure Container Apps, GCP Cloud Run ou Alibaba Cloud ACK. Le même codebase tourne sur un laptop, un VPS unique ou un cluster Kubernetes multi-region. Change de cloud sans réécrire le code applicatif — tu modifies la configuration de deployment, pas l'architecture.",
+        body: "Chaque composant est un conteneur docker standard — donc le même codebase tourne sur un laptop, un VPS ou ton orchestrateur. Déplacer l'infrastructure est un détail opérationnel, pas un rewrite. Nous livrons la propriété, jamais des templates cloud-spécifiques non testés.",
       },
       {
         title: "Compliance : du code à l'auditeur",
         icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-        body: "Les mappings ISO 27001, NIS2 et OWASP sont générés à partir des données de scan à chaque build. Les rapports incluent des preuves file:line — pas d'auto-évaluation. Remets le PDF à l'auditeur et pointe directement le code source. Reproductible, vérifiable, toujours à jour.",
+        body: "Les mappings ISO 27001, NIS2 et OWASP sont écrits par le scanner — générés à la machine, jamais compilés à la main. Les rapports incluent des preuves file:line, et la date de scan imprimée sur le document admet sa propre fraîcheur. Reproductible, vérifiable, honnête sur son âge.",
       },
       {
-        title: 'Multi-tenancy sans re-platforming',
+        title: 'Multi-tenancy, dite honnêtement',
         icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
-        body: 'Isolation logique et physique des tenants intégrée dans le data layer. Passe de single-tenant à multi-tenant en modifiant une config, pas en réécrivant tes entities. Paramètres par tenant via ConfigTable. Data residency par tenant pour les deployments multi-region.',
+        body: "Les organisations sont des entités auditées de première classe et le tenant se résout au login — vérité de production aujourd'hui. L'enforcement physique de l'isolation dans le data layer est conçu et en roadmap, dit ouvertement. Paramètres par tenant via ConfigTable.",
       },
       {
         title: 'Architecture AI-native',
         icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
-        body: "LLM container privé, pgvector pour les embeddings, GUI de développement agentique. Le stack AI fait partie de l'architecture, pas un ajout postérieur. Tes fonctionnalités AI tournent sur ton infrastructure, sans envoyer de données à des API tierces. Conçois pour l'AI dès le premier jour.",
+        body: "LLM container privé, pgvector pour les embeddings. Le stack AI fait partie de l'architecture, pas un ajout postérieur : tes fonctionnalités AI tournent sur ton infrastructure, sans envoyer de données à des API tierces. Conçois pour l'AI dès le premier jour.",
       },
       {
         title: 'Architecture ouverte, open source',
         icon: '<path d="M4 7h16M4 12h16M4 17h10"/>',
-        body: "Licence MIT, ADRs publics, code public. Chaque décision architecturale est documentée et réversible. Pas de framework black-box, pas de « fais-nous confiance ». Tu peux lire, modifier et faire un fork de chaque layer. L'architecture est transparente par conception.",
+        body: "Licence MIT, code public. Chaque décision architecturale est documentée et réversible. Pas de framework black-box, pas de « fais-nous confiance ». Tu peux lire, modifier et faire un fork de chaque layer. L'architecture est transparente par conception.",
       },
       {
         title: 'Observabilité intégrée',
@@ -950,73 +670,19 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       {
         title: 'Aucun vendor lock-in',
         icon: '<path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8"/>',
-        body: "Licence MIT, self-hosted, multi-cloud. Tu possèdes l'architecture, le code et le deployment. Aucun vendor ne peut changer les prix, déprécier une fonctionnalité ou te couper l'accès. Tes décisions d'architecture t'appartiennent, elles ne sont pas celles de ton vendor.",
+        body: "Licence MIT, self-hosted, tourne partout où les conteneurs tournent. Tu possèdes l'architecture, le code et le deployment. Aucun vendor ne peut changer les prix, déprécier une fonctionnalité ou te couper l'accès. Tes décisions d'architecture t'appartiennent, elles ne sont pas celles de ton vendor.",
       },
     ],
-    deploymentMatrix: {
-      title: 'Matrice de deployment',
-      headers: { target: 'Target', when: 'Quand', config: 'Config', codeChanges: 'Modifications de code' },
-      rows: [
-        { target: 'VPS unique / Docker', when: 'MVP, faible trafic', config: 'docker-compose.yml', codeChanges: 'Aucune' },
-        { target: 'Kubernetes', when: 'Scalabilité, multi-instance', config: 'Chart Helm / manifests K8s', codeChanges: 'Aucune' },
-        {
-          target: 'Azure Container Apps',
-          when: 'Containers serverless, autoscaling',
-          config: 'Templates Bicep / ARM',
-          codeChanges: 'Aucune',
-        },
-        {
-          target: 'AWS ECS / EKS',
-          when: 'Containers managés, scalabilité',
-          config: 'CloudFormation / Terraform',
-          codeChanges: 'Aucune',
-        },
-        {
-          target: 'GCP Cloud Run',
-          when: 'Containers serverless, pay-per-use',
-          config: 'Terraform / gcloud deploy',
-          codeChanges: 'Aucune',
-        },
-        { target: 'Alibaba Cloud ACK', when: 'Régions APAC, compliance', config: 'ROS / Terraform', codeChanges: 'Aucune' },
-        {
-          target: 'K8s multi-region',
-          when: 'Enterprise, data residency',
-          config: 'Templates Terraform',
-          codeChanges: 'Aucune',
-        },
-      ],
-    },
-    compliance: {
-      title: "Compliance : du code à l'auditeur",
-      comment: '// Rapport de compliance — build #4827',
-      bodyHtml: `<span class="text-violet-400">ISO 27001 · Annexe A.5.15 — Contrôle d'accès</span>
-  Statut:   <span class="text-emerald-400">PASS</span>
-  Preuve:   src/modules/customers/customer.entity.ts:14
-            @RBAC(&lbrace; read: ['admin', 'sales'], write: ['admin'] &rbrace;)
-
-<span class="text-violet-400">NIS2 · Art. 21(2)(d) — Contrôle &amp; gestion des accès</span>
-  Statut:   <span class="text-emerald-400">PASS</span>
-  Preuve:   src/modules/auth/rbac.guard.ts:8
-            MFA imposée sur les rôles privilégiés
-
-<span class="text-violet-400">OWASP · A01:2021 — Contrôles d'accès défaillants</span>
-  Statut:   <span class="text-emerald-400">PASS</span>
-  Preuve:   src/sdk/permissions.check.ts:22
-            Chaque route protégée par le decorator RBAC`,
-    },
     capabilities: [
       'Architecture par layers',
       'Multi-tenancy',
-      'Deploy multi-cloud',
-      'Docker / K8s / Multi-cloud',
-      'Templates Terraform',
+      'Conteneurs Docker',
       'OpenTelemetry',
       'Scanner de compliance',
       'ISO 27001 / NIS2 / OWASP',
       'pgvector',
       'LLM privé',
       'ConfigTable',
-      'ADRs publics',
       'Licence MIT',
       'Scaling avec Redis',
     ],
@@ -1028,11 +694,11 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       },
       {
         q: 'Comment fonctionne la multi-tenancy dans le data layer ?',
-        a: "Primebrick prend en charge l'isolation logique (base de données partagée, colonne tenant_id) et physique (schema ou base de données séparée par tenant). Le DAL gère automatiquement le contexte tenant — tu n'écris pas les filtres tenant_id à la main. Les paramètres par tenant sont stockés dans config_entries et rendus par ConfigTable.",
+        a: "Les organisations sont des entités auditées de première classe et le tenant se résout au login — c'est la production aujourd'hui. Les paramètres par tenant vivent dans config_entries et se rendent via ConfigTable. L'enforcement physique de l'isolation dans le data layer est conçu et en roadmap : nous le disons ouvertement parce que ton évaluation en dépend.",
       },
       {
         q: 'Comment gérer les exigences de data residency ?',
-        a: 'Pour les deployments multi-region, Primebrick prend en charge le region pinning par tenant. Les données de chaque tenant restent dans la région que tu spécifies (par exemple, tenants européens dans des régions européennes, tenants américains dans des régions américaines). Les templates Terraform incluent des configurations multi-region avec des règles de data residency.',
+        a: "Primebrick est self-hosted — tes données vivent là où tu décides de les exécuter, la garantie de residency la plus forte qui existe. Pour des opérations multi-region tu déploies des instances par région : la residency est un choix opérationnel qui t'appartient, pas une promesse de vendor.",
       },
       {
         q: "Quelle est l'approche d'observabilité ?",
@@ -1040,12 +706,12 @@ export const solutionArchitectCopy: LangCopy<SolutionArchitectPageCopy> = {
       },
       {
         q: 'Dans quelle mesure le scanner de compliance est-il extensible ?',
-        a: 'Le scanner est livré avec des mappings ISO 27001, NIS2 et OWASP. Tu peux ajouter des catalogues de contrôles personnalisés — policies internes, réglementations sectorielles, exigences spécifiques des clients. Chaque contrôle est relié à une preuve file:line dans le code source. Le format du rapport est extensible et peut être personnalisé pour des auditeurs spécifiques.',
+        a: 'Le scanner est livré avec des mappings ISO 27001, NIS2 et OWASP. Chaque contrôle est relié à une preuve file:line dans le code source, et le rapport est généré à la machine — reproductible en relançant le scan, jamais édité à la main.',
       },
     ],
     bottomCta: {
       title: 'Prêt à concevoir une architecture qui survit ?',
-      body: "Lis la documentation d'architecture ou contacte-nous — nous te guidons à travers les layers.",
+      body: "Lis la documentation d'architecture ou contacte-nous — le code est ouvert, l'évidence est publique.",
     },
   },
 };

@@ -1,0 +1,423 @@
+---
+/**
+ * Audit-evidence proof — cto canonical section 1.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ *
+ * Census-verified truth (2026-12-20, receipts in feature-website-cto-deep-treatment.md):
+ *   - the compliance scanner is REAL: primebrick-v3-docs/scripts/compliance-scan.mjs
+ *     scans the five shallow-cloned product repos, 17 controls mapped to
+ *     ISO 27001 / NIS2 / GDPR / CCPA / OWASP clauses, file:line evidence
+ *     per verdict, output public/compliance/compliance-report.json
+ *   - PDF generation is REAL in CI: generate-compliance-pdf.mjs +
+ *     generate-vpat-pdf.mjs (primebrick-v3-docs/scripts/)
+ *   - the honest boundary is part of the proof: pattern evidence proves
+ *     technical controls in code — it cannot prove organizational measures
+ *     (compliance-pages plan I1:320), and the customer's own code is theirs.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'The audit evidence',
+  titlePost: ' is a build artifact, not a spreadsheet.',
+  hook: 'Audit preparation is where engineering quarters go to die: consultants interview your team, evidence is gathered by hand into spreadsheets, and the spreadsheets start rotting the day they are written. Here the technical evidence is a build artifact — produced by the same pipeline that builds what you run.',
+  para: 'A scanner reads the actual source code of the platform across its five repositories — seventeen controls mapped to ISO 27001, NIS2, GDPR, CCPA and OWASP clauses, every verdict carrying file-and-line evidence the auditor can open — and the report is machine-generated from scan data — red rows and scan date included. The honest boundary is part of the document: pattern evidence proves technical controls in code — it cannot prove your organization\u2019s incident process or your own application code, and this report does not pretend to.',
+  facts: [
+    {
+      lead: 'Controls mapped to clauses, not to vibes.',
+      body: 'Each of the seventeen controls carries its exact mapping — ISO 27001 annex clauses, NIS2 articles, GDPR and CCPA references, OWASP categories. The auditor reads a mapping into running code, never a self-assessment.',
+    },
+    {
+      lead: 'Evidence is a pointer, not a promise.',
+      body: 'Every verdict names the file and the line the auditor can open in the repository. Answers are pointers into code that runs — never declarations of intent written for the occasion.',
+    },
+    {
+      lead: 'Machine-written, so it cannot quietly rot.',
+      body: 'The scanner reads the code and the PDF is generated from scan data — never written by hand. When the platform changes, fresh evidence is a scan run away, not a consultancy project — and the scan date is printed on the document: the artifact admits its own age instead of pretending freshness.',
+    },
+    {
+      lead: 'The honest boundary, printed on the document.',
+      body: 'A regex scanner cannot prove organizational measures — incident management, business continuity, your own application code. Those remain yours to evidence, and the report says so. What it removes is the platform half of the audit — the half nobody ever has ready.',
+    },
+    {
+      lead: 'What this means for your audit calendar.',
+      body: 'The technical-evidence phase of the audit stops being a project. Your effort concentrates on what is genuinely yours — your organization, your product — with the foundation already documented.',
+    },
+  ],
+};
+const itCopy = {
+  titleAccent: 'L\u2019evidenza di audit',
+  titlePost: ' è un artefatto di build, non uno spreadsheet.',
+  hook: 'La preparazione dell\u2019audit è dove i trimestri di engineering vanno a morire: consulenti che intervistano il team, evidenza raccolta a mano in spreadsheet che cominciano a marcire il giorno in cui sono scritti. Qui l\u2019evidenza tecnica è un artefatto di build — prodotta dalla stessa pipeline che costruisce ciò che esegui.',
+  para: 'Uno scanner legge il codice sorgente reale della piattaforma nei suoi cinque repository — diciassette controlli mappati sulle clausole ISO 27001, NIS2, GDPR, CCPA e OWASP, ogni verdetto con evidenza file-e-riga che l\u2019auditor può aprire — e il report è generato a macchina dai dati di scansione — righe rosse e data di scansione incluse. Il confine onesto è parte del documento: l\u2019evidenza a pattern prova i controlli tecnici nel codice — non può provare il processo di incident management della tua organizzazione né il tuo codice applicativo, e questo report non finge di farlo.',
+  facts: [
+    {
+      lead: 'Controlli mappati su clausole, non su sensazioni.',
+      body: 'Ognuno dei diciassette controlli porta la sua mappatura esatta — clausole dell\u2019annex ISO 27001, articoli NIS2, riferimenti GDPR e CCPA, categorie OWASP. L\u2019auditor legge una mappatura dentro codice che gira, mai un\u2019autovalutazione.',
+    },
+    {
+      lead: 'L\u2019evidenza è un puntatore, non una promessa.',
+      body: 'Ogni verdetto nomina il file e la riga che l\u2019auditor può aprire nel repository. Le risposte sono puntatori dentro codice che gira — mai dichiarazioni di intenti scritte per l\u2019occasione.',
+    },
+    {
+      lead: 'Scritta a macchina, quindi non può marcire in silenzio.',
+      body: 'Lo scanner legge il codice e il PDF è generato dai dati di scansione — mai scritto a mano. Quando la piattaforma cambia, evidenza fresca è una scansione di distanza, non un progetto di consulenza — e la data di scansione è stampata sul documento: l\u2019artefatto ammette la propria età invece di fingere freschezza.',
+    },
+    {
+      lead: 'Il confine onesto, stampato sul documento.',
+      body: 'Uno scanner a pattern non può provare le misure organizzative — gestione degli incident, business continuity, il tuo codice applicativo. Quelle restano tue da documentare, e il report lo dice. Ciò che rimuove è la metà-piattaforma dell\u2019audit — la metà che nessuno ha mai pronta.',
+    },
+    {
+      lead: 'Cosa significa per il tuo calendario di audit.',
+      body: 'La fase di evidenza tecnica dell\u2019audit smette di essere un progetto. Il tuo sforzo si concentra su ciò che è genuinamente tuo — la tua organizzazione, il tuo prodotto — con le fondamenta già documentate.',
+    },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'Die Audit-Evidenz',
+  titlePost: ' ist ein Build-Artefakt, kein Spreadsheet.',
+  hook: 'Die Audit-Vorbereitung ist der Ort, an dem Engineering-Quartale sterben: Berater interviewen dein Team, Nachweise werden von Hand in Spreadsheets gesammelt, und die Spreadsheets beginnen an dem Tag zu verrotten, an dem sie geschrieben werden. Hier ist der technische Nachweis ein Build-Artefakt — produziert von derselben Pipeline, die das baut, was du ausführst.',
+  para: 'Ein Scanner liest den echten Quellcode der Plattform über ihre fünf Repositories hinweg — siebzehn Kontrollen, auf die Klauseln von ISO 27001, NIS2, GDPR, CCPA und OWASP gemappt, jedes Urteil mit einem File-and-Line-Nachweis, den der Auditor öffnen kann — und der Report wird maschinell aus den Scan-Daten generiert — rote Zeilen und Scan-Datum inklusive. Die ehrliche Grenze ist Teil des Dokuments: Pattern-Evidenz beweist technische Kontrollen im Code — sie kann weder den Incident-Prozess deiner Organisation noch deinen eigenen Anwendungscode beweisen, und dieser Report tut nicht so, als könnte er es.',
+  facts: [
+    {
+      lead: 'Kontrollen auf Klauseln gemappt, nicht auf Stimmungen.',
+      body: 'Jede der siebzehn Kontrollen trägt ihr exaktes Mapping — ISO-27001-Annex-Klauseln, NIS2-Artikel, GDPR- und CCPA-Referenzen, OWASP-Kategorien. Der Auditor liest ein Mapping in laufenden Code, niemals eine Selbsteinschätzung.',
+    },
+    {
+      lead: 'Evidenz ist ein Zeiger, kein Versprechen.',
+      body: 'Jedes Urteil nennt die Datei und die Zeile, die der Auditor im Repository öffnen kann. Antworten sind Zeiger in Code, der läuft — niemals Absichtserklärungen, die für den Anlass geschrieben wurden.',
+    },
+    {
+      lead: 'Maschinell geschrieben, also kann er nicht leise verrotten.',
+      body: 'Der Scanner liest den Code, und das PDF wird aus den Scan-Daten generiert — niemals von Hand geschrieben. Wenn die Plattform sich ändert, ist frische Evidenz einen Scan-Lauf entfernt, kein Beratungsprojekt — und das Scan-Datum steht auf dem Dokument: das Artefakt gibt sein eigenes Alter zu, statt Frische vorzutäuschen.',
+    },
+    {
+      lead: 'Die ehrliche Grenze, auf dem Dokument gedruckt.',
+      body: 'Ein Pattern-Scanner kann keine organisatorischen Maßnahmen beweisen — Incident-Management, Business Continuity, deinen eigenen Anwendungscode. Die bleiben deine zu belegenden, und der Report sagt das. Was er entfernt, ist die Plattformhälfte des Audits — die Hälfte, die niemand je bereit hat.',
+    },
+    {
+      lead: 'Was das für deinen Audit-Kalender bedeutet.',
+      body: 'Die technische Evidenzphase des Audits hört auf, ein Projekt zu sein. Dein Aufwand konzentriert sich auf das, was wirklich deins ist — deine Organisation, dein Produkt — mit dem Fundament bereits dokumentiert.',
+    },
+  ],
+};
+const esCopy: CopyShape = {
+  titleAccent: 'La evidencia de auditoría',
+  titlePost: ' es un artefacto de build, no una hoja de cálculo.',
+  hook: 'La preparación de auditorías es donde los trimestres de ingeniería van a morir: consultores que entrevistan a tu equipo, evidencia recogida a mano en hojas de cálculo que empiezan a pudrirse el día en que se escriben. Aquí la evidencia técnica es un artefacto de build — producido por la misma pipeline que construye lo que ejecutas.',
+  para: 'Un scanner lee el código fuente real de la plataforma en sus cinco repositorios — diecisiete controles mapeados a las cláusulas de ISO 27001, NIS2, GDPR, CCPA y OWASP, cada veredicto con evidencia archivo-y-línea que el auditor puede abrir — y el informe se genera a máquina de los datos del scan — filas rojas y fecha de scan incluidas. El límite honesto es parte del documento: la evidencia por patrones prueba controles técnicos en el código — no puede probar el proceso de incidentes de tu organización ni tu propio código de aplicación, y este informe no finge hacerlo.',
+  facts: [
+    {
+      lead: 'Controles mapeados a cláusulas, no a sensaciones.',
+      body: 'Cada uno de los diecisiete controles lleva su mapeo exacto — cláusulas del anexo ISO 27001, artículos NIS2, referencias GDPR y CCPA, categorías OWASP. El auditor lee un mapeo dentro de código que corre, nunca una autoevaluación.',
+    },
+    {
+      lead: 'La evidencia es un puntero, no una promesa.',
+      body: 'Cada veredicto nombra el archivo y la línea que el auditor puede abrir en el repositorio. Las respuestas son punteros dentro de código que corre — nunca declaraciones de intenciones escritas para la ocasión.',
+    },
+    {
+      lead: 'Escrito a máquina, así que no puede pudrirse en silencio.',
+      body: 'El scanner lee el código y el PDF se genera de los datos del scan — nunca escrito a mano. Cuando la plataforma cambia, la evidencia fresca está a una ejecución de scan, no a un proyecto de consultoría — y la fecha del scan está impresa en el documento: el artefacto admite su propia edad en lugar de fingir frescura.',
+    },
+    {
+      lead: 'El límite honesto, impreso en el documento.',
+      body: 'Un scanner de patrones no puede probar medidas organizativas — gestión de incidentes, continuidad de negocio, tu propio código de aplicación. Esas quedan tuyas para documentar, y el informe lo dice. Lo que elimina es la mitad-plataforma de la auditoría — la mitad que nadie tiene nunca lista.',
+    },
+    {
+      lead: 'Lo que significa para tu calendario de auditorías.',
+      body: 'La fase de evidencia técnica de la auditoría deja de ser un proyecto. Tu esfuerzo se concentra en lo que es genuinamente tuyo — tu organización, tu producto — con los cimientos ya documentados.',
+    },
+  ],
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'A evidência de auditoria',
+  titlePost: ' é um artefacto de build, não uma folha de cálculo.',
+  hook: 'A preparação de auditorias é onde os trimestres de engenharia vão morrer: consultores que entrevistam a sua equipe, evidência recolhida à mão em folhas de cálculo que começam a apodrecer no dia em que são escritas. Aqui a evidência técnica é um artefacto de build — produzido pela mesma pipeline que constrói o que você executa.',
+  para: 'Um scanner lê o código-fonte real da plataforma nos seus cinco repositórios — dezassete controlos mapeados às cláusulas de ISO 27001, NIS2, GDPR, CCPA e OWASP, cada veredicto com evidência ficheiro-e-linha que o auditor pode abrir — e o relatório é gerado a máquina dos dados do scan — linhas vermelhas e data de scan incluídas. O limite honesto é parte do documento: a evidência por padrões prova controlos técnicos no código — não pode provar o processo de incidentes da sua organização nem o seu próprio código de aplicação, e este relatório não finge fazê-lo.',
+  facts: [
+    {
+      lead: 'Controlos mapeados a cláusulas, não a sensações.',
+      body: 'Cada um dos dezassete controlos carrega o seu mapeamento exato — cláusulas do anexo ISO 27001, artigos NIS2, referências GDPR e CCPA, categorias OWASP. O auditor lê um mapeamento dentro de código que corre, nunca uma autoavaliação.',
+    },
+    {
+      lead: 'A evidência é um ponteiro, não uma promessa.',
+      body: 'Cada veredicto nomeia o ficheiro e a linha que o auditor pode abrir no repositório. As respostas são ponteiros dentro de código que corre — nunca declarações de intenções escritas para a ocasião.',
+    },
+    {
+      lead: 'Escrito a máquina, por isso não pode apodrecer em silêncio.',
+      body: 'O scanner lê o código e o PDF é gerado dos dados do scan — nunca escrito à mão. Quando a plataforma muda, evidência fresca fica a uma execução de scan, não a um projeto de consultoria — e a data do scan está impressa no documento: o artefacto admite a sua própria idade em vez de fingir frescura.',
+    },
+    {
+      lead: 'O limite honesto, impresso no documento.',
+      body: 'Um scanner de padrões não pode provar medidas organizativas — gestão de incidentes, continuidade de negócio, o seu próprio código de aplicação. Essas ficam suas para documentar, e o relatório diz-o. O que elimina é a metade-plataforma da auditoria — a metade que ninguém tem nunca pronta.',
+    },
+    {
+      lead: 'O que significa para o seu calendário de auditorias.',
+      body: 'A fase de evidência técnica da auditoria deixa de ser um projeto. O seu esforço concentra-se no que é genuinamente seu — a sua organização, o seu produto — com as fundações já documentadas.',
+    },
+  ],
+};
+const frCopy: CopyShape = {
+  titleAccent: 'La preuve d\u2019audit',
+  titlePost: ' est un artefact de build, pas un tableur.',
+  hook: 'La préparation des audits est l\u2019endroit où les trimestres d\u2019ingénierie vont mourir : des consultants qui interrogent ton équipe, des preuves collectées à la main dans des tableurs qui commencent à pourrir le jour où ils sont écrits. Ici, la preuve technique est un artefact de build — produit par la même pipeline qui construit ce que tu exécutes.',
+  para: 'Un scanner lit le code source réel de la plateforme dans ses cinq dépôts — dix-sept contrôles mappés sur les clauses ISO 27001, NIS2, GDPR, CCPA et OWASP, chaque verdict avec une preuve fichier-et-ligne que l\u2019auditeur peut ouvrir — et le rapport est généré par machine à partir des données du scan — lignes rouges et date de scan incluses. La frontière honnête fait partie du document : la preuve par motifs démontre les contrôles techniques dans le code — elle ne peut pas prouver le processus d\u2019incidents de ton organisation ni ton propre code applicatif, et ce rapport ne prétend pas le faire.',
+  facts: [
+    {
+      lead: 'Des contrôles mappés sur des clauses, pas sur des impressions.',
+      body: 'Chacun des dix-sept contrôles porte son mapping exact — clauses de l\u2019annexe ISO 27001, articles NIS2, références GDPR et CCPA, catégories OWASP. L\u2019auditeur lit un mapping dans du code qui tourne, jamais une auto-évaluation.',
+    },
+    {
+      lead: 'La preuve est un pointeur, pas une promesse.',
+      body: 'Chaque verdict nomme le fichier et la ligne que l\u2019auditeur peut ouvrir dans le dépôt. Les réponses sont des pointeurs dans du code qui tourne — jamais des déclarations d\u2019intentions écrites pour l\u2019occasion.',
+    },
+    {
+      lead: 'Écrit par machine, donc il ne peut pas pourrir en silence.',
+      body: 'Le scanner lit le code et le PDF est généré des données du scan — jamais écrit à la main. Quand la plateforme change, une preuve fraîche est à une exécution de scan, pas à un projet de conseil — et la date du scan est imprimée sur le document : l\u2019artefact admet son propre âge au lieu de simuler la fraîcheur.',
+    },
+    {
+      lead: 'La frontière honnête, imprimée sur le document.',
+      body: 'Un scanner à motifs ne peut pas prouver les mesures organisationnelles — gestion des incidents, continuité d\u2019activité, ton propre code applicatif. Celles-là restent tiennes à documenter, et le rapport le dit. Ce qu\u2019il élimine, c\u2019est la moitié-plateforme de l\u2019audit — la moitié que personne n\u2019a jamais prête.',
+    },
+    {
+      lead: 'Ce que cela signifie pour ton calendrier d\u2019audits.',
+      body: 'La phase de preuve technique de l\u2019audit cesse d\u2019être un projet. Ton effort se concentre sur ce qui est vraiment tien — ton organisation, ton produit — avec les fondations déjà documentées.',
+    },
+  ],
+};
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+
+// verdicts verbatim from the real published artifact
+// (primebrick-v3-docs/public/compliance/compliance-report.json,
+// scanDate 2026-10-28, overallScore 88.2): the non-compliant row is
+// SECRETS_MANAGEMENT — never cosmeticized, never swapped.
+const CONTROLS = [
+  { id: 'RBAC', fw: 'ISO A.5.15 · NIS2 21(2)(b)', status: 'compliant' },
+  { id: 'MFA', fw: 'ISO A.8.5 · NIS2 21(2)(j)', status: 'compliant' },
+  { id: 'AUDIT_TRAIL', fw: 'ISO A.8.15 · GDPR Art. 30', status: 'compliant' },
+  { id: 'ENCRYPTION_TRANSIT', fw: 'ISO A.8.24 · GDPR Art. 32', status: 'compliant' },
+  { id: 'SECRETS_MANAGEMENT', fw: 'ISO A.8.24 · NIS2 21(2)(i)', status: 'non-compliant' },
+  { id: 'MULTI_TENANT', fw: 'ISO A.8.3 · GDPR Art. 32', status: 'partial' },
+];
+---
+
+<section class="px-6 py-24" data-proof="audit-evidence">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the compliance report document, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="audit-evidence">
+
+        <!-- the scanner's current posture strip — red included -->
+        <div class="comp-strip" data-compliance-strip>
+          <span class="comp-score">88.2%</span>
+          <span class="comp-chip comp-green">14 compliant</span>
+          <span class="comp-chip comp-amber">2 partial</span>
+          <span class="comp-chip comp-red">1 non-compliant</span>
+        </div>
+
+        <!-- the report paper -->
+        <div class="paper" data-report-paper>
+          <div class="paper-header">
+            <span class="paper-brand">compliance-report.json</span>
+            <span class="paper-scan">scan 2026-10-28T05:35Z</span>
+          </div>
+
+          <div class="ctl-grid">
+            <div class="ctl-row ctl-head">
+              <span>control</span>
+              <span>framework mapping</span>
+              <span>verdict</span>
+            </div>
+            {CONTROLS.map((c) => (
+              <div class="ctl-row" data-control-row>
+                <span class="ctl-id">{c.id}</span>
+                <span class="ctl-fw">{c.fw}</span>
+                <span class={`ctl-verdict v-${c.status}`}>{c.status}</span>
+              </div>
+            ))}
+            <div class="ctl-row ctl-more">
+              <span class="ctl-id">…</span>
+              <span class="ctl-fw">17 controls total — every verdict carries file:line evidence</span>
+              <span class="ctl-verdict"></span>
+            </div>
+          </div>
+
+          <div class="paper-foot" data-artifact-names>compliance-report.json · compliance-report.pdf · generated from scan data</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .proof-facts {
+    margin: 2rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .proof-para .proof-hook {
+    display: inline;
+    font-size: inherit;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+  }
+  .rec-stage {
+    font-size: 2.95cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+  }
+
+  .comp-strip {
+    display: flex;
+    align-items: center;
+    gap: 2.27cqi;
+    padding: 2.27cqi 3.18cqi;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 2.27cqi;
+    background: rgba(15, 23, 42, 0.6);
+    font-family: ui-monospace, monospace;
+    font-size: 2.73cqi;
+  }
+  .comp-score {
+    font-size: 3.86cqi;
+    font-weight: 700;
+    color: #f1f5f9;
+    letter-spacing: -0.02em;
+  }
+  .comp-chip {
+    padding: 0.45cqi 1.82cqi;
+    border-radius: 227.05cqi;
+    font-size: 2.5cqi;
+    font-weight: 600;
+  }
+  .comp-green { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+  .comp-amber { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+  .comp-red { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+
+  .paper {
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 2.73cqi;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.75));
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+  }
+  .paper-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+  }
+  .paper-brand {
+    font-family: ui-monospace, monospace;
+    font-size: 2.95cqi;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .paper-scan {
+    font-family: ui-monospace, monospace;
+    font-size: 2.39cqi;
+    color: #64748b;
+  }
+
+  .ctl-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    font-family: ui-monospace, monospace;
+    font-size: 2.61cqi;
+  }
+  .ctl-row {
+    display: grid;
+    grid-template-columns: 9fr 10fr 6fr;
+    gap: 1.82cqi;
+    padding: 1.59cqi 0.91cqi;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    align-items: center;
+  }
+  .ctl-head {
+    color: #64748b;
+    font-size: 2.27cqi;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .ctl-id { color: #e2e8f0; font-weight: 600; }
+  .ctl-fw { color: #94a3b8; font-size: 2.39cqi; }
+  .ctl-verdict { font-size: 2.39cqi; font-weight: 600; text-align: right; }
+  .v-compliant { color: #4ade80; }
+  .v-partial { color: #fbbf24; }
+  .v-non-compliant { color: #f87171; }
+  .ctl-more .ctl-fw { color: #64748b; font-style: italic; }
+
+  .paper-foot {
+    margin-top: auto;
+    padding-top: 2.27cqi;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    font-family: ui-monospace, monospace;
+    font-size: 2.39cqi;
+    color: #64748b;
+  }
+
+  @container (max-width: 340px) {
+    .ctl-row { grid-template-columns: 7fr 9fr 5fr; }
+    .ctl-fw { font-size: 2.16cqi; }
+  }
+</style>

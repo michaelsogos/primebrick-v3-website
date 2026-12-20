@@ -129,14 +129,12 @@ const s3Cards = t.s3.cards;
       </div>
     </section>
 
-    <section class="relative z-10 px-6 pb-4 pt-24">
-  <div class="mx-auto max-w-4xl text-center">
-    <p class="text-3xl font-bold leading-snug sm:text-4xl md:text-5xl" style="background-image:linear-gradient(to right,#7dd3fc,#f0abfc 50%,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent">{t.thesis.line1}<br />{t.thesis.line2}</p>
-  </div>
-</section>
-
     <section class="relative z-10 px-6 py-16" data-story>
-  <div class="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="mx-auto max-w-5xl">
+    <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+      <p class="text-3xl font-bold leading-snug sm:text-4xl md:text-5xl" style="background-image:linear-gradient(to right,#7dd3fc,#f0abfc 50%,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent">{t.thesis.line1}<br />{t.thesis.line2}</p>
+    </div>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {frames.map((f) => (
       <div data-story-frame={f.theme} class={'rounded-2xl border p-6 backdrop-blur-sm transition hover:bg-white/5 ' + f.frame}>
         <div class={'inline-block rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider ' + f.chip}>{f.kicker}</div>
@@ -147,6 +145,7 @@ const s3Cards = t.s3.cards;
         </a>
       </div>
     ))}
+    </div>
   </div>
 </section>
 
@@ -184,7 +183,7 @@ const s3Cards = t.s3.cards;
 
     <section class="relative z-10 px-6 py-24">
       <div class="mx-auto max-w-5xl">
-        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1.5 text-xs font-medium text-sky-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
@@ -205,9 +204,37 @@ const s3Cards = t.s3.cards;
       </div>
     </section>
 
+    <!-- Aloneware: the AI-debt evidence chapter — problem before the AI-native answer (user directive 2026-12-20) -->
     <section class="relative z-10 px-6 py-24">
       <div class="mx-auto max-w-5xl">
-        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-medium text-amber-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" />
+            </svg>
+            {t.aloneware.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-amber-400 via-rose-400 to-amber-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.aloneware.title}</h2>
+          <p class="mx-auto mt-4 max-w-3xl text-lg text-slate-400">{t.aloneware.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-3">
+          {t.aloneware.cards.map((card) => (
+            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-amber-500/30 hover:bg-slate-900/60">
+              <h3 class="text-lg font-semibold text-white">{card.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-400">{card.text}</p>
+              <a href={card.href} target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-amber-400/90 underline decoration-slate-600 underline-offset-2 hover:text-amber-300">
+                {card.cite}
+              </a>
+            </div>
+          ))}
+        </div>
+        <p class="mx-auto mt-12 max-w-3xl text-center text-lg font-medium leading-relaxed text-slate-200">{t.aloneware.punchline}</p>
+      </div>
+    </section>
+
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-4 py-1.5 text-xs font-medium text-violet-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1m0-12.8l-2.1 2.1M7.7 16.3l-2.1 2.1" /><circle cx="12" cy="12" r="3.5" />
@@ -231,7 +258,7 @@ const s3Cards = t.s3.cards;
 
     <section class="relative z-10 px-6 py-16">
       <div class="mx-auto max-w-5xl text-center">
-        <div class="sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-medium text-cyan-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" /><path d="M12 12v4M10 14h4" />
@@ -260,7 +287,7 @@ const s3Cards = t.s3.cards;
     <!-- Bricks (Bento grid) -->
     <section class="relative z-10 px-6 py-24">
       <div class="mx-auto max-w-5xl">
-        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <h2 class="bg-gradient-to-r from-amber-400 via-orange-500 to-amber-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.bricks.title}</h2>
           <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{t.bricks.text}</p>
         </div>
@@ -281,7 +308,7 @@ const s3Cards = t.s3.cards;
     <!-- Modularity Section -->
     <section class="relative z-10 px-6 py-24">
       <div class="mx-auto max-w-5xl">
-        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10 px-4 py-1.5 text-xs font-medium text-fuchsia-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
@@ -332,7 +359,7 @@ const s3Cards = t.s3.cards;
     {/* ─── Collaboration: real-time co-editing with field-level merge ─── */}
     <section class="relative z-10 px-6 py-24">
       <div class="mx-auto max-w-5xl">
-        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-lime-500/30 bg-lime-500/10 px-4 py-1.5 text-xs font-medium text-lime-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
@@ -368,7 +395,7 @@ const s3Cards = t.s3.cards;
     <!-- Enforced Security Section -->
     <section class="relative z-10 px-6 py-24">
       <div class="mx-auto max-w-5xl">
-        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-medium text-red-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -395,7 +422,7 @@ const s3Cards = t.s3.cards;
     <!-- Security Posture Section -->
     <section class="relative z-10 px-6 py-24">
       <div class="mx-auto max-w-5xl">
-        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-yellow-500/30 bg-yellow-500/10 px-4 py-1.5 text-xs font-medium text-yellow-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -422,7 +449,7 @@ const s3Cards = t.s3.cards;
     <!-- Security Compliance Section (ISO 27001 / NIS2) -->
     <section class="relative z-10 px-6 py-24">
       <div class="mx-auto max-w-5xl">
-        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-medium text-red-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M9 12l2 2 4-4" /><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z" />
@@ -457,9 +484,44 @@ const s3Cards = t.s3.cards;
       </div>
     </section>
 
+    <section class="relative z-10 px-6 py-24" data-accessibility-section>
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-medium text-cyan-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="5" r="2" /><path d="M12 7v6m0 0l-3 7m3-7l3 7M5 10h14" />
+            </svg>
+            {t.accessibility.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-cyan-400 via-sky-400 to-cyan-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.accessibility.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">{t.accessibility.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          {t.accessibility.cards.map((card, i) => (
+            <div class="group rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6 backdrop-blur-sm transition-all hover:border-cyan-500/30 hover:bg-slate-900/50">
+              <svg class="mb-3 h-6 w-6 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" set:html={SEC_ICONS[i % SEC_ICONS.length]} />
+              <h3 class="text-lg font-semibold text-white">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-400">{card.text}</p>
+            </div>
+          ))}
+        </div>
+        <div class="mt-10 text-center">
+          <a
+            href={'/' + langCode + '/compliance/accessibility/'}
+            class="inline-flex items-center gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-6 py-3 text-sm font-semibold text-cyan-300 transition-all hover:border-cyan-400/50 hover:bg-cyan-500/20"
+          >
+            {t.accessibility.cta.label}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 17L17 7M17 7H7M17 7V17" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="relative z-10 px-6 py-24">
       <div class="mx-auto max-w-5xl">
-        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -487,7 +549,7 @@ const s3Cards = t.s3.cards;
     <!-- Field-Level Encryption — the engineering proof of the erasure promise -->
     <section class="relative z-10 px-6 py-24" id="fle" data-fle-section>
       <div class="mx-auto max-w-5xl">
-        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-medium text-rose-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="11" width="18" height="11" rx="2" />
@@ -519,7 +581,7 @@ const s3Cards = t.s3.cards;
     <!-- Key Management Service — custody that costs nothing in steady state -->
     <section class="relative z-10 px-6 py-24" data-kms-section>
       <div class="mx-auto max-w-5xl">
-        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-medium text-blue-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="7.5" cy="15.5" r="4.5" />
@@ -546,7 +608,7 @@ const s3Cards = t.s3.cards;
     <!-- Integrated Object Storage — S3-compatible, inside the platform -->
     <section class="relative z-10 px-6 py-24" data-s3-section>
       <div class="mx-auto max-w-5xl">
-        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-4 py-1.5 text-xs font-medium text-teal-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
@@ -573,7 +635,7 @@ const s3Cards = t.s3.cards;
     <!-- PostgreSQL — database and vector server, replaceable by design -->
     <section class="relative z-10 px-6 py-24" data-postgres-section>
       <div class="mx-auto max-w-5xl">
-        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" />
@@ -613,7 +675,7 @@ const s3Cards = t.s3.cards;
     <!-- Enterprise scale-out — Redis-powered cache and multi-instance sync -->
     <section class="relative z-10 px-6 py-24" data-enterprise-section>
       <div class="mx-auto max-w-5xl">
-        <div class="text-center sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="text-center sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1.5 text-xs font-medium text-sky-300">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="2" width="20" height="8" rx="2" /><rect x="2" y="14" width="20" height="8" rx="2" /><path d="M6 6h.01M6 18h.01" />
@@ -656,7 +718,7 @@ const s3Cards = t.s3.cards;
     <!-- Open Source -->
     <section class="relative z-10 px-6 py-24">
       <div class="mx-auto max-w-3xl text-center">
-        <div class="sticky top-9 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
+        <div class="sticky top-24 z-20 bg-slate-950/80 backdrop-blur-sm py-4 -mx-6 px-6">
           <h2 class="bg-gradient-to-r from-green-400 via-teal-400 to-green-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.openSource.title}</h2>
           <p class="mt-4 text-lg text-slate-400">{t.openSource.text}</p>
         </div>

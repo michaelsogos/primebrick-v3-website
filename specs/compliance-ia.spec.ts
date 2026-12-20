@@ -125,6 +125,73 @@ describe('overview /compliance/ — the L1 catalog in all six languages', () => 
   }
 });
 
+describe('overview /compliance/ — the family stamp (P29 deep treatment)', () => {
+  // user verbatim 2026-12-20: "non presentarmi una pagina così vuota dopo che
+  // hai visto come abbiamo fatto le altre" — the overview rises to the sector
+  // stamp: super-hero, family proof section, honest note, closing gradient.
+  const TAGLINE: Record<string, string> = {
+    en: 'Zero adjectives', it: 'Zero aggettivi', de: 'Null Adjektive',
+    fr: 'Zéro adjectif', es: 'Cero adjetivos', pt: 'Zero adjetivos',
+  };
+  const FAMILY_TITLE: Record<string, string> = {
+    en: 'One construction, twenty-nine', it: 'Una costruzione sola, ventinove', de: 'Eine Konstruktion, neunundzwanzig',
+    fr: 'Une seule construction, vingt-neuf', es: 'Una sola construcción, veintinueve', pt: 'Uma só construção, vinte e nove',
+  };
+  const P2_TITLE: Record<string, string> = {
+    en: 'Memory that cannot be rewritten', it: 'Memoria che non si riscrive', de: 'Gedächtnis, das sich nicht umschreiben lässt',
+    fr: 'Une mémoire qui ne se réécrit pas', es: 'Memoria que no se reescribe', pt: 'Memória que não se reescreve',
+  };
+  const P3_TITLE: Record<string, string> = {
+    en: 'The backup is ciphertext', it: 'Il backup è ciphertext', de: 'Das Backup ist Ciphertext',
+    fr: 'La sauvegarde est du ciphertext', es: 'El backup es ciphertext', pt: 'O backup é ciphertext',
+  };
+  const HONEST: Record<string, string> = {
+    en: 'certifications are issued to organizations by auditors', it: 'emesse alle organizzazioni dagli auditor',
+    de: 'werden Organisationen von Auditoren ausgestellt', fr: 'délivrées aux organisations par des auditeurs',
+    es: 'las emiten los auditores para las organizaciones', pt: 'emitidas para organizações por auditores',
+  };
+  const CLOSING: Record<string, string> = {
+    en: 'Mechanisms are built.', it: 'I meccanismi si costruiscono.', de: 'Mechanismen werden gebaut.',
+    fr: 'Les mécanismes se construisent.', es: 'Los mecanismos se construyen.', pt: 'Os mecanismos constroem-se.',
+  };
+  const SEC_TAGLINE: Record<string, string> = {
+    en: 'Every framework demands proof', it: 'Ogni framework chiede una prova', de: 'Jedes Framework verlangt einen Beweis',
+    fr: 'Chaque framework exige une preuve', es: 'Cada framework exige una prueba', pt: 'Cada framework exige uma prova',
+  };
+  const VERDICT: Record<string, string> = {
+    en: 'four answers every framework shares', it: 'quattro risposte che ogni framework condivide',
+    de: 'vier Antworten, die jedes Framework teilt', fr: 'quatre réponses que chaque cadre partage',
+    es: 'cuatro respuestas que cada marco comparte', pt: 'quatro respostas que cada framework partilha',
+  };
+
+  for (const lang of LANGS) {
+    test(`/${lang}/compliance/ carries the stamp: tagline, pillars, honest note, taglines, closing`, async () => {
+      const { status, fragments } = await visibleText(`/${lang}/compliance/`);
+      expect(status).toBe(200);
+      const text = fragments.join(' ');
+      expect(text, 'super-hero tagline missing').toContain(TAGLINE[lang]);
+      expect(text, 'family proof title missing').toContain(FAMILY_TITLE[lang]);
+      expect(text, 'pillar P2 (the stream) missing').toContain(P2_TITLE[lang]);
+      expect(text, 'pillar P3 (the envelope) missing').toContain(P3_TITLE[lang]);
+      expect(text, 'honest family note missing').toContain(HONEST[lang]);
+      expect(text, 'sector tagline missing from elevated headers').toContain(SEC_TAGLINE[lang]);
+      expect(text, 'pillars visual verdict missing').toContain(VERDICT[lang]);
+      expect(text, 'closing thesis missing').toContain(CLOSING[lang]);
+    });
+
+    test(`/${lang}/compliance/ geometry — the family proof renders before the catalog tiles`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/`);
+      const html = await res.text();
+      const iProof = html.indexOf(VERDICT[lang]);
+      const iTiles = html.indexOf(`href="/${lang}/compliance/privacy/#gdpr"`);
+      expect(iProof, 'pillars visual verdict must render').toBeGreaterThan(-1);
+      expect(iTiles, 'the catalog tiles must render').toBeGreaterThan(-1);
+      expect(iProof, 'the family proof must precede the catalog — doctrine first, navigation after').toBeLessThan(iTiles);
+      expect(html, 'the closing block carries the canon attribute').toContain('data-closing');
+    });
+  }
+});
+
 describe('sector page /compliance/privacy/ — super-hero + series of section heroes', () => {
   for (const lang of LANGS) {
     test(`/${lang}/compliance/privacy/ renders 200 with sector hero and all 6 sections`, async () => {
@@ -543,6 +610,176 @@ describe('education sector page — full stamp with the weakest FERPA truth fram
       expect(html).toContain(CLOSING_LINE[lang]);
       const closing = html.slice(html.indexOf('data-closing'));
       expect(closing).toContain('from-sky-500 to-indigo-500');
+    });
+  }
+});
+
+describe('ai-governance sector page — full stamp on the partial-strong truth frame (user 2026-12-20)', () => {
+  const CLOSING_LINE: Record<string, string> = {
+    en: 'The laws are young.',
+    it: 'Le leggi sono giovani.',
+    de: 'Die Gesetze sind jung.',
+    fr: 'Les lois sont jeunes.',
+    es: 'Las leyes son jóvenes.',
+    pt: 'As leis são jovens.',
+  };
+  const ANCHORS = ['ai-act', 'iso-42001', 'iso-23894', 'iso-42005', 'nist-ai-rmf'];
+  for (const lang of LANGS) {
+    test(`/${lang}/compliance/ai-governance/ — 5 sections carry 14+ entries + 5 proof visuals + honest refusal`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/ai-governance/`);
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      const end = html.indexOf('data-closing');
+      const slice = html.slice(0, end === -1 ? undefined : end);
+      for (const a of ANCHORS) {
+        expect(html.includes(`id="${a}"`), `anchor ${a} missing`).toBe(true);
+      }
+      const entries = (slice.match(/data-mechanism=/g) ?? []).length;
+      expect(entries, 'ai-governance must carry >=14 demand→mechanism entries across the 5 sections').toBeGreaterThanOrEqual(14);
+      const proofs = (slice.match(/data-proof=/g) ?? []).length;
+      expect(proofs, 'each of the 5 sections must carry its skeleton proof visual').toBeGreaterThanOrEqual(5);
+      const start = html.indexOf('id="ai-act"');
+      const aiSlice = html.slice(start, end === -1 ? undefined : end);
+      expect(aiSlice, 'the honest scope note must refuse the AI-Act-compliance badge').toContain('AI Act compliant');
+    });
+    test(`/${lang}/compliance/ai-governance/ hero carries the user-ratified tagline — never the rejected purple prose`, async () => {
+      const TAGLINE: Record<string, string> = {
+        en: 'Even AI, the new world, already has its own laws.',
+        it: 'Anche l’AI, il nuovo mondo, ha già le proprie leggi.',
+        de: 'Auch die KI, die neue Welt, hat bereits ihre eigenen Gesetze.',
+        fr: 'Même l’IA, le nouveau monde, a déjà ses propres lois.',
+        es: 'Incluso la IA, el nuevo mundo, ya tiene sus propias leyes.',
+        pt: 'Mesmo a IA, o novo mundo, já tem as suas próprias leis.',
+      };
+      const REJECTED = [
+        'youngest laws on Earth',
+        'più giovani della Terra',
+        'jüngsten Gesetze der Erde',
+        'plus jeunes de la planète',
+        'más jóvenes de la Tierra',
+        'mais jovens da Terra',
+      ];
+      const res = await fetch(`${BASE}/${lang}/compliance/ai-governance/`);
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      expect(html, 'user-ratified tagline missing (P26)').toContain(TAGLINE[lang]);
+      for (const r of REJECTED) {
+        expect(html, `rejected purple-prose tagline still present in ${lang}`).not.toContain(r);
+      }
+    });
+    test(`/${lang}/compliance/ai-governance/ closes with the sector thesis block + CTAs`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/ai-governance/`);
+      const html = await res.text();
+      expect(html).toContain('data-closing');
+      expect(html).toContain(CLOSING_LINE[lang]);
+      const closing = html.slice(html.indexOf('data-closing'));
+      expect(closing).toContain('from-sky-500 to-indigo-500');
+    });
+  }
+});
+
+describe('accessibility sector page — full stamp on the measured-truth frame (user 2026-12-20)', () => {
+  const CLOSING_LINE: Record<string, string> = {
+    en: 'Accessibility is not declared.',
+    it: 'L’accessibilità non si dichiara.',
+    de: 'Barrierefreiheit wird nicht deklariert.',
+    fr: 'L’accessibilité ne se déclare pas.',
+    es: 'La accesibilidad no se declara.',
+    pt: 'A acessibilidade não se declara.',
+  };
+  const ANCHORS = ['wcag', 'vpat', 'section-508', 'en-301-549'];
+  for (const lang of LANGS) {
+    test(`/${lang}/compliance/accessibility/ — 4 sections carry 10+ entries + 4 proof visuals + honest refusal`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/accessibility/`);
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      const end = html.indexOf('data-closing');
+      const slice = html.slice(0, end === -1 ? undefined : end);
+      for (const a of ANCHORS) {
+        expect(html.includes(`id="${a}"`), `anchor ${a} missing`).toBe(true);
+      }
+      const entries = (slice.match(/data-mechanism=/g) ?? []).length;
+      expect(entries, 'accessibility must carry >=10 demand→mechanism entries across the 4 sections').toBeGreaterThanOrEqual(10);
+      const proofs = (slice.match(/data-proof=/g) ?? []).length;
+      expect(proofs, 'each of the 4 sections must carry its skeleton proof visual').toBeGreaterThanOrEqual(4);
+      const start = html.indexOf('id="wcag"');
+      const wcagSlice = html.slice(start, end === -1 ? undefined : end);
+      expect(wcagSlice, 'the honest scope note must refuse the WCAG-compliance badge').toContain('WCAG compliant');
+    });
+    test(`/${lang}/compliance/accessibility/ closes with the sector thesis block + CTAs`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/accessibility/`);
+      const html = await res.text();
+      expect(html).toContain('data-closing');
+      expect(html).toContain(CLOSING_LINE[lang]);
+      const closing = html.slice(html.indexOf('data-closing'));
+      expect(closing).toContain('from-sky-500 to-indigo-500');
+    });
+  }
+});
+
+describe('home + CTO scan-truth alignment — the vera verità frame (user 2026-12-20, P28)', () => {
+  // user verbatim: "diciamo la vera verità che sarà… forniamo solo una VERA
+  // e SOLIDA auto certificazione… se lo facciamo male lo risolveremo ma
+  // diciamo che lo facciamo perché è quello l'intento". The copy asserts the
+  // real self-scan substance; the false literals (every route / every build /
+  // continuously / the phantom scanner) must never come back.
+  const SELF_SCAN: Record<string, string> = {
+    en: 'scans itself',
+    it: 'scansiona se stesso',
+    de: 'scannt sich selbst',
+    fr: 'se scanne lui-même',
+    es: 'se escanea a sí mismo',
+    pt: 'varre-se a si próprio',
+  };
+  const FALSE_HOME: Record<string, string[]> = {
+    en: ['every route, every build', 'runs on every route via axe-core'],
+    it: ['ogni route, ogni build', 'su ogni route tramite axe-core'],
+    de: ['jeder Route, jedem Build', 'auf jeder Route via axe-core'],
+    fr: ['chaque route, chaque build', 'sur chaque route via axe-core'],
+    es: ['cada ruta, cada build', 'en cada ruta vía axe-core'],
+    pt: ['cada rota, cada build', 'em cada rota via axe-core'],
+  };
+  const FALSE_SCANNER: Record<string, string> = {
+    en: 'The compliance scanner checks for common accessibility issues',
+    it: 'Lo scanner di compliance rileva i problemi',
+    de: 'Der Compliance-Scanner prüft',
+    fr: 'Le scanner de compliance détecte',
+    es: 'El scanner de compliance detecta',
+    pt: 'O scanner de compliance deteta',
+  };
+  const FALSE_CADENCE: Record<string, string> = {
+    en: 'on every build',
+    it: 'a ogni build',
+    de: 'bei jedem Build',
+    fr: 'à chaque build',
+    es: 'en cada build',
+    pt: 'em cada build',
+  };
+  const SELF_CERT: Record<string, string> = {
+    en: 'self-certification',
+    it: 'auto-certificazione',
+    de: 'Selbstzertifizierung',
+    fr: 'auto-certification',
+    es: 'autocertificación',
+    pt: 'autocertificação',
+  };
+  for (const lang of LANGS) {
+    test(`/${lang}/ home — the false scan literals never render (guard; home is ratified untouched)`, async () => {
+      const res = await fetch(`${BASE}/${lang}/`);
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      for (const frag of FALSE_HOME[lang]) {
+        expect(html, `false literal must never render on the home: ${frag}`).not.toContain(frag);
+      }
+    });
+    test(`/${lang}/use-cases/cto/ — self-certification truth present, phantom scanner + false cadence absent`, async () => {
+      const res = await fetch(`${BASE}/${lang}/use-cases/cto/`);
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      expect(html, 'the self-scan truth must open the answer').toContain(SELF_SCAN[lang]);
+      expect(html, 'the self-certification frame must be on the CTO page').toContain(SELF_CERT[lang]);
+      expect(html, 'the phantom scanner claim must be gone').not.toContain(FALSE_SCANNER[lang]);
+      expect(html, 'the false build-cadence claim must be gone').not.toContain(FALSE_CADENCE[lang]);
     });
   }
 });

@@ -7,6 +7,13 @@ import Head from '../../../components/astro/Head.astro';
 import TopBanner from '../../../components/astro/TopBanner.astro';
 import Nav from '../../../components/astro/Nav.astro';
 import Footer from '../../../components/astro/Footer.astro';
+import BackofficeDayOneProof from '../../../components/use-cases/visionary/backoffice-day-one-proof.astro';
+import AlonewareProof from '../../../components/use-cases/visionary/aloneware-proof.astro';
+import PrivateAiProof from '../../../components/use-cases/visionary/private-ai-proof.astro';
+import RunwayMathProof from '../../../components/use-cases/visionary/runway-math-proof.astro';
+import InvestorReadyProof from '../../../components/use-cases/visionary/investor-ready-proof.astro';
+import TenantRoadmapProof from '../../../components/use-cases/visionary/tenant-roadmap-proof.astro';
+import MitYoursProof from '../../../components/use-cases/visionary/mit-yours-proof.astro';
 import '../../../styles/global.css';
 
 export const prerender = true;
@@ -69,6 +76,14 @@ const prevPersonaHref = `${useCasesHref}soc-team/`;
           </div>
         </div>
       </section>
+
+      <BackofficeDayOneProof lang={langCode} />
+      <AlonewareProof lang={langCode} />
+      <PrivateAiProof lang={langCode} />
+      <RunwayMathProof lang={langCode} />
+      <InvestorReadyProof lang={langCode} />
+      <TenantRoadmapProof lang={langCode} />
+      <MitYoursProof lang={langCode} />
 
       <section class="px-6 pb-16">
         <div class="mx-auto max-w-5xl">

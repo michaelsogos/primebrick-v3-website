@@ -1,0 +1,466 @@
+---
+/**
+ * Tenant-roadmap proof — cto canonical section 6.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ *
+ * The honesty section — same truth as the visionary lane, CTO voice.
+ * Census-verified (arch-multi-tenancy.md + the visionary lane receipts):
+ *   - TRUE TODAY: the organization key is resolved at every sign-in and
+ *     rides every internal request to every service — production code
+ *   - PLANNED: enforcement in the data layer — automatic filtering that
+ *     isolates one organization's records from another's, tracked in the
+ *     dedicated architecture plan; the acceptance invariant is tenant A
+ *     cannot read tenant B's records through any route, verified over HTTP
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'Multi-tenant: it is here —',
+  titlePost: ' and it becomes physically enforced.',
+  hook: 'Every growing product meets the same question: can one deployment serve many organizations, each sealed in its own data? Here the answer is yes, today — multi-tenant is production code, not a roadmap item.',
+  para: 'Organizations are audited first-class entities, and the tenant key — resolved at every sign-in — rides every internal request: your data scopes per organization from day one, because the platform was born tenant-native. What remains on the roadmap is a single layer: enforcement in the data layer, making isolation a physical property of every query instead of a discipline.',
+  facts: [
+    {
+      lead: 'True today: organizations are first-class.',
+      body: 'Every user belongs to an organization, mirrored as an audited entity with an opaque internal key — never external identifiers in your audit fields. Multi-tenant structure is not an add-on here: it is the shape of the identity layer itself.',
+    },
+    {
+      lead: 'True today: the tenant key rides every request.',
+      body: 'The SDK contract names it verbatim — "the platform tenant key": resolved at auth time, consumed by every downstream service for tenant scoping. Your product entities scope per organization with the key the platform hands you — production code, not a plan.',
+    },
+    {
+      lead: 'Planned: enforcement that cannot be switched off.',
+      body: 'The upgrade ahead: every query automatically filtered on the tenant key — isolation as a physical property of the query itself, never as programmer discipline. Invariant-enforced, not convention — the difference between "we are careful" and "it cannot happen".',
+    },
+    {
+      lead: 'The acceptance test is already written.',
+      body: 'The plan\u2019s invariant: tenant A cannot read tenant B\u2019s records — in no route, verified over HTTP. You do not have to take the roadmap on faith: its definition of done is a test you can read today.',
+    },
+    {
+      lead: 'Why the road is short.',
+      body: 'Isolation retrofitted means rewriting authentication, transport and data together. Here the first two are already done by design — what remains is one layer, not three. Your architecture decision today does not become your rewrite tomorrow.',
+    },
+    {
+      lead: 'What this means for your roadmap.',
+      body: 'If SaaS is in your future, you can put the multi-tenant transition on your own roadmap with a realistic shape — what exists, what is planned, what it takes — instead of discovering the truth in the year you need it most.',
+    },
+  ],
+  road: {
+    todayBadge: 'IN PRODUCTION TODAY',
+    plannedBadge: 'PLANNED',
+    m1title: 'Multi-tenant organizations — tenant key in every request',
+    m1note: 'Sign-in resolves the organization; the key rides every internal call — production today',
+    m2title: 'Automatic tenant filtering in the data layer',
+    m2note: 'Every query scoped per organization — isolation as a physical property',
+    m3title: 'The acceptance invariant',
+    m3note: 'Tenant A cannot read tenant B\u2019s records — in no route, verified over HTTP',
+  },
+};
+const itCopy = {
+  titleAccent: 'Multi-tenant: c\u2019è —',
+  titlePost: ' e l\u2019isolamento diventa fisico.',
+  hook: 'Ogni prodotto che cresce incontra la stessa domanda: un deployment solo può servire molte organizzazioni, ognuna sigillata nei propri dati? Qui la risposta è sì, oggi — il multi-tenant è codice di produzione, non un elemento di roadmap.',
+  para: 'Le organizzazioni sono entità auditate di prima classe, e la chiave tenant — risolta a ogni login — viaggia in ogni richiesta interna: i tuoi dati scopano per organizzazione fin dal primo giorno, perché la piattaforma è nata tenant-native. Ciò che resta in roadmap è un layer solo: l\u2019enforcement nel data layer, che rende l\u2019isolamento una proprietà fisica di ogni query invece che una disciplina.',
+  facts: [
+    {
+      lead: 'Vero oggi: le organizzazioni sono first-class.',
+      body: 'Ogni utente appartiene a un\u2019organizzazione, mirrorata come entità auditata con chiave interna opaca — mai identificatori esterni nei tuoi campi di audit. La struttura multi-tenant non è un add-on qui: è la forma del layer di identità stesso.',
+    },
+    {
+      lead: 'Vero oggi: la chiave tenant viaggia in ogni richiesta.',
+      body: 'Il contratto SDK la nomina verbatim — "the platform tenant key": risolta al auth-time, consumata da ogni servizio a valle per il tenant scoping. Le entità del tuo prodotto scopano per organizzazione con la chiave che la piattaforma ti consegna — codice di produzione, non un piano.',
+    },
+    {
+      lead: 'Pianificato: enforcement che non si può spegnere.',
+      body: 'L\u2019upgrade davanti: ogni query filtrata automaticamente sulla chiave tenant — l\u2019isolamento come proprietà fisica della query stessa, mai come disciplina del programmatore. Enforced per invariante, non convenzione — la differenza tra "siamo attenti" e "non può succedere".',
+    },
+    {
+      lead: 'Il test di accettazione è già scritto.',
+      body: 'L\u2019invariante del piano: il tenant A non può leggere i record del tenant B — in nessuna rotta, verificato via HTTP. Non devi prendere la roadmap sulla fiducia: la sua definizione di fatto è un test che puoi leggere oggi.',
+    },
+    {
+      lead: 'Perché la strada è corta.',
+      body: 'L\u2019isolamento adattato dopo significa riscrivere autenticazione, trasporto e dati insieme. Qui i primi due sono già fatti per design — quello che resta è un layer, non tre. La tua decisione di architettura oggi non diventa la tua riscrittura domani.',
+    },
+    {
+      lead: 'Cosa significa per la tua roadmap.',
+      body: 'Se il SaaS è nel tuo futuro, puoi mettere la transizione multi-tenant sulla tua roadmap con una forma realistica — cosa esiste, cosa è pianificato, cosa serve — invece di scoprire la verità nell\u2019anno in cui ne hai più bisogno.',
+    },
+  ],
+  road: {
+    todayBadge: 'IN PRODUZIONE OGGI',
+    plannedBadge: 'PIANIFICATO',
+    m1title: 'Organizzazioni multi-tenant — chiave tenant in ogni richiesta',
+    m1note: 'Il login risolve l\u2019organizzazione; la chiave viaggia in ogni chiamata interna — produzione oggi',
+    m2title: 'Filtro tenant automatico nel data layer',
+    m2note: 'Ogni query filtrata per organizzazione — isolamento come proprietà fisica',
+    m3title: 'L\u2019invariante di accettazione',
+    m3note: 'Il tenant A non può leggere i record del tenant B — in nessuna rotta, verificato via HTTP',
+  },
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'Multi-Tenant: es ist da —',
+  titlePost: ' und es wird physisch erzwungen.',
+  hook: 'Jedes wachsende Produkt trifft dieselbe Frage: kann ein einziges Deployment viele Organisationen bedienen, jede in ihren eigenen Daten versiegelt? Hier lautet die Antwort ja, heute — Multi-Tenant ist Produktionscode, kein Roadmap-Element.',
+  para: 'Organisationen sind auditierte First-Class-Entities, und der Tenant-Key — bei jedem Login aufgelöst — reist in jeder internen Anfrage mit: deine Daten scopen pro Organisation vom ersten Tag an, weil die Plattform tenant-native geboren wurde. Was in der Roadmap bleibt, ist ein einziger Layer: die Erzwingung im Data-Layer, die Isolation zu einer physischen Eigenschaft jeder Query macht statt zu einer Disziplin.',
+  facts: [
+    {
+      lead: 'Heute wahr: Organisationen sind First-Class.',
+      body: 'Jeder Benutzer gehört zu einer Organisation, gespiegelt als auditierte Entity mit opaquem internem Schlüssel — niemals externe Identifikatoren in deinen Audit-Feldern. Multi-Tenant-Struktur ist hier kein Add-on: sie ist die Form des Identity-Layers selbst.',
+    },
+    {
+      lead: 'Heute wahr: der Tenant-Key reist in jeder Anfrage.',
+      body: 'Der SDK-Vertrag benennt ihn wörtlich — "the platform tenant key": zur Auth-Zeit aufgelöst, von jedem nachgelagerten Service für das Tenant-Scoping konsumiert. Die Entities deines Produkts scopen pro Organisation mit dem Schlüssel, den die Plattform dir übergibt — Produktionscode, kein Plan.',
+    },
+    {
+      lead: 'Geplant: Erzwingung, die sich nicht abschalten lässt.',
+      body: 'Das kommende Upgrade: jede Query automatisch auf den Tenant-Key gefiltert — Isolation als physische Eigenschaft der Query selbst, niemals als Programmierer-Disziplin. Per Invariante erzwungen, nicht Konvention — der Unterschied zwischen "wir sind vorsichtig" und "es kann nicht passieren".',
+    },
+    {
+      lead: 'Der Akzeptanztest ist bereits geschrieben.',
+      body: 'Die Invariante des Plans: Tenant A kann die Records von Tenant B nicht lesen — in keiner Route, über HTTP verifiziert. Du musst die Roadmap nicht auf Vertrauen nehmen: ihre Definition von fertig ist ein Test, den du heute lesen kannst.',
+    },
+    {
+      lead: 'Warum der Weg kurz ist.',
+      body: 'Nachträglich eingebaute Isolation bedeutet, Authentifizierung, Transport und Daten zusammen neu zu schreiben. Hier sind die ersten beiden bereits by design erledigt — was bleibt, ist ein Layer, nicht drei. Deine Architekturentscheidung heute wird nicht dein Rewrite morgen.',
+    },
+    {
+      lead: 'Was das für deine Roadmap bedeutet.',
+      body: 'Wenn SaaS in deiner Zukunft liegt, kannst du den Multi-Tenant-Übergang mit einer realistischen Form auf deine eigene Roadmap setzen — was existiert, was geplant ist, was es braucht — statt die Wahrheit in dem Jahr zu entdecken, in dem du sie am meisten brauchst.',
+    },
+  ],
+  road: {
+    todayBadge: 'HEUTE IN PRODUKTION',
+    plannedBadge: 'GEPLANT',
+    m1title: 'Multi-Tenant-Organisationen — Tenant-Key in jeder Anfrage',
+    m1note: 'Der Login löst die Organisation auf; der Schlüssel reist in jedem internen Call — heute in Produktion',
+    m2title: 'Automatischer Tenant-Filter im Data-Layer',
+    m2note: 'Jede Query pro Organisation gefiltert — Isolation als physische Eigenschaft',
+    m3title: 'Die Akzeptanz-Invariante',
+    m3note: 'Tenant A kann die Records von Tenant B nicht lesen — in keiner Route, über HTTP verifiziert',
+  },
+};
+const esCopy: CopyShape = {
+  titleAccent: 'Multi-tenant: está aquí —',
+  titlePost: ' y se vuelve físicamente impuesto.',
+  hook: 'Todo producto que crece encuentra la misma pregunta: ¿puede un solo despliegue servir a muchas organizaciones, cada una sellada en sus propios datos? Aquí la respuesta es sí, hoy — el multi-tenant es código de producción, no un elemento de roadmap.',
+  para: 'Las organizaciones son entidades auditadas de primera clase, y la clave tenant — resuelta en cada login — viaja en cada petición interna: tus datos escopan por organización desde el primer día, porque la plataforma nació tenant-native. Lo que queda en roadmap es una sola capa: el enforcement en la capa de datos, que convierte el aislamiento en una propiedad física de cada query en vez de una disciplina.',
+  facts: [
+    {
+      lead: 'Verdad hoy: las organizaciones son first-class.',
+      body: 'Cada usuario pertenece a una organización, espejada como entidad auditada con una clave interna opaca — nunca identificadores externos en tus campos de auditoría. La estructura multi-tenant no es un add-on aquí: es la forma de la capa de identidad misma.',
+    },
+    {
+      lead: 'Verdad hoy: la clave tenant viaja en cada petición.',
+      body: 'El contrato SDK la nombra verbatim — "the platform tenant key": resuelta en tiempo de auth, consumida por cada servicio downstream para el tenant scoping. Las entidades de tu producto escopan por organización con la clave que la plataforma te entrega — código de producción, no un plan.',
+    },
+    {
+      lead: 'Planificado: enforcement que no se puede apagar.',
+      body: 'La mejora por delante: cada query filtrada automáticamente sobre la clave tenant — el aislamiento como propiedad física de la query misma, nunca como disciplina del programador. Enforced por invariante, no convención — la diferencia entre "somos cuidadosos" y "no puede pasar".',
+    },
+    {
+      lead: 'El test de aceptación ya está escrito.',
+      body: 'La invariante del plan: el tenant A no puede leer los registros del tenant B — en ninguna ruta, verificado sobre HTTP. No tienes que tomar la roadmap por fe: su definición de hecho es un test que puedes leer hoy.',
+    },
+    {
+      lead: 'Por qué el camino es corto.',
+      body: 'El aislamiento adaptado después significa reescribir autenticación, transporte y datos juntos. Aquí los dos primeros ya están hechos por diseño — lo que queda es una capa, no tres. Tu decisión de arquitectura hoy no se convierte en tu reescritura mañana.',
+    },
+    {
+      lead: 'Lo que significa para tu roadmap.',
+      body: 'Si el SaaS está en tu futuro, puedes poner la transición multi-tenant en tu propia roadmap con una forma realista — qué existe, qué está planificado, qué hace falta — en lugar de descubrir la verdad en el año en que más la necesitas.',
+    },
+  ],
+  road: {
+    todayBadge: 'EN PRODUCCIÓN HOY',
+    plannedBadge: 'PLANIFICADO',
+    m1title: 'Organizaciones multi-tenant — clave tenant en cada petición',
+    m1note: 'El login resuelve la organización; la clave viaja en cada llamada interna — producción hoy',
+    m2title: 'Filtro tenant automático en la capa de datos',
+    m2note: 'Cada query filtrada por organización — aislamiento como propiedad física',
+    m3title: 'La invariante de aceptación',
+    m3note: 'El tenant A no puede leer los registros del tenant B — en ninguna ruta, verificado sobre HTTP',
+  },
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'Multi-tenant: está aqui —',
+  titlePost: ' e torna-se fisicamente imposto.',
+  hook: 'Todo produto que cresce encontra a mesma pergunta: pode um único deployment servir muitas organizações, cada uma selada nos seus próprios dados? Aqui a resposta é sim, hoje — o multi-tenant é código de produção, não um elemento de roadmap.',
+  para: 'As organizações são entidades auditadas de primeira classe, e a chave tenant — resolvida em cada login — viaja em cada pedido interno: os seus dados escopam por organização desde o primeiro dia, porque a plataforma nasceu tenant-native. O que fica na roadmap é uma só camada: o enforcement na camada de dados, que torna o isolamento uma propriedade física de cada query em vez de uma disciplina.',
+  facts: [
+    {
+      lead: 'Verdade hoje: as organizações são first-class.',
+      body: 'Cada utilizador pertence a uma organização, espelhada como entidade auditada com uma chave interna opaca — nunca identificadores externos nos seus campos de auditoria. A estrutura multi-tenant não é um add-on aqui: é a forma da própria camada de identidade.',
+    },
+    {
+      lead: 'Verdade hoje: a chave tenant viaja em cada pedido.',
+      body: 'O contrato SDK nomeia-a verbatim — "the platform tenant key": resolvida em tempo de auth, consumida por cada serviço downstream para o tenant scoping. As entidades do seu produto escopam por organização com a chave que a plataforma lhe entrega — código de produção, não um plano.',
+    },
+    {
+      lead: 'Planeado: enforcement que não se pode desligar.',
+      body: 'O upgrade à frente: cada query filtrada automaticamente sobre a chave tenant — o isolamento como propriedade física da própria query, nunca como disciplina do programador. Enforced por invariante, não convenção — a diferença entre "somos cuidadosos" e "não pode acontecer".',
+    },
+    {
+      lead: 'O teste de aceitação já está escrito.',
+      body: 'A invariante do plano: o tenant A não pode ler os registos do tenant B — em nenhuma rota, verificado sobre HTTP. Não tem de tomar a roadmap na fé: a sua definição de feito é um teste que pode ler hoje.',
+    },
+    {
+      lead: 'Porque o caminho é curto.',
+      body: 'O isolamento adaptado depois significa reescrever autenticação, transporte e dados juntos. Aqui os dois primeiros já estão feitos por design — o que fica é uma camada, não três. A sua decisão de arquitetura hoje não se torna a sua reescrita amanhã.',
+    },
+    {
+      lead: 'O que significa para a sua roadmap.',
+      body: 'Se o SaaS está no seu futuro, pode pôr a transição multi-tenant na sua própria roadmap com uma forma realista — o que existe, o que está planeado, o que é preciso — em vez de descobrir a verdade no ano em que mais precisa dela.',
+    },
+  ],
+  road: {
+    todayBadge: 'EM PRODUÇÃO HOJE',
+    plannedBadge: 'PLANEADO',
+    m1title: 'Organizações multi-tenant — chave tenant em cada pedido',
+    m1note: 'O login resolve a organização; a chave viaja em cada chamada interna — produção hoje',
+    m2title: 'Filtro tenant automático na camada de dados',
+    m2note: 'Cada query filtrada por organização — isolamento como propriedade física',
+    m3title: 'A invariante de aceitação',
+    m3note: 'O tenant A não pode ler os registos do tenant B — em nenhuma rota, verificado sobre HTTP',
+  },
+};
+const frCopy: CopyShape = {
+  titleAccent: 'Multi-tenant : il est là —',
+  titlePost: ' et il devient physiquement imposé.',
+  hook: 'Tout produit qui grandit rencontre la même question : un seul déploiement peut-il servir plusieurs organisations, chacune scellée dans ses propres données ? Ici la réponse est oui, aujourd\u2019hui — le multi-tenant est du code de production, pas un élément de roadmap.',
+  para: 'Les organisations sont des entités auditées de première classe, et la clé tenant — résolue à chaque login — voyage dans chaque requête interne : tes données scopent par organisation dès le premier jour, parce que la plateforme est née tenant-native. Ce qui reste en roadmap est une seule couche : l\u2019enforcement dans la couche de données, qui fait de l\u2019isolation une propriété physique de chaque requête plutôt qu\u2019une discipline.',
+  facts: [
+    {
+      lead: 'Vrai aujourd\u2019hui : les organisations sont first-class.',
+      body: 'Chaque utilisateur appartient à une organisation, miroitée comme entité auditée avec une clé interne opaque — jamais d\u2019identifiants externes dans tes champs d\u2019audit. La structure multi-tenant n\u2019est pas un add-on ici : c\u2019est la forme de la couche d\u2019identité elle-même.',
+    },
+    {
+      lead: 'Vrai aujourd\u2019hui : la clé tenant voyage dans chaque requête.',
+      body: 'Le contrat SDK la nomme verbatim — "the platform tenant key" : résolue au moment de l\u2019auth, consommée par chaque service en aval pour le tenant scoping. Les entités de ton produit scopent par organisation avec la clé que la plateforme te remet — du code de production, pas un plan.',
+    },
+    {
+      lead: 'Planifié : un enforcement qui ne peut pas s\u2019éteindre.',
+      body: 'L\u2019upgrade devant : chaque requête filtrée automatiquement sur la clé tenant — l\u2019isolation comme propriété physique de la requête elle-même, jamais comme discipline du programmeur. Enforcé par invariante, pas par convention — la différence entre "nous sommes prudents" et "ça ne peut pas arriver".',
+    },
+    {
+      lead: 'Le test d\u2019acceptation est déjà écrit.',
+      body: 'L\u2019invariante du plan : le tenant A ne peut pas lire les enregistrements du tenant B — dans aucune route, vérifié via HTTP. Tu n\u2019as pas à prendre la roadmap sur la foi : sa définition de fini est un test que tu peux lire aujourd\u2019hui.',
+    },
+    {
+      lead: 'Pourquoi le chemin est court.',
+      body: 'L\u2019isolation adaptée après coup signifie réécrire authentification, transport et données ensemble. Ici les deux premiers sont déjà faits par design — ce qui reste est une couche, pas trois. Ta décision d\u2019architecture aujourd\u2019hui ne devient pas ta réécriture demain.',
+    },
+    {
+      lead: 'Ce que cela signifie pour ta roadmap.',
+      body: 'Si le SaaS est dans ton futur, tu peux mettre la transition multi-tenant sur ta propre roadmap avec une forme réaliste — ce qui existe, ce qui est planifié, ce qu\u2019il faut — au lieu de découvrir la vérité l\u2019année où tu en as le plus besoin.',
+    },
+  ],
+  road: {
+    todayBadge: 'EN PRODUCTION AUJOURD\u2019HUI',
+    plannedBadge: 'PLANIFIÉ',
+    m1title: 'Organisations multi-tenant — clé tenant dans chaque requête',
+    m1note: 'Le login résout l\u2019organisation ; la clé voyage dans chaque appel interne — production aujourd\u2019hui',
+    m2title: 'Filtre tenant automatique dans la couche de données',
+    m2note: 'Chaque requête filtrée par organisation — isolation comme propriété physique',
+    m3title: 'L\u2019invariante d\u2019acceptation',
+    m3note: 'Le tenant A ne peut pas lire les enregistrements du tenant B — dans aucune route, vérifié via HTTP',
+  },
+};
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+const road = copy.road;
+---
+
+<section class="px-6 py-24" data-proof="tenant-roadmap">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #f472b6, #db2777); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(244, 114, 182, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the roadmap visual: the time tense is in the design -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="tenant-roadmap">
+
+        <div class="road" data-roadmap>
+          <div class="mile mile-today" data-roadmap-state="today">
+            <div class="mile-head">
+              <span class="mile-badge badge-today">{road.todayBadge}</span>
+              <span class="mile-dot dot-today"></span>
+            </div>
+            <div class="mile-title">{road.m1title}</div>
+            <div class="mile-note">{road.m1note}</div>
+          </div>
+
+          <div class="road-link" aria-hidden="true"></div>
+
+          <div class="mile mile-planned" data-roadmap-state="planned">
+            <div class="mile-head">
+              <span class="mile-badge badge-planned">{road.plannedBadge}</span>
+              <span class="mile-dot dot-planned"></span>
+            </div>
+            <div class="mile-title">{road.m2title}</div>
+            <div class="mile-note">{road.m2note}</div>
+          </div>
+
+          <div class="road-link" aria-hidden="true"></div>
+
+          <div class="mile mile-planned" data-roadmap-state="planned">
+            <div class="mile-head">
+              <span class="mile-badge badge-planned">{road.plannedBadge}</span>
+              <span class="mile-dot dot-planned"></span>
+            </div>
+            <div class="mile-title">{road.m3title}</div>
+            <div class="mile-note">{road.m3note}</div>
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .proof-facts {
+    margin: 2rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+  }
+  .rec-stage {
+    font-size: 2.95cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+  }
+
+  .road {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .mile {
+    border-radius: 2.73cqi;
+    padding: 3.18cqi 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 1.36cqi;
+  }
+  .mile-today {
+    border: 1.5px solid rgba(52, 211, 153, 0.55);
+    background: rgba(6, 78, 59, 0.18);
+  }
+  .mile-planned {
+    border: 1.5px dashed rgba(148, 163, 184, 0.4);
+    background: rgba(15, 23, 42, 0.45);
+  }
+  .mile-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .mile-badge {
+    font-family: ui-monospace, monospace;
+    font-size: 2.16cqi;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    padding: 0.45cqi 1.82cqi;
+    border-radius: 227.05cqi;
+  }
+  .badge-today {
+    background: rgba(52, 211, 153, 0.2);
+    color: #34d399;
+  }
+  .badge-planned {
+    background: rgba(148, 163, 184, 0.14);
+    color: #94a3b8;
+  }
+  .mile-dot {
+    width: 2.27cqi;
+    height: 2.27cqi;
+    border-radius: 227.05cqi;
+  }
+  .dot-today {
+    background: #34d399;
+    box-shadow: 0 0 2.27cqi rgba(52, 211, 153, 0.7);
+  }
+  .dot-planned {
+    background: transparent;
+    border: 1.5px solid rgba(148, 163, 184, 0.5);
+  }
+  .mile-title {
+    font-size: 3.07cqi;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+  .mile-planned .mile-title {
+    color: #94a3b8;
+  }
+  .mile-note {
+    font-family: ui-monospace, monospace;
+    font-size: 2.39cqi;
+    line-height: 1.5;
+    color: #64748b;
+  }
+
+  .road-link {
+    width: 0.45cqi;
+    height: 3.18cqi;
+    margin-left: 5.45cqi;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(148, 163, 184, 0.4) 0 0.68cqi,
+      transparent 0.68cqi 1.36cqi
+    );
+  }
+</style>

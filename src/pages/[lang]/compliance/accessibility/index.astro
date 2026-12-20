@@ -1,11 +1,33 @@
 ---
 /**
- * Accessibility — L2 sector page (2-level IA, user-ratified Part P 2026-12-18).
- * Thin route wrapper: the anatomy lives in the shared SectorPage template —
- * the exact replica of the privacy reference aesthetic. Final artifact ×6.
+ * Accessibility — the L2 sector page, full stamp (user 2026-12-20: "perfetta
+ * avanti il prossimo") — the LAST sector page. Anatomy replicated from the
+ * ratified stamp: super-hero closing with home-canon CTAs, then the four
+ * acronym sections — hero + demand→mechanism entries within the BINDING
+ * measured-truth frame (plan P27 / I7: the axe-scan/VPAT pipeline is real
+ * and public, and precisely because real it shows the warts — dated report,
+ * 73 violations visible, manual scans, ~50/86 automated coverage; the
+ * scopeNotes refuse «WCAG compliant» ×6 and teach the reader to check the
+ * date on every vendor's VPAT), one skeleton proof visual each, then the
+ * closing thesis block: accessibility is not declared, it is measured.
+ * Cyan sector accent. Final artifact ×6.
  */
 import { LANGUAGES, type LangCode } from '../../../../i18n/translations';
-import SectorPage from '../../../../components/compliance/sector-page.astro';
+import { getComplianceCopy, type ComplianceKey } from '../../../../i18n/compliance';
+import { getSectorHeroCopy } from '../../../../i18n/compliance/copy-sector-heroes';
+import { getAccessibilitySectionsCopy, type AccessibilitySectionKey } from '../../../../i18n/compliance/copy-accessibility-sections';
+import { getAccessibilityClosingCopy } from '../../../../i18n/compliance/copy-accessibility-closing';
+import Head from '../../../../components/astro/Head.astro';
+import TopBanner from '../../../../components/astro/TopBanner.astro';
+import Nav from '../../../../components/astro/Nav.astro';
+import Footer from '../../../../components/astro/Footer.astro';
+import MechanismEntries from '../../../../components/compliance/mechanism-entries.astro';
+import AxeScanProof from '../../../../components/compliance/axe-scan-proof.astro';
+import VpatPipelineProof from '../../../../components/compliance/vpat-pipeline-proof.astro';
+import SnapshotTagsProof from '../../../../components/compliance/snapshot-tags-proof.astro';
+import CoverageSplitProof from '../../../../components/compliance/coverage-split-proof.astro';
+import { translations } from '../../../../i18n/translations';
+import '../../../../styles/global.css';
 
 export const prerender = true;
 
@@ -15,8 +37,135 @@ export function getStaticPaths() {
   }));
 }
 
+const SECTION_VISUALS = {
+  wcag: AxeScanProof,
+  vpat: VpatPipelineProof,
+  'section-508': SnapshotTagsProof,
+  'en-301-549': CoverageSplitProof,
+} as const;
+
 const { lang } = Astro.params;
 const langCode = (lang ?? 'en') as LangCode;
+const t = translations[langCode] ?? translations.en;
+const cc = getComplianceCopy(langCode);
+const hero = getSectorHeroCopy(langCode, 'accessibility')!;
+const sectionsCopy = getAccessibilitySectionsCopy(langCode);
+const closing = getAccessibilityClosingCopy(langCode);
+const sector = cc.sectors['accessibility'];
+const isEn = langCode === 'en';
+const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
+
+const MEMBERS: { key: AccessibilitySectionKey; anchor: string }[] = [
+  { key: 'wcag', anchor: 'wcag' },
+  { key: 'vpat', anchor: 'vpat' },
+  { key: 'section-508', anchor: 'section-508' },
+  { key: 'en-301-549', anchor: 'en-301-549' },
+];
+
+const metaTitles: Record<LangCode, string> = {
+  en: 'PrimeBrick — Accessibility compliance',
+  it: 'PrimeBrick — Compliance accessibilità',
+  de: 'PrimeBrick — Barrierefreiheits-Compliance',
+  fr: 'PrimeBrick — Conformité accessibilité',
+  es: 'PrimeBrick — Cumplimiento de accesibilidad',
+  pt: 'PrimeBrick — Conformidade de acessibilidade',
+};
 ---
 
-<SectorPage lang={langCode} sector="accessibility" />
+<!doctype html>
+<html lang={langCode}>
+  <head>
+    <Head lang={langCode} title={metaTitles[langCode] ?? metaTitles.en} description={hero.intro} pagePath="compliance/accessibility" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[120px]"></div>
+      <div class="absolute top-1/2 -right-40 h-[400px] w-[400px] rounded-full bg-indigo-500/10 blur-[100px]"></div>
+      <div class="absolute bottom-0 -left-40 h-[400px] w-[400px] rounded-full bg-sky-500/10 blur-[100px]"></div>
+    </div>
+
+    <TopBanner text={t.banner.text} href={investorsHref} />
+    <Nav currentLang={langCode} activeCompliance="accessibility" />
+
+    <main class="relative z-10">
+      {/* ═══ SUPER-HERO — sector-level identity; closes with the CTAs ═══ */}
+      <section class="px-6 pt-20 pb-16">
+        <div class="mx-auto max-w-5xl">
+          <p class="font-mono text-xs tracking-widest text-cyan-400/80 uppercase">{hero.eyebrow}</p>
+          <h1 class="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{sector.name}</h1>
+          <p class="mt-6 max-w-3xl text-2xl font-medium text-cyan-300">{hero.tagline}</p>
+          <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">{hero.intro}</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href={`/${langCode}/contact/`}
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              {t.nav.contact}
+            </a>
+            <a
+              href="https://docs.primebrick.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neutral-100 to-neutral-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:from-white hover:to-neutral-300 hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /><path d="M16 12h2" /><path d="M16 8h2" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /><path d="M6 12h2" /><path d="M6 8h2" /></svg>
+              {t.finalCta.ctaDocs}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ SECTIONS: four acronyms — hero + demand→mechanism entries + proof visual ═══ */}
+      {
+        MEMBERS.map((member) => {
+          const tile = cc.tiles[member.key as ComplianceKey];
+          const Visual = SECTION_VISUALS[member.key];
+          const content = sectionsCopy.sections[member.key];
+          return (
+            <div id={member.anchor} class="scroll-mt-24 border-t border-slate-800/70">
+              <section class="px-6 pt-16 pb-2">
+                <div class="mx-auto max-w-5xl">
+                  <h2 class="text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">{tile.name}</h2>
+                  <p class="mt-6 max-w-3xl text-xl font-medium text-cyan-300/90">{tile.tagline}</p>
+                  <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-400">{tile.desc}</p>
+                </div>
+              </section>
+              <MechanismEntries entries={content.entries} whatLabel={sectionsCopy.whatLabel} howLabel={sectionsCopy.howLabel} scopeNote={content.scopeNote} refClass="text-cyan-400" />
+              <Visual lang={langCode} />
+            </div>
+          );
+        })
+      }
+
+      {/* ═══ CLOSING — the thesis lands, the page never strands the reader ═══ */}
+      <section class="border-t border-slate-800/70 px-6 py-24" data-closing>
+        <div class="mx-auto max-w-4xl text-center">
+          <p class="text-3xl font-bold leading-snug sm:text-4xl md:text-5xl" style="background-image:linear-gradient(to right,#67e8f9,#f0abfc 50%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent">
+            {closing.line1}<br />{closing.line2}
+          </p>
+          <p class="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-slate-400">{closing.support}</p>
+          <div class="mt-10 flex flex-wrap justify-center gap-4">
+            <a
+              href={`/${langCode}/contact/`}
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              {t.nav.contact}
+            </a>
+            <a
+              href="https://docs.primebrick.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neutral-100 to-neutral-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:from-white hover:to-neutral-300 hover:scale-105"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /><path d="M16 12h2" /><path d="M16 8h2" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /><path d="M6 12h2" /><path d="M6 8h2" /></svg>
+              {t.finalCta.ctaDocs}
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer currentLang={langCode} />
+  </body>
+</html>

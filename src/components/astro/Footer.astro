@@ -1,6 +1,8 @@
 ---
 import { translations, type LangCode } from '../../i18n/translations';
 import { getPersonasCopy } from '../../i18n/use-cases';
+import { getComplianceCopy } from '../../i18n/compliance';
+import { SECTOR_ORDER, SECTOR_SLUG } from '../../i18n/compliance/sectors';
 import GitHubIcon from '../GitHubIcon.astro';
 import FinalCta from './final-cta.astro';
 import pkg from '../../../package.json';
@@ -49,13 +51,24 @@ const personaLinks = [
   { href: `${useCasesHref}developer/`, label: footerPersonas['developer'].name },
   { href: `${useCasesHref}soc-team/`, label: footerPersonas['soc-team'].name },
 ];
+
+// Compliance column — the same ×6 single source of truth the megamenu
+// consumes (SECTOR_ORDER/SECTOR_SLUG + getComplianceCopy). User report
+// 2026-12-20: the whole compliance section was missing from the footer
+// sitemap while its 8 routes were live and indexed.
+const complianceHref = isEn ? '/en/compliance/' : `/${langCode}/compliance/`;
+const cc = getComplianceCopy(langCode);
+const sectorLinks = SECTOR_ORDER.map((sector) => ({
+  href: `${complianceHref}${SECTOR_SLUG[sector]}/`,
+  label: cc.sectors[sector].name,
+}));
 ---
 
 {!hideFinalCta && <FinalCta currentLang={langCode} title={finalCtaTitle} text={finalCtaText} />}
 
 <footer class="relative z-10 border-t border-slate-800/50 px-6 py-8">
   <div class="mx-auto max-w-7xl">
-    <nav class="mb-8 grid grid-cols-2 gap-8 sm:grid-cols-4" aria-label="Footer">
+    <nav class="mb-8 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5" aria-label="Footer">
       <div>
         <h3 class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{t.nav.virtualTour}</h3>
         <ul class="space-y-2 text-sm text-slate-500">
@@ -70,6 +83,15 @@ const personaLinks = [
         <ul class="space-y-2 text-sm text-slate-500">
           <li><a href={useCasesHref} class="transition-colors hover:text-sky-400">{t.footer.allUseCases}</a></li>
           {personaLinks.map((l) => (
+            <li><a href={l.href} class="transition-colors hover:text-sky-400">{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{cc.menu.trigger}</h3>
+        <ul class="space-y-2 text-sm text-slate-500">
+          <li><a href={complianceHref} class="transition-colors hover:text-sky-400">{cc.menu.allCompliances}</a></li>
+          {sectorLinks.map((l) => (
             <li><a href={l.href} class="transition-colors hover:text-sky-400">{l.label}</a></li>
           ))}
         </ul>

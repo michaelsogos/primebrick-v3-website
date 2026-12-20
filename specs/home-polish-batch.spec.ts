@@ -55,7 +55,7 @@ describe('H2 — badge/gradient coherence + sticky + icons + compliance red', ()
   });
 
   it('sticky headers uniform: gdpr/fle/kms/s3 + security sections are sticky', () => {
-    const stickyCount = (astro.match(/sticky top-9/g) ?? []).length;
+    const stickyCount = (astro.match(/sticky top-24/g) ?? []).length;
     expect(stickyCount).toBeGreaterThanOrEqual(9);
   });
 });
