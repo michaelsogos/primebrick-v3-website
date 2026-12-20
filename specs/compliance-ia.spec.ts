@@ -611,6 +611,45 @@ describe('ai-governance sector page — full stamp on the partial-strong truth f
   }
 });
 
+describe('accessibility sector page — full stamp on the measured-truth frame (user 2026-12-20)', () => {
+  const CLOSING_LINE: Record<string, string> = {
+    en: 'Accessibility is not declared.',
+    it: 'L’accessibilità non si dichiara.',
+    de: 'Barrierefreiheit wird nicht deklariert.',
+    fr: 'L’accessibilité ne se déclare pas.',
+    es: 'La accesibilidad no se declara.',
+    pt: 'A acessibilidade não se declara.',
+  };
+  const ANCHORS = ['wcag', 'vpat', 'section-508', 'en-301-549'];
+  for (const lang of LANGS) {
+    test(`/${lang}/compliance/accessibility/ — 4 sections carry 10+ entries + 4 proof visuals + honest refusal`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/accessibility/`);
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      const end = html.indexOf('data-closing');
+      const slice = html.slice(0, end === -1 ? undefined : end);
+      for (const a of ANCHORS) {
+        expect(html.includes(`id="${a}"`), `anchor ${a} missing`).toBe(true);
+      }
+      const entries = (slice.match(/data-mechanism=/g) ?? []).length;
+      expect(entries, 'accessibility must carry >=10 demand→mechanism entries across the 4 sections').toBeGreaterThanOrEqual(10);
+      const proofs = (slice.match(/data-proof=/g) ?? []).length;
+      expect(proofs, 'each of the 4 sections must carry its skeleton proof visual').toBeGreaterThanOrEqual(4);
+      const start = html.indexOf('id="wcag"');
+      const wcagSlice = html.slice(start, end === -1 ? undefined : end);
+      expect(wcagSlice, 'the honest scope note must refuse the WCAG-compliance badge').toContain('WCAG compliant');
+    });
+    test(`/${lang}/compliance/accessibility/ closes with the sector thesis block + CTAs`, async () => {
+      const res = await fetch(`${BASE}/${lang}/compliance/accessibility/`);
+      const html = await res.text();
+      expect(html).toContain('data-closing');
+      expect(html).toContain(CLOSING_LINE[lang]);
+      const closing = html.slice(html.indexOf('data-closing'));
+      expect(closing).toContain('from-sky-500 to-indigo-500');
+    });
+  }
+});
+
 describe('hero hierarchy — the super-hero dominates, section titles are subordinate (user 2026-12-19)', () => {
   const SECTOR_SLUGS_ALL = ['privacy', 'security', 'health', 'fintech', 'education', 'ai-governance', 'accessibility'];
   for (const lang of LANGS) {

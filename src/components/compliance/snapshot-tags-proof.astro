@@ -1,0 +1,48 @@
+---
+/**
+ * Section 508 — the snapshot-tags skeleton visual. Self-explaining: one
+ * measurement, read against each framework's exact WCAG snapshot — 2.0
+ * A/AA for Section 508, 2.1 A/AA for EN 301 549, 2.2 for the current
+ * standard. No rounding. Frame anatomy replicated from the ratified
+ * compliance proof visuals.
+ */
+import type { LangCode } from '../../i18n/translations';
+import { getAccessibilityVisualsCopy } from '../../i18n/compliance/copy-accessibility-visuals';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const copy = getAccessibilityVisualsCopy(lang).snapshotTags;
+const rows = [
+  { snapshot: copy.snapshot508, use: copy.snapshot508Use },
+  { snapshot: copy.snapshotEn, use: copy.snapshotEnUse },
+  { snapshot: copy.snapshotCurrent, use: copy.snapshotCurrentUse },
+];
+---
+
+<div data-proof="snapshot-tags" class="px-6 pb-14">
+  <div class="mx-auto max-w-5xl">
+    <div class="overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 shadow-lg shadow-black/40">
+      <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-2.5">
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+        <span class="ml-2 font-mono text-xs text-slate-500">{copy.frameTitle}</span>
+      </div>
+      <div class="px-4 py-5 font-mono text-sm leading-loose">
+        <p class="text-xs uppercase tracking-wider text-slate-600">{copy.scanLabel}</p>
+        {rows.map((row) => (
+          <p class="flex flex-wrap items-baseline gap-x-3 border-t border-slate-800/60 pt-1">
+            <span class="w-48 shrink-0 rounded border border-slate-700 bg-slate-950/60 px-2 py-0.5 text-cyan-300/90">{row.snapshot}</span>
+            <span class="text-slate-400">{row.use}</span>
+          </p>
+        ))}
+      </div>
+      <div class="border-t border-slate-800 bg-slate-950/60 px-4 py-2.5">
+        <p class="font-mono text-xs text-cyan-300/90">{copy.verdictLine}</p>
+      </div>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-400">{copy.caption}</p>
+  </div>
+</div>

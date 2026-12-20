@@ -58,7 +58,7 @@ const en: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Not a legal checkbox. The product itself, usable by everyone.',
     intro:
-      'Accessibility is the only family in this catalog that is not about data — it is about whether people can use the product at all. WCAG is the technical standard, the VPAT is the document buyers demand, Section 508 and EN 301 549 make it law in US federal procurement and across Europe. Uniquely in this catalog, the evidence is already public: our own conformance pipeline runs on every scan. The sections below walk each standard.',
+      'PrimeBrick scans its own rendered routes with axe-core against cumulative WCAG rule sets, generates the VPAT — the document buyers ask for — from the measurement itself, and publishes it where anyone can read the violations before the marketing. The current report is dated and carries 73 violations across 18 routes; the scans run manually today. That is the truth this page is built on: an instrument that measures the distance honestly is worth more than any badge. The sections below walk WCAG, the VPAT, Section 508 and EN 301 549 — one evidence chain, four frameworks.',
   },
 };
 
@@ -103,7 +103,7 @@ const it: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Non una casella legale da spuntare. Il prodotto stesso, usabile da tutti.',
     intro:
-      "L'accessibilità è l'unica famiglia di questo catalogo che non riguarda i dati — riguarda se le persone possono usare il prodotto o no. WCAG è lo standard tecnico, la VPAT è il documento che gli acquirenti chiedono, Section 508 e EN 301 549 la rendono legge negli appalti federali americani e in Europa. Unico caso nel catalogo: l'evidenza è già pubblica — la nostra pipeline di conformità gira a ogni scansione. Le sezioni qui sotto percorrono ogni standard.",
+      'PrimeBrick scansiona le proprie rotte renderizzate con axe-core contro i ruleset cumulativi delle WCAG, genera la VPAT — il documento che gli acquirenti chiedono — dalla misura stessa, e la pubblica dove chiunque può leggere le violazioni prima del marketing. Il report corrente è datato e porta 73 violazioni su 18 rotte; le scansioni girano manualmente oggi. Questa è la verità su cui è costruita questa pagina: uno strumento che misura la distanza onestamente vale più di qualsiasi medaglia. Le sezioni qui sotto percorrono WCAG, la VPAT, Section 508 ed EN 301 549 — una catena di evidenza, quattro framework.',
   },
 };
 
@@ -148,7 +148,7 @@ const de: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Kein legales Häkchen. Das Produkt selbst, für alle nutzbar.',
     intro:
-      'Barrierefreiheit ist die einzige Familie in diesem Katalog, die nicht um Daten geht — es geht darum, ob Menschen das Produkt überhaupt benutzen können. WCAG ist der technische Standard, die VPAT ist das Dokument, das Käufer verlangen, Section 508 und EN 301 549 machen es im US-Bundesbeschaffungswesen und in Europa zum Gesetz. Einzigartig im Katalog: Die Evidenz ist bereits öffentlich — unsere eigene Konformitäts-Pipeline läuft bei jedem Scan. Die folgenden Abschnitte durchlaufen jeden Standard.',
+      'PrimeBrick scannt seine eigenen gerenderten Routen mit axe-core gegen kumulative WCAG-Regelsets, generiert die VPAT — das Dokument, das Käufer verlangen — aus der Messung selbst und veröffentlicht sie dort, wo jeder die Verstöße vor dem Marketing lesen kann. Der aktuelle Report ist datiert und trägt 73 Verstöße auf 18 Routen; die Scans laufen heute manuell. Das ist die Wahrheit, auf der diese Seite gebaut ist: ein Instrument, das die Distanz ehrlich misst, ist mehr wert als jede Medaille. Die Abschnitte unten durchlaufen WCAG, die VPAT, Section 508 und EN 301 549 — eine Evidenzkette, vier Frameworks.',
   },
 };
 
@@ -193,7 +193,7 @@ const fr: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Pas une case légale à cocher. Le produit lui-même, utilisable par tous.',
     intro:
-      'L’accessibilité est la seule famille de ce catalogue qui ne concerne pas les données — elle concerne la capacité des personnes à utiliser le produit, tout simplement. WCAG est le standard technique, la VPAT est le document que les acheteurs exigent, Section 508 et EN 301 549 en font la loi dans les marchés publics fédéraux américains et en Europe. Unique dans ce catalogue : la preuve est déjà publique — notre propre pipeline de conformité tourne à chaque scan. Les sections ci-dessous parcourent chaque standard.',
+      'PrimeBrick scanne ses propres routes rendues avec axe-core contre les ensembles de règles cumulatifs des WCAG, génère la VPAT — le document que les acheteurs exigent — à partir de la mesure elle-même, et la publie là où chacun peut lire les violations avant le marketing. Le rapport actuel est daté et porte 73 violations sur 18 routes ; les scans tournent manuellement aujourd’hui. C’est la vérité sur laquelle cette page est construite : un instrument qui mesure la distance honnêtement vaut plus que n’importe quelle médaille. Les sections ci-dessous parcourent les WCAG, la VPAT, Section 508 et EN 301 549 — une chaîne de preuve, quatre cadres.',
   },
 };
 
@@ -238,7 +238,7 @@ const es: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'No una casilla legal que marcar. El producto mismo, usable por todos.',
     intro:
-      'La accesibilidad es la única familia de este catálogo que no trata de datos — trata de si las personas pueden usar el producto o no. WCAG es el estándar técnico, la VPAT es el documento que los compradores piden, Section 508 y EN 301 549 lo convierten en ley en la contratación federal americana y en Europa. Único caso del catálogo: la evidencia ya es pública — nuestra propia pipeline de conformidad corre en cada escaneo. Las secciones siguientes recorren cada estándar.',
+      'PrimeBrick escanea sus propias rutas renderizadas con axe-core contra los conjuntos de reglas acumulativos de las WCAG, genera la VPAT — el documento que los compradores piden — desde la propia medición, y la publica donde cualquiera puede leer las violaciones antes del marketing. El informe actual está fechado y lleva 73 violaciones en 18 rutas; los escaneos corren manualmente hoy. Esa es la verdad sobre la que está construida esta página: un instrumento que mide la distancia honestamente vale más que cualquier medalla. Las secciones de abajo recorren las WCAG, la VPAT, Section 508 y EN 301 549 — una cadena de evidencia, cuatro marcos.',
   },
 };
 
@@ -283,7 +283,7 @@ const pt: Partial<Record<SectorKey, SectorHeroCopy>> = {
     eyebrow: 'Compliances & Regulations',
     tagline: 'Não uma caixa legal para assinalar. O produto mesmo, utilizável por todos.',
     intro:
-      'A acessibilidade é a única família deste catálogo que não é sobre dados — é sobre se as pessoas conseguem usar o produto ou não. A WCAG é o standard técnico, a VPAT é o documento que os compradores exigem, a Section 508 e a EN 301 549 tornam-na lei na contratação federal americana e na Europa. Caso único no catálogo: a evidência já é pública — a nossa própria pipeline de conformidade corre a cada scan. As secções abaixo percorrem cada standard.',
+      'A PrimeBrick varre as suas próprias rotas renderizadas com axe-core contra os conjuntos de regras cumulativos das WCAG, gera a VPAT — o documento que os compradores exigem — a partir da própria medição, e publica-a onde qualquer pessoa pode ler as violações antes do marketing. O relatório atual é datado e carrega 73 violações em 18 rotas; as varreduras correm manualmente hoje. Essa é a verdade sobre a qual esta página está construída: um instrumento que mede a distância honestamente vale mais do que qualquer medalha. As secções abaixo percorrem as WCAG, a VPAT, a Section 508 e a EN 301 549 — uma cadeia de evidência, quatro quadros.',
   },
 };
 
