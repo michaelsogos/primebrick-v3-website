@@ -85,10 +85,16 @@ describe('cto-deep preview — byte-exact copy pins per section (en)', () => {
     expect(text).toContain('SPDX');
   });
 
-  test('ai-perimeter: private inference inside the infrastructure', async () => {
+  test('ai-perimeter: models run in your infrastructure — cloud stays a choice (iteration 3 reframe)', async () => {
     const { html } = await getHtml('/en/preview/cto-deep/');
     const text = visibleText(html);
-    expect(text).toContain('never leaves');
+    // iteration 3: the section is NOT "AI never leaves the perimeter" — that
+    // framing reads as a cage. The truth the user ratified: models run in YOUR
+    // infrastructure, not in cloud — and cloud endpoints remain available when
+    // you choose them. Ownership plus optionality, never restriction.
+    expect(text).toContain('in your infrastructure');
+    expect(text).toContain('cloud when you choose');
+    expect(text).not.toContain('never leaves');
     expect(html).toContain('mistral.rs');
     expect(html).toContain('Qwen3');
     expect(text).toContain('pgvector');
@@ -103,22 +109,41 @@ describe('cto-deep preview — byte-exact copy pins per section (en)', () => {
     expect(text).toContain('does not ship a collector');
   });
 
-  test('tenant-roadmap: the honesty section, same truth as visionary', async () => {
+  test('tenant-roadmap: multi-tenant exists today — enforcement becomes physical (iteration 3 truth)', async () => {
     const { html } = await getHtml('/en/preview/cto-deep/');
     const text = visibleText(html);
-    expect(text).toContain('what runs today');
-    expect(text).toContain('what is planned');
+    // iteration 3: user directive — multi-tenant IS here. Census-verified:
+    // organizations are first-class audited entities; org_uuid is verbatim
+    // "the platform tenant key" in the SDK contract, resolved at auth time and
+    // propagated to every downstream service. The planned part is ONLY the
+    // automatic data-layer enforcement — the upgrade that makes isolation a
+    // physical property rather than discipline. The old frame ("what runs
+    // today, what is planned" + "will not call it a feature") implied
+    // multi-tenancy itself was absent — factually wrong about the capability.
+    expect(text).toContain('it is here');
+    expect(text).toContain('physically enforced');
+    expect(text).toContain('the platform tenant key');
     expect(html).toContain('data-roadmap-state="today"');
     expect(html).toContain('data-roadmap-state="planned"');
-    expect(text).toContain('will not call it a feature');
+    expect(text).not.toContain('will not call it a feature');
   });
 
-  test('cost-structure: honest math, sources declared, estimates labeled', async () => {
+  test('cost-structure: honest math, sources declared, the three-worlds compliance distinction (iteration 3)', async () => {
     const { html } = await getHtml('/en/preview/cto-deep/');
     const text = visibleText(html);
     expect(text).toContain('the structure');
     expect(text).toContain('our estimate');
     expect(text).toContain('Glassdoor');
+    // iteration 3: the single "never zero" row confused the reader. The truth
+    // the user ratified distinguishes three worlds — home-made (everything to
+    // implement, highest cost, almost never done right), closed platforms
+    // (their contracted certifications — never all, no HIPAA — certifying the
+    // vendor not your processes, closed and non-extensible) and Primebrick
+    // (no certificates lent — every standard supported empirically).
+    expect(text).toContain('three different worlds');
+    expect(text).toContain('no HIPAA');
+    expect(text).toContain('empirically');
+    expect(text).toContain('non-extensible');
   });
 });
 
@@ -129,8 +154,8 @@ describe('cto-deep preview — byte-exact copy pins (it)', () => {
     expect(text).toContain('si rigenera a ogni build');
     expect(text).toContain('La crittografia è la struttura');
     expect(text).toContain('Il rischio licenze si misura');
-    expect(text).toContain('cosa gira oggi');
-    expect(text).toContain('cosa è pianificato');
+    expect(text).toContain('Multi-tenant: c’è');
+    expect(text).toContain('tre mondi diversi');
   });
 });
 

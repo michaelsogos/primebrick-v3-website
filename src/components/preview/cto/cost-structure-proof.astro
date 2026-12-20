@@ -35,8 +35,8 @@ const enCopy = {
       body: 'Where a number is an estimate, it says so — on both sides of the comparison, not just the competitor\u2019s. An ROI table that labels only the other side\u2019s uncertainty is marketing, and this page is not allowed to be that.',
     },
     {
-      lead: 'The honest line that is not zero.',
-      body: 'Compliance preparation does not go to zero — for anyone, on any stack. The platform\u2019s technical controls arrive with generated evidence; your organization\u2019s processes and your own application\u2019s evidence remain yours. Any table that zeroes this line is lying to you, including ours would be.',
+      lead: 'Compliance: three different worlds.',
+      body: 'Home-made means implementing everything — the highest cost, and almost never done the way it should be. Closed platforms lend you their own contracted certifications — never all of them, no HIPAA — certifying the vendor, never your processes, inside a box you cannot extend. Primebrick lends no certificates: every standard is supported empirically, with evidence regenerated at every build — and your organization\u2019s processes remain honestly yours.',
     },
     {
       lead: 'What this means for your budget.',
@@ -63,8 +63,8 @@ const itCopy = {
       body: 'Dove un numero è una stima, lo dice — su entrambi i lati del confronto, non solo su quello del competitor. Una tabella ROI che etichetta solo l\u2019incertezza dell\u2019altro lato è marketing, e questa pagina non ha il permesso di esserlo.',
     },
     {
-      lead: 'La riga onesta che non è zero.',
-      body: 'La preparazione della compliance non va a zero — per nessuno, su nessuno stack. I controlli tecnici della piattaforma arrivano con evidenza generata; i processi della tua organizzazione e l\u2019evidenza della tua applicazione restano tuoi. Qualunque tabella azzeri questa riga ti sta mentendo, inclusa la nostra se lo facesse.',
+      lead: 'Compliance: tre mondi diversi.',
+      body: 'Home-made significa implementare tutto — il costo più alto, e quasi mai fatto come dovrebbe essere. Le piattaforme chiuse ti prestano le certificazioni che loro stesse hanno contratto — mai tutte, HIPAA no — certificano il fornitore, mai i tuoi processi, dentro una scatola che non puoi estendere. Primebrick non presta certificati: tutti gli standard sono supportati empiricamente, con evidenza rigenerata a ogni build — e i processi della tua organizzazione restano onestamente tuoi.',
     },
     {
       lead: 'Cosa significa per il tuo budget.',
@@ -78,20 +78,36 @@ const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
 const copy = COPY[lang] ?? enCopy;
 
 const it = lang === 'it';
+const WORLDS = it
+  ? {
+      title: 'compliance — tre mondi diversi',
+      cells: [
+        { label: 'home-made', text: 'tutto da implementare — il costo più alto, e quasi mai fatto come dovrebbe essere' },
+        { label: 'piattaforme chiuse', text: 'le certificazioni che loro stesse hanno contratto — mai tutte, HIPAA no — certificano il fornitore, mai i tuoi processi. Chiuse, non estendibili' },
+        { label: 'Primebrick', text: 'nessuna certificazione in prestito — tutti gli standard supportati empiricamente, evidenza rigenerata a ogni build' },
+      ],
+    }
+  : {
+      title: 'compliance — three different worlds',
+      cells: [
+        { label: 'home-made', text: 'everything to implement — the highest cost, and almost never done the way it should be' },
+        { label: 'closed platforms', text: 'their own contracted certifications — never all of them, no HIPAA — certify the vendor, never your processes. Closed, non-extensible' },
+        { label: 'Primebrick', text: 'no certificates lent — every standard supported empirically, evidence regenerated at every build' },
+      ],
+    };
+
 const ROWS = it
   ? [
       { item: 'Licenza piattaforma', before: '$10–$100 /utente/mese', after: '$0 — MIT', note: '' },
       { item: 'Platform engineer (1 FTE)', before: '$100k–$200k/anno (US)', after: '$0 — già costruito', note: 'fonte: Glassdoor' },
       { item: 'Audit trail + compliance scan build', before: '2–4 sprint (nostra stima)', after: '$0 — incluso', note: '' },
       { item: 'Infrastruttura', before: '$100–$500/mese', after: '$100–$500/mese', note: 'reale in entrambi i casi' },
-      { item: 'Compliance della TUA organizzazione', before: 'mai zero', after: 'mai zero — evidenza piattaforma inclusa', note: 'la riga onesta' },
     ]
   : [
       { item: 'Platform license', before: '$10–$100 /user/mo', after: '$0 — MIT', note: '' },
       { item: 'Platform engineer (1 FTE)', before: '$100k–$200k/yr (US)', after: '$0 — already built', note: 'source: Glassdoor' },
       { item: 'Audit trail + compliance scan build', before: '2–4 sprints (our estimate)', after: '$0 — included', note: '' },
       { item: 'Infrastructure', before: '$100–$500/mo', after: '$100–$500/mo', note: 'real either way' },
-      { item: 'YOUR organization\u2019s compliance', before: 'never zero', after: 'never zero — platform evidence included', note: 'the honest row' },
     ];
 ---
 
@@ -142,6 +158,18 @@ const ROWS = it
                 <span class="cost-after">{r.after}</span>
               </div>
             ))}
+          </div>
+
+          <div class="worlds" data-compliance-worlds>
+            <div class="worlds-title">{WORLDS.title}</div>
+            <div class="worlds-grid">
+              {WORLDS.cells.map((w) => (
+                <div class="world-cell" data-world-cell>
+                  <div class="world-label">{w.label}</div>
+                  <div class="world-text">{w.text}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div class="src-chips" data-source-chips>
@@ -263,6 +291,49 @@ const ROWS = it
   }
   .cost-before { color: #fbbf24; font-size: 10.5px; }
   .cost-after { color: #4ade80; font-size: 10.5px; font-weight: 600; }
+
+  .worlds {
+    margin-top: 4px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.22);
+    padding-top: 10px;
+  }
+  .worlds-title {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .worlds-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .world-cell {
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 8px;
+    padding: 8px 9px;
+    background: rgba(15, 23, 42, 0.4);
+  }
+  .world-cell:last-child {
+    border-color: rgba(74, 222, 128, 0.4);
+  }
+  .world-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .world-cell:last-child .world-label {
+    color: #4ade80;
+  }
+  .world-text {
+    font-size: 9.8px;
+    line-height: 1.45;
+    color: #94a3b8;
+  }
 
   .src-chips {
     display: flex;

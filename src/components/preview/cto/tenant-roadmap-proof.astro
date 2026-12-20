@@ -18,18 +18,22 @@ interface Props {
 const { lang } = Astro.props;
 
 const enCopy = {
-  titleAccent: 'Multi-tenant: what runs today,',
-  titlePost: ' what is planned.',
-  hook: 'Every platform you evaluate claims multi-tenant readiness. Most mean "we will figure it out when you need it" — and you find out what that means the year you need it. This page does something harder: it shows you which part exists in production today, which part is engineering work ahead, and lets you plan the SaaS transition on facts.',
-  para: 'Today, every sign-in already resolves the organization the user belongs to, and that key travels with every internal request to every service in the platform — the identity layer was designed for tenancy from the start. What does not exist yet is enforcement in the data layer: the automatic filtering that makes isolation a physical property rather than a programmer\u2019s discipline. That work is planned, specified, and tracked in a dedicated architecture plan — and until it ships, this page will not call it a feature. The road is short precisely because the plumbing exists: elsewhere, retrofitting isolation means rewriting authentication, transport and data together; here two of the three are already done.',
+  titleAccent: 'Multi-tenant: it is here —',
+  titlePost: ' and it becomes physically enforced.',
+  hook: 'Every growing product meets the same question: can one deployment serve many organizations, each sealed in its own data? Here the answer is yes, today — organizations are first-class citizens of the platform, and the tenant key is resolved at every sign-in and rides every internal request to every service. What engineering still has ahead is the upgrade that removes the human factor entirely: enforcement in the data layer, where isolation becomes a physical property of every query instead of a discipline.',
+  para: 'Today the multi-tenant machinery is production code: when a user signs in, the backend resolves the organization they belong to — organizations are audited first-class entities with opaque internal keys — and that tenant key propagates to every downstream service, so your product entities scope data per organization from day one. The platform was designed tenant-native: this is not a retrofit story. The planned upgrade goes further — every query automatically filtered on the tenant key, so one organization\u2019s records become physically unreachable from another through every entity, storage and AI route, invariant-enforced rather than programmer-careful. The acceptance test is already written and the work is tracked in a dedicated architecture plan — and the road is short precisely because the plumbing exists: elsewhere, retrofitting isolation means rewriting authentication, transport and data together; here two of the three are already done.',
   facts: [
     {
-      lead: 'True today: the tenant key already flows.',
-      body: 'When a user signs in, the backend resolves which organization they belong to, and every internal request carries that key to every downstream service. This is not a plan — it is production code, and it has been there since the identity layer was designed.',
+      lead: 'True today: organizations are first-class.',
+      body: 'Every user belongs to an organization, mirrored as an audited entity with an opaque internal key — never external identifiers in your audit fields. Multi-tenant structure is not an add-on here: it is the shape of the identity layer itself.',
     },
     {
-      lead: 'Planned: enforcement in the data layer.',
-      body: 'The roadmap: every query automatically filtered by the tenant key, so that one organization\u2019s records are physically unreachable from another — through every entity, storage and AI route. Real engineering work ahead, tracked as its own architecture program. Not a feature today, and nothing on this page presents it as one.',
+      lead: 'True today: the tenant key rides every request.',
+      body: 'The SDK contract names it verbatim — "the platform tenant key": resolved at auth time, consumed by every downstream service for tenant scoping. Your product entities scope per organization with the key the platform hands you — production code, not a plan.',
+    },
+    {
+      lead: 'Planned: enforcement that cannot be switched off.',
+      body: 'The upgrade ahead: every query automatically filtered on the tenant key — isolation as a physical property of the query itself, never as programmer discipline. Invariant-enforced, not convention — the difference between "we are careful" and "it cannot happen".',
     },
     {
       lead: 'The acceptance test is already written.',
@@ -47,8 +51,8 @@ const enCopy = {
   road: {
     todayBadge: 'IN PRODUCTION TODAY',
     plannedBadge: 'PLANNED',
-    m1title: 'Sign-in → organization key → every service',
-    m1note: 'The tenant key is resolved at every sign-in and rides every internal request',
+    m1title: 'Multi-tenant organizations — tenant key in every request',
+    m1note: 'Sign-in resolves the organization; the key rides every internal call — production today',
     m2title: 'Automatic tenant filtering in the data layer',
     m2note: 'Every query scoped per organization — isolation as a physical property',
     m3title: 'The acceptance invariant',
@@ -56,18 +60,22 @@ const enCopy = {
   },
 };
 const itCopy = {
-  titleAccent: 'Multi-tenant: cosa gira oggi,',
-  titlePost: ' cosa è pianificato.',
-  hook: 'Ogni piattaforma che valuti dichiara di essere pronta al multi-tenant. La maggior parte intende "ci penseremo quando ti servirà" — e scopri cosa significa l\u2019anno in cui ti serve. Questa pagina fa qualcosa di più difficile: ti mostra quale parte esiste in produzione oggi, quale parte è lavoro di ingegneria davanti, e ti lascia pianificare la transizione SaaS sui fatti.',
-  para: 'Oggi, a ogni login viene già risolta l\u2019organizzazione a cui l\u2019utente appartiene, e quella chiave viaggia con ogni richiesta interna verso ogni servizio della piattaforma — il layer di identità è stato progettato per la tenancy fin dall\u2019inizio. Quello che non esiste ancora è l\u2019enforcement nel data layer: il filtraggio automatico che rende l\u2019isolamento una proprietà fisica invece che una disciplina del programmatore. Quel lavoro è pianificato, specificato e tracciato in un piano architetturale dedicato — e finché non esce, questa pagina non lo chiamerà una feature. La strada è corta proprio perché l\u2019impianto esiste: altrove, adattare l\u2019isolamento significa riscrivere autenticazione, trasporto e dati insieme; qui due dei tre sono già fatti.',
+  titleAccent: 'Multi-tenant: c\u2019è —',
+  titlePost: ' e l\u2019isolamento diventa fisico.',
+  hook: 'Ogni prodotto che cresce incontra la stessa domanda: un deployment solo può servire molte organizzazioni, ognuna sigillata nei propri dati? Qui la risposta è sì, oggi — le organizzazioni sono cittadini di prima classe della piattaforma, e la chiave tenant è risolta a ogni login e viaggia in ogni richiesta interna verso ogni servizio. Quello che l\u2019ingegneria ha ancora davanti è l\u2019upgrade che rimuove del tutto il fattore umano: l\u2019enforcement nel data layer, dove l\u2019isolamento diventa una proprietà fisica di ogni query invece che una disciplina.',
+  para: 'Oggi il machinery multi-tenant è codice di produzione: quando un utente entra, il backend risolve l\u2019organizzazione a cui appartiene — le organizzazioni sono entità auditate di prima classe con chiavi interne opache — e quella chiave tenant propaga a ogni servizio a valle, così le entità del tuo prodotto scopano i dati per organizzazione fin dal primo giorno. La piattaforma è stata progettata tenant-native: questa non è una storia di retrofit. L\u2019upgrade pianificato va oltre — ogni query filtrata automaticamente sulla chiave tenant, così che i record di un\u2019organizzazione diventino fisicamente irraggiungibili da un\u2019altra attraverso ogni rotta entity, storage e AI, enforced per invariante invece che per attenzione del programmatore. Il test di accettazione è già scritto e il lavoro è tracciato in un piano architetturale dedicato — e la strada è corta proprio perché l\u2019impianto esiste: altrove, adattare l\u2019isolamento significa riscrivere autenticazione, trasporto e dati insieme; qui due dei tre sono già fatti.',
   facts: [
     {
-      lead: 'Vero oggi: la chiave tenant già scorre.',
-      body: 'Quando un utente entra, il backend risolve a quale organizzazione appartiene, e ogni richiesta interna porta quella chiave a ogni servizio a valle. Non è un piano: è codice di produzione, ed è lì da quando il layer di identità è stato progettato.',
+      lead: 'Vero oggi: le organizzazioni sono first-class.',
+      body: 'Ogni utente appartiene a un\u2019organizzazione, mirrorata come entità auditata con chiave interna opaca — mai identificatori esterni nei tuoi campi di audit. La struttura multi-tenant non è un add-on qui: è la forma del layer di identità stesso.',
     },
     {
-      lead: 'Pianificato: l\u2019enforcement nel data layer.',
-      body: 'La roadmap: ogni query filtrata automaticamente sulla chiave tenant, così che i record di un\u2019organizzazione siano fisicamente irraggiungibili da un\u2019altra — attraverso ogni rotta entity, storage e AI. Vero lavoro di ingegneria davanti, tracciato come programma architetturale proprio. Non una feature oggi, e niente in questa pagina la presenta come tale.',
+      lead: 'Vero oggi: la chiave tenant viaggia in ogni richiesta.',
+      body: 'Il contratto SDK la nomina verbatim — "the platform tenant key": risolta al auth-time, consumata da ogni servizio a valle per il tenant scoping. Le entità del tuo prodotto scopano per organizzazione con la chiave che la piattaforma ti consegna — codice di produzione, non un piano.',
+    },
+    {
+      lead: 'Pianificato: enforcement che non si può spegnere.',
+      body: 'L\u2019upgrade davanti: ogni query filtrata automaticamente sulla chiave tenant — l\u2019isolamento come proprietà fisica della query stessa, mai come disciplina del programmatore. Enforced per invariante, non convenzione — la differenza tra "siamo attenti" e "non può succedere".',
     },
     {
       lead: 'Il test di accettazione è già scritto.',
@@ -85,8 +93,8 @@ const itCopy = {
   road: {
     todayBadge: 'IN PRODUZIONE OGGI',
     plannedBadge: 'PIANIFICATO',
-    m1title: 'Login → chiave organizzazione → ogni servizio',
-    m1note: 'La chiave tenant è risolta a ogni accesso e viaggia in ogni richiesta interna',
+    m1title: 'Organizzazioni multi-tenant — chiave tenant in ogni richiesta',
+    m1note: 'Il login risolve l\u2019organizzazione; la chiave viaggia in ogni chiamata interna — produzione oggi',
     m2title: 'Filtro tenant automatico nel data layer',
     m2note: 'Ogni query filtrata per organizzazione — isolamento come proprietà fisica',
     m3title: 'L\u2019invariante di accettazione',

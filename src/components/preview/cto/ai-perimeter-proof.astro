@@ -17,10 +17,10 @@ interface Props {
 const { lang } = Astro.props;
 
 const enCopy = {
-  titleAccent: 'Your AI never leaves',
-  titlePost: ' the perimeter.',
-  hook: 'The AI question is now a board question: "are we sending customer data to OpenAI?" is a liability review waiting to happen — and "we have a DPA with the vendor" is a contract answer to what should be an architecture answer. Here the answer is architectural: inference happens inside your infrastructure, and nothing crosses the boundary.',
-  para: 'A container running mistral.rs serves a Qwen3 model inside your own deployment — it downloads itself, runs in four gigabytes of RAM, works offline. Before answering, the assistant retrieves from your own documents through pgvector — grounding, not memory — and personal data is redacted before inference. The cost structure inverts too: zero per-token pricing means AI features stop being a metered liability that scales against you. Need a larger model for a hard task? Any OpenAI-compatible endpoint plugs in, keys held in the vault — the escape hatch exists, and it is your choice, not your dependency.',
+  titleAccent: 'AI in your infrastructure —',
+  titlePost: ' cloud when you choose it.',
+  hook: 'The AI question is now a board question: "are we sending customer data to OpenAI?" Here the answer is architectural, not contractual: the models run inside your own infrastructure — inference never depends on a cloud API. And the door stays open in the other direction: when a task genuinely calls for a larger cloud model, plugging it in is your operational choice — never a dependency you inherited.',
+  para: 'A container running mistral.rs serves a Qwen3 model inside your own deployment — it downloads itself, runs in four gigabytes of RAM, works offline. Before answering, the assistant retrieves from your own documents through pgvector — grounding, not memory — and personal data is redacted before inference. The cost structure inverts too: zero per-token pricing means AI features stop being a metered liability that scales against you. And the architecture has no religion: need a larger model for a hard task? Any OpenAI-compatible endpoint plugs in, keys held in the vault — cloud is an option you exercise, not a dependency you inherit.',
   facts: [
     {
       lead: 'Inference inside your deployment.',
@@ -39,16 +39,16 @@ const enCopy = {
       body: 'Self-hosted inference has no usage meter: the cost of AI features is the container you already run. When usage grows, the bill does not — the exact inversion of the provider model your CFO models today.',
     },
     {
-      lead: 'The honest escape hatch.',
-      body: 'A 4B local model is not the right tool for every task. Any OpenAI-compatible endpoint can be configured instead — keys in the vault, your choice per deployment. The default is sovereignty; the option is yours.',
+      lead: 'Cloud when you choose it.',
+      body: 'A 4B local model is not the right tool for every task — any OpenAI-compatible endpoint plugs in, keys in the vault, configured per deployment. You are not locked into local any more than into cloud: the architecture carries no opinion, and the choice stays operational — yours.',
     },
   ],
 };
 const itCopy = {
-  titleAccent: 'La tua AI non esce mai',
-  titlePost: ' dal perimetro.',
-  hook: 'La domanda sull\u2019AI è ormai una domanda da board: "stiamo mandando i dati dei clienti a OpenAI?" è una liability review in attesa di succedere — e "abbiamo un DPA col vendor" è una risposta contrattuale a ciò che dovrebbe essere una risposta di architettura. Qui la risposta è architetturale: l\u2019inferenza avviene dentro la tua infrastruttura, e niente attraversa il confine.',
-  para: 'Un container con mistral.rs serve un modello Qwen3 dentro il tuo deployment — si scarica da solo, gira in quattro gigabyte di RAM, funziona offline. Prima di rispondere, l\u2019assistente recupera dai tuoi documenti attraverso pgvector — grounding, non memoria — e i dati personali sono oscurati prima dell\u2019inferenza. Anche la struttura dei costi si inverte: zero prezzo per token significa che le feature AI smettono di essere una liability a consumo che scala contro di te. Serve un modello più grande per un compito difficile? Qualsiasi endpoint OpenAI-compatible si collega, chiavi nel vault — la via di fuga esiste, ed è una tua scelta, non una tua dipendenza.',
+  titleAccent: 'AI nella tua infrastruttura —',
+  titlePost: ' cloud quando lo scegli tu.',
+  hook: 'La domanda sull\u2019AI è ormai una domanda da board: "stiamo mandando i dati dei clienti a OpenAI?" Qui la risposta è architetturale, non contrattuale: i modelli girano dentro la tua infrastruttura — l\u2019inferenza non dipende mai da un\u2019API cloud. E la porta resta aperta nell\u2019altro verso: quando un compito chiede davvero un modello cloud più grande, collegarlo è una tua scelta operativa — mai una dipendenza ereditata.',
+  para: 'Un container con mistral.rs serve un modello Qwen3 dentro il tuo deployment — si scarica da solo, gira in quattro gigabyte di RAM, funziona offline. Prima di rispondere, l\u2019assistente recupera dai tuoi documenti attraverso pgvector — grounding, non memoria — e i dati personali sono oscurati prima dell\u2019inferenza. Anche la struttura dei costi si inverte: zero prezzo per token significa che le feature AI smettono di essere una liability a consumo che scala contro di te. E l\u2019architettura non ha religione: serve un modello più grande per un compito difficile? Qualsiasi endpoint OpenAI-compatible si collega, chiavi nel vault — il cloud è un\u2019opzione che eserciti, non una dipendenza che erediti.',
   facts: [
     {
       lead: 'Inferenza dentro il tuo deployment.',
@@ -67,8 +67,8 @@ const itCopy = {
       body: 'L\u2019inferenza self-hosted non ha meter: il costo delle feature AI è il container che già esegui. Quando l\u2019uso cresce, la bolletta no — l\u2019inversione esatta del modello dei provider che il tuo CFO modella oggi.',
     },
     {
-      lead: 'La via di fuga onesta.',
-      body: 'Un modello locale da 4B non è lo strumento giusto per ogni compito. Qualsiasi endpoint OpenAI-compatible può essere configurato al suo posto — chiavi nel vault, scelta tua per deployment. Il default è la sovranità; l\u2019opzione è tua.',
+      lead: 'Cloud quando lo scegli tu.',
+      body: 'Un modello locale da 4B non è lo strumento giusto per ogni compito — qualsiasi endpoint OpenAI-compatible si collega, chiavi nel vault, configurato per deployment. Non sei chiuso nel locale più di quanto lo sei nel cloud: l\u2019architettura non ha opinioni, e la scelta resta operativa — tua.',
     },
   ],
 };
