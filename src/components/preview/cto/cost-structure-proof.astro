@@ -1,0 +1,276 @@
+---
+/**
+ * Cost-structure proof — cto-deep preview section 7 (scaffolding,
+ * copy inline en+it per the preview doctrine; ×6 arrives at canonization).
+ *
+ * The honest replacement for the marketing-era ROI table (fabricated
+ * precision: "year-1 savings $212k–$520k", "compliance prep: 0").
+ * Method inherited from the visionary runway-math proof: every figure
+ * carries a source or an explicit estimate label — the arithmetic is
+ * auditable. The compliance-prep line tells the honest boundary: the
+ * platform's technical evidence exists — your organization's compliance
+ * work is never zero and this table does not pretend otherwise.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'The cost is the structure,',
+  titlePost: ' not the promise.',
+  hook: 'Most platform ROI tables are written backwards: the vendor decides what they want the total to say, then invents the lines that get there. This one is built the other way — every line carries its source or is explicitly labeled an estimate, including ours. You can audit the arithmetic before you trust it, which is the only kind of number a CTO should ever put in front of a CFO.',
+  para: 'The structural difference is simple: with Primebrick the license line is zero — not discounted, not deferred, zero by license construction — and the platform-team line is zero because the platform layer is already built. What remains is the infrastructure you choose to run on, and that line is real either way. What does not go to zero, honestly: your own product development, and your own organization\u2019s compliance work — the platform\u2019s technical evidence exists, but no software evidences your processes for you.',
+  facts: [
+    {
+      lead: 'The license line is zero by construction.',
+      body: 'MIT means no per-seat pricing, no per-request metering, no tier you outgrow. As you scale from ten users to ten thousand, the license cost does not move — the cost model inverts exactly where proprietary SaaS turns success into a invoice.',
+    },
+    {
+      lead: 'The platform-engineer line is the one nobody prices.',
+      body: 'Auth, RBAC, audit trails, encryption, compliance scanning, telemetry — the unglamorous half of every product. Building it in-house means the platform engineer you hire before your first product engineer. Market rate for that role is public — Glassdoor puts it in six figures in the US — and this table does not hide it.',
+    },
+    {
+      lead: 'Estimates are labeled — including ours.',
+      body: 'Where a number is an estimate, it says so — on both sides of the comparison, not just the competitor\u2019s. An ROI table that labels only the other side\u2019s uncertainty is marketing, and this page is not allowed to be that.',
+    },
+    {
+      lead: 'The honest line that is not zero.',
+      body: 'Compliance preparation does not go to zero — for anyone, on any stack. The platform\u2019s technical controls arrive with generated evidence; your organization\u2019s processes and your own application\u2019s evidence remain yours. Any table that zeroes this line is lying to you, including ours would be.',
+    },
+    {
+      lead: 'What this means for your budget.',
+      body: 'The budget conversation stops being about license negotiation and becomes what it should be: infrastructure sizing and product investment — the two lines you actually control.',
+    },
+  ],
+};
+const itCopy = {
+  titleAccent: 'Il costo è la struttura,',
+  titlePost: ' non la promessa.',
+  hook: 'La maggior parte delle tabelle ROI dei vendor è scritta al contrario: si decide prima cosa deve dire il totale, poi si inventano le righe che ci arrivano. Questa è costruita nel verso opposto — ogni riga porta la sua fonte o è esplicitamente etichettata come stima, incluse le nostre. Puoi verificare l\u2019aritmetica prima di fidarti, che è l\u2019unico tipo di numero che un CTO dovrebbe mai portare davanti a un CFO.',
+  para: 'La differenza strutturale è semplice: con Primebrick la riga licenza è zero — non scontata, non differita, zero per costruzione della licenza — e la riga platform-team è zero perché il layer di piattaforma è già costruito. Ciò che resta è l\u2019infrastruttura che scegli di far girare, e quella riga è reale in entrambi i casi. Cosa non va a zero, onestamente: lo sviluppo del tuo prodotto, e il lavoro di compliance della tua organizzazione — l\u2019evidenza tecnica della piattaforma esiste, ma nessun software documenta i tuoi processi al posto tuo.',
+  facts: [
+    {
+      lead: 'La riga licenza è zero per costruzione.',
+      body: 'MIT significa niente prezzi per posto, niente metering a richiesta, nessun tier da cui cresci. Mentre scali da dieci utenti a diecimila, il costo licenza non si muove — il modello di costo si inverte esattamente dove il SaaS proprietario trasforma il successo in una fattura.',
+    },
+    {
+      lead: 'La riga platform-engineer è quella che nessuno prezza.',
+      body: 'Auth, RBAC, audit trail, crittografia, compliance scanning, telemetria — la metà non glamour di ogni prodotto. Costruirla in casa significa il platform engineer che assumi prima del tuo primo product engineer. La tariffa di mercato per quel ruolo è pubblica — Glassdoor la mette a sei cifre negli US — e questa tabella non la nasconde.',
+    },
+    {
+      lead: 'Le stime sono etichettate — incluse le nostre.',
+      body: 'Dove un numero è una stima, lo dice — su entrambi i lati del confronto, non solo su quello del competitor. Una tabella ROI che etichetta solo l\u2019incertezza dell\u2019altro lato è marketing, e questa pagina non ha il permesso di esserlo.',
+    },
+    {
+      lead: 'La riga onesta che non è zero.',
+      body: 'La preparazione della compliance non va a zero — per nessuno, su nessuno stack. I controlli tecnici della piattaforma arrivano con evidenza generata; i processi della tua organizzazione e l\u2019evidenza della tua applicazione restano tuoi. Qualunque tabella azzeri questa riga ti sta mentendo, inclusa la nostra se lo facesse.',
+    },
+    {
+      lead: 'Cosa significa per il tuo budget.',
+      body: 'La conversazione di budget smette di riguardare la negoziazione licenze e diventa ciò che dovrebbe essere: dimensionamento infrastruttura e investimento prodotto — le due righe che controlli davvero.',
+    },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
+const copy = COPY[lang] ?? enCopy;
+
+const it = lang === 'it';
+const ROWS = it
+  ? [
+      { item: 'Licenza piattaforma', before: '$10–$100 /utente/mese', after: '$0 — MIT', note: '' },
+      { item: 'Platform engineer (1 FTE)', before: '$100k–$200k/anno (US)', after: '$0 — già costruito', note: 'fonte: Glassdoor' },
+      { item: 'Audit trail + compliance scan build', before: '2–4 sprint (nostra stima)', after: '$0 — incluso', note: '' },
+      { item: 'Infrastruttura', before: '$100–$500/mese', after: '$100–$500/mese', note: 'reale in entrambi i casi' },
+      { item: 'Compliance della TUA organizzazione', before: 'mai zero', after: 'mai zero — evidenza piattaforma inclusa', note: 'la riga onesta' },
+    ]
+  : [
+      { item: 'Platform license', before: '$10–$100 /user/mo', after: '$0 — MIT', note: '' },
+      { item: 'Platform engineer (1 FTE)', before: '$100k–$200k/yr (US)', after: '$0 — already built', note: 'source: Glassdoor' },
+      { item: 'Audit trail + compliance scan build', before: '2–4 sprints (our estimate)', after: '$0 — included', note: '' },
+      { item: 'Infrastructure', before: '$100–$500/mo', after: '$100–$500/mo', note: 'real either way' },
+      { item: 'YOUR organization\u2019s compliance', before: 'never zero', after: 'never zero — platform evidence included', note: 'the honest row' },
+    ];
+---
+
+<section class="px-6 py-24" data-proof="cost-structure">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #4ade80, #16a34a); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(74, 222, 128, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the honest cost table, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="cost-structure">
+
+        <div class="paper" data-cost-paper>
+          <div class="paper-header">
+            <span class="paper-brand">{it ? 'costo anno-1 — con le fonti' : 'year-1 cost — with the sources'}</span>
+            <span class="paper-scan">{it ? 'ogni riga: fonte o stima dichiarata' : 'every row: source or declared estimate'}</span>
+          </div>
+
+          <div class="cost-grid">
+            <div class="cost-row cost-head">
+              <span>{it ? 'voce' : 'line'}</span>
+              <span>{it ? 'stack proprietario' : 'proprietary stack'}</span>
+              <span>Primebrick</span>
+            </div>
+            {ROWS.map((r) => (
+              <div class="cost-row" data-cost-row>
+                <span class="cost-item">{r.item}{r.note && <em class="cost-note">{r.note}</em>}</span>
+                <span class="cost-before">{r.before}</span>
+                <span class="cost-after">{r.after}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="src-chips" data-source-chips>
+            <span class="src-chip">Glassdoor</span>
+            <span class="src-chip">AWS RDS pricing</span>
+            <span class="src-chip">DigitalOcean pricing</span>
+            <span class="src-chip">{it ? 'stime etichettate su entrambi i lati' : 'estimates labeled on both sides'}</span>
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .rec-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 100%;
+  }
+
+  .paper {
+    flex: 1;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.75));
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .paper-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .paper-brand {
+    font-family: ui-monospace, monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .paper-scan {
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    color: #64748b;
+  }
+
+  .cost-grid {
+    display: flex;
+    flex-direction: column;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+  }
+  .cost-row {
+    display: grid;
+    grid-template-columns: 9fr 7fr 7fr;
+    gap: 8px;
+    padding: 8px 4px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    align-items: baseline;
+  }
+  .cost-head {
+    color: #64748b;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .cost-item {
+    color: #e2e8f0;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cost-note {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 9px;
+    color: #64748b;
+  }
+  .cost-before { color: #fbbf24; font-size: 10.5px; }
+  .cost-after { color: #4ade80; font-size: 10.5px; font-weight: 600; }
+
+  .src-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+  }
+  .src-chip {
+    font-family: ui-monospace, monospace;
+    font-size: 9.5px;
+    color: #94a3b8;
+    background: rgba(148, 163, 184, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  @container (max-width: 340px) {
+    .cost-row { grid-template-columns: 8fr 6fr 6fr; font-size: 10px; }
+  }
+</style>

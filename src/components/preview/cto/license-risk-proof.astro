@@ -1,0 +1,264 @@
+---
+/**
+ * License-risk proof — cto-deep preview section 3 (scaffolding,
+ * copy inline en+it per the preview doctrine; ×6 arrives at canonization).
+ *
+ * Census-verified truth (2026-12-20, receipts in the lane plan):
+ *   - the SDK ships licensing-manifest.json + licensing-sbom.spdx.json as
+ *     generated artifacts (verified in the visionary lane, sdk package.json)
+ *   - licensing-summary.ts parses per-package obligations (notice,
+ *     license-text), resolution provenance and policy verdicts
+ *   - the platform itself is MIT — the license text verbatim in LICENSE
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'License risk is measured,',
+  titlePost: ' not hoped for.',
+  hook: '"What is in your stack?" is the question that stalls enterprise procurement and acquisitions. Most teams answer it with a spreadsheet someone wrote once and nobody regenerates — a document that is wrong the moment a dependency changes. Here the answer is a build artifact.',
+  para: 'Every dependency of the platform ships in a machine-readable inventory: the license, the obligations it carries — notice, license-text inclusion — the provenance of how it was resolved, and a policy verdict. The inventory is generated, not written: licensing-manifest.json and an SPDX SBOM regenerate with the dependency tree, so the answer is never stale. And the platform itself is MIT — no copyleft contamination reaching for your code, ever.',
+  facts: [
+    {
+      lead: 'Every dependency, with its obligations.',
+      body: 'Not just license names: the manifest parses what each license actually obliges — copyright notice, license-text inclusion — per package, machine-readable. The obligation list is the artifact legal actually reviews.',
+    },
+    {
+      lead: 'The SBOM procurement asks for.',
+      body: 'Enterprise procurement increasingly demands a Software Bill of Materials before signature. The SPDX SBOM exists as a generated artifact — the question starts answered instead of starting a project.',
+    },
+    {
+      lead: 'Verdicts are policy, not opinion.',
+      body: 'Each dependency carries a verdict computed against a declared license policy — machine-checkable, regenerated with the tree. A forbidden license cannot slip in unnoticed: the artifact changes, and the diff is visible.',
+    },
+    {
+      lead: 'The platform itself is MIT.',
+      body: 'No copyleft, no contamination clauses, no commercial-use asterisks. Your code stays yours under whatever license you choose — the framework never reaches for it.',
+    },
+    {
+      lead: 'What this means for your risk register.',
+      body: 'Supply-chain license risk stops being an item you hope about and becomes an artifact you measure. When procurement, diligence or your own legal asks, the answer regenerates with the code.',
+    },
+  ],
+};
+const itCopy = {
+  titleAccent: 'Il rischio licenze si misura,',
+  titlePost: ' non si spera.',
+  hook: '"Cosa c\u2019è nel tuo stack?" è la domanda che blocca il procurement enterprise e le acquisizioni. La maggior parte dei team risponde con uno spreadsheet che qualcuno ha scritto una volta e nessuno rigenera — un documento sbagliato dal momento in cui una dipendenza cambia. Qui la risposta è un artefatto di build.',
+  para: 'Ogni dipendenza della piattaforma esce in un inventario machine-readable: la licenza, gli obblighi che porta — nota di copyright, inclusione del testo — la provenienza di come è stata risolta, e un verdetto di policy. L\u2019inventario è generato, non scritto: licensing-manifest.json e una SBOM SPDX si rigenerano con l\u2019albero delle dipendenze, quindi la risposta non è mai vecchia. E la piattaforma stessa è MIT — nessuna contaminazione copyleft che raggiunge il tuo codice, mai.',
+  facts: [
+    {
+      lead: 'Ogni dipendenza, coi suoi obblighi.',
+      body: 'Non solo nomi di licenze: il manifest analizza cosa ogni licenza obbliga davvero — nota di copyright, inclusione del testo — per pacchetto, machine-readable. La lista degli obblighi è l\u2019artefatto che il legale revisiona davvero.',
+    },
+    {
+      lead: 'La SBOM che il procurement chiede.',
+      body: 'Il procurement enterprise chiede sempre più spesso una Software Bill of Materials prima della firma. La SBOM SPDX esiste come artefatto generato — la domanda parte già risposta invece di aprire un progetto.',
+    },
+    {
+      lead: 'I verdetti sono policy, non opinioni.',
+      body: 'Ogni dipendenza porta un verdetto calcolato contro una policy di licenze dichiarata — machine-checkable, rigenerato con l\u2019albero. Una licenza proibita non può entrare inosservata: l\u2019artefatto cambia, e il diff è visibile.',
+    },
+    {
+      lead: 'La piattaforma stessa è MIT.',
+      body: 'Niente copyleft, niente clausole di contaminazione, niente asterischi sull\u2019uso commerciale. Il tuo codice resta tuo con qualunque licenza tu scelga — il framework non lo raggiunge mai.',
+    },
+    {
+      lead: 'Cosa significa per il tuo registro dei rischi.',
+      body: 'Il rischio licenze della supply chain smette di essere una voce su cui speri e diventa un artefatto che misuri. Quando procurement, diligence o il tuo legale chiede, la risposta si rigenera col codice.',
+    },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
+const copy = COPY[lang] ?? enCopy;
+
+const PKGS = [
+  { name: 'astro', license: 'MIT', verdict: 'allowed' },
+  { name: 'svelte', license: 'MIT', verdict: 'allowed' },
+  { name: 'pg', license: 'MIT', verdict: 'allowed' },
+  { name: 'nats', license: 'Apache-2.0', verdict: 'allowed' },
+  { name: 'typeorm', license: 'MIT', verdict: 'allowed' },
+];
+---
+
+<section class="px-6 py-24" data-proof="license-risk">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the license inventory document, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="license-risk">
+
+        <div class="paper" data-license-paper>
+          <div class="paper-header">
+            <span class="paper-brand">Dependency License Inventory</span>
+            <span class="paper-scan">generated — never hand-written</span>
+          </div>
+
+          <div class="lic-grid" data-license-rows>
+            <div class="lic-row lic-head">
+              <span>package</span>
+              <span>license</span>
+              <span>verdict</span>
+            </div>
+            {PKGS.map((pkg) => (
+              <div class="lic-row" data-license-row>
+                <span class="lic-name">{pkg.name}</span>
+                <span class="lic-chip">{pkg.license}</span>
+                <span class="lic-verdict">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="lic-check"><path d="M20 6 9 17l-5-5"/></svg>
+                  {pkg.verdict}
+                </span>
+              </div>
+            ))}
+            <div class="lic-row lic-more">
+              <span class="lic-name">…</span>
+              <span class="lic-more-note">every dependency, obligations parsed per package</span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="lic-footer" data-artifact-names>licensing-manifest.json · licensing-sbom.spdx.json · SPDX</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .rec-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 100%;
+  }
+
+  .paper {
+    flex: 1;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.75));
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .paper-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .paper-brand {
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .paper-scan {
+    font-family: ui-monospace, monospace;
+    font-size: 10.5px;
+    color: #64748b;
+  }
+
+  .lic-grid {
+    display: flex;
+    flex-direction: column;
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+  }
+  .lic-row {
+    display: grid;
+    grid-template-columns: 7fr 6fr 6fr;
+    gap: 8px;
+    padding: 8px 4px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    align-items: center;
+  }
+  .lic-head {
+    color: #64748b;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .lic-name { color: #e2e8f0; font-weight: 600; }
+  .lic-chip {
+    color: #93c5fd;
+    background: rgba(147, 197, 253, 0.1);
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    width: fit-content;
+  }
+  .lic-verdict {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #4ade80;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .lic-check { width: 12px; height: 12px; }
+  .lic-more-note { color: #64748b; font-style: italic; font-size: 10.5px; }
+
+  .lic-footer {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    font-family: ui-monospace, monospace;
+    font-size: 10.5px;
+    color: #64748b;
+  }
+
+  @container (max-width: 340px) {
+    .lic-row { grid-template-columns: 5fr 5fr 5fr; }
+  }
+</style>

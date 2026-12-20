@@ -1,0 +1,277 @@
+---
+/**
+ * Tenant-roadmap proof — cto-deep preview section 6 (scaffolding,
+ * copy inline en+it per the preview doctrine; ×6 arrives at canonization).
+ *
+ * The honesty section — same truth as the visionary lane, CTO voice.
+ * Census-verified (arch-multi-tenancy.md + the visionary lane receipts):
+ *   - TRUE TODAY: the organization key is resolved at every sign-in and
+ *     rides every internal request to every service — production code
+ *   - PLANNED: enforcement in the data layer — automatic filtering that
+ *     isolates one organization's records from another's, tracked in the
+ *     dedicated architecture plan; the acceptance invariant is tenant A
+ *     cannot read tenant B's records through any route, verified over HTTP
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'Multi-tenant: what runs today,',
+  titlePost: ' what is planned.',
+  hook: 'Every platform you evaluate claims multi-tenant readiness. Most mean "we will figure it out when you need it" — and you find out what that means the year you need it. This page does something harder: it shows you which part exists in production today, which part is engineering work ahead, and lets you plan the SaaS transition on facts.',
+  para: 'Today, every sign-in already resolves the organization the user belongs to, and that key travels with every internal request to every service in the platform — the identity layer was designed for tenancy from the start. What does not exist yet is enforcement in the data layer: the automatic filtering that makes isolation a physical property rather than a programmer\u2019s discipline. That work is planned, specified, and tracked in a dedicated architecture plan — and until it ships, this page will not call it a feature. The road is short precisely because the plumbing exists: elsewhere, retrofitting isolation means rewriting authentication, transport and data together; here two of the three are already done.',
+  facts: [
+    {
+      lead: 'True today: the tenant key already flows.',
+      body: 'When a user signs in, the backend resolves which organization they belong to, and every internal request carries that key to every downstream service. This is not a plan — it is production code, and it has been there since the identity layer was designed.',
+    },
+    {
+      lead: 'Planned: enforcement in the data layer.',
+      body: 'The roadmap: every query automatically filtered by the tenant key, so that one organization\u2019s records are physically unreachable from another — through every entity, storage and AI route. Real engineering work ahead, tracked as its own architecture program. Not a feature today, and nothing on this page presents it as one.',
+    },
+    {
+      lead: 'The acceptance test is already written.',
+      body: 'The plan\u2019s invariant: tenant A cannot read tenant B\u2019s records — in no route, verified over HTTP. You do not have to take the roadmap on faith: its definition of done is a test you can read today.',
+    },
+    {
+      lead: 'Why the road is short.',
+      body: 'Isolation retrofitted means rewriting authentication, transport and data together. Here the first two are already done by design — what remains is one layer, not three. Your architecture decision today does not become your rewrite tomorrow.',
+    },
+    {
+      lead: 'What this means for your roadmap.',
+      body: 'If SaaS is in your future, you can put the multi-tenant transition on your own roadmap with a realistic shape — what exists, what is planned, what it takes — instead of discovering the truth in the year you need it most.',
+    },
+  ],
+  road: {
+    todayBadge: 'IN PRODUCTION TODAY',
+    plannedBadge: 'PLANNED',
+    m1title: 'Sign-in → organization key → every service',
+    m1note: 'The tenant key is resolved at every sign-in and rides every internal request',
+    m2title: 'Automatic tenant filtering in the data layer',
+    m2note: 'Every query scoped per organization — isolation as a physical property',
+    m3title: 'The acceptance invariant',
+    m3note: 'Tenant A cannot read tenant B\u2019s records — in no route, verified over HTTP',
+  },
+};
+const itCopy = {
+  titleAccent: 'Multi-tenant: cosa gira oggi,',
+  titlePost: ' cosa è pianificato.',
+  hook: 'Ogni piattaforma che valuti dichiara di essere pronta al multi-tenant. La maggior parte intende "ci penseremo quando ti servirà" — e scopri cosa significa l\u2019anno in cui ti serve. Questa pagina fa qualcosa di più difficile: ti mostra quale parte esiste in produzione oggi, quale parte è lavoro di ingegneria davanti, e ti lascia pianificare la transizione SaaS sui fatti.',
+  para: 'Oggi, a ogni login viene già risolta l\u2019organizzazione a cui l\u2019utente appartiene, e quella chiave viaggia con ogni richiesta interna verso ogni servizio della piattaforma — il layer di identità è stato progettato per la tenancy fin dall\u2019inizio. Quello che non esiste ancora è l\u2019enforcement nel data layer: il filtraggio automatico che rende l\u2019isolamento una proprietà fisica invece che una disciplina del programmatore. Quel lavoro è pianificato, specificato e tracciato in un piano architetturale dedicato — e finché non esce, questa pagina non lo chiamerà una feature. La strada è corta proprio perché l\u2019impianto esiste: altrove, adattare l\u2019isolamento significa riscrivere autenticazione, trasporto e dati insieme; qui due dei tre sono già fatti.',
+  facts: [
+    {
+      lead: 'Vero oggi: la chiave tenant già scorre.',
+      body: 'Quando un utente entra, il backend risolve a quale organizzazione appartiene, e ogni richiesta interna porta quella chiave a ogni servizio a valle. Non è un piano: è codice di produzione, ed è lì da quando il layer di identità è stato progettato.',
+    },
+    {
+      lead: 'Pianificato: l\u2019enforcement nel data layer.',
+      body: 'La roadmap: ogni query filtrata automaticamente sulla chiave tenant, così che i record di un\u2019organizzazione siano fisicamente irraggiungibili da un\u2019altra — attraverso ogni rotta entity, storage e AI. Vero lavoro di ingegneria davanti, tracciato come programma architetturale proprio. Non una feature oggi, e niente in questa pagina la presenta come tale.',
+    },
+    {
+      lead: 'Il test di accettazione è già scritto.',
+      body: 'L\u2019invariante del piano: il tenant A non può leggere i record del tenant B — in nessuna rotta, verificato via HTTP. Non devi prendere la roadmap sulla fiducia: la sua definizione di fatto è un test che puoi leggere oggi.',
+    },
+    {
+      lead: 'Perché la strada è corta.',
+      body: 'L\u2019isolamento adattato dopo significa riscrivere autenticazione, trasporto e dati insieme. Qui i primi due sono già fatti per design — quello che resta è un layer, non tre. La tua decisione di architettura oggi non diventa la tua riscrittura domani.',
+    },
+    {
+      lead: 'Cosa significa per la tua roadmap.',
+      body: 'Se il SaaS è nel tuo futuro, puoi mettere la transizione multi-tenant sulla tua roadmap con una forma realistica — cosa esiste, cosa è pianificato, cosa serve — invece di scoprire la verità nell\u2019anno in cui ne hai più bisogno.',
+    },
+  ],
+  road: {
+    todayBadge: 'IN PRODUZIONE OGGI',
+    plannedBadge: 'PIANIFICATO',
+    m1title: 'Login → chiave organizzazione → ogni servizio',
+    m1note: 'La chiave tenant è risolta a ogni accesso e viaggia in ogni richiesta interna',
+    m2title: 'Filtro tenant automatico nel data layer',
+    m2note: 'Ogni query filtrata per organizzazione — isolamento come proprietà fisica',
+    m3title: 'L\u2019invariante di accettazione',
+    m3note: 'Il tenant A non può leggere i record del tenant B — in nessuna rotta, verificato via HTTP',
+  },
+};
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
+const copy = COPY[lang] ?? enCopy;
+const road = copy.road;
+---
+
+<section class="px-6 py-24" data-proof="tenant-roadmap">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #f472b6, #db2777); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(244, 114, 182, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the roadmap visual: the time tense is in the design -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="tenant-roadmap">
+
+        <div class="road" data-roadmap>
+          <div class="mile mile-today" data-roadmap-state="today">
+            <div class="mile-head">
+              <span class="mile-badge badge-today">{road.todayBadge}</span>
+              <span class="mile-dot dot-today"></span>
+            </div>
+            <div class="mile-title">{road.m1title}</div>
+            <div class="mile-note">{road.m1note}</div>
+          </div>
+
+          <div class="road-link" aria-hidden="true"></div>
+
+          <div class="mile mile-planned" data-roadmap-state="planned">
+            <div class="mile-head">
+              <span class="mile-badge badge-planned">{road.plannedBadge}</span>
+              <span class="mile-dot dot-planned"></span>
+            </div>
+            <div class="mile-title">{road.m2title}</div>
+            <div class="mile-note">{road.m2note}</div>
+          </div>
+
+          <div class="road-link" aria-hidden="true"></div>
+
+          <div class="mile mile-planned" data-roadmap-state="planned">
+            <div class="mile-head">
+              <span class="mile-badge badge-planned">{road.plannedBadge}</span>
+              <span class="mile-dot dot-planned"></span>
+            </div>
+            <div class="mile-title">{road.m3title}</div>
+            <div class="mile-note">{road.m3note}</div>
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .rec-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 100%;
+  }
+
+  .road {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .mile {
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mile-today {
+    border: 1.5px solid rgba(52, 211, 153, 0.55);
+    background: rgba(6, 78, 59, 0.18);
+  }
+  .mile-planned {
+    border: 1.5px dashed rgba(148, 163, 184, 0.4);
+    background: rgba(15, 23, 42, 0.45);
+  }
+  .mile-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .mile-badge {
+    font-family: ui-monospace, monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .badge-today {
+    background: rgba(52, 211, 153, 0.2);
+    color: #34d399;
+  }
+  .badge-planned {
+    background: rgba(148, 163, 184, 0.14);
+    color: #94a3b8;
+  }
+  .mile-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+  }
+  .dot-today {
+    background: #34d399;
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
+  }
+  .dot-planned {
+    background: transparent;
+    border: 1.5px solid rgba(148, 163, 184, 0.5);
+  }
+  .mile-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+  .mile-planned .mile-title {
+    color: #94a3b8;
+  }
+  .mile-note {
+    font-family: ui-monospace, monospace;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #64748b;
+  }
+
+  .road-link {
+    width: 2px;
+    height: 14px;
+    margin-left: 24px;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(148, 163, 184, 0.4) 0 3px,
+      transparent 3px 6px
+    );
+  }
+</style>

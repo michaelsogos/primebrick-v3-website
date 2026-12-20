@@ -1,0 +1,220 @@
+---
+/**
+ * AI-perimeter proof — cto-deep preview section 4 (scaffolding,
+ * copy inline en+it per the preview doctrine; ×6 arrives at canonization).
+ *
+ * Census-verified truth (verified in the visionary lane, same system):
+ *   - the private LLM container is REAL: mistral.rs serving Qwen3,
+ *     self-downloading, runs in 4GB RAM, works offline
+ *   - retrieval grounding is REAL: pgvector over your documents
+ *   - PII redaction before inference is REAL
+ *   - any OpenAI-compatible endpoint can substitute, keys vault-held —
+ *     the honest escape hatch is part of the proof
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'Your AI never leaves',
+  titlePost: ' the perimeter.',
+  hook: 'The AI question is now a board question: "are we sending customer data to OpenAI?" is a liability review waiting to happen — and "we have a DPA with the vendor" is a contract answer to what should be an architecture answer. Here the answer is architectural: inference happens inside your infrastructure, and nothing crosses the boundary.',
+  para: 'A container running mistral.rs serves a Qwen3 model inside your own deployment — it downloads itself, runs in four gigabytes of RAM, works offline. Before answering, the assistant retrieves from your own documents through pgvector — grounding, not memory — and personal data is redacted before inference. The cost structure inverts too: zero per-token pricing means AI features stop being a metered liability that scales against you. Need a larger model for a hard task? Any OpenAI-compatible endpoint plugs in, keys held in the vault — the escape hatch exists, and it is your choice, not your dependency.',
+  facts: [
+    {
+      lead: 'Inference inside your deployment.',
+      body: 'The model runs in a container you operate — customer data never transits a third-party API for inference. The data-residency answer stops being a contract negotiation and becomes a network diagram.',
+    },
+    {
+      lead: 'Grounded in your documents, not in memory.',
+      body: 'Answers are retrieved from your documents via pgvector before generation — the AI cites your actual content instead of confabulating. The retrieval chips under every answer are the visible proof of where the answer came from.',
+    },
+    {
+      lead: 'Personal data redacted before inference.',
+      body: 'PII redaction runs before the model sees the context — a second boundary even inside your own infrastructure. Defense in depth is a mechanism here, not a paragraph.',
+    },
+    {
+      lead: 'Zero per-token economics.',
+      body: 'Self-hosted inference has no usage meter: the cost of AI features is the container you already run. When usage grows, the bill does not — the exact inversion of the provider model your CFO models today.',
+    },
+    {
+      lead: 'The honest escape hatch.',
+      body: 'A 4B local model is not the right tool for every task. Any OpenAI-compatible endpoint can be configured instead — keys in the vault, your choice per deployment. The default is sovereignty; the option is yours.',
+    },
+  ],
+};
+const itCopy = {
+  titleAccent: 'La tua AI non esce mai',
+  titlePost: ' dal perimetro.',
+  hook: 'La domanda sull\u2019AI è ormai una domanda da board: "stiamo mandando i dati dei clienti a OpenAI?" è una liability review in attesa di succedere — e "abbiamo un DPA col vendor" è una risposta contrattuale a ciò che dovrebbe essere una risposta di architettura. Qui la risposta è architetturale: l\u2019inferenza avviene dentro la tua infrastruttura, e niente attraversa il confine.',
+  para: 'Un container con mistral.rs serve un modello Qwen3 dentro il tuo deployment — si scarica da solo, gira in quattro gigabyte di RAM, funziona offline. Prima di rispondere, l\u2019assistente recupera dai tuoi documenti attraverso pgvector — grounding, non memoria — e i dati personali sono oscurati prima dell\u2019inferenza. Anche la struttura dei costi si inverte: zero prezzo per token significa che le feature AI smettono di essere una liability a consumo che scala contro di te. Serve un modello più grande per un compito difficile? Qualsiasi endpoint OpenAI-compatible si collega, chiavi nel vault — la via di fuga esiste, ed è una tua scelta, non una tua dipendenza.',
+  facts: [
+    {
+      lead: 'Inferenza dentro il tuo deployment.',
+      body: 'Il modello gira in un container che operi tu — i dati dei clienti non transitano mai su un\u2019API di terzi per l\u2019inferenza. La risposta sulla data residency smette di essere un negoziato contrattuale e diventa un diagramma di rete.',
+    },
+    {
+      lead: 'Ancorata ai tuoi documenti, non alla memoria.',
+      body: 'Le risposte sono recuperate dai tuoi documenti via pgvector prima della generazione — l\u2019AI cita il tuo contenuto reale invece di confabulare. I chip di retrieval sotto ogni risposta sono la prova visibile di dove la risposta è nata.',
+    },
+    {
+      lead: 'Dati personali oscurati prima dell\u2019inferenza.',
+      body: 'L\u2019oscuramento PII gira prima che il modello veda il contesto — un secondo confine perfino dentro la tua infrastruttura. La difesa in profondità qui è un meccanismo, non un paragrafo.',
+    },
+    {
+      lead: 'Economia a zero per token.',
+      body: 'L\u2019inferenza self-hosted non ha meter: il costo delle feature AI è il container che già esegui. Quando l\u2019uso cresce, la bolletta no — l\u2019inversione esatta del modello dei provider che il tuo CFO modella oggi.',
+    },
+    {
+      lead: 'La via di fuga onesta.',
+      body: 'Un modello locale da 4B non è lo strumento giusto per ogni compito. Qualsiasi endpoint OpenAI-compatible può essere configurato al suo posto — chiavi nel vault, scelta tua per deployment. Il default è la sovranità; l\u2019opzione è tua.',
+    },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
+const copy = COPY[lang] ?? enCopy;
+---
+
+<section class="px-6 py-24" data-proof="ai-perimeter">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #a78bfa, #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(167, 139, 250, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the grounded chat, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="ai-perimeter">
+
+        <div class="chat" data-chat>
+          <div class="chat-q">
+            <span class="chat-who">operations</span>
+            <span class="chat-text">What is the refund policy for enterprise contracts?</span>
+          </div>
+          <div class="chat-a">
+            <span class="chat-text">Enterprise contracts carry a 60-day refund window, prorated monthly after the first invoice — section 4.2 of the refund policy.</span>
+            <div class="chips" data-retrieval-chips>
+              <span class="chip">refund-policy.md §4.2</span>
+              <span class="chip">enterprise-contract-template.md §2</span>
+            </div>
+          </div>
+          <div class="chat-strip" data-inference-strip>mistral.rs · Qwen3-4B · localhost — no data leaves the deployment</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .rec-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 100%;
+  }
+
+  .chat {
+    flex: 1;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.75));
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .chat-q, .chat-a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+  .chat-q {
+    background: rgba(167, 139, 250, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    align-self: stretch;
+  }
+  .chat-a {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .chat-who {
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #a78bfa;
+  }
+  .chat-text {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .chip {
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .chat-strip {
+    margin-top: auto;
+    font-family: ui-monospace, monospace;
+    font-size: 10.5px;
+    color: #64748b;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    padding-top: 10px;
+  }
+</style>

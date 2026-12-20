@@ -1,0 +1,321 @@
+---
+/**
+ * Encryption-structure proof — cto-deep preview section 2 (scaffolding,
+ * copy inline en+it per the preview doctrine; ×6 arrives at canonization).
+ *
+ * Census-verified truth (2026-12-20, receipts in the lane plan):
+ *   - field-level encryption is REAL (compliance lane art32-fle proof-grade
+ *     evidence; FLE lane ratifications in feature-field-security-fle.md)
+ *   - key custody is REAL and designed: the root key never travels with the
+ *     ciphertext — volatile mesh (RAM+Redis), passphrase-wrapped anchor in
+ *     PG, Shamir 2-of-3 shares in human hands (arch-vault-kms.md custody chain)
+ *   - rotation is REAL wiring: services subscribe vault.rotated and reload
+ *     keys in-process (sdk vault-boot.ts:302-314 per arch-vault-kms receipts)
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'Encryption is the structure,',
+  titlePost: ' not a feature.',
+  hook: 'Every breach headline ends the same way: the database leaks, and everything inside it is readable. The question your board will ask is not whether you encrypt — it is what is still readable when the database is gone. Here the answer is a mechanism, not a policy document.',
+  para: 'Sensitive fields are encrypted at field level, inside the application, before they ever touch the database — a stolen dump of a sensitive column is ciphertext. The keys live in a vault whose root never sits next to the data: the root key exists in memory, a passphrase-wrapped copy rests in the vault for durability, and the recovery shares are split with Shamir 2-of-3 among three people — no single machine, and no single person, holds everything. Rotation is a machine, not a project: keys rotate, services reload them on a rotation hint, in-process, without a maintenance window.',
+  facts: [
+    {
+      lead: 'Fields, not volumes.',
+      body: 'Volume encryption protects you when someone steals the disk. Field-level encryption protects you when someone steals the database — which is how databases actually get stolen. The sensitive column in the dump is ciphertext, end of the headline.',
+    },
+    {
+      lead: 'The root key never travels with the ciphertext.',
+      body: 'The custody chain is designed, not implied: the root lives in volatile memory, a wrapped copy survives restarts, and the recovery shares are split 2-of-3 — any two of three designated people can reconstruct it, no one alone can. Losing one person does not lose the data; compromising one machine does not compromise the keys.',
+    },
+    {
+      lead: 'Rotation without the weekend.',
+      body: 'Key rotation is normally the project nobody schedules because it means downtime and re-encryption marathons. Here rotation is built as wiring: when a key rotates, every service receives the rotation hint and reloads in-process. The rotation happens because the machine does it, not because someone planned it.',
+    },
+    {
+      lead: 'The honest boundary.',
+      body: 'Encryption is only as honest as its key custody — a platform can claim AES-256 and keep the key in the same database. Here the custody design is the proof: documented, implemented, and structured so that no single compromise is total.',
+    },
+    {
+      lead: 'What this means for your risk review.',
+      body: 'When the board or the enterprise prospect asks what happens if the database leaks, you answer with the mechanism — field-level ciphertext, split key custody, rotation in place — instead of with a policy that promises you will be careful.',
+    },
+  ],
+};
+const itCopy = {
+  titleAccent: 'La crittografia è la struttura,',
+  titlePost: ' non una feature.',
+  hook: 'Ogni titolo su un data breach finisce allo stesso modo: il database esce, e tutto quello che contiene è leggibile. La domanda che il tuo board farà non è se cifri — è cosa resta leggibile quando il database è andato. Qui la risposta è un meccanismo, non un documento di policy.',
+  para: 'I campi sensibili sono cifrati a livello di campo, dentro l\u2019applicazione, prima ancora di toccare il database — un dump rubato di una colonna sensibile è ciphertext. Le chiavi vivono in un vault la cui root non viaggia mai accanto ai dati: la root key esiste in memoria, una copia avvolta da passphrase riposa nel vault per durabilità, e le quote di recovery sono divise con Shamir 2-of-3 tra tre persone — nessuna macchina singola, e nessuna persona singola, possiede tutto. La rotazione è una macchina, non un progetto: le chiavi ruotano, i servizi le ricaricano su un hint di rotazione, in-process, senza finestra di manutenzione.',
+  facts: [
+    {
+      lead: 'Campi, non volumi.',
+      body: 'La cifratura del volume ti protegge quando qualcuno ruba il disco. La cifratura a livello di campo ti protegge quando qualcuno ruba il database — che è come i database vengono rubati davvero. La colonna sensibile nel dump è ciphertext, fine del titolo.',
+    },
+    {
+      lead: 'La root key non viaggia mai col ciphertext.',
+      body: 'La catena di custodia è progettata, non implicita: la root vive in memoria volatile, una copia avvolta sopravvive ai restart, e le quote di recovery sono divise 2-of-3 — due qualsiasi delle tre persone designate possono ricostruirla, nessuna da sola può. Perdere una persona non perde i dati; compromettere una macchina non compromette le chiavi.',
+    },
+    {
+      lead: 'Rotazione senza il weekend.',
+      body: 'La rotazione delle chiavi è normalmente il progetto che nessuno schedula perché significa downtime e maratone di ri-cifratura. Qui la rotazione è costruita come wiring: quando una chiave ruota, ogni servizio riceve l\u2019hint di rotazione e ricarica in-process. La rotazione avviene perché la macchina la fa, non perché qualcuno l\u2019ha pianificata.',
+    },
+    {
+      lead: 'Il confine onesto.',
+      body: 'La cifratura è onesta quanto la custodia delle sue chiavi — una piattaforma può dichiarare AES-256 e tenere la chiave nello stesso database. Qui il design della custodia è la prova: documentato, implementato, e strutturato perché nessuna singola compromissione sia totale.',
+    },
+    {
+      lead: 'Cosa significa per la tua risk review.',
+      body: 'Quando il board o il prospect enterprise chiede cosa succede se il database esce, rispondi col meccanismo — ciphertext a livello di campo, custodia delle chiavi divisa, rotazione in atto — invece che con una policy che promette che sarete attenti.',
+    },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
+const copy = COPY[lang] ?? enCopy;
+---
+
+<section class="px-6 py-24" data-proof="encryption-structure">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #34d399, #059669); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(52, 211, 153, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the encrypted row + the custody chain, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="encryption-structure">
+
+        <!-- the database row: sensitive columns are ciphertext -->
+        <div class="paper" data-db-paper>
+          <div class="paper-header">
+            <span class="paper-brand">customers — row 4182</span>
+            <span class="paper-scan">what a stolen dump actually contains</span>
+          </div>
+          <div class="row-grid">
+            <div class="row-cell">
+              <span class="row-key">id</span>
+              <span class="row-val plain">4182</span>
+            </div>
+            <div class="row-cell">
+              <span class="row-key">name</span>
+              <span class="row-val plain">Giulia Rossi</span>
+            </div>
+            <div class="row-cell">
+              <span class="row-key">email</span>
+              <span class="row-val cipher">v2:ax9f…3e81:kQ2m…9fJ4</span>
+            </div>
+            <div class="row-cell">
+              <span class="row-key">tax_id</span>
+              <span class="row-val cipher">v2:71bc…e0aa:Xr81…mZ02</span>
+            </div>
+            <div class="row-cell">
+              <span class="row-key">created_at</span>
+              <span class="row-val plain">2026-11-03 09:14</span>
+            </div>
+          </div>
+          <div class="legend">
+            <span class="lg-item"><span class="lg-dot lg-plain"></span>plaintext — operational fields</span>
+            <span class="lg-item"><span class="lg-dot lg-cipher"></span>field-level ciphertext — sensitive fields</span>
+          </div>
+        </div>
+
+        <!-- the custody strip: Shamir 2-of-3 -->
+        <div class="custody" data-custody-strip>
+          <span class="custody-label">root key custody</span>
+          <div class="shares">
+            <span class="share">share 1<br /><em>person A</em></span>
+            <span class="share">share 2<br /><em>person B</em></span>
+            <span class="share">share 3<br /><em>person C</em></span>
+          </div>
+          <span class="custody-note">Shamir 2-of-3 — any two reconstruct, no one alone can</span>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .rec-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 100%;
+  }
+
+  .paper {
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.75));
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .paper-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .paper-brand {
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .paper-scan {
+    font-family: ui-monospace, monospace;
+    font-size: 10.5px;
+    color: #64748b;
+  }
+
+  .row-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+  }
+  .row-cell {
+    display: grid;
+    grid-template-columns: 5fr 11fr;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.5);
+    align-items: center;
+  }
+  .row-key { color: #64748b; font-size: 11px; }
+  .row-val.plain { color: #cbd5e1; }
+  .row-val.cipher {
+    color: #34d399;
+    background: rgba(52, 211, 153, 0.08);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .legend {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+  }
+  .lg-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    color: #64748b;
+    font-family: ui-monospace, monospace;
+  }
+  .lg-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .lg-plain { background: #475569; }
+  .lg-cipher { background: #34d399; }
+
+  .custody {
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-radius: 10px;
+    background: rgba(6, 78, 59, 0.15);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .custody-label {
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #6ee7b7;
+  }
+  .shares {
+    display: flex;
+    gap: 8px;
+  }
+  .share {
+    flex: 1;
+    text-align: center;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #a7f3d0;
+    border: 1px dashed rgba(52, 211, 153, 0.4);
+    border-radius: 8px;
+    padding: 8px 4px;
+    line-height: 1.4;
+  }
+  .share em {
+    display: block;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 10px;
+    color: #64748b;
+  }
+  .custody-note {
+    font-family: ui-monospace, monospace;
+    font-size: 10.5px;
+    color: #64748b;
+    text-align: center;
+  }
+
+  @container (max-width: 340px) {
+    .row-cell { grid-template-columns: 4fr 10fr; }
+    .row-val.cipher { font-size: 10px; }
+  }
+</style>

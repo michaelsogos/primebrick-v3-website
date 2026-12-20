@@ -1,0 +1,71 @@
+---
+/**
+ * PREVIEW cto-deep — iteration 1 (feature-website-cto-deep-treatment.md).
+ * Disposable scaffolding: en/it only, never linked from production nav,
+ * copy inline in the proof components. The user evaluates the proof-section
+ * form section by section; ratification drives refinements, then
+ * canonization ×6 deletes this preview forever.
+ */
+import { LANGUAGES, type LangCode } from '../../../i18n/translations';
+import Head from '../../../components/astro/Head.astro';
+import Nav from '../../../components/astro/Nav.astro';
+import Footer from '../../../components/astro/Footer.astro';
+import AuditEvidenceProof from '../../../components/preview/cto/audit-evidence-proof.astro';
+import EncryptionStructureProof from '../../../components/preview/cto/encryption-structure-proof.astro';
+import LicenseRiskProof from '../../../components/preview/cto/license-risk-proof.astro';
+import AiPerimeterProof from '../../../components/preview/cto/ai-perimeter-proof.astro';
+import ObservabilityProof from '../../../components/preview/cto/observability-proof.astro';
+import TenantRoadmapProof from '../../../components/preview/cto/tenant-roadmap-proof.astro';
+import CostStructureProof from '../../../components/preview/cto/cost-structure-proof.astro';
+import '../../../styles/global.css';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return LANGUAGES.filter((l) => l.code === 'en' || l.code === 'it').map((lang) => ({
+    params: { lang: lang.code === 'en' ? 'en' : lang.code },
+  }));
+}
+
+const { lang } = Astro.params;
+const langCode = (lang ?? 'en') as LangCode;
+const it = langCode === 'it';
+
+const meta = it
+  ? {
+      title: 'PrimeBrick — CTO (preview deep)',
+      description: 'Velocità senza lock-in, dimostrata — audit evidence, crittografia strutturale, licenze, AI nel perimetro, osservabilità, la strada multi-tenant, il costo vero. Preview di lavoro.',
+      badge: 'Preview / cto-deep — iterazione 1',
+    }
+  : {
+      title: 'PrimeBrick — CTO (deep preview)',
+      description: 'Speed without lock-in, demonstrated — audit evidence, structural encryption, licenses, AI inside the perimeter, observability, the multi-tenant road, the honest cost. Work-in-progress preview.',
+      badge: 'Preview / cto-deep — iteration 1',
+    };
+---
+
+<html lang={langCode}>
+  <head>
+    <Head lang={langCode} title={meta.title} description={meta.description} pagePath="preview/cto-deep" noindex={true} />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <Nav currentLang={langCode} />
+    <main>
+      <div class="px-6 pt-14">
+        <div class="mx-auto max-w-5xl">
+          <span class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 font-mono text-xs tracking-wide text-amber-300">
+            {meta.badge}
+          </span>
+        </div>
+      </div>
+      <AuditEvidenceProof lang={langCode} />
+      <EncryptionStructureProof lang={langCode} />
+      <LicenseRiskProof lang={langCode} />
+      <AiPerimeterProof lang={langCode} />
+      <ObservabilityProof lang={langCode} />
+      <TenantRoadmapProof lang={langCode} />
+      <CostStructureProof lang={langCode} />
+    </main>
+    <Footer currentLang={langCode} hideFinalCta={true} />
+  </body>
+</html>
