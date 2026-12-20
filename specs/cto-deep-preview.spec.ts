@@ -126,6 +126,15 @@ describe('cto-deep preview — byte-exact copy pins per section (en)', () => {
     expect(html).toContain('data-roadmap-state="today"');
     expect(html).toContain('data-roadmap-state="planned"');
     expect(text).not.toContain('will not call it a feature');
+    // iteration 5b: user directive — the opening text was decisively too long.
+    // Compressed to the narrative frame only: every detail already lives in
+    // the facts verbatim, so nothing is lost end-user. The pins encode the
+    // compression: the new compressed phrasing present, the redundant
+    // duplication gone.
+    expect(text).toContain('multi-tenant is production code, not a roadmap item');
+    expect(text).toContain('born tenant-native');
+    expect(text).not.toContain('What engineering still has ahead');
+    expect(text).not.toContain('elsewhere, retrofitting isolation means rewriting');
   });
 
   test('cost-structure: honest math, sources declared, the three-worlds compliance distinction (iteration 3)', async () => {
