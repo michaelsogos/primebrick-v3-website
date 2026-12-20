@@ -131,6 +131,25 @@ describe('visionary-deep preview — iteration 1: the six proofs render in canon
       expect(text).not.toContain('senza riscrivere il data layer');
     });
 
+    test(`/${lang}/preview/visionary-deep/ iteration 2 — the MIT condition is legally precise, never colloquial`, async () => {
+      // user correction 2026-12-20: "obbligo di copyright ! e da quando ?" —
+      // the license condition is verbatim "the copyright notice AND this
+      // permission notice shall be included in all copies" — and it triggers
+      // only on redistribution, never on mere execution. The page that teaches
+      // the license cannot itself be imprecise about the license.
+      const { fragments } = await visibleText(`/${lang}/preview/visionary-deep/`);
+      const text = fragments.join(' ');
+      if (lang === 'en') {
+        expect(text).toContain('the copyright notice and the license text');
+        expect(text).toContain('even that never triggers');
+        expect(text).not.toContain('obligation: keep the copyright notice');
+      } else {
+        expect(text).toContain('la nota di copyright e il testo della licenza');
+        expect(text).toContain('non attiva nemmeno quella');
+        expect(text).not.toContain('obbligo: mantenere la nota di copyright');
+      }
+    });
+
     test(`/${lang}/preview/visionary-deep/ — section titles are fact-truth, never rhetoric`, async () => {
       const { fragments } = await visibleText(`/${lang}/preview/visionary-deep/`);
       const text = fragments.join(' ');
