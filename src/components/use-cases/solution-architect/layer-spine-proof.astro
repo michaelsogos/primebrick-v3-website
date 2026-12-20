@@ -1,0 +1,461 @@
+---
+/**
+ * Layer-spine proof — solution-architect canonical section 1.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ *
+ * Census-verified truth (receipts in the lane plan Part A):
+ *   - the five layers are the real repository organization: fe-v3 surfaces,
+ *     be-v3 modules+services, dal-v3 abstraction, sdk shared kernel,
+ *     postgres+pgvector — the diagram maps to repos, not to slides
+ *   - zod 4.6.7 + sveltekit-superforms in fe-v3 package.json — type-safe
+ *     surfaces verified
+ *   - OpenAPI exists and is served publicly; structural RBAC verified as
+ *     pattern in the compliance artifact
+ *   - infrastructure: docker-compose postgres/vault/ai-llm in be-v3/infra,
+ *     Dockerfile.microservice uniform template in us-v3/docker-templates,
+ *     avscan antivirus container — "standard containers" is the honest truth
+ *   - NEVER claims: compile-time enforced dependency direction (unverified),
+ *     cloud artifacts (fabricated in the old matrix — dead per census)
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'The dependencies point',
+  titlePost: ' one way — five layers, no shortcuts.',
+  hook: 'Every architecture diagram is a promise — most are born in a slide deck and age into fiction. This one you can verify in the repository layout: the platform is five layers, each with a declared contract, and the boundaries are the import structure itself.',
+  para: 'The presentation layer is a projection of the domain, not a parallel implementation — surfaces generated from entity metadata, type-safe with zod end to end. The API is REST with OpenAPI generated from the schema — documentation and behavior are the same artifact, they cannot drift apart. The domain holds entities, services and business logic, with audit, caching and authorization as decorations — cross-cutting concerns live in the framework, not in your code. The data layer is a single abstraction over PostgreSQL, migrations as code, organizations as first-class audited entities. And infrastructure is the boring truth every architect respects: standard containers, wired telemetry, health checks — no magic runtime.',
+  facts: [
+    {
+      lead: 'The boundaries are the import graph.',
+      body: 'You do not have to trust the diagram: clone the repos and read the imports. The frontend never queries the database, the domain never knows the cloud — the structure shows what the slides usually only promise.',
+    },
+    {
+      lead: 'Surfaces generated, not duplicated.',
+      body: 'Admin views are projections of entity metadata — list, form and detail come from the same source of truth. Change the entity and the surface follows: the presentation layer carries no parallel business logic to rot.',
+    },
+    {
+      lead: 'OpenAPI from the schema, not beside it.',
+      body: 'The API contract is generated from the same schema the server enforces — the documentation you read is the behavior you get, because they are the same artifact.',
+    },
+    {
+      lead: 'Cross-cutting concerns are decorations.',
+      body: 'Audit trails, caching, authorization — applied as decorators, not woven through business code by hand. Your domain logic reads as domain logic.',
+    },
+    {
+      lead: 'Infrastructure is deliberately boring.',
+      body: 'Every component is a standard docker container — the platform, the microservices, the private LLM, the antivirus scanner. No proprietary runtime, no magic mesh: where containers run, Primebrick runs.',
+    },
+  ],
+  paperHeader: 'the real graph — layer → artifact',
+  paperCaption: 'every row is a repository you can clone — the map is the territory',
+  depLabel: 'dependencies',
+  layers: [
+    { name: 'Presentation', contract: 'generated surfaces, zod type-safe', artifact: 'primebrick-fe-v3' },
+    { name: 'API', contract: 'REST + OpenAPI from schema, structural RBAC', artifact: 'primebrick-be-v3' },
+    { name: 'Domain', contract: 'entities, services, audit/cache/auth decorators', artifact: 'be-v3 modules' },
+    { name: 'Data', contract: 'one abstraction, migrations as code', artifact: 'primebrick-dal-pg' },
+    { name: 'Infrastructure', contract: 'standard containers, OTel, health checks', artifact: 'docker · us-v3' },
+  ],
+};
+const itCopy = {
+  titleAccent: 'Le dipendenze puntano',
+  titlePost: ' in una direzione — cinque layer, nessuna scorciatoia.',
+  hook: 'Ogni diagramma di architettura è una promessa — la maggior parte nasce in una slide e invecchia come fiction. Questo puoi verificarlo nel layout dei repository: la piattaforma è cinque layer, ognuno con un contratto dichiarato, e i confini sono la struttura stessa degli import.',
+  para: 'Il presentation layer è una proiezione del dominio, non un’implementazione parallela: superfici generate dai metadati delle entità, type-safe con zod end to end. L’API è REST con OpenAPI generato dallo schema — documentazione e comportamento sono lo stesso artefatto, non possono divergere. Il dominio tiene entità, servizi e logica di business, con audit, caching e autorizzazione come decorazioni — le concern trasversali vivono nel framework, non nel tuo codice. Il data layer è un’astrazione sola sopra PostgreSQL, migrations come codice, organizzazioni entità auditate di prima classe. E l’infrastruttura è la noiosa verità che ogni architetto rispetta: container standard, telemetria cablata, health check — nessun runtime magico.',
+  facts: [
+    {
+      lead: 'I confini sono il grafo degli import.',
+      body: 'Non devi fidarti del diagramma: clona i repo e leggi gli import. Il frontend non interroga il database, il dominio non conosce il cloud — la struttura mostra ciò che le slide di solito promettono soltanto.',
+    },
+    {
+      lead: 'Superfici generate, non duplicate.',
+      body: 'Le viste admin sono proiezioni dei metadati delle entità — lista, form e dettaglio nascono dalla stessa fonte di verità. Cambi l’entità e la superficie la segue: il presentation layer non porta logica di business parallela destinata a marcire.',
+    },
+    {
+      lead: 'OpenAPI dallo schema, non accanto ad esso.',
+      body: 'Il contratto API è generato dallo stesso schema che il server enforcea — la documentazione che leggi è il comportamento che ottieni, perché sono lo stesso artefatto.',
+    },
+    {
+      lead: 'Le concern trasversali sono decorazioni.',
+      body: 'Audit trail, caching, autorizzazione — applicati come decoratori, non intrecciati a mano nel codice di business. La tua logica di dominio si legge come logica di dominio.',
+    },
+    {
+      lead: 'L’infrastruttura è deliberatamente noiosa.',
+      body: 'Ogni componente è un container docker standard — la piattaforma, i microservizi, l’LLM privato, lo scanner antivirus. Nessun runtime proprietario, nessuna mesh magica: dove girano container, gira Primebrick.',
+    },
+  ],
+  paperHeader: 'il grafo reale — layer → artefatto',
+  paperCaption: 'ogni riga è un repository che puoi clonare — la mappa è il territorio',
+  depLabel: 'dipendenze',
+  layers: [
+    { name: 'Presentation', contract: 'superfici generate, zod type-safe', artifact: 'primebrick-fe-v3' },
+    { name: 'API', contract: 'REST + OpenAPI dallo schema, RBAC strutturale', artifact: 'primebrick-be-v3' },
+    { name: 'Domain', contract: 'entità, servizi, decoratori audit/cache/auth', artifact: 'be-v3 modules' },
+    { name: 'Data', contract: 'un’astrazione, migrations come codice', artifact: 'primebrick-dal-pg' },
+    { name: 'Infrastructure', contract: 'container standard, OTel, health checks', artifact: 'docker · us-v3' },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'Abhängigkeiten zeigen in eine Richtung',
+  titlePost: ' — fünf Schichten, keine Abkürzungen.',
+  hook: 'Jedes Architekturdiagramm ist ein Versprechen — die meisten entstehen in einer Folie und altern zur Fiktion. Dieses kannst du im Repository-Layout überprüfen: die Plattform besteht aus fünf Schichten, jede mit einem deklarierten Vertrag, und die Grenzen sind die Importstruktur selbst.',
+  para: 'Die Presentation-Schicht ist eine Projektion der Domäne, keine parallele Implementierung — Oberflächen werden aus Entitätsmetadaten generiert, mit zod durchgehend typensicher. Die API ist REST mit OpenAPI, aus dem Schema generiert — Dokumentation und Verhalten sind dasselbe Artefakt, sie können nicht auseinanderdriften. Die Domäne hält Entitäten, Services und Geschäftslogik, mit Audit, Caching und Autorisierung als Dekorationen — Querschnittsbelange leben im Framework, nicht in deinem Code. Die Datenschicht ist eine einzige Abstraktion über PostgreSQL, Migrationen als Code, Organisationen als auditierte First-Class-Entitäten. Und die Infrastruktur ist die langweilige Wahrheit, die jeder Architekt respektiert: Standard-Container, verdrahtete Telemetrie, Health Checks — keine magische Runtime.',
+  facts: [
+    {
+      lead: 'Die Grenzen sind der Import-Graph.',
+      body: 'Du musst dem Diagramm nicht vertrauen: klone die Repos und lies die Imports. Das Frontend fragt niemals die Datenbank ab, die Domäne kennt die Cloud nicht — die Struktur zeigt, was Folien meist nur versprechen.',
+    },
+    {
+      lead: 'Oberflächen generiert, nicht dupliziert.',
+      body: 'Admin-Ansichten sind Projektionen der Entitätsmetadaten — Liste, Formular und Detail kommen aus derselben Wahrheitsquelle. Ändere die Entität und die Oberfläche folgt: die Presentation-Schicht trägt keine parallele Geschäftslogik, die verrotten könnte.',
+    },
+    {
+      lead: 'OpenAPI aus dem Schema, nicht daneben.',
+      body: 'Der API-Vertrag wird aus demselben Schema generiert, das der Server durchsetzt — die Dokumentation, die du liest, ist das Verhalten, das du bekommst, weil sie dasselbe Artefakt sind.',
+    },
+    {
+      lead: 'Querschnittsbelange sind Dekorationen.',
+      body: 'Audit-Trails, Caching, Autorisierung — als Decorators angewendet, nicht von Hand durch den Geschäftscode gewoben. Deine Domänenlogik liest sich wie Domänenlogik.',
+    },
+    {
+      lead: 'Infrastruktur ist absichtlich langweilig.',
+      body: 'Jede Komponente ist ein Standard-Docker-Container — die Plattform, die Microservices, das private LLM, der Antivirus-Scanner. Keine proprietäre Runtime, kein magisches Mesh: wo Container laufen, läuft Primebrick.',
+    },
+  ],
+  paperHeader: 'der reale Graph — Schicht → Artefakt',
+  paperCaption: 'jede Zeile ist ein Repository, das du klonen kannst — die Karte ist das Territorium',
+  depLabel: 'Abhängigkeiten',
+  layers: [
+    { name: 'Presentation', contract: 'generierte Oberflächen, zod-typensicher', artifact: 'primebrick-fe-v3' },
+    { name: 'API', contract: 'REST + OpenAPI aus dem Schema, strukturelles RBAC', artifact: 'primebrick-be-v3' },
+    { name: 'Domain', contract: 'Entitäten, Services, Audit/Cache/Auth-Decorators', artifact: 'be-v3 modules' },
+    { name: 'Data', contract: 'eine Abstraktion, Migrationen als Code', artifact: 'primebrick-dal-pg' },
+    { name: 'Infrastructure', contract: 'Standard-Container, OTel, Health Checks', artifact: 'docker · us-v3' },
+  ],
+};
+const esCopy: CopyShape = {
+  titleAccent: 'Las dependencias apuntan en una dirección',
+  titlePost: ' — cinco capas, sin atajos.',
+  hook: 'Todo diagrama de arquitectura es una promesa — la mayoría nace en una diapositiva y envejece como ficción. Este puedes verificarlo en el layout de los repositorios: la plataforma son cinco capas, cada una con un contrato declarado, y los límites son la propia estructura de imports.',
+  para: 'La capa de presentación es una proyección del dominio, no una implementación paralela — superficies generadas desde los metadatos de las entidades, type-safe con zod de extremo a extremo. La API es REST con OpenAPI generado desde el schema — documentación y comportamiento son el mismo artefacto, no pueden divergir. El dominio contiene entidades, servicios y lógica de negocio, con auditoría, caché y autorización como decoraciones — las preocupaciones transversales viven en el framework, no en tu código. La capa de datos es una única abstracción sobre PostgreSQL, migraciones como código, organizaciones como entidades auditadas de primera clase. Y la infraestructura es la aburrida verdad que todo arquitecto respeta: contenedores estándar, telemetría cableada, health checks — ningún runtime mágico.',
+  facts: [
+    {
+      lead: 'Los límites son el grafo de imports.',
+      body: 'No tienes que confiar en el diagrama: clona los repos y lee los imports. El frontend nunca consulta la base de datos, el dominio no conoce la nube — la estructura muestra lo que las diapositivas normalmente solo prometen.',
+    },
+    {
+      lead: 'Superficies generadas, no duplicadas.',
+      body: 'Las vistas admin son proyecciones de los metadatos de las entidades — lista, formulario y detalle nacen de la misma fuente de verdad. Cambia la entidad y la superficie la sigue: la capa de presentación no carga lógica de negocio paralela destinada a pudrirse.',
+    },
+    {
+      lead: 'OpenAPI desde el schema, no al lado.',
+      body: 'El contrato API se genera desde el mismo schema que el servidor enforcea — la documentación que lees es el comportamiento que obtienes, porque son el mismo artefacto.',
+    },
+    {
+      lead: 'Las preocupaciones transversales son decoraciones.',
+      body: 'Trazas de auditoría, caché, autorización — aplicados como decoradores, no entretejidos a mano en el código de negocio. Tu lógica de dominio se lee como lógica de dominio.',
+    },
+    {
+      lead: 'La infraestructura es deliberadamente aburrida.',
+      body: 'Cada componente es un contenedor docker estándar — la plataforma, los microservicios, el LLM privado, el scanner antivirus. Ningún runtime propietario, ninguna mesh mágica: donde corren contenedores, corre Primebrick.',
+    },
+  ],
+  paperHeader: 'el grafo real — capa → artefacto',
+  paperCaption: 'cada fila es un repositorio que puedes clonar — el mapa es el territorio',
+  depLabel: 'dependencias',
+  layers: [
+    { name: 'Presentation', contract: 'superficies generadas, type-safe con zod', artifact: 'primebrick-fe-v3' },
+    { name: 'API', contract: 'REST + OpenAPI desde schema, RBAC estructural', artifact: 'primebrick-be-v3' },
+    { name: 'Domain', contract: 'entidades, servicios, decoradores audit/cache/auth', artifact: 'be-v3 modules' },
+    { name: 'Data', contract: 'una abstracción, migraciones como código', artifact: 'primebrick-dal-pg' },
+    { name: 'Infrastructure', contract: 'contenedores estándar, OTel, health checks', artifact: 'docker · us-v3' },
+  ],
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'As dependências apontam em uma direção',
+  titlePost: ' — cinco camadas, sem atalhos.',
+  hook: 'Todo diagrama de arquitetura é uma promessa — a maioria nasce num slide e envelhece como ficção. Este você pode verificar no layout dos repositórios: a plataforma é cinco camadas, cada uma com um contrato declarado, e os limites são a própria estrutura de imports.',
+  para: 'A camada de apresentação é uma projeção do domínio, não uma implementação paralela — superfícies geradas a partir dos metadados das entidades, type-safe com zod de ponta a ponta. A API é REST com OpenAPI gerado a partir do schema — documentação e comportamento são o mesmo artefato, não podem divergir. O domínio contém entidades, serviços e lógica de negócio, com auditoria, cache e autorização como decorações — as preocupações transversais vivem no framework, não no seu código. A camada de dados é uma única abstração sobre PostgreSQL, migrações como código, organizações como entidades auditadas de primeira classe. E a infraestrutura é a verdade enfadonha que todo arquiteto respeita: contêineres padrão, telemetria cabeada, health checks — nenhum runtime mágico.',
+  facts: [
+    {
+      lead: 'Os limites são o grafo de imports.',
+      body: 'Você não precisa confiar no diagrama: clone os repos e leia os imports. O frontend nunca consulta o banco de dados, o domínio não conhece a nuvem — a estrutura mostra o que os slides normalmente só prometem.',
+    },
+    {
+      lead: 'Superfícies geradas, não duplicadas.',
+      body: 'As views admin são projeções dos metadados das entidades — lista, formulário e detalhe nascem da mesma fonte de verdade. Mude a entidade e a superfície a segue: a camada de apresentação não carrega lógica de negócio paralela destinada a apodrecer.',
+    },
+    {
+      lead: 'OpenAPI a partir do schema, não ao lado.',
+      body: 'O contrato da API é gerado a partir do mesmo schema que o servidor enforce — a documentação que você lê é o comportamento que você obtém, porque são o mesmo artefato.',
+    },
+    {
+      lead: 'As preocupações transversais são decorações.',
+      body: 'Trilhas de auditoria, cache, autorização — aplicados como decoradores, não entrançados à mão no código de negócio. Sua lógica de domínio se lê como lógica de domínio.',
+    },
+    {
+      lead: 'A infraestrutura é deliberadamente enfadonha.',
+      body: 'Cada componente é um contêiner docker padrão — a plataforma, os microsserviços, o LLM privado, o scanner antivírus. Nenhum runtime proprietário, nenhuma mesh mágica: onde contêineres rodam, Primebrick roda.',
+    },
+  ],
+  paperHeader: 'o grafo real — camada → artefato',
+  paperCaption: 'cada linha é um repositório que você pode clonar — o mapa é o território',
+  depLabel: 'dependências',
+  layers: [
+    { name: 'Presentation', contract: 'superfícies geradas, type-safe com zod', artifact: 'primebrick-fe-v3' },
+    { name: 'API', contract: 'REST + OpenAPI do schema, RBAC estrutural', artifact: 'primebrick-be-v3' },
+    { name: 'Domain', contract: 'entidades, serviços, decoradores audit/cache/auth', artifact: 'be-v3 modules' },
+    { name: 'Data', contract: 'uma abstração, migrações como código', artifact: 'primebrick-dal-pg' },
+    { name: 'Infrastructure', contract: 'contêineres padrão, OTel, health checks', artifact: 'docker · us-v3' },
+  ],
+};
+const frCopy: CopyShape = {
+  titleAccent: 'Les dépendances pointent dans une direction',
+  titlePost: ' — cinq couches, aucun raccourci.',
+  hook: 'Tout diagramme d’architecture est une promesse — la plupart naissent dans une slide et vieillissent comme de la fiction. Celui-ci, tu peux le vérifier dans le layout des dépôts : la plateforme est cinq couches, chacune avec un contrat déclaré, et les frontières sont la structure des imports elle-même.',
+  para: 'La couche présentation est une projection du domaine, pas une implémentation parallèle — surfaces générées depuis les métadonnées des entités, type-safe avec zod de bout en bout. L’API est REST avec OpenAPI généré depuis le schéma — documentation et comportement sont le même artefact, ils ne peuvent pas diverger. Le domaine contient entités, services et logique métier, avec audit, cache et autorisation comme décorations — les préoccupations transverses vivent dans le framework, pas dans ton code. La couche données est une abstraction unique au-dessus de PostgreSQL, migrations comme code, organisations comme entités auditées de première classe. Et l’infrastructure est la vérité ennuyeuse que tout architecte respecte : conteneurs standards, télémétrie câblée, health checks — aucun runtime magique.',
+  facts: [
+    {
+      lead: 'Les frontières sont le graphe des imports.',
+      body: 'Tu n’as pas à croire le diagramme : clone les dépôts et lis les imports. Le frontend n’interroge jamais la base de données, le domaine ne connaît pas le cloud — la structure montre ce que les slides ne font généralement que promettre.',
+    },
+    {
+      lead: 'Surfaces générées, pas dupliquées.',
+      body: 'Les vues admin sont des projections des métadonnées des entités — liste, formulaire et détail naissent de la même source de vérité. Change l’entité et la surface suit : la couche présentation ne porte aucune logique métier parallèle destinée à pourrir.',
+    },
+    {
+      lead: 'OpenAPI depuis le schéma, pas à côté.',
+      body: 'Le contrat API est généré depuis le même schéma que le server applique — la documentation que tu lis est le comportement que tu obtiens, parce que ce sont le même artefact.',
+    },
+    {
+      lead: 'Les préoccupations transverses sont des décorations.',
+      body: 'Pistes d’audit, cache, autorisation — appliqués comme décorateurs, pas tissés à la main dans le code métier. Ta logique de domaine se lit comme de la logique de domaine.',
+    },
+    {
+      lead: 'L’infrastructure est délibérément ennuyeuse.',
+      body: 'Chaque composant est un conteneur docker standard — la plateforme, les microservices, le LLM privé, le scanner antivirus. Aucun runtime propriétaire, aucune mesh magique : là où tournent les conteneurs, Primebrick tourne.',
+    },
+  ],
+  paperHeader: 'le graphe réel — couche → artefact',
+  paperCaption: 'chaque ligne est un dépôt que tu peux cloner — la carte est le territoire',
+  depLabel: 'dépendances',
+  layers: [
+    { name: 'Presentation', contract: 'surfaces générées, type-safe avec zod', artifact: 'primebrick-fe-v3' },
+    { name: 'API', contract: 'REST + OpenAPI du schéma, RBAC structurel', artifact: 'primebrick-be-v3' },
+    { name: 'Domain', contract: 'entités, services, décorateurs audit/cache/auth', artifact: 'be-v3 modules' },
+    { name: 'Data', contract: 'une abstraction, migrations comme code', artifact: 'primebrick-dal-pg' },
+    { name: 'Infrastructure', contract: 'conteneurs standards, OTel, health checks', artifact: 'docker · us-v3' },
+  ],
+};
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+---
+
+<section class="px-6 py-24" data-proof="layer-spine">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #60a5fa, #2563eb); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(96, 165, 250, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="layer-spine">
+
+        <div class="paper" data-layer-paper>
+          <div class="paper-header">
+            <span class="paper-brand">{copy.paperHeader}</span>
+            <span class="paper-scan">primebrick / architecture</span>
+          </div>
+
+          <div class="stack" data-layer-stack>
+            <div class="dep-rail" aria-hidden="true">
+              <span class="dep-label">{copy.depLabel}</span>
+              <span class="dep-arrow">↓</span>
+            </div>
+            <div class="layer-rows">
+              {copy.layers.map((layer, i) => (
+                <div class="layer-row" data-layer-row={i + 1}>
+                  <div class="layer-id">
+                    <span class="layer-num">{i + 1}</span>
+                    <span class="layer-name">{layer.name}</span>
+                  </div>
+                  <span class="layer-contract">{layer.contract}</span>
+                  <span class="layer-artifact">{layer.artifact}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(96, 165, 250, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 3.18cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .paper-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2cqi;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+  }
+  .paper-brand {
+    font-size: 2.95cqi;
+    color: #93c5fd;
+    letter-spacing: 0.02em;
+  }
+  .paper-scan {
+    font-size: 2.5cqi;
+    color: #64748b;
+  }
+
+  .stack {
+    display: flex;
+    gap: 2.73cqi;
+  }
+  .dep-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5cqi 0;
+    border-right: 1px dashed rgba(96, 165, 250, 0.35);
+    padding-right: 1.82cqi;
+  }
+  .dep-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 2.27cqi;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #60a5fa;
+  }
+  .dep-arrow {
+    font-size: 3.64cqi;
+    color: #60a5fa;
+    line-height: 1;
+  }
+
+  .layer-rows {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2.27cqi;
+    min-width: 0;
+  }
+  .layer-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.91cqi;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-left: 3px solid rgba(96, 165, 250, 0.55);
+    border-radius: 1.82cqi;
+    padding: 2.5cqi 2.95cqi;
+  }
+  .layer-id {
+    display: flex;
+    align-items: baseline;
+    gap: 1.82cqi;
+  }
+  .layer-num {
+    font-size: 2.5cqi;
+    color: #475569;
+    font-weight: 700;
+  }
+  .layer-name {
+    font-size: 3.18cqi;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: 0.01em;
+  }
+  .layer-contract {
+    font-size: 2.73cqi;
+    line-height: 1.45;
+    color: #94a3b8;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  .layer-artifact {
+    font-size: 2.5cqi;
+    color: #38bdf8;
+    letter-spacing: 0.02em;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>

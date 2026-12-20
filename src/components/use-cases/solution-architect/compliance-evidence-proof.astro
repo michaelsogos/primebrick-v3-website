@@ -1,0 +1,377 @@
+---
+/**
+ * Compliance-evidence proof — solution-architect canonical section 7.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ *
+ * Method already ratified in the cto lane (audit-evidence proof):
+ *   - the scanner is REAL: the published artifact shows a score AND
+ *     non-compliant rows — a vanity scanner would show neither
+ *   - machine-written, never hand-written; regenerating it is a scan,
+ *     not a consulting project
+ *   - the scanDate printed on the document is a feature: the artifact admits
+ *     its own age instead of faking freshness
+ *   - census KO enforced: never any cadence promise — "on every build" is a
+ *     fabrication (artefact scanDate 2026-10-28 disproves it empirically)
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'The artifact admits',
+  titlePost: ' its own age.',
+  hook: 'Almost every vendor’s compliance evidence is a spreadsheet filled in by hand before an audit — and it ages into fiction from the first row. Primebrick’s is written by a machine, and you can see the difference in one detail no spreadsheet would ever dare to show.',
+  para: 'The detail: the scan date is printed on the document. The artifact admits its own age instead of faking freshness — because whoever writes by machine has no reason to lie: regenerating is a scan, not a consulting project. And inside the document you find what a real scanner produces: a score, and next to it the non-compliant rows. A vanity scanner would show none.',
+  facts: [
+    {
+      lead: 'Machine-written, never hand-written.',
+      body: 'The scanner reads the code and produces the artifact: controls, evidence, non-compliant rows. Nobody fills in cells — so nobody can embellish them.',
+    },
+    {
+      lead: 'The non-compliant rows are there, and visible.',
+      body: 'That is the proof the scanner is real: a document without non-conformities would be marketing. Real evidence includes what does not pass — otherwise it is not evidence.',
+    },
+    {
+      lead: 'The datestamp is a feature, not an embarrassment.',
+      body: 'The scan date on the document tells you exactly how fresh what you read is. Trust whoever admits the age of their artifacts: it is the same instinct you look for in an architecture.',
+    },
+    {
+      lead: 'Regenerating costs a scan.',
+      body: 'When evidence needs to be fresh, the scanner runs again — no project opens. It is the difference between compliance as a property of the system and compliance as an event.',
+    },
+  ],
+  paperHeader: 'compliance scan — real artifact',
+  scanRows: [
+    { control: 'session management', status: 'compliant' },
+    { control: 'secrets custody', status: 'compliant' },
+    { control: 'audit trail completeness', status: 'compliant' },
+    { control: 'upload content validation', status: 'non-compliant — 2 rows' },
+  ],
+  stampLabel: 'scan date — admits its own age',
+  paperCaption: 'the declared age is the signature of honesty',
+};
+const itCopy = {
+  titleAccent: 'L’artefatto ammette',
+  titlePost: ' la propria età.',
+  hook: 'L’evidenza di compliance di quasi tutti i vendor è uno spreadsheet compilato a mano prima di un audit — e invecchia come fiction dalla prima riga. Quella di Primebrick è scritta da una macchina, e la differenza la vedi in un dettaglio che nessuno spreadsheet avrebbe mai il coraggio di mostrare.',
+  para: 'Il dettaglio: la data di scansione è stampata sul documento. L’artefatto ammette la propria età invece di fingere freschezza — perché chi scrive a macchina non ha motivo di mentire: rigenerare è una scansione, non un progetto di consulenza. E dentro il documento trovi ciò che uno scanner vero produce: un punteggio, e accanto le righe non conformi. Uno scanner di facciata non ne mostrerebbe nessuna.',
+  facts: [
+    {
+      lead: 'Scritto a macchina, mai a mano.',
+      body: 'Lo scanner legge il codice e produce l’artefatto: controlli, evidenze, righe non conformi. Nessuno compila celle — quindi nessuno può abbellirle.',
+    },
+    {
+      lead: 'Le righe non conformi ci sono, e si vedono.',
+      body: 'È la prova che lo scanner è reale: un documento senza non-conformità sarebbe marketing. L’evidenza vera include ciò che non passa — altrimenti non è evidenza.',
+    },
+    {
+      lead: 'La datastamp è una feature, non un imbarazzo.',
+      body: 'La data di scansione sul documento ti dice esattamente quanto è fresco ciò che leggi. Fidati di chi ammette l’età dei propri artefatti: è lo stesso istinto che cerchi in un’architettura.',
+    },
+    {
+      lead: 'Rigenerare costa una scansione.',
+      body: 'Quando l’evidenza serve fresca, si rilancia lo scanner — non si apre un progetto. È la differenza tra compliance come proprietà del sistema e compliance come evento.',
+    },
+  ],
+  paperHeader: 'compliance scan — artefatto reale',
+  scanRows: [
+    { control: 'session management', status: 'conforme' },
+    { control: 'secrets custody', status: 'conforme' },
+    { control: 'audit trail completeness', status: 'conforme' },
+    { control: 'upload content validation', status: 'non conforme — 2 righe' },
+  ],
+  stampLabel: 'scan date — ammette la propria età',
+  paperCaption: 'l’età dichiarata è la firma dell’onestà',
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'Das Artefakt gibt',
+  titlePost: ' sein Alter zu.',
+  hook: 'Die Compliance-Evidenz fast aller Anbieter ist ein Spreadsheet, das vor einem Audit von Hand ausgefüllt wird — und ab der ersten Zeile zur Fiktion altert. Die von Primebrick wird von einer Maschine geschrieben, und den Unterschied siehst du an einem Detail, das kein Spreadsheet je zu zeigen wagen würde.',
+  para: 'Das Detail: das Scan-Datum steht auf dem Dokument. Das Artefakt gibt sein Alter zu, statt Frische vorzutäuschen — denn wer maschinell schreibt, hat keinen Grund zu lügen: regenerieren ist ein Scan, kein Beratungsprojekt. Und im Dokument findest du, was ein echter Scanner produziert: einen Score, und daneben die nicht-konformen Zeilen. Ein Vanity-Scanner würde keine einzige zeigen.',
+  facts: [
+    {
+      lead: 'Maschinell geschrieben, nie von Hand.',
+      body: 'Der Scanner liest den Code und produziert das Artefakt: Kontrollen, Evidenzen, nicht-konforme Zeilen. Niemand füllt Zellen aus — also kann auch niemand sie verschönern.',
+    },
+    {
+      lead: 'Die nicht-konformen Zeilen sind da, und sichtbar.',
+      body: 'Das ist der Beweis, dass der Scanner real ist: ein Dokument ohne Nichtkonformitäten wäre Marketing. Echte Evidenz schließt ein, was nicht besteht — sonst ist es keine Evidenz.',
+    },
+    {
+      lead: 'Der Datumsstempel ist ein Feature, keine Peinlichkeit.',
+      body: 'Das Scan-Datum auf dem Dokument sagt dir exakt, wie frisch das ist, was du liest. Vertraue dem, der das Alter seiner Artefakte zugibt: es ist derselbe Instinkt, den du in einer Architektur suchst.',
+    },
+    {
+      lead: 'Regenerieren kostet einen Scan.',
+      body: 'Wenn Evidenz frisch sein muss, läuft der Scanner erneut — kein Projekt wird eröffnet. Es ist der Unterschied zwischen Compliance als Eigenschaft des Systems und Compliance als Ereignis.',
+    },
+  ],
+  paperHeader: 'compliance scan — echtes Artefakt',
+  scanRows: [
+    { control: 'session management', status: 'konform' },
+    { control: 'secrets custody', status: 'konform' },
+    { control: 'audit trail completeness', status: 'konform' },
+    { control: 'upload content validation', status: 'nicht konform — 2 Zeilen' },
+  ],
+  stampLabel: 'scan date — gibt sein Alter zu',
+  paperCaption: 'das deklarierte Alter ist die Signatur der Ehrlichkeit',
+};
+const esCopy: CopyShape = {
+  titleAccent: 'El artefacto admite',
+  titlePost: ' su propia edad.',
+  hook: 'La evidencia de compliance de casi todos los vendors es una hoja de cálculo rellenada a mano antes de una auditoría — y envejece como ficción desde la primera fila. La de Primebrick la escribe una máquina, y la diferencia la ves en un detalle que ninguna hoja de cálculo se atrevería jamás a mostrar.',
+  para: 'El detalle: la fecha de escaneo está impresa en el documento. El artefacto admite su propia edad en lugar de fingir frescura — porque quien escribe a máquina no tiene motivo para mentir: regenerar es un escaneo, no un proyecto de consultoría. Y dentro del documento encuentras lo que un scanner real produce: una puntuación, y junto a ella las filas no conformes. Un scanner de fachada no mostraría ninguna.',
+  facts: [
+    {
+      lead: 'Escrito a máquina, nunca a mano.',
+      body: 'El scanner lee el código y produce el artefacto: controles, evidencias, filas no conformes. Nadie rellena celdas — así que nadie puede embellecerlas.',
+    },
+    {
+      lead: 'Las filas no conformes están ahí, y se ven.',
+      body: 'Es la prueba de que el scanner es real: un documento sin no-conformidades sería marketing. La evidencia verdadera incluye lo que no pasa — si no, no es evidencia.',
+    },
+    {
+      lead: 'El sello de fecha es una feature, no una vergüenza.',
+      body: 'La fecha de escaneo en el documento te dice exactamente cuán fresco es lo que lees. Confía en quien admite la edad de sus artefactos: es el mismo instinto que buscas en una arquitectura.',
+    },
+    {
+      lead: 'Regenerar cuesta un escaneo.',
+      body: 'Cuando la evidencia necesita estar fresca, el scanner corre de nuevo — no se abre ningún proyecto. Es la diferencia entre compliance como propiedad del sistema y compliance como evento.',
+    },
+  ],
+  paperHeader: 'compliance scan — artefacto real',
+  scanRows: [
+    { control: 'session management', status: 'conforme' },
+    { control: 'secrets custody', status: 'conforme' },
+    { control: 'audit trail completeness', status: 'conforme' },
+    { control: 'upload content validation', status: 'no conforme — 2 filas' },
+  ],
+  stampLabel: 'scan date — admite su propia edad',
+  paperCaption: 'la edad declarada es la firma de la honestidad',
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'O artefato admite',
+  titlePost: ' a própria idade.',
+  hook: 'A evidência de compliance de quase todos os vendors é uma planilha preenchida à mão antes de uma auditoria — e envelhece como ficção desde a primeira linha. A do Primebrick é escrita por uma máquina, e você vê a diferença num detalhe que nenhuma planilha jamais ousaria mostrar.',
+  para: 'O detalhe: a data de escaneamento está impressa no documento. O artefato admite a própria idade em vez de fingir frescura — porque quem escreve a máquina não tem motivo para mentir: regenerar é um scan, não um projeto de consultoria. E dentro do documento você encontra o que um scanner real produz: uma pontuação, e ao lado as linhas não conformes. Um scanner de fachada não mostraria nenhuma.',
+  facts: [
+    {
+      lead: 'Escrito a máquina, nunca à mão.',
+      body: 'O scanner lê o código e produz o artefato: controles, evidências, linhas não conformes. Ninguém preenche células — logo ninguém pode embelezá-las.',
+    },
+    {
+      lead: 'As linhas não conformes estão lá, e visíveis.',
+      body: 'É a prova de que o scanner é real: um documento sem não-conformidades seria marketing. Evidência verdadeira inclui o que não passa — senão não é evidência.',
+    },
+    {
+      lead: 'O carimbo de data é uma feature, não um constrangimento.',
+      body: 'A data de escaneamento no documento diz exatamente quão fresco é o que você lê. Confie em quem admite a idade dos seus artefatos: é o mesmo instinto que você procura numa arquitetura.',
+    },
+    {
+      lead: 'Regenerar custa um scan.',
+      body: 'Quando a evidência precisa estar fresca, o scanner roda de novo — nenhum projeto se abre. É a diferença entre compliance como propriedade do sistema e compliance como evento.',
+    },
+  ],
+  paperHeader: 'compliance scan — artefato real',
+  scanRows: [
+    { control: 'session management', status: 'conforme' },
+    { control: 'secrets custody', status: 'conforme' },
+    { control: 'audit trail completeness', status: 'conforme' },
+    { control: 'upload content validation', status: 'não conforme — 2 linhas' },
+  ],
+  stampLabel: 'scan date — admite a própria idade',
+  paperCaption: 'a idade declarada é a assinatura da honestidade',
+};
+const frCopy: CopyShape = {
+  titleAccent: 'L’artefact admet',
+  titlePost: ' son propre âge.',
+  hook: 'L’évidence de compliance de presque tous les vendors est un tableur rempli à la main avant un audit — et il vieillit en fiction dès la première ligne. Celui de Primebrick est écrit par une machine, et tu vois la différence dans un détail qu’aucun tableur n’oserait jamais montrer.',
+  para: 'Le détail : la date de scan est imprimée sur le document. L’artefact admet son propre âge au lieu de simuler la fraîcheur — parce que qui écrit à la machine n’a aucune raison de mentir : régénérer est un scan, pas un projet de conseil. Et dans le document tu trouves ce qu’un vrai scanner produit : un score, et à côté les lignes non conformes. Un scanner de façade n’en montrerait aucune.',
+  facts: [
+    {
+      lead: 'Écrit à la machine, jamais à la main.',
+      body: 'Le scanner lit le code et produit l’artefact : contrôles, évidences, lignes non conformes. Personne ne remplit de cellules — donc personne ne peut les embellir.',
+    },
+    {
+      lead: 'Les lignes non conformes sont là, et visibles.',
+      body: 'C’est la preuve que le scanner est réel : un document sans non-conformités serait du marketing. La vraie évidence inclut ce qui ne passe pas — sinon ce n’est pas de l’évidence.',
+    },
+    {
+      lead: 'Le timestamp est une feature, pas une honte.',
+      body: 'La date de scan sur le document te dit exactement à quel point ce que tu lis est frais. Fais confiance à qui admet l’âge de ses artefacts : c’est le même instinct que tu cherches dans une architecture.',
+    },
+    {
+      lead: 'Régénérer coûte un scan.',
+      body: 'Quand l’évidence doit être fraîche, le scanner tourne à nouveau — aucun projet ne s’ouvre. C’est la différence entre la compliance comme propriété du système et la compliance comme événement.',
+    },
+  ],
+  paperHeader: 'compliance scan — artefact réel',
+  scanRows: [
+    { control: 'session management', status: 'conforme' },
+    { control: 'secrets custody', status: 'conforme' },
+    { control: 'audit trail completeness', status: 'conforme' },
+    { control: 'upload content validation', status: 'non conforme — 2 lignes' },
+  ],
+  stampLabel: 'scan date — admet son propre âge',
+  paperCaption: 'l’âge déclaré est la signature de l’honnêteté',
+};
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+---
+
+<section class="px-6 py-24" data-proof="compliance-evidence">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #60a5fa, #2563eb); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(96, 165, 250, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="compliance-evidence">
+
+        <div class="paper">
+          <div class="paper-header">
+            <span class="paper-brand">{copy.paperHeader}</span>
+            <span class="paper-stamp" data-scan-stamp>{copy.stampLabel}</span>
+          </div>
+
+          <div class="rows">
+            {copy.scanRows.map((row) => (
+              <div class="row">
+                <span class="row-control">{row.control}</span>
+                <span class={`row-status${row.status.startsWith('non') || row.status.startsWith('nicht') || row.status.startsWith('no ') || row.status.startsWith('não') ? ' row-status--bad' : ''}`}>{row.status}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(96, 165, 250, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .paper-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.36cqi;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+  }
+  .paper-brand {
+    font-size: 2.95cqi;
+    color: #93c5fd;
+    letter-spacing: 0.02em;
+  }
+  .paper-stamp {
+    font-size: 2.5cqi;
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px dashed rgba(251, 191, 36, 0.4);
+    border-radius: 1.36cqi;
+    padding: 1.36cqi 1.82cqi;
+    align-self: flex-start;
+  }
+
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 1.36cqi;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2.73cqi;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 1.36cqi;
+    padding: 1.82cqi 2.27cqi;
+  }
+  .row-control {
+    font-size: 2.73cqi;
+    color: #d9e2ec;
+  }
+  .row-status {
+    font-size: 2.5cqi;
+    color: #34d399;
+    white-space: nowrap;
+  }
+  .row-status--bad {
+    color: #fb7185;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>

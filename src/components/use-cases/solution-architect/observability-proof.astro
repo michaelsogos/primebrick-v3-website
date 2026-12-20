@@ -1,0 +1,429 @@
+---
+/**
+ * Observability-wiring proof — solution-architect canonical section 2.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ *
+ * Census-verified truth:
+ *   - full OTel stack in sdk package.json (auto-instrumentations 0.81.2,
+ *     OTLP trace+logs exporters)
+ *   - W3CTraceContextPropagator + W3CBaggagePropagator in sdk/telemetry/otel.ts
+ *   - trace_id/span_id in every log line (be-v3 observability logging-init.ts,
+ *     telemetry.ts)
+ *   - live telemetry reconfiguration via config entries (cto-lane ratified)
+ *   - HONEST BOUNDARY: Primebrick ships no collector and no dashboards — the
+ *     wiring is the product, your observability stack is yours
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'The telemetry is wired',
+  titlePost: ' — every log line carries its trace.',
+  hook: 'Observability is not a checklist item: either you open it in production at three in the morning or it does not exist. In Primebrick it is wired into the shared kernel — not bolted on project by project.',
+  para: 'Every log line of every component carries trace_id and span_id: a request crossing API, domain and data layer reconstructs as a single trace, not four log files stitched by hand. Propagation follows the W3C tracecontext standard — no proprietary formats, no invented headers. And telemetry configuration is live: it changes through the platform config entries, with no redeploy.',
+  facts: [
+    {
+      lead: 'Full OpenTelemetry, in the kernel.',
+      body: 'Auto-instrumentation and OTLP exporters — traces and logs — live in the shared SDK every component inherits. Telemetry is not a task for your team: it is a property of the platform.',
+    },
+    {
+      lead: 'Standard W3C propagation.',
+      body: 'Trace context travels with the official standard propagators — interoperates with any OTLP backend, today and five years from now.',
+    },
+    {
+      lead: 'Live configuration, no redeploy.',
+      body: 'Sampling, endpoints, verbosity: they change in the platform config entries and apply immediately. In production this is the difference between observing and restarting.',
+    },
+    {
+      lead: 'The honest boundary: no bundled dashboards.',
+      body: 'Primebrick ships no collector and no dashboards — and does not pretend otherwise. We export in standard OTLP to your observability stack: Grafana, Datadog, whatever you already own. The wiring is ours, the tools are yours.',
+    },
+  ],
+  paperHeader: 'one request — one trace',
+  paperCaption: 'same trace_id across the layers — the standard does the rest',
+  traceId: 'trace_id 4bf92f3577b34da6a3ce929d0e0e4736',
+  spans: [
+    { layer: 'edge → api', service: 'primebrick-be', duration: '182ms', depth: 0 },
+    { layer: 'authz + tenancy', service: 'sdk decorators', duration: '12ms', depth: 1 },
+    { layer: 'domain service', service: 'be module', duration: '96ms', depth: 1 },
+    { layer: 'dal query', service: 'dal-pg', duration: '31ms', depth: 2 },
+    { layer: 'cache lookup', service: 'redis', duration: '3ms', depth: 2 },
+  ],
+  boundaryLabel: 'honest boundary',
+  boundary: 'collector and dashboards: your stack, not our lock-in',
+};
+const itCopy = {
+  titleAccent: 'La telemetria è cablata',
+  titlePost: ' — ogni riga di log porta la sua trace.',
+  hook: 'L’osservabilità non è una voce in una checklist: o la apri in produzione alle tre di notte o non esiste. In Primebrick è cablata nel kernel condiviso — non aggiunta progetto per progetto.',
+  para: 'Ogni riga di log di ogni componente porta trace_id e span_id: una richiesta che attraversa API, dominio e data layer si ricostruisce come una sola trace, non come quattro file di log da cucire a mano. La propagazione segue lo standard W3C tracecontext — niente formati proprietari, niente header inventati. E la configurazione della telemetria è live: cambia attraverso le config entries della piattaforma, senza redeploy.',
+  facts: [
+    {
+      lead: 'OpenTelemetry completo, nel kernel.',
+      body: 'Auto-instrumentation ed exporter OTLP — tracce e log — vivono nell’SDK condiviso che ogni componente eredita. La telemetria non è un compito del tuo team: è una proprietà della piattaforma.',
+    },
+    {
+      lead: 'Propagazione standard W3C.',
+      body: 'Il contesto di trace viaggia con gli propagator ufficiali dello standard — interopera con qualsiasi backend OTLP, oggi e fra cinque anni.',
+    },
+    {
+      lead: 'Configurazione live, senza redeploy.',
+      body: 'Campionamento, endpoint, livello di dettaglio: si cambiano nelle config entries della piattaforma e valgono subito. In produzione questa è la differenza tra osservare e riavviare.',
+    },
+    {
+      lead: 'Il confine onesto: niente dashboard incluse.',
+      body: 'Primebrick non spedisce collector né dashboard — e non finge il contrario. Esportiamo in OTLP standard verso il tuo stack di osservabilità: Grafana, Datadog, quello che già possiedi. Il cablaggio è nostro, gli strumenti sono tuoi.',
+    },
+  ],
+  paperHeader: 'una richiesta — una trace',
+  paperCaption: 'stesso trace_id attraverso i layer — lo standard fa il resto',
+  traceId: 'trace_id 4bf92f3577b34da6a3ce929d0e0e4736',
+  spans: [
+    { layer: 'edge → api', service: 'primebrick-be', duration: '182ms', depth: 0 },
+    { layer: 'authz + tenancy', service: 'sdk decorators', duration: '12ms', depth: 1 },
+    { layer: 'domain service', service: 'be module', duration: '96ms', depth: 1 },
+    { layer: 'dal query', service: 'dal-pg', duration: '31ms', depth: 2 },
+    { layer: 'cache lookup', service: 'redis', duration: '3ms', depth: 2 },
+  ],
+  boundaryLabel: 'confine onesto',
+  boundary: 'collector e dashboard: il tuo stack, non il nostro lock-in',
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'Die Telemetrie ist verdrahtet',
+  titlePost: ' — jede Logzeile trägt ihren Trace.',
+  hook: 'Observability ist kein Checklistenpunkt: entweder du öffnest sie um drei Uhr nachts in Produktion oder sie existiert nicht. In Primebrick ist sie im gemeinsamen Kernel verdrahtet — nicht Projekt für Projekt angeflanscht.',
+  para: 'Jede Logzeile jeder Komponente trägt trace_id und span_id: eine Anfrage, die API, Domäne und Datenschicht durchquert, rekonstruiert sich als ein einziger Trace, nicht als vier Logdateien, die von Hand genäht werden. Die Propagation folgt dem W3C-tracecontext-Standard — keine proprietären Formate, keine erfundenen Header. Und die Telemetrie-Konfiguration ist live: sie ändert sich über die Config-Entries der Plattform, ohne Redeploy.',
+  facts: [
+    {
+      lead: 'Volles OpenTelemetry, im Kernel.',
+      body: 'Auto-Instrumentation und OTLP-Exporter — Traces und Logs — leben im gemeinsamen SDK, das jede Komponente erbt. Telemetrie ist keine Aufgabe deines Teams: sie ist eine Eigenschaft der Plattform.',
+    },
+    {
+      lead: 'Standard-W3C-Propagation.',
+      body: 'Der Trace-Kontext reist mit den offiziellen Standard-Propagatoren — interoperabel mit jedem OTLP-Backend, heute und in fünf Jahren.',
+    },
+    {
+      lead: 'Live-Konfiguration, kein Redeploy.',
+      body: 'Sampling, Endpunkte, Detailgrad: sie ändern sich in den Config-Entries der Plattform und gelten sofort. In Produktion ist das der Unterschied zwischen Beobachten und Neustarten.',
+    },
+    {
+      lead: 'Die ehrliche Grenze: keine gebündelten Dashboards.',
+      body: 'Primebrick liefert weder Collector noch Dashboards — und tut nicht so. Wir exportieren in Standard-OTLP an deinen Observability-Stack: Grafana, Datadog, was du bereits besitzt. Die Verdrahtung ist unsere, die Werkzeuge sind deine.',
+    },
+  ],
+  paperHeader: 'eine Anfrage — ein Trace',
+  paperCaption: 'dieselbe trace_id über die Schichten — der Standard macht den Rest',
+  traceId: 'trace_id 4bf92f3577b34da6a3ce929d0e0e4736',
+  spans: [
+    { layer: 'edge → api', service: 'primebrick-be', duration: '182ms', depth: 0 },
+    { layer: 'authz + tenancy', service: 'sdk decorators', duration: '12ms', depth: 1 },
+    { layer: 'domain service', service: 'be module', duration: '96ms', depth: 1 },
+    { layer: 'dal query', service: 'dal-pg', duration: '31ms', depth: 2 },
+    { layer: 'cache lookup', service: 'redis', duration: '3ms', depth: 2 },
+  ],
+  boundaryLabel: 'ehrliche Grenze',
+  boundary: 'Collector und Dashboards: dein Stack, nicht unser Lock-in',
+};
+const esCopy: CopyShape = {
+  titleAccent: 'La telemetría está cableada',
+  titlePost: ' — cada línea de log lleva su traza.',
+  hook: 'La observabilidad no es un ítem de checklist: o la abres en producción a las tres de la mañana o no existe. En Primebrick está cableada en el kernel compartido — no añadida proyecto a proyecto.',
+  para: 'Cada línea de log de cada componente lleva trace_id y span_id: una petición que cruza API, dominio y capa de datos se reconstruye como una sola traza, no como cuatro archivos de log cosidos a mano. La propagación sigue el estándar W3C tracecontext — ningún formato propietario, ningún header inventado. Y la configuración de telemetría es en vivo: cambia a través de las config entries de la plataforma, sin redespliegue.',
+  facts: [
+    {
+      lead: 'OpenTelemetry completo, en el kernel.',
+      body: 'Auto-instrumentación y exportadores OTLP — trazas y logs — viven en el SDK compartido que cada componente hereda. La telemetría no es una tarea de tu equipo: es una propiedad de la plataforma.',
+    },
+    {
+      lead: 'Propagación estándar W3C.',
+      body: 'El contexto de traza viaja con los propagadores oficiales del estándar — interopera con cualquier backend OTLP, hoy y dentro de cinco años.',
+    },
+    {
+      lead: 'Configuración en vivo, sin redespliegue.',
+      body: 'Muestreo, endpoints, nivel de detalle: se cambian en las config entries de la plataforma y valen al instante. En producción esta es la diferencia entre observar y reiniciar.',
+    },
+    {
+      lead: 'El límite honesto: sin dashboards incluidos.',
+      body: 'Primebrick no distribuye collector ni dashboards — y no finge lo contrario. Exportamos en OTLP estándar hacia tu stack de observabilidad: Grafana, Datadog, lo que ya posees. El cableado es nuestro, las herramientas son tuyas.',
+    },
+  ],
+  paperHeader: 'una petición — una traza',
+  paperCaption: 'mismo trace_id a través de las capas — el estándar hace el resto',
+  traceId: 'trace_id 4bf92f3577b34da6a3ce929d0e0e4736',
+  spans: [
+    { layer: 'edge → api', service: 'primebrick-be', duration: '182ms', depth: 0 },
+    { layer: 'authz + tenancy', service: 'sdk decorators', duration: '12ms', depth: 1 },
+    { layer: 'domain service', service: 'be module', duration: '96ms', depth: 1 },
+    { layer: 'dal query', service: 'dal-pg', duration: '31ms', depth: 2 },
+    { layer: 'cache lookup', service: 'redis', duration: '3ms', depth: 2 },
+  ],
+  boundaryLabel: 'límite honesto',
+  boundary: 'collector y dashboards: tu stack, no nuestro lock-in',
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'A telemetria é cabeada',
+  titlePost: ' — cada linha de log carrega seu trace.',
+  hook: 'Observabilidade não é um item de checklist: ou você abre em produção às três da manhã ou ela não existe. No Primebrick ela é cabeada no kernel compartilhado — não adicionada projeto por projeto.',
+  para: 'Cada linha de log de cada componente carrega trace_id e span_id: uma requisição que atravessa API, domínio e camada de dados se reconstrói como um único trace, não como quatro arquivos de log costurados à mão. A propagação segue o padrão W3C tracecontext — nenhum formato proprietário, nenhum header inventado. E a configuração de telemetria é ao vivo: muda através das config entries da plataforma, sem redeploy.',
+  facts: [
+    {
+      lead: 'OpenTelemetry completo, no kernel.',
+      body: 'Auto-instrumentação e exportadores OTLP — traces e logs — vivem no SDK compartilhado que cada componente herda. Telemetria não é uma tarefa do seu time: é uma propriedade da plataforma.',
+    },
+    {
+      lead: 'Propagação padrão W3C.',
+      body: 'O contexto de trace viaja com os propagadores oficiais do padrão — interopera com qualquer backend OTLP, hoje e daqui a cinco anos.',
+    },
+    {
+      lead: 'Configuração ao vivo, sem redeploy.',
+      body: 'Amostragem, endpoints, nível de detalhe: mudam nas config entries da plataforma e valem imediatamente. Em produção essa é a diferença entre observar e reiniciar.',
+    },
+    {
+      lead: 'O limite honesto: sem dashboards embutidos.',
+      body: 'Primebrick não distribui collector nem dashboards — e não finge o contrário. Exportamos em OTLP padrão para o seu stack de observabilidade: Grafana, Datadog, o que você já possui. A cabeamento é nosso, as ferramentas são suas.',
+    },
+  ],
+  paperHeader: 'uma requisição — um trace',
+  paperCaption: 'mesmo trace_id através das camadas — o padrão faz o resto',
+  traceId: 'trace_id 4bf92f3577b34da6a3ce929d0e0e4736',
+  spans: [
+    { layer: 'edge → api', service: 'primebrick-be', duration: '182ms', depth: 0 },
+    { layer: 'authz + tenancy', service: 'sdk decorators', duration: '12ms', depth: 1 },
+    { layer: 'domain service', service: 'be module', duration: '96ms', depth: 1 },
+    { layer: 'dal query', service: 'dal-pg', duration: '31ms', depth: 2 },
+    { layer: 'cache lookup', service: 'redis', duration: '3ms', depth: 2 },
+  ],
+  boundaryLabel: 'limite honesto',
+  boundary: 'collector e dashboards: seu stack, não nosso lock-in',
+};
+const frCopy: CopyShape = {
+  titleAccent: 'La télémétrie est câblée',
+  titlePost: ' — chaque ligne de log porte sa trace.',
+  hook: 'L’observabilité n’est pas un item de checklist : soit tu l’ouvres en production à trois heures du matin, soit elle n’existe pas. Dans Primebrick elle est câblée dans le kernel partagé — pas boulonnée projet par projet.',
+  para: 'Chaque ligne de log de chaque composant porte trace_id et span_id : une requête qui traverse API, domaine et couche données se reconstruit comme une seule trace, pas comme quatre fichiers de log cousus à la main. La propagation suit le standard W3C tracecontext — aucun format propriétaire, aucun header inventé. Et la configuration de télémétrie est live : elle change via les config entries de la plateforme, sans redéploiement.',
+  facts: [
+    {
+      lead: 'OpenTelemetry complet, dans le kernel.',
+      body: 'Auto-instrumentation et exportateurs OTLP — traces et logs — vivent dans le SDK partagé que chaque composant hérite. La télémétrie n’est pas une tâche de ton équipe : c’est une propriété de la plateforme.',
+    },
+    {
+      lead: 'Propagation standard W3C.',
+      body: 'Le contexte de trace voyage avec les propagateurs officiels du standard — interopère avec tout backend OTLP, aujourd’hui et dans cinq ans.',
+    },
+    {
+      lead: 'Configuration live, sans redéploiement.',
+      body: 'Échantillonnage, endpoints, niveau de détail : ils se changent dans les config entries de la plateforme et valent immédiatement. En production c’est la différence entre observer et redémarrer.',
+    },
+    {
+      lead: 'La frontière honnête : aucun dashboard inclus.',
+      body: 'Primebrick ne livre ni collector ni dashboards — et ne prétend pas le contraire. Nous exportons en OTLP standard vers ton stack d’observabilité : Grafana, Datadog, ce que tu possèdes déjà. Le câblage est nôtre, les outils sont tiens.',
+    },
+  ],
+  paperHeader: 'une requête — une trace',
+  paperCaption: 'même trace_id à travers les couches — le standard fait le reste',
+  traceId: 'trace_id 4bf92f3577b34da6a3ce929d0e0e4736',
+  spans: [
+    { layer: 'edge → api', service: 'primebrick-be', duration: '182ms', depth: 0 },
+    { layer: 'authz + tenancy', service: 'sdk decorators', duration: '12ms', depth: 1 },
+    { layer: 'domain service', service: 'be module', duration: '96ms', depth: 1 },
+    { layer: 'dal query', service: 'dal-pg', duration: '31ms', depth: 2 },
+    { layer: 'cache lookup', service: 'redis', duration: '3ms', depth: 2 },
+  ],
+  boundaryLabel: 'frontière honnête',
+  boundary: 'collector et dashboards : ton stack, pas notre lock-in',
+};
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+---
+
+<section class="px-6 py-24" data-proof="observability-wiring">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #34d399, #0d9488); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(52, 211, 153, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="observability-wiring">
+
+        <div class="paper">
+          <div class="paper-header">
+            <span class="paper-brand">{copy.paperHeader}</span>
+          </div>
+          <div class="trace-id">{copy.traceId}</div>
+
+          <div class="spans">
+            {copy.spans.map((span) => (
+              <div class="span-row" style={`padding-left: ${span.depth * 9}cqi`}>
+                <div class="span-bar-wrap">
+                  <div class="span-bar" style={`width: ${Math.max(18, 100 - span.depth * 22 - parseInt(span.duration) / 6)}%`}></div>
+                  <div class="span-meta">
+                    <span class="span-layer">{span.layer}</span>
+                    <span class="span-service">{span.service} · {span.duration}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="boundary">
+            <span class="boundary-label">{copy.boundaryLabel}</span>
+            <span class="boundary-text">{copy.boundary}</span>
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(52, 211, 153, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .paper-header {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+  }
+  .paper-brand {
+    font-size: 2.95cqi;
+    color: #6ee7b7;
+    letter-spacing: 0.02em;
+  }
+  .trace-id {
+    font-size: 2.5cqi;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.07);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 1.36cqi;
+    padding: 1.82cqi 2.27cqi;
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .spans {
+    display: flex;
+    flex-direction: column;
+    gap: 1.82cqi;
+  }
+  .span-row {
+    min-width: 0;
+  }
+  .span-bar-wrap {
+    min-width: 0;
+  }
+  .span-bar {
+    height: 1.36cqi;
+    border-radius: 1cqi;
+    background: linear-gradient(90deg, rgba(52, 211, 153, 0.75), rgba(13, 148, 136, 0.45));
+    margin-bottom: 0.91cqi;
+  }
+  .span-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 2cqi;
+  }
+  .span-layer {
+    font-size: 2.73cqi;
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .span-service {
+    font-size: 2.5cqi;
+    color: #64748b;
+  }
+
+  .boundary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.91cqi;
+    background: rgba(251, 191, 36, 0.06);
+    border: 1px dashed rgba(251, 191, 36, 0.35);
+    border-radius: 1.82cqi;
+    padding: 2.27cqi 2.73cqi;
+  }
+  .boundary-label {
+    font-size: 2.27cqi;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #fbbf24;
+  }
+  .boundary-text {
+    font-size: 2.73cqi;
+    line-height: 1.45;
+    color: #d9e2ec;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>
