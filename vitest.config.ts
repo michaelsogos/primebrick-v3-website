@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config';
+import { defineConfig, configDefaults } from 'vitest/config';
 
 export default defineConfig({
   test: {
@@ -9,5 +9,8 @@ export default defineConfig({
     // ephemeral astro dev and inject BASE_URL — the suite passes identically
     // on a developer machine, a fresh clone, and the Cloudflare CI build.
     globalSetup: ['specs/support/server-setup.mjs'],
+    // scripts/ holds node:test infra verification (docker-dev fleet pattern),
+    // not vitest specs — the default sweep would import them as broken suites.
+    exclude: [...configDefaults.exclude, 'scripts/**'],
   },
 });

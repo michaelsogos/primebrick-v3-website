@@ -24,9 +24,13 @@ describe('typescript alignment — ecosystem standard, native-port trap removed'
 });
 
 describe('verification gates are lifecycle-chained, never optional', () => {
-  it('predev runs the typecheck gate before the dev server', () => {
-    expect(scripts.predev, 'predev missing — dev must typecheck first').toContain('check');
-    expect(scripts.dev).toBe('astro dev');
+  it('dev refuses the host path — docker-dev is the only way (user decision 2026-12-21, "sostituzione secca")', () => {
+    // The host dev chain is dead by ratified decision: the vite cache corruption
+    // (zombie state) is a Windows file-locking race, incurable on the host by
+    // construction. `pnpm run dev` refuses loudly and teaches the dev-stack way;
+    // predev must stay dead — resurrecting it resurrects the host path.
+    expect(scripts.dev).toContain('dev-refuse-host');
+    expect(scripts.predev, 'predev must stay dead — the host dev chain does not exist').toBeUndefined();
   });
 
   it('prebuild runs typecheck + static specs before every build', () => {
@@ -89,7 +93,7 @@ describe('documentation contract — enforcement doctrine and lifecycle gates ar
     const agents = readFileSync('AGENTS.md', 'utf8');
     expect(agents).toContain('## Verification lifecycle chain');
     expect(agents).toContain('not optional commands');
-    expect(agents).toContain('`pnpm run dev` first runs `predev`');
+    expect(agents).toContain('`pnpm run dev` refuses the host path — the dev server lives in docker');
     expect(agents).toContain('`pnpm run build` first runs `prebuild`');
     expect(agents).toContain('`pnpm run test` first runs the typecheck gate');
     expect(agents).toContain('`pnpm run build:full` and `pnpm run deploy` route through `pnpm run build`');

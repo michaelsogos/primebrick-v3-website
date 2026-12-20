@@ -7,8 +7,7 @@
     "node": "24"
   },
   "scripts": {
-    "predev": "pnpm run check",
-    "dev": "astro dev",
+    "dev": "node scripts/dev-refuse-host.mjs",
     "prebuild": "pnpm run check && pnpm run test:static",
     "build": "astro build",
     "postbuild": "node scripts/check-orphans.mjs",
