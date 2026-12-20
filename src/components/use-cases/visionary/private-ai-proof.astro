@@ -77,7 +77,122 @@ const itCopy = {
 };
 type CopyShape = typeof enCopy;
 
-const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+    titleAccent: 'Das Modell läuft in einem Container, der dir gehört,',
+    titlePost: ' nicht auf der API eines anderen.',
+    hook: 'Jede KI-Funktion, die du je benutzt hast, schickte ihre Daten auf die Server eines anderen — jeder Prompt, jedes Dokument, jeder Kundendatensatz im Kontext. Die Standardinstallation von Primebrick bringt ihr eigenes Modell mit: die Inferenz passiert innerhalb deiner Infrastruktur, und nichts überschreitet die Grenze.',
+    para: 'Die Plattform liefert einen optionalen Container mit der Inferenz-Engine mistral.rs und dem Modell Qwen3 — er lädt sich beim ersten Start selbst herunter, läuft mit etwa 4 GB RAM, funktioniert offline. Der Assistent durchsucht deine Dokumente mit pgvector, bevor er antwortet — Retrieval, nicht Gedächtnis — anonymisiert personenbezogene Daten vor der Inferenz und kann nur über dasselbe Berechtigungssystem handeln, unter dem deine Nutzer leben. Willst du stattdessen ein größeres Modell? Schließe einen beliebigen OpenAI-kompatiblen Endpunkt an: der Schlüssel liegt im Vault, nie in einer Datei.',
+    facts: [
+      {
+        lead: 'Null Datenabfluss im Standard.',
+        body: 'Prompts, Dokumente, Kundendaten — nichts davon verlässt deine Server zur KI-Verarbeitung. Für ein Produkt, dessen Vorteil die Daten sind, ist das der Unterschied zwischen dem Besitz des Vorteils und seiner Vermietung.',
+      },
+      {
+        lead: 'Null Kosten pro Token, für immer.',
+        body: 'Keine API-Abrechnung: eine KI-Funktion, die pro Aufruf nichts kostet, ist eine Funktion, die du jedem Nutzer geben kannst, in jeder Größenordnung, ohne Preistabelle. Deine KI-Kosten wachsen nicht mit deinem Erfolg — die Umkehrung des Geschäftsmodells jedes Anbieters.',
+      },
+      {
+        lead: 'Antworten, fundiert in deinen Dokumenten.',
+        body: 'Der Assistent holt die relevanten Passagen aus deiner eigenen Wissensbasis mit pgvector — dann antwortet er auf Grundlage dessen, was er gefunden hat. Er erinnert sich nicht, er erfindet nichts: er liest zuerst deine Inhalte.',
+      },
+      {
+        lead: 'Die KI kann deine Nutzer nicht übertrumpfen.',
+        body: 'Wenn der Assistent handelt, handelt er über das Backend — wo Rollen und Berechtigungen bei jedem Aufruf durchgesetzt werden. Er kann nie etwas tun, das die Person, die ihn benutzt, nicht selbst tun könnte.',
+      },
+      {
+        lead: 'Größeres Modell? Deine Wahl, dein Schlüssel.',
+        body: 'Jeder OpenAI-kompatible Anbieter passt in dieselbe Schnittstelle — Cloud oder lokal, der Anwendungscode ändert sich nie. Der API-Schlüssel liegt im Plattform-Vault, nie in einer Config-Datei, die zu git committet wird.',
+      },
+    ],
+  },
+  es: {
+    titleAccent: 'El modelo corre en un contenedor tuyo,',
+    titlePost: ' no en la API de otro.',
+    hook: 'Toda función de IA que has usado enviaba sus datos a los servidores de otro — cada prompt, cada documento, cada registro de clientes en el contexto. La instalación por defecto de Primebrick trae su propio modelo: la inferencia ocurre dentro de tu infraestructura, y nada cruza la frontera.',
+    para: 'La plataforma incluye un contenedor opcional con el motor de inferencia mistral.rs y el modelo Qwen3 — se descarga solo en el primer arranque, funciona con unos 4 GB de RAM, trabaja offline. El asistente busca en tus documentos con pgvector antes de responder — retrieval, no memoria — oculta los datos personales antes de la inferencia, y solo puede actuar a través del mismo sistema de permisos en el que viven tus usuarios. ¿Quieres un modelo más grande? Conecta cualquier endpoint compatible con OpenAI: la clave vive en el vault, nunca en un archivo.',
+    facts: [
+      {
+        lead: 'Cero datos salientes, por defecto.',
+        body: 'Prompts, documentos, datos de clientes — nada sale de tus servidores para el procesamiento de IA. Para un producto cuya ventaja es el dato, esta es la diferencia entre poseer la ventaja y alquilarla.',
+      },
+      {
+        lead: 'Cero coste por token, para siempre.',
+        body: 'Sin tarificación API: una función de IA que no cuesta nada por llamada es una función que puedes dar a cada usuario, a cualquier escala, sin una hoja de cálculo. El coste de tu IA no crece con tu éxito — la inversión del modelo de negocio de todo proveedor.',
+      },
+      {
+        lead: 'Respuestas fundadas en tus documentos.',
+        body: 'El asistente recupera los pasajes relevantes de tu propia base de conocimiento con pgvector — luego responde basándose en lo que encontró. No recuerda, no inventa: primero lee tu contenido.',
+      },
+      {
+        lead: 'La IA no puede superar a tus usuarios.',
+        body: 'Cuando el asistente actúa, lo hace a través del backend — donde roles y permisos se aplican en cada llamada. Nunca puede hacer nada que la persona que lo usa no pudiera hacer por sí misma.',
+      },
+      {
+        lead: '¿Un modelo más grande? Tu elección, tu clave.',
+        body: 'Cualquier proveedor compatible con OpenAI se conecta a la misma interfaz — nube o local, el código de la aplicación nunca cambia. La clave API vive en el vault de la plataforma, nunca en un archivo de configuración commiteado en git.',
+      },
+    ],
+  },
+  pt: {
+    titleAccent: 'O modelo roda num contêiner seu,',
+    titlePost: ' não na API de outra pessoa.',
+    hook: 'Toda função de IA que você já usou enviava os dados para os servidores de outra pessoa — cada prompt, cada documento, cada registro de clientes no contexto. A instalação padrão da Primebrick traz o seu próprio modelo: a inferência acontece dentro da sua infraestrutura, e nada cruza a fronteira.',
+    para: 'A plataforma inclui um contêiner opcional com o motor de inferência mistral.rs e o modelo Qwen3 — ele se descarrega sozinho no primeiro arranque, roda com cerca de 4 GB de RAM, funciona offline. O assistente busca nos seus documentos com pgvector antes de responder — retrieval, não memória — oculta os dados pessoais antes da inferência, e só pode agir através do mesmo sistema de permissões em que os seus usuários vivem. Quer um modelo maior? Ligue qualquer endpoint compatível com OpenAI: a chave vive no vault, nunca num arquivo.',
+    facts: [
+      {
+        lead: 'Zero dados de saída, por padrão.',
+        body: 'Prompts, documentos, dados de clientes — nada sai dos seus servidores para processamento de IA. Para um produto cuja vantagem é o dado, esta é a diferença entre possuir a vantagem e alugá-la.',
+      },
+      {
+        lead: 'Zero custo por token, para sempre.',
+        body: 'Sem tarifação de API: uma função de IA que não custa nada por chamada é uma função que você pode dar a cada usuário, em qualquer escala, sem uma planilha de preços. O custo da sua IA não cresce com o seu sucesso — a inversão do modelo de negócio de todo provedor.',
+      },
+      {
+        lead: 'Respostas fundadas nos seus documentos.',
+        body: 'O assistente recupera as passagens relevantes da sua própria base de conhecimento com pgvector — depois responde com base no que encontrou. Ele não se lembra, não inventa: primeiro lê o seu conteúdo.',
+      },
+      {
+        lead: 'A IA não pode superar os seus usuários.',
+        body: 'Quando o assistente age, age através do backend — onde papéis e permissões são aplicados em cada chamada. Ele nunca pode fazer nada que a pessoa que o usa não pudesse fazer sozinha.',
+      },
+      {
+        lead: 'Um modelo maior? Escolha sua, chave sua.',
+        body: 'Qualquer provedor compatível com OpenAI se conecta à mesma interface — nuvem ou local, o código da aplicação nunca muda. A chave API vive no vault da plataforma, nunca num arquivo de configuração commitado no git.',
+      },
+    ],
+  },
+  fr: {
+    titleAccent: 'Le modèle tourne dans un conteneur à vous,',
+    titlePost: ' pas sur l’API de quelqu’un d’autre.',
+    hook: 'Chaque fonction IA que tu as utilisée envoyait ses données sur les serveurs d’un tiers — chaque prompt, chaque document, chaque enregistrement client dans le contexte. L’installation par défaut de Primebrick embarque son propre modèle : l’inférence se produit à l’intérieur de ton infrastructure, et rien ne franchit la frontière.',
+    para: 'La plateforme livre un conteneur optionnel avec le moteur d’inférence mistral.rs et le modèle Qwen3 — il se télécharge tout seul au premier démarrage, tourne avec environ 4 Go de RAM, fonctionne hors ligne. L’assistant recherche dans tes documents avec pgvector avant de répondre — retrieval, pas mémoire — masque les données personnelles avant l’inférence, et ne peut agir qu’à travers le même système de permissions dans lequel vivent tes utilisateurs. Tu veux un modèle plus grand ? Branche n’importe quel endpoint compatible OpenAI : la clé vit dans le vault, jamais dans un fichier.',
+    facts: [
+      {
+        lead: 'Zéro donnée sortante, par défaut.',
+        body: 'Prompts, documents, données clients — rien ne quitte tes serveurs pour le traitement IA. Pour un produit dont l’avantage est la donnée, c’est la différence entre posséder l’avantage et le louer.',
+      },
+      {
+        lead: 'Zéro coût par token, pour toujours.',
+        body: 'Pas de facturation API : une fonction IA qui ne coûte rien par appel est une fonction que tu peux offrir à chaque utilisateur, à toute échelle, sans tableur de prix. Le coût de ton IA ne croît pas avec ton succès — l’inversion du modèle économique de tout fournisseur.',
+      },
+      {
+        lead: 'Des réponses fondées sur tes documents.',
+        body: 'L’assistant récupère les passages pertinents de ta propre base de connaissances avec pgvector — puis répond à partir de ce qu’il a trouvé. Il ne se souvient pas, il n’invente pas : il lit d’abord tes contenus.',
+      },
+      {
+        lead: 'L’IA ne peut pas dépasser tes utilisateurs.',
+        body: 'Quand l’assistant agit, il agit à travers le backend — où rôles et permissions sont appliqués à chaque appel. Il ne peut jamais rien faire que la personne qui l’utilise ne pourrait faire elle-même.',
+      },
+      {
+        lead: 'Un modèle plus grand ? Ton choix, ta clé.',
+        body: 'Tout fournisseur compatible OpenAI se branche sur la même interface — cloud ou local, le code applicatif ne change jamais. La clé API vit dans le vault de la plateforme, jamais dans un fichier de configuration commité sur git.',
+      },
+    ],
+  },
+};
 const copy = COPY[lang] ?? enCopy;
 
 const it2 = lang === 'it';

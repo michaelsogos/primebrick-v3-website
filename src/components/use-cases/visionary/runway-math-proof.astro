@@ -68,7 +68,106 @@ const itCopy = {
 };
 type CopyShape = typeof enCopy;
 
-const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+    titleAccent: 'Was das erste Jahr kostet,',
+    titlePost: ' mit den Quellen.',
+    hook: 'Runway ist die einzige Zahl, mit der ein Gründer nicht verhandeln kann. Also verlangt dieser Vergleich keinen Glauben: jede Zahl trägt ihre Quelle, jede Annahme ist deklariert — du kannst die Arithmetik prüfen, bevor du ihr vertraust.',
+    para: 'Die Alternative zu Primebrick ist ebenfalls nie gratis: es sind SaaS-Abos pro Platz, die mit deinem Headcount skalieren, nutzungsgemessene KI-APIs und der Platform Engineer, den du einstellst, um sie zusammenzukleben. Das erste Jahr, ehrlich gezählt.',
+    facts: [
+      {
+        lead: 'Preise pro Platz skalieren gegen dich.',
+        body: 'Admin-Panels und Auth-Anbieter rechnen pro Nutzer, pro Monat ab — die Rechnung wächst genau dann, wenn dein Team und deine Kundenbasis wachsen. Erfolg wird per Konstruktion zum Kostenfaktor.',
+      },
+      {
+        lead: 'Der Platform Engineer ist die versteckte Zeile.',
+        body: 'Irgendjemand muss den Klebstoff zwischen den SaaS-Teilen bauen und betreiben — ein Vollzeitgehalt vor der ersten Produktzeile. Glassdoor-Median, USA: sechsstellig. Hier ist diese Arbeit die Plattform selbst.',
+      },
+      {
+        lead: 'Die Annahmen liegen offen.',
+        body: 'Die KI-Zahl ist eine deklarierte Nutzungsannahme im Startup-Maßstab, kein Listenpreis. Die Time-to-Market ist als unsere Schätzung gekennzeichnet. Gehälter zitieren Glassdoor, Infrastruktur die Listen von AWS und DigitalOcean. Prüfe die Arithmetik — dafür ist sie da.',
+      },
+      {
+        lead: 'Was das für deinen Pitch bedeutet.',
+        body: 'Umgeleitete Runway ist Runway, die du in die Product Engineers investieren kannst, die deinen Unterschied bauen. Dasselbe Geld kauft ein längeres Unternehmen — oder ein schnelleres.',
+      },
+    ],
+  },
+  es: {
+    titleAccent: 'Cuánto cuesta el primer año,',
+    titlePost: ' con las fuentes.',
+    hook: 'La runway es el único número con el que un fundador no puede negociar. Así que esta comparación no te pide que la creas: cada cifra lleva su fuente, cada suposición está declarada — puedes auditar la aritmética antes de confiar.',
+    para: 'La alternativa a Primebrick tampoco es gratis: son suscripciones SaaS por asiento que escalan con tu plantilla, APIs de IA tarifadas por uso, y el platform engineer que contratas para pegarlas. El primer año, contado honestamente.',
+    facts: [
+      {
+        lead: 'El precio por asiento escala contra ti.',
+        body: 'Los paneles de administración y los proveedores de auth facturan por usuario, por mes — la cuenta crece exactamente cuando crecen tu equipo y tu base de clientes. El éxito se convierte en centro de costes por construcción.',
+      },
+      {
+        lead: 'El platform engineer es la línea oculta.',
+        body: 'Alguien tiene que construir y mantener el pegamento entre las piezas SaaS — un salario a tiempo completo antes de la primera línea de producto. Mediana Glassdoor, EE. UU.: seis cifras. Aquí, ese trabajo es la propia plataforma.',
+      },
+      {
+        lead: 'Las suposiciones están a la vista.',
+        body: 'La cifra de IA es una suposición de uso declarada a escala startup, no un precio de lista. El time-to-market está etiquetado como estimación nuestra. Los salarios citan Glassdoor, la infraestructura los listados de AWS y DigitalOcean. Audita la aritmética — para eso está.',
+      },
+      {
+        lead: 'Lo que esto significa para tu pitch.',
+        body: 'Runway redirigida es runway que puedes gastar en los product engineers que construyen tu diferencia. El mismo dinero compra una empresa más larga — o más rápida.',
+      },
+    ],
+  },
+  pt: {
+    titleAccent: 'Quanto custa o primeiro ano,',
+    titlePost: ' com as fontes.',
+    hook: 'A runway é o único número com o qual um fundador não pode negociar. Por isso esta comparação não te pede para acreditar: cada cifra traz a sua fonte, cada suposição está declarada — podes auditar a aritmética antes de confiar.',
+    para: 'A alternativa à Primebrick também nunca é grátis: são assinaturas SaaS por lugar que escalam com o teu headcount, APIs de IA tarifadas por uso, e o platform engineer que contratas para as colar. O primeiro ano, contado honestamente.',
+    facts: [
+      {
+        lead: 'O preço por lugar escala contra ti.',
+        body: 'Painéis de administração e provedores de auth faturam por usuário, por mês — a conta cresce exatamente quando crescem a tua equipe e a tua base de clientes. O sucesso torna-se um centro de custos por construção.',
+      },
+      {
+        lead: 'O platform engineer é a linha escondida.',
+        body: 'Alguém tem de construir e manter a cola entre as peças SaaS — um salário full-time antes da primeira linha de produto. Mediana Glassdoor, EUA: seis dígitos. Aqui, esse trabalho é a própria plataforma.',
+      },
+      {
+        lead: 'As suposições estão à vista.',
+        body: 'A cifra de IA é uma suposição de uso declarada em escala startup, não um preço de tabela. O time-to-market está etiquetado como estimativa nossa. Os salários citam a Glassdoor, a infraestrutura os preçários da AWS e da DigitalOcean. Audita a aritmética — é para isso que serve.',
+      },
+      {
+        lead: 'O que isto significa para o teu pitch.',
+        body: 'Runway redirecionada é runway que podes gastar nos product engineers que constroem a tua diferença. O mesmo dinheiro compra uma empresa mais longa — ou mais rápida.',
+      },
+    ],
+  },
+  fr: {
+    titleAccent: 'Ce que coûte la première année,',
+    titlePost: ' avec les sources.',
+    hook: 'La runway est le seul chiffre avec lequel un fondateur ne peut pas négocier. Alors cette comparaison ne te demande pas d’y croire : chaque chiffre porte sa source, chaque hypothèse est déclarée — tu peux vérifier l’arithmétique avant de la croire.',
+    para: 'L’alternative à Primebrick n’est jamais gratuite non plus : ce sont des abonnements SaaS par siège qui montent avec tes effectifs, des API IA facturées à l’usage, et le platform engineer que tu embauches pour les coller ensemble. La première année, comptée honnêtement.',
+    facts: [
+      {
+        lead: 'Le prix par siège joue contre toi.',
+        body: 'Panneaux d’admin et fournisseurs d’auth facturent par utilisateur, par mois — la note grimpe exactement quand ton équipe et ta base clients grandissent. Le succès devient un centre de coûts par construction.',
+      },
+      {
+        lead: 'Le platform engineer est la ligne cachée.',
+        body: 'Quelqu’un doit construire et faire tourner la colle entre les morceaux SaaS — un salaire plein temps avant la première ligne de produit. Médiane Glassdoor, US : six chiffres. Ici, ce travail est la plateforme elle-même.',
+      },
+      {
+        lead: 'Les hypothèses sont à découvert.',
+        body: 'Le chiffre IA est une hypothèse d’usage déclarée à l’échelle startup, pas un prix catalogue. Le time-to-market est étiqueté comme notre estimation. Les salaires citent Glassdoor, l’infrastructure les tarifs AWS et DigitalOcean. Vérifie l’arithmétique — elle est faite pour ça.',
+      },
+      {
+        lead: 'Ce que cela signifie pour ton pitch.',
+        body: 'De la runway redirigée, c’est de la runway que tu peux dépenser dans les product engineers qui construisent ta différence. Le même argent achète une entreprise plus longue — ou plus rapide.',
+      },
+    ],
+  },
+};
 const copy = COPY[lang] ?? enCopy;
 
 /* the real rows — reproduced faithfully from the sourced funding table;

@@ -1,6 +1,6 @@
 {
   "url": "/en/use-cases/cto/",
-  "captured": "deliberate re-capture 2026-12-19 — drift accounted: compliance megamenu nav (committed) + invented-quote removal (user decision all-5); zero unexplained drift",
+  "captured": "deliberate re-capture 2026-12-20 — drift accounted fragment-by-fragment: 2 fragments, the VPAT self-scan truth frame (compliance lane commit e32cc72, \"the vera verità scan frame\"); zero unexplained drift",
   "fragments": [
     "PrimeBrick — Use Cases: CTO",
     "We're raising our seed round — investors, talk to us",
@@ -90,7 +90,7 @@
     "De-risk vendor choices",
     "MIT-licensed open source. Public code, documented decisions, and no per-seat or per-request fees. You can audit, modify, and host it yourself. If the project disappears tomorrow, you still have the code and the right to use it.",
     "Pass audits with generated reports",
-    "Security, accessibility and compliance posture reports are generated from real scan data, not self-assessment spreadsheets. Hand the PDF to your auditor and point to the file:line evidence. ISO 27001, NIS2, OWASP and VPAT accessibility reports all update on every build.",
+    "Security, accessibility and compliance posture reports are generated from real scan data, not self-assessment spreadsheets. Hand the PDF to your auditor and point to the file:line evidence. ISO 27001, NIS2, OWASP and the VPAT accessibility report are generated from scan data — never written by hand.",
     "Scale from MVP to enterprise",
     "Start with a single container on a laptop. Move to multi-instance, multi-region, or on-prem without changing application code. The same codebase runs at every stage of your company's growth. You never face a \"we outgrew our framework\" rewrite.",
     "Own your data, own your IP",
@@ -176,7 +176,7 @@
     "What if Primebrick the project disappears?",
     "You still have the code. The MIT license is irrevocable — once it's published under MIT, it stays MIT. If the maintainers stop working on it, you can fork it, maintain it yourself, or hire someone to maintain it. The code it generated for your app still runs.",
     "How do you handle accessibility compliance?",
-    "Primebrick ships with a VPAT and the admin UI is built to WCAG 2.1 AA. The compliance scanner checks for common accessibility issues in the generated components. You get the VPAT as a PDF, ready to hand to procurement or legal.",
+    "Primebrick scans itself: automated axe-core audits run over the rendered routes of the admin UI itself, and the VPAT is generated from that real scan data — a PDF ready to hand to procurement or legal. It is a self-certification pipeline: it measures the UI of the platform itself, and the report is public, dated, and honest about what it does not cover.",
     "Can we get a support contract, or is it community-only?",
     "The framework is community-supported via GitHub issues. Commercial support, training, and implementation help are available — contact us for details. The code itself is fully open and inspectable, so your team can debug and fix issues independently.",
     "How does this compare to buying a proprietary admin panel SaaS?",

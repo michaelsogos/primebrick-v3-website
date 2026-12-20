@@ -68,7 +68,106 @@ const itCopy = {
 };
 type CopyShape = typeof enCopy;
 
-const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+    titleAccent: 'Am ersten Tag',
+    titlePost: ' existiert das Backoffice bereits.',
+    hook: 'Der erste Monat einer Startup geht meist dafür drauf, das zu bauen, was jedes Produkt je gebraucht hat: Login, Rollen, CRUD-Oberflächen, ein Admin-Panel. Primebrick liefert all das bereits fertig — deine erste Woche gehört den Nutzern, nicht der Infrastruktur.',
+    para: 'Die ehrliche Sequenz: Repositories klonen, ein docker compose up für Datenbank, Identität und Services, ein Setup-Skript, die Migrationen — dokumentiert, skriptgestützt, wiederholbar. Stunden beim ersten Mal, nicht Wochen. Dann die Beschleunigung: du schreibst deine erste Entität — eine TypeScript-Klasse mit deinen eigenen Feldern — und die Tabelle, die API und die Admin-Seiten existieren. Kein generierter Code, den du pflegst: abgeleitet, immer, aus der Entität selbst.',
+    facts: [
+      {
+        lead: 'Setup ist ein Nachmittag, kein Sprint.',
+        body: 'Klonen, docker compose up, ein Identity-Setup-Skript, Migrationen. Die Sequenz ist Schritt für Schritt dokumentiert und skriptgestützt — keine versteckte Magie, keine heroische Handkonfiguration. Der erste Lauf dauert Stunden; jeder weitere dauert Minuten.',
+      },
+      {
+        lead: 'Eine Entität hinein, ein Backoffice heraus.',
+        body: 'Definiere Customer mit den Feldern, die dein Geschäft braucht — die Datenbanktabelle, die CRUD-Endpunkte und die Admin-Oberfläche leiten sich automatisch ab. Du schreibst sie nie, also pflegst du sie nie: ändere die Entität, das Backoffice folgt.',
+      },
+      {
+        lead: 'Die erste Woche gehört den Nutzern.',
+        body: 'Die Arbeit, die sonst den ersten Monat frisst — Auth, Rollen, CRUD, Admin — ist am ersten Tag bereits erledigt. Deine erste Woche sind Gespräche mit echten Nutzern und Iterationen an dem, was dein Produkt zu deinem macht.',
+      },
+      {
+        lead: 'Was das für deine Runway bedeutet.',
+        body: 'Jede Woche, die nicht in undifferenzierter Infrastruktur steckt, ist eine Woche Burn, investiert in das Einzige, das Investoren zählt: den Beweis, dass Nutzer wollen, was du baust.',
+      },
+    ],
+  },
+  es: {
+    titleAccent: 'El primer día,',
+    titlePost: ' el backoffice ya existe.',
+    hook: 'El primer mes de una startup suele irse en construir lo que todo producto ha necesitado siempre: login, roles, pantallas CRUD, un panel de administración. Primebrick te lo entrega ya construido — tu primera semana va a los usuarios, no a la infraestructura.',
+    para: 'La secuencia honesta: clonas los repositorios, un docker compose up para la base de datos, la identidad y los servicios, un script de setup, las migraciones — documentada, scriptada, repetible. Horas la primera vez, no semanas. Luego la aceleración: escribes tu primera entidad — una clase TypeScript con tus propios campos — y la tabla, la API y las páginas de administración existen. No código generado que mantener: derivado, siempre, de la propia entidad.',
+    facts: [
+      {
+        lead: 'El setup es una tarde, no un sprint.',
+        body: 'Clonas, docker compose up, un script para la identidad, las migraciones. La secuencia está documentada paso a paso y scriptada — nada de magia oculta, nada de configuración manual heroica. El primer arranque son horas; cada arranque después son minutos.',
+      },
+      {
+        lead: 'Una entidad dentro, un backoffice fuera.',
+        body: 'Defines Customer con los campos que tu negocio necesita — la tabla en la base de datos, los endpoints CRUD y la interfaz de administración derivan automáticamente. Nunca los escribes, así que nunca los mantienes: cambias la entidad, el backoffice la sigue.',
+      },
+      {
+        lead: 'La primera semana es para los usuarios.',
+        body: 'El trabajo que normalmente se come el primer mes — auth, roles, CRUD, admin — ya está hecho el primer día. Tu primera semana son conversaciones con usuarios reales e iteraciones sobre lo que hace tuyo a tu producto.',
+      },
+      {
+        lead: 'Lo que esto significa para tu runway.',
+        body: 'Cada semana no gastada en infraestructura indiferenciada es una semana de burn invertida en lo único que los inversores valoran: la prueba de que los usuarios quieren lo que estás construyendo.',
+      },
+    ],
+  },
+  pt: {
+    titleAccent: 'No primeiro dia,',
+    titlePost: ' o backoffice já existe.',
+    hook: 'O primeiro mês de uma startup costuma ir para construir o que todo produto sempre precisou: login, papéis, telas CRUD, um painel de administração. A Primebrick entrega tudo isso já construído — a tua primeira semana vai para os usuários, não para a infraestrutura.',
+    para: 'A sequência honesta: clonas os repositórios, um docker compose up para o banco de dados, a identidade e os serviços, um script de setup, as migrações — documentada, scriptada, repetível. Horas na primeira vez, não semanas. Depois a aceleração: escreves a tua primeira entidade — uma classe TypeScript com os teus próprios campos — e a tabela, a API e as páginas de administração existem. Não código gerado para manter: derivado, sempre, da própria entidade.',
+    facts: [
+      {
+        lead: 'O setup é uma tarde, não um sprint.',
+        body: 'Clonas, docker compose up, um script para a identidade, as migrações. A sequência está documentada passo a passo e scriptada — nada de mágica escondida, nada de configuração manual heroica. O primeiro arranque leva horas; cada arranque depois leva minutos.',
+      },
+      {
+        lead: 'Uma entidade dentro, um backoffice fora.',
+        body: 'Defines o Customer com os campos de que o teu negócio precisa — a tabela no banco de dados, os endpoints CRUD e a interface de administração derivam automaticamente. Nunca os escreves, logo nunca os manténs: mudas a entidade, o backoffice segue-a.',
+      },
+      {
+        lead: 'A primeira semana é para os usuários.',
+        body: 'O trabalho que normalmente come o primeiro mês — auth, papéis, CRUD, admin — já está feito no primeiro dia. A tua primeira semana são conversas com usuários reais e iterações sobre o que torna teu o teu produto.',
+      },
+      {
+        lead: 'O que isto significa para a tua runway.',
+        body: 'Cada semana não gasta em infraestrutura indiferenciada é uma semana de burn investida na única coisa que os investidores valorizam: a prova de que os usuários querem o que estás a construir.',
+      },
+    ],
+  },
+  fr: {
+    titleAccent: 'Dès le premier jour,',
+    titlePost: ' le backoffice existe déjà.',
+    hook: 'Le premier mois d’une startup part généralement à construire ce que tout produit a toujours dû avoir : login, rôles, écrans CRUD, un panneau d’administration. Primebrick te le livre déjà construit — ta première semaine va aux utilisateurs, pas à l’infrastructure.',
+    para: 'La séquence honnête : tu clones les dépôts, un docker compose up pour la base de données, l’identité et les services, un script de setup, les migrations — documentée, scriptée, répétable. Des heures la première fois, pas des semaines. Puis l’accélération : tu écris ta première entité — une classe TypeScript avec tes propres champs — et la table, l’API et les pages d’administration existent. Pas du code généré à maintenir : dérivé, toujours, de l’entité elle-même.',
+    facts: [
+      {
+        lead: 'Le setup est un après-midi, pas un sprint.',
+        body: 'Tu clones, docker compose up, un script pour l’identité, les migrations. La séquence est documentée pas à pas et scriptée — pas de magie cachée, pas de configuration manuelle héroïque. Le premier démarrage se mesure en heures ; chaque démarrage ensuite se mesure en minutes.',
+      },
+      {
+        lead: 'Une entité dedans, un backoffice dehors.',
+        body: 'Tu définis Customer avec les champs dont ton métier a besoin — la table en base, les endpoints CRUD et l’interface d’administration en dérivent automatiquement. Tu ne les écris jamais, donc tu ne les maintiens jamais : tu changes l’entité, le backoffice suit.',
+      },
+      {
+        lead: 'La première semaine est pour les utilisateurs.',
+        body: 'Le travail qui mange d’habitude le premier mois — auth, rôles, CRUD, admin — est déjà fait le premier jour. Ta première semaine, ce sont des conversations avec de vrais utilisateurs et des itérations sur ce qui différencie ton produit.',
+      },
+      {
+        lead: 'Ce que cela signifie pour ta runway.',
+        body: 'Chaque semaine non passée sur l’infrastructure indifférenciée est une semaine de burn investie dans la seule chose que les investisseurs valorisent : la preuve que les utilisateurs veulent ce que tu construis.',
+      },
+    ],
+  },
+};
 const copy = COPY[lang] ?? enCopy;
 
 /* stereotyped rows — the backoffice table as zero-generation derives it */

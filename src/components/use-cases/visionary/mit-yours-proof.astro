@@ -67,7 +67,106 @@ const itCopy = {
 };
 type CopyShape = typeof enCopy;
 
-const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+    titleAccent: 'Die Lizenz, die du wirklich lesen kannst,',
+    titlePost: ' und nie neu verhandelst.',
+    hook: 'Die MIT-Lizenz ist etwa zwanzig Zeilen lang — kurz genug, um sie wirklich zu lesen, statt sie an einen Anwalt zu delegieren. Sie gewährt Nutzung, Modifikation, Weiterverbreitung und Einbettung in kommerzielle Produkte, für immer, gratis. Die einzige Bedingung: Kopien des Codes behalten den Copyright-Vermerk und den Lizenztext enthalten — und wer sie bloß ausführt, wie es fast jedes SaaS tut, löst nicht einmal die aus.',
+    para: 'Kein Preis pro Platz, weil es niemanden gibt, der dir etwas in Rechnung stellen könnte. Keine Preiserhöhungen, weil es nichts zu erhöhen gibt. Kein End-of-Life, keine Deprecation, kein Vendor-Aussterben: wenn die Firma hinter Primebrick morgen verschwände, würde deine Kopie des Codes weiter funktionieren und weiter dir gehören. Das Fundament deiner Firma kann dir nicht weggenommen werden, und seine Kosten wachsen nicht mit deinem Erfolg — die exakte Umkehrung jedes SaaS-Abos.',
+    facts: [
+      {
+        lead: 'Für immer, gratis, wirklich.',
+        body: 'Kommerziell nutzen, modifizieren, weiterverbreiten, unterlizenzieren — die Berechtigungen, die für eine Produktfirma zählen, in zwanzig Zeilen, die ein Gründer liest, ohne an einen Anwalt zu delegieren. Die eine Bedingung, und nur wenn du die Software selbst weiterverbreitest: Kopien tragen den Copyright-Vermerk und den Lizenztext mit sich.',
+      },
+      {
+        lead: 'Der Vendor kann nicht erhöhen, was bereits dein ist.',
+        body: 'Das SaaS-Muster — gratis adoptieren, abhängig werden, Erhöhung erleiden — kann hier nicht passieren, weil es nichts zu erhöhen gibt: der Code ist bereits dein. Deine Unit Economics entwirfst du, permanent.',
+      },
+      {
+        lead: 'Der Vendor kann dein Fundament nicht verschwinden lassen.',
+        body: 'Firmen ändern den Kurs, werden übernommen, schließen. Mit SaaS-Fundamenten ist das ein existenzielles Risiko für dein Produkt. Mit MIT ist es irrelevant: deine Kopie funktioniert weiter, und du kannst sie selbst pflegen oder von wem auch immer pflegen lassen.',
+      },
+      {
+        lead: 'Erfolg erhöht diese Rechnung nicht.',
+        body: 'SaaS pro Platz kostet dich mehr genau dann, wenn du Erfolg hast — mehr Nutzer, mehr Plätze, mehr Revenue Share unter anderem Namen. MIT kehrt das Muster um: die Kosten deines Fundaments bewegen sich nicht, wenn du wächst, also bleibt die Marge des Wachstums dein.',
+      },
+    ],
+  },
+  es: {
+    titleAccent: 'La licencia que de verdad puedes leer,',
+    titlePost: ' y no renegocias jamás.',
+    hook: 'La licencia MIT tiene una veintena de líneas — bastante corta para leerla de verdad, en vez de delegarla a un abogado. Concede uso, modificación, redistribución e incorporación en productos comerciales, para siempre, gratis. La única condición: las copias del código conservan incluidos la nota de copyright y el texto de la licencia — y quien se limita a ejecutarlo, como hace casi todo SaaS, ni siquiera activa esa.',
+    para: 'Sin precio por asiento, porque no hay nadie que pueda facturarte. Sin subidas de precio, porque no hay nada que subir. Sin end-of-life, sin deprecaciones, sin extinción del vendor: si la empresa detrás de Primebrick desapareciera mañana, tu copia del código seguiría funcionando y siguiendo siendo tuya. Los cimientos de tu empresa no te pueden ser arrebatados, y su coste no crece con tu éxito — la exacta inversión de toda suscripción SaaS.',
+    facts: [
+      {
+        lead: 'Para siempre, gratis, de verdad.',
+        body: 'Uso comercial, modificación, redistribución, sublicencia — los permisos que importan para una empresa de producto, en veinte líneas que un fundador lee sin delegar a un abogado. La única condición, y solo cuando redistribuyes el software mismo: las copias llevan consigo la nota de copyright y el texto de la licencia.',
+      },
+      {
+        lead: 'El vendor no puede encarecer lo que ya es tuyo.',
+        body: 'El patrón SaaS — adoptas gratis, te vuelves dependiente, sufres la subida — aquí no puede pasar, porque no hay nada que encarecer: el código ya es tuyo. Tus unit economics las diseñas tú, permanentemente.',
+      },
+      {
+        lead: 'El vendor no puede hacer desaparecer tus cimientos.',
+        body: 'Las empresas cambian de rumbo, son adquiridas, cierran. Con cimientos SaaS es un riesgo existencial para tu producto. Con MIT es irrelevante: tu copia sigue funcionando, y puedes mantenerla tú o hacer que la mantenga quien quieras.',
+      },
+      {
+        lead: 'El éxito no sube esta cuenta.',
+        body: 'El SaaS por asiento te cuesta más exactamente cuando tienes éxito — más usuarios, más asientos, más revenue share con otro nombre. MIT invierte el patrón: el coste de tus cimientos no se mueve cuando creces, así que el margen del crecimiento queda tuyo.',
+      },
+    ],
+  },
+  pt: {
+    titleAccent: 'A licença que você realmente pode ler,',
+    titlePost: ' e nunca renegocia.',
+    hook: 'A licença MIT tem cerca de vinte linhas — curta o bastante para realmente ler, em vez de delegar a um advogado. Concede uso, modificação, redistribuição e incorporação em produtos comerciais, para sempre, grátis. A única condição: as cópias do código mantêm incluídos a nota de copyright e o texto da licença — e quem se limita a executá-lo, como faz quase todo SaaS, nem sequer aciona essa.',
+    para: 'Sem preço por lugar, porque não há ninguém que possa faturar-te. Sem subidas de preço, porque não há nada para subir. Sem end-of-life, sem deprecações, sem extinção do vendor: se a empresa por trás da Primebrick desaparecesse amanhã, a tua cópia do código continuaria a funcionar e a ser tua. Os alicerces da tua empresa não te podem ser tirados, e o seu custo não cresce com o teu sucesso — a exata inversão de toda assinatura SaaS.',
+    facts: [
+      {
+        lead: 'Para sempre, grátis, a sério.',
+        body: 'Uso comercial, modificação, redistribuição, sublicença — as permissões que importam para uma empresa de produto, em vinte linhas que um fundador lê sem delegar a um advogado. A única condição, e só quando redistribuis o próprio software: as cópias carregam consigo a nota de copyright e o texto da licença.',
+      },
+      {
+        lead: 'O vendor não pode encarecer o que já é teu.',
+        body: 'O padrão SaaS — adotas grátis, tornas-te dependente, sofres a subida — aqui não pode acontecer, porque não há nada para encarecer: o código já é teu. As tuas unit economics desenhas tu, permanentemente.',
+      },
+      {
+        lead: 'O vendor não pode fazer desaparecer os teus alicerces.',
+        body: 'Empresas mudam de rumo, são adquiridas, fecham. Com alicerces SaaS é um risco existencial para o teu produto. Com MIT é irrelevante: a tua cópia continua a funcionar, e podes mantê-la tu ou fazê-la manter por quem quiseres.',
+      },
+      {
+        lead: 'O sucesso não aumenta esta conta.',
+        body: 'O SaaS por lugar custa-te mais exatamente quando tens sucesso — mais usuários, mais lugares, mais revenue share com outro nome. A MIT inverte o padrão: o custo dos teus alicerces não se move quando cresces, logo a margem do crescimento fica tua.',
+      },
+    ],
+  },
+  fr: {
+    titleAccent: 'La licence que vous pouvez vraiment lire,',
+    titlePost: ' et ne renégociez jamais.',
+    hook: 'La licence MIT fait une vingtaine de lignes — assez courte pour être vraiment lue, au lieu d’être déléguée à un avocat. Elle accorde usage, modification, redistribution et incorporation dans des produits commerciaux, pour toujours, gratuitement. La seule condition : les copies du code gardent incluses la notice de copyright et le texte de la licence — et qui se contente de l’exécuter, comme le fait presque tout SaaS, ne déclenche même pas celle-là.',
+    para: 'Pas de prix par siège, parce qu’il n’y a personne pour te facturer. Pas de hausses de prix, parce qu’il n’y a rien à augmenter. Pas d’end-of-life, pas de dépréciations, pas d’extinction du vendor : si l’entreprise derrière Primebrick disparaissait demain, ta copie du code continuerait à fonctionner et à être tienne. Les fondations de ton entreprise ne peuvent pas t’être reprises, et leur coût ne croît pas avec ton succès — l’exacte inversion de tout abonnement SaaS.',
+    facts: [
+      {
+        lead: 'Pour toujours, gratuit, pour de vrai.',
+        body: 'Usage commercial, modification, redistribution, sous-licence — les permissions qui comptent pour une entreprise de produit, en vingt lignes qu’un fondateur lit sans déléguer à un avocat. L’unique condition, et seulement quand tu redistribues le logiciel lui-même : les copies portent avec elles la notice de copyright et le texte de la licence.',
+      },
+      {
+        lead: 'Le vendor ne peut pas renchérir ce qui est déjà tien.',
+        body: 'Le pattern SaaS — tu adoptes gratis, tu deviens dépendant, tu subis la hausse — ne peut pas arriver ici, parce qu’il n’y a rien à renchérir : le code est déjà tien. Tes unit economics, tu les dessines, définitivement.',
+      },
+      {
+        lead: 'Le vendor ne peut pas faire disparaître tes fondations.',
+        body: 'Les entreprises pivotent, se font racheter, ferment. Avec des fondations SaaS, c’est un risque existentiel pour ton produit. Avec MIT c’est insignifiant : ta copie continue à fonctionner, et tu peux la maintenir toi-même ou la faire maintenir par qui tu veux.',
+      },
+      {
+        lead: 'Le succès n’alourdit pas cette addition.',
+        body: 'Le SaaS par siège te coûte plus exactement quand tu réussis — plus d’utilisateurs, plus de sièges, plus de revenue share sous un autre nom. MIT inverse le pattern : le coût de tes fondations ne bouge pas quand tu grandis, donc la marge de la croissance reste tienne.',
+      },
+    ],
+  },
+};
 const copy = COPY[lang] ?? enCopy;
 ---
 

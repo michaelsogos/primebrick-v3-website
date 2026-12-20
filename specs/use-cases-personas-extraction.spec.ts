@@ -46,11 +46,22 @@ describe('EN invariance — extraction must not change what English visitors rea
   // soc-team is likewise absent since 2026-12-19: the deep-treatment canonization
   // merged the seven proof sections into the page (feature-website-soc-deep-treatment)
   // — byte-exactness is owned by soc-team-canonical.spec.ts. The other four personas
+  // visionary-entrepreneur is likewise absent since 2026-12-20: the deep-treatment
+  // canonization merged the six proof sections into the page and cured the
+  // fabrications (feature-website-visionary-deep-treatment) — byte-exactness is
+  // owned by visionary-canonical.spec.ts. The drift was accounted
+  // fragment-by-fragment before withdrawal: +6 proof sections (ratified preview
+  // merge, user binding "senza perdere niente"), the scaffold/generate myth
+  // corrected to the honest boot sequence ×6, present-tense tenant claims
+  // corrected to roadmap-honest ×6, flip-a-config removed ×6, time-to-market
+  // estimate label made symmetric ×6. The cto baseline was re-captured the same
+  // day after its own accounting: 2 fragments, the VPAT self-scan truth frame
+  // (compliance lane commit e32cc72) — zero unexplained drift. The other three
   // keep full invariance; their baselines were deliberately re-captured after the
   // drift was accounted fragment-by-fragment: +16 compliance megamenu nav entries
   // (committed lane work), -2 quote fragments per page (invented testimonial —
   // user decision 2026-12-19, scope all-5). Zero unexplained drift.
-  for (const { key } of personas.filter((p) => p.key !== 'developer' && p.key !== 'soc-team')) {
+  for (const { key } of personas.filter((p) => p.key !== 'developer' && p.key !== 'soc-team' && p.key !== 'visionary-entrepreneur')) {
     test(`/en/use-cases/${key}/ visible text identical to pre-extraction baseline`, async () => {
       const baseline = JSON.parse(readFileSync(`specs/fixtures/persona-${key}-en-baseline.json`, 'utf8')) as {
         fragments: string[];
