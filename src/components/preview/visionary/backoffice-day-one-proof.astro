@@ -1,0 +1,317 @@
+---
+/**
+ * Backoffice-day-one proof — visionary-deep preview section 1 (scaffolding,
+ * copy inline en+it per the preview doctrine; ×6 arrives at canonization).
+ *
+ * Census-verified truth (2026-12-20, receipts in the plan):
+ *   - NO single scaffold command exists — the honest onboarding sequence is
+ *     documented in the quick-start: clone repos, docker compose up (PG +
+ *     identity + services), the identity setup script, migrations, dev
+ *     servers. Hours the first time, scripted and repeatable.
+ *   - the acceleration is REAL and proven on the developer page: define the
+ *     entity (a decorated TypeScript class) and table + CRUD API + admin UI
+ *     derive without being written — zero-generation, never codegen you own.
+ *   - the persona angle is the CALENDAR, not the code: week one goes to users.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'On day one,',
+  titlePost: ' the backoffice already exists.',
+  hook: 'The first month of a startup is usually spent building what every product ever built needed: login, roles, CRUD screens, an admin panel. Primebrick ships all of it already built — your first week goes to users, not infrastructure.',
+  para: 'The honest sequence: clone the repositories, one docker compose up for the database, identity and services, one setup script, the migrations — documented, scripted, repeatable. Hours the first time, not weeks. Then the acceleration: you write your first entity — a TypeScript class with your own fields — and the table, the API and the admin pages exist. Not generated code you maintain: derived, always, from the entity itself.',
+  facts: [
+    {
+      lead: 'Setup is an afternoon, not a sprint.',
+      body: 'Clone, docker compose up, one identity-setup script, migrations. The sequence is documented step by step and scripted — no hidden magic, no heroic manual configuration. The first run takes hours; every run after takes minutes.',
+    },
+    {
+      lead: 'One entity in, a backoffice out.',
+      body: 'Define Customer with the fields your business needs — the database table, the CRUD endpoints and the admin UI derive from it automatically. You never write them, so you never maintain them: change the entity, the backoffice follows.',
+    },
+    {
+      lead: 'Week one is for users.',
+      body: 'The work that usually eats the first month — auth, roles, CRUD, admin — is already done on day one. Your first week is conversations with real users and iterations on what makes your product yours.',
+    },
+    {
+      lead: 'What this means for your runway.',
+      body: 'Every week not spent on undifferentiated infrastructure is a week of burn invested in the only thing investors value: proof that users want what you are building.',
+    },
+  ],
+};
+const itCopy = {
+  titleAccent: 'Il primo giorno,',
+  titlePost: ' il backoffice esiste già.',
+  hook: 'Il primo mese di una startup di solito se ne va a costruire quello che ogni prodotto ha sempre dovuto avere: login, ruoli, schermate CRUD, un pannello di amministrazione. Primebrick te lo consegna già costruito — la tua prima settimana va agli utenti, non all’infrastruttura.',
+  para: 'La sequenza onesta: cloni i repository, un docker compose up per database, identità e servizi, uno script di setup, le migrazioni — documentata, scriptata, ripetibile. Ore la prima volta, non settimane. Poi l’accelerazione: scrivi la tua prima entità — una classe TypeScript coi tuoi campi — e la tabella, le API e le pagine di amministrazione esistono. Non codice generato da mantenere: derivato, sempre, dall’entità stessa.',
+  facts: [
+    {
+      lead: 'Il setup è un pomeriggio, non uno sprint.',
+      body: 'Cloni, docker compose up, uno script per l’identità, le migrazioni. La sequenza è documentata passo per passo e scriptata — niente magia nascosta, niente configurazione manuale eroica. Il primo avvio misura ore; ogni avvio dopo misura minuti.',
+    },
+    {
+      lead: 'Un’entità dentro, un backoffice fuori.',
+      body: 'Definisci Customer coi campi che servono al tuo business — la tabella nel database, gli endpoint CRUD e l’interfaccia di amministrazione derivano automaticamente. Non le scrivi mai, quindi non le mantieni mai: cambi l’entità, il backoffice la segue.',
+    },
+    {
+      lead: 'La prima settimana è per gli utenti.',
+      body: 'Il lavoro che di solito mangia il primo mese — auth, ruoli, CRUD, admin — è già fatto il primo giorno. La tua prima settimana sono conversazioni con utenti veri e iterazioni su ciò che rende tuo il tuo prodotto.',
+    },
+    {
+      lead: 'Cosa significa per la tua runway.',
+      body: 'Ogni settimana non spesa in infrastruttura indifferenziata è una settimana di burn investita nell’unica cosa che gli investitori valutano: la prova che gli utenti vogliono quello che stai costruendo.',
+    },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
+const copy = COPY[lang] ?? enCopy;
+
+/* stereotyped rows — the backoffice table as zero-generation derives it */
+const ROWS = [
+  { name: 'Giulia Rossi', email: 'giulia@example.com', status: 'active' },
+  { name: 'Marco Bianchi', email: 'marco@example.com', status: 'active' },
+  { name: 'Sara Verdi', email: 'sara@example.com', status: 'invited' },
+];
+---
+
+<section class="px-6 py-24" data-proof="backoffice-day-one">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #38bdf8, #0284c7); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(56, 189, 248, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the backoffice that exists on day one, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="backoffice-day-one">
+
+        <!-- browser chrome — the admin UI the entity derives, day one -->
+        <div class="bo-window">
+          <div class="bo-chrome">
+            <span class="bo-dot"></span><span class="bo-dot"></span><span class="bo-dot"></span>
+            <div data-skeleton class="skl-light" style="width: 22%;"></div>
+          </div>
+          <div class="bo-body">
+            <div class="bo-sidebar">
+              <div data-skeleton class="skl-dark" style="width: 70%;"></div>
+              <div class="bo-nav-item bo-nav-active" data-nav-active>Customers</div>
+              <div data-skeleton class="skl-dark" style="width: 55%;"></div>
+              <div data-skeleton class="skl-dark" style="width: 62%;"></div>
+              <div data-skeleton class="skl-dark" style="width: 48%;"></div>
+            </div>
+            <div class="bo-main">
+              <div class="bo-toolbar">
+                <span class="bo-title">Customers</span>
+                <span class="bo-new-btn" data-new-record>+ New</span>
+              </div>
+              <div class="bo-table" data-crud-table>
+                <div class="bo-row bo-head">
+                  <span>Name</span><span>Email</span><span>Status</span>
+                </div>
+                {ROWS.map((row) => (
+                  <div class="bo-row" data-crud-row>
+                    <span class="bo-cell-strong">{row.name}</span>
+                    <span class="bo-cell-dim">{row.email}</span>
+                    <span class:list={['bo-status', row.status === 'active' ? 'bo-active' : 'bo-invited']}>{row.status}</span>
+                  </div>
+                ))}
+              </div>
+              <div class="bo-footer-row">
+                <div data-skeleton class="skl-dark" style="width: 30%; margin: 0;"></div>
+                <div data-skeleton class="skl-dark" style="width: 12%; margin: 0;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .rec-frame {
+    container-type: inline-size;
+    border-radius: 1rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(2, 6, 23, 0.6);
+    overflow: hidden;
+  }
+  .rec-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 3cqi;
+    padding: 3.4cqi;
+    font-size: 2.95cqi;
+  }
+  .skl-light {
+    height: 0.72cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.25);
+    margin-left: auto;
+  }
+  .skl-dark {
+    height: 0.85cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.3);
+    margin: 0.55cqi 0;
+  }
+
+  /* ── the backoffice window — dark product chrome ── */
+  .bo-window {
+    background: #0f172a;
+    border: 1px solid rgba(71, 85, 105, 0.45);
+    border-radius: 1.4cqi;
+    overflow: hidden;
+    box-shadow: 0 1.4cqi 3cqi rgba(0, 0, 0, 0.5);
+  }
+  .bo-chrome {
+    display: flex;
+    align-items: center;
+    gap: 0.8cqi;
+    padding: 1.2cqi 1.6cqi;
+    border-bottom: 1px solid rgba(71, 85, 105, 0.35);
+    background: rgba(30, 41, 59, 0.5);
+  }
+  .bo-dot {
+    width: 1cqi;
+    height: 1cqi;
+    border-radius: 50%;
+    background: rgba(100, 116, 139, 0.5);
+    flex: none;
+  }
+  .bo-body {
+    display: grid;
+    grid-template-columns: 22% 1fr;
+    min-height: 30cqi;
+  }
+  .bo-sidebar {
+    border-right: 1px solid rgba(71, 85, 105, 0.3);
+    padding: 1.8cqi 1.4cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9cqi;
+  }
+  .bo-nav-item {
+    font-size: 0.62em;
+    color: #e2e8f0;
+    padding: 0.55cqi 0.8cqi;
+    border-radius: 0.6cqi;
+  }
+  .bo-nav-active {
+    background: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
+    font-weight: 600;
+  }
+  .bo-main {
+    padding: 1.8cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4cqi;
+    min-width: 0;
+  }
+  .bo-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .bo-title {
+    font-size: 0.85em;
+    font-weight: 700;
+    color: #f1f5f9;
+  }
+  .bo-new-btn {
+    font-size: 0.55em;
+    font-weight: 600;
+    color: #0c4a6e;
+    background: #38bdf8;
+    border-radius: 0.7cqi;
+    padding: 0.5cqi 1.1cqi;
+  }
+  .bo-table {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(71, 85, 105, 0.35);
+    border-radius: 0.9cqi;
+    overflow: hidden;
+  }
+  .bo-row {
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr 0.7fr;
+    gap: 1.2cqi;
+    align-items: center;
+    padding: 1cqi 1.4cqi;
+    font-size: 0.58em;
+    border-top: 1px solid rgba(71, 85, 105, 0.22);
+  }
+  .bo-row.bo-head {
+    border-top: none;
+    background: rgba(30, 41, 59, 0.55);
+    color: #94a3b8;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.5em;
+  }
+  .bo-cell-strong {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .bo-cell-dim {
+    color: #94a3b8;
+  }
+  .bo-status {
+    font-size: 0.85em;
+    font-weight: 600;
+    border-radius: 99px;
+    padding: 0.2cqi 0.9cqi;
+    width: fit-content;
+  }
+  .bo-active {
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.12);
+  }
+  .bo-invited {
+    color: #fcd34d;
+    background: rgba(245, 158, 11, 0.12);
+  }
+  .bo-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+</style>

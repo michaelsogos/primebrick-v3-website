@@ -1,0 +1,317 @@
+---
+/**
+ * Investor-ready proof — visionary-deep preview section 4 (scaffolding,
+ * copy inline en+it per the preview doctrine; ×6 arrives at canonization).
+ *
+ * Census-verified truth (2026-12-20, receipts in the plan):
+ *   - the compliance scanner is REAL (verified in the soc lane): 17 controls
+ *     mapped to ISO 27001 / NIS2 / GDPR / CCPA / OWASP clauses, file:line
+ *     evidence per verdict, regenerated inside the build chain — red rows
+ *     visible, never triaged away (the current report: 14 compliant,
+ *     2 partial, 1 non-compliant — conservative over-reporting on fixtures)
+ *   - the license hygiene is REAL generated artifacts: the SDK ships
+ *     licensing-manifest.json + licensing-sbom.spdx.json (package.json:38-40);
+ *     licensing-summary.ts parses per-package obligations (notice,
+ *     license-text), resolution provenance and policy verdicts
+ *   - the honest boundary is part of the proof: the evidence covers the
+ *     platform — the founder's own code is theirs to document.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'The diligence documents',
+  titlePost: ' regenerate at every build.',
+  hook: 'Due diligence is where promising startups go to wait: months of questions about security posture, license hygiene, compliance evidence — answered with documents someone has to write. Here those documents are build artifacts.',
+  para: 'Two artifacts investors ask for and founders never have: a compliance report that scans the platform’s actual source code — seventeen controls mapped to ISO 27001, NIS2, GDPR, CCPA and OWASP clauses, every verdict carrying file-and-line evidence, regenerated on every build, red rows included — and a machine-readable license inventory of every dependency, with obligations and verdicts, shipped as SPDX. Your own code remains yours to document — but the foundation arrives already evidenced.',
+  facts: [
+    {
+      lead: 'Evidence from code, not from slides.',
+      body: 'The scanner reads the platform’s real source across five repositories. Every control verdict carries the file and line the auditor can open — answers are pointers into running code, never declarations of intent.',
+    },
+    {
+      lead: 'It regenerates, so it cannot rot.',
+      body: 'The scan runs inside the build chain — the report you hand over was written by the same pipeline that built the platform you run. Stale evidence is not corrected: it is never produced.',
+    },
+    {
+      lead: 'License hygiene is a generated artifact.',
+      body: 'Every dependency’s license, obligations and policy verdict ship in a machine-readable manifest — SPDX SBOM included. The IP-contamination question that stalls diligence processes starts already answered.',
+    },
+    {
+      lead: 'The honest boundary.',
+      body: 'This evidence covers the platform you build on — the code you write on top is yours to document. But you walk into diligence with the foundation already evidenced, and that is the part no startup ever has.',
+    },
+    {
+      lead: 'What this means for your raise.',
+      body: 'Weeks of diligence compress into reading documents that already exist. The round moves at the speed of the investor’s calendar, not of your ability to write compliance paperwork.',
+    },
+  ],
+};
+const itCopy = {
+  titleAccent: 'I documenti della due diligence',
+  titlePost: ' si rigenerano a ogni build.',
+  hook: 'La due diligence è dove le startup promettenti vanno ad aspettare: mesi di domande su postura di sicurezza, igiene delle licenze, evidenza di compliance — risposte con documenti che qualcuno deve scrivere. Qui quei documenti sono artefatti di build.',
+  para: 'Due artefatti che gli investitori chiedono e i fondatori non hanno mai: un report di compliance che scansiona il codice sorgente vero della piattaforma — diciassette controlli mappati sulle clausole ISO 27001, NIS2, GDPR, CCPA e OWASP, ogni verdetto con evidenza file-e-riga, rigenerato a ogni build, righe rosse incluse — e un inventario machine-readable delle licenze di ogni dipendenza, con obblighi e verdetti, distribuito come SPDX. Il tuo codice resta tuo da documentare — ma le fondamenta arrivano già con la loro evidenza.',
+  facts: [
+    {
+      lead: 'Evidenza dal codice, non dalle slide.',
+      body: 'Lo scanner legge il sorgente reale della piattaforma in cinque repository. Ogni verdetto di controllo porta il file e la riga che l’auditor può aprire — le risposte sono puntatori dentro codice che gira, mai dichiarazioni di intenti.',
+    },
+    {
+      lead: 'Si rigenera, quindi non può marcire.',
+      body: 'La scansione gira dentro la catena di build — il report che consegni l’ha scritto la stessa pipeline che ha costruito la piattaforma che esegui. L’evidenza vecchia non viene corretta: non viene proprio prodotta.',
+    },
+    {
+      lead: 'L’igiene delle licenze è un artefatto generato.',
+      body: 'Licenza, obblighi e verdetto di policy di ogni dipendenza escono in un manifest machine-readable — SBOM SPDX incluso. La domanda sulla contaminazione IP che blocca le diligence parte già risposta.',
+    },
+    {
+      lead: 'Il confine onesto.',
+      body: 'Questa evidenza copre la piattaforma su cui costruisci — il codice che scrivi sopra è tuo da documentare. Ma entri nella diligence con le fondamenta già documentate, ed è la parte che nessuna startup ha mai.',
+    },
+    {
+      lead: 'Cosa significa per il tuo round.',
+      body: 'Settimane di diligence si comprimono nella lettura di documenti che esistono già. Il round si muove alla velocità del calendario dell’investitore, non della tua capacità di scrivere paperwork di compliance.',
+    },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
+const copy = COPY[lang] ?? enCopy;
+
+/* stereotyped dependency rows — real platform dependencies, real licenses */
+const PKGS = [
+  { name: 'astro', license: 'MIT', verdict: 'allowed' },
+  { name: 'svelte', license: 'MIT', verdict: 'allowed' },
+  { name: 'pg', license: 'MIT', verdict: 'allowed' },
+  { name: 'pdfmake', license: 'MIT', verdict: 'allowed' },
+];
+---
+
+<section class="px-6 py-24" data-proof="investor-ready">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the license inventory document, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="investor-ready">
+
+        <!-- the compliance posture strip — the scanner's current truth,
+             red included: evidence that does not flatter itself -->
+        <div class="comp-strip" data-compliance-strip>
+          <span class="comp-score">88.2%</span>
+          <span class="comp-chip comp-green">14 compliant</span>
+          <span class="comp-chip comp-amber">2 partial</span>
+          <span class="comp-chip comp-red">1 non-compliant</span>
+        </div>
+
+        <!-- the paper — the machine-readable license inventory -->
+        <div class="paper" data-license-paper>
+          <div class="paper-header">
+            <span class="paper-brand">Dependency License Inventory</span>
+            <div data-skeleton class="skl-light" style="width: 8cqi;"></div>
+          </div>
+
+          <div class="lic-grid" data-license-rows>
+            <div class="lic-row lic-head">
+              <span>package</span>
+              <span>license</span>
+              <span>verdict</span>
+            </div>
+            {PKGS.map((pkg) => (
+              <div class="lic-row" data-license-row>
+                <span class="lic-name">{pkg.name}</span>
+                <span class="lic-chip">{pkg.license}</span>
+                <span class="lic-verdict">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="lic-check"><path d="M20 6 9 17l-5-5"/></svg>
+                  {pkg.verdict}
+                </span>
+              </div>
+            ))}
+            <div class="lic-row lic-skel">
+              <div data-skeleton class="skl-light" style="width: 60%; margin: 0;"></div>
+              <div data-skeleton class="skl-light" style="width: 40%; margin: 0;"></div>
+              <div data-skeleton class="skl-light" style="width: 50%; margin: 0;"></div>
+            </div>
+          </div>
+
+          <div class="lic-footer" data-artifact-names>licensing-manifest.json · licensing-sbom.spdx.json · SPDX</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .rec-frame {
+    container-type: inline-size;
+    border-radius: 1rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(2, 6, 23, 0.6);
+    overflow: hidden;
+  }
+  .rec-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 3cqi;
+    padding: 3.4cqi;
+    font-size: 2.95cqi;
+  }
+  .skl-light {
+    height: 0.72cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.25);
+    margin-left: auto;
+  }
+
+  /* ── the compliance strip — the scanner's posture, red included ── */
+  .comp-strip {
+    display: flex;
+    align-items: center;
+    gap: 1.1cqi;
+    flex-wrap: wrap;
+    background: rgba(22, 163, 74, 0.06);
+    border: 1px solid rgba(22, 163, 74, 0.18);
+    border-radius: 1cqi;
+    padding: 1.3cqi 1.6cqi;
+    font-size: 0.52em;
+  }
+  .comp-score {
+    font-weight: 800;
+    color: #4ade80;
+    font-variant-numeric: tabular-nums;
+  }
+  .comp-chip {
+    font-size: 0.82em;
+    font-weight: 600;
+    border-radius: 99px;
+    padding: 0.25cqi 0.9cqi;
+  }
+  .comp-green {
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.12);
+  }
+  .comp-amber {
+    color: #fcd34d;
+    background: rgba(245, 158, 11, 0.12);
+  }
+  .comp-red {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.14);
+  }
+
+  /* ── the paper — the license inventory, light inside the dark frame ── */
+  .paper {
+    background: #f1f5f9;
+    border-radius: 1.2cqi;
+    padding: 2.6cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8cqi;
+    box-shadow: 0 1cqi 3cqi rgba(0, 0, 0, 0.45);
+  }
+  .paper-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(100, 116, 139, 0.25);
+    padding-bottom: 1.2cqi;
+  }
+  .paper-brand {
+    font-size: 0.55em;
+    color: #64748b;
+    letter-spacing: 0.02em;
+    font-weight: 600;
+  }
+  .lic-grid {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(100, 116, 139, 0.3);
+    border-radius: 0.9cqi;
+    overflow: hidden;
+  }
+  .lic-row {
+    display: grid;
+    grid-template-columns: 1.2fr 0.7fr 0.9fr;
+    gap: 1cqi;
+    padding: 0.85cqi 1.2cqi;
+    font-size: 0.52em;
+    align-items: center;
+    border-top: 1px solid rgba(100, 116, 139, 0.18);
+  }
+  .lic-row.lic-head {
+    border-top: none;
+    background: rgba(100, 116, 139, 0.12);
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 0.44em;
+  }
+  .lic-name {
+    color: #0f172a;
+    font-weight: 600;
+    font-family: ui-monospace, monospace;
+  }
+  .lic-chip {
+    color: #0369a1;
+    font-weight: 700;
+    font-size: 0.9em;
+  }
+  .lic-verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5cqi;
+    color: #059669;
+    font-weight: 600;
+  }
+  .lic-check {
+    width: 1.2cqi;
+    height: 1.2cqi;
+  }
+  .lic-skel {
+    background: rgba(100, 116, 139, 0.05);
+  }
+  .lic-footer {
+    font-size: 0.46em;
+    font-family: ui-monospace, monospace;
+    color: #64748b;
+    letter-spacing: 0.02em;
+  }
+</style>

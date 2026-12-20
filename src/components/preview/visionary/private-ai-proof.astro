@@ -1,0 +1,301 @@
+---
+/**
+ * Private-AI proof — visionary-deep preview section 2 (scaffolding,
+ * copy inline en+it per the preview doctrine; ×6 arrives at canonization).
+ *
+ * Census-verified truth (2026-12-20, receipts in the plan):
+ *   - be-v3/infra/docker-compose.ai-llm.yml ships mistral.rs + Qwen3-4B —
+ *     the model downloads itself on first start, ~4 GB RAM, offline-capable,
+ *     deliberately optional and pluggable to OpenAI-compatible cloud endpoints
+ *   - the orchestrator is inference-only and caller-driven; tool calls
+ *     execute through the BE where RBAC is enforced on every call
+ *   - search_docs grounds answers in the docs knowledge base via pgvector —
+ *     retrieval, never memory; PII is redacted before inference
+ *   - the API key lives in vault custody, never in config files
+ *   - "no data leaving your servers" is literally true in the default install
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'The model runs in a container you own,',
+  titlePost: ' not on someone else’s API.',
+  hook: 'Every AI feature you have ever used sent its data to someone else’s servers — every prompt, every document, every customer record in the context. Primebrick’s default installation carries its own model: inference happens inside your infrastructure, and nothing crosses the boundary.',
+  para: 'The platform ships an optional container with the mistral.rs inference engine and the Qwen3 model — it downloads itself on first start, runs with about 4 GB of RAM, works offline. The assistant searches your documents with pgvector before it answers — retrieval, not memory — redacts personal data before inference, and can only act through the same permission system your users live under. Want a bigger model instead? Plug any OpenAI-compatible endpoint: the key lives in the vault, never in a file.',
+  facts: [
+    {
+      lead: 'Zero data egress by default.',
+      body: 'Prompts, documents, customer data — none of it leaves your servers for AI processing. For a product whose data is the advantage, this is the difference between owning the advantage and renting it out.',
+    },
+    {
+      lead: 'Zero cost per token, forever.',
+      body: 'No API metering: an AI feature that costs nothing per call is a feature you can give every user, at every scale, without a pricing spreadsheet. Your AI cost does not grow with your success — the inversion of every provider’s business model.',
+    },
+    {
+      lead: 'Answers grounded in your documents.',
+      body: 'The assistant retrieves the relevant passages from your own knowledge base with pgvector — then answers from what it found. It does not remember, it does not invent: it reads your content first.',
+    },
+    {
+      lead: 'The AI cannot exceed your users.',
+      body: 'When the assistant acts, it acts through the backend — where roles and permissions are enforced on every call. It can never do anything the person using it could not do themselves.',
+    },
+    {
+      lead: 'Bigger model? Your choice, your key.',
+      body: 'Any OpenAI-compatible provider plugs into the same interface — cloud or local, the application code never changes. The API key lives in the platform vault, never in a config file committed to git.',
+    },
+  ],
+};
+const itCopy = {
+  titleAccent: 'Il modello gira in un container tuo,',
+  titlePost: ' non sull’API di qualcun altro.',
+  hook: 'Ogni funzione AI che hai mai usato mandava i dati sui server di qualcun altro — ogni prompt, ogni documento, ogni record dei clienti nel contesto. L’installazione di default di Primebrick porta il proprio modello: l’inferenza avviene dentro la tua infrastruttura, e niente attraversa il confine.',
+  para: 'La piattaforma include un container opzionale con il motore di inferenza mistral.rs e il modello Qwen3 — si scarica da solo al primo avvio, gira con circa 4 GB di RAM, funziona offline. L’assistente cerca nei tuoi documenti con pgvector prima di rispondere — retrieval, non memoria — oscura i dati personali prima dell’inferenza, e può agire solo attraverso lo stesso sistema di permessi in cui vivono i tuoi utenti. Vuoi un modello più grande? Collega qualsiasi endpoint compatibile OpenAI: la chiave vive nel vault, mai in un file.',
+  facts: [
+    {
+      lead: 'Zero dati in uscita, di default.',
+      body: 'Prompt, documenti, dati dei clienti — niente lascia i tuoi server per l’elaborazione AI. Per un prodotto il cui vantaggio è il dato, questa è la differenza tra possedere il vantaggio e affittarlo.',
+    },
+    {
+      lead: 'Zero costo per token, per sempre.',
+      body: 'Niente tariffazione API: una funzione AI che non costa nulla a chiamata è una funzione che puoi dare a ogni utente, a ogni scala, senza un foglio di calcolo. Il costo della tua AI non cresce col tuo successo — l’inversione del modello di business di ogni provider.',
+    },
+    {
+      lead: 'Risposte fondate sui tuoi documenti.',
+      body: 'L’assistente recupera i passaggi rilevanti dalla tua knowledge base con pgvector — poi risponde basandosi su quello che ha trovato. Non ricorda, non inventa: legge prima i tuoi contenuti.',
+    },
+    {
+      lead: 'L’AI non può superare i tuoi utenti.',
+      body: 'Quando l’assistente agisce, agisce attraverso il backend — dove ruoli e permessi vengono applicati a ogni chiamata. Non può mai fare niente che la persona che lo usa non potrebbe fare da sé.',
+    },
+    {
+      lead: 'Un modello più grande? Scelta tua, chiave tua.',
+      body: 'Qualsiasi provider compatibile OpenAI si collega alla stessa interfaccia — cloud o locale, il codice applicativo non cambia. La chiave API vive nel vault della piattaforma, mai in un file di configurazione committato su git.',
+    },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
+const copy = COPY[lang] ?? enCopy;
+
+const it2 = lang === 'it';
+const chat = it2
+  ? {
+      user: 'Cosa dice la nostra policy resi per i contratti enterprise?',
+      answer: 'I contratti enterprise hanno finestre di reso di 30 giorni, salvo clausole negoziate per iscritto…',
+      sources: ['refund-policy.md · §4.2', 'enterprise-terms.md · §2.1'],
+      strip: 'mistral.rs · Qwen3-4B · localhost — nessun dato in uscita',
+    }
+  : {
+      user: 'What does our refund policy say for enterprise contracts?',
+      answer: 'Enterprise contracts carry 30-day refund windows, unless renegotiated in writing…',
+      sources: ['refund-policy.md · §4.2', 'enterprise-terms.md · §2.1'],
+      strip: 'mistral.rs · Qwen3-4B · localhost — zero data egress',
+    };
+---
+
+<section class="px-6 py-24" data-proof="private-ai">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #c084fc, #9333ea); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(192, 132, 252, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the assistant grounded in your documents, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="private-ai">
+
+        <!-- the agentic chat — answers carry their retrieval, never memory -->
+        <div class="ai-window">
+          <div class="ai-header">
+            <span class="ai-dot-pulse"></span>
+            <div data-skeleton class="skl-light" style="width: 18%;"></div>
+          </div>
+          <div class="ai-thread">
+            <div class="ai-msg ai-user" data-chat-user>
+              <span class="ai-bubble">{chat.user}</span>
+            </div>
+            <div class="ai-msg ai-assistant" data-chat-assistant>
+              <span class="ai-bubble ai-bubble-a">{chat.answer}</span>
+              <div class="ai-sources" data-retrieval-sources>
+                {chat.sources.map((src) => (
+                  <span class="ai-src-chip" data-source-chip>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ai-src-ico"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                    {src}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div class="ai-input-row">
+              <div data-skeleton class="skl-dark" style="width: 100%; margin: 0;"></div>
+            </div>
+          </div>
+          <div class="ai-strip" data-runtime-strip>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ai-lock"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            {chat.strip}
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .rec-frame {
+    container-type: inline-size;
+    border-radius: 1rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(2, 6, 23, 0.6);
+    overflow: hidden;
+  }
+  .rec-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 3cqi;
+    padding: 3.4cqi;
+    font-size: 2.95cqi;
+  }
+  .skl-light {
+    height: 0.72cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.25);
+    margin-left: auto;
+  }
+  .skl-dark {
+    height: 0.85cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.3);
+    margin: 0.55cqi 0;
+  }
+
+  /* ── the assistant window — dark product chrome ── */
+  .ai-window {
+    background: #0f172a;
+    border: 1px solid rgba(71, 85, 105, 0.45);
+    border-radius: 1.4cqi;
+    overflow: hidden;
+    box-shadow: 0 1.4cqi 3cqi rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+  }
+  .ai-header {
+    display: flex;
+    align-items: center;
+    gap: 1cqi;
+    padding: 1.4cqi 1.8cqi;
+    border-bottom: 1px solid rgba(71, 85, 105, 0.35);
+    background: rgba(30, 41, 59, 0.5);
+  }
+  .ai-dot-pulse {
+    width: 1.1cqi;
+    height: 1.1cqi;
+    border-radius: 50%;
+    background: #c084fc;
+    flex: none;
+  }
+  .ai-thread {
+    padding: 2cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6cqi;
+  }
+  .ai-msg {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8cqi;
+  }
+  .ai-user {
+    align-items: flex-end;
+  }
+  .ai-bubble {
+    font-size: 0.6em;
+    line-height: 1.5;
+    color: #e2e8f0;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 1.2cqi;
+    padding: 1cqi 1.5cqi;
+    max-width: 85%;
+  }
+  .ai-bubble-a {
+    background: rgba(192, 132, 252, 0.08);
+    border-color: rgba(192, 132, 252, 0.22);
+    max-width: 92%;
+  }
+  .ai-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7cqi;
+  }
+  .ai-src-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5cqi;
+    font-size: 0.48em;
+    font-family: ui-monospace, monospace;
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.28);
+    border-radius: 99px;
+    padding: 0.35cqi 1cqi;
+  }
+  .ai-src-ico {
+    width: 1.1cqi;
+    height: 1.1cqi;
+  }
+  .ai-input-row {
+    margin-top: 0.4cqi;
+    padding: 1cqi;
+    border: 1px solid rgba(71, 85, 105, 0.35);
+    border-radius: 1cqi;
+  }
+  .ai-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.8cqi;
+    padding: 1.3cqi 1.8cqi;
+    border-top: 1px solid rgba(71, 85, 105, 0.35);
+    background: rgba(192, 132, 252, 0.05);
+    font-size: 0.5em;
+    font-family: ui-monospace, monospace;
+    color: #c084fc;
+    letter-spacing: 0.02em;
+  }
+  .ai-lock {
+    width: 1.3cqi;
+    height: 1.3cqi;
+    flex: none;
+  }
+</style>

@@ -1,0 +1,210 @@
+---
+/**
+ * MIT-yours proof — visionary-deep preview section 6 (scaffolding,
+ * copy inline en+it per the preview doctrine; ×6 arrives at canonization).
+ *
+ * Census-verified truth (2026-12-20, receipts in the plan):
+ *   - the repos carry the real MIT LICENSE file (21 lines — copyright
+ *     (c) 2026 Michael Sogos): use, copy, modify, merge, publish,
+ *     distribute, sublicense, sell — the only obligation is the notice.
+ *   - the artifact language is English in every locale: the real LICENSE
+ *     file is English; a translated license would have no legal meaning.
+ *   - the proof is the text itself — short enough to actually read,
+ *     which is exactly the point of the section.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'The license you can actually read,',
+  titlePost: ' and never renegotiate.',
+  hook: 'The MIT license is about twenty lines long — short enough to actually read, instead of delegating to a lawyer. It grants use, modification, redistribution and embedding in commercial products, forever, for free. The only obligation: keep the copyright notice.',
+  para: 'No per-seat pricing, because there is no one to invoice you. No repricing, because nothing can be repriced. No end-of-life, no deprecation, no vendor extinction: if the company behind Primebrick disappeared tomorrow, your copy of the code would keep working and keep being yours. The foundation of your company cannot be taken away, and its cost does not grow with your success — the exact inversion of every SaaS subscription.',
+  facts: [
+    {
+      lead: 'Forever, for free, for real.',
+      body: 'Use commercially, modify, redistribute, sublicense — the permissions that matter for a product company, in twenty lines a founder can read without delegating to a lawyer. One obligation only: the copyright notice stays.',
+    },
+    {
+      lead: 'The vendor cannot reprice what is already yours.',
+      body: 'The SaaS pattern — adopt free, grow dependent, get repriced — cannot happen here, because there is nothing to reprice: the code is already yours. Your unit economics are yours to design, permanently.',
+    },
+    {
+      lead: 'The vendor cannot disappear your foundation.',
+      body: 'Companies pivot, get acquired, shut down. With SaaS foundations that is an existential risk for your product. With MIT it is irrelevant: your copy keeps working, and you can maintain it yourself or hire anyone to.',
+    },
+    {
+      lead: 'Success does not raise this bill.',
+      body: 'Per-seat SaaS charges you more exactly when you succeed — more users, more seats, more revenue share by another name. MIT inverts the pattern: the cost of your foundation does not move when you grow, so the margin of growth stays yours.',
+    },
+  ],
+};
+const itCopy = {
+  titleAccent: 'La licenza che puoi leggere davvero,',
+  titlePost: ' e non rinegozi mai.',
+  hook: 'La licenza MIT è lunga una ventina di righe — abbastanza corta da leggerla davvero, invece di delegarla a un avvocato. Concede uso, modifica, redistribuzione e incorporamento in prodotti commerciali, per sempre, gratis. L’unico obbligo: mantenere la nota di copyright.',
+  para: 'Niente prezzo per-posto, perché non c’è nessuno che possa fatturarti. Niente rincari, perché non c’è niente da rincarare. Niente end-of-life, niente deprecazioni, niente estinzione del vendor: se l’azienda dietro Primebrick sparisse domani, la tua copia del codice continuerebbe a funzionare e a essere tua. Le fondamenta della tua azienda non possono esserti tolte, e il loro costo non cresce col tuo successo — l’esatta inversione di ogni abbonamento SaaS.',
+  facts: [
+    {
+      lead: 'Per sempre, gratis, davvero.',
+      body: 'Uso commerciale, modifica, redistribuzione, sublicenza — i permessi che contano per un’azienda di prodotto, in venti righe che un fondatore legge senza delegare a un avvocato. Un solo obbligo: la nota di copyright resta.',
+    },
+    {
+      lead: 'Il vendor non può rincarare ciò che è già tuo.',
+      body: 'Il pattern SaaS — adotti gratis, diventi dipendente, subisci il rincaro — qui non può succedere, perché non c’è niente da rincarare: il codice è già tuo. Le tue unit economics le disegni tu, permanentemente.',
+    },
+    {
+      lead: 'Il vendor non può far sparire le tue fondamenta.',
+      body: 'Le aziende cambiano rotta, vengono acquisite, chiudono. Con fondamenta SaaS è un rischio esistenziale per il tuo prodotto. Con la MIT è irrilevante: la tua copia continua a funzionare, e puoi mantenerla tu o farla mantenere a chi vuoi.',
+    },
+    {
+      lead: 'Il successo non alza questo conto.',
+      body: 'Il SaaS per-posto ti costa di più esattamente quando hai successo — più utenti, più posti, più revenue share con un altro nome. La MIT inverte il pattern: il costo delle tue fondamenta non si muove quando cresci, quindi il margine della crescita resta tuo.',
+    },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
+const copy = COPY[lang] ?? enCopy;
+---
+
+<section class="px-6 py-24" data-proof="mit-yours">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #a5b4fc, #6366f1); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(165, 180, 252, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the license itself: the proof is the text.
+         English in every locale — the real LICENSE file is English;
+         a translated license would have no legal meaning. -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="mit-yours">
+
+        <div class="paper" data-license-doc>
+          <div class="paper-header">
+            <span class="paper-brand">LICENSE</span>
+            <span class="paper-lines">21 lines</span>
+          </div>
+          <div class="lic-title">MIT License</div>
+          <div class="lic-copy-line">Copyright (c) 2026 Michael Sogos</div>
+          <p class="lic-grant" data-license-grant>
+            Permission is hereby granted, free of charge, to any person obtaining a copy
+            of this software and associated documentation files (the “Software”), to deal
+            in the Software without restriction, including without limitation the rights
+            to <strong class="lic-verb">use</strong>, <strong class="lic-verb">copy</strong>, <strong class="lic-verb">modify</strong>, <strong class="lic-verb">merge</strong>, <strong class="lic-verb">publish</strong>, <strong class="lic-verb">distribute</strong>, <strong class="lic-verb">sublicense</strong>, and/or <strong class="lic-verb">sell</strong> copies of the Software…
+          </p>
+          <div data-skeleton class="skl-light" style="width: 88%;"></div>
+          <div data-skeleton class="skl-light" style="width: 72%;"></div>
+          <div data-skeleton class="skl-light" style="width: 64%; margin-left: 0;"></div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .rec-frame {
+    container-type: inline-size;
+    border-radius: 1rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(2, 6, 23, 0.6);
+    overflow: hidden;
+  }
+  .rec-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 3cqi;
+    padding: 3.4cqi;
+    font-size: 2.95cqi;
+  }
+  .skl-light {
+    height: 0.72cqi;
+    border-radius: 0.5cqi;
+    background: rgba(100, 116, 139, 0.25);
+    margin-left: auto;
+  }
+
+  /* ── the paper — the LICENSE artifact, light inside the dark frame ── */
+  .paper {
+    background: #f1f5f9;
+    border-radius: 1.2cqi;
+    padding: 2.8cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5cqi;
+    box-shadow: 0 1cqi 3cqi rgba(0, 0, 0, 0.45);
+  }
+  .paper-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(100, 116, 139, 0.25);
+    padding-bottom: 1.2cqi;
+  }
+  .paper-brand {
+    font-size: 0.55em;
+    color: #64748b;
+    letter-spacing: 0.06em;
+    font-family: ui-monospace, monospace;
+    font-weight: 700;
+  }
+  .paper-lines {
+    font-size: 0.46em;
+    color: #94a3b8;
+    font-family: ui-monospace, monospace;
+  }
+  .lic-title {
+    font-size: 0.85em;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .lic-copy-line {
+    font-size: 0.52em;
+    color: #475569;
+    font-family: ui-monospace, monospace;
+  }
+  .lic-grant {
+    font-size: 0.56em;
+    line-height: 1.65;
+    color: #334155;
+    margin: 0;
+  }
+  .lic-verb {
+    color: #4f46e5;
+    font-weight: 700;
+  }
+</style>
