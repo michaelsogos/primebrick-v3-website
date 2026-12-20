@@ -189,7 +189,7 @@ describe('cto-deep preview — scaffolding isolation', () => {
   }
 });
 
-describe('cto-deep preview — compact density geometry (iteration 2)', () => {
+describe('cto-deep preview — canonical dev/soc geometry (iteration 5, supersedes iteration-2 compaction pins)', () => {
   // Iteration 2 ratifies the end-user density contract: sections must fit the
   // reading rhythm of one viewport each — no stretched dead panels, no narrow
   // column squeezing, no marketing-era padding inflation.
@@ -217,26 +217,26 @@ describe('cto-deep preview — compact density geometry (iteration 2)', () => {
 
   for (const lang of ['en', 'it']) {
     for (const id of SECTIONS) {
-      test(`/${lang}/ section ${id}: compact padding, wide container, no stretch in the rendered markup`, async () => {
+      test(`/${lang}/ section ${id}: canonical geometry in the rendered markup`, async () => {
         const { html } = await getHtml(`/${lang}/preview/cto-deep/`);
         const slice = sectionSlice(html, id);
-        expect(slice).toContain('px-6 py-14');
-        expect(slice).not.toContain('py-24');
-        // iteration 4: user directive — the width language of the site is
-        // max-w-5xl everywhere (visionary canonical, home, use-cases pages).
-        // The iteration-2 widening to max-w-7xl destroyed section widths;
-        // reverted to the canonical width. The height cure that remains is
-        // the dead-space kill, never the width break.
+        // RETIRED (iteration 5, user binding 2026-12-20 "rimetti tutto come
+        // era — guarda dev e soc"): the iteration-2 compaction pins —
+        // px-6 py-14, items-start, facts compaction — and the iteration-4
+        // facts-below-grid experiment. Retirement accounting: the compact
+        // padding py-14 is dead (canonical is py-24); items-start is dead
+        // (canonical stretches); the only survivor of iterations 2-4 is the
+        // width pin max-w-5xl, which was the correct half of iteration 4.
+        // The canonical geometry IS dev/soc — measured there end-user:
+        // max-w-5xl, py-24, items-stretch, facts inside the copy column in
+        // document order BEFORE the recreation, recreation fluid-scaled.
+        expect(slice).toContain('px-6 py-24');
         expect(slice).toContain('max-w-5xl');
         expect(slice).not.toContain('max-w-7xl');
-        expect(slice).toContain('items-start');
-        expect(slice).not.toContain('items-stretch');
+        expect(slice).toContain('items-stretch');
+        expect(slice).not.toContain('items-start');
         expect(slice).toContain('proof-facts');
-        // iteration 4 final geometry (browser-verified before implementation):
-        // facts flow full-width BELOW the copy+panel grid — in document order
-        // they must come after the recreation, never inside the copy column
-        // where they inflate it into the dead-space driver.
-        expect(slice.indexOf('proof-facts')).toBeGreaterThan(slice.indexOf('data-proof-recreation'));
+        expect(slice.indexOf('proof-facts')).toBeLessThan(slice.indexOf('data-proof-recreation'));
       });
     }
   }
@@ -255,10 +255,17 @@ describe('cto-deep preview — compact density geometry (iteration 2)', () => {
       const src = readFileSync(`src/components/preview/cto/${f}`, 'utf-8');
       expect(src, `${f} re-inflates with min-height`).not.toContain('min-height: 100%');
       expect(src, `${f} re-inflates with height`).not.toContain('height: 100%');
-      // iteration 4 final geometry: facts flow full-width below the grid in
-      // a two-column layout — correct at full width (unlike inside the narrow
-      // copy column, where it crammed them into tall skinny rows).
-      expect(src, `${f} missing the full-width facts grid`).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))');
+      // iteration 5 canonical restoration: the recreation must be fluid-scaled
+      // with container-query units exactly like every dev/soc proof — this is
+      // the root cause of the dead-air disease: fixed-pixel content in a
+      // stretched frame produced the giant empty rectangles.
+      expect(src, `${f} missing container-type: inline-size on rec-frame`).toContain('container-type: inline-size');
+      expect(src, `${f} recreation is not fluid-scaled (no cqi units)`).toContain('cqi');
+      // copy typography canonical: 15px / 1.75 like dev/soc, not the cramped compaction
+      expect(src, `${f} proof-para not canonical 15px`).toContain('font-size: 15px');
+      expect(src, `${f} proof-para not canonical 1.75`).toContain('line-height: 1.75');
+      // the facts-below-grid experiment is dead: no two-column facts grid anywhere
+      expect(src, `${f} reintroduces the facts grid`).not.toContain('grid-template-columns: repeat(2, minmax(0, 1fr))');
     }
   });
 });

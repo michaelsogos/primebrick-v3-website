@@ -85,19 +85,27 @@ const PKGS = [
 ];
 ---
 
-<section class="px-6 py-14" data-proof="license-risk">
+<section class="px-6 py-24" data-proof="license-risk">
   <div class="mx-auto max-w-5xl">
   <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
     <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
   </h2>
 
-  <div class="proof-grid mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-[11fr_9fr]">
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
     <!-- trafiletto -->
     <div class="flex min-w-0 flex-col pl-4">
       <p class="proof-para">
         <strong class="proof-hook">{copy.hook}</strong><br />
         {copy.para}
       </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
 
     <!-- right column — the license inventory document, recreated -->
@@ -141,15 +149,6 @@ const PKGS = [
       </div>
     </div>
   </div>
-
-  <dl class="proof-facts">
-    {copy.facts.map((fact) => (
-      <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
-        <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
-        <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
-      </div>
-    ))}
-  </dl>
   </div>
 </section>
 
@@ -159,26 +158,18 @@ const PKGS = [
     font-weight: 600;
   }
   .proof-para {
-    font-size: 14.5px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.75;
     color: #cbd5e1;
     margin: 0;
   }
 
   .proof-facts {
-    margin: 1.6rem 0 0;
+    margin: 2rem 0 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-  }
-  @media (min-width: 1024px) {
-    .proof-facts {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.2rem 2rem;
-      align-items: start;
-    }
+    gap: 1.1rem;
   }
 
   .rec-frame {
@@ -187,38 +178,39 @@ const PKGS = [
     flex-direction: column;
   }
   .rec-stage {
+    font-size: 2.95cqi;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 2.73cqi;
   }
 
   .paper {
     border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 12px;
+    border-radius: 2.73cqi;
     background: linear-gradient(180deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.75));
-    padding: 16px;
+    padding: 3.64cqi;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 2.73cqi;
   }
   .paper-header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-    padding-bottom: 10px;
-    gap: 8px;
+    padding-bottom: 2.27cqi;
+    gap: 1.82cqi;
     flex-wrap: wrap;
   }
   .paper-brand {
     font-family: ui-monospace, monospace;
-    font-size: 13px;
+    font-size: 2.95cqi;
     font-weight: 700;
     color: #e2e8f0;
   }
   .paper-scan {
     font-family: ui-monospace, monospace;
-    font-size: 10.5px;
+    font-size: 2.39cqi;
     color: #64748b;
   }
 
@@ -226,19 +218,19 @@ const PKGS = [
     display: flex;
     flex-direction: column;
     font-family: ui-monospace, monospace;
-    font-size: 12px;
+    font-size: 2.73cqi;
   }
   .lic-row {
     display: grid;
     grid-template-columns: 7fr 6fr 6fr;
-    gap: 8px;
-    padding: 8px 4px;
+    gap: 1.82cqi;
+    padding: 1.82cqi 0.91cqi;
     border-bottom: 1px solid rgba(148, 163, 184, 0.08);
     align-items: center;
   }
   .lic-head {
     color: #64748b;
-    font-size: 10px;
+    font-size: 2.27cqi;
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
@@ -246,28 +238,28 @@ const PKGS = [
   .lic-chip {
     color: #93c5fd;
     background: rgba(147, 197, 253, 0.1);
-    padding: 1px 8px;
-    border-radius: 999px;
-    font-size: 10.5px;
+    padding: 1px 1.82cqi;
+    border-radius: 227.05cqi;
+    font-size: 2.39cqi;
     width: fit-content;
   }
   .lic-verdict {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 0.91cqi;
     color: #4ade80;
-    font-size: 11px;
+    font-size: 2.5cqi;
     font-weight: 600;
   }
-  .lic-check { width: 12px; height: 12px; }
-  .lic-more-note { color: #64748b; font-style: italic; font-size: 10.5px; }
+  .lic-check { width: 2.73cqi; height: 2.73cqi; }
+  .lic-more-note { color: #64748b; font-style: italic; font-size: 2.39cqi; }
 
   .lic-footer {
     margin-top: auto;
-    padding-top: 10px;
+    padding-top: 2.27cqi;
     border-top: 1px solid rgba(148, 163, 184, 0.12);
     font-family: ui-monospace, monospace;
-    font-size: 10.5px;
+    font-size: 2.39cqi;
     color: #64748b;
   }
 

@@ -108,19 +108,27 @@ const copy = COPY[lang] ?? enCopy;
 const road = copy.road;
 ---
 
-<section class="px-6 py-14" data-proof="tenant-roadmap">
+<section class="px-6 py-24" data-proof="tenant-roadmap">
   <div class="mx-auto max-w-5xl">
   <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
     <span data-title-accent style="background-image: linear-gradient(90deg, #f472b6, #db2777); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
   </h2>
 
-  <div class="proof-grid mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-[11fr_9fr]">
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
     <!-- trafiletto -->
     <div class="flex min-w-0 flex-col pl-4">
       <p class="proof-para">
         <strong class="proof-hook">{copy.hook}</strong><br />
         {copy.para}
       </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(244, 114, 182, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
 
     <!-- right column — the roadmap visual: the time tense is in the design -->
@@ -165,15 +173,6 @@ const road = copy.road;
       </div>
     </div>
   </div>
-
-  <dl class="proof-facts">
-    {copy.facts.map((fact) => (
-      <div class="proof-fact" style="border-left: 2px solid rgba(244, 114, 182, 0.35); padding-left: 0.9rem;">
-        <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
-        <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
-      </div>
-    ))}
-  </dl>
   </div>
 </section>
 
@@ -183,26 +182,18 @@ const road = copy.road;
     font-weight: 600;
   }
   .proof-para {
-    font-size: 14.5px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.75;
     color: #cbd5e1;
     margin: 0;
   }
 
   .proof-facts {
-    margin: 1.6rem 0 0;
+    margin: 2rem 0 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-  }
-  @media (min-width: 1024px) {
-    .proof-facts {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.2rem 2rem;
-      align-items: start;
-    }
+    gap: 1.1rem;
   }
 
   .rec-frame {
@@ -211,9 +202,10 @@ const road = copy.road;
     flex-direction: column;
   }
   .rec-stage {
+    font-size: 2.95cqi;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 2.73cqi;
   }
 
   .road {
@@ -222,11 +214,11 @@ const road = copy.road;
     gap: 0;
   }
   .mile {
-    border-radius: 12px;
-    padding: 14px 16px;
+    border-radius: 2.73cqi;
+    padding: 3.18cqi 3.64cqi;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 1.36cqi;
   }
   .mile-today {
     border: 1.5px solid rgba(52, 211, 153, 0.55);
@@ -243,11 +235,11 @@ const road = copy.road;
   }
   .mile-badge {
     font-family: ui-monospace, monospace;
-    font-size: 9.5px;
+    font-size: 2.16cqi;
     font-weight: 700;
     letter-spacing: 0.09em;
-    padding: 2px 8px;
-    border-radius: 999px;
+    padding: 0.45cqi 1.82cqi;
+    border-radius: 227.05cqi;
   }
   .badge-today {
     background: rgba(52, 211, 153, 0.2);
@@ -258,20 +250,20 @@ const road = copy.road;
     color: #94a3b8;
   }
   .mile-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 999px;
+    width: 2.27cqi;
+    height: 2.27cqi;
+    border-radius: 227.05cqi;
   }
   .dot-today {
     background: #34d399;
-    box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
+    box-shadow: 0 0 2.27cqi rgba(52, 211, 153, 0.7);
   }
   .dot-planned {
     background: transparent;
     border: 1.5px solid rgba(148, 163, 184, 0.5);
   }
   .mile-title {
-    font-size: 13.5px;
+    font-size: 3.07cqi;
     font-weight: 600;
     color: #e2e8f0;
   }
@@ -280,19 +272,19 @@ const road = copy.road;
   }
   .mile-note {
     font-family: ui-monospace, monospace;
-    font-size: 10.5px;
+    font-size: 2.39cqi;
     line-height: 1.5;
     color: #64748b;
   }
 
   .road-link {
-    width: 2px;
-    height: 14px;
-    margin-left: 24px;
+    width: 0.45cqi;
+    height: 3.18cqi;
+    margin-left: 5.45cqi;
     background: repeating-linear-gradient(
       to bottom,
-      rgba(148, 163, 184, 0.4) 0 3px,
-      transparent 3px 6px
+      rgba(148, 163, 184, 0.4) 0 0.68cqi,
+      transparent 0.68cqi 1.36cqi
     );
   }
 </style>
