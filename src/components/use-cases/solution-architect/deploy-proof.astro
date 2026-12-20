@@ -1,0 +1,398 @@
+---
+/**
+ * Deploy-honest proof — solution-architect canonical section 5.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ *
+ * Census-verified truth:
+ *   - reference deploy is docker-compose: be-v3/infra/docker-compose.postgres.yml,
+ *     .vault.yml, .ai-llm.yml — real files, running today
+ *   - every microservice shares one uniform template:
+ *     us-v3/docker-templates/Dockerfile.microservice
+ *   - the whole platform already runs containerized: 7 microservice containers
+ *     + postgres + seaweedfs + casdoor measured live 2026-12-20
+ *   - HONEST BOUNDARY: zero cloud-specific templates exist anywhere in the
+ *     repos. The old page's deployment matrix was a fabrication and stays
+ *     dead — Kubernetes compatibility is by construction, not by artifact.
+ * Copy discipline: never names the dead artifacts even in negation.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'Where containers run',
+  titlePost: ', Primebrick runs.',
+  hook: 'You will not find cloud-specific templates here: we do not ship artifacts we cannot test continuously, and any page promising you six variants of them is selling slides. What we ship is a property — and properties are stronger than templates.',
+  para: 'The property: every Primebrick component is a standard docker container — the platform, the microservices, the database, the private LLM, the antivirus scanner. The reference deploy is docker-compose, with real files you can read; the microservices are all born from the same uniform template. It means your deploy target is an operational detail, not an architectural decision: a VPS, your cluster, your cloud’s container service — where containers run, Primebrick runs. Compatibility by construction, not by promise.',
+  facts: [
+    {
+      lead: 'The reference deploy is real.',
+      body: 'docker-compose with real files in the repository — postgres, vault, private AI — the same shape the platform runs on today. You can clone them and read them: they are not diagrams.',
+    },
+    {
+      lead: 'One template, every microservice.',
+      body: 'Every microservice is born from the same uniform Dockerfile: the operational surface to learn is one, and stays one as the platform grows.',
+    },
+    {
+      lead: 'Everything is a container, everything.',
+      body: 'The antivirus scanner for uploaded files, the private LLM, the storage, the identity: no special component requiring special machines or proprietary runtimes.',
+    },
+    {
+      lead: 'Kubernetes is compatibility, not contract.',
+      body: 'Standard containers run on any orchestrator — that is the property. What you will not find are never-tested cloud-specific artifacts: we prefer one strong truth to six weak promises.',
+    },
+  ],
+  paperHeader: 'the reference deploy — real files',
+  files: [
+    { file: 'docker-compose.postgres.yml', role: 'database + pgvector' },
+    { file: 'docker-compose.vault.yml', role: 'secrets custody' },
+    { file: 'docker-compose.ai-llm.yml', role: 'private LLM' },
+    { file: 'Dockerfile.microservice', role: 'uniform template ×7 services' },
+  ],
+  runningLabel: 'measured live, not described',
+  running: '7 service containers + database + storage + identity — the platform already runs this way',
+  paperCaption: 'one strong property beats six weak promises',
+};
+const itCopy = {
+  titleAccent: 'Dove girano container',
+  titlePost: ', gira Primebrick.',
+  hook: 'Non troverai qui template specifici per cloud: non spediamo artefatti che non possiamo testare in continuazione, e qualsiasi pagina che te ne prometta sei varianti sta vendendo slide. Quello che spediamo è una proprietà — e le proprietà sono più forti dei template.',
+  para: 'La proprietà: ogni componente di Primebrick è un container docker standard — la piattaforma, i microservizi, il database, l’LLM privato, lo scanner antivirus. Il deploy di riferimento è docker-compose, con file veri che puoi leggere; i microservizi nascono tutti dallo stesso template uniforme. Significa che il tuo target di deploy è un dettaglio operativo, non una decisione architetturale: un VPS, il tuo cluster, il servizio container del tuo cloud — dove girano container, gira Primebrick. Compatibilità per costruzione, non per promessa.',
+  facts: [
+    {
+      lead: 'Il deploy di riferimento è reale.',
+      body: 'docker-compose con file veri nel repository — postgres, vault, AI privata — la stessa forma con cui la piattaforma gira oggi. Puoi clonarli e leggerli: non sono diagrammi.',
+    },
+    {
+      lead: 'Un template, tutti i microservizi.',
+      body: 'Ogni microservizio nasce dallo stesso Dockerfile uniforme: la superficie operativa da imparare è una sola, e resta una sola quando la piattaforma cresce.',
+    },
+    {
+      lead: 'Tutto il resto è container, tutto.',
+      body: 'Lo scanner antivirus dei file in upload, l’LLM privato, lo storage, l’identità: nessun componente speciale che richiede macchine speciali o runtime proprietari.',
+    },
+    {
+      lead: 'Kubernetes è compatibilità, non contratto.',
+      body: 'Container standard girano su qualsiasi orchestratore — questa è la proprietà. Quello che non trovi sono artefatti specifici per cloud mai testati: preferiamo una verità forte a sei promesse deboli.',
+    },
+  ],
+  paperHeader: 'il deploy di riferimento — file veri',
+  files: [
+    { file: 'docker-compose.postgres.yml', role: 'database + pgvector' },
+    { file: 'docker-compose.vault.yml', role: 'custodia dei segreti' },
+    { file: 'docker-compose.ai-llm.yml', role: 'LLM privato' },
+    { file: 'Dockerfile.microservice', role: 'template uniforme ×7 servizi' },
+  ],
+  runningLabel: 'misurato live, non descritto',
+  running: '7 container di servizio + database + storage + identità — la piattaforma gira già così',
+  paperCaption: 'una proprietà forte vale più di sei promesse deboli',
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'Wo Container laufen',
+  titlePost: ', läuft Primebrick.',
+  hook: 'Du wirst hier keine cloud-spezifischen Templates finden: wir liefern keine Artefakte, die wir nicht kontinuierlich testen können, und jede Seite, die dir sechs Varianten davon verspricht, verkauft Folien. Was wir liefern, ist eine Eigenschaft — und Eigenschaften sind stärker als Templates.',
+  para: 'Die Eigenschaft: jede Primebrick-Komponente ist ein Standard-Docker-Container — die Plattform, die Microservices, die Datenbank, das private LLM, der Antivirus-Scanner. Das Referenz-Deployment ist docker-compose, mit echten Dateien, die du lesen kannst; die Microservices entstehen alle aus demselben einheitlichen Template. Das heißt: dein Deploy-Ziel ist ein operatives Detail, keine Architekturentscheidung — ein VPS, dein Cluster, der Container-Service deiner Cloud: wo Container laufen, läuft Primebrick. Kompatibilität per Konstruktion, nicht per Versprechen.',
+  facts: [
+    {
+      lead: 'Das Referenz-Deployment ist real.',
+      body: 'docker-compose mit echten Dateien im Repository — postgres, vault, private KI — dieselbe Form, in der die Plattform heute läuft. Du kannst sie klonen und lesen: es sind keine Diagramme.',
+    },
+    {
+      lead: 'Ein Template, alle Microservices.',
+      body: 'Jeder Microservice entsteht aus demselben einheitlichen Dockerfile: die operative Oberfläche, die man lernen muss, ist eine einzige — und bleibt eine einzige, wenn die Plattform wächst.',
+    },
+    {
+      lead: 'Alles ist ein Container, alles.',
+      body: 'Der Antivirus-Scanner für hochgeladene Dateien, das private LLM, der Storage, die Identität: keine spezielle Komponente, die spezielle Maschinen oder proprietäre Runtimes erfordert.',
+    },
+    {
+      lead: 'Kubernetes ist Kompatibilität, nicht Vertrag.',
+      body: 'Standard-Container laufen auf jedem Orchestrator — das ist die Eigenschaft. Was du nicht findest, sind nie getestete cloud-spezifische Artefakte: wir bevorzugen eine starke Wahrheit gegenüber sechs schwachen Versprechen.',
+    },
+  ],
+  paperHeader: 'das Referenz-Deployment — echte Dateien',
+  files: [
+    { file: 'docker-compose.postgres.yml', role: 'Datenbank + pgvector' },
+    { file: 'docker-compose.vault.yml', role: 'Secrets-Custody' },
+    { file: 'docker-compose.ai-llm.yml', role: 'privates LLM' },
+    { file: 'Dockerfile.microservice', role: 'einheitliches Template ×7 Services' },
+  ],
+  runningLabel: 'live gemessen, nicht beschrieben',
+  running: '7 Service-Container + Datenbank + Storage + Identität — die Plattform läuft bereits so',
+  paperCaption: 'eine starke Eigenschaft schlägt sechs schwache Versprechen',
+};
+const esCopy: CopyShape = {
+  titleAccent: 'Donde corren contenedores',
+  titlePost: ', corre Primebrick.',
+  hook: 'No encontrarás aquí templates específicos de cloud: no distribuimos artefactos que no podemos testear continuamente, y cualquier página que te prometa seis variantes de ellos está vendiendo diapositivas. Lo que distribuimos es una propiedad — y las propiedades son más fuertes que los templates.',
+  para: 'La propiedad: cada componente de Primebrick es un contenedor docker estándar — la plataforma, los microservicios, la base de datos, el LLM privado, el scanner antivirus. El despliegue de referencia es docker-compose, con archivos reales que puedes leer; los microservicios nacen todos del mismo template uniforme. Significa que tu target de despliegue es un detalle operativo, no una decisión arquitectónica: un VPS, tu cluster, el servicio de contenedores de tu cloud — donde corren contenedores, corre Primebrick. Compatibilidad por construcción, no por promesa.',
+  facts: [
+    {
+      lead: 'El despliegue de referencia es real.',
+      body: 'docker-compose con archivos reales en el repositorio — postgres, vault, IA privada — la misma forma con la que la plataforma corre hoy. Puedes clonarlos y leerlos: no son diagramas.',
+    },
+    {
+      lead: 'Un template, todos los microservicios.',
+      body: 'Cada microservicio nace del mismo Dockerfile uniforme: la superficie operativa por aprender es una sola, y sigue siendo una sola cuando la plataforma crece.',
+    },
+    {
+      lead: 'Todo es un contenedor, todo.',
+      body: 'El scanner antivirus de los archivos subidos, el LLM privado, el storage, la identidad: ningún componente especial que requiera máquinas especiales o runtimes propietarios.',
+    },
+    {
+      lead: 'Kubernetes es compatibilidad, no contrato.',
+      body: 'Los contenedores estándar corren en cualquier orquestador — esa es la propiedad. Lo que no encontrarás son artefactos específicos de cloud nunca testeados: preferimos una verdad fuerte a seis promesas débiles.',
+    },
+  ],
+  paperHeader: 'el despliegue de referencia — archivos reales',
+  files: [
+    { file: 'docker-compose.postgres.yml', role: 'base de datos + pgvector' },
+    { file: 'docker-compose.vault.yml', role: 'custodia de secretos' },
+    { file: 'docker-compose.ai-llm.yml', role: 'LLM privado' },
+    { file: 'Dockerfile.microservice', role: 'template uniforme ×7 servicios' },
+  ],
+  runningLabel: 'medido en vivo, no descrito',
+  running: '7 contenedores de servicio + base de datos + storage + identidad — la plataforma ya corre así',
+  paperCaption: 'una propiedad fuerte vale más que seis promesas débiles',
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'Onde contêineres rodam',
+  titlePost: ', Primebrick roda.',
+  hook: 'Você não vai encontrar aqui templates específicos de cloud: não distribuímos artefatos que não podemos testar continuamente, e qualquer página que prometa seis variantes deles está vendendo slides. O que distribuímos é uma propriedade — e propriedades são mais fortes que templates.',
+  para: 'A propriedade: cada componente do Primebrick é um contêiner docker padrão — a plataforma, os microsserviços, o banco de dados, o LLM privado, o scanner antivírus. O deploy de referência é docker-compose, com arquivos reais que você pode ler; os microsserviços nascem todos do mesmo template uniforme. Significa que seu alvo de deploy é um detalhe operacional, não uma decisão arquitetônica: um VPS, seu cluster, o serviço de contêineres da sua cloud — onde contêineres rodam, Primebrick roda. Compatibilidade por construção, não por promessa.',
+  facts: [
+    {
+      lead: 'O deploy de referência é real.',
+      body: 'docker-compose com arquivos reais no repositório — postgres, vault, IA privada — a mesma forma com que a plataforma roda hoje. Você pode cloná-los e lê-los: não são diagramas.',
+    },
+    {
+      lead: 'Um template, todos os microsserviços.',
+      body: 'Cada microsserviço nasce do mesmo Dockerfile uniforme: a superfície operacional a aprender é uma só, e continua uma só quando a plataforma cresce.',
+    },
+    {
+      lead: 'Tudo é um contêiner, tudo.',
+      body: 'O scanner antivírus dos arquivos em upload, o LLM privado, o storage, a identidade: nenhum componente especial exigindo máquinas especiais ou runtimes proprietários.',
+    },
+    {
+      lead: 'Kubernetes é compatibilidade, não contrato.',
+      body: 'Contêineres padrão rodam em qualquer orquestrador — essa é a propriedade. O que você não encontra são artefatos específicos de cloud nunca testados: preferimos uma verdade forte a seis promessas fracas.',
+    },
+  ],
+  paperHeader: 'o deploy de referência — arquivos reais',
+  files: [
+    { file: 'docker-compose.postgres.yml', role: 'banco de dados + pgvector' },
+    { file: 'docker-compose.vault.yml', role: 'custódia de segredos' },
+    { file: 'docker-compose.ai-llm.yml', role: 'LLM privado' },
+    { file: 'Dockerfile.microservice', role: 'template uniforme ×7 serviços' },
+  ],
+  runningLabel: 'medido ao vivo, não descrito',
+  running: '7 contêineres de serviço + banco de dados + storage + identidade — a plataforma já roda assim',
+  paperCaption: 'uma propriedade forte vale mais que seis promessas fracas',
+};
+const frCopy: CopyShape = {
+  titleAccent: 'Là où tournent les conteneurs',
+  titlePost: ', Primebrick tourne.',
+  hook: 'Tu ne trouveras ici aucun template spécifique à un cloud : nous ne livrons pas d’artefacts que nous ne pouvons pas tester en continu, et toute page qui t’en promet six variantes vend des slides. Ce que nous livrons est une propriété — et les propriétés sont plus fortes que les templates.',
+  para: 'La propriété : chaque composant de Primebrick est un conteneur docker standard — la plateforme, les microservices, la base de données, le LLM privé, le scanner antivirus. Le déploiement de référence est docker-compose, avec de vrais fichiers que tu peux lire ; les microservices naissent tous du même template uniforme. Cela signifie que ta cible de déploiement est un détail opérationnel, pas une décision architecturale : un VPS, ton cluster, le service conteneurs de ton cloud — là où tournent les conteneurs, Primebrick tourne. Compatibilité par construction, pas par promesse.',
+  facts: [
+    {
+      lead: 'Le déploiement de référence est réel.',
+      body: 'docker-compose avec de vrais fichiers dans le dépôt — postgres, vault, IA privée — la même forme que celle sur laquelle la plateforme tourne aujourd’hui. Tu peux les cloner et les lire : ce ne sont pas des diagrammes.',
+    },
+    {
+      lead: 'Un template, tous les microservices.',
+      body: 'Chaque microservice naît du même Dockerfile uniforme : la surface opérationnelle à apprendre est unique, et reste unique quand la plateforme grandit.',
+    },
+    {
+      lead: 'Tout est un conteneur, tout.',
+      body: 'Le scanner antivirus des fichiers uploadés, le LLM privé, le storage, l’identité : aucun composant spécial exigeant des machines spéciales ou des runtimes propriétaires.',
+    },
+    {
+      lead: 'Kubernetes est compatibilité, pas contrat.',
+      body: 'Les conteneurs standards tournent sur n’importe quel orchestrateur — c’est la propriété. Ce que tu ne trouveras pas, ce sont des artefacts spécifiques cloud jamais testés : nous préférons une vérité forte à six promesses faibles.',
+    },
+  ],
+  paperHeader: 'le déploiement de référence — fichiers réels',
+  files: [
+    { file: 'docker-compose.postgres.yml', role: 'base de données + pgvector' },
+    { file: 'docker-compose.vault.yml', role: 'custodie des secrets' },
+    { file: 'docker-compose.ai-llm.yml', role: 'LLM privé' },
+    { file: 'Dockerfile.microservice', role: 'template uniforme ×7 services' },
+  ],
+  runningLabel: 'mesuré en live, pas décrit',
+  running: '7 conteneurs de service + base de données + storage + identité — la plateforme tourne déjà ainsi',
+  paperCaption: 'une propriété forte bat six promesses faibles',
+};
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+---
+
+<section class="px-6 py-24" data-proof="deploy-honest">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="deploy-honest">
+
+        <div class="paper">
+          <div class="paper-header">
+            <span class="paper-brand">{copy.paperHeader}</span>
+          </div>
+
+          <div class="files">
+            {copy.files.map((f) => (
+              <div class="file-row">
+                <span class="file-name">{f.file}</span>
+                <span class="file-role">{f.role}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="running">
+            <span class="running-label">{copy.runningLabel}</span>
+            <span class="running-text">{copy.running}</span>
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(251, 191, 36, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .paper-header {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+  }
+  .paper-brand {
+    font-size: 2.95cqi;
+    color: #fcd34d;
+    letter-spacing: 0.02em;
+  }
+
+  .files {
+    display: flex;
+    flex-direction: column;
+    gap: 1.82cqi;
+  }
+  .file-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.46cqi;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-left: 3px solid rgba(251, 191, 36, 0.5);
+    border-radius: 1.36cqi;
+    padding: 1.82cqi 2.27cqi;
+  }
+  .file-name {
+    font-size: 2.73cqi;
+    color: #38bdf8;
+    letter-spacing: 0.01em;
+    overflow-wrap: anywhere;
+  }
+  .file-role {
+    font-size: 2.5cqi;
+    color: #64748b;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .running {
+    display: flex;
+    flex-direction: column;
+    gap: 0.91cqi;
+    background: rgba(52, 211, 153, 0.06);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    border-radius: 1.82cqi;
+    padding: 2.27cqi 2.73cqi;
+  }
+  .running-label {
+    font-size: 2.27cqi;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #34d399;
+  }
+  .running-text {
+    font-size: 2.73cqi;
+    line-height: 1.45;
+    color: #d9e2ec;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>

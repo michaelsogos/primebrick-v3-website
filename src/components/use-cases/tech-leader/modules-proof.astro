@@ -1,0 +1,389 @@
+---
+/**
+ * Modules-honest proof — tech-leader canonical section 6.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ *
+ * Census-verified truth: be-v3/src/modules contains exactly seven module
+ * directories — auth, collaboration, docs-pack, mcp, proxy, secrets, system.
+ * The old page claimed '12+' — fabricated, dead. The mechanism that survives:
+ * entity-registry.ts in the mcp module + service-lifecycle wiring — modules
+ * register what they expose; the platform discovers it through machinery.
+ * Copy discipline: the count is the real count; one-liners describe only
+ * what the verified file names support.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'Seven modules, real',
+  titlePost: ' — and yours registers the same way.',
+  hook: 'We counted them for you: seven. Not a marketing number — the actual directories in the backend repository, each a self-contained module you can open and read. The count matters less than the property: each one plugs into the platform through the same registration machinery, and so does the one your team will write.',
+  para: 'A Primebrick module is not a folder with conventions around it: it is a unit that registers what it exposes — entities, routes, events — into machinery built for that. The platform does not scan directories hoping to guess what exists; the module tells the registry, and the registry is what the rest of the platform consults. When your team writes the eighth module, it does not need a wiki page explaining how to wire it in: it follows the same shape as the seven already running, and the platform treats it the same way — same registration, same enforcement, same audit wiring.',
+  facts: [
+    {
+      lead: 'Extensibility is inheritance, not integration.',
+      body: 'Your module does not negotiate with the platform — it enters through the same door the platform\u2019s own modules use. What applies to auth applies to yours, because the machinery cannot tell them apart.',
+    },
+    {
+      lead: 'The registry is machinery, not documentation.',
+      body: 'What a module exposes is registered programmatically — the platform knows what exists because the module said so through code, not because someone updated a page.',
+    },
+    {
+      lead: 'Seven is the honest number today.',
+      body: 'It will grow — and the growth does not change the shape. The standard scales because adding a module is writing one more instance of a pattern, not negotiating a new one.',
+    },
+  ],
+  paperHeader: 'the seven — real directories, backend repository',
+  modules: [
+    { name: 'auth', what: 'identity, MFA machinery, API keys' },
+    { name: 'collaboration', what: 'real-time collaboration bus' },
+    { name: 'docs-pack', what: 'document packaging' },
+    { name: 'mcp', what: 'MCP server + the entity registry' },
+    { name: 'proxy', what: 'backend identity + service events' },
+    { name: 'secrets', what: 'vault custody integration' },
+    { name: 'system', what: 'migrations, access inventory' },
+  ],
+  eighthLabel: 'the eighth',
+  eighth: 'yours — self-registering through the same machinery',
+  paperCaption: 'the count is honest, the shape is the point',
+};
+const itCopy = {
+  titleAccent: 'Sette moduli, veri',
+  titlePost: ' — e il tuo si registra allo stesso modo.',
+  hook: 'Li abbiamo contati per te: sette. Non un numero di marketing — le directory effettive del repository backend, ognuna un modulo autonomo che puoi aprire e leggere. Il conteggio conta meno della proprietà: ognuno si innesta nella piattaforma attraverso la stessa macchina di auto-registrazione, e lo stesso farà quello che scriverà il tuo team.',
+  para: 'Un modulo Primebrick non è una cartella con convenzioni intorno: è un\u2019unità che registra ciò che espone — entity, route, eventi — dentro una macchina costruita per questo. La piattaforma non scansiona directory sperando di indovinare cosa esiste; il modulo lo dice al registry, e il registry è ciò che il resto della piattaforma consulta. Quando il tuo team scrive l\u2019ottavo modulo, non serve una wiki che spieghi come cablarlo: segue la stessa forma dei sette già in esecuzione, e la piattaforma lo tratta allo stesso modo — stessa registrazione, stesso enforcement, stesso cablaggio audit.',
+  facts: [
+    {
+      lead: 'L\u2019estendibilità è eredità, non integrazione.',
+      body: 'Il tuo modulo non negozia con la piattaforma — entra dalla stessa porta dei moduli della piattaforma stessa. Ciò che vale per auth vale per il tuo, perché la macchina non li sa distinguere.',
+    },
+    {
+      lead: 'Il registry è macchina, non documentazione.',
+      body: 'Ciò che un modulo espone è registrato programmaticamente — la piattaforma sa cosa esiste perché il modulo glielo ha detto in codice, non perché qualcuno ha aggiornato una pagina.',
+    },
+    {
+      lead: 'Sette è il numero onesto oggi.',
+      body: 'Crescerà — e la crescita non cambia la forma. Lo standard scala perché aggiungere un modulo è scrivere un\u2019istanza in più di un pattern, non negoziarne uno nuovo.',
+    },
+  ],
+  paperHeader: 'i sette — directory vere, repository backend',
+  modules: [
+    { name: 'auth', what: 'identità, macchina MFA, API key' },
+    { name: 'collaboration', what: 'bus di collaborazione real-time' },
+    { name: 'docs-pack', what: 'impacchettamento documenti' },
+    { name: 'mcp', what: 'server MCP + il registry delle entity' },
+    { name: 'proxy', what: 'identità backend + eventi di servizio' },
+    { name: 'secrets', what: 'integrazione custodia vault' },
+    { name: 'system', what: 'migrazioni, inventario accessi' },
+  ],
+  eighthLabel: 'l\u2019ottavo',
+  eighth: 'il tuo — auto-registrazione attraverso la stessa macchina',
+  paperCaption: 'il conteggio è onesto, la forma è il punto',
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'Sieben Module, echt',
+  titlePost: ' — und deines registriert sich genauso.',
+  hook: 'Wir haben sie für dich gezählt: sieben. Keine Marketing-Zahl — die tatsächlichen Verzeichnisse im Backend-Repository, jedes ein eigenständiges Modul, das du öffnen und lesen kannst. Die Zahl ist weniger wichtig als die Eigenschaft: jedes dockt über dieselbe Registrierungsmaschinerie an die Plattform an — und das gilt auch für das Modul, das dein Team schreiben wird.',
+  para: 'Ein Primebrick-Modul ist kein Ordner mit Konventionen drumherum: es ist eine Einheit, die registriert, was sie exponiert — Entities, Routen, Events — in einer dafür gebauten Maschinerie. Die Plattform scannt keine Verzeichnisse in der Hoffnung zu erraten, was existiert; das Modul sagt es dem Registry, und das Registry ist das, was der Rest der Plattform konsultiert. Wenn dein Team das achte Modul schreibt, braucht es keine Wiki-Seite, die erklärt, wie man es einbindet: es folgt derselben Form wie die sieben bereits laufenden, und die Plattform behandelt es genauso — dieselbe Registrierung, dasselbe Enforcement, dieselbe Audit-Verdrahtung.',
+  facts: [
+    {
+      lead: 'Erweiterbarkeit ist Vererbung, keine Integration.',
+      body: 'Dein Modul verhandelt nicht mit der Plattform — es tritt durch dieselbe Tür ein wie die eigenen Module der Plattform. Was für auth gilt, gilt für deines, weil die Maschinerie sie nicht unterscheiden kann.',
+    },
+    {
+      lead: 'Das Registry ist Maschinerie, keine Dokumentation.',
+      body: 'Was ein Modul exponiert, wird programmatisch registriert — die Plattform weiß, was existiert, weil das Modul es ihr in Code gesagt hat, nicht weil jemand eine Seite aktualisiert hat.',
+    },
+    {
+      lead: 'Sieben ist heute die ehrliche Zahl.',
+      body: 'Sie wird wachsen — und das Wachstum ändert die Form nicht. Der Standard skaliert, weil das Hinzufügen eines Moduls bedeutet, eine weitere Instanz eines Musters zu schreiben, nicht ein neues auszuhandeln.',
+    },
+  ],
+  paperHeader: 'die sieben — echte Verzeichnisse, Backend-Repository',
+  modules: [
+    { name: 'auth', what: 'Identität, MFA-Maschinerie, API-Keys' },
+    { name: 'collaboration', what: 'Echtzeit-Kollaborationsbus' },
+    { name: 'docs-pack', what: 'Dokumentenpaketierung' },
+    { name: 'mcp', what: 'MCP-Server + das Entity-Registry' },
+    { name: 'proxy', what: 'Backend-Identität + Service-Events' },
+    { name: 'secrets', what: 'Vault-Custody-Integration' },
+    { name: 'system', what: 'Migrationen, Zugriffsinventar' },
+  ],
+  eighthLabel: 'das achte',
+  eighth: 'deines — registriert sich selbst über dieselbe Maschinerie',
+  paperCaption: 'die Zahl ist ehrlich, die Form ist der Punkt',
+};
+const esCopy: CopyShape = {
+  titleAccent: 'Siete módulos, reales',
+  titlePost: ' — y el tuyo se registra igual.',
+  hook: 'Los hemos contado por ti: siete. No un número de marketing — los directorios reales del repositorio backend, cada uno un módulo autocontenido que puedes abrir y leer. El recuento importa menos que la propiedad: cada uno se conecta a la plataforma a través de la misma maquinaria de registro, y lo mismo hará el que escriba tu equipo.',
+  para: 'Un módulo Primebrick no es una carpeta con convenciones alrededor: es una unidad que registra lo que expone — entities, rutas, eventos — en una maquinaria construida para ello. La plataforma no escanea directorios esperando adivinar qué existe; el módulo se lo dice al registry, y el registry es lo que el resto de la plataforma consulta. Cuando tu equipo escriba el octavo módulo, no necesita una wiki que explique cómo cablearlo: sigue la misma forma de los siete que ya corren, y la plataforma lo trata del mismo modo — mismo registro, mismo enforcement, mismo cableado de auditoría.',
+  facts: [
+    {
+      lead: 'La extensibilidad es herencia, no integración.',
+      body: 'Tu módulo no negocia con la plataforma — entra por la misma puerta que los propios módulos de la plataforma. Lo que vale para auth vale para el tuyo, porque la maquinaria no sabe distinguirlos.',
+    },
+    {
+      lead: 'El registry es maquinaria, no documentación.',
+      body: 'Lo que un módulo expone se registra programáticamente — la plataforma sabe qué existe porque el módulo se lo dijo en código, no porque alguien actualizó una página.',
+    },
+    {
+      lead: 'Siete es el número honesto hoy.',
+      body: 'Crecerá — y el crecimiento no cambia la forma. El estándar escala porque añadir un módulo es escribir una instancia más de un patrón, no negociar uno nuevo.',
+    },
+  ],
+  paperHeader: 'los siete — directorios reales, repositorio backend',
+  modules: [
+    { name: 'auth', what: 'identidad, maquinaria MFA, claves API' },
+    { name: 'collaboration', what: 'bus de colaboración en tiempo real' },
+    { name: 'docs-pack', what: 'empaquetado de documentos' },
+    { name: 'mcp', what: 'servidor MCP + el registry de entities' },
+    { name: 'proxy', what: 'identidad backend + eventos de servicio' },
+    { name: 'secrets', what: 'integración de custodia vault' },
+    { name: 'system', what: 'migraciones, inventario de accesos' },
+  ],
+  eighthLabel: 'el octavo',
+  eighth: 'el tuyo — auto-registro a través de la misma maquinaria',
+  paperCaption: 'el recuento es honesto, la forma es el punto',
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'Sete módulos, reais',
+  titlePost: ' — e o seu se regista da mesma forma.',
+  hook: 'Contamo-los por si: sete. Não um número de marketing — as diretorias reais do repositório backend, cada uma um módulo autocontido que pode abrir e ler. A contagem importa menos do que a propriedade: cada um liga-se à plataforma através da mesma maquinaria de registo, e o mesmo fará o que a sua equipe escrever.',
+  para: 'Um módulo Primebrick não é uma pasta com convenções à volta: é uma unidade que regista o que expõe — entities, rotas, eventos — numa maquinaria construída para isso. A plataforma não varre diretorias na esperança de adivinhar o que existe; o módulo diz ao registry, e o registry é o que o resto da plataforma consulta. Quando a sua equipe escrever o oitavo módulo, não precisa de uma wiki a explicar como cablá-lo: segue a mesma forma dos sete já em execução, e a plataforma trata-o da mesma maneira — mesmo registo, mesmo enforcement, mesma cablagem de auditoria.',
+  facts: [
+    {
+      lead: 'A extensibilidade é herança, não integração.',
+      body: 'O seu módulo não negocia com a plataforma — entra pela mesma porta dos próprios módulos da plataforma. O que vale para auth vale para o seu, porque a maquinaria não os consegue distinguir.',
+    },
+    {
+      lead: 'O registry é maquinaria, não documentação.',
+      body: 'O que um módulo expõe é registado programaticamente — a plataforma sabe o que existe porque o módulo lhe disse em código, não porque alguém atualizou uma página.',
+    },
+    {
+      lead: 'Sete é o número honesto hoje.',
+      body: 'Vai crescer — e o crescimento não muda a forma. O padrão escala porque adicionar um módulo é escrever mais uma instância de um padrão, não negociar um novo.',
+    },
+  ],
+  paperHeader: 'os sete — diretorias reais, repositório backend',
+  modules: [
+    { name: 'auth', what: 'identidade, maquinaria MFA, chaves API' },
+    { name: 'collaboration', what: 'bus de colaboração em tempo real' },
+    { name: 'docs-pack', what: 'empacotamento de documentos' },
+    { name: 'mcp', what: 'servidor MCP + o registry de entities' },
+    { name: 'proxy', what: 'identidade backend + eventos de serviço' },
+    { name: 'secrets', what: 'integração de custódia vault' },
+    { name: 'system', what: 'migrações, inventário de acessos' },
+  ],
+  eighthLabel: 'o oitavo',
+  eighth: 'o seu — auto-registo através da mesma maquinaria',
+  paperCaption: 'a contagem é honesta, a forma é o ponto',
+};
+const frCopy: CopyShape = {
+  titleAccent: 'Sept modules, réels',
+  titlePost: ' — et le vôtre s\u2019enregistre pareil.',
+  hook: 'Nous les avons comptés pour vous : sept. Pas un chiffre marketing — les répertoires réels du dépôt backend, chacun un module autonome que vous pouvez ouvrir et lire. Le compte importe moins que la propriété : chacun se branche à la plateforme par la même machinerie d\u2019enregistrement, et il en ira de même pour celui que votre équipe écrira.',
+  para: 'Un module Primebrick n\u2019est pas un dossier entouré de conventions : c\u2019est une unité qui enregistre ce qu\u2019elle expose — entities, routes, événements — dans une machinerie construite pour cela. La plateforme ne scanne pas les répertoires en espérant deviner ce qui existe ; le module le dit au registry, et le registry est ce que le reste de la plateforme consulte. Quand votre équipe écrira le huitième module, pas besoin d\u2019une wiki expliquant comment le câbler : il suit la même forme que les sept déjà en service, et la plateforme le traite pareil — même enregistrement, même enforcement, même câblage d\u2019audit.',
+  facts: [
+    {
+      lead: 'L\u2019extensibilité est un héritage, pas une intégration.',
+      body: 'Votre module ne négocie pas avec la plateforme — il entre par la même porte que les modules de la plateforme elle-même. Ce qui vaut pour auth vaut pour le vôtre, parce que la machinerie ne peut pas les distinguer.',
+    },
+    {
+      lead: 'Le registry est une machinerie, pas une documentation.',
+      body: 'Ce qu\u2019un module expose est enregistré programmatiquement — la plateforme sait ce qui existe parce que le module le lui a dit en code, pas parce que quelqu\u2019un a mis à jour une page.',
+    },
+    {
+      lead: 'Sept est le chiffre honnête aujourd\u2019hui.',
+      body: 'Il grandira — et la croissance ne change pas la forme. Le standard scale parce qu\u2019ajouter un module, c\u2019est écrire une instance de plus d\u2019un motif, pas en négocier un nouveau.',
+    },
+  ],
+  paperHeader: 'les sept — répertoires réels, dépôt backend',
+  modules: [
+    { name: 'auth', what: 'identité, machinerie MFA, clés API' },
+    { name: 'collaboration', what: 'bus de collaboration temps réel' },
+    { name: 'docs-pack', what: 'empaquetage de documents' },
+    { name: 'mcp', what: 'serveur MCP + le registry des entities' },
+    { name: 'proxy', what: 'identité backend + événements de service' },
+    { name: 'secrets', what: 'intégration de custodie vault' },
+    { name: 'system', what: 'migrations, inventaire des accès' },
+  ],
+  eighthLabel: 'le huitième',
+  eighth: 'le vôtre — auto-enregistrement par la même machinerie',
+  paperCaption: 'le compte est honnête, la forme est le point',
+};
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+---
+
+<section class="px-6 py-24" data-proof="modules-honest">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="modules-honest">
+
+        <div class="paper">
+          <div class="paper-header">
+            <span class="paper-brand">{copy.paperHeader}</span>
+          </div>
+
+          <div class="files">
+            {copy.modules.map((m) => (
+              <div class="file-row">
+                <span class="file-name">{m.name}</span>
+                <span class="file-role">{m.what}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="running">
+            <span class="running-label">{copy.eighthLabel}</span>
+            <span class="running-text">{copy.eighth}</span>
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(251, 191, 36, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.27cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .paper-header {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+  }
+  .paper-brand {
+    font-size: 2.73cqi;
+    color: #fcd34d;
+    letter-spacing: 0.02em;
+  }
+
+  .files {
+    display: flex;
+    flex-direction: column;
+    gap: 1.36cqi;
+  }
+  .file-row {
+    display: flex;
+    align-items: baseline;
+    gap: 2.27cqi;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-left: 3px solid rgba(251, 191, 36, 0.5);
+    border-radius: 1.36cqi;
+    padding: 1.59cqi 2.27cqi;
+  }
+  .file-name {
+    font-size: 2.73cqi;
+    color: #38bdf8;
+    letter-spacing: 0.01em;
+    min-width: 22%;
+  }
+  .file-role {
+    font-size: 2.39cqi;
+    color: #64748b;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    overflow-wrap: anywhere;
+  }
+
+  .running {
+    display: flex;
+    flex-direction: column;
+    gap: 0.91cqi;
+    background: rgba(52, 211, 153, 0.06);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    border-radius: 1.82cqi;
+    padding: 2.27cqi 2.73cqi;
+  }
+  .running-label {
+    font-size: 2.27cqi;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #34d399;
+  }
+  .running-text {
+    font-size: 2.73cqi;
+    line-height: 1.45;
+    color: #d9e2ec;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>

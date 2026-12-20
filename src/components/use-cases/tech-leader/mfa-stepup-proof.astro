@@ -1,0 +1,345 @@
+---
+/**
+ * MFA step-up proof — tech-leader canonical section 2.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ *
+ * Census-verified truth — sdk/src/auth/mfa-step-up.ts:
+ *   - action-authorization token minted by the BE (POST /api/v1/auth/mfa/step-up/*)
+ *   - signature verifiable offline by the receiving service
+ *   - single-use enforcement lives in public.mfa_action_authorizations (BE-owned)
+ *   - the microservice delegates the consume to the BE via the governed
+ *     correlation route auth.mfa.consume — service-lane only
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'Sensitive actions carry',
+  titlePost: ' their own authorization.',
+  hook: 'Being logged in is not a license for everything: deleting a workspace, rotating a secret, exporting data — these deserve a fresh proof of identity, not a session opened three hours ago. Primebrick builds this as a machine, not as a policy.',
+  para: 'The ceremony: when a sensitive action is requested, the backend mints an action-authorization token — signed, short-lived, scoped to that specific action. Any service receiving it can verify the signature offline, without a round-trip. But the token is single-use: the consumption is recorded in a backend-owned table, through a governed service-to-service route — so replaying the same token, even perfectly valid, fails. Your team never implements this per endpoint: the machinery is in the SDK, and it is the same machinery everywhere.',
+  facts: [
+    {
+      lead: 'Fresh proof for dangerous acts.',
+      body: 'The user re-proves identity at the moment of the sensitive action — TOTP from the enrolled factor — not at login time, hours earlier.',
+    },
+    {
+      lead: 'Verifiable offline, consumable once.',
+      body: 'Services verify the signature locally — no bottleneck, no single point of failure. The single-use guarantee, instead, is centralized where it must be: one table, one owner, one consume route.',
+    },
+    {
+      lead: 'The replay dies of natural causes.',
+      body: 'A token already consumed is a token already dead — even if stolen in perfect shape. The attack surface of credential replay collapses to the token\u2019s short lifetime, unused.',
+    },
+  ],
+  paperHeader: 'the ceremony — as implemented',
+  steps: [
+    { step: '01', what: 'sensitive action requested', where: 'client' },
+    { step: '02', what: 'token minted — signed, short-lived, action-scoped', where: 'backend' },
+    { step: '03', what: 'signature verifiable offline — no round-trip', where: 'any service' },
+    { step: '04', what: 'consumed once — governed service route, one table', where: 'backend' },
+    { step: '05', what: 'replay of the same token fails — single-use enforced', where: 'by construction' },
+  ],
+  paperCaption: 'single-use is not a promise — it is a row in a table nobody else owns',
+};
+const itCopy = {
+  titleAccent: 'Le azioni sensibili portano',
+  titlePost: ' la propria autorizzazione.',
+  hook: 'Essere loggati non è una licenza per tutto: cancellare un workspace, ruotare un segreto, esportare dati — meritano una prova di identità fresca, non una sessione aperta tre ore fa. Primebrick lo costruisce come una macchina, non come una policy.',
+  para: 'La cerimonia: quando arriva un\u2019azione sensibile, il backend emette un token di autorizzazione-azione — firmato, a vita breve, mirato a quell\u2019azione specifica. Qualsiasi servizio che lo riceve può verificarne la firma in locale, senza round-trip verso il backend. Ma il token è monouso: il consumo viene registrato in una tabella posseduta dal backend, attraverso una route governata servizio-a-servizio — così rigiocare lo stesso token, anche perfettamente valido, fallisce: consumata una volta, è morta. Il tuo team non lo implementa mai endpoint per endpoint: la macchina è nell\u2019SDK, ed è la stessa ovunque.',
+  facts: [
+    {
+      lead: 'Prova fresca per gli atti pericolosi.',
+      body: 'L\u2019utente ri-prova l\u2019identità al momento dell\u2019azione sensibile — TOTP dal fattore registrato — non al login, ore prima.',
+    },
+    {
+      lead: 'Verificabile offline, consumabile una volta.',
+      body: 'I servizi verificano la firma in locale — nessun collo di bottiglia, nessun single point of failure. La garanzia monouso invece è centralizzata dove deve essere: una tabella, un proprietario, una route di consumo.',
+    },
+    {
+      lead: 'Il replay muore di cause naturali.',
+      body: 'Un token già consumato è un token già morto — anche se rubato in perfetta forma. La superficie d\u2019attacco del credential replay collassa alla breve vita del token, inutilizzato.',
+    },
+  ],
+  paperHeader: 'la cerimonia — come è implementata',
+  steps: [
+    { step: '01', what: 'azione sensibile richiesta', where: 'client' },
+    { step: '02', what: 'token emesso — firmato, vita breve, mirato all\u2019azione', where: 'backend' },
+    { step: '03', what: 'firma verificabile offline — nessun round-trip', where: 'ogni servizio' },
+    { step: '04', what: 'consumata una volta — route di servizio governata, una tabella', where: 'backend' },
+    { step: '05', what: 'il replay dello stesso token fallisce — monouso enforced', where: 'per costruzione' },
+  ],
+  paperCaption: 'il monouso non è una promessa — è una riga in una tabella che nessun altro possiede',
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'Sensible Aktionen tragen',
+  titlePost: ' ihre eigene Autorisierung.',
+  hook: 'Eingeloggt zu sein ist keine Lizenz für alles: einen Workspace löschen, ein Secret rotieren, Daten exportieren — das verdient einen frischen Identitätsnachweis, nicht eine vor drei Stunden geöffnete Session. Primebrick baut das als Maschine, nicht als Richtlinie.',
+  para: 'Die Zeremonie: Wenn eine sensible Aktion angefragt wird, stellt das Backend ein Aktions-Autorisierungs-Token aus — signiert, kurzlebig, auf diese spezifische Aktion zugeschnitten. Jeder empfangende Service kann die Signatur offline verifizieren, ohne Round-Trip. Aber das Token ist einmalig: der Verbrauch wird in einer Backend-eigenen Tabelle aufgezeichnet, über eine governete Service-zu-Service-Route — das Wiedereinspielen desselben Tokens, selbst eines perfekt gültigen, schlägt fehl. Dein Team implementiert das nie pro Endpoint: die Maschinerie steckt im SDK, und es ist überall dieselbe Maschinerie.',
+  facts: [
+    {
+      lead: 'Frischer Nachweis für gefährliche Handlungen.',
+      body: 'Der Nutzer weist seine Identität im Moment der sensiblen Aktion nach — TOTP vom registrierten Faktor — nicht beim Login, Stunden zuvor.',
+    },
+    {
+      lead: 'Offline verifizierbar, einmal konsumierbar.',
+      body: 'Services verifizieren die Signatur lokal — kein Flaschenhals, kein Single Point of Failure. Die Einmalgarantie dagegen ist zentralisiert, wo sie sein muss: eine Tabelle, ein Besitzer, eine Consume-Route.',
+    },
+    {
+      lead: 'Das Replay stirbt eines natürlichen Todes.',
+      body: 'Ein bereits konsumiertes Token ist ein bereits totes Token — selbst wenn es in perfektem Zustand gestohlen wird. Die Angriffsfläche von Credential-Replay kollabiert auf die kurze Lebensdauer des Tokens, ungenutzt.',
+    },
+  ],
+  paperHeader: 'die Zeremonie — wie implementiert',
+  steps: [
+    { step: '01', what: 'sensible Aktion angefragt', where: 'Client' },
+    { step: '02', what: 'Token ausgestellt — signiert, kurzlebig, aktionsbezogen', where: 'Backend' },
+    { step: '03', what: 'Signatur offline verifizierbar — kein Round-Trip', where: 'jeder Service' },
+    { step: '04', what: 'einmal konsumiert — governete Service-Route, eine Tabelle', where: 'Backend' },
+    { step: '05', what: 'Replay desselben Tokens schlägt fehl — Einmaligkeit erzwungen', where: 'per Konstruktion' },
+  ],
+  paperCaption: 'Einmaligkeit ist kein Versprechen — sie ist eine Zeile in einer Tabelle, die niemand sonst besitzt',
+};
+const esCopy: CopyShape = {
+  titleAccent: 'Las acciones sensibles llevan',
+  titlePost: ' su propia autorización.',
+  hook: 'Estar logueado no es una licencia para todo: borrar un workspace, rotar un secreto, exportar datos — merecen una prueba de identidad fresca, no una sesión abierta hace tres horas. Primebrick construye esto como una máquina, no como una política.',
+  para: 'La ceremonia: cuando se solicita una acción sensible, el backend emite un token de autorización de acción — firmado, de vida corta, dirigido a esa acción específica. Cualquier servicio que lo recibe puede verificar la firma offline, sin round-trip. Pero el token es de un solo uso: el consumo se registra en una tabla propiedad del backend, a través de una ruta gobernada servicio-a-servicio — así que reutilizar el mismo token, incluso uno perfectamente válido, falla. Tu equipo nunca implementa esto endpoint por endpoint: la maquinaria está en el SDK, y es la misma maquinaria en todas partes.',
+  facts: [
+    {
+      lead: 'Prueba fresca para actos peligrosos.',
+      body: 'El usuario vuelve a probar su identidad en el momento de la acción sensible — TOTP del factor registrado — no en el login, horas antes.',
+    },
+    {
+      lead: 'Verificable offline, consumible una vez.',
+      body: 'Los servicios verifican la firma localmente — sin cuello de botella, sin punto único de fallo. La garantía de un solo uso, en cambio, está centralizada donde debe estar: una tabla, un dueño, una ruta de consumo.',
+    },
+    {
+      lead: 'El replay muere de causas naturales.',
+      body: 'Un token ya consumido es un token ya muerto — incluso si es robado en perfecto estado. La superficie de ataque del credential replay colapsa a la corta vida del token, sin usar.',
+    },
+  ],
+  paperHeader: 'la ceremonia — como está implementada',
+  steps: [
+    { step: '01', what: 'acción sensible solicitada', where: 'cliente' },
+    { step: '02', what: 'token emitido — firmado, vida corta, dirigido a la acción', where: 'backend' },
+    { step: '03', what: 'firma verificable offline — sin round-trip', where: 'cualquier servicio' },
+    { step: '04', what: 'consumido una vez — ruta de servicio gobernada, una tabla', where: 'backend' },
+    { step: '05', what: 'el replay del mismo token falla — un solo uso forzado', where: 'por construcción' },
+  ],
+  paperCaption: 'el un solo uso no es una promesa — es una fila en una tabla que nadie más posee',
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'As ações sensíveis carregam',
+  titlePost: ' a sua própria autorização.',
+  hook: 'Estar logado não é uma licença para tudo: apagar um workspace, rodar um segredo, exportar dados — merecem uma prova de identidade fresca, não uma sessão aberta há três horas. O Primebrick constrói isto como uma máquina, não como uma política.',
+  para: 'A cerimónia: quando uma ação sensível é solicitada, o backend emite um token de autorização de ação — assinado, de vida curta, dirigido a essa ação específica. Qualquer serviço que o recebe pode verificar a assinatura offline, sem round-trip. Mas o token é de uso único: o consumo é registado numa tabela pertencente ao backend, através de uma rota governada serviço-a-serviço — por isso reutilizar o mesmo token, mesmo perfeitamente válido, falha. A sua equipe nunca implementa isto endpoint por endpoint: a maquinaria está no SDK, e é a mesma maquinaria em todo o lado.',
+  facts: [
+    {
+      lead: 'Prova fresca para atos perigosos.',
+      body: 'O utilizador volta a provar a identidade no momento da ação sensível — TOTP do fator registado — não no login, horas antes.',
+    },
+    {
+      lead: 'Verificável offline, consumível uma vez.',
+      body: 'Os serviços verificam a assinatura localmente — sem gargalo, sem ponto único de falha. A garantia de uso único, por outro lado, está centralizada onde deve estar: uma tabela, um dono, uma rota de consumo.',
+    },
+    {
+      lead: 'O replay morre de causas naturais.',
+      body: 'Um token já consumido é um token já morto — mesmo roubado em perfeito estado. A superfície de ataque do credential replay colapsa para a vida curta do token, sem uso.',
+    },
+  ],
+  paperHeader: 'a cerimónia — como está implementada',
+  steps: [
+    { step: '01', what: 'ação sensível solicitada', where: 'cliente' },
+    { step: '02', what: 'token emitido — assinado, vida curta, dirigido à ação', where: 'backend' },
+    { step: '03', what: 'assinatura verificável offline — sem round-trip', where: 'qualquer serviço' },
+    { step: '04', what: 'consumido uma vez — rota de serviço governada, uma tabela', where: 'backend' },
+    { step: '05', what: 'o replay do mesmo token falha — uso único forçado', where: 'por construção' },
+  ],
+  paperCaption: 'o uso único não é uma promessa — é uma linha numa tabela que mais ninguém possui',
+};
+const frCopy: CopyShape = {
+  titleAccent: 'Les actions sensibles portent',
+  titlePost: ' leur propre autorisation.',
+  hook: 'Être connecté n\u2019est pas un permis pour tout : supprimer un workspace, rotationner un secret, exporter des données — cela mérite une preuve d\u2019identité fraîche, pas une session ouverte il y a trois heures. Primebrick construit cela comme une machine, pas comme une politique.',
+  para: 'La cérémonie : quand une action sensible est demandée, le backend émet un token d\u2019autorisation d\u2019action — signé, à vie courte, ciblé sur cette action précise. Tout service qui le reçoit peut vérifier la signature hors ligne, sans round-trip. Mais le token est à usage unique : la consommation est enregistrée dans une table appartenant au backend, via une route gouvernée service-à-service — donc rejouer le même token, même parfaitement valide, échoue. Votre équipe n\u2019implémente jamais cela endpoint par endpoint : la machinerie est dans le SDK, et c\u2019est la même machinerie partout.',
+  facts: [
+    {
+      lead: 'Preuve fraîche pour les actes dangereux.',
+      body: 'L\u2019utilisateur re-prouve son identité au moment de l\u2019action sensible — TOTP du facteur enregistré — pas au login, des heures avant.',
+    },
+    {
+      lead: 'Vérifiable hors ligne, consommable une fois.',
+      body: 'Les services vérifient la signature localement — pas de goulot d\u2019étranglement, pas de point unique de défaillance. La garantie d\u2019usage unique, elle, est centralisée là où elle doit l\u2019être : une table, un propriétaire, une route de consommation.',
+    },
+    {
+      lead: 'Le replay meurt de causes naturelles.',
+      body: 'Un token déjà consommé est un token déjà mort — même volé en parfait état. La surface d\u2019attaque du credential replay s\u2019effondre sur la courte durée de vie du token, inutilisé.',
+    },
+  ],
+  paperHeader: 'la cérémonie — telle qu\u2019implémentée',
+  steps: [
+    { step: '01', what: 'action sensible demandée', where: 'client' },
+    { step: '02', what: 'token émis — signé, vie courte, ciblé sur l\u2019action', where: 'backend' },
+    { step: '03', what: 'signature vérifiable hors ligne — pas de round-trip', where: 'tout service' },
+    { step: '04', what: 'consommé une fois — route de service gouvernée, une table', where: 'backend' },
+    { step: '05', what: 'le replay du même token échoue — usage unique forcé', where: 'par construction' },
+  ],
+  paperCaption: 'l\u2019usage unique n\u2019est pas une promesse — c\u2019est une ligne dans une table que personne d\u2019autre ne possède',
+};
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+---
+
+<section class="px-6 py-24" data-proof="mfa-stepup">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #d97706); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="mfa-stepup">
+
+        <div class="paper">
+          <div class="paper-header">
+            <span class="paper-brand">{copy.paperHeader}</span>
+          </div>
+
+          <div class="files">
+            {copy.steps.map((s) => (
+              <div class="step-row">
+                <span class="step-num">{s.step}</span>
+                <span class="step-what">{s.what}</span>
+                <span class="step-where">{s.where}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="paper-caption">{copy.paperCaption}</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #b6c2d2;
+    margin: 0;
+  }
+  .proof-hook {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .proof-facts {
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    height: 100%;
+  }
+  .rec-stage {
+    height: 100%;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+    border: 1px solid rgba(251, 191, 36, 0.18);
+    border-radius: 2.73cqi;
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .paper-header {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+  }
+  .paper-brand {
+    font-size: 2.95cqi;
+    color: #fcd34d;
+    letter-spacing: 0.02em;
+  }
+
+  .files {
+    display: flex;
+    flex-direction: column;
+    gap: 1.82cqi;
+  }
+  .step-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 2.27cqi;
+    row-gap: 0.46cqi;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-left: 3px solid rgba(251, 191, 36, 0.5);
+    border-radius: 1.36cqi;
+    padding: 1.82cqi 2.27cqi;
+    align-items: baseline;
+  }
+  .step-num {
+    font-size: 2.5cqi;
+    color: #fbbf24;
+    letter-spacing: 0.06em;
+  }
+  .step-what {
+    font-size: 2.5cqi;
+    color: #d9e2ec;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .step-where {
+    grid-column: 2;
+    font-size: 2.27cqi;
+    color: #64748b;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .paper-caption {
+    font-size: 2.5cqi;
+    color: #64748b;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 2.27cqi;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+</style>
