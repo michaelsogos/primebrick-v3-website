@@ -217,3 +217,28 @@ describe('cto canonical — E. the preview scaffolding is dead', () => {
     });
   }
 });
+
+
+describe('cost-structure — the fourth path nobody prices: AI from scratch (user directive 2026-12-20)', () => {
+  const FOURTH_PATH: Record<string, string[]> = {
+    en: ['fourth path nobody prices', '71% of senior decision-makers', '82% already spend'],
+    it: ['quarto percorso che nessuno prezza', '71% dei decisori senior', '82% già spende'],
+    de: ['vierte Weg, den niemand einpreist', '71% der Senior-Entscheider', '82%'],
+    es: ['cuarto camino que nadie tarifa', '71% de los decisores senior', '82%'],
+    pt: ['quarto caminho que ninguém precifica', '71% dos decisores seniores', '82%'],
+    fr: ['quatrième voie que personne ne tarife', '71% des décideurs senior', '82%'],
+  };
+  const LANGS6 = ['en', 'it', 'de', 'es', 'pt', 'fr'];
+  for (const lang of LANGS6) {
+    test(`/${lang}/use-cases/cto/ — the aloneware fourth-path fact renders in cost-structure`, async () => {
+      const res = await fetch(`${BASE}/${lang}/use-cases/cto/`);
+      const html = await res.text();
+      const fragments = extractVisibleText(html);
+      const joined = fragments.join(' ');
+      for (const pin of FOURTH_PATH[lang]) {
+        expect(joined, `fourth-path pin missing in ${lang}: ${pin}`).toContain(pin);
+      }
+      expect(joined).toContain('Appian');
+    });
+  }
+});

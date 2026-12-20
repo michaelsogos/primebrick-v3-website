@@ -1246,14 +1246,14 @@ export const translations = {
     },
     aloneware: {
       badge: 'Die Aloneware-Krise',
-      title: 'Von Grund auf mit AI zu bauen ist nicht schneller. Es sieht nur schneller aus.',
-      text: 'AI schreibt Code in multipliziertem Volumen — und außerhalb einer governierten Plattform akkumuliert die Schuld schneller als der Wert. Die Software kommt später an, kostet nach dem Launch mehr, und wenn sie bricht, besitzt sie niemand. Die Messungen sind öffentlich:',
+      title: 'Von Grund auf mit KI zu bauen ist nicht schneller. Es sieht nur schneller aus.',
+      text: 'KI schreibt Code in multipliziertem Volumen — und außerhalb einer Plattform mit verbindlicher Governance akkumuliert die Schuld schneller als der Wert. Die Software kommt später an, kostet nach dem Launch mehr, und wenn sie bricht, besitzt sie niemand. Die Messungen sind öffentlich:',
       cards: [
         { title: 'Die Schuld multipliziert sich — gemessen', text: 'Duplizierte Codeblöcke ×10 in zwei Jahren. Refactoring -70%. Legacy-Wartung -74%.', cite: 'GitClear — 623M Changes analysiert, 2026', href: 'https://www.gitclear.com/the_ai_code_quality_maintainability_gap' },
-        { title: 'Langsamer zum Markt, nicht schneller', text: '71% der Senior-Entscheider: mit AI gebaute Software ist schneller geschrieben, braucht aber länger bis zum Markt. 68% stehen nach dem Launch vor extra Sicherheits-, Compliance- und Governance-Kosten.', cite: 'Appian–Censuswide-Umfrage — 851 Entscheider, Dez 2026', href: 'https://appian.com/resources/whitepapers/aloneware-study-what-isolated-ai-builds-cost-the-enterprise' },
-        { title: 'Delivery zahlt die Rechnung', text: 'Höhere AI-Adoption geht mit schlechterer Delivery-Stabilität und Throughput einher. Die Fundamentals entscheiden — nicht die Tastenanschläge.', cite: 'Google DORA — State of DevOps 2024', href: 'https://dora.dev/research/2024/dora-report/' },
+        { title: 'Langsamer zum Markt, nicht schneller', text: '71% der Senior-Entscheider: mit KI gebaute Software ist schneller geschrieben, braucht aber länger bis zum Markt. 68% stehen nach dem Launch vor extra Sicherheits-, Compliance- und Governance-Kosten.', cite: 'Appian–Censuswide-Umfrage — 851 Entscheider, Dez 2026', href: 'https://appian.com/resources/whitepapers/aloneware-study-what-isolated-ai-builds-cost-the-enterprise' },
+        { title: 'Delivery zahlt die Rechnung', text: 'Höhere KI-Adoption geht mit schlechterer Delivery-Stabilität und Throughput einher. Die Fundamentals entscheiden — nicht die Tastenanschläge.', cite: 'Google DORA — State of DevOps 2024', href: 'https://dora.dev/research/2024/dora-report/' },
       ],
-      punchline: 'Die Antwort ist nicht weniger AI — sondern AI in der Struktur. Agenten, die innerhalb der Plattform-Verträge schreiben, produzieren Arbeit, die korrekt per Konstruktion ist, standardmäßig auditiert, ab dem ersten Commit im eigenen Besitz. Für AI gebaut — wirklich produktiv.',
+      punchline: 'Die Antwort ist nicht weniger KI — sondern KI in der Struktur. Agenten, die innerhalb der Plattform-Verträge schreiben, produzieren Arbeit, die korrekt per Konstruktion ist, standardmäßig auditiert, ab dem ersten Commit im eigenen Besitz. Für KI gebaut — wirklich produktiv.',
     },
     aiNative: {
       badge: 'KI-native, durchgängig',
