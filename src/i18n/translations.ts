@@ -40,6 +40,17 @@ export const translations = {
         { title: 'Six languages, managed in-product', text: 'UI and business-data translations edited where your users already work — localization is daily operations, not a release train.' },
       ],
     },
+    aloneware: {
+      badge: 'The aloneware crisis',
+      title: 'Building from scratch with AI is not faster. It just looks faster.',
+      text: 'AI writes code at multiplied volume — and outside a governed platform the debt accrues faster than the value. The software arrives later, costs more after launch, and when it breaks nobody owns it. The measurements are public:',
+      cards: [
+        { title: 'The debt multiplies — measured', text: 'Duplicated code blocks up ~10× in two years. Refactoring -70%. Legacy maintenance -74%.', cite: 'GitClear — 623M changes analyzed, 2026', href: 'https://www.gitclear.com/the_ai_code_quality_maintainability_gap' },
+        { title: 'Slower to market, not faster', text: '71% of senior decision-makers: software built with AI is faster to write, longer to bring to market. 68% face extra security, compliance and governance costs after launch.', cite: 'Appian–Censuswide survey — 851 decision-makers, Dec 2026', href: 'https://appian.com/resources/whitepapers/aloneware-study-what-isolated-ai-builds-cost-the-enterprise' },
+        { title: 'Delivery pays the bill', text: 'Higher AI adoption comes with worse delivery stability and throughput. The fundamentals decide the outcome — not the keystrokes.', cite: 'Google DORA — State of DevOps 2024', href: 'https://dora.dev/research/2024/dora-report/' },
+      ],
+      punchline: 'The answer is not less AI — it is AI inside structure. Agents writing within the platform’s contracts produce work that is correct by construction, audited by default, owned from the first commit. Made for AI — productive for real.',
+    },
     aiNative: {
       badge: 'AI-native, end to end',
       title: 'AI is not a feature. It’s the operating model.',
@@ -630,6 +641,17 @@ export const translations = {
         { title: 'Fusi orari per record', text: 'Ogni datetime porta il fuso del suo contesto di business — una scadenza a Tokyo e una a New York si leggono corrette per chiunque, ovunque giri il server.' },
         { title: 'Sei lingue, gestite nel prodotto', text: 'Traduzioni di UI e dati di business modificate dove i tuoi utenti già lavorano — la localizzazione è operatività quotidiana, non un treno di release.' },
       ],
+    },
+    aloneware: {
+      badge: 'La crisi aloneware',
+      title: 'Costruire da zero con l’AI non è più veloce. Sembra solo più veloce.',
+      text: 'L’AI scrive codice a volume moltiplicato — e fuori da una piattaforma governata il debito si accumula più in fretta del valore. Il software arriva più tardi, costa di più dopo il lancio, e quando si rompe nessuno lo possiede. Le misure sono pubbliche:',
+      cards: [
+        { title: 'Il debito si moltiplica — misurato', text: 'Blocchi di codice duplicato ×10 in due anni. Refactoring -70%. Manutenzione del legacy -74%.', cite: 'GitClear — 623M di change analizzati, 2026', href: 'https://www.gitclear.com/the_ai_code_quality_maintainability_gap' },
+        { title: 'Più lenti al mercato, non più veloci', text: 'Il 71% dei decisori senior: il software costruito con l’AI è più veloce da scrivere, più lungo da portare sul mercato. Il 68% affronta costi extra di sicurezza, compliance e governance dopo il lancio.', cite: 'Survey Appian–Censuswide — 851 decisori, dic 2026', href: 'https://appian.com/resources/whitepapers/aloneware-study-what-isolated-ai-builds-cost-the-enterprise' },
+        { title: 'Il delivery paga il conto', text: 'Maggiore adozione AI arriva con stabilità e throughput del delivery peggiori. Decidono i fondamentali — non i tasti battuti.', cite: 'Google DORA — State of DevOps 2024', href: 'https://dora.dev/research/2024/dora-report/' },
+      ],
+      punchline: 'La risposta non è meno AI — è AI dentro la struttura. Agenti che scrivono nei contratti della piattaforma producono lavoro corretto per costruzione, auditato di default, posseduto dal primo commit. Fatto per l’AI — produttivo davvero.',
     },
     aiNative: {
       badge: 'AI nativa, end to end',
@@ -1222,6 +1244,17 @@ export const translations = {
         { title: 'Sechs Sprachen, im Produkt gepflegt', text: 'UI- und Geschäftsdaten-Übersetzungen dort bearbeitet, wo deine Nutzer bereits arbeiten — Lokalisierung ist täglicher Betrieb, kein Release-Zug.' },
       ],
     },
+    aloneware: {
+      badge: 'Die Aloneware-Krise',
+      title: 'Von Grund auf mit AI zu bauen ist nicht schneller. Es sieht nur schneller aus.',
+      text: 'AI schreibt Code in multipliziertem Volumen — und außerhalb einer governierten Plattform akkumuliert die Schuld schneller als der Wert. Die Software kommt später an, kostet nach dem Launch mehr, und wenn sie bricht, besitzt sie niemand. Die Messungen sind öffentlich:',
+      cards: [
+        { title: 'Die Schuld multipliziert sich — gemessen', text: 'Duplizierte Codeblöcke ×10 in zwei Jahren. Refactoring -70%. Legacy-Wartung -74%.', cite: 'GitClear — 623M Changes analysiert, 2026', href: 'https://www.gitclear.com/the_ai_code_quality_maintainability_gap' },
+        { title: 'Langsamer zum Markt, nicht schneller', text: '71% der Senior-Entscheider: mit AI gebaute Software ist schneller geschrieben, braucht aber länger bis zum Markt. 68% stehen nach dem Launch vor extra Sicherheits-, Compliance- und Governance-Kosten.', cite: 'Appian–Censuswide-Umfrage — 851 Entscheider, Dez 2026', href: 'https://appian.com/resources/whitepapers/aloneware-study-what-isolated-ai-builds-cost-the-enterprise' },
+        { title: 'Delivery zahlt die Rechnung', text: 'Höhere AI-Adoption geht mit schlechterer Delivery-Stabilität und Throughput einher. Die Fundamentals entscheiden — nicht die Tastenanschläge.', cite: 'Google DORA — State of DevOps 2024', href: 'https://dora.dev/research/2024/dora-report/' },
+      ],
+      punchline: 'Die Antwort ist nicht weniger AI — sondern AI in der Struktur. Agenten, die innerhalb der Plattform-Verträge schreiben, produzieren Arbeit, die korrekt per Konstruktion ist, standardmäßig auditiert, ab dem ersten Commit im eigenen Besitz. Für AI gebaut — wirklich produktiv.',
+    },
     aiNative: {
       badge: 'KI-native, durchgängig',
       title: 'KI ist kein Feature. Sie ist das Betriebsmodell.',
@@ -1812,6 +1845,17 @@ export const translations = {
         { title: 'Zonas horarias por registro', text: 'Cada datetime lleva la zona horaria de su contexto de negocio — un plazo en Tokio y uno en Nueva York se leen correctamente para quien mire, donde sea que corra el servidor.' },
         { title: 'Seis idiomas, gestionados en el producto', text: 'Traducciones de UI y datos de negocio editadas donde tus usuarios ya trabajan — la localización es operación diaria, no un tren de release.' },
       ],
+    },
+    aloneware: {
+      badge: 'La crisis aloneware',
+      title: 'Construir desde cero con AI no es más rápido. Solo parece más rápido.',
+      text: 'La AI escribe código a volumen multiplicado — y fuera de una plataforma gobernada la deuda se acumula más rápido que el valor. El software llega más tarde, cuesta más tras el lanzamiento, y cuando se rompe nadie lo posee. Las medidas son públicas:',
+      cards: [
+        { title: 'La deuda se multiplica — medida', text: 'Bloques de código duplicado ×10 en dos años. Refactoring -70%. Mantenimiento del legacy -74%.', cite: 'GitClear — 623M de cambios analizados, 2026', href: 'https://www.gitclear.com/the_ai_code_quality_maintainability_gap' },
+        { title: 'Más lento al mercado, no más rápido', text: 'El 71% de los decisores senior: el software construido con AI es más rápido de escribir, más largo de llevar al mercado. El 68% afronta costes extra de seguridad, compliance y gobernanza tras el lanzamiento.', cite: 'Encuesta Appian–Censuswide — 851 decisores, dic 2026', href: 'https://appian.com/resources/whitepapers/aloneware-study-what-isolated-ai-builds-cost-the-enterprise' },
+        { title: 'El delivery paga la cuenta', text: 'Mayor adopción de AI llega con peor estabilidad y throughput del delivery. Los fundamentos deciden — no las teclas pulsadas.', cite: 'Google DORA — State of DevOps 2024', href: 'https://dora.dev/research/2024/dora-report/' },
+      ],
+      punchline: 'La respuesta no es menos AI — es AI dentro de la estructura. Agentes que escriben dentro de los contratos de la plataforma producen trabajo correcto por construcción, auditado por defecto, poseído desde el primer commit. Hecho para la AI — productivo de verdad.',
     },
     aiNative: {
       badge: 'IA nativa, end to end',
@@ -2404,6 +2448,17 @@ export const translations = {
         { title: 'Seis idiomas, gerenciados no produto', text: 'Traduções de UI e de dados de negócio editadas onde seus usuários já trabalham — localização é operação diária, não um trem de release.' },
       ],
     },
+    aloneware: {
+      badge: 'A crise aloneware',
+      title: 'Construir do zero com AI não é mais rápido. Só parece mais rápido.',
+      text: 'A AI escreve código a volume multiplicado — e fora de uma plataforma governada a dívida acumula-se mais depressa do que o valor. O software chega mais tarde, custa mais após o lançamento, e quando quebra ninguém é seu dono. As medições são públicas:',
+      cards: [
+        { title: 'A dívida multiplica-se — medida', text: 'Blocos de código duplicado ×10 em dois anos. Refactoring -70%. Manutenção do legacy -74%.', cite: 'GitClear — 623M de alterações analisadas, 2026', href: 'https://www.gitclear.com/the_ai_code_quality_maintainability_gap' },
+        { title: 'Mais lento ao mercado, não mais rápido', text: '71% dos decisores seniores: o software construído com AI é mais rápido de escrever, mais longo de levar ao mercado. 68% enfrentam custos extra de segurança, compliance e governação após o lançamento.', cite: 'Survey Appian–Censuswide — 851 decisores, dez 2026', href: 'https://appian.com/resources/whitepapers/aloneware-study-what-isolated-ai-builds-cost-the-enterprise' },
+        { title: 'O delivery paga a conta', text: 'Maior adoção de AI chega com pior estabilidade e throughput do delivery. Os fundamentos decidem — não as teclas premidas.', cite: 'Google DORA — State of DevOps 2024', href: 'https://dora.dev/research/2024/dora-report/' },
+      ],
+      punchline: 'A resposta não é menos AI — é AI dentro da estrutura. Agentes que escrevem dentro dos contratos da plataforma produzem trabalho correto por construção, auditado por defeito, possuído desde o primeiro commit. Feito para a AI — produtivo de verdade.',
+    },
     aiNative: {
       badge: 'IA nativa, end to end',
       title: 'A IA não é uma feature. É o modelo operacional.',
@@ -2994,6 +3049,17 @@ export const translations = {
         { title: 'Fuseaux horaires par enregistrement', text: 'Chaque datetime porte le fuseau de son contexte métier — une échéance à Tokyo et une à New York se lisent correctement pour quiconque regarde, où que tourne le serveur.' },
         { title: 'Six langues, gérées dans le produit', text: 'Traductions de l’UI et des données métier éditées là où vos utilisateurs travaillent déjà — la localisation est une opération quotidienne, pas un train de release.' },
       ],
+    },
+    aloneware: {
+      badge: 'La crise aloneware',
+      title: 'Le développement from-scratch par l’AI n’est pas plus rapide. Il semble juste plus rapide.',
+      text: 'L’AI écrit du code à volume multiplié — et hors d’une plateforme gouvernée, la dette s’accumule plus vite que la valeur. Le logiciel arrive plus tard, coûte plus après le lancement, et quand il casse, personne ne le possède. Les mesures sont publiques :',
+      cards: [
+        { title: 'La dette se multiplie — mesurée', text: 'Blocs de code dupliqué ×10 en deux ans. Refactoring -70%. Maintenance du legacy -74%.', cite: 'GitClear — 623M de changements analysés, 2026', href: 'https://www.gitclear.com/the_ai_code_quality_maintainability_gap' },
+        { title: 'Plus lent au marché, pas plus rapide', text: '71% des décideurs senior : le logiciel construit avec l’AI est plus rapide à écrire, plus long à amener au marché. 68% affrontent des coûts supplémentaires de sécurité, compliance et gouvernance après le lancement.', cite: 'Enquête Appian–Censuswide — 851 décideurs, déc 2026', href: 'https://appian.com/resources/whitepapers/aloneware-study-what-isolated-ai-builds-cost-the-enterprise' },
+        { title: 'Le delivery paie l’addition', text: 'Une adoption AI plus forte arrive avec une stabilité et un throughput du delivery dégradés. Les fondamentaux décident — pas les touches frappées.', cite: 'Google DORA — State of DevOps 2024', href: 'https://dora.dev/research/2024/dora-report/' },
+      ],
+      punchline: 'La réponse n’est pas moins d’AI — c’est l’AI dans la structure. Des agents écrivant dans les contrats de la plateforme produisent un travail correct par construction, audité par défaut, possédé dès le premier commit. Fait pour l’AI — réellement productif.',
     },
     aiNative: {
       badge: 'IA native, end to end',
