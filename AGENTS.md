@@ -51,7 +51,7 @@ The site serves two purposes:
 | Action | Command |
 |--------|---------|
 | Install | `pnpm install` |
-| Dev | `pnpm run dev` (port 4321) |
+| Dev | docker-dev only: `node primebrick-workspace/scripts/dev-stack.mjs start website` (port 4321) |
 | Build | `pnpm run build` |
 | Typecheck gate | `pnpm run check` |
 | Vitest specs | `pnpm run test:static` |
@@ -69,7 +69,11 @@ The quality gates are lifecycle-chained in `package.json`; they are construction
 of the pipeline, not optional commands. See
 [docs/ai/enforcement-over-verification.md](./docs/ai/enforcement-over-verification.md).
 
-- `pnpm run dev` first runs `predev` → `pnpm run check`.
+- `pnpm run dev` refuses the host path — the dev server lives in docker
+  (user decision 2026-12-21, "sostituzione secca": the vite-cache zombie is a
+  Windows file-locking race, structurally impossible inside the container).
+  Start it with `node primebrick-workspace/scripts/dev-stack.mjs start website`
+  — same port 4321, edits hot-reload through the bind mount.
 - `pnpm run build` first runs `prebuild` → `pnpm run check && pnpm run test:static`;
   after `astro build` it runs `postbuild` → `node scripts/check-orphans.mjs`.
 - `pnpm run test` first runs the typecheck gate, then `vitest run`. `test:static`
@@ -144,8 +148,11 @@ push. All day-to-day work happens on `develop` or `feature/*` branches. See
 
 ## Dev server
 
-Uses **Astro dev server** on port **4321**. Do NOT start a second instance. If the user
-already runs the dev server, test against `http://localhost:4321` instead of spawning another.
+The dev server is the **docker container** `primebrick-website-dev` on port **4321** —
+the host dev path is dead (user decision 2026-12-21, "sostituzione secca"). Start/stop
+ONLY through `node primebrick-workspace/scripts/dev-stack.mjs start|stop|restart website`.
+Do NOT start a second instance; test against `http://localhost:4321`. Full doctrine:
+[.devin/rules/dev-server.md](./.devin/rules/dev-server.md).
 
 ## Conventions
 
