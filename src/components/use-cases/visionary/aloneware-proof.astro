@@ -1,0 +1,350 @@
+---
+/**
+ * Aloneware proof — the vibe-coded MVP is the new rebuild trap.
+ * Lane feature-website-ai-debt-narrative F2 (user directive 2026-12-20).
+ *
+ * Evidence base — public, measured, linked with honest attribution:
+ *   - GitClear Maintainability Gap (2026): duplicated blocks ~10x in two years,
+ *     refactoring -70%, legacy maintenance -74% — 623M changes analyzed.
+ *   - Appian-Censuswide survey (Dec 2026, 851 senior decision-makers, 8 countries):
+ *     71% AI-built software faster to write, longer to market; 68% extra post-launch
+ *     security/compliance/governance costs; 68% support ownership gap.
+ *   - Google DORA State of DevOps 2024: AI adoption trades against delivery
+ *     stability and throughput.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'The vibe-coded MVP',
+  titlePost: ' is the new rebuild trap.',
+  hook: 'Every founder knows the new temptation: generate the MVP with AI in a weekend, demo it Monday, raise on it Tuesday. The demo works. What the demo hides is aloneware — software written by AI outside any governed structure: faster to write, slower to market, unowned the moment it breaks.',
+  para: 'The measurements are public. Duplicated code blocks are up tenfold in two years while refactoring collapsed by seventy percent: AI multiplies volume faster than value. Seventy-one percent of senior decision-makers report AI-built software takes longer to reach market, not less — and sixty-eight percent face extra security, compliance and governance costs after launch. The rebuild used to be a risk pattern. At AI volume it becomes a near-certainty — and diligence teams have started pricing it.',
+  facts: [
+    {
+      lead: 'The debt curve is measured, not rhetorical.',
+      body: 'Duplicated code blocks up ~10× in two years, refactoring down 70%, legacy maintenance down 74% — across 623 million analyzed changes. Code that writes itself also duplicates itself, and duplication is the interest rate of technical debt.',
+    },
+    {
+      lead: 'Faster to write, slower to market.',
+      body: 'In the Appian–Censuswide survey of 851 senior decision-makers, 71% say AI-built software is faster to build but slower to bring to market — testing, integration, hardening and deployment eat the gains. 68% face extra post-launch costs.',
+    },
+    {
+      lead: 'Aloneware has no owner.',
+      body: 'When an isolated AI-built application breaks, nobody wrote it, nobody understands it, nobody is responsible for it. 68% of decision-makers struggle to find technical support that takes responsibility for software built outside a platform.',
+    },
+    {
+      lead: 'What this means for your raise.',
+      body: 'Diligence reads code now. A codebase measured in duplication and churn is a valuation discount; a product built inside governed contracts — every action audited, every entity owned — is evidence. The MVP is not the asset: the asset is a product that survives its own success.',
+    },
+  ],
+};
+const itCopy = {
+  titleAccent: 'L\u2019MVP vibe-coded',
+  titlePost: ' è la nuova trappola del rebuild.',
+  hook: 'Ogni founder conosce la nuova tentazione: generare l\u2019MVP con l\u2019AI in un weekend, demo il lunedì, raise il martedì. La demo funziona. Quello che la demo nasconde è aloneware — software scritto dall\u2019AI fuori da qualsiasi struttura governata: più veloce da scrivere, più lento sul mercato, senza padrone nel momento in cui si rompe.',
+  para: 'Le misure sono pubbliche. I blocchi di codice duplicato sono decuplicati in due anni mentre il refactoring è crollato del settanta per cento: l\u2019AI moltiplica il volume più in fretta del valore. Il 71% dei decisori senior dice che il software costruito con l\u2019AI impiega più tempo ad arrivare sul mercato, non meno — e il 68% affronta costi extra di sicurezza, compliance e governance dopo il lancio. Il rebuild era un pattern di rischio. A volume AI diventa una quasi-certezza — e i team di diligence hanno cominciato a prezzarlo.',
+  facts: [
+    {
+      lead: 'La curva del debito è misurata, non retorica.',
+      body: 'Blocchi duplicati ×10 in due anni, refactoring -70%, manutenzione del legacy -74% — su 623 milioni di change analizzati. Il codice che si scrive da solo si duplica anche da solo, e la duplicazione è il tasso di interesse del debito tecnico.',
+    },
+    {
+      lead: 'Più veloce da scrivere, più lento sul mercato.',
+      body: 'Nella survey Appian–Censuswide su 851 decisori senior, il 71% dice che il software AI-built è più veloce da costruire ma più lento da portare sul mercato — test, integrazione, hardening e deployment mangiano i guadagni. Il 68% affronta costi extra post-lancio.',
+    },
+    {
+      lead: 'L\u2019aloneware non ha un padrone.',
+      body: 'Quando un\u2019applicazione AI-built isolata si rompe, nessuno l\u2019ha scritta, nessuno la capisce, nessuno ne è responsabile. Il 68% dei decisori fatica a trovare supporto tecnico che si assuma la responsabilità del software costruito fuori da una piattaforma.',
+    },
+    {
+      lead: 'Cosa significa per il tuo raise.',
+      body: 'La diligence legge il codice, ormai. Una codebase misurata in duplicazione e churn è uno sconto sulla valutazione; un prodotto costruito dentro contratti governati — ogni azione auditata, ogni entità posseduta — è evidenza. L\u2019MVP non è l\u2019asset: l\u2019asset è un prodotto che sopravvive al proprio successo.',
+    },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: {
+    titleAccent: 'Das vibe-codierte MVP',
+    titlePost: ' ist die neue Rebuild-Falle.',
+    hook: 'Jeder Founder kennt die neue Versuchung: das MVP mit AI an einem Wochenende generieren, Demo am Montag, Raise am Dienstag. Die Demo funktioniert. Was die Demo verbirgt, ist Aloneware — Software, die von AI außerhalb jeder governierten Struktur geschrieben wurde: schneller zu schreiben, langsamer auf dem Markt, ohne Besitzer in dem Moment, in dem sie bricht.',
+    para: 'Die Messungen sind öffentlich. Duplizierte Codeblöcke haben sich in zwei Jahren verzehnfacht, während das Refactoring um siebzig Prozent eingebrochen ist: AI multipliziert das Volumen schneller als den Wert. 71% der Senior-Entscheider sagen, dass mit AI gebaute Software länger bis zum Markt braucht, nicht kürzer — und 68% stehen nach dem Launch vor zusätzlichen Sicherheits-, Compliance- und Governance-Kosten. Der Rebuild war ein Risikomuster. Bei AI-Volumen wird er zur Fast-Gewissheit — und Diligence-Teams haben begonnen, ihn einzupreisen.',
+    facts: [
+      {
+        lead: 'Die Schuldenskurve ist gemessen, nicht rhetorisch.',
+        body: 'Duplizierte Blöcke ×10 in zwei Jahren, Refactoring -70%, Legacy-Wartung -74% — über 623 Millionen analysierte Changes. Code, der sich selbst schreibt, dupliziert sich auch selbst — und Duplikation ist der Zinssatz technischer Schuld.',
+      },
+      {
+        lead: 'Schneller zu schreiben, langsamer auf dem Markt.',
+        body: 'In der Appian–Censuswide-Umfrage unter 851 Senior-Entscheidern sagen 71%: AI-gebaute Software ist schneller gebaut, aber langsamer auf dem Markt — Testing, Integration, Härtung und Deployment fressen die Gewinne. 68% stehen vor extra Post-Launch-Kosten.',
+      },
+      {
+        lead: 'Aloneware hat keinen Besitzer.',
+        body: 'Wenn eine isolierte AI-gebaute Anwendung bricht, hat sie niemand geschrieben, niemand versteht sie, niemand ist verantwortlich. 68% der Entscheider finden keinen technischen Support, der Verantwortung für Software außerhalb einer Plattform übernimmt.',
+      },
+      {
+        lead: 'Was das für deinen Raise bedeutet.',
+        body: 'Diligence liest inzwischen Code. Eine Codebase, gemessen in Duplikation und Churn, ist ein Bewertungsabschlag; ein Produkt, das innerhalb governierter Verträge gebaut wurde — jede Aktion auditiert, jede Entität im Besitz — ist Evidenz. Das MVP ist nicht das Asset: das Asset ist ein Produkt, das seinen eigenen Erfolg überlebt.',
+      },
+    ],
+  },
+  es: {
+    titleAccent: 'El MVP vibe-coded',
+    titlePost: ' es la nueva trampa del rebuild.',
+    hook: 'Todo founder conoce la nueva tentación: generar el MVP con AI en un fin de semana, demo el lunes, ronda el martes. La demo funciona. Lo que la demo esconde es aloneware — software escrito por la AI fuera de cualquier estructura gobernada: más rápido de escribir, más lento en el mercado, sin dueño en el momento en que se rompe.',
+    para: 'Las medidas son públicas. Los bloques de código duplicado se han multiplicado por diez en dos años mientras el refactoring colapsaba un setenta por ciento: la AI multiplica el volumen más rápido que el valor. El 71% de los decisores senior dice que el software construido con AI tarda más en llegar al mercado, no menos — y el 68% afronta costes extra de seguridad, compliance y gobernanza tras el lanzamiento. El rebuild era un patrón de riesgo. A volumen AI se convierte en una casi certeza — y los equipos de diligence han empezado a ponerle precio.',
+    facts: [
+      {
+        lead: 'La curva de deuda es medida, no retórica.',
+        body: 'Bloques duplicados ×10 en dos años, refactoring -70%, mantenimiento del legacy -74% — sobre 623 millones de cambios analizados. El código que se escribe solo también se duplica solo, y la duplicación es el tipo de interés de la deuda técnica.',
+      },
+      {
+        lead: 'Más rápido de escribir, más lento en el mercado.',
+        body: 'En la encuesta Appian–Censuswide a 851 decisores senior, el 71% dice que el software AI-built es más rápido de construir pero más lento de llevar al mercado — testing, integración, hardening y despliegue se comen las ganancias. El 68% afronta costes extra post-lanzamiento.',
+      },
+      {
+        lead: 'El aloneware no tiene dueño.',
+        body: 'Cuando una aplicación AI-built aislada se rompe, nadie la escribió, nadie la entiende, nadie es responsable. El 68% de los decisores tiene dificultad para encontrar soporte técnico que asuma la responsabilidad del software construido fuera de una plataforma.',
+      },
+      {
+        lead: 'Qué significa para tu ronda.',
+        body: 'La diligence lee código ahora. Una codebase medida en duplicación y churn es un descuento en la valoración; un producto construido dentro de contratos gobernados — cada acción auditada, cada entidad poseída — es evidencia. El MVP no es el activo: el activo es un producto que sobrevive a su propio éxito.',
+      },
+    ],
+  },
+  pt: {
+    titleAccent: 'O MVP vibe-coded',
+    titlePost: ' é a nova armadilha do rebuild.',
+    hook: 'Todo o founder conhece a nova tentação: gerar o MVP com AI num fim de semana, demo na segunda, ronda na terça. A demo funciona. O que a demo esconde é aloneware — software escrito pela AI fora de qualquer estrutura governada: mais rápido de escrever, mais lento no mercado, sem dono no momento em que quebra.',
+    para: 'As medições são públicas. Os blocos de código duplicado multiplicaram-se por dez em dois anos enquanto o refactoring colapsava setenta por cento: a AI multiplica o volume mais depressa do que o valor. 71% dos decisores seniores diz que o software construído com AI demora mais a chegar ao mercado, não menos — e 68% enfrentam custos extra de segurança, compliance e governação após o lançamento. O rebuild era um padrão de risco. A volume AI torna-se uma quase certeza — e as equipas de diligence começaram a precificá-lo.',
+    facts: [
+      {
+        lead: 'A curva da dívida é medida, não retórica.',
+        body: 'Blocos duplicados ×10 em dois anos, refactoring -70%, manutenção do legacy -74% — sobre 623 milhões de alterações analisadas. O código que se escreve sozinho também se duplica sozinho, e a duplicação é a taxa de juro da dívida técnica.',
+      },
+      {
+        lead: 'Mais rápido de escrever, mais lento no mercado.',
+        body: 'Na survey Appian–Censuswide a 851 decisores seniores, 71% diz que o software AI-built é mais rápido de construir mas mais lento de levar ao mercado — testes, integração, hardening e deployment comem os ganhos. 68% enfrentam custos extra pós-lançamento.',
+      },
+      {
+        lead: 'O aloneware não tem dono.',
+        body: 'Quando uma aplicação AI-built isolada quebra, ninguém a escreveu, ninguém a entende, ninguém é responsável. 68% dos decisores têm dificuldade em encontrar suporte técnico que assuma a responsabilidade pelo software construído fora de uma plataforma.',
+      },
+      {
+        lead: 'O que significa para a tua ronda.',
+        body: 'A diligence lê código agora. Uma codebase medida em duplicação e churn é um desconto na avaliação; um produto construído dentro de contratos governados — cada ação auditada, cada entidade possuída — é evidência. O MVP não é o ativo: o ativo é um produto que sobrevive ao seu próprio sucesso.',
+      },
+    ],
+  },
+  fr: {
+    titleAccent: 'Le MVP vibe-coded',
+    titlePost: ' est le nouveau piège du rebuild.',
+    hook: 'Tout founder connaît la nouvelle tentation : générer le MVP avec l\u2019AI en un week-end, démo le lundi, levée le mardi. La démo fonctionne. Ce que la démo cache, c\u2019est l\u2019aloneware — du logiciel écrit par l\u2019AI hors de toute structure gouvernée : plus rapide à écrire, plus lent sur le marché, sans propriétaire au moment où il casse.',
+    para: 'Les mesures sont publiques. Les blocs de code dupliqué ont été multipliés par dix en deux ans pendant que le refactoring s\u2019effondrait de soixante-dix pour cent : l\u2019AI multiplie le volume plus vite que la valeur. 71% des décideurs senior disent que le logiciel construit avec l\u2019AI met plus de temps à arriver sur le marché, pas moins — et 68% affrontent des coûts supplémentaires de sécurité, compliance et gouvernance après le lancement. Le rebuild était un pattern de risque. Au volume AI, il devient une quasi-certitude — et les équipes de diligence ont commencé à le tarifer.',
+    facts: [
+      {
+        lead: 'La courbe de la dette est mesurée, pas rhétorique.',
+        body: 'Blocs dupliqués ×10 en deux ans, refactoring -70%, maintenance du legacy -74% — sur 623 millions de changements analysés. Le code qui s\u2019écrit tout seul se duplique aussi tout seul, et la duplication est le taux d\u2019intérêt de la dette technique.',
+      },
+      {
+        lead: 'Plus rapide à écrire, plus lent sur le marché.',
+        body: 'Dans l\u2019enquête Appian–Censuswide auprès de 851 décideurs senior, 71% disent que le logiciel AI-built est plus rapide à construire mais plus lent à amener sur le marché — tests, intégration, hardening et déploiement mangent les gains. 68% affrontent des coûts supplémentaires post-lancement.',
+      },
+      {
+        lead: 'L\u2019aloneware n\u2019a pas de propriétaire.',
+        body: 'Quand une application AI-built isolée casse, personne ne l\u2019a écrite, personne ne la comprend, personne n\u2019en est responsable. 68% des décideurs peinent à trouver un support technique qui assume la responsabilité du logiciel construit hors d\u2019une plateforme.',
+      },
+      {
+        lead: 'Ce que cela signifie pour ta levée.',
+        body: 'La diligence lit le code, désormais. Une codebase mesurée en duplication et churn est une décote sur la valorisation ; un produit construit dans des contrats gouvernés — chaque action auditée, chaque entité possédée — est une preuve. Le MVP n\u2019est pas l\u2019actif : l\u2019actif est un produit qui survit à son propre succès.',
+      },
+    ],
+  },
+};
+const copy = COPY[lang] ?? enCopy;
+
+const SOURCES = [
+  {
+    stat: '×10 / -70% / -74%',
+    what: 'duplicated blocks in two years · refactoring · legacy maintenance',
+    cite: 'GitClear — 623M changes analyzed',
+    href: 'https://www.gitclear.com/the_ai_code_quality_maintainability_gap',
+  },
+  {
+    stat: '71% / 68%',
+    what: 'slower to market · extra post-launch costs',
+    cite: 'Appian–Censuswide — 851 decision-makers',
+    href: 'https://appian.com/resources/whitepapers/aloneware-study-what-isolated-ai-builds-cost-the-enterprise',
+  },
+  {
+    stat: 'stability − throughput',
+    what: 'delivery performance trades against AI adoption',
+    cite: 'Google DORA — State of DevOps 2024',
+    href: 'https://dora.dev/research/2024/dora-report/',
+  },
+];
+---
+
+<section class="px-6 py-24" data-proof="aloneware">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #fbbf24, #f43f5e); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl style="margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(251, 191, 36, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the public evidence dossier -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="aloneware">
+
+        <div class="dossier">
+          <div class="dossier-head">
+            <span class="dossier-dot"></span><span class="dossier-dot"></span><span class="dossier-dot"></span>
+            <span class="dossier-title">the aloneware evidence — public measurements</span>
+          </div>
+          <div class="dossier-body">
+            {SOURCES.map((s) => (
+              <a class="dossier-row" href={s.href} target="_blank" rel="noopener">
+                <div class="dossier-stat">{s.stat}</div>
+                <div class="dossier-what">{s.what}</div>
+                <div class="dossier-cite">{s.cite} ↗</div>
+              </a>
+            ))}
+          </div>
+          <div class="dossier-foot">sources linked — verify them, never trust them</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .rec-frame {
+    container-type: inline-size;
+    border-radius: 1rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(2, 6, 23, 0.6);
+    overflow: hidden;
+  }
+  .rec-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 3cqi;
+    padding: 3.4cqi;
+    font-size: 2.95cqi;
+  }
+
+  /* ── the evidence dossier — measured, sourced, verifiable ── */
+  .dossier {
+    background: #0f172a;
+    border: 1px solid rgba(71, 85, 105, 0.45);
+    border-radius: 1.4cqi;
+    overflow: hidden;
+    box-shadow: 0 1.4cqi 3cqi rgba(0, 0, 0, 0.5);
+  }
+  .dossier-head {
+    display: flex;
+    align-items: center;
+    gap: 0.9cqi;
+    padding: 1.6cqi 2.2cqi;
+    background: rgba(30, 41, 59, 0.7);
+    border-bottom: 1px solid rgba(71, 85, 105, 0.35);
+  }
+  .dossier-dot {
+    width: 1.5cqi;
+    height: 1.5cqi;
+    border-radius: 50%;
+    background: rgba(100, 116, 139, 0.5);
+    flex-shrink: 0;
+  }
+  .dossier-title {
+    margin-left: 1cqi;
+    font-family: ui-monospace, monospace;
+    font-size: 2.5cqi;
+    color: #94a3b8;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dossier-body {
+    display: flex;
+    flex-direction: column;
+  }
+  .dossier-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7cqi;
+    padding: 2.4cqi 2.6cqi;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .dossier-row:hover {
+    background: rgba(251, 191, 36, 0.04);
+  }
+  .dossier-row:last-child {
+    border-bottom: none;
+  }
+  .dossier-stat {
+    font-family: ui-monospace, monospace;
+    font-size: 3.6cqi;
+    font-weight: 700;
+    color: #fbbf24;
+    letter-spacing: -0.01em;
+  }
+  .dossier-what {
+    font-size: 2.6cqi;
+    line-height: 1.45;
+    color: #cbd5e1;
+  }
+  .dossier-cite {
+    font-family: ui-monospace, monospace;
+    font-size: 2.2cqi;
+    color: #f43f5e;
+    opacity: 0.85;
+  }
+  .dossier-foot {
+    padding: 1.6cqi 2.6cqi;
+    font-family: ui-monospace, monospace;
+    font-size: 2.2cqi;
+    color: #64748b;
+    border-top: 1px solid rgba(71, 85, 105, 0.35);
+    text-align: center;
+  }
+</style>
