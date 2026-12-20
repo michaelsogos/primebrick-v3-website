@@ -57,11 +57,28 @@ describe('EN invariance — extraction must not change what English visitors rea
   // estimate label made symmetric ×6. The cto baseline was re-captured the same
   // day after its own accounting: 2 fragments, the VPAT self-scan truth frame
   // (compliance lane commit e32cc72) — zero unexplained drift. The other three
+  // cto is likewise absent since 2026-12-20: the deep-treatment canonization
+  // merged the seven proof sections into the page and cured the fabrications
+  // (feature-website-cto-deep-treatment) — byte-exactness is owned by
+  // cto-canonical.spec.ts. The drift was accounted fragment-by-fragment before
+  // withdrawal: +248 fragments for the seven ratified proof sections (user
+  // binding "senza perdere niente"), -36 removed and every one a ratified truth
+  // cure: the invented ROI table dies whole (year-1 savings $212k–$520k
+  // fabricated, compliance-prep-zero overclaim, asymmetric unlabeled
+  // time-to-market — replaced by the honest sourced math of proof 7), the
+  // industry-avg-6-weeks benchmark dies ×1 metric, the present-tense
+  // multi-tenancy card claim rewritten to capability-today/enforcement-planned
+  // per user doctrine 2026-12-20, multi-region and K8s claims limed to
+  // anywhere-Docker-runs ×3, onboarding-in-hours replaced by the honest
+  // conventions argument ×2, the fabricated community beneficiaries killed ×2,
+  // the generator myth in FAQ F2 corrected ×1, multi-cloud-deploy and ADRs
+  // chips killed (unverifiable) — the multi-tenancy chip STAYS because the
+  // capability is production truth per the same doctrine. Zero unexplained drift.
   // keep full invariance; their baselines were deliberately re-captured after the
   // drift was accounted fragment-by-fragment: +16 compliance megamenu nav entries
   // (committed lane work), -2 quote fragments per page (invented testimonial —
   // user decision 2026-12-19, scope all-5). Zero unexplained drift.
-  for (const { key } of personas.filter((p) => p.key !== 'developer' && p.key !== 'soc-team' && p.key !== 'visionary-entrepreneur')) {
+  for (const { key } of personas.filter((p) => p.key !== 'developer' && p.key !== 'soc-team' && p.key !== 'visionary-entrepreneur' && p.key !== 'cto')) {
     test(`/en/use-cases/${key}/ visible text identical to pre-extraction baseline`, async () => {
       const baseline = JSON.parse(readFileSync(`specs/fixtures/persona-${key}-en-baseline.json`, 'utf8')) as {
         fragments: string[];

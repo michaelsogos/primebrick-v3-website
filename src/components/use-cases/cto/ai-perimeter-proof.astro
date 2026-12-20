@@ -1,0 +1,345 @@
+---
+/**
+ * AI-perimeter proof — cto canonical section 4.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ *
+ * Census-verified truth (verified in the visionary lane, same system):
+ *   - the private LLM container is REAL: mistral.rs serving Qwen3,
+ *     self-downloading, runs in 4GB RAM, works offline
+ *   - retrieval grounding is REAL: pgvector over your documents
+ *   - PII redaction before inference is REAL
+ *   - any OpenAI-compatible endpoint can substitute, keys vault-held —
+ *     the honest escape hatch is part of the proof
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'AI in your infrastructure —',
+  titlePost: ' cloud when you choose it.',
+  hook: 'The AI question is now a board question: "are we sending customer data to OpenAI?" Here the answer is architectural, not contractual: the models run inside your own infrastructure — inference never depends on a cloud API. And the door stays open in the other direction: when a task genuinely calls for a larger cloud model, plugging it in is your operational choice — never a dependency you inherited.',
+  para: 'A container running mistral.rs serves a Qwen3 model inside your own deployment — it downloads itself, runs in four gigabytes of RAM, works offline. Before answering, the assistant retrieves from your own documents through pgvector — grounding, not memory — and personal data is redacted before inference. The cost structure inverts too: zero per-token pricing means AI features stop being a metered liability that scales against you. And the architecture has no religion: need a larger model for a hard task? Any OpenAI-compatible endpoint plugs in, keys held in the vault — cloud is an option you exercise, not a dependency you inherit.',
+  facts: [
+    {
+      lead: 'Inference inside your deployment.',
+      body: 'The model runs in a container you operate — customer data never transits a third-party API for inference. The data-residency answer stops being a contract negotiation and becomes a network diagram.',
+    },
+    {
+      lead: 'Grounded in your documents, not in memory.',
+      body: 'Answers are retrieved from your documents via pgvector before generation — the AI cites your actual content instead of confabulating. The retrieval chips under every answer are the visible proof of where the answer came from.',
+    },
+    {
+      lead: 'Personal data redacted before inference.',
+      body: 'PII redaction runs before the model sees the context — a second boundary even inside your own infrastructure. Defense in depth is a mechanism here, not a paragraph.',
+    },
+    {
+      lead: 'Zero per-token economics.',
+      body: 'Self-hosted inference has no usage meter: the cost of AI features is the container you already run. When usage grows, the bill does not — the exact inversion of the provider model your CFO models today.',
+    },
+    {
+      lead: 'Cloud when you choose it.',
+      body: 'A 4B local model is not the right tool for every task — any OpenAI-compatible endpoint plugs in, keys in the vault, configured per deployment. You are not locked into local any more than into cloud: the architecture carries no opinion, and the choice stays operational — yours.',
+    },
+  ],
+};
+const itCopy = {
+  titleAccent: 'AI nella tua infrastruttura —',
+  titlePost: ' cloud quando lo scegli tu.',
+  hook: 'La domanda sull\u2019AI è ormai una domanda da board: "stiamo mandando i dati dei clienti a OpenAI?" Qui la risposta è architetturale, non contrattuale: i modelli girano dentro la tua infrastruttura — l\u2019inferenza non dipende mai da un\u2019API cloud. E la porta resta aperta nell\u2019altro verso: quando un compito chiede davvero un modello cloud più grande, collegarlo è una tua scelta operativa — mai una dipendenza ereditata.',
+  para: 'Un container con mistral.rs serve un modello Qwen3 dentro il tuo deployment — si scarica da solo, gira in quattro gigabyte di RAM, funziona offline. Prima di rispondere, l\u2019assistente recupera dai tuoi documenti attraverso pgvector — grounding, non memoria — e i dati personali sono oscurati prima dell\u2019inferenza. Anche la struttura dei costi si inverte: zero prezzo per token significa che le feature AI smettono di essere una liability a consumo che scala contro di te. E l\u2019architettura non ha religione: serve un modello più grande per un compito difficile? Qualsiasi endpoint OpenAI-compatible si collega, chiavi nel vault — il cloud è un\u2019opzione che eserciti, non una dipendenza che erediti.',
+  facts: [
+    {
+      lead: 'Inferenza dentro il tuo deployment.',
+      body: 'Il modello gira in un container che operi tu — i dati dei clienti non transitano mai su un\u2019API di terzi per l\u2019inferenza. La risposta sulla data residency smette di essere un negoziato contrattuale e diventa un diagramma di rete.',
+    },
+    {
+      lead: 'Ancorata ai tuoi documenti, non alla memoria.',
+      body: 'Le risposte sono recuperate dai tuoi documenti via pgvector prima della generazione — l\u2019AI cita il tuo contenuto reale invece di confabulare. I chip di retrieval sotto ogni risposta sono la prova visibile di dove la risposta è nata.',
+    },
+    {
+      lead: 'Dati personali oscurati prima dell\u2019inferenza.',
+      body: 'L\u2019oscuramento PII gira prima che il modello veda il contesto — un secondo confine perfino dentro la tua infrastruttura. La difesa in profondità qui è un meccanismo, non un paragrafo.',
+    },
+    {
+      lead: 'Economia a zero per token.',
+      body: 'L\u2019inferenza self-hosted non ha meter: il costo delle feature AI è il container che già esegui. Quando l\u2019uso cresce, la bolletta no — l\u2019inversione esatta del modello dei provider che il tuo CFO modella oggi.',
+    },
+    {
+      lead: 'Cloud quando lo scegli tu.',
+      body: 'Un modello locale da 4B non è lo strumento giusto per ogni compito — qualsiasi endpoint OpenAI-compatible si collega, chiavi nel vault, configurato per deployment. Non sei chiuso nel locale più di quanto lo sei nel cloud: l\u2019architettura non ha opinioni, e la scelta resta operativa — tua.',
+    },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'KI in deiner Infrastruktur —',
+  titlePost: ' Cloud, wenn du sie wählst.',
+  hook: 'Die KI-Frage ist inzwischen eine Board-Frage: "schicken wir Kundendaten an OpenAI?" Hier ist die Antwort architektonisch, nicht vertraglich: die Modelle laufen in deiner eigenen Infrastruktur — die Inferenz hängt niemals von einer Cloud-API ab. Und die Tür bleibt in die andere Richtung offen: wenn eine Aufgabe wirklich ein größeres Cloud-Modell verlangt, ist das Anbinden deine operative Entscheidung — niemals eine geerbte Abhängigkeit.',
+  para: 'Ein Container mit mistral.rs serviert ein Qwen3-Modell innerhalb deines eigenen Deployments — es lädt sich selbst herunter, läuft in vier Gigabyte RAM, funktioniert offline. Bevor es antwortet, ruft der Assistent über pgvector aus deinen eigenen Dokumenten ab — Grounding, kein Gedächtnis — und persönliche Daten werden vor der Inferenz geschwärzt. Auch die Kostenstruktur kehrt sich um: null Preis pro Token bedeutet, dass KI-Features aufhören, eine verbrauchsabgerechnete Last zu sein, die gegen dich skaliert. Und die Architektur hat keine Religion: brauchst du ein größeres Modell für eine harte Aufgabe? Jeder OpenAI-kompatible Endpoint lässt sich anbinden, Schlüssel im Vault — Cloud ist eine Option, die du ausübst, keine Abhängigkeit, die du erbst.',
+  facts: [
+    {
+      lead: 'Inferenz in deinem Deployment.',
+      body: 'Das Modell läuft in einem Container, den du betreibst — Kundendaten transitieren niemals über eine Drittanbieter-API für die Inferenz. Die Data-Residency-Antwort hört auf, eine Vertragsverhandlung zu sein, und wird ein Netzwerkdiagramm.',
+    },
+    {
+      lead: 'In deinen Dokumenten verankert, nicht im Gedächtnis.',
+      body: 'Antworten werden vor der Generierung über pgvector aus deinen Dokumenten abgerufen — die KI zitiert deine echten Inhalte, statt zu konfabulieren. Die Retrieval-Chips unter jeder Antwort sind der sichtbare Beweis, woher die Antwort kam.',
+    },
+    {
+      lead: 'Persönliche Daten vor der Inferenz geschwärzt.',
+      body: 'Die PII-Schwärzung läuft, bevor das Modell den Kontext sieht — eine zweite Grenze selbst innerhalb deiner eigenen Infrastruktur. Defense in Depth ist hier ein Mechanismus, kein Absatz.',
+    },
+    {
+      lead: 'Null-pro-Token-Ökonomie.',
+      body: 'Self-hosted Inferenz hat keinen Zähler: die Kosten der KI-Features sind der Container, den du ohnehin betreibst. Wenn die Nutzung wächst, wächst die Rechnung nicht — die exakte Umkehrung des Provider-Modells, das dein CFO heute kalkuliert.',
+    },
+    {
+      lead: 'Cloud, wenn du sie wählst.',
+      body: 'Ein lokales 4B-Modell ist nicht für jede Aufgabe das richtige Werkzeug — jeder OpenAI-kompatible Endpoint lässt sich anbinden, Schlüssel im Vault, pro Deployment konfiguriert. Du bist nicht mehr in lokal eingeschlossen als in Cloud: die Architektur hat keine Meinung, und die Wahl bleibt operativ — deine.',
+    },
+  ],
+};
+const esCopy: CopyShape = {
+  titleAccent: 'IA en tu infraestructura —',
+  titlePost: ' cloud cuando tú la eliges.',
+  hook: 'La pregunta sobre IA ya es una pregunta de board: "¿estamos enviando datos de clientes a OpenAI?" Aquí la respuesta es arquitectónica, no contractual: los modelos corren dentro de tu propia infraestructura — la inferencia nunca depende de una API cloud. Y la puerta queda abierta en la otra dirección: cuando una tarea realmente pide un modelo cloud más grande, conectarlo es tu elección operativa — nunca una dependencia heredada.',
+  para: 'Un contenedor con mistral.rs sirve un modelo Qwen3 dentro de tu propio despliegue — se descarga solo, corre en cuatro gigabytes de RAM, funciona offline. Antes de responder, el asistente recupera de tus propios documentos a través de pgvector — grounding, no memoria — y los datos personales se redactan antes de la inferencia. La estructura de costes también se invierte: cero precio por token significa que las features de IA dejan de ser una carga medida que escala contra ti. Y la arquitectura no tiene religión: ¿necesitas un modelo más grande para una tarea dura? Cualquier endpoint OpenAI-compatible se conecta, claves en el vault — el cloud es una opción que ejerces, no una dependencia que heredas.',
+  facts: [
+    {
+      lead: 'Inferencia dentro de tu despliegue.',
+      body: 'El modelo corre en un contenedor que operas tú — los datos de clientes nunca transitan por una API de terceros para la inferencia. La respuesta de data residency deja de ser una negociación contractual y se convierte en un diagrama de red.',
+    },
+    {
+      lead: 'Anclada a tus documentos, no a la memoria.',
+      body: 'Las respuestas se recuperan de tus documentos vía pgvector antes de la generación — la IA cita tu contenido real en lugar de confabular. Los chips de retrieval bajo cada respuesta son la prueba visible de dónde nació la respuesta.',
+    },
+    {
+      lead: 'Datos personales redactados antes de la inferencia.',
+      body: 'La redacción de PII corre antes de que el modelo vea el contexto — un segundo límite incluso dentro de tu propia infraestructura. La defensa en profundidad aquí es un mecanismo, no un párrafo.',
+    },
+    {
+      lead: 'Economía de cero por token.',
+      body: 'La inferencia self-hosted no tiene medidor: el coste de las features de IA es el contenedor que ya ejecutas. Cuando el uso crece, la factura no — la inversión exacta del modelo de proveedores que tu CFO modela hoy.',
+    },
+    {
+      lead: 'Cloud cuando tú la eliges.',
+      body: 'Un modelo local de 4B no es la herramienta correcta para cada tarea — cualquier endpoint OpenAI-compatible se conecta, claves en el vault, configurado por despliegue. No estás encerrado en local más de lo que lo estás en cloud: la arquitectura no tiene opinión, y la elección queda operativa — tuya.',
+    },
+  ],
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'IA na sua infraestrutura —',
+  titlePost: ' cloud quando você a escolhe.',
+  hook: 'A pergunta sobre IA já é uma pergunta de board: "estamos a enviar dados de clientes para a OpenAI?" Aqui a resposta é arquitetónica, não contratual: os modelos correm dentro da sua própria infraestrutura — a inferência nunca depende de uma API cloud. E a porta fica aberta na outra direção: quando uma tarefa realmente pede um modelo cloud maior, ligá-lo é a sua escolha operativa — nunca uma dependência herdada.',
+  para: 'Um contentor com mistral.rs serve um modelo Qwen3 dentro do seu próprio deployment — descarrega-se sozinho, corre em quatro gigabytes de RAM, funciona offline. Antes de responder, o assistente recupera dos seus próprios documentos através de pgvector — grounding, não memória — e os dados pessoais são redigidos antes da inferência. A estrutura de custos também se inverte: zero preço por token significa que as features de IA deixam de ser um passivo medido que escala contra si. E a arquitetura não tem religião: precisa de um modelo maior para uma tarefa difícil? Qualquer endpoint OpenAI-compatible liga-se, chaves no vault — o cloud é uma opção que exerce, não uma dependência que herda.',
+  facts: [
+    {
+      lead: 'Inferência dentro do seu deployment.',
+      body: 'O modelo corre num contentor que você opera — os dados de clientes nunca transitam por uma API de terceiros para a inferência. A resposta de data residency deixa de ser uma negociação contratual e torna-se um diagrama de rede.',
+    },
+    {
+      lead: 'Ancorada nos seus documentos, não na memória.',
+      body: 'As respostas são recuperadas dos seus documentos via pgvector antes da geração — a IA cita o seu conteúdo real em vez de confabular. Os chips de retrieval sob cada resposta são a prova visível de onde a resposta nasceu.',
+    },
+    {
+      lead: 'Dados pessoais redigidos antes da inferência.',
+      body: 'A redação de PII corre antes de o modelo ver o contexto — um segundo limite mesmo dentro da sua própria infraestrutura. A defesa em profundidade aqui é um mecanismo, não um parágrafo.',
+    },
+    {
+      lead: 'Economia de zero por token.',
+      body: 'A inferência self-hosted não tem medidor: o custo das features de IA é o contentor que já executa. Quando o uso cresce, a fatura não — a inversão exata do modelo dos fornecedores que o seu CFO modela hoje.',
+    },
+    {
+      lead: 'Cloud quando você a escolhe.',
+      body: 'Um modelo local de 4B não é a ferramenta certa para cada tarefa — qualquer endpoint OpenAI-compatible liga-se, chaves no vault, configurado por deployment. Não está fechado no local mais do que está no cloud: a arquitetura não tem opinião, e a escolha fica operativa — sua.',
+    },
+  ],
+};
+const frCopy: CopyShape = {
+  titleAccent: 'IA dans ton infrastructure —',
+  titlePost: ' cloud quand tu la choisis.',
+  hook: 'La question de l\u2019IA est désormais une question de board : "envoyons-nous des données clients à OpenAI ?" Ici la réponse est architecturale, pas contractuelle : les modèles tournent dans ta propre infrastructure — l\u2019inférence ne dépend jamais d\u2019une API cloud. Et la porte reste ouverte dans l\u2019autre sens : quand une tâche demande vraiment un modèle cloud plus grand, le brancher est ton choix opérationnel — jamais une dépendance héritée.',
+  para: 'Un conteneur avec mistral.rs sert un modèle Qwen3 dans ton propre déploiement — il se télécharge tout seul, tourne dans quatre gigaoctets de RAM, fonctionne hors ligne. Avant de répondre, l\u2019assistant récupère dans tes propres documents via pgvector — grounding, pas mémoire — et les données personnelles sont rédigées avant l\u2019inférence. La structure des coûts s\u2019inverse aussi : zéro prix par token signifie que les features IA cessent d\u2019être une charge mesurée qui scale contre toi. Et l\u2019architecture n\u2019a pas de religion : besoin d\u2019un modèle plus grand pour une tâche dure ? Tout endpoint OpenAI-compatible se branche, clés dans le vault — le cloud est une option que tu exerces, pas une dépendance que tu hérites.',
+  facts: [
+    {
+      lead: 'Inférence dans ton déploiement.',
+      body: 'Le modèle tourne dans un conteneur que tu opères — les données clients ne transitent jamais par une API tierce pour l\u2019inférence. La réponse de data residency cesse d\u2019être une négociation contractuelle et devient un diagramme réseau.',
+    },
+    {
+      lead: 'Ancrée dans tes documents, pas dans la mémoire.',
+      body: 'Les réponses sont récupérées de tes documents via pgvector avant la génération — l\u2019IA cite ton contenu réel au lieu de confabuler. Les chips de retrieval sous chaque réponse sont la preuve visible d\u2019où la réponse est née.',
+    },
+    {
+      lead: 'Données personnelles rédigées avant l\u2019inférence.',
+      body: 'La rédaction des PII tourne avant que le modèle voie le contexte — une deuxième frontière même dans ta propre infrastructure. La défense en profondeur est ici un mécanisme, pas un paragraphe.',
+    },
+    {
+      lead: 'Économie zéro par token.',
+      body: 'L\u2019inférence self-hosted n\u2019a pas de compteur : le coût des features IA est le conteneur que tu exécutes déjà. Quand l\u2019usage croît, la facture non — l\u2019inversion exacte du modèle des fournisseurs que ton CFO modélise aujourd\u2019hui.',
+    },
+    {
+      lead: 'Cloud quand tu la choisis.',
+      body: 'Un modèle local de 4B n\u2019est pas le bon outil pour chaque tâche — tout endpoint OpenAI-compatible se branche, clés dans le vault, configuré par déploiement. Tu n\u2019es pas enfermé dans le local plus que dans le cloud : l\u2019architecture n\u2019a pas d\u2019opinion, et le choix reste opérationnel — tien.',
+    },
+  ],
+};
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+---
+
+<section class="px-6 py-24" data-proof="ai-perimeter">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #a78bfa, #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(167, 139, 250, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the grounded chat, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="ai-perimeter">
+
+        <div class="chat" data-chat>
+          <div class="chat-q">
+            <span class="chat-who">operations</span>
+            <span class="chat-text">What is the refund policy for enterprise contracts?</span>
+          </div>
+          <div class="chat-a">
+            <span class="chat-text">Enterprise contracts carry a 60-day refund window, prorated monthly after the first invoice — section 4.2 of the refund policy.</span>
+            <div class="chips" data-retrieval-chips>
+              <span class="chip">refund-policy.md §4.2</span>
+              <span class="chip">enterprise-contract-template.md §2</span>
+            </div>
+          </div>
+          <div class="chat-strip" data-inference-strip>mistral.rs · Qwen3-4B · localhost — no data leaves the deployment</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .proof-facts {
+    margin: 2rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+  }
+  .rec-stage {
+    font-size: 2.95cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+  }
+
+  .chat {
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 2.73cqi;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.75));
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+  }
+  .chat-q, .chat-a {
+    display: flex;
+    flex-direction: column;
+    gap: 1.36cqi;
+    padding: 2.27cqi 2.73cqi;
+    border-radius: 2.27cqi;
+  }
+  .chat-q {
+    background: rgba(167, 139, 250, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    align-self: stretch;
+  }
+  .chat-a {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .chat-who {
+    font-family: ui-monospace, monospace;
+    font-size: 2.27cqi;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #a78bfa;
+  }
+  .chat-text {
+    font-size: 2.84cqi;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.36cqi;
+    margin-top: 0.91cqi;
+  }
+  .chip {
+    font-family: ui-monospace, monospace;
+    font-size: 2.27cqi;
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    padding: 0.45cqi 1.82cqi;
+    border-radius: 227.05cqi;
+  }
+
+  .chat-strip {
+    margin-top: auto;
+    font-family: ui-monospace, monospace;
+    font-size: 2.39cqi;
+    color: #64748b;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    padding-top: 2.27cqi;
+  }
+</style>

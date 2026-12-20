@@ -11,11 +11,6 @@ export interface CtoPageCopy {
     metrics: Array<{ label: string; value: string; note: string }>;
   };
   changes: Array<{ title: string; body: string; icon: string }>;
-  roi: {
-    title: string;
-    headers: { item: string; before: string; primebrick: string };
-    rows: Array<{ item: string; before: string; primebrick: string }>;
-  };
   riskMatrix: {
     title: string;
     cards: Array<{ title: string; before: string; primebrick: string }>;
@@ -42,7 +37,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
     executive: {
       comment: '// Executive overview',
       metrics: [
-        { label: 'Time to first deploy', value: '2 days', note: 'vs. industry avg 6 weeks' },
+        { label: 'Time to first deploy', value: 'Hours', note: 'docker compose — documented setup' },
         { label: 'License cost', value: '$0', note: 'MIT, no royalties' },
         { label: 'Compliance coverage', value: 'ISO + NIS2', note: 'auto-scanned' },
         { label: 'Vendor lock-in', value: 'Zero', note: 'self-hostable' },
@@ -52,7 +47,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Ship faster without a platform team',
         icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
-        body: 'Auth, RBAC, multi-tenancy, observability and compliance scanning are already built. Your product team ships features from day one, not infrastructure. No need to hire a dedicated platform team before you can ship product.',
+        body: 'Auth, RBAC, observability and compliance scanning are already built — and the multi-tenant machinery is production code: organizations are first-class entities and the tenant key rides every request, with automatic data-layer enforcement on the engineered roadmap. Your product team ships features from day one, not infrastructure.',
       },
       {
         title: 'De-risk vendor choices',
@@ -67,7 +62,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Scale from MVP to enterprise',
         icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
-        body: 'Start with a single container on a laptop. Move to multi-instance, multi-region, or on-prem without changing application code. The same codebase runs at every stage of your company\'s growth. You never face a "we outgrew our framework" rewrite.',
+        body: 'Start with a single container on a laptop. Move to multi-instance or on-prem without changing application code — anywhere Docker runs. The same codebase runs at every stage of your company\'s growth. You never face a "we outgrew our framework" rewrite.',
       },
       {
         title: 'Own your data, own your IP',
@@ -77,7 +72,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Hire for potential, not for internal framework knowledge',
         icon: '<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
-        body: 'Onboarding in hours, not weeks, means you can hire for business knowledge and engineering judgment, not for "has memorized our internal framework." You expand the talent pool instead of narrowing it.',
+        body: 'Documented conventions and a public, inspectable codebase mean new hires read the same code you ship — hire for business knowledge and engineering judgment, not for framework memorization. You expand the talent pool instead of narrowing it.',
       },
       {
         title: 'Budget predictability',
@@ -85,35 +80,11 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
         body: 'No per-seat, no per-request, no surprise pricing. The MIT license means your cost is the infrastructure you choose to run it on, and that\'s it. As you scale from 10 users to 10,000, your license cost stays at zero.',
       },
       {
-        title: 'Open source means the community fixes things',
+        title: 'Open source means fixes in the open',
         icon: '<path d="M17 8l4 4m0 0l-4 4m4-4H3"/>',
-        body: 'Public code, public issues, public ADRs. Security vulnerabilities are found and fixed in the open, not hidden behind a vendor\'s support ticket SLA. You benefit from every team that uses Primebrick before you.',
+        body: 'Public code, public issues. Security vulnerabilities are found and fixed in the open, not hidden behind a vendor\'s support ticket SLA — you read the fix yourself instead of trusting a bulletin.',
       },
     ],
-    roi: {
-      title: 'ROI breakdown',
-      headers: { item: 'Item', before: 'Before (DIY or proprietary)', primebrick: 'With Primebrick' },
-      rows: [
-        {
-          item: 'Platform team (2 FTE)',
-          before: `$200k–$400k / year (US)<br>€100k–€200k / year (EU)`,
-          primebrick: '$0 — not needed',
-        },
-        {
-          item: 'License fees',
-          before: `$10–$100 / user / month<br>(10–100 users = $1k–$10k / mo)`,
-          primebrick: '$0 — MIT license',
-        },
-        { item: 'Auth + RBAC build', before: '2–4 sprints', primebrick: '0 — ships with framework' },
-        { item: 'Compliance prep', before: '4–8 weeks consultant', primebrick: '0 — auto-generated' },
-        { item: 'Time to market', before: '8–16 weeks', primebrick: '2–5 days' },
-        {
-          item: 'Year-1 savings',
-          before: '~$212k–$520k + 3 months delay',
-          primebrick: '~$212k–$520k saved, ship in days',
-        },
-      ],
-    },
     riskMatrix: {
       title: 'Risk matrix',
       cards: [
@@ -130,12 +101,12 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
         {
           title: 'Scaling risk',
           before: 'Before: Rewrite when you outgrow the framework or the vendor\'s plan.',
-          primebrick: 'With Primebrick: Same code from laptop to K8s to multi-region. Config change, not rewrite.',
+          primebrick: 'With Primebrick: Same code from laptop to production, anywhere Docker runs. Config change, not rewrite.',
         },
         {
           title: 'Talent risk',
           before: 'Before: Hiring people who know your internal framework narrows the pool.',
-          primebrick: 'With Primebrick: Documented conventions, onboarding in hours, wider talent pool.',
+          primebrick: 'With Primebrick: Documented conventions and public code — the talent pool stays wide.',
         },
         {
           title: 'Data sovereignty risk',
@@ -185,9 +156,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       'VPAT accessibility',
       'Passkeys / MFA',
       'Self-hostable',
-      'Multi-cloud deploy',
       'OpenTelemetry',
-      'ADRs',
       'Terraform templates',
       'Docker / K8s',
       'pgvector',
@@ -200,7 +169,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       },
       {
         q: 'What if Primebrick the project disappears?',
-        a: 'You still have the code. The MIT license is irrevocable — once it\'s published under MIT, it stays MIT. If the maintainers stop working on it, you can fork it, maintain it yourself, or hire someone to maintain it. The code it generated for your app still runs.',
+        a: 'You still have the code. The MIT license is irrevocable — once it\'s published under MIT, it stays MIT. If the maintainers stop working on it, you can fork it, maintain it yourself, or hire someone to maintain it. The applications you built on it keep running — the framework is code you ship, not a service you rent.',
       },
       {
         q: 'How do you handle accessibility compliance?',
@@ -231,7 +200,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
     executive: {
       comment: '// Panoramica executive',
       metrics: [
-        { label: 'Tempo al primo deploy', value: '2 giorni', note: 'contro una media di settore di 6 settimane' },
+        { label: 'Tempo al primo deploy', value: 'Ore', note: 'docker compose — setup documentato' },
         { label: 'Costo di licenza', value: '$0', note: 'MIT, zero royalty' },
         { label: 'Copertura compliance', value: 'ISO + NIS2', note: 'scansione automatica' },
         { label: 'Vendor lock-in', value: 'Zero', note: 'self-hosted' },
@@ -241,7 +210,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Rilascia più in fretta senza un platform team',
         icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
-        body: 'Auth, RBAC, multi-tenancy, osservabilità e scansione di compliance sono già integrate. Il tuo product team rilascia funzionalità dal giorno uno, non infrastruttura. Non devi assumere un platform team dedicato prima di poter rilasciare il prodotto.',
+        body: "Auth, RBAC, osservabilità e scansione di compliance sono già integrate — e il machinery multi-tenant è codice di produzione: le organizzazioni sono entità di prima classe e la chiave tenant viaggia in ogni richiesta, con l'enforcement automatico nel data layer in roadmap ingegnerizzata. Il tuo product team rilascia funzionalità dal giorno uno, non infrastruttura.",
       },
       {
         title: 'Riduci il rischio dei vendor',
@@ -256,7 +225,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: "Scala dal MVP all'enterprise",
         icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
-        body: 'Parti da un singolo container su un laptop. Passa a un setup multi-istanza, multi-region o on-prem senza cambiare il codice applicativo. Lo stesso codebase gira a ogni stadio di crescita della tua azienda. Non ti troverai mai a riscrivere tutto perché "il framework non scala più".',
+        body: 'Parti da un singolo container su un laptop. Passa a un setup multi-istanza o on-prem senza cambiare il codice applicativo — ovunque giri Docker. Lo stesso codebase gira a ogni stadio di crescita della tua azienda. Non ti troverai mai a riscrivere tutto perché "il framework non scala più".',
       },
       {
         title: 'Dati e IP restano tuoi',
@@ -266,7 +235,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Assumi per il potenziale, non per la conoscenza del framework interno',
         icon: '<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
-        body: "L'onboarding in ore, non settimane, significa poter assumere per conoscenza del business e maturità ingegneristica, non perché qualcuno ha memorizzato il nostro framework interno. Allarghi il bacino di talenti invece di restringerlo.",
+        body: 'Convenzioni documentate e un codebase pubblico e ispezionabile significano che i nuovi assunti leggono lo stesso codice che distribuisci — assumi per conoscenza del business e maturità ingegneristica, non per memorizzazione del framework. Allarghi il bacino di talenti invece di restringerlo.',
       },
       {
         title: 'Prevedibilità del budget',
@@ -274,35 +243,11 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
         body: "Nessun costo per utente, nessun costo per richiesta, nessuna sorpresa sui prezzi. La licenza MIT significa che il tuo costo è solo l'infrastruttura su cui scegli di farlo girare. Quando passi da 10 a 10,000 utenti, il costo di licenza resta zero.",
       },
       {
-        title: "Con l'open source, la community risolve",
+        title: 'Open source: le correzioni avvengono in pubblico',
         icon: '<path d="M17 8l4 4m0 0l-4 4m4-4H3"/>',
-        body: 'Codice pubblico, issue pubbliche, ADR pubblici. Le vulnerabilità di sicurezza vengono individuate e corrette in pubblico, non nascoste dietro lo SLA di un ticket di supporto del vendor. Raccogli i frutti del lavoro di ogni team che ha usato Primebrick prima di te.',
+        body: "Codice pubblico, issue pubbliche. Le vulnerabilità di sicurezza vengono individuate e corrette in pubblico, non nascoste dietro lo SLA di un ticket di supporto del vendor — leggi la correzione direttamente invece di fidarti di un bollettino.",
       },
     ],
-    roi: {
-      title: 'Il ROI nel dettaglio',
-      headers: { item: 'Voce', before: 'Prima (fai da te o proprietario)', primebrick: 'Con Primebrick' },
-      rows: [
-        {
-          item: 'Platform team (2 FTE)',
-          before: '$200k–$400k / anno (US)<br>€100k–€200k / anno (EU)',
-          primebrick: '$0 — non necessario',
-        },
-        {
-          item: 'Costi di licenza',
-          before: '$10–$100 / utente / mese<br>(10–100 utenti = $1k–$10k / mese)',
-          primebrick: '$0 — licenza MIT',
-        },
-        { item: 'Sviluppo auth + RBAC', before: '2–4 sprint', primebrick: '0 — già nel framework' },
-        { item: 'Preparazione compliance', before: '4–8 settimane di consulenza', primebrick: '0 — generata automaticamente' },
-        { item: 'Time to market', before: '8–16 settimane', primebrick: '2–5 giorni' },
-        {
-          item: 'Risparmio del primo anno',
-          before: '~$212k–$520k + 3 mesi di ritardo',
-          primebrick: '~$212k–$520k risparmiati, con rilascio in pochi giorni',
-        },
-      ],
-    },
     riskMatrix: {
       title: 'Matrice del rischio',
       cards: [
@@ -319,12 +264,12 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
         {
           title: 'Rischio di scalabilità',
           before: 'Prima: riscrivi quando superi il framework o il piano del vendor.',
-          primebrick: 'Con Primebrick: stesso codice dal laptop a K8s fino al deploy multi-region. Cambio di config, non riscrittura.',
+          primebrick: 'Con Primebrick: stesso codice dal laptop alla produzione, ovunque giri Docker. Cambio di config, non riscrittura.',
         },
         {
           title: 'Rischio talenti',
           before: 'Prima: assumere persone che conoscono il tuo framework interno restringe il bacino.',
-          primebrick: 'Con Primebrick: convenzioni documentate, onboarding in ore, bacino di talenti più ampio.',
+          primebrick: 'Con Primebrick: convenzioni documentate e codice pubblico — il bacino di talenti resta ampio.',
         },
         {
           title: 'Rischio sulla sovranità dei dati',
@@ -374,9 +319,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       'Accessibilità VPAT',
       'Passkeys / MFA',
       'Self-hosted',
-      'Deploy multi-cloud',
       'OpenTelemetry',
-      'ADR',
       'Template Terraform',
       'Docker / K8s',
       'pgvector',
@@ -389,7 +332,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       },
       {
         q: 'E se il progetto Primebrick sparisse?',
-        a: 'Hai comunque il codice. La licenza MIT è irrevocabile — una volta pubblicato sotto MIT, resta MIT. Se i maintainer smettessero di lavorarci, puoi farne un fork, mantenerlo in autonomia o assumere qualcuno che lo mantenga. Il codice che Primebrick ha generato per la tua app continua a funzionare.',
+        a: 'Hai comunque il codice. La licenza MIT è irrevocabile — una volta pubblicato sotto MIT, resta MIT. Se i maintainer smettessero di lavorarci, puoi farne un fork, mantenerlo in autonomia o assumere qualcuno che lo mantenga. Le applicazioni che hai costruito su Primebrick continuano a funzionare — il framework è codice che distribuisci, non un servizio che affitti.',
       },
       {
         q: "Come gestite la compliance sull'accessibilità?",
@@ -420,7 +363,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
     executive: {
       comment: '// Executive-Überblick',
       metrics: [
-        { label: 'Zeit bis zum ersten Deploy', value: '2 Tage', note: 'gegenüber 6 Wochen Branchenschnitt' },
+        { label: 'Zeit bis zum ersten Deploy', value: 'Stunden', note: 'docker compose — dokumentiertes Setup' },
         { label: 'Lizenzkosten', value: '$0', note: 'MIT, keine Lizenzgebühren' },
         { label: 'Compliance-Abdeckung', value: 'ISO + NIS2', note: 'automatisch gescannt' },
         { label: 'Vendor-Lock-in', value: 'Null', note: 'self-hosted' },
@@ -430,7 +373,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Liefere schneller aus, ohne ein Platform Team',
         icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
-        body: 'Auth, RBAC, Multi-tenancy, Observability und Compliance-Scanning sind bereits eingebaut. Dein Product Team liefert vom ersten Tag an Features statt Infrastruktur. Du musst kein dediziertes Platform Team einstellen, bevor du dein Produkt ausliefern kannst.',
+        body: 'Auth, RBAC, Observability und Compliance-Scanning sind bereits eingebaut — und die Multi-Tenant-Machinery ist Produktionscode: Organisationen sind First-Class-Entities und der Tenant-Key reist in jeder Anfrage mit, mit automatischer Data-Layer-Erzwingung auf der ingenieurmäßig geplanten Roadmap. Dein Product Team liefert vom ersten Tag an Features statt Infrastruktur.',
       },
       {
         title: 'Reduziere das Risiko von Vendor-Entscheidungen',
@@ -445,7 +388,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Skaliere vom MVP zum Enterprise',
         icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
-        body: 'Beginne mit einem einzigen Container auf einem Laptop. Wechsle zu multi-instance, multi-region oder on-prem, ohne den Anwendungscode zu ändern. Derselbe Code läuft in jeder Wachstumsphase deines Unternehmens. Du wirst nie alles neu schreiben müssen, weil „unser Framework nicht mehr skaliert“.',
+        body: 'Beginne mit einem einzigen Container auf einem Laptop. Wechsle zu Multi-Instance oder On-Prem, ohne den Anwendungscode zu ändern — überall, wo Docker läuft. Derselbe Code läuft in jeder Wachstumsphase deines Unternehmens. Du stehst nie vor einem "wir sind aus dem Framework herausgewachsen"-Rewrite.',
       },
       {
         title: 'Deine Daten, deine IP',
@@ -455,7 +398,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Stelle für Potenzial ein, nicht für Kenntnisse deines internen Frameworks',
         icon: '<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
-        body: 'Onboarding in Stunden statt Wochen bedeutet, dass du für Domänenwissen und technisches Urteilsvermögen einstellen kannst, nicht dafür, ob jemand „unser internes Framework auswendig kann“. Du erweiterst den Talentpool, statt ihn zu verkleinern.',
+        body: 'Dokumentierte Konventionen und eine öffentliche, inspizierbare Codebasis bedeuten, dass Neueinstellungen denselben Code lesen, den du auslieferst — stelle für Domänenwissen und technisches Urteilsvermögen ein, nicht für Framework-Auswendiglernen. Du erweiterst den Talentpool, statt ihn zu verkleinern.',
       },
       {
         title: 'Budgetplanbarkeit',
@@ -463,35 +406,11 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
         body: 'Keine Kosten pro Seat, keine Kosten pro Request, keine Preisüberraschungen. Die MIT-Lizenz bedeutet: Deine Kosten sind die Infrastruktur, auf der du Primebrick laufen lässt — mehr nicht. Wenn du von 10 auf 10,000 Nutzer skalierst, bleiben deine Lizenzkosten bei null.',
       },
       {
-        title: 'Open Source bedeutet: Die Community löst Probleme',
+        title: 'Open Source heißt: Fixes passieren offen',
         icon: '<path d="M17 8l4 4m0 0l-4 4m4-4H3"/>',
-        body: 'Öffentlicher Code, öffentliche Issues, öffentliche ADRs. Sicherheitslücken werden offen gefunden und behoben, nicht hinter dem Support-Ticket-SLA eines Vendors versteckt. Du profitierst von jedem Team, das Primebrick vor dir nutzt.',
+        body: 'Öffentlicher Code, öffentliche Issues. Sicherheitslücken werden offen gefunden und behoben, nicht hinter dem Support-Ticket-SLA eines Vendors versteckt — du liest den Fix selbst, statt einem Bulletin zu vertrauen.',
       },
     ],
-    roi: {
-      title: 'ROI im Detail',
-      headers: { item: 'Position', before: 'Vorher (DIY oder proprietär)', primebrick: 'Mit Primebrick' },
-      rows: [
-        {
-          item: 'Platform Team (2 FTE)',
-          before: '$200k–$400k / Jahr (US)<br>€100k–€200k / Jahr (EU)',
-          primebrick: '$0 — nicht nötig',
-        },
-        {
-          item: 'Lizenzgebühren',
-          before: '$10–$100 / Nutzer / Monat<br>(10–100 Nutzer = $1k–$10k / Monat)',
-          primebrick: '$0 — MIT-Lizenz',
-        },
-        { item: 'Auth + RBAC entwickeln', before: '2–4 Sprints', primebrick: '0 — im Framework enthalten' },
-        { item: 'Compliance-Vorbereitung', before: '4–8 Wochen Beratung', primebrick: '0 — automatisch generiert' },
-        { item: 'Time to market', before: '8–16 Wochen', primebrick: '2–5 Tage' },
-        {
-          item: 'Einsparungen im Jahr 1',
-          before: '~$212k–$520k + 3 Monate Verzögerung',
-          primebrick: '~$212k–$520k gespart, Auslieferung in wenigen Tagen',
-        },
-      ],
-    },
     riskMatrix: {
       title: 'Risikomatrix',
       cards: [
@@ -508,12 +427,12 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
         {
           title: 'Skalierungsrisiko',
           before: 'Vorher: Rewrite, wenn du aus dem Framework oder dem Plan des Vendors herauswächst.',
-          primebrick: 'Mit Primebrick: derselbe Code vom Laptop bis K8s und multi-region. Config-Änderung, kein Rewrite.',
+          primebrick: 'Mit Primebrick: derselbe Code vom Laptop bis zur Produktion, überall wo Docker läuft. Config-Änderung, kein Rewrite.',
         },
         {
           title: 'Talentrisiko',
           before: 'Vorher: Menschen einzustellen, die dein internes Framework kennen, verkleinert den Pool.',
-          primebrick: 'Mit Primebrick: dokumentierte Konventionen, Onboarding in Stunden, größerer Talentpool.',
+          primebrick: 'Mit Primebrick: dokumentierte Konventionen und öffentlicher Code — der Talentpool bleibt breit.',
         },
         {
           title: 'Risiko der Datenhoheit',
@@ -563,9 +482,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       'VPAT-Barrierefreiheit',
       'Passkeys / MFA',
       'Self-hosted',
-      'Multi-Cloud-Deploy',
       'OpenTelemetry',
-      'ADRs',
       'Terraform-Templates',
       'Docker / K8s',
       'pgvector',
@@ -578,7 +495,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       },
       {
         q: 'Was passiert, wenn das Projekt Primebrick verschwindet?',
-        a: 'Du hast immer noch den Code. Die MIT-Lizenz ist unwiderruflich — einmal unter MIT veröffentlicht, bleibt sie MIT. Wenn die Maintainer die Arbeit einstellen, kannst du einen Fork machen, ihn selbst pflegen oder jemanden dafür anstellen. Der Code, den Primebrick für deine App generiert hat, läuft weiter.',
+        a: 'Du hast immer noch den Code. Die MIT-Lizenz ist unwiderruflich — einmal unter MIT veröffentlicht, bleibt sie MIT. Wenn die Maintainer die Arbeit einstellen, kannst du einen Fork machen, ihn selbst pflegen oder jemanden dafür anstellen. Die Anwendungen, die du darauf gebaut hast, laufen weiter — das Framework ist Code, den du auslieferst, kein Service, den du mietest.',
       },
       {
         q: 'Wie handhabt Primebrick Compliance für Barrierefreiheit?',
@@ -609,7 +526,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
     executive: {
       comment: '// Resumen ejecutivo',
       metrics: [
-        { label: 'Tiempo hasta el primer deploy', value: '2 días', note: 'frente a una media del sector de 6 semanas' },
+        { label: 'Tiempo hasta el primer deploy', value: 'Horas', note: 'docker compose — setup documentado' },
         { label: 'Coste de licencia', value: '$0', note: 'MIT, sin royalties' },
         { label: 'Cobertura de compliance', value: 'ISO + NIS2', note: 'escaneo automático' },
         { label: 'Vendor lock-in', value: 'Cero', note: 'self-hosted' },
@@ -619,7 +536,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Entrega más rápido sin un platform team',
         icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
-        body: 'Auth, RBAC, multi-tenancy, observabilidad y escaneo de compliance ya están integrados. Tu product team entrega funcionalidades desde el día uno, no infraestructura. No necesitas contratar un platform team dedicado antes de poder entregar producto.',
+        body: 'Auth, RBAC, observabilidad y escaneo de compliance ya están integrados — y el machinery multi-tenant es código de producción: las organizaciones son entidades de primera clase y la clave tenant viaja en cada petición, con el enforcement automático en la capa de datos en roadmap ingenierizada. Tu equipo de producto entrega features desde el día uno, no infraestructura.',
       },
       {
         title: 'Reduce el riesgo en la elección de vendors',
@@ -634,7 +551,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Escala del MVP a enterprise',
         icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
-        body: 'Empieza con un solo container en un portátil. Pasa a multi-instance, multi-region u on-prem sin cambiar el código de la aplicación. El mismo código funciona en cada etapa de crecimiento de tu empresa. Nunca tendrás que reescribirlo todo porque "el framework se ha quedado pequeño".',
+        body: 'Empieza con un solo container en un portátil. Pasa a multi-instance u on-prem sin cambiar el código de la aplicación — en cualquier lugar donde corra Docker. El mismo código funciona en cada etapa de crecimiento de tu empresa. Nunca te enfrentas a una reescritura de "el framework se nos quedó pequeño".',
       },
       {
         title: 'Tus datos y tu IP siguen siendo tuyos',
@@ -644,7 +561,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Contrata por potencial, no por conocimiento de tu framework interno',
         icon: '<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
-        body: 'El onboarding en horas, no semanas, significa que puedes contratar por conocimiento del negocio y criterio de ingeniería, no porque alguien "haya memorizado nuestro framework interno". Amplías el pool de talento en lugar de reducirlo.',
+        body: 'Convenciones documentadas y un codebase público e inspeccionable significan que las nuevas contrataciones leen el mismo código que distribuyes — contrata por conocimiento del negocio y criterio de ingeniería, no por memorización del framework. Amplías el pool de talento en lugar de estrecharlo.',
       },
       {
         title: 'Previsibilidad del presupuesto',
@@ -652,35 +569,11 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
         body: 'Sin costes por usuario, sin costes por solicitud, sin sorpresas en los precios. La licencia MIT significa que tu coste es la infraestructura en la que decides ejecutarlo, y nada más. Cuando pasas de 10 a 10,000 usuarios, el coste de licencia sigue siendo cero.',
       },
       {
-        title: 'El open source significa que la comunidad resuelve',
+        title: 'Open source: las correcciones pasan en público',
         icon: '<path d="M17 8l4 4m0 0l-4 4m4-4H3"/>',
-        body: 'Código público, issues públicas, ADRs públicos. Las vulnerabilidades de seguridad se encuentran y se corrigen abiertamente, no escondidas detrás del SLA de un ticket de soporte del vendor. Te beneficias de cada equipo que usa Primebrick antes que tú.',
+        body: 'Código público, issues públicas. Las vulnerabilidades de seguridad se encuentran y corrigen en público, no escondidas tras el SLA de un ticket de soporte del vendor — lees la corrección tú mismo en lugar de fiarte de un boletín.',
       },
     ],
-    roi: {
-      title: 'El ROI en detalle',
-      headers: { item: 'Concepto', before: 'Antes (DIY o propietario)', primebrick: 'Con Primebrick' },
-      rows: [
-        {
-          item: 'Platform team (2 FTE)',
-          before: '$200k–$400k / año (US)<br>€100k–€200k / año (EU)',
-          primebrick: '$0 — no necesario',
-        },
-        {
-          item: 'Costes de licencia',
-          before: '$10–$100 / usuario / mes<br>(10–100 usuarios = $1k–$10k / mes)',
-          primebrick: '$0 — licencia MIT',
-        },
-        { item: 'Desarrollo de auth + RBAC', before: '2–4 sprints', primebrick: '0 — incluido en el framework' },
-        { item: 'Preparación de compliance', before: '4–8 semanas de consultoría', primebrick: '0 — generada automáticamente' },
-        { item: 'Time to market', before: '8–16 semanas', primebrick: '2–5 días' },
-        {
-          item: 'Ahorros del año 1',
-          before: '~$212k–$520k + 3 meses de retraso',
-          primebrick: '~$212k–$520k ahorrados, entrega en pocos días',
-        },
-      ],
-    },
     riskMatrix: {
       title: 'Matriz de riesgos',
       cards: [
@@ -697,12 +590,12 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
         {
           title: 'Riesgo de escalado',
           before: 'Antes: reescribes cuando el framework o el plan del vendor se quedan cortos.',
-          primebrick: 'Con Primebrick: mismo código del portátil a K8s y multi-region. Cambio de config, no reescritura.',
+          primebrick: 'Con Primebrick: el mismo código del portátil a producción, en cualquier lugar donde corra Docker. Cambio de config, no reescritura.',
         },
         {
           title: 'Riesgo de talento',
           before: 'Antes: contratar personas que conocen tu framework interno reduce el pool.',
-          primebrick: 'Con Primebrick: convenciones documentadas, onboarding en horas, un pool de talento más amplio.',
+          primebrick: 'Con Primebrick: convenciones documentadas y código público — el pool de talento se mantiene amplio.',
         },
         {
           title: 'Riesgo de soberanía de los datos',
@@ -752,9 +645,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       'Accesibilidad VPAT',
       'Passkeys / MFA',
       'Self-hosted',
-      'Deploy multi-cloud',
       'OpenTelemetry',
-      'ADRs',
       'Plantillas de Terraform',
       'Docker / K8s',
       'pgvector',
@@ -767,7 +658,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       },
       {
         q: '¿Qué pasa si el proyecto Primebrick desaparece?',
-        a: 'Sigues teniendo el código. La licencia MIT es irrevocable — una vez publicado bajo MIT, sigue siendo MIT. Si los maintainers dejan de trabajar en él, puedes hacer un fork, mantenerlo por tu cuenta o contratar a alguien para mantenerlo. El código que Primebrick generó para tu app sigue funcionando.',
+        a: 'Sigues teniendo el código. La licencia MIT es irrevocable — una vez publicado bajo MIT, sigue siendo MIT. Si los maintainers dejan de trabajar en él, puedes hacer un fork, mantenerlo por tu cuenta o contratar a alguien para mantenerlo. Las aplicaciones que construiste sobre él siguen funcionando — el framework es código que distribuyes, no un servicio que alquilas.',
       },
       {
         q: '¿Cómo gestiona Primebrick el compliance de accesibilidad?',
@@ -798,7 +689,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
     executive: {
       comment: '// Visão executiva',
       metrics: [
-        { label: 'Tempo até ao primeiro deploy', value: '2 dias', note: 'face a uma média do setor de 6 semanas' },
+        { label: 'Tempo até ao primeiro deploy', value: 'Horas', note: 'docker compose — setup documentado' },
         { label: 'Custo de licença', value: '$0', note: 'MIT, sem royalties' },
         { label: 'Cobertura de compliance', value: 'ISO + NIS2', note: 'scan automático' },
         { label: 'Vendor lock-in', value: 'Zero', note: 'self-hosted' },
@@ -808,7 +699,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Entrega mais depressa sem um platform team',
         icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
-        body: 'Auth, RBAC, multi-tenancy, observabilidade e scan de compliance já estão integrados. A tua product team entrega funcionalidades desde o primeiro dia, não infraestrutura. Não precisas de contratar um platform team dedicado antes de conseguires entregar produto.',
+        body: 'Auth, RBAC, observabilidade e scan de compliance já estão integrados — e o machinery multi-tenant é código de produção: as organizações são entidades de primeira classe e a chave tenant viaja em cada pedido, com o enforcement automático na camada de dados num roadmap de engenharia. A tua equipa de produto entrega features desde o primeiro dia, não infraestrutura.',
       },
       {
         title: 'Reduz o risco ao escolher vendors',
@@ -823,7 +714,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Escala do MVP para enterprise',
         icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
-        body: 'Começa com um único container num portátil. Passa para multi-instance, multi-region ou on-prem sem alterar o código da aplicação. O mesmo código corre em todas as fases de crescimento da tua empresa. Nunca vais ter de reescrever tudo porque "o framework deixou de escalar".',
+        body: 'Começa com um único container num portátil. Passa para multi-instance ou on-prem sem alterar o código da aplicação — em qualquer lugar onde o Docker corra. O mesmo código corre em todas as fases de crescimento da tua empresa. Nunca enfrentas uma reescrita de "o framework ficou pequeno".',
       },
       {
         title: 'Dados e propriedade intelectual continuam teus',
@@ -833,7 +724,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Contrata pelo potencial, não pelo conhecimento do teu framework interno',
         icon: '<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
-        body: 'O onboarding em horas, não semanas, significa que podes contratar por conhecimento do negócio e critério de engenharia, não porque alguém "memorizou o nosso framework interno". Alargas o pool de talento em vez de o reduzires.',
+        body: 'Convenções documentadas e um codebase público e inspecionável significam que os novos contratados leem o mesmo código que distribuis — contrata por conhecimento do negócio e critério de engenharia, não por memorização do framework. Alargas o pool de talento em vez de o estreitares.',
       },
       {
         title: 'Previsibilidade do orçamento',
@@ -841,35 +732,11 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
         body: 'Sem custos por utilizador, sem custos por pedido, sem surpresas nos preços. A licença MIT significa que o teu custo é apenas a infraestrutura onde decides executá-lo. Quando passas de 10 para 10,000 utilizadores, o custo de licença continua zero.',
       },
       {
-        title: 'Open source significa que a comunidade resolve',
+        title: 'Open source: as correções acontecem em público',
         icon: '<path d="M17 8l4 4m0 0l-4 4m4-4H3"/>',
-        body: 'Código público, issues públicas, ADRs públicos. As vulnerabilidades de segurança são encontradas e corrigidas publicamente, não escondidas atrás do SLA de um ticket de suporte do vendor. Beneficias do trabalho de todas as equipas que usaram Primebrick antes de ti.',
+        body: 'Código público, issues públicas. As vulnerabilidades de segurança são encontradas e corrigidas em público, não escondidas atrás do SLA de um ticket de suporte do fornecedor — lês a correção tu mesmo em vez de confiar num boletim.',
       },
     ],
-    roi: {
-      title: 'ROI em detalhe',
-      headers: { item: 'Item', before: 'Antes (DIY ou proprietário)', primebrick: 'Com Primebrick' },
-      rows: [
-        {
-          item: 'Platform team (2 FTE)',
-          before: '$200k–$400k / ano (US)<br>€100k–€200k / ano (EU)',
-          primebrick: '$0 — não é necessário',
-        },
-        {
-          item: 'Custos de licença',
-          before: '$10–$100 / utilizador / mês<br>(10–100 utilizadores = $1k–$10k / mês)',
-          primebrick: '$0 — licença MIT',
-        },
-        { item: 'Desenvolvimento de auth + RBAC', before: '2–4 sprints', primebrick: '0 — já incluído no framework' },
-        { item: 'Preparação de compliance', before: '4–8 semanas de consultoria', primebrick: '0 — gerada automaticamente' },
-        { item: 'Time to market', before: '8–16 semanas', primebrick: '2–5 dias' },
-        {
-          item: 'Poupança no ano 1',
-          before: '~$212k–$520k + 3 meses de atraso',
-          primebrick: '~$212k–$520k poupados, entrega em poucos dias',
-        },
-      ],
-    },
     riskMatrix: {
       title: 'Matriz de risco',
       cards: [
@@ -886,12 +753,12 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
         {
           title: 'Risco de escalabilidade',
           before: 'Antes: reescreves quando o framework ou o plano do vendor deixam de acompanhar o crescimento.',
-          primebrick: 'Com Primebrick: o mesmo código do portátil até K8s e multi-region. Mudança de config, não reescrita.',
+          primebrick: 'Com a Primebrick: o mesmo código do portátil à produção, em qualquer lugar onde o Docker corra. Mudança de config, não reescrita.',
         },
         {
           title: 'Risco de talento',
           before: 'Antes: contratar pessoas que conhecem o teu framework interno reduz o pool.',
-          primebrick: 'Com Primebrick: convenções documentadas, onboarding em horas, um pool de talento mais amplo.',
+          primebrick: 'Com a Primebrick: convenções documentadas e código público — o pool de talento mantém-se amplo.',
         },
         {
           title: 'Risco de soberania dos dados',
@@ -941,9 +808,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       'Acessibilidade VPAT',
       'Passkeys / MFA',
       'Self-hosted',
-      'Deploy multi-cloud',
       'OpenTelemetry',
-      'ADRs',
       'Modelos Terraform',
       'Docker / K8s',
       'pgvector',
@@ -956,7 +821,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       },
       {
         q: 'E se o projeto Primebrick desaparecer?',
-        a: 'Continuas a ter o código. A licença MIT é irrevogável — uma vez publicado sob MIT, fica MIT. Se os maintainers deixarem de trabalhar nele, podes fazer um fork, mantê-lo por conta própria ou contratar alguém para o manter. O código que Primebrick gerou para a tua app continua a funcionar.',
+        a: 'Continuas a ter o código. A licença MIT é irrevogável — uma vez publicado sob MIT, fica MIT. Se os maintainers deixarem de trabalhar nele, podes fazer um fork, mantê-lo por conta própria ou contratar alguém para o manter. As aplicações que construíste sobre ele continuam a funcionar — o framework é código que distribuis, não um serviço que alugas.',
       },
       {
         q: 'Como é que a Primebrick trata da compliance de acessibilidade?',
@@ -987,7 +852,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
     executive: {
       comment: "// Vue d'ensemble pour la direction",
       metrics: [
-        { label: "Temps jusqu'au premier deploy", value: '2 jours', note: 'contre une moyenne sectorielle de 6 semaines' },
+        { label: "Temps jusqu'au premier deploy", value: 'Heures', note: 'docker compose — setup documenté' },
         { label: 'Coût de licence', value: '$0', note: 'MIT, sans royalties' },
         { label: 'Couverture compliance', value: 'ISO + NIS2', note: 'scan automatique' },
         { label: 'Vendor lock-in', value: 'Zéro', note: 'self-hosted' },
@@ -997,7 +862,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Livre plus vite sans platform team',
         icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
-        body: "Auth, RBAC, multi-tenancy, observabilité et scan de compliance sont déjà intégrés. Ta product team livre des fonctionnalités dès le premier jour, pas de l'infrastructure. Tu n'as pas besoin de recruter une platform team dédiée avant de pouvoir livrer le produit.",
+        body: "Auth, RBAC, observabilité et scan de compliance sont déjà intégrés — et le machinery multi-tenant est du code de production : les organisations sont des entités de première classe et la clé tenant voyage dans chaque requête, avec l'enforcement automatique dans la couche de données sur une roadmap ingénierisée. Ton équipe produit livre des features dès le premier jour, pas de l'infrastructure.",
       },
       {
         title: 'Réduis le risque des choix de vendors',
@@ -1012,7 +877,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: "Passe du MVP à l'enterprise",
         icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>',
-        body: "Commence avec un seul container sur un laptop. Passe à multi-instance, multi-region ou on-prem sans changer le code applicatif. Le même code tourne à chaque étape de croissance de ton entreprise. Tu ne seras jamais confronté à une réécriture du type « notre framework ne scale plus ».",
+        body: "Commence avec un seul container sur un laptop. Passe à multi-instance ou on-prem sans changer le code applicatif — partout où Docker tourne. Le même code tourne à chaque étape de croissance de ta boîte. Tu ne fais jamais face à une réécriture 'nous avons dépassé le framework'.",
       },
       {
         title: 'Tes données et ton IP restent à toi',
@@ -1022,7 +887,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       {
         title: 'Recrute pour le potentiel, pas pour la connaissance de ton framework interne',
         icon: '<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
-        body: "L'onboarding en heures, pas en semaines, signifie que tu peux recruter pour la connaissance du métier et le jugement technique, pas parce que quelqu'un « a mémorisé notre framework interne ». Tu élargis le pool de talents au lieu de le réduire.",
+        body: "Des conventions documentées et un codebase public et inspectable signifient que les nouvelles recrues lisent le même code que tu distribues — recrute pour la connaissance du métier et le jugement technique, pas pour la mémorisation du framework. Tu élargis le pool de talents au lieu de le rétrécir.",
       },
       {
         title: 'Prévisibilité du budget',
@@ -1030,35 +895,11 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
         body: "Aucun coût par utilisateur, aucun coût par requête, aucune surprise tarifaire. La licence MIT signifie que ton coût est l'infrastructure sur laquelle tu choisis de l'exécuter, et rien d'autre. Quand tu passes de 10 à 10,000 utilisateurs, ton coût de licence reste à zéro.",
       },
       {
-        title: "L'open source signifie que la communauté corrige les problèmes",
+        title: 'Open source : les correctifs se passent en public',
         icon: '<path d="M17 8l4 4m0 0l-4 4m4-4H3"/>',
-        body: "Code public, issues publiques, ADRs publics. Les vulnérabilités de sécurité sont trouvées et corrigées publiquement, pas cachées derrière le SLA d'un ticket de support du vendor. Tu bénéficies de chaque équipe qui utilise Primebrick avant toi.",
+        body: "Code public, issues publiques. Les vulnérabilités de sécurité sont trouvées et corrigées en public, pas cachées derrière le SLA d'un ticket de support du fournisseur — tu lis le correctif toi-même au lieu de croire un bulletin.",
       },
     ],
-    roi: {
-      title: 'Le ROI en détail',
-      headers: { item: 'Poste', before: 'Avant (DIY ou propriétaire)', primebrick: 'Avec Primebrick' },
-      rows: [
-        {
-          item: 'Platform team (2 FTE)',
-          before: '$200k–$400k / an (US)<br>€100k–€200k / an (EU)',
-          primebrick: '$0 — pas nécessaire',
-        },
-        {
-          item: 'Frais de licence',
-          before: '$10–$100 / utilisateur / mois<br>(10–100 utilisateurs = $1k–$10k / mois)',
-          primebrick: '$0 — licence MIT',
-        },
-        { item: 'Développement auth + RBAC', before: '2–4 sprints', primebrick: '0 — inclus dans le framework' },
-        { item: 'Préparation compliance', before: '4–8 semaines de conseil', primebrick: '0 — générée automatiquement' },
-        { item: 'Time to market', before: '8–16 semaines', primebrick: '2–5 jours' },
-        {
-          item: "Économies en année 1",
-          before: '~$212k–$520k + 3 mois de retard',
-          primebrick: '~$212k–$520k économisés, livraison en quelques jours',
-        },
-      ],
-    },
     riskMatrix: {
       title: 'Matrice des risques',
       cards: [
@@ -1075,12 +916,12 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
         {
           title: 'Risque de scalabilité',
           before: 'Avant : réécriture quand le framework ou le plan du vendor ne suit plus ta croissance.',
-          primebrick: "Avec Primebrick : même code du laptop à K8s jusqu'au multi-region. Changement de config, pas une réécriture.",
+          primebrick: "Avec Primebrick : le même code du laptop à la production, partout où Docker tourne. Changement de config, pas réécriture.",
         },
         {
           title: 'Risque lié aux talents',
           before: 'Avant : recruter des personnes qui connaissent ton framework interne réduit le pool.',
-          primebrick: 'Avec Primebrick : conventions documentées, onboarding en heures, pool de talents plus large.',
+          primebrick: 'Avec Primebrick : conventions documentées et code public — le pool de talents reste large.',
         },
         {
           title: 'Risque de souveraineté des données',
@@ -1130,9 +971,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       'Accessibilité VPAT',
       'Passkeys / MFA',
       'Self-hosted',
-      'Deploy multi-cloud',
       'OpenTelemetry',
-      'ADRs',
       'Modèles Terraform',
       'Docker / K8s',
       'pgvector',
@@ -1145,7 +984,7 @@ export const ctoCopy: LangCopy<CtoPageCopy> = {
       },
       {
         q: 'Et si le projet Primebrick disparaît ?',
-        a: "Tu as toujours le code. La licence MIT est irrévocable — une fois publié sous MIT, il reste sous MIT. Si les maintainers arrêtent de travailler dessus, tu peux le forker, le maintenir toi-même ou payer quelqu'un pour le maintenir. Le code que Primebrick a généré pour ton app continue de tourner.",
+        a: "Tu as toujours le code. La licence MIT est irrévocable — une fois publié sous MIT, il reste sous MIT. Si les maintainers arrêtent de travailler dessus, tu peux le forker, le maintenir toi-même ou payer quelqu'un pour le maintenir. Les applications que tu as construites dessus continuent de tourner — le framework est du code que tu distribues, pas un service que tu loues.",
       },
       {
         q: "Comment Primebrick gère-t-il la compliance en matière d'accessibilité ?",

@@ -1,0 +1,568 @@
+---
+/**
+ * Cost-structure proof — cto canonical section 7.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ *
+ * The honest replacement for the marketing-era ROI table (fabricated
+ * precision: "year-1 savings $212k–$520k", "compliance prep: 0").
+ * Method inherited from the visionary runway-math proof: every figure
+ * carries a source or an explicit estimate label — the arithmetic is
+ * auditable. The compliance-prep line tells the honest boundary: the
+ * platform's technical evidence exists — your organization's compliance
+ * work is never zero and this table does not pretend otherwise.
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'The cost is the structure,',
+  titlePost: ' not the promise.',
+  hook: 'Most platform ROI tables are written backwards: the vendor decides what they want the total to say, then invents the lines that get there. This one is built the other way — every line carries its source or is explicitly labeled an estimate, including ours. You can audit the arithmetic before you trust it, which is the only kind of number a CTO should ever put in front of a CFO.',
+  para: 'The structural difference is simple: with Primebrick the license line is zero — not discounted, not deferred, zero by license construction — and the platform-team line is zero because the platform layer is already built. What remains is the infrastructure you choose to run on, and that line is real either way. What does not go to zero, honestly: your own product development, and your own organization\u2019s compliance work — the platform\u2019s technical evidence exists, but no software evidences your processes for you.',
+  facts: [
+    {
+      lead: 'The license line is zero by construction.',
+      body: 'MIT means no per-seat pricing, no per-request metering, no tier you outgrow. As you scale from ten users to ten thousand, the license cost does not move — the cost model inverts exactly where proprietary SaaS turns success into a invoice.',
+    },
+    {
+      lead: 'The platform-engineer line is the one nobody prices.',
+      body: 'Auth, RBAC, audit trails, encryption, compliance scanning, telemetry — the unglamorous half of every product. Building it in-house means the platform engineer you hire before your first product engineer. Market rate for that role is public — Glassdoor puts it in six figures in the US — and this table does not hide it.',
+    },
+    {
+      lead: 'Estimates are labeled — including ours.',
+      body: 'Where a number is an estimate, it says so — on both sides of the comparison, not just the competitor\u2019s. An ROI table that labels only the other side\u2019s uncertainty is marketing, and this page is not allowed to be that.',
+    },
+    {
+      lead: 'Compliance: three different worlds.',
+      body: 'Building everything in-house means total control at total cost — and it is almost never done the way it should be. Closed platforms cover you with the vendor\u2019s certification: it concerns their product, never your processes — and coverage is always partial. Primebrick lends no certificates: every standard is supported empirically, with machine-generated evidence — and your organization\u2019s processes remain honestly yours.',
+    },
+    {
+      lead: 'What this means for your budget.',
+      body: 'The budget conversation stops being about license negotiation and becomes what it should be: infrastructure sizing and product investment — the two lines you actually control.',
+    },
+  ],
+};
+const itCopy = {
+  titleAccent: 'Il costo è la struttura,',
+  titlePost: ' non la promessa.',
+  hook: 'La maggior parte delle tabelle ROI dei vendor è scritta al contrario: si decide prima cosa deve dire il totale, poi si inventano le righe che ci arrivano. Questa è costruita nel verso opposto — ogni riga porta la sua fonte o è esplicitamente etichettata come stima, incluse le nostre. Puoi verificare l\u2019aritmetica prima di fidarti, che è l\u2019unico tipo di numero che un CTO dovrebbe mai portare davanti a un CFO.',
+  para: 'La differenza strutturale è semplice: con Primebrick la riga licenza è zero — non scontata, non differita, zero per costruzione della licenza — e la riga platform-team è zero perché il layer di piattaforma è già costruito. Ciò che resta è l\u2019infrastruttura che scegli di far girare, e quella riga è reale in entrambi i casi. Cosa non va a zero, onestamente: lo sviluppo del tuo prodotto, e il lavoro di compliance della tua organizzazione — l\u2019evidenza tecnica della piattaforma esiste, ma nessun software documenta i tuoi processi al posto tuo.',
+  facts: [
+    {
+      lead: 'La riga licenza è zero per costruzione.',
+      body: 'MIT significa niente prezzi per posto, niente metering a richiesta, nessun tier da cui cresci. Mentre scali da dieci utenti a diecimila, il costo licenza non si muove — il modello di costo si inverte esattamente dove il SaaS proprietario trasforma il successo in una fattura.',
+    },
+    {
+      lead: 'La riga platform-engineer è quella che nessuno prezza.',
+      body: 'Auth, RBAC, audit trail, crittografia, compliance scanning, telemetria — la metà non glamour di ogni prodotto. Costruirla in casa significa il platform engineer che assumi prima del tuo primo product engineer. La tariffa di mercato per quel ruolo è pubblica — Glassdoor la mette a sei cifre negli US — e questa tabella non la nasconde.',
+    },
+    {
+      lead: 'Le stime sono etichettate — incluse le nostre.',
+      body: 'Dove un numero è una stima, lo dice — su entrambi i lati del confronto, non solo su quello del competitor. Una tabella ROI che etichetta solo l\u2019incertezza dell\u2019altro lato è marketing, e questa pagina non ha il permesso di esserlo.',
+    },
+    {
+      lead: 'Compliance: tre mondi diversi.',
+      body: 'Costruire tutto in casa significa controllo totale al costo totale — e quasi mai è fatto come dovrebbe essere. Le piattaforme chiuse ti coprono con la certificazione del fornitore: riguarda il loro prodotto, mai i tuoi processi — e la copertura è sempre parziale. Primebrick non presta certificati: ogni standard è supportato empiricamente, con evidenza generata a macchina — e i processi della tua organizzazione restano onestamente tuoi.',
+    },
+    {
+      lead: 'Cosa significa per il tuo budget.',
+      body: 'La conversazione di budget smette di riguardare la negoziazione licenze e diventa ciò che dovrebbe essere: dimensionamento infrastruttura e investimento prodotto — le due righe che controlli davvero.',
+    },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'Die Kosten sind die Struktur,',
+  titlePost: ' nicht das Versprechen.',
+  hook: 'Die meisten ROI-Tabellen der Plattformen werden rückwärts geschrieben: der Anbieter entscheidet, was die Summe sagen soll, und erfindet dann die Zeilen, die dorthin führen. Diese ist andersherum gebaut — jede Zeile trägt ihre Quelle oder ist explizit als Schätzung gekennzeichnet, einschließlich unserer. Du kannst die Arithmetik prüfen, bevor du ihr vertraust — die einzige Art von Zahl, die ein CTO je einem CFO vorlegen sollte.',
+  para: 'Der strukturelle Unterschied ist einfach: mit Primebrick ist die Lizenzzeile null — nicht rabattiert, nicht aufgeschoben, null durch Lizenzkonstruktion — und die Platform-Team-Zeile ist null, weil der Plattform-Layer bereits gebaut ist. Was bleibt, ist die Infrastruktur, auf der du laufen willst, und diese Zeile ist in beiden Fällen real. Was ehrlicherweise nicht auf null geht: deine eigene Produktentwicklung und die Compliance-Arbeit deiner eigenen Organisation — die technische Evidenz der Plattform existiert, aber keine Software dokumentiert deine Prozesse für dich.',
+  facts: [
+    {
+      lead: 'Die Lizenzzeile ist null durch Konstruktion.',
+      body: 'MIT bedeutet keine Preise pro Platz, kein Metering pro Anfrage, kein Tier, aus dem du herauswächst. Während du von zehn auf zehntausend Nutzer skalierst, bewegt sich die Lizenzkosten nicht — das Kostenmodell kehrt sich exakt dort um, wo proprietäres SaaS Erfolg in eine Rechnung verwandelt.',
+    },
+    {
+      lead: 'Die Platform-Engineer-Zeile ist die, die niemand beziffert.',
+      body: 'Auth, RBAC, Audit-Trails, Verschlüsselung, Compliance-Scanning, Telemetrie — die unglamouröse Hälfte jedes Produkts. Sie in-house zu bauen bedeutet den Platform Engineer, den du vor deinem ersten Product Engineer einstellst. Der Marktpreis für diese Rolle ist öffentlich — Glassdoor beziffert ihn in den USA auf sechsstellig — und diese Tabelle versteckt ihn nicht.',
+    },
+    {
+      lead: 'Schätzungen sind gekennzeichnet — einschließlich unserer.',
+      body: 'Wo eine Zahl eine Schätzung ist, sagt sie es — auf beiden Seiten des Vergleichs, nicht nur auf der des Wettbewerbers. Eine ROI-Tabelle, die nur die Unsicherheit der anderen Seite kennzeichnet, ist Marketing, und diese Seite darf das nicht sein.',
+    },
+    {
+      lead: 'Compliance: drei verschiedene Welten.',
+      body: 'Alles in-house zu bauen bedeutet totale Kontrolle zu totalen Kosten — und es wird fast nie so gemacht, wie es sein sollte. Geschlossene Plattformen decken dich mit der Zertifizierung des Anbieters: sie betrifft deren Produkt, niemals deine Prozesse — und die Abdeckung ist immer partiell. Primebrick leiht keine Zertifikate: jeder Standard wird empirisch unterstützt, mit maschinell generierter Evidenz — und die Prozesse deiner Organisation bleiben ehrlich deine.',
+    },
+    {
+      lead: 'Was das für dein Budget bedeutet.',
+      body: 'Die Budgetkonversation hört auf, von Lizenzverhandlung zu handeln, und wird, was sie sein sollte: Infrastruktur-Dimensionierung und Produktinvestition — die zwei Zeilen, die du wirklich kontrollierst.',
+    },
+  ],
+};
+const esCopy: CopyShape = {
+  titleAccent: 'El coste es la estructura,',
+  titlePost: ' no la promesa.',
+  hook: 'La mayoría de las tablas ROI de las plataformas están escritas al revés: el proveedor decide lo que debe decir el total, y luego inventa las líneas que llegan ahí. Esta está construida al contrario — cada línea lleva su fuente o está explícitamente etiquetada como estimación, incluidas las nuestras. Puedes auditar la aritmética antes de fiarte, que es el único tipo de número que un CTO debería poner jamás delante de un CFO.',
+  para: 'La diferencia estructural es simple: con Primebrick la línea de licencia es cero — no descontada, no diferida, cero por construcción de la licencia — y la línea de platform-team es cero porque la capa de plataforma ya está construida. Lo que queda es la infraestructura que eliges ejecutar, y esa línea es real en ambos casos. Lo que no va a cero, honestamente: tu propio desarrollo de producto y el trabajo de compliance de tu propia organización — la evidencia técnica de la plataforma existe, pero ningún software documenta tus procesos por ti.',
+  facts: [
+    {
+      lead: 'La línea de licencia es cero por construcción.',
+      body: 'MIT significa sin precios por puesto, sin metering por petición, sin tier del que creces. Mientras escalas de diez usuarios a diez mil, el coste de licencia no se mueve — el modelo de coste se invierte exactamente donde el SaaS propietario convierte el éxito en una factura.',
+    },
+    {
+      lead: 'La línea de platform-engineer es la que nadie tarifa.',
+      body: 'Auth, RBAC, audit trails, cifrado, compliance scanning, telemetría — la mitad poco glamurosa de cada producto. Construirla en casa significa el platform engineer que contratas antes de tu primer product engineer. La tarifa de mercado para ese rol es pública — Glassdoor la pone en seis cifras en EE. UU. — y esta tabla no la esconde.',
+    },
+    {
+      lead: 'Las estimaciones están etiquetadas — incluidas las nuestras.',
+      body: 'Donde un número es una estimación, lo dice — en ambos lados de la comparación, no solo en el del competidor. Una tabla ROI que etiqueta solo la incertidumbre del otro lado es marketing, y esta página no tiene permiso para serlo.',
+    },
+    {
+      lead: 'Compliance: tres mundos diferentes.',
+      body: 'Construir todo en casa significa control total a coste total — y casi nunca se hace como debería. Las plataformas cerradas te cubren con la certificación del proveedor: concierne a su producto, nunca a tus procesos — y la cobertura es siempre parcial. Primebrick no presta certificados: cada estándar se soporta empíricamente, con evidencia generada a máquina — y los procesos de tu organización quedan honestamente tuyos.',
+    },
+    {
+      lead: 'Lo que significa para tu presupuesto.',
+      body: 'La conversación de presupuesto deja de tratar sobre negociación de licencias y se convierte en lo que debería ser: dimensionado de infraestructura e inversión de producto — las dos líneas que realmente controlas.',
+    },
+  ],
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'O custo é a estrutura,',
+  titlePost: ' não a promessa.',
+  hook: 'A maioria das tabelas ROI das plataformas é escrita ao contrário: o fornecedor decide o que o total deve dizer, e depois inventa as linhas que lá chegam. Esta é construída no sentido oposto — cada linha carrega a sua fonte ou é explicitamente etiquetada como estimativa, incluindo as nossas. Pode auditar a aritmética antes de confiar, que é o único tipo de número que um CTO deveria alguma vez pôr à frente de um CFO.',
+  para: 'A diferença estrutural é simples: com a Primebrick a linha de licença é zero — não descontada, não diferida, zero por construção da licença — e a linha de platform-team é zero porque a camada de plataforma já está construída. O que fica é a infraestrutura que escolhe executar, e essa linha é real em ambos os casos. O que não vai a zero, honestamente: o desenvolvimento do seu próprio produto e o trabalho de compliance da sua própria organização — a evidência técnica da plataforma existe, mas nenhum software documenta os seus processos por si.',
+  facts: [
+    {
+      lead: 'A linha de licença é zero por construção.',
+      body: 'MIT significa sem preços por lugar, sem metering por pedido, sem tier de onde cresce. Enquanto escala de dez utilizadores para dez mil, o custo de licença não se move — o modelo de custo inverte-se exatamente onde o SaaS proprietário transforma o sucesso numa fatura.',
+    },
+    {
+      lead: 'A linha de platform-engineer é a que ninguém orça.',
+      body: 'Auth, RBAC, audit trails, cifragem, compliance scanning, telemetria — a metade pouco glamourosa de cada produto. Construí-la em casa significa o platform engineer que contrata antes do seu primeiro product engineer. A tarifa de mercado para esse papel é pública — a Glassdoor coloca-a em seis dígitos nos EUA — e esta tabela não a esconde.',
+    },
+    {
+      lead: 'As estimativas estão etiquetadas — incluindo as nossas.',
+      body: 'Onde um número é uma estimativa, diz-o — em ambos os lados da comparação, não apenas no do competidor. Uma tabela ROI que etiqueta apenas a incerteza do outro lado é marketing, e esta página não tem permissão para o ser.',
+    },
+    {
+      lead: 'Compliance: três mundos diferentes.',
+      body: 'Construir tudo em casa significa controlo total a custo total — e quase nunca é feito como deveria ser. As plataformas fechadas cobrem-no com a certificação do fornecedor: diz respeito ao produto deles, nunca aos seus processos — e a cobertura é sempre parcial. A Primebrick não empresta certificados: cada standard é suportado empiricamente, com evidência gerada a máquina — e os processos da sua organização ficam honestamente seus.',
+    },
+    {
+      lead: 'O que significa para o seu orçamento.',
+      body: 'A conversa de orçamento deixa de ser sobre negociação de licenças e torna-se o que deveria ser: dimensionamento de infraestrutura e investimento de produto — as duas linhas que realmente controla.',
+    },
+  ],
+};
+const frCopy: CopyShape = {
+  titleAccent: 'Le coût est la structure,',
+  titlePost: ' pas la promesse.',
+  hook: 'La plupart des tables ROI des plateformes sont écrites à rebours : le fournisseur décide ce que le total doit dire, puis invente les lignes qui y arrivent. Celle-ci est construite dans l\u2019autre sens — chaque ligne porte sa source ou est explicitement étiquetée comme estimation, y compris les nôtres. Tu peux auditer l\u2019arithmétique avant d\u2019y croire, ce qui est le seul type de chiffre qu\u2019un CTO devrait jamais mettre devant un CFO.',
+  para: 'La différence structurelle est simple : avec Primebrick la ligne de licence est zéro — pas remisée, pas différée, zéro par construction de la licence — et la ligne platform-team est zéro parce que la couche plateforme est déjà construite. Ce qui reste est l\u2019infrastructure que tu choisis de faire tourner, et cette ligne est réelle dans les deux cas. Ce qui ne va pas à zéro, honnêtement : ton propre développement produit et le travail de compliance de ta propre organisation — la preuve technique de la plateforme existe, mais aucun logiciel ne documente tes processus à ta place.',
+  facts: [
+    {
+      lead: 'La ligne de licence est zéro par construction.',
+      body: 'MIT signifie pas de prix par siège, pas de metering par requête, pas de tier dont tu sors. Pendant que tu scales de dix utilisateurs à dix mille, le coût de licence ne bouge pas — le modèle de coût s\u2019inverse exactement là où le SaaS propriétaire transforme le succès en facture.',
+    },
+    {
+      lead: 'La ligne platform-engineer est celle que personne ne chiffre.',
+      body: 'Auth, RBAC, audit trails, chiffrement, compliance scanning, télémétrie — la moitié peu glamour de chaque produit. La construire en interne signifie le platform engineer que tu embauches avant ton premier product engineer. Le tarif de marché pour ce rôle est public — Glassdoor le met à six chiffres aux US — et cette table ne le cache pas.',
+    },
+    {
+      lead: 'Les estimations sont étiquetées — y compris les nôtres.',
+      body: 'Là où un chiffre est une estimation, il le dit — des deux côtés de la comparaison, pas seulement de celui du concurrent. Une table ROI qui étiquette seulement l\u2019incertitude de l\u2019autre côté est du marketing, et cette page n\u2019a pas le droit de l\u2019être.',
+    },
+    {
+      lead: 'Compliance : trois mondes différents.',
+      body: 'Tout construire en interne signifie contrôle total au coût total — et ce n\u2019est presque jamais fait comme il faudrait. Les plateformes fermées te couvrent avec la certification du fournisseur : elle concerne leur produit, jamais tes processus — et la couverture est toujours partielle. Primebrick ne prête pas de certificats : chaque standard est supporté empiriquement, avec une preuve générée par machine — et les processus de ton organisation restent honnêtement tiens.',
+    },
+    {
+      lead: 'Ce que cela signifie pour ton budget.',
+      body: 'La conversation de budget cesse de porter sur la négociation de licences et devient ce qu\u2019elle devrait être : dimensionnement d\u2019infrastructure et investissement produit — les deux lignes que tu contrôles vraiment.',
+    },
+  ],
+};
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+
+interface TableShape {
+  brand: string;
+  scan: string;
+  headItem: string;
+  headBefore: string;
+  rows: Array<{ item: string; before: string; after: string; note: string }>;
+  worldsTitle: string;
+  worlds: Array<{ label: string; text: string }>;
+  estChip: string;
+}
+
+const TABLE: Record<string, TableShape> = {
+  en: {
+    brand: 'year-1 cost — with the sources',
+    scan: 'every row: source or declared estimate',
+    headItem: 'line',
+    headBefore: 'proprietary stack',
+    rows: [
+      { item: 'Platform license', before: '$10–$100 /user/mo', after: '$0 — MIT', note: '' },
+      { item: 'Platform engineer (1 FTE)', before: '$100k–$200k/yr (US)', after: '$0 — already built', note: 'source: Glassdoor' },
+      { item: 'Audit trail + compliance scan build', before: '2–4 sprints (our estimate)', after: '$0 — included', note: '' },
+      { item: 'Infrastructure', before: '$100–$500/mo', after: '$100–$500/mo', note: 'real either way' },
+    ],
+    worldsTitle: 'compliance — three different worlds',
+    worlds: [
+      { label: 'home-made', text: 'total control at total cost — every control is designed, built and maintained in-house. In theory full coverage; in practice the most expensive of the three worlds, and almost never done the way it should be' },
+      { label: 'closed platforms', text: 'the certification is the vendor\u2019s, not yours — it covers their product, never your processes or your organization. Coverage is always partial — HIPAA almost never included — inside a closed box you cannot extend' },
+      { label: 'Primebrick', text: 'no borrowed certificates — every standard supported empirically: controls verified in code, file-and-line evidence produced by the scanner. Open and extensible — compliance built on artifacts' },
+    ],
+    estChip: 'estimates labeled on both sides',
+  },
+  it: {
+    brand: 'costo anno-1 — con le fonti',
+    scan: 'ogni riga: fonte o stima dichiarata',
+    headItem: 'voce',
+    headBefore: 'stack proprietario',
+    rows: [
+      { item: 'Licenza piattaforma', before: '$10–$100 /utente/mese', after: '$0 — MIT', note: '' },
+      { item: 'Platform engineer (1 FTE)', before: '$100k–$200k/anno (US)', after: '$0 — già costruito', note: 'fonte: Glassdoor' },
+      { item: 'Audit trail + compliance scan build', before: '2–4 sprint (nostra stima)', after: '$0 — incluso', note: '' },
+      { item: 'Infrastruttura', before: '$100–$500/mese', after: '$100–$500/mese', note: 'reale in entrambi i casi' },
+    ],
+    worldsTitle: 'compliance — tre mondi diversi',
+    worlds: [
+      { label: 'home-made', text: 'controllo totale al costo totale — ogni controllo va progettato, costruito e mantenuto in casa. In teoria copertura completa; in pratica il mondo più costoso dei tre, e quasi mai realizzato come dovrebbe essere' },
+      { label: 'piattaforme chiuse', text: 'la certificazione è del fornitore, non tua — copre il loro prodotto, mai i tuoi processi né la tua organizzazione. La copertura resta sempre parziale — HIPAA quasi mai inclusa — dentro una scatola chiusa che non puoi estendere' },
+      { label: 'Primebrick', text: 'nessun certificato in prestito — ogni standard supportato empiricamente: controlli verificati nel codice, evidenza file-e-riga prodotta dallo scanner. Aperta ed estendibile — la conformità si costruisce su artefatti' },
+    ],
+    estChip: 'stime etichettate su entrambi i lati',
+  },
+  de: {
+    brand: 'Kosten Jahr 1 — mit den Quellen',
+    scan: 'jede Zeile: Quelle oder deklarierte Schätzung',
+    headItem: 'Posten',
+    headBefore: 'proprietärer Stack',
+    rows: [
+      { item: 'Plattformlizenz', before: '$10–$100 /Nutzer/Mo', after: '$0 — MIT', note: '' },
+      { item: 'Platform Engineer (1 FTE)', before: '$100k–$200k/Jahr (US)', after: '$0 — bereits gebaut', note: 'Quelle: Glassdoor' },
+      { item: 'Audit-Trail + Compliance-Scan Build', before: '2–4 Sprints (unsere Schätzung)', after: '$0 — inklusive', note: '' },
+      { item: 'Infrastruktur', before: '$100–$500/Mo', after: '$100–$500/Mo', note: 'in beiden Fällen real' },
+    ],
+    worldsTitle: 'compliance — drei verschiedene Welten',
+    worlds: [
+      { label: 'home-made', text: 'totale Kontrolle zu totalen Kosten — jede Kontrolle wird im Haus entworfen, gebaut und gewartet. In der Theorie volle Abdeckung; in der Praxis die teuerste der drei Welten, und fast nie so umgesetzt, wie sie sein sollte' },
+      { label: 'geschlossene Plattformen', text: 'die Zertifizierung ist die des Anbieters, nicht deine — sie deckt deren Produkt, niemals deine Prozesse oder deine Organisation. Die Abdeckung bleibt immer partiell — HIPAA fast nie eingeschlossen — in einer geschlossenen Box, die du nicht erweitern kannst' },
+      { label: 'Primebrick', text: 'keine geliehenen Zertifikate — jeder Standard empirisch unterstützt: Kontrollen im Code verifiziert, File-and-Line-Evidenz vom Scanner produziert. Offen und erweiterbar — Compliance auf Artefakten gebaut' },
+    ],
+    estChip: 'Schätzungen auf beiden Seiten gekennzeichnet',
+  },
+  es: {
+    brand: 'coste año-1 — con las fuentes',
+    scan: 'cada línea: fuente o estimación declarada',
+    headItem: 'línea',
+    headBefore: 'stack propietario',
+    rows: [
+      { item: 'Licencia de plataforma', before: '$10–$100 /usuario/mes', after: '$0 — MIT', note: '' },
+      { item: 'Platform engineer (1 FTE)', before: '$100k–$200k/año (US)', after: '$0 — ya construido', note: 'fuente: Glassdoor' },
+      { item: 'Audit trail + compliance scan build', before: '2–4 sprints (nuestra estimación)', after: '$0 — incluido', note: '' },
+      { item: 'Infraestructura', before: '$100–$500/mes', after: '$100–$500/mes', note: 'real en ambos casos' },
+    ],
+    worldsTitle: 'compliance — tres mundos diferentes',
+    worlds: [
+      { label: 'home-made', text: 'control total a coste total — cada control se diseña, construye y mantiene en casa. En teoría cobertura completa; en la práctica el más caro de los tres mundos, y casi nunca realizado como debería ser' },
+      { label: 'plataformas cerradas', text: 'la certificación es del proveedor, no tuya — cubre su producto, nunca tus procesos ni tu organización. La cobertura queda siempre parcial — HIPAA casi nunca incluida — dentro de una caja cerrada que no puedes extender' },
+      { label: 'Primebrick', text: 'ningún certificado prestado — cada estándar soportado empíricamente: controles verificados en el código, evidencia archivo-y-línea producida por el scanner. Abierta y extensible — la conformidad se construye sobre artefactos' },
+    ],
+    estChip: 'estimaciones etiquetadas en ambos lados',
+  },
+  pt: {
+    brand: 'custo ano-1 — com as fontes',
+    scan: 'cada linha: fonte ou estimativa declarada',
+    headItem: 'linha',
+    headBefore: 'stack proprietário',
+    rows: [
+      { item: 'Licença de plataforma', before: '$10–$100 /utilizador/mês', after: '$0 — MIT', note: '' },
+      { item: 'Platform engineer (1 FTE)', before: '$100k–$200k/ano (US)', after: '$0 — já construído', note: 'fonte: Glassdoor' },
+      { item: 'Audit trail + compliance scan build', before: '2–4 sprints (nossa estimativa)', after: '$0 — incluído', note: '' },
+      { item: 'Infraestrutura', before: '$100–$500/mês', after: '$100–$500/mês', note: 'real em ambos os casos' },
+    ],
+    worldsTitle: 'compliance — três mundos diferentes',
+    worlds: [
+      { label: 'home-made', text: 'controlo total a custo total — cada controlo é desenhado, construído e mantido em casa. Em teoria cobertura completa; na prática o mais caro dos três mundos, e quase nunca realizado como deveria ser' },
+      { label: 'plataformas fechadas', text: 'a certificação é do fornecedor, não sua — cobre o produto deles, nunca os seus processos nem a sua organização. A cobertura fica sempre parcial — HIPAA quase nunca incluída — dentro de uma caixa fechada que não pode estender' },
+      { label: 'Primebrick', text: 'nenhum certificado emprestado — cada standard suportado empiricamente: controlos verificados no código, evidência ficheiro-e-linha produzida pelo scanner. Aberta e extensível — a conformidade constrói-se sobre artefactos' },
+    ],
+    estChip: 'estimativas etiquetadas em ambos os lados',
+  },
+  fr: {
+    brand: 'coût année-1 — avec les sources',
+    scan: 'chaque ligne : source ou estimation déclarée',
+    headItem: 'ligne',
+    headBefore: 'stack propriétaire',
+    rows: [
+      { item: 'Licence plateforme', before: '$10–$100 /utilisateur/mois', after: '$0 — MIT', note: '' },
+      { item: 'Platform engineer (1 FTE)', before: '$100k–$200k/an (US)', after: '$0 — déjà construit', note: 'source : Glassdoor' },
+      { item: 'Audit trail + compliance scan build', before: '2–4 sprints (notre estimation)', after: '$0 — inclus', note: '' },
+      { item: 'Infrastructure', before: '$100–$500/mois', after: '$100–$500/mois', note: 'réelle dans les deux cas' },
+    ],
+    worldsTitle: 'compliance — trois mondes différents',
+    worlds: [
+      { label: 'home-made', text: 'contrôle total au coût total — chaque contrôle est conçu, construit et maintenu en interne. En théorie couverture complète ; en pratique le plus cher des trois mondes, et presque jamais réalisé comme il devrait l\u2019être' },
+      { label: 'plateformes fermées', text: 'la certification est celle du fournisseur, pas la tienne — elle couvre leur produit, jamais tes processus ni ton organisation. La couverture reste toujours partielle — HIPAA presque jamais incluse — dans une boîte fermée que tu ne peux pas étendre' },
+      { label: 'Primebrick', text: 'aucun certificat emprunté — chaque standard supporté empiriquement : contrôles vérifiés dans le code, preuve fichier-et-ligne produite par le scanner. Ouverte et extensible — la conformité se construit sur des artefacts' },
+    ],
+    estChip: 'estimations étiquetées des deux côtés',
+  },
+};
+const tbl = TABLE[lang] ?? TABLE.en;
+---
+
+<section class="px-6 py-24" data-proof="cost-structure">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #4ade80, #16a34a); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(74, 222, 128, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the honest cost table, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="cost-structure">
+
+        <div class="paper" data-cost-paper>
+          <div class="paper-header">
+            <span class="paper-brand">{tbl.brand}</span>
+            <span class="paper-scan">{tbl.scan}</span>
+          </div>
+
+          <div class="cost-grid">
+            <div class="cost-row cost-head">
+              <span>{tbl.headItem}</span>
+              <span>{tbl.headBefore}</span>
+              <span>Primebrick</span>
+            </div>
+            {tbl.rows.map((r) => (
+              <div class="cost-row" data-cost-row>
+                <span class="cost-item">{r.item}{r.note && <em class="cost-note">{r.note}</em>}</span>
+                <span class="cost-before">{r.before}</span>
+                <span class="cost-after">{r.after}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="worlds" data-compliance-worlds>
+            <div class="worlds-title">{tbl.worldsTitle}</div>
+            <div class="worlds-grid">
+              {tbl.worlds.map((w) => (
+                <div class="world-cell" data-world-cell>
+                  <div class="world-label">{w.label}</div>
+                  <div class="world-text">{w.text}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="src-chips" data-source-chips>
+            <span class="src-chip">Glassdoor</span>
+            <span class="src-chip">AWS RDS pricing</span>
+            <span class="src-chip">DigitalOcean pricing</span>
+            <span class="src-chip">{tbl.estChip}</span>
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .proof-facts {
+    margin: 2rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+  }
+  .rec-stage {
+    font-size: 2.95cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+  }
+
+  .paper {
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 2.73cqi;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.75));
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+  }
+  .paper-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+    gap: 1.82cqi;
+    flex-wrap: wrap;
+  }
+  .paper-brand {
+    font-family: ui-monospace, monospace;
+    font-size: 2.84cqi;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .paper-scan {
+    font-family: ui-monospace, monospace;
+    font-size: 2.27cqi;
+    color: #64748b;
+  }
+
+  .cost-grid {
+    display: flex;
+    flex-direction: column;
+    font-family: ui-monospace, monospace;
+    font-size: 2.5cqi;
+  }
+  .cost-row {
+    display: grid;
+    grid-template-columns: 9fr 7fr 7fr;
+    gap: 1.82cqi;
+    padding: 1.82cqi 0.91cqi;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    align-items: baseline;
+  }
+  .cost-head {
+    color: #64748b;
+    font-size: 2.16cqi;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .cost-item {
+    color: #e2e8f0;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45cqi;
+  }
+  .cost-note {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 2.05cqi;
+    color: #64748b;
+  }
+  .cost-before { color: #fbbf24; font-size: 2.39cqi; }
+  .cost-after { color: #4ade80; font-size: 2.39cqi; font-weight: 600; }
+
+  .worlds {
+    margin-top: 0.91cqi;
+    border-top: 1px dashed rgba(148, 163, 184, 0.22);
+    padding-top: 2.27cqi;
+  }
+  .worlds-title {
+    font-size: 2.39cqi;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 1.82cqi;
+    font-weight: 600;
+  }
+  .worlds-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.82cqi;
+  }
+  .world-cell {
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 1.82cqi;
+    padding: 2.27cqi 2.27cqi;
+    background: rgba(15, 23, 42, 0.4);
+  }
+  .world-cell:last-child {
+    border-color: rgba(74, 222, 128, 0.4);
+  }
+  .world-label {
+    font-size: 2.27cqi;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.91cqi;
+  }
+  .world-cell:last-child .world-label {
+    color: #4ade80;
+  }
+  .world-text {
+    font-size: 2.35cqi;
+    line-height: 1.55;
+    color: #a5b4c8;
+  }
+
+  .src-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.36cqi;
+    margin-top: auto;
+    padding-top: 2.27cqi;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+  }
+  .src-chip {
+    font-family: ui-monospace, monospace;
+    font-size: 2.16cqi;
+    color: #94a3b8;
+    background: rgba(148, 163, 184, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 0.45cqi 1.82cqi;
+    border-radius: 227.05cqi;
+  }
+
+  @container (max-width: 340px) {
+    .cost-row { grid-template-columns: 8fr 6fr 6fr; font-size: 2.27cqi; }
+  }
+</style>

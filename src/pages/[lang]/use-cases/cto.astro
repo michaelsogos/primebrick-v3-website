@@ -7,6 +7,13 @@ import Head from '../../../components/astro/Head.astro';
 import TopBanner from '../../../components/astro/TopBanner.astro';
 import Nav from '../../../components/astro/Nav.astro';
 import Footer from '../../../components/astro/Footer.astro';
+import AuditEvidenceProof from '../../../components/use-cases/cto/audit-evidence-proof.astro';
+import EncryptionStructureProof from '../../../components/use-cases/cto/encryption-structure-proof.astro';
+import LicenseRiskProof from '../../../components/use-cases/cto/license-risk-proof.astro';
+import AiPerimeterProof from '../../../components/use-cases/cto/ai-perimeter-proof.astro';
+import ObservabilityProof from '../../../components/use-cases/cto/observability-proof.astro';
+import TenantRoadmapProof from '../../../components/use-cases/cto/tenant-roadmap-proof.astro';
+import CostStructureProof from '../../../components/use-cases/cto/cost-structure-proof.astro';
 import '../../../styles/global.css';
 
 export const prerender = true;
@@ -70,6 +77,14 @@ const prevPersonaHref = `${useCasesHref}visionary-entrepreneur/`;
         </div>
       </section>
 
+      <AuditEvidenceProof lang={langCode} />
+      <EncryptionStructureProof lang={langCode} />
+      <LicenseRiskProof lang={langCode} />
+      <AiPerimeterProof lang={langCode} />
+      <ObservabilityProof lang={langCode} />
+      <TenantRoadmapProof lang={langCode} />
+      <CostStructureProof lang={langCode} />
+
       <section class="px-6 pb-16">
         <div class="mx-auto max-w-5xl">
           <div class="overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl backdrop-blur-sm p-6">
@@ -98,25 +113,6 @@ const prevPersonaHref = `${useCasesHref}visionary-entrepreneur/`;
         </div>
       </section>
 
-      <section class="px-6 py-16 border-t border-slate-800/30">
-        <div class="mx-auto max-w-5xl">
-          <h2 class="text-2xl font-bold text-white sm:text-3xl">{page.roi.title}</h2>
-          <div class="mt-8 overflow-hidden rounded-2xl border border-slate-800/50">
-            <div class="grid grid-cols-3 bg-slate-900/50 text-xs font-semibold text-slate-400"><div class="p-4">{page.roi.headers.item}</div><div class="border-l border-slate-800/50 p-4 text-rose-400">{page.roi.headers.before}</div><div class="border-l border-slate-800/50 p-4 text-emerald-400">{page.roi.headers.primebrick}</div></div>
-            {page.roi.rows.map((row, i) => (
-              <div class={i === page.roi.rows.length - 1
-                ? 'grid grid-cols-3 border-t border-slate-800/50 text-sm bg-slate-900/20 font-semibold'
-                : i % 2 === 1
-                  ? 'grid grid-cols-3 border-t border-slate-800/50 text-sm bg-slate-900/20'
-                  : 'grid grid-cols-3 border-t border-slate-800/50 text-sm'}>
-                <div class={i === page.roi.rows.length - 1 ? 'p-4 text-white' : 'p-4 text-slate-300'}>{row.item}</div>
-                <div class={i === page.roi.rows.length - 1 ? 'border-l border-slate-800/50 p-4 text-rose-400' : 'border-l border-slate-800/50 p-4 text-slate-400'} set:html={row.before}></div>
-                <div class={i === page.roi.rows.length - 1 ? 'border-l border-slate-800/50 p-4 text-emerald-400' : 'border-l border-slate-800/50 p-4 text-slate-300'}>{row.primebrick}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section class="px-6 py-16 border-t border-slate-800/30">
         <div class="mx-auto max-w-5xl">

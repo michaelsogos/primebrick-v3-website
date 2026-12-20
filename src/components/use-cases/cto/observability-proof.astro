@@ -1,0 +1,384 @@
+---
+/**
+ * Observability proof — cto canonical section 5.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
+ *
+ * Census-verified truth (2026-12-20, receipts in the lane plan):
+ *   - the OTel pipeline is REAL: sdk telemetry-logging.mdx — BatchSpanProcessor
+ *     + OTLP/HTTP exporters, W3C traceparent propagation through HTTP spans,
+ *     NATS message headers, fetchTraced for outbound calls
+ *   - configuration is REAL and live: telemetry config lives in the BE
+ *     config_entries table, services re-apply in-process via restartTelemetry —
+ *     no process restart, no env files; master switch = zero OTel overhead
+ *   - the honest boundary is documented verbatim: "Primebrick does not ship
+ *     a collector or dashboards" — your APM ingests OTLP
+ */
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const enCopy = {
+  titleAccent: 'Observability crosses',
+  titlePost: ' service boundaries.',
+  hook: 'A distributed system without tracing is a debugging horror you already know: the request fails somewhere across four services, and your team reconstructs the path by hand from five log files. Here the trace follows the request — across the HTTP edge, through the message bus, into the microservice that consumes it.',
+  para: 'Every inbound request is wrapped in a server span; when the backend publishes a message, the W3C traceparent is injected into the message headers, and the consuming microservice continues the same trace — backend, NATS, microservice, one continuous timeline. Telemetry reconfigures live: the configuration lives in the platform\u2019s config table, services re-apply it in-process when it changes — no restarts, no env files. And the boundary is honest: Primebrick does not ship a collector or dashboards — you point the OTLP endpoint at the APM you already have. Datadog, Grafana, Elastic, Splunk all ingest OTLP; observability arrives without a new vendor.',
+  facts: [
+    {
+      lead: 'One trace across the whole request.',
+      body: 'The span that opens at the HTTP edge propagates into the message headers and continues inside the consuming service — the database query, the message publish and the downstream handler are one timeline, not three mysteries.',
+    },
+    {
+      lead: 'Logs and traces are the same story.',
+      body: 'Every structured log line carries the trace and span identifiers — from a log line you open the trace, from the trace you find the log lines. The two artifacts correlate because they are born correlated.',
+    },
+    {
+      lead: 'Configuration without restarts.',
+      body: 'Telemetry settings live in the config table, broadcast on change, re-applied in-process. Sampling ratio, log level, the master switch — tuned live, in production, without a deploy. Off means zero overhead, literally: no spans are produced.',
+    },
+    {
+      lead: 'Your APM, not ours.',
+      body: 'No collector, no dashboards, no observability vendor inside the platform — the OTLP exporter points at whatever endpoint you already pay for. If you have nothing yet, the open-source collectors ingest it unchanged.',
+    },
+    {
+      lead: 'What this means for your incidents.',
+      body: 'When production misbehaves, you follow the trace instead of reconstructing causality by hand. The mean time to understand shrinks because the evidence is structural — it was captured while the system ran, not after it broke.',
+    },
+  ],
+};
+const itCopy = {
+  titleAccent: 'L\u2019osservabilità attraversa',
+  titlePost: ' i confini dei servizi.',
+  hook: 'Un sistema distribuito senza tracing è un incubo di debugging che conosci già: la richiesta fallisce da qualche parte tra quattro servizi, e il tuo team ricostruisce il percorso a mano da cinque file di log. Qui la traccia segue la richiesta — attraverso il confine HTTP, dentro il message bus, fino al microservizio che la consuma.',
+  para: 'Ogni richiesta in ingresso è avvolta in uno span server; quando il backend pubblica un messaggio, il traceparent W3C è iniettato negli header del messaggio, e il microservizio che consuma continua la stessa traccia — backend, NATS, microservizio, una timeline continua. La telemetria si riconfigura live: la configurazione vive nella tabella di configurazione della piattaforma, i servizi la riapplicano in-process quando cambia — niente restart, niente file env. E il confine è onesto: Primebrick non distribuisce un collector né dashboard — punti l\u2019endpoint OTLP verso l\u2019APM che hai già. Datadog, Grafana, Elastic, Splunk ingestano tutti OTLP; l\u2019osservabilità arriva senza un nuovo vendor.',
+  facts: [
+    {
+      lead: 'Una traccia attraverso tutta la richiesta.',
+      body: 'Lo span che si apre al confine HTTP si propaga negli header del messaggio e continua dentro il servizio che consuma — la query sul database, la pubblicazione del messaggio e l\u2019handler a valle sono una timeline, non tre misteri.',
+    },
+    {
+      lead: 'Log e tracce sono la stessa storia.',
+      body: 'Ogni riga di log strutturata porta gli identificatori di traccia e span — da una riga di log apri la traccia, dalla traccia trovi le righe di log. I due artefatti correlano perché nascono correlati.',
+    },
+    {
+      lead: 'Configurazione senza restart.',
+      body: 'Le impostazioni di telemetria vivono nella tabella di configurazione, broadcast al cambiamento, riapplicate in-process. Ratio di sampling, livello di log, l\u2019interruttore generale — regolati live, in produzione, senza un deploy. Spento significa zero overhead, letteralmente: nessuno span è prodotto.',
+    },
+    {
+      lead: 'Il tuo APM, non il nostro.',
+      body: 'Nessun collector, nessuna dashboard, nessun vendor di osservabilità dentro la piattaforma — l\u2019exporter OTLP punta a qualunque endpoint tu stia già pagando. Se non ne hai ancora uno, i collector open-source lo ingestano immutato.',
+    },
+    {
+      lead: 'Cosa significa per i tuoi incidenti.',
+      body: 'Quando la produzione si comporta male, segui la traccia invece di ricostruire la causalità a mano. Il tempo medio per capire si riduce perché l\u2019evidenza è strutturale — è stata catturata mentre il sistema girava, non dopo che si è rotto.',
+    },
+  ],
+};
+type CopyShape = typeof enCopy;
+
+const deCopy: CopyShape = {
+  titleAccent: 'Observability überschreitet',
+  titlePost: ' Service-Grenzen.',
+  hook: 'Ein verteiltes System ohne Tracing ist ein Debugging-Albtraum, den du bereits kennst: die Anfrage schlägt irgendwo über vier Services hinweg fehl, und dein Team rekonstruiert den Pfad von Hand aus fünf Log-Dateien. Hier folgt der Trace der Anfrage — über die HTTP-Grenze, durch den Message-Bus, bis in den Microservice, der sie konsumiert.',
+  para: 'Jede eingehende Anfrage wird in einen Server-Span gehüllt; wenn das Backend eine Nachricht publiziert, wird der W3C-traceparent in die Nachrichten-Header injiziert, und der konsumierende Microservice setzt denselben Trace fort — Backend, NATS, Microservice, eine kontinuierliche Timeline. Die Telemetrie rekonfiguriert sich live: die Konfiguration lebt in der Config-Tabelle der Plattform, Services wenden sie in-process neu an, wenn sie sich ändert — keine Restarts, keine env-Dateien. Und die Grenze ist ehrlich: Primebrick liefert weder Collector noch Dashboards — du zeigst den OTLP-Endpoint auf das APM, das du bereits hast. Datadog, Grafana, Elastic, Splunk ingestieren alle OTLP; Observability kommt ohne neuen Vendor an.',
+  facts: [
+    {
+      lead: 'Ein Trace durch die ganze Anfrage.',
+      body: 'Der Span, der an der HTTP-Grenze öffnet, propagiert in die Nachrichten-Header und setzt sich im konsumierenden Service fort — die Datenbank-Query, das Nachrichten-Publish und der Downstream-Handler sind eine Timeline, nicht drei Mysterien.',
+    },
+    {
+      lead: 'Logs und Traces sind dieselbe Geschichte.',
+      body: 'Jede strukturierte Log-Zeile trägt die Trace- und Span-Identifikatoren — von einer Log-Zeile öffnest du den Trace, vom Trace findest du die Log-Zeilen. Die beiden Artefakte korrelieren, weil sie korreliert geboren werden.',
+    },
+    {
+      lead: 'Konfiguration ohne Restarts.',
+      body: 'Telemetrie-Einstellungen leben in der Config-Tabelle, werden bei Änderung gebroadcastet, in-process neu angewendet. Sampling-Ratio, Log-Level, der Hauptschalter — live getunt, in Produktion, ohne Deploy. Aus bedeutet null Overhead, wörtlich: es werden keine Spans produziert.',
+    },
+    {
+      lead: 'Dein APM, nicht unseres.',
+      body: 'Kein Collector, keine Dashboards, kein Observability-Vendor in der Plattform — der OTLP-Exporter zeigt auf den Endpoint, den du bereits bezahlst. Wenn du noch keinen hast, ingestieren die Open-Source-Collector ihn unverändert.',
+    },
+    {
+      lead: 'Was das für deine Incidents bedeutet.',
+      body: 'Wenn die Produktion sich schlecht verhält, folgst du dem Trace, statt die Kausalität von Hand zu rekonstruieren. Die mittlere Zeit bis zum Verstehen schrumpft, weil die Evidenz strukturell ist — sie wurde erfasst, während das System lief, nicht nachdem es brach.',
+    },
+  ],
+};
+const esCopy: CopyShape = {
+  titleAccent: 'La observabilidad cruza',
+  titlePost: ' los límites de los servicios.',
+  hook: 'Un sistema distribuido sin tracing es una pesadilla de debugging que ya conoces: la petición falla en algún lugar entre cuatro servicios, y tu equipo reconstruye el camino a mano desde cinco archivos de log. Aquí la traza sigue la petición — a través del borde HTTP, dentro del bus de mensajes, hasta el microservicio que la consume.',
+  para: 'Cada petición entrante se envuelve en un span de servidor; cuando el backend publica un mensaje, el traceparent W3C se inyecta en los headers del mensaje, y el microservicio consumidor continúa la misma traza — backend, NATS, microservicio, una timeline continua. La telemetría se reconfigura en vivo: la configuración vive en la tabla de configuración de la plataforma, los servicios la reaplican in-process cuando cambia — sin reinicios, sin archivos env. Y el límite es honesto: Primebrick no distribuye collector ni dashboards — apuntas el endpoint OTLP al APM que ya tienes. Datadog, Grafana, Elastic, Splunk ingieren todos OTLP; la observabilidad llega sin un nuevo vendor.',
+  facts: [
+    {
+      lead: 'Una traza a través de toda la petición.',
+      body: 'El span que se abre en el borde HTTP se propaga a los headers del mensaje y continúa dentro del servicio consumidor — la query en la base de datos, la publicación del mensaje y el handler downstream son una timeline, no tres misterios.',
+    },
+    {
+      lead: 'Logs y trazas son la misma historia.',
+      body: 'Cada línea de log estructurada lleva los identificadores de traza y span — desde una línea de log abres la traza, desde la traza encuentras las líneas de log. Los dos artefactos correlacionan porque nacen correlacionados.',
+    },
+    {
+      lead: 'Configuración sin reinicios.',
+      body: 'Los ajustes de telemetría viven en la tabla de configuración, broadcast al cambio, reaplicados in-process. Ratio de sampling, nivel de log, el interruptor maestro — ajustados en vivo, en producción, sin deploy. Apagado significa cero overhead, literalmente: no se producen spans.',
+    },
+    {
+      lead: 'Tu APM, no el nuestro.',
+      body: 'Sin collector, sin dashboards, sin vendor de observabilidad dentro de la plataforma — el exporter OTLP apunta a cualquier endpoint que ya pagues. Si aún no tienes uno, los collectors open-source lo ingieren sin cambios.',
+    },
+    {
+      lead: 'Lo que significa para tus incidentes.',
+      body: 'Cuando la producción se comporta mal, sigues la traza en lugar de reconstruir la causalidad a mano. El tiempo medio para entender se reduce porque la evidencia es estructural — fue capturada mientras el sistema corría, no después de que se rompió.',
+    },
+  ],
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'A observabilidade atravessa',
+  titlePost: ' as fronteiras dos serviços.',
+  hook: 'Um sistema distribuído sem tracing é um pesadelo de debugging que já conhece: o pedido falha algures entre quatro serviços, e a sua equipe reconstrói o caminho à mão a partir de cinco ficheiros de log. Aqui o trace segue o pedido — através da fronteira HTTP, dentro do message bus, até ao microserviço que o consome.',
+  para: 'Cada pedido de entrada é envolvido num span de servidor; quando o backend publica uma mensagem, o traceparent W3C é injetado nos headers da mensagem, e o microserviço consumidor continua o mesmo trace — backend, NATS, microserviço, uma timeline contínua. A telemetria reconfigura-se ao vivo: a configuração vive na tabela de configuração da plataforma, os serviços reaplicam-na in-process quando muda — sem restarts, sem ficheiros env. E o limite é honesto: a Primebrick não distribui collector nem dashboards — aponta o endpoint OTLP para o APM que já tem. Datadog, Grafana, Elastic, Splunk ingerem todos OTLP; a observabilidade chega sem um novo fornecedor.',
+  facts: [
+    {
+      lead: 'Um trace através de todo o pedido.',
+      body: 'O span que se abre na fronteira HTTP propaga-se nos headers da mensagem e continua dentro do serviço consumidor — a query na base de dados, a publicação da mensagem e o handler downstream são uma timeline, não três mistérios.',
+    },
+    {
+      lead: 'Logs e traces são a mesma história.',
+      body: 'Cada linha de log estruturada carrega os identificadores de trace e span — de uma linha de log abre o trace, do trace encontra as linhas de log. Os dois artefactos correlacionam porque nascem correlacionados.',
+    },
+    {
+      lead: 'Configuração sem restarts.',
+      body: 'As definições de telemetria vivem na tabela de configuração, broadcast à mudança, reaplicadas in-process. Ratio de sampling, nível de log, o interruptor geral — ajustados ao vivo, em produção, sem deploy. Desligado significa zero overhead, literalmente: nenhum span é produzido.',
+    },
+    {
+      lead: 'O seu APM, não o nosso.',
+      body: 'Sem collector, sem dashboards, sem fornecedor de observabilidade dentro da plataforma — o exporter OTLP aponta para qualquer endpoint que já pague. Se ainda não tem um, os collectors open-source ingerem-no sem alterações.',
+    },
+    {
+      lead: 'O que significa para os seus incidentes.',
+      body: 'Quando a produção se comporta mal, segue o trace em vez de reconstruir a causalidade à mão. O tempo médio para entender encolhe porque a evidência é estrutural — foi capturada enquanto o sistema corria, não depois de se partir.',
+    },
+  ],
+};
+const frCopy: CopyShape = {
+  titleAccent: 'L\u2019observabilité franchit',
+  titlePost: ' les frontières des services.',
+  hook: 'Un système distribué sans tracing est un cauchemar de debugging que tu connais déjà : la requête échoue quelque part entre quatre services, et ton équipe reconstruit le chemin à la main depuis cinq fichiers de log. Ici la trace suit la requête — à travers la frontière HTTP, dans le bus de messages, jusqu\u2019au microservice qui la consomme.',
+  para: 'Chaque requête entrante est enveloppée dans un span serveur ; quand le backend publie un message, le traceparent W3C est injecté dans les headers du message, et le microservice consommateur continue la même trace — backend, NATS, microservice, une timeline continue. La télémétrie se reconfigure en direct : la configuration vit dans la table de config de la plateforme, les services la réappliquent in-process quand elle change — pas de restarts, pas de fichiers env. Et la frontière est honnête : Primebrick ne distribue ni collector ni dashboards — tu pointes l\u2019endpoint OTLP vers l\u2019APM que tu as déjà. Datadog, Grafana, Elastic, Splunk ingèrent tous OTLP ; l\u2019observabilité arrive sans nouveau vendor.',
+  facts: [
+    {
+      lead: 'Une trace à travers toute la requête.',
+      body: 'Le span qui s\u2019ouvre à la frontière HTTP se propage dans les headers du message et continue dans le service consommateur — la requête base de données, la publication du message et le handler downstream sont une timeline, pas trois mystères.',
+    },
+    {
+      lead: 'Logs et traces sont la même histoire.',
+      body: 'Chaque ligne de log structurée porte les identifiants de trace et de span — d\u2019une ligne de log tu ouvres la trace, de la trace tu trouves les lignes de log. Les deux artefacts corrèlent parce qu\u2019ils naissent corrélés.',
+    },
+    {
+      lead: 'Configuration sans restarts.',
+      body: 'Les réglages de télémétrie vivent dans la table de config, broadcast au changement, réappliqués in-process. Ratio de sampling, niveau de log, l\u2019interrupteur général — ajustés en direct, en production, sans déploiement. Éteint signifie zéro overhead, littéralement : aucun span n\u2019est produit.',
+    },
+    {
+      lead: 'Ton APM, pas le nôtre.',
+      body: 'Pas de collector, pas de dashboards, pas de vendor d\u2019observabilité dans la plateforme — l\u2019exporter OTLP pointe vers l\u2019endpoint que tu paies déjà. Si tu n\u2019en as pas encore, les collectors open-source l\u2019ingèrent inchangé.',
+    },
+    {
+      lead: 'Ce que cela signifie pour tes incidents.',
+      body: 'Quand la production se comporte mal, tu suis la trace au lieu de reconstruire la causalité à la main. Le temps moyen pour comprendre rétrécit parce que la preuve est structurelle — elle a été capturée pendant que le système tournait, pas après qu\u2019il s\u2019est cassé.',
+    },
+  ],
+};
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
+const copy = COPY[lang] ?? enCopy;
+
+const SPANS = [
+  { svc: 'backend', span: 'POST /api/orders', dur: '212ms', width: 92, offset: 0, color: '#60a5fa' },
+  { svc: 'backend', span: 'pg INSERT orders', dur: '18ms', width: 22, offset: 4, color: '#60a5fa' },
+  { svc: 'nats', span: 'publish order.created', dur: '3ms', width: 8, offset: 26, color: '#fbbf24' },
+  { svc: 'emailsender', span: 'nats.consume order.created', dur: '148ms', width: 64, offset: 30, color: '#34d399' },
+  { svc: 'emailsender', span: 'render template + send', dur: '121ms', width: 52, offset: 38, color: '#34d399' },
+];
+---
+
+<section class="px-6 py-24" data-proof="observability">
+  <div class="mx-auto max-w-5xl">
+  <h2 data-proof-title class="text-2xl font-bold text-white sm:text-3xl">
+    <span data-title-accent style="background-image: linear-gradient(90deg, #60a5fa, #2563eb); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}
+  </h2>
+
+  <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+    <!-- trafiletto -->
+    <div class="flex min-w-0 flex-col pl-4">
+      <p class="proof-para">
+        <strong class="proof-hook">{copy.hook}</strong><br />
+        {copy.para}
+      </p>
+      <dl class="proof-facts">
+        {copy.facts.map((fact) => (
+          <div class="proof-fact" style="border-left: 2px solid rgba(96, 165, 250, 0.35); padding-left: 0.9rem;">
+            <dt style="font-size: 13.5px; font-weight: 600; color: #e2e8f0; letter-spacing: 0.01em;">{fact.lead}</dt>
+            <dd style="margin: 0.25rem 0 0; font-size: 13px; line-height: 1.6; color: #94a3b8;">{fact.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- right column — the trace waterfall, recreated -->
+    <div class="flex min-w-0 flex-col">
+      <div class="rec-frame">
+      <div class="rec-stage" data-proof-recreation="observability">
+
+        <div class="paper" data-trace-paper>
+          <div class="paper-header">
+            <span class="paper-brand">trace 4bf92f3577b34da6</span>
+            <span class="paper-scan">one request — three services — one timeline</span>
+          </div>
+
+          <div class="wf" data-waterfall>
+            {SPANS.map((s) => (
+              <div class="wf-row" data-span-row>
+                <span class="wf-svc">{s.svc}</span>
+                <div class="wf-track">
+                  <span class="wf-bar" style={`left: ${s.offset}%; width: ${s.width}%; background: ${s.color};`}></span>
+                </div>
+                <span class="wf-meta"><em>{s.span}</em> {s.dur}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="paper-foot">W3C traceparent propagated in NATS headers · OTLP export — your APM endpoint</div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .proof-hook {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+  .proof-para {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .proof-facts {
+    margin: 2rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rec-frame {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+  }
+  .rec-stage {
+    font-size: 2.95cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 2.73cqi;
+  }
+
+  .paper {
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 2.73cqi;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.75));
+    padding: 3.64cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 3.18cqi;
+  }
+  .paper-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 2.27cqi;
+    gap: 1.82cqi;
+    flex-wrap: wrap;
+  }
+  .paper-brand {
+    font-family: ui-monospace, monospace;
+    font-size: 2.84cqi;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .paper-scan {
+    font-family: ui-monospace, monospace;
+    font-size: 2.39cqi;
+    color: #64748b;
+  }
+
+  .wf {
+    display: flex;
+    flex-direction: column;
+    gap: 2.27cqi;
+  }
+  .wf-row {
+    display: grid;
+    grid-template-columns: 11ch 1fr;
+    grid-template-rows: auto auto;
+    gap: 0.45cqi 2.27cqi;
+    align-items: center;
+    font-family: ui-monospace, monospace;
+  }
+  .wf-svc {
+    font-size: 2.39cqi;
+    color: #94a3b8;
+    grid-row: 1 / 3;
+  }
+  .wf-track {
+    position: relative;
+    height: 3.18cqi;
+    background: rgba(15, 23, 42, 0.6);
+    border-radius: 0.91cqi;
+    overflow: hidden;
+  }
+  .wf-bar {
+    position: absolute;
+    top: 0.45cqi;
+    bottom: 0.45cqi;
+    border-radius: 0.68cqi;
+    opacity: 0.85;
+    min-width: 1.36cqi;
+  }
+  .wf-meta {
+    font-size: 2.16cqi;
+    color: #64748b;
+  }
+  .wf-meta em {
+    font-style: normal;
+    color: #94a3b8;
+  }
+
+  .paper-foot {
+    margin-top: auto;
+    padding-top: 2.27cqi;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    font-family: ui-monospace, monospace;
+    font-size: 2.39cqi;
+    color: #64748b;
+  }
+
+  @container (max-width: 340px) {
+    .wf-row { grid-template-columns: 9ch 1fr; }
+    .wf-meta { font-size: 2.05cqi; }
+  }
+</style>

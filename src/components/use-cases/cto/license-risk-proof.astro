@@ -1,7 +1,7 @@
 ---
 /**
- * License-risk proof — cto-deep preview section 3 (scaffolding,
- * copy inline en+it per the preview doctrine; ×6 arrives at canonization).
+ * License-risk proof — cto canonical section 3.
+ * Copy inline ×6, type-enforced by CopyShape — the canonical doctrine.
  *
  * Census-verified truth (2026-12-20, receipts in the lane plan):
  *   - the SDK ships licensing-manifest.json + licensing-sbom.spdx.json as
@@ -73,7 +73,127 @@ const itCopy = {
 };
 type CopyShape = typeof enCopy;
 
-const COPY: Record<string, CopyShape> = { en: enCopy, it: itCopy };
+const deCopy: CopyShape = {
+  titleAccent: 'Lizenzrisiko wird gemessen,',
+  titlePost: ' nicht erhofft.',
+  hook: '"Was steckt in deinem Stack?" ist die Frage, die Enterprise-Beschaffung und Übernahmen ins Stocken bringt. Die meisten Teams antworten mit einem Spreadsheet, das jemand einmal geschrieben hat und niemand regeneriert — ein Dokument, das in dem Moment falsch ist, in dem sich eine Abhängigkeit ändert. Hier ist die Antwort ein Build-Artefakt.',
+  para: 'Jede Abhängigkeit der Plattform erscheint in einem maschinenlesbaren Inventar: die Lizenz, die Verpflichtungen, die sie mit sich bringt — Copyright-Vermerk, Einbeziehung des Lizenztextes — die Herkunft ihrer Auflösung und ein Policy-Urteil. Das Inventar wird generiert, nicht geschrieben: licensing-manifest.json und eine SPDX-SBOM regenerieren mit dem Abhängigkeitsbaum, sodass die Antwort nie veraltet. Und die Plattform selbst ist MIT — keine Copyleft-Kontamination, die nach deinem Code greift, niemals.',
+  facts: [
+    {
+      lead: 'Jede Abhängigkeit, mit ihren Verpflichtungen.',
+      body: 'Nicht nur Lizenznamen: das Manifest analysiert, wozu jede Lizenz wirklich verpflichtet — Copyright-Vermerk, Einbeziehung des Lizenztextes — pro Paket, maschinenlesbar. Die Verpflichtungsliste ist das Artefakt, das die Rechtsabteilung tatsächlich prüft.',
+    },
+    {
+      lead: 'Die SBOM, die die Beschaffung verlangt.',
+      body: 'Die Enterprise-Beschaffung verlangt zunehmend eine Software Bill of Materials vor der Unterschrift. Die SPDX-SBOM existiert als generiertes Artefakt — die Frage beginnt beantwortet, statt ein Projekt zu eröffnen.',
+    },
+    {
+      lead: 'Urteile sind Policy, keine Meinung.',
+      body: 'Jede Abhängigkeit trägt ein Urteil, das gegen eine deklarierte Lizenz-Policy berechnet wird — maschinell prüfbar, mit dem Baum regeneriert. Eine verbotene Lizenz kann nicht unbemerkt hineinrutschen: das Artefakt ändert sich, und der Diff ist sichtbar.',
+    },
+    {
+      lead: 'Die Plattform selbst ist MIT.',
+      body: 'Kein Copyleft, keine Kontaminationsklauseln, keine Sternchen bei der kommerziellen Nutzung. Dein Code bleibt deiner, unter jeder Lizenz, die du wählst — das Framework greift nie danach.',
+    },
+    {
+      lead: 'Was das für dein Risikoregister bedeutet.',
+      body: 'Lizenzrisiko in der Supply Chain hört auf, ein Posten zu sein, auf den man hofft, und wird ein Artefakt, das man misst. Wenn Beschaffung, Due Diligence oder deine Rechtsabteilung fragt, regeneriert die Antwort mit dem Code.',
+    },
+  ],
+};
+const esCopy: CopyShape = {
+  titleAccent: 'El riesgo de licencias se mide,',
+  titlePost: ' no se espera.',
+  hook: '"¿Qué hay en tu stack?" es la pregunta que frena el procurement enterprise y las adquisiciones. La mayoría de los equipos responde con una hoja de cálculo que alguien escribió una vez y nadie regenera — un documento incorrecto desde el momento en que una dependencia cambia. Aquí la respuesta es un artefacto de build.',
+  para: 'Cada dependencia de la plataforma aparece en un inventario machine-readable: la licencia, las obligaciones que conlleva — aviso de copyright, inclusión del texto — la procedencia de cómo se resolvió, y un veredicto de policy. El inventario se genera, no se escribe: licensing-manifest.json y una SBOM SPDX se regeneran con el árbol de dependencias, así que la respuesta nunca envejece. Y la propia plataforma es MIT — ninguna contaminación copyleft alcanzando tu código, nunca.',
+  facts: [
+    {
+      lead: 'Cada dependencia, con sus obligaciones.',
+      body: 'No solo nombres de licencias: el manifest analiza lo que cada licencia realmente obliga — aviso de copyright, inclusión del texto — por paquete, machine-readable. La lista de obligaciones es el artefacto que legal realmente revisa.',
+    },
+    {
+      lead: 'La SBOM que el procurement pide.',
+      body: 'El procurement enterprise exige cada vez más una Software Bill of Materials antes de la firma. La SBOM SPDX existe como artefacto generado — la pregunta empieza respondida en lugar de abrir un proyecto.',
+    },
+    {
+      lead: 'Los veredictos son policy, no opiniones.',
+      body: 'Cada dependencia lleva un veredicto calculado contra una policy de licencias declarada — machine-checkable, regenerado con el árbol. Una licencia prohibida no puede colarse inadvertida: el artefacto cambia, y el diff es visible.',
+    },
+    {
+      lead: 'La propia plataforma es MIT.',
+      body: 'Sin copyleft, sin cláusulas de contaminación, sin asteriscos en el uso comercial. Tu código sigue siendo tuyo bajo cualquier licencia que elijas — el framework nunca lo alcanza.',
+    },
+    {
+      lead: 'Lo que significa para tu registro de riesgos.',
+      body: 'El riesgo de licencias de la supply chain deja de ser una partida en la que esperas y se convierte en un artefacto que mides. Cuando procurement, diligence o tu legal pregunta, la respuesta se regenera con el código.',
+    },
+  ],
+};
+const ptCopy: CopyShape = {
+  titleAccent: 'O risco de licenças mede-se,',
+  titlePost: ' não se espera.',
+  hook: '"O que está no seu stack?" é a pergunta que trava o procurement enterprise e as aquisições. A maioria das equipes responde com uma planilha que alguém escreveu uma vez e ninguém regenera — um documento errado desde o momento em que uma dependência muda. Aqui a resposta é um artefacto de build.',
+  para: 'Cada dependência da plataforma sai num inventário machine-readable: a licença, as obrigações que carrega — aviso de copyright, inclusão do texto — a proveniência de como foi resolvida, e um veredicto de policy. O inventário é gerado, não escrito: licensing-manifest.json e uma SBOM SPDX regeneram-se com a árvore de dependências, por isso a resposta nunca envelhece. E a própria plataforma é MIT — nenhuma contaminação copyleft a alcançar o seu código, nunca.',
+  facts: [
+    {
+      lead: 'Cada dependência, com as suas obrigações.',
+      body: 'Não apenas nomes de licenças: o manifest analisa o que cada licença realmente obriga — aviso de copyright, inclusão do texto — por pacote, machine-readable. A lista de obrigações é o artefacto que o jurídico realmente revê.',
+    },
+    {
+      lead: 'A SBOM que o procurement pede.',
+      body: 'O procurement enterprise exige cada vez mais uma Software Bill of Materials antes da assinatura. A SBOM SPDX existe como artefacto gerado — a pergunta começa respondida em vez de abrir um projeto.',
+    },
+    {
+      lead: 'Os veredictos são policy, não opiniões.',
+      body: 'Cada dependência carrega um veredicto calculado contra uma policy de licenças declarada — machine-checkable, regenerado com a árvore. Uma licença proibida não pode entrar despercebida: o artefacto muda, e o diff é visível.',
+    },
+    {
+      lead: 'A própria plataforma é MIT.',
+      body: 'Sem copyleft, sem cláusulas de contaminação, sem asteriscos no uso comercial. O seu código continua seu sob qualquer licença que escolha — o framework nunca o alcança.',
+    },
+    {
+      lead: 'O que significa para o seu registo de riscos.',
+      body: 'O risco de licenças da supply chain deixa de ser uma linha em que espera e torna-se um artefacto que mede. Quando procurement, diligence ou o seu jurídico pergunta, a resposta regenera-se com o código.',
+    },
+  ],
+};
+const frCopy: CopyShape = {
+  titleAccent: 'Le risque de licence se mesure,',
+  titlePost: ' ne s\u2019espère pas.',
+  hook: '"Qu\u2019y a-t-il dans ton stack ?" est la question qui bloque le procurement enterprise et les acquisitions. La plupart des équipes répondent avec un tableur que quelqu\u2019un a écrit une fois et que personne ne régénère — un document faux dès le moment où une dépendance change. Ici, la réponse est un artefact de build.',
+  para: 'Chaque dépendance de la plateforme sort dans un inventaire machine-readable : la licence, les obligations qu\u2019elle porte — mention de copyright, inclusion du texte — la provenance de sa résolution, et un verdict de policy. L\u2019inventaire est généré, pas écrit : licensing-manifest.json et une SBOM SPDX se régénèrent avec l\u2019arbre des dépendances, donc la réponse ne vieillit jamais. Et la plateforme elle-même est MIT — aucune contamination copyleft qui atteigne ton code, jamais.',
+  facts: [
+    {
+      lead: 'Chaque dépendance, avec ses obligations.',
+      body: 'Pas seulement des noms de licences : le manifest analyse ce que chaque licence oblige vraiment — mention de copyright, inclusion du texte — par paquet, machine-readable. La liste des obligations est l\u2019artefact que le juridique relit vraiment.',
+    },
+    {
+      lead: 'La SBOM que le procurement demande.',
+      body: 'Le procurement enterprise exige de plus en plus une Software Bill of Materials avant la signature. La SBOM SPDX existe comme artefact généré — la question commence déjà répondue au lieu d\u2019ouvrir un projet.',
+    },
+    {
+      lead: 'Les verdicts sont des policy, pas des opinions.',
+      body: 'Chaque dépendance porte un verdict calculé contre une policy de licences déclarée — machine-checkable, régénéré avec l\u2019arbre. Une licence interdite ne peut pas entrer inaperçue : l\u2019artefact change, et le diff est visible.',
+    },
+    {
+      lead: 'La plateforme elle-même est MIT.',
+      body: 'Pas de copyleft, pas de clauses de contamination, pas d\u2019astérisques sur l\u2019usage commercial. Ton code reste tien sous la licence que tu choisis — le framework ne l\u2019atteint jamais.',
+    },
+    {
+      lead: 'Ce que cela signifie pour ton registre des risques.',
+      body: 'Le risque de licences de la supply chain cesse d\u2019être une ligne sur laquelle tu espères et devient un artefact que tu mesures. Quand procurement, diligence ou ton juridique demande, la réponse se régénère avec le code.',
+    },
+  ],
+};
+
+const COPY: Record<string, CopyShape> = {
+  en: enCopy,
+  it: itCopy,
+  de: deCopy,
+  es: esCopy,
+  pt: ptCopy,
+  fr: frCopy,
+};
 const copy = COPY[lang] ?? enCopy;
 
 const PKGS = [
