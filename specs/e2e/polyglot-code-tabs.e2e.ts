@@ -72,7 +72,13 @@ test('every preview is a single TypeScript panel by default — one preview, nev
     await expect(block, `${slug} preview root must exist`).toBeAttached();
     await expect(block.locator('[data-pane="ts"]'), `${slug} must not carry the dead comparison split`).toHaveCount(0);
     await expect(block.locator('[data-pane="other"]'), `${slug} must not carry the dead comparison split`).toHaveCount(0);
-    await expect(block.locator('[data-example-lang="ts"]'), `${slug} TypeScript panel must be visible by default`).toBeVisible();
+    if (slug === 's3-client') {
+      // vendor death 2026-12-24 — no panel in any language: the default render IS the coming-soon state.
+      await expect(block, 's3-client default render is the coming-soon state').toContainText('is on the way.');
+      await expect(block.locator('[data-example-lang]'), 's3-client renders no code panel at all').toHaveCount(0);
+    } else {
+      await expect(block.locator('[data-example-lang="ts"]'), `${slug} TypeScript panel must be visible by default`).toBeVisible();
+    }
     await expect(dropdownTrigger(page, slug), `${slug} dropdown must default to TypeScript`).toContainText('TypeScript');
     const panels = block.locator('[data-example-lang], [data-coming-soon]');
     await expect(panels, `${slug} must render exactly one panel — never a double preview`).toHaveCount(1);
@@ -103,26 +109,41 @@ test('the dropdown lists all seven languages with TypeScript first, in the ratif
 test('selecting a language swaps the single panel — and TypeScript is always one selection away', async ({ page }) => {
   await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
 
-  await selectLanguage(page, 's3-client', 'Rust');
-  const block = root(page, 's3-client');
-  await expectMarkers(block, ['aws_sdk_s3', 'force_path_style']);
+  await selectLanguage(page, 'sse-route', 'Python');
+  const block = root(page, 'sse-route');
+  await expectMarkers(block, ['RpcRoute', 'streaming']);
   await expect(block.locator('[data-example-lang="ts"]'), 'TypeScript is replaced — single preview, not a split').toHaveCount(0);
-  await expect(dropdownTrigger(page, 's3-client')).toContainText('Rust');
+  await expect(dropdownTrigger(page, 'sse-route')).toContainText('Python');
 
-  await selectLanguage(page, 's3-client', 'TypeScript');
-  await expectMarkers(block, ['PutObjectCommand']);
-  await expect(dropdownTrigger(page, 's3-client')).toContainText('TypeScript');
+  await selectLanguage(page, 'sse-route', 'TypeScript');
+  await expectMarkers(block, ['streaming']);
+  await expect(dropdownTrigger(page, 'sse-route')).toContainText('TypeScript');
 });
 
-test('Java and Kotlin S3 consumers activate with real vendor markers against the platform perimeter', async ({ page }) => {
+test('s3-client is coming soon in every language — the vendor consumer died 2026-12-24', async ({ page }) => {
+  // user directive «SDK via o niente»: no Primebrick SDK storage surface exists
+  // in any language, so every panel is the coming-soon state — and the platform
+  // explorer mock stays as the honest capability proof.
   await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
 
-  await selectLanguage(page, 's3-client', 'Java');
-  await expectMarkers(root(page, 's3-client'), ['endpointOverride', 'forcePathStyle', 'AwsBasicCredentials', '/svc/storage/s3']);
+  const block = root(page, 's3-client');
+  await expect(block, 'SSR default already renders coming soon').toContainText('is on the way.');
+  await expect(block.locator('[data-example-lang]'), 'no code panel exists in any language').toHaveCount(0);
 
-  await selectLanguage(page, 's3-client', 'Kotlin');
-  await expectMarkers(root(page, 's3-client'), ['aws.sdk.kotlin', 'forcePathStyle', 'Url.parse', 'ByteStream.fromBytes', '/svc/storage/s3']);
+  for (const language of ['Python', 'Kotlin', 'Rust']) {
+    await selectLanguage(page, 's3-client', language);
+    await expect(block, `${language} must render the coming-soon state`).toContainText('is on the way.');
+    await expect(block.locator('[data-example-lang]'), `${language} must not render a code panel`).toHaveCount(0);
+  }
+
+  const section = page.locator('[data-s3-proof]');
+  const text = await section.innerText();
+  for (const vendor of ['boto3', 'PutObject', 'forcePathStyle', 'unmodified client', 'Amazon']) {
+    expect(text, `vendor trace ${vendor} must not be visible in the section`).not.toContain(vendor);
+  }
+  await expect(section.locator('[data-s3-explorer]'), 'the platform explorer mock stays — the honest capability').toHaveCount(1);
 });
+
 
 test('Python composition is the typed contract in the browser — and entity-fe python is real, never coming soon', async ({ page }) => {
   // Empirical re-analysis 2026-12-22: sdk-py bans raw dicts verbatim
@@ -362,12 +383,12 @@ test('code lines are condensed — no spurious blank line between consecutive li
     expect(g.gap, 'the authored margin-top section break must survive').toBeGreaterThan(5);
   }
 
-  // 2. the authored whitespace-only blank line in s3 keeps its height.
-  const blankHeight = await root(page, 's3-client').locator('pre').first().evaluate((pre) => {
+  // 2. the authored whitespace-only blank line in iana keeps its height.
+  const blankHeight = await root(page, 'iana-write-once').locator('pre').first().evaluate((pre) => {
     const blank = [...pre.querySelectorAll(':scope > div')].find((div) => (div.textContent ?? '').trim() === '');
     return blank?.getBoundingClientRect().height ?? 0;
   });
-  expect(blankHeight, 'the authored blank line in s3 must keep a full line height').toBeGreaterThan(10);
+  expect(blankHeight, 'the authored blank line in iana must keep a full line height').toBeGreaterThan(10);
 
   // 3. the plain-text hero never flattens: source-adjacent lines render adjacent,
   //    the authored blank after the imports stays exactly one blank line.
@@ -431,7 +452,7 @@ test('every code line carries a visible sequential line number — user directiv
   expect(parseFloat(gutter[0]!.paddingLeft), 'a gutter width must be reserved on the line box').toBeGreaterThanOrEqual(28);
 
   // 2. every proof panel is numbered — sample one pre per block.
-  for (const slug of ALL_SLUGS.filter((s) => s !== 'mfa-delete-hook')) {
+  for (const slug of ALL_SLUGS.filter((s) => s !== 'mfa-delete-hook' && s !== 's3-client')) {
     const first = await root(page, slug).locator('pre').first().evaluate((pre) => {
       const d = pre.querySelector(':scope > div');
       return d ? getComputedStyle(d, '::before').content : 'NO-DIV';

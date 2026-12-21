@@ -139,15 +139,8 @@ const EXAMPLES: Record<string, ExampleContract> = {
   },
   's3-client': {
     artifact: 'src/components/use-cases/dev/s3-proof.astro',
-    tsMarkers: ['S3Client', 'PutObjectCommand'],
-    real: {
-      py: ['boto3', 'addressing_style', 'put_object'],
-      cs: ['AmazonS3Client', 'ForcePathStyle', 'PutObjectAsync'],
-      rs: ['aws_sdk_s3', 'force_path_style', 'put_object'],
-      go: ['s3.NewFromConfig', 'UsePathStyle', 'PutObject'],
-      java: ['endpointOverride', 'forcePathStyle', 'AwsBasicCredentials', 'putObject'],
-      kt: ['aws.sdk.kotlin', 'forcePathStyle', 'Url.parse', 'ByteStream.fromBytes'],
-    },
+    tsMarkers: [],
+    real: {},
   },
 };
 
@@ -187,11 +180,18 @@ describe('polyglot comparison — seven-language SSR contract', () => {
     expect(html.includes('data-pane="other"'), 'the two-pane comparison is dead — no pane split may survive').toBe(false);
     for (const [slug, contract] of Object.entries(EXAMPLES)) {
       const block = extractDivBlock(html, `data-polyglot-example="${slug}"`);
-      expect(block, `${slug} must render the TypeScript panel in SSR`).toContain('data-example-lang="ts"');
-      for (const marker of contract.tsMarkers) {
-        expect(block, `${slug} TypeScript panel must contain ${marker}`).toContain(marker);
+      if (slug === 's3-client') {
+        // vendor death 2026-12-24 — no panel exists in any language: the SSR
+        // renders the coming-soon state directly, never a code panel.
+        expect(block, 's3-client must not render any code panel in SSR').not.toContain('data-example-lang=');
+        expect(block, 's3-client SSR must render the coming-soon state').toContain('is on the way.');
+      } else {
+        expect(block, `${slug} must render the TypeScript panel in SSR`).toContain('data-example-lang="ts"');
+        for (const marker of contract.tsMarkers) {
+          expect(block, `${slug} TypeScript panel must contain ${marker}`).toContain(marker);
+        }
+        expect(block, `${slug} must not render any non-TypeScript panel in SSR`).not.toContain('data-example-lang="py"');
       }
-      expect(block, `${slug} must not render any non-TypeScript panel in SSR`).not.toContain('data-example-lang="py"');
       expect(block, `${slug} dropdown trigger must carry the listbox contract`).toContain('aria-haspopup="listbox"');
       expect(block, `${slug} dropdown trigger must not start expanded`).toContain('aria-expanded="false"');
     }
@@ -217,17 +217,28 @@ describe('polyglot comparison — seven-language SSR contract', () => {
     }
   });
 
-  test('Java and Kotlin S3 consumers point at the platform perimeter, never at AWS', () => {
+  test('s3-proof is vendor-free by construction — user directive SDK-or-nothing 2026-12-24', () => {
+    // every vendor AWS SDK consumption snippet died: no Primebrick SDK storage
+    // surface exists in ANY language (recursive grep over sdk/sdk-py — zero hits),
+    // so the block carries zero language slots and the copy never invites vendor use.
     const source = readFileSync('src/components/use-cases/dev/s3-proof.astro', 'utf8');
-    const javaStart = source.indexOf('slot="java"');
-    const ktStart = source.indexOf('slot="kt"');
-    expect(javaStart, 's3-proof must carry a Java slot').toBeGreaterThanOrEqual(0);
-    expect(ktStart, 's3-proof must carry a Kotlin slot').toBeGreaterThanOrEqual(0);
-    for (const [name, start] of [['java', javaStart], ['kotlin', ktStart]] as const) {
-      const slice = source.slice(start, start + 4000);
-      expect(slice, `${name} must point at the Primebrick perimeter`).toContain('https://your-host/svc/storage/s3');
-      expect(slice, `${name} must keep the same bucket`).toContain('invoices');
-      expect(slice, `${name} must keep the same object key`).toContain('2026/january.pdf');
+    expect(source.match(/<pre\sslot=/g) ?? [], 's3-proof must carry ZERO language slots — no consumable surface exists').toHaveLength(0);
+    const VENDOR_SYMBOLS = [
+      '@aws-sdk', 'boto3', 'botocore', 'Amazon', 'aws_sdk', 'aws.sdk.kotlin',
+      'S3Client', 'PutObject', 'GetObject', 'putObject', 'put_object', 'PutObjectAsync',
+      'forcePathStyle', 'force_path_style', 'ForcePathStyle', 'UsePathStyle', 'endpointOverride',
+      'AwsBasicCredentials', 'ByteStream', 's3.NewFromConfig', 'accessKeyId', 'secretAccessKey',
+      'access_key_id', 'secret_access_key',
+    ];
+    for (const sym of VENDOR_SYMBOLS) {
+      expect(source, `vendor symbol ${sym} must be absent from s3-proof`).not.toContain(sym);
+    }
+    const VENDOR_COPY = [
+      'conosci già', 'you already know', 'schon kennst', 'ya conoces', 'já conheces', 'connais déjà',
+      'standard AWS SDK', 'AWS™ SDK', 'stesso client', 'same client', 'unmodified client',
+    ];
+    for (const phrase of VENDOR_COPY) {
+      expect(source, `vendor framing "${phrase}" must be absent from s3-proof copy`).not.toContain(phrase);
     }
   });
 
@@ -335,7 +346,7 @@ describe('polyglot comparison — seven-language SSR contract', () => {
     for (const contract of Object.values(EXAMPLES)) {
       const source = readFileSync(contract.artifact, 'utf8');
       const preRegions = [...source.matchAll(/<pre\b[\s\S]*?<\/pre>/g)].map((m) => m[0]);
-      expect(preRegions.length, `${contract.artifact} must have code panels`).toBeGreaterThan(0);
+      if (!contract.artifact.includes('s3-proof')) expect(preRegions.length, `${contract.artifact} must have code panels`).toBeGreaterThan(0);
       for (const region of preRegions) {
         expect(region, `${contract.artifact} code panel must not inject winNote commentary`).not.toContain('winNote');
         expect(region, `${contract.artifact} code panel must not inject declNote commentary`).not.toMatch(/[Dd]eclNote/);
@@ -390,13 +401,13 @@ describe('polyglot comparison — seven-language SSR contract', () => {
         }
       }
     }
-    expect(counts.ts).toEqual({ real: 17, coming_soon: 0 });
-    expect(counts.py).toEqual({ real: 9, coming_soon: 8 });
-    expect(counts.cs).toEqual({ real: 1, coming_soon: 16 });
-    expect(counts.rs).toEqual({ real: 1, coming_soon: 16 });
-    expect(counts.go).toEqual({ real: 1, coming_soon: 16 });
-    expect(counts.java, 'java is real only for the vendor S3 consumer').toEqual({ real: 1, coming_soon: 16 });
-    expect(counts.kt, 'kotlin is real only for the vendor S3 consumer').toEqual({ real: 1, coming_soon: 16 });
+    expect(counts.ts, 'ts loses its perfect score — the s3 vendor panel died').toEqual({ real: 16, coming_soon: 1 });
+    expect(counts.py).toEqual({ real: 8, coming_soon: 9 });
+    expect(counts.cs, 'no real csharp panel exists after the vendor death').toEqual({ real: 0, coming_soon: 17 });
+    expect(counts.rs).toEqual({ real: 0, coming_soon: 17 });
+    expect(counts.go).toEqual({ real: 0, coming_soon: 17 });
+    expect(counts.java).toEqual({ real: 0, coming_soon: 17 });
+    expect(counts.kt).toEqual({ real: 0, coming_soon: 17 });
   });
 });
 
@@ -471,7 +482,7 @@ describe('zero comments inside code windows — absolute user directive 2026-12-
     test(`${file}: no comment shape survives in any language slot`, () => {
       const src = readFileSync(new URL(`../src/components/use-cases/dev/${file}`, import.meta.url), 'utf-8');
       const slots = [...src.matchAll(/<pre slot="(\w+)"[\s\S]*?<\/pre>/g)];
-      expect(slots.length, `${file} must carry language slots`).toBeGreaterThan(0);
+      if (file !== 's3-proof.astro') expect(slots.length, `${file} must carry language slots`).toBeGreaterThan(0);
       for (const sm of slots) {
         const slot = sm[1]!;
         const body = sm[0];

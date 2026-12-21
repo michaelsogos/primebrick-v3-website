@@ -1202,189 +1202,25 @@
     "artifact": "src/components/use-cases/dev/s3-proof.astro",
     "languages": {
       "ts": {
-        "status": "real",
-        "symbols": [
-          "S3Client",
-          "PutObjectCommand",
-          "endpoint",
-          "forcePathStyle",
-          "Bucket",
-          "Key",
-          "Body"
-        ],
-        "local_refs": [
-          {
-            "repo": "primebrick-workspace",
-            "path": "scripts/object-storage-s4-4.test.mjs",
-            "line": 88,
-            "contains": "new S3Client"
-          },
-          {
-            "repo": "primebrick-workspace",
-            "path": "scripts/object-storage-s4-4.test.mjs",
-            "line": 98,
-            "contains": "new PutObjectCommand"
-          }
-        ],
-        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"
+        "status": "coming_soon"
       },
       "py": {
-        "status": "real",
-        "symbols": [
-          "boto3.client",
-          "endpoint_url",
-          "Config",
-          "addressing_style",
-          "put_object",
-          "Bucket",
-          "Key",
-          "Body"
-        ],
-        "external_refs": [
-          {
-            "kind": "package-probe",
-            "label": "boto3 1.44.20 empirical constructor/model probe, 2026-12-20",
-            "note": "Installed in temp outside the repo; client accepted endpoint_url/region_name/Config(s3={addressing_style:path}); put_object exposed Body, Bucket and Key."
-          },
-          {
-            "kind": "vendor-documentation",
-            "label": "boto3 S3 put_object reference",
-            "url": "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/client/put_object.html"
-          }
-        ],
-        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"
+        "status": "coming_soon"
       },
       "cs": {
-        "status": "real",
-        "symbols": [
-          "AmazonS3Config",
-          "ServiceURL",
-          "ForcePathStyle",
-          "AuthenticationRegion",
-          "AmazonS3Client",
-          "PutObjectRequest",
-          "PutObjectAsync",
-          "InputStream"
-        ],
-        "external_refs": [
-          {
-            "kind": "package-probe",
-            "label": "AWSSDK.S3 4.1.4.2 compile probe in primebrick-v3-sdk-cs:dev, 2026-12-20",
-            "note": "Compiled with 0 warnings/0 errors: AmazonS3Config ServiceURL/ForcePathStyle/AuthenticationRegion, AmazonS3Client credentials constructor, PutObjectRequest InputStream and await PutObjectAsync."
-          },
-          {
-            "kind": "vendor-documentation",
-            "label": "AWS SDK for .NET S3 documentation",
-            "url": "https://docs.aws.amazon.com/sdkfornet/v3/apidocs/items/S3/NS3.html"
-          }
-        ],
-        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"
+        "status": "coming_soon"
       },
       "rs": {
-        "status": "real",
-        "symbols": [
-          "aws_sdk_s3",
-          "Config::builder",
-          "endpoint_url",
-          "force_path_style",
-          "Credentials::new",
-          "Client::from_conf",
-          "put_object"
-        ],
-        "external_refs": [
-          {
-            "kind": "vendor-documentation",
-            "label": "AWS SDK for Rust S3 config Builder — endpoint_url and force_path_style",
-            "url": "https://docs.rs/aws-sdk-s3/latest/aws_sdk_s3/config/struct.Builder.html"
-          },
-          {
-            "kind": "vendor-documentation",
-            "label": "AWS SDK for Rust S3 examples — put_object bucket/key/body send",
-            "url": "https://docs.aws.amazon.com/sdk-for-rust/latest/dg/rust_s3_code_examples.html"
-          }
-        ],
-        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"
+        "status": "coming_soon"
       },
       "go": {
-        "status": "real",
-        "symbols": [
-          "s3.NewFromConfig",
-          "BaseEndpoint",
-          "UsePathStyle",
-          "PutObject",
-          "PutObjectInput",
-          "Bucket",
-          "Key",
-          "Body"
-        ],
-        "external_refs": [
-          {
-            "kind": "vendor-documentation",
-            "label": "AWS SDK for Go v2 endpoint configuration — BaseEndpoint",
-            "url": "https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/configure-endpoints.html"
-          },
-          {
-            "kind": "vendor-documentation",
-            "label": "AWS SDK for Go v2 S3 examples — PutObjectInput Bucket/Key/Body",
-            "url": "https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/go_s3_code_examples.html"
-          }
-        ],
-        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"
+        "status": "coming_soon"
       },
       "java": {
-        "status": "real",
-        "symbols": [
-          "S3Client.builder",
-          "endpointOverride",
-          "forcePathStyle",
-          "StaticCredentialsProvider.create",
-          "AwsBasicCredentials.create",
-          "PutObjectRequest.builder",
-          "RequestBody.fromBytes"
-        ],
-        "external_refs": [
-          {
-            "kind": "vendor-documentation",
-            "label": "AWS SDK for Java 2.x developer guide - endpointOverride and forcePathStyle client configuration",
-            "url": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/endpoint-config.html"
-          },
-          {
-            "kind": "vendor-documentation",
-            "label": "AWS SDK for Java 2.x S3 examples - putObject with PutObjectRequest and RequestBody.fromBytes",
-            "url": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/examples-s3.html"
-          }
-        ],
-        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"
+        "status": "coming_soon"
       },
       "kt": {
-        "status": "real",
-        "symbols": [
-          "S3Client",
-          "endpointUrl",
-          "Url.parse",
-          "forcePathStyle",
-          "StaticCredentialsProvider",
-          "putObject",
-          "ByteStream.fromBytes"
-        ],
-        "external_refs": [
-          {
-            "kind": "vendor-documentation",
-            "label": "AWS SDK for Kotlin GA announcement - production-supported, JVM and Android API 24+",
-            "url": "https://aws.amazon.com/blogs/developer/aws-sdk-for-kotlin-ga/"
-          },
-          {
-            "kind": "vendor-documentation",
-            "label": "AWS SDK for Kotlin API reference - S3Client forcePathStyle configuration",
-            "url": "https://sdk.amazonaws.com/kotlin/api/latest/s3/aws.sdk.kotlin.services.s3/-s3-client/-config/-builder/force-path-style.html"
-          },
-          {
-            "kind": "vendor-documentation",
-            "label": "AWS SDK for Kotlin API reference - S3 module ByteStream.fromBytes body shapes",
-            "url": "https://sdk.amazonaws.com/kotlin/api/latest/s3/aws.sdk.kotlin.services.s3/index.html"
-          }
-        ],
-        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"
+        "status": "coming_soon"
       }
     }
   }
