@@ -220,10 +220,13 @@ const pyDeclNoteRpc = pyComment(copy.declNoteRpc);
 <div style="white-space: pre;">    uuid: UUID = key(pg_type=<span class="text-emerald-400">"uuid"</span>)</div>
 <div style="white-space: pre;">    vat_number: str = column(length=<span class="text-amber-400">100</span>, nullable=<span class="text-amber-400">False</span>, unique=<span class="text-amber-400">True</span>)</div>
 <div style="white-space: pre;">    notes: str | None = column(nullable=<span class="text-amber-400">True</span>)</div>
-<div style="white-space: pre; margin-top: 8px;">make_service_routes(&lbrace;</div>
-<div style="white-space: pre;">    <span class="text-emerald-400">"entities"</span>: customer_entity_decls,  <span class="text-slate-500">&#32;{pyDeclNoteCrud}</span></div>
-<div style="white-space: pre;">    <span class="text-emerald-400">"rpc"</span>: customer_rpc_routes,  <span class="text-slate-500">&#32;{pyDeclNoteRpc}</span></div>
-<div style="white-space: pre;">&rbrace;)</div>
+<div style="white-space: pre; margin-top: 8px;">make_service_routes(</div>
+<div style="white-space: pre;">    <span class="text-amber-300">ServiceRoutesInput(</span></div>
+<div style="white-space: pre;">        entities=customer_entity_decls,  <span class="text-slate-500">&#32;{pyDeclNoteCrud}</span></div>
+<div style="white-space: pre;">        rpc=customer_rpc_routes,  <span class="text-slate-500">&#32;{pyDeclNoteRpc}</span></div>
+<div style="white-space: pre;">        …</div>
+<div style="white-space: pre;">    )</div>
+<div style="white-space: pre;">)</div>
 </pre>
           </PolyglotCodeTabs>
         </div>

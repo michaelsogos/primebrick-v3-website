@@ -243,15 +243,19 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">    uuid: UUID = key(pg_type=<span class="text-emerald-400">"uuid"</span>)</div>
 <div style="white-space: pre;">    display_name: str = column(length=<span class="text-amber-400">200</span>, nullable=<span class="text-amber-400">False</span>)</div>
 <div style="white-space: pre;"> </div>
-<div style="white-space: pre; margin-top: 8px;">customer_entity_decls = [&lbrace;</div>
-<div style="white-space: pre;">    <span class="text-emerald-400">"entity_name"</span>: <span class="text-emerald-400">"customer"</span>,</div>
-<div style="white-space: pre;">    <span class="text-emerald-400">"service"</span>: make_customers_service(),</div>
-<div style="white-space: pre;">    <span class="text-emerald-400">"meta"</span>: customer_meta,</div>
-<div style="white-space: pre;">    <span class="text-emerald-400">"permissions"</span>: &lbrace;<span class="text-emerald-400">"create"</span>: write_perms, <span class="text-emerald-400">"update"</span>: write_perms, …&rbrace;,</div>
-<div style="white-space: pre;">&rbrace;]</div>
-<div style="white-space: pre; margin-top: 8px;">route_handler = <span class="text-amber-300">make_service_routes</span>(&lbrace;</div>
-<div style="white-space: pre;">    <span class="text-emerald-400">"entities"</span>: customer_entity_decls,  <span class="text-slate-500">&#32;{copy.winNote.replace('//', '#')}</span></div>
-<div style="white-space: pre;">&rbrace;)</div>
+<div style="white-space: pre; margin-top: 8px;">customer_entity_decls = [</div>
+<div style="white-space: pre;">    <span class="text-amber-300">EntityRouteDecl(</span></div>
+<div style="white-space: pre;">        entity_name=<span class="text-emerald-400">"customer"</span>,</div>
+<div style="white-space: pre;">        service=CustomersService(),</div>
+<div style="white-space: pre;">        meta=customer_meta,</div>
+<div style="white-space: pre;">        permissions=<span class="text-amber-300">EntityPermissions(</span>create=write_perms, update=write_perms, …),</div>
+<div style="white-space: pre;">    )</div>
+<div style="white-space: pre;">]</div>
+<div style="white-space: pre; margin-top: 8px;">route_handler = <span class="text-amber-300">make_service_routes</span>(</div>
+<div style="white-space: pre;">    <span class="text-amber-300">ServiceRoutesInput(</span></div>
+<div style="white-space: pre;">        entities=customer_entity_decls, …  <span class="text-slate-500">&#32;{copy.winNote.replace('//', '#')}</span></div>
+<div style="white-space: pre;">    )</div>
+<div style="white-space: pre;">)</div>
 </pre>
           </PolyglotCodeTabs>
         </div>

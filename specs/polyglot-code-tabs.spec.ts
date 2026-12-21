@@ -52,13 +52,15 @@ const EXAMPLES: Record<string, ExampleContract> = {
     artifact: 'src/components/use-cases/dev/zero-gen-proof.astro',
     tsMarkers: ['@AuditTrail', '@Entity', 'makeServiceRoutes'],
     real: {
-      py: ['@entity', 'audit_trail=', 'class', 'CustomerEntity', 'make_service_routes'],
+      py: ['@entity', 'audit_trail=', 'class', 'CustomerEntity', 'make_service_routes', 'EntityRouteDecl(', 'EntityPermissions(', 'ServiceRoutesInput('],
     },
   },
   'entity-fe': {
     artifact: 'src/components/use-cases/dev/entity-fe-proof.astro',
     tsMarkers: ['@Cached', '@SequenceField', '@IanaOf', 'writeMode'],
-    real: {},
+    real: {
+      py: ['@entity', 'Clonable', 'sequence=', 'js_type=', 'write_once=', 'iana_of='],
+    },
   },
   relatability: {
     artifact: 'src/components/use-cases/dev/relatability-proof.astro',
@@ -103,7 +105,7 @@ const EXAMPLES: Record<string, ExampleContract> = {
     artifact: 'src/components/use-cases/dev/openapi-proof.astro',
     tsMarkers: ['@Entity', 'makeServiceRoutes'],
     real: {
-      py: ['@entity', 'class', 'CustomerEntity', 'make_service_routes'],
+      py: ['@entity', 'class', 'CustomerEntity', 'make_service_routes', 'ServiceRoutesInput('],
     },
   },
   'events-config': {
@@ -241,6 +243,31 @@ describe('polyglot comparison — seven-language SSR contract', () => {
     }
   });
 
+  test('Python service composition is the typed contract — raw dicts are dead authoring, banned verbatim by the real SDK', () => {
+    // Empirical 2026-12-22: primebrick-v3-sdk-py service_routes.py raises
+    // TypeError "Raw dicts are dead authoring: construct the typed contract."
+    // — the canonical form is the golden fragment
+    // primebrick-v3-fabric-spec/golden/types-composition/fragments/pos_canonical_authoring.py.
+    for (const slug of ['zero-gen', 'openapi-source']) {
+      const contract = EXAMPLES[slug];
+      const source = readFileSync(contract.artifact, 'utf8');
+      const pyStart = source.indexOf('slot="py"');
+      const pyEnd = source.indexOf('</pre>', pyStart);
+      const pythonSlice = source.slice(pyStart, pyEnd);
+      expect(pythonSlice, `${slug} python composition must construct the typed ServiceRoutesInput`).toContain('ServiceRoutesInput(');
+      expect(pythonSlice, `${slug} python composition must never use the banned raw-dict entity decl`).not.toContain('&quot;entity_name&quot;');
+      expect(pythonSlice, `${slug} python composition must never use the banned raw-dict entity decl`).not.toContain('"entity_name"');
+      expect(pythonSlice, `${slug} python composition must never pass a raw dict to make_service_routes`).not.toContain('make_service_routes(&lbrace;');
+    }
+    // zero-gen is the window that teaches the declaration construction —
+    // openapi legitimately references the already-declared decls.
+    const zeroGen = readFileSync(EXAMPLES['zero-gen'].artifact, 'utf8');
+    const zgStart = zeroGen.indexOf('slot="py"');
+    const zgSlice = zeroGen.slice(zgStart, zeroGen.indexOf('</pre>', zgStart));
+    expect(zgSlice, 'zero-gen python composition must construct the typed EntityRouteDecl').toContain('EntityRouteDecl(');
+    expect(zgSlice, 'zero-gen python permissions must be the typed EntityPermissions object').toContain('EntityPermissions(');
+  });
+
   test('the dropdown registry inside the component carries all seven languages with TypeScript first, in the ratified order with brand colors', () => {
     const component = readFileSync('src/components/svelte/PolyglotCodeTabs.svelte', 'utf8');
     for (const language of LANGUAGES) {
@@ -307,7 +334,7 @@ describe('polyglot comparison — seven-language SSR contract', () => {
       }
     }
     expect(counts.ts).toEqual({ real: 17, coming_soon: 0 });
-    expect(counts.py).toEqual({ real: 8, coming_soon: 9 });
+    expect(counts.py).toEqual({ real: 9, coming_soon: 8 });
     expect(counts.cs).toEqual({ real: 1, coming_soon: 16 });
     expect(counts.rs).toEqual({ real: 1, coming_soon: 16 });
     expect(counts.go).toEqual({ real: 1, coming_soon: 16 });

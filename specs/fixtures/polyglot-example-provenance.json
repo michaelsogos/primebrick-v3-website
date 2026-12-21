@@ -170,7 +170,9 @@
         "symbols": [
           "@entity",
           "audit_trail",
-          "customer_entity_decls",
+          "EntityRouteDecl",
+          "EntityPermissions",
+          "ServiceRoutesInput",
           "make_service_routes"
         ],
         "local_refs": [
@@ -181,22 +183,34 @@
             "contains": "def entity"
           },
           {
-            "repo": "primebrick-v3-dal-py",
-            "path": "src/primebrick_dal/authoring.py",
-            "line": 188,
-            "contains": "def column"
-          },
-          {
-            "repo": "primebrick-v3-dal-py",
-            "path": "src/primebrick_dal/authoring.py",
-            "line": 194,
-            "contains": "def key"
+            "repo": "primebrick-v3-sdk-py",
+            "path": "src/primebrick_sdk/service_routes.py",
+            "line": 126,
+            "contains": "class EntityRouteDecl"
           },
           {
             "repo": "primebrick-v3-sdk-py",
             "path": "src/primebrick_sdk/service_routes.py",
-            "line": 91,
+            "line": 57,
+            "contains": "class EntityPermissions"
+          },
+          {
+            "repo": "primebrick-v3-sdk-py",
+            "path": "src/primebrick_sdk/service_routes.py",
+            "line": 186,
+            "contains": "class ServiceRoutesInput"
+          },
+          {
+            "repo": "primebrick-v3-sdk-py",
+            "path": "src/primebrick_sdk/service_routes.py",
+            "line": 311,
             "contains": "def make_service_routes"
+          },
+          {
+            "repo": "primebrick-v3-fabric-spec",
+            "path": "golden/types-composition/fragments/pos_canonical_authoring.py",
+            "line": 1,
+            "contains": "POSITIVE fragment"
           }
         ],
         "meaning_key": "one_entity_and_route_declaration_derives_crud_openapi_meta_and_audit"
@@ -265,8 +279,44 @@
         "meaning_key": "a_full_featured_entity_declaration_drives_the_generated_admin_experience"
       },
       "py": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "@entity",
+          "audit_trail",
+          "Clonable",
+          "sequence",
+          "unique",
+          "js_type",
+          "write_once",
+          "iana_of"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 461,
+            "contains": "def entity"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 292,
+            "contains": "class Clonable"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 272,
+            "contains": "def _validate_sequence_decl"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 157,
+            "contains": "write_once"
+          }
+        ],
+        "meaning_key": "a_full_featured_entity_declaration_drives_the_generated_admin_experience"
       },
       "cs": {
         "status": "coming_soon",
@@ -797,6 +847,7 @@
         "symbols": [
           "@entity",
           "unique",
+          "ServiceRoutesInput",
           "make_service_routes"
         ],
         "local_refs": [
@@ -813,27 +864,15 @@
             "contains": "def column"
           },
           {
-            "repo": "primebrick-v3-dal-py",
-            "path": "src/primebrick_dal/authoring.py",
-            "line": 194,
-            "contains": "def key"
-          },
-          {
-            "repo": "primebrick-v3-dal-py",
-            "path": "src/primebrick_dal/authoring.py",
-            "line": 239,
-            "contains": "class Auditable"
-          },
-          {
-            "repo": "primebrick-v3-dal-py",
-            "path": "src/primebrick_dal/authoring.py",
-            "line": 249,
-            "contains": "class Deletable"
+            "repo": "primebrick-v3-sdk-py",
+            "path": "src/primebrick_sdk/service_routes.py",
+            "line": 186,
+            "contains": "class ServiceRoutesInput"
           },
           {
             "repo": "primebrick-v3-sdk-py",
             "path": "src/primebrick_sdk/service_routes.py",
-            "line": 91,
+            "line": 311,
             "contains": "def make_service_routes"
           }
         ],

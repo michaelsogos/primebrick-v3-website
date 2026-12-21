@@ -124,6 +124,26 @@ test('Java and Kotlin S3 consumers activate with real vendor markers against the
   await expectMarkers(root(page, 's3-client'), ['aws.sdk.kotlin', 'forcePathStyle', 'Url.parse', 'ByteStream.fromBytes', '/svc/storage/s3']);
 });
 
+test('Python composition is the typed contract in the browser — and entity-fe python is real, never coming soon', async ({ page }) => {
+  // Empirical re-analysis 2026-12-22: sdk-py bans raw dicts verbatim
+  // ("Raw dicts are dead authoring") and the python authoring surface now
+  // carries sequence/write_once/iana_of — harness-verified runtime surfaces.
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+
+  await selectLanguage(page, 'zero-gen', 'Python');
+  const zeroGen = root(page, 'zero-gen');
+  await expectMarkers(zeroGen, ['EntityRouteDecl(', 'EntityPermissions(', 'ServiceRoutesInput(']);
+  await expect(zeroGen, 'raw-dict composition must never render').not.toContainText('"entity_name"');
+
+  await selectLanguage(page, 'openapi-source', 'Python');
+  await expectMarkers(root(page, 'openapi-source'), ['ServiceRoutesInput(']);
+
+  await selectLanguage(page, 'entity-fe', 'Python');
+  const entityFe = root(page, 'entity-fe');
+  await expectMarkers(entityFe, ['@entity', 'sequence=', 'js_type=', 'write_once=', 'iana_of=', 'Clonable']);
+  await expect(entityFe.locator('[data-coming-soon]'), 'entity-fe python is real — no placeholder may survive').toHaveCount(0);
+});
+
 test('missing language surfaces show the designed Coming soon state instead of fabricated code', async ({ page }) => {
   await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
 
