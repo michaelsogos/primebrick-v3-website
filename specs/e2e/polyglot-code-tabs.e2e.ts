@@ -280,3 +280,71 @@ test('language icons are well-made — real multicolor brand artwork with intern
     expect(a.layers, `${a.label} must be multi-layer brand artwork`).toBeGreaterThanOrEqual(2);
   }
 });
+
+test('code lines are condensed — no spurious blank line between consecutive lines, authored spacing survives', async ({ page }) => {
+  // user directive 2026-12-22 verbatim «righe vuote tra una e l'altra, condensa!»:
+  // the newline text nodes between the per-line divs render as FULL blank lines
+  // inside the whitespace-preserving pre — a whole line-height of emptiness after
+  // every single code line. The contract pins density AND the survival of the
+  // authored intentional spacing (margin-top breaks, whitespace-only blank divs,
+  // the plain-text hero structure).
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+
+  // 1. the artifact — zero-gen is authored div-per-line: consecutive lines must touch.
+  const gaps = await root(page, 'zero-gen').locator('pre').first().evaluate((pre) => {
+    const divs = [...pre.querySelectorAll(':scope > div')];
+    return divs.slice(0, -1).map((div, i) => {
+      const next = divs[i + 1];
+      const rect = div.getBoundingClientRect();
+      const nextRect = next.getBoundingClientRect();
+      return {
+        gap: nextRect.top - rect.bottom,
+        margined: (next.getAttribute('style') ?? '').includes('margin-top'),
+      };
+    });
+  });
+  expect(gaps.length, 'zero-gen lines must be measured').toBeGreaterThan(5);
+  for (const g of gaps.filter((x) => !x.margined)) {
+    expect(g.gap, 'a plain consecutive line must not be preceded by a blank-line gap').toBeLessThan(4);
+  }
+  for (const g of gaps.filter((x) => x.margined)) {
+    expect(g.gap, 'the authored margin-top section break must survive').toBeGreaterThan(5);
+  }
+
+  // 2. the authored whitespace-only blank line in s3 keeps its height.
+  const blankHeight = await root(page, 's3-client').locator('pre').first().evaluate((pre) => {
+    const blank = [...pre.querySelectorAll(':scope > div')].find((div) => (div.textContent ?? '').trim() === '');
+    return blank?.getBoundingClientRect().height ?? 0;
+  });
+  expect(blankHeight, 'the authored blank line in s3 must keep a full line height').toBeGreaterThan(10);
+
+  // 3. the plain-text hero never flattens: source-adjacent lines render adjacent,
+  //    the authored blank after the imports stays exactly one blank line.
+  const hero = await root(page, 'hero-entity').locator('pre').first().evaluate((pre) => {
+    const yOf = (needle: string) => {
+      const walker = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT);
+      let node = walker.nextNode();
+      while (node) {
+        const idx = (node.textContent ?? '').indexOf(needle);
+        if (idx >= 0) {
+          const range = document.createRange();
+          range.setStart(node, idx);
+          range.setEnd(node, idx + needle.length);
+          return range.getBoundingClientRect().top;
+        }
+        node = walker.nextNode();
+      }
+      return null;
+    };
+    const lineHeight = parseFloat(getComputedStyle(pre).lineHeight);
+    return { lineHeight, audit: yOf('@AuditTrail'), entity: yOf('@Entity'), imp: yOf('import') };
+  });
+  expect(hero.audit).not.toBeNull();
+  expect(hero.entity).not.toBeNull();
+  const adjacent = (hero.entity ?? 0) - (hero.audit ?? 0);
+  expect(adjacent, 'hero lines adjacent in source must render adjacent').toBeGreaterThan(hero.lineHeight * 0.6);
+  expect(adjacent, 'hero lines adjacent in source must render adjacent').toBeLessThan(hero.lineHeight * 1.6);
+  const blanked = (hero.audit ?? 0) - (hero.imp ?? 0);
+  expect(blanked, 'the authored blank after the imports must survive as exactly one blank line').toBeGreaterThan(hero.lineHeight * 1.6);
+  expect(blanked, 'the authored blank after the imports must survive as exactly one blank line').toBeLessThan(hero.lineHeight * 2.6);
+});

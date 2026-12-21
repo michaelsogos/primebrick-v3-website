@@ -340,4 +340,18 @@
     white-space: pre-wrap !important;
     overflow-wrap: anywhere;
   }
+
+  /* condensed rendering (user directive 2026-12-22): in the hand-highlighted
+     blocks every code line is a <div> and the SOURCE newlines between those
+     divs are literal text nodes inside the pre — under pre-wrap they render as
+     a full blank line after every single code line. When the pre carries line
+     divs it must NOT preserve whitespace: the inter-div text nodes collapse to
+     nothing (the divs are block-level, so no visible space ever remains) while
+     each div keeps pre-wrap for its own content — indentation, intentional
+     whitespace-only blank divs and margin-top section breaks all survive.
+     Plain-text pres (the hero) have no div children, so :has(> div) never
+     matches them and their authored newline structure stays untouched. */
+  :global([data-polyglot-example] pre:has(> div)) {
+    white-space: normal !important;
+  }
 </style>
