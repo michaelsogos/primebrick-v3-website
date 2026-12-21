@@ -86,9 +86,12 @@ describe('POST /api/investors/access-request — business email passes the local
     //    that every gate BEFORE Brevo passed.
     //  - turnstile_failed (400): dev has no test secret configured — proof
     //    that validation + biz-gate passed and the turnstile stage was reached.
+    //  - turnstile_unreachable (502): docker-dev workerd egress cannot complete
+    //    the external siteverify round-trip on this host — still proof that the
+    //    request reached the turnstile stage through validation + biz-gate.
     // Anything else (invalid_email, non_business_email, missing token, 404,
     // internal_error) is a contract violation.
     expect([400, 502]).toContain(status);
-    expect(['turnstile_failed', 'email_send_failed']).toContain(data?.error);
+    expect(['turnstile_failed', 'turnstile_unreachable', 'email_send_failed']).toContain(data?.error);
   });
 });

@@ -11,6 +11,7 @@
  * section of the page (before MFA) — same ratified twin layout.
  */
 import DocChrome from './doc-chrome.astro';
+import PolyglotCodeTabs from '../../svelte/PolyglotCodeTabs.svelte';
 
 interface Props { lang: string }
 const { lang } = Astro.props;
@@ -24,7 +25,6 @@ const enCopy = {
   paraC: ': the spec is a projection of the routes, not a file you maintain.',
   mono: 'metadata',
   byConstr: 'by construction',
-  winNote: '// ← one line: CRUD + OpenAPI + meta',
   facts: [
     { lead: 'makeServiceRoutes', rest: ' — one declaration produces both the routers and openapi.json: an undocumented route (or vice versa) is impossible by construction.' },
     { lead: 'Deletable(Auditable(EntityBase))', rest: ' — soft-delete, audit and timestamps compose in the class signature: one line to read, zero boilerplate.' },
@@ -34,7 +34,7 @@ const enCopy = {
   ],
   comeTitle: 'From this …',
   effettoTitle: '… to this',
-  srcTitle: 'customer.entity.ts',
+  srcTitle: 'customer entity',
   srcNote: 'your only writing',
   midTitle: 'the runtime derivation',
   midNote: 'from the same metadata',
@@ -58,7 +58,6 @@ const COPY: Record<string, CopyShape> = {
     paraC: ': la spec è una proiezione delle route, non un file che mantieni.',
     mono: 'metadata',
     byConstr: 'per costruzione',
-    winNote: '// ← una riga: CRUD + OpenAPI + meta',
     facts: [
       { lead: 'makeServiceRoutes', rest: ' — una dichiarazione produce sia le route sia openapi.json: una route non documentata (o viceversa) è impossibile per costruzione.' },
       { lead: 'Deletable(Auditable(EntityBase))', rest: ' — soft-delete, audit e timestamp compongono nella firma della classe: una riga da leggere, zero boilerplate.' },
@@ -68,7 +67,7 @@ const COPY: Record<string, CopyShape> = {
     ],
     comeTitle: 'Da così …',
     effettoTitle: '… a così',
-    srcTitle: 'customer.entity.ts',
+    srcTitle: 'customer entity',
     srcNote: 'la tua unica scrittura',
     midTitle: 'la derivazione runtime',
     midNote: 'dalla stessa metadata',
@@ -87,7 +86,6 @@ const COPY: Record<string, CopyShape> = {
     paraC: ': die Spec ist eine Projektion der Routen, keine Datei, die du pflegst.',
     mono: 'metadata',
     byConstr: 'by construction',
-    winNote: '// ← eine Zeile: CRUD + OpenAPI + meta',
     facts: [
       { lead: 'makeServiceRoutes', rest: ' — eine Deklaration produziert sowohl die Router als auch openapi.json: eine undokumentierte Route (oder umgekehrt) ist by construction unmöglich.' },
       { lead: 'Deletable(Auditable(EntityBase))', rest: ' — Soft-Delete, Audit und Timestamps komponieren in der Klassen-Signatur: eine Zeile zu lesen, null Boilerplate.' },
@@ -97,7 +95,7 @@ const COPY: Record<string, CopyShape> = {
     ],
     comeTitle: 'Von hier …',
     effettoTitle: '… bis hier',
-    srcTitle: 'customer.entity.ts',
+    srcTitle: 'customer entity',
     srcNote: 'dein einziger Write',
     midTitle: 'die Runtime-Derivation',
     midNote: 'von derselben metadata',
@@ -116,7 +114,6 @@ const COPY: Record<string, CopyShape> = {
     paraC: ': la spec es una proyección de las rutas, no un archivo que mantienes.',
     mono: 'metadata',
     byConstr: 'por construcción',
-    winNote: '// ← una línea: CRUD + OpenAPI + meta',
     facts: [
       { lead: 'makeServiceRoutes', rest: ' — una declaración produce tanto los routers como openapi.json: una ruta sin documentar (o viceversa) es imposible por construcción.' },
       { lead: 'Deletable(Auditable(EntityBase))', rest: ' — soft-delete, audit y timestamps componen en la firma de la clase: una línea que leer, cero boilerplate.' },
@@ -126,7 +123,7 @@ const COPY: Record<string, CopyShape> = {
     ],
     comeTitle: 'De esto …',
     effettoTitle: '… a esto',
-    srcTitle: 'customer.entity.ts',
+    srcTitle: 'customer entity',
     srcNote: 'tu única escritura',
     midTitle: 'la derivación runtime',
     midNote: 'de la misma metadata',
@@ -145,7 +142,6 @@ const COPY: Record<string, CopyShape> = {
     paraC: ': a spec é uma projeção das rotas, não um ficheiro que manténs.',
     mono: 'metadata',
     byConstr: 'por construção',
-    winNote: '// ← uma linha: CRUD + OpenAPI + meta',
     facts: [
       { lead: 'makeServiceRoutes', rest: ' — uma declaração produz tanto os routers como o openapi.json: uma rota sem documentar (ou vice-versa) é impossível por construção.' },
       { lead: 'Deletable(Auditable(EntityBase))', rest: ' — soft-delete, audit e timestamps compõem na assinatura da classe: uma linha para ler, zero boilerplate.' },
@@ -155,7 +151,7 @@ const COPY: Record<string, CopyShape> = {
     ],
     comeTitle: 'Disto …',
     effettoTitle: '… para isto',
-    srcTitle: 'customer.entity.ts',
+    srcTitle: 'customer entity',
     srcNote: 'a tua única escrita',
     midTitle: 'a derivação runtime',
     midNote: 'da mesma metadata',
@@ -174,7 +170,6 @@ const COPY: Record<string, CopyShape> = {
     paraC: ' : la spec est une projection des routes, pas un fichier que tu maintiens.',
     mono: 'metadata',
     byConstr: 'by construction',
-    winNote: '// ← une ligne : CRUD + OpenAPI + meta',
     facts: [
       { lead: 'makeServiceRoutes', rest: ' — une déclaration produit à la fois les routers et openapi.json : une route non documentée (ou inversement) est impossible by construction.' },
       { lead: 'Deletable(Auditable(EntityBase))', rest: ' — soft-delete, audit et timestamps composent dans la signature de la classe : une ligne à lire, zéro boilerplate.' },
@@ -184,7 +179,7 @@ const COPY: Record<string, CopyShape> = {
     ],
     comeTitle: 'De ceci …',
     effettoTitle: '… à cela',
-    srcTitle: 'customer.entity.ts',
+    srcTitle: 'customer entity',
     srcNote: 'ta seule écriture',
     midTitle: 'la dérivation runtime',
     midNote: 'de la même metadata',
@@ -214,11 +209,13 @@ const copy = COPY[lang] ?? COPY.en;
           ))}
         </dl>
       </div>
-      <div>
+      <div class="min-w-0">
         <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #7dd3fc;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
-          <DocChrome path="/sdk/dev/service-routes" />
-          <pre data-zero-gen-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+          <DocChrome path="/sdk/dev/api-reference" />
+          <PolyglotCodeTabs client:load id="zero-gen" lang={lang}>
+<pre slot="ts" data-zero-gen-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">@AuditTrail</span>()</div>
 <div style="white-space: pre;"><span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">"customer"</span>)</div>
 <div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">CustomerEntity</span> <span class="text-violet-400">extends</span> <span class="text-amber-300">Deletable</span>(<span class="text-amber-300">Auditable</span>(EntityBase)) &lbrace;</div>
 <div style="white-space: pre;">  <span class="text-violet-400">@Key</span>() <span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span> &rbrace;) uuid!: UUID;</div>
@@ -231,9 +228,31 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">  permissions: &lbrace; create: writePerms, update: writePerms, &hellip; &rbrace;,</div>
 <div style="white-space: pre;">&rbrace;];</div>
 <div style="white-space: pre; margin-top: 8px;"><span class="text-violet-400">export const</span> routeHandler = <span class="text-amber-300">makeServiceRoutes</span>(&lbrace;</div>
-<div style="white-space: pre;">  entities: customerEntityDecls,  <span class="text-slate-500">&#32;{copy.winNote}</span></div>
+<div style="white-space: pre;">  entities: customerEntityDecls,</div>
 <div style="white-space: pre;">&rbrace;);</div>
 </pre>
+<pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">@entity</span>(<span class="text-emerald-400">"customer"</span>, schema=<span class="text-emerald-400">"crm"</span>, audit_trail=<span class="text-amber-400">True</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">class</span> <span class="text-sky-300">CustomerEntity</span>(Auditable, Deletable):</div>
+<div style="white-space: pre;">    uuid: UUID = key(pg_type=<span class="text-emerald-400">"uuid"</span>)</div>
+<div style="white-space: pre;">    display_name: str = column(length=<span class="text-amber-400">200</span>, nullable=<span class="text-amber-400">False</span>)</div>
+<div style="white-space: pre; margin-top: 8px;">customer_entity_decls = [</div>
+<div style="white-space: pre;">    <span class="text-amber-300">EntityRouteDecl(</span></div>
+<div style="white-space: pre;">        entity_name=<span class="text-emerald-400">"customer"</span>,</div>
+<div style="white-space: pre;">        service=<span class="text-amber-300">CustomersService</span>(),</div>
+<div style="white-space: pre;">        meta=customer_meta,</div>
+<div style="white-space: pre;">        permissions=<span class="text-amber-300">EntityPermissions(</span></div>
+<div style="white-space: pre;">            create=write_perms, update=write_perms, …</div>
+<div style="white-space: pre;">        ),</div>
+<div style="white-space: pre;">    )</div>
+<div style="white-space: pre;">]</div>
+<div style="white-space: pre; margin-top: 8px;">route_handler = <span class="text-amber-300">make_service_routes</span>(</div>
+<div style="white-space: pre;">    <span class="text-amber-300">ServiceRoutesInput(</span></div>
+<div style="white-space: pre;">        entities=customer_entity_decls, …</div>
+<div style="white-space: pre;">    )</div>
+<div style="white-space: pre;">)</div>
+</pre>
+          </PolyglotCodeTabs>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
         <div class="mt-3" data-zero-gen-flow style="display: flex; flex-direction: column; gap: 0; padding: 4px 0 2px;">

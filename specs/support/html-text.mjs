@@ -16,6 +16,7 @@ export function extractVisibleText(html) {
   html = html.replace(/v\d+\.\d+\.\d+/g, 'v{version}');
   let s = html.replace(/<script\b[\s\S]*?<\/script>/gi, '');
   s = s.replace(/<style\b[\s\S]*?<\/style>/gi, '');
+  s = s.replace(/<template\b[\s\S]*?<\/template>/gi, '');
   s = s.replace(/<!--[\s\S]*?-->/g, '');
   s = s.replace(/<[^>]+>/g, '\n');
   s = s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')

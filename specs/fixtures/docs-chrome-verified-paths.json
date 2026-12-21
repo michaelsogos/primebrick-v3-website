@@ -1,0 +1,15 @@
+{
+  "verified_at": "2026-12-22",
+  "verification": "live curl HTTP probe on docs.primebrick.dev + sitemap.xml extraction (211 routes) + per-page content probes; paths not listed here returned 404 or do not cover the topic",
+  "real_paths": [
+    "/backend/dev/entities-crud",
+    "/backend/guide/security-and-mfa",
+    "/dal/dev/api-reference",
+    "/dal/dev/entities",
+    "/frontend/dev/entity-metadata",
+    "/sdk/dev/api-reference",
+    "/sdk/dev/cache-layer",
+    "/sdk/dev/openapi-generation",
+    "/sdk/dev/sse-standard"
+  ]
+}
