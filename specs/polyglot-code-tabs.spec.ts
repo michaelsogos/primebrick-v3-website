@@ -32,7 +32,7 @@ const LANGUAGES: Array<{ key: LanguageKey; label: string; brand: string }> = [
   { key: 'kt', label: 'Kotlin', brand: '#7F52FF' },
 ];
 
-const DROPDOWN_ORDER: LanguageKey[] = ['py', 'cs', 'rs', 'go', 'java', 'kt'];
+const DROPDOWN_ORDER: LanguageKey[] = ['ts', 'py', 'cs', 'rs', 'go', 'java', 'kt'];
 
 type ExampleContract = {
   artifact: string;
@@ -179,27 +179,29 @@ describe('polyglot comparison — seven-language SSR contract', () => {
     expect(html.includes('role="tablist"'), 'the comparison layout replaces tabs — no tablist may survive').toBe(false);
   });
 
-  test('every visible TypeScript preview renders the comparison: fixed TypeScript pane plus default Python pane in SSR', async () => {
+  test('every visible preview renders a single TypeScript panel by default in SSR — the comparison is dead', async () => {
     const html = await fetchPage();
+    expect(html.includes('data-pane="ts"'), 'the two-pane comparison is dead — no pane split may survive').toBe(false);
+    expect(html.includes('data-pane="other"'), 'the two-pane comparison is dead — no pane split may survive').toBe(false);
     for (const [slug, contract] of Object.entries(EXAMPLES)) {
       const block = extractDivBlock(html, `data-polyglot-example="${slug}"`);
-      expect(block, `${slug} must carry the fixed TypeScript pane`).toContain('data-pane="ts"');
-      expect(block, `${slug} must carry the comparison pane`).toContain('data-pane="other"');
-      expect(block, `${slug} TypeScript pane must render its real markers`).toContain('data-example-lang="ts"');
+      expect(block, `${slug} must render the TypeScript panel in SSR`).toContain('data-example-lang="ts"');
       for (const marker of contract.tsMarkers) {
-        expect(block, `${slug} TypeScript pane must contain ${marker}`).toContain(marker);
+        expect(block, `${slug} TypeScript panel must contain ${marker}`).toContain(marker);
       }
-      expect(block, `${slug} dropdown trigger must default to Python with the listbox contract`).toContain('aria-haspopup="listbox"');
+      expect(block, `${slug} must not render any non-TypeScript panel in SSR`).not.toContain('data-example-lang="py"');
+      expect(block, `${slug} dropdown trigger must carry the listbox contract`).toContain('aria-haspopup="listbox"');
       expect(block, `${slug} dropdown trigger must not start expanded`).toContain('aria-expanded="false"');
     }
   });
 
-  test('the TypeScript pane badge and the dropdown default are full visible labels in SSR', async () => {
+  test('the dropdown trigger defaults to the full TypeScript label in SSR', async () => {
     const html = await fetchPage();
     const block = extractDivBlock(html, 'data-polyglot-example="hero-entity"');
     const text = extractVisibleText(block);
     expect(text).toContain('TypeScript');
-    expect(text).toContain('Python');
+    expect(text, 'no other language label leaks into the closed-dropdown SSR').not.toContain('Kotlin');
+    expect(text, 'no other language label leaks into the closed-dropdown SSR').not.toContain('Java');
   });
 
   test('every real non-TypeScript conversion is present in its artifact with semantic markers', () => {
@@ -239,7 +241,7 @@ describe('polyglot comparison — seven-language SSR contract', () => {
     }
   });
 
-  test('the dropdown registry inside the component carries exactly six non-TypeScript languages in the ratified order with brand colors', () => {
+  test('the dropdown registry inside the component carries all seven languages with TypeScript first, in the ratified order with brand colors', () => {
     const component = readFileSync('src/components/svelte/PolyglotCodeTabs.svelte', 'utf8');
     for (const language of LANGUAGES) {
       expect(component, `component must carry ${language.label}`).toContain(language.label);

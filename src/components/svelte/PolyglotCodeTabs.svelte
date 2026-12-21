@@ -27,12 +27,12 @@
   let { id, lang = 'en', ts, py, cs, rs, go, java, kt }: Props = $props();
 
   const DROPDOWN_LABELS: Record<string, string> = {
-    en: 'Choose the comparison language',
-    it: 'Scegli il linguaggio di confronto',
-    de: 'Vergleichssprache wählen',
-    es: 'Elige el lenguaje de comparación',
-    pt: 'Escolhe a linguagem de comparação',
-    fr: 'Choisir le langage de comparaison',
+    en: 'Choose the example language',
+    it: 'Scegli il linguaggio dell’esempio',
+    de: 'Sprache des Beispiels wählen',
+    es: 'Elige el lenguaje del ejemplo',
+    pt: 'Escolhe a linguagem do exemplo',
+    fr: 'Choisir le langage de l’exemple',
   };
 
   const COMING_SOON_COPY: Record<string, { prefix: string; suffix: string }> = {
@@ -44,9 +44,8 @@
     fr: { prefix: 'Primebrick pour', suffix: 'est en route.' },
   };
 
-  const tsEntry: LanguageEntry = { key: 'ts', label: 'TypeScript', brand: '#3178C6', path: siTypescript.path, snippet: ts };
-
-  const dropdownEntries: LanguageEntry[] = $derived([
+  const entries: LanguageEntry[] = $derived([
+    { key: 'ts', label: 'TypeScript', brand: '#3178C6', path: siTypescript.path, snippet: ts },
     { key: 'py', label: 'Python', brand: '#3776AB', path: siPython.path, snippet: py },
     { key: 'cs', label: 'C#', brand: '#390091', snippet: cs },
     { key: 'rs', label: 'Rust', brand: '#DEA584', path: siRust.path, snippet: rs },
@@ -55,11 +54,11 @@
     { key: 'kt', label: 'Kotlin', brand: '#7F52FF', path: siKotlin.path, snippet: kt },
   ]);
 
-  let active = $state<LanguageKey>('py');
+  let active = $state<LanguageKey>('ts');
   let open = $state(false);
   let rootEl = $state<HTMLElement | null>(null);
 
-  const activeEntry = $derived(dropdownEntries.find((entry) => entry.key === active) ?? dropdownEntries[0]);
+  const activeEntry = $derived(entries.find((entry) => entry.key === active) ?? entries[0]);
   const dropdownLabel = $derived(DROPDOWN_LABELS[lang] ?? DROPDOWN_LABELS.en);
   const comingSoonCopy = $derived(COMING_SOON_COPY[lang] ?? COMING_SOON_COPY.en);
 
@@ -98,15 +97,15 @@
       return;
     }
     const focusedKey = (event.target as HTMLElement | null)?.dataset?.language as LanguageKey | undefined;
-    const index = dropdownEntries.findIndex((entry) => entry.key === (focusedKey ?? active));
+    const index = entries.findIndex((entry) => entry.key === (focusedKey ?? active));
     let next = -1;
-    if (event.key === 'ArrowDown') next = (index + 1) % dropdownEntries.length;
-    if (event.key === 'ArrowUp') next = (index - 1 + dropdownEntries.length) % dropdownEntries.length;
+    if (event.key === 'ArrowDown') next = (index + 1) % entries.length;
+    if (event.key === 'ArrowUp') next = (index - 1 + entries.length) % entries.length;
     if (event.key === 'Home') next = 0;
-    if (event.key === 'End') next = dropdownEntries.length - 1;
+    if (event.key === 'End') next = entries.length - 1;
     if (next < 0) return;
     event.preventDefault();
-    focusOption(dropdownEntries[next].key);
+    focusOption(entries[next].key);
   }
 
   function onWindowClick(event: MouseEvent) {
@@ -134,7 +133,7 @@
   {/if}
 {/snippet}
 
-<div data-polyglot-example={id} class="polyglot-compare" bind:this={rootEl}>
+<div data-polyglot-example={id} class="polyglot-single" bind:this={rootEl}>
   <svg width="0" height="0" style="position: absolute" aria-hidden="true">
     <defs>
       <linearGradient id={`${id}-python-brand`} x1="0" y1="0" x2="1" y2="1">
@@ -146,95 +145,69 @@
     </defs>
   </svg>
 
-  <div class="compare-grid">
-    <section data-pane="ts" class="pane">
-      <header class="pane-header">
-        <span data-pane-badge class="pane-badge">
-          {@render langIcon(tsEntry, 'h-[18px] w-[18px] flex-shrink-0')}
-          <span>{tsEntry.label}</span>
-        </span>
-      </header>
-      <div class="pane-body" data-example-lang="ts">
-        {@render tsEntry.snippet!()}
-      </div>
-    </section>
-
-    <section data-pane="other" class="pane">
-      <header class="pane-header">
-        <div class="dropdown">
-          <button
-            type="button"
-            data-language-dropdown
-            aria-haspopup="listbox"
-            aria-expanded={open}
-            aria-label={dropdownLabel}
-            class="dropdown-trigger"
-            onclick={toggleOpen}
-            onkeydown={onTriggerKeydown}
-          >
-            {@render langIcon(activeEntry, 'h-[18px] w-[18px] flex-shrink-0')}
-            <span>{activeEntry.label}</span>
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-          </button>
-          {#if open}
-            <ul role="listbox" aria-label={dropdownLabel} class="dropdown-list" onkeydown={onListKeydown}>
-              {#each dropdownEntries as language (language.key)}
-                <li>
-                  <button
-                    type="button"
-                    role="option"
-                    aria-selected={active === language.key}
-                    data-language={language.key}
-                    data-brand-color={language.brand}
-                    class="dropdown-option"
-                    onclick={() => select(language.key)}
-                  >
-                    {@render langIcon(language, 'h-[18px] w-[18px] flex-shrink-0')}
-                    <span>{language.label}</span>
-                  </button>
-                </li>
-              {/each}
-            </ul>
-          {/if}
-        </div>
-      </header>
-      {#if activeEntry.snippet}
-        <div class="pane-body" data-example-lang={activeEntry.key}>
-          {@render activeEntry.snippet()}
-        </div>
-      {:else}
-        <div class="pane-body coming-pane" data-coming-soon={activeEntry.key}>
-          <div class="coming-soon-glow" style:--brand={activeEntry.brand}></div>
-          <div class="relative mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-700/70 bg-slate-900/80 shadow-xl">
-            {@render langIcon(activeEntry, 'h-7 w-7')}
-          </div>
-          <div class="relative font-mono text-[13px] font-bold uppercase tracking-[0.32em] text-slate-100">Coming soon</div>
-          <p class="relative mt-2 max-w-[34ch] text-[12px] leading-relaxed text-slate-400">
-            {comingSoonCopy.prefix} {activeEntry.label} {comingSoonCopy.suffix}
-          </p>
-        </div>
+  <header class="pane-header">
+    <div class="dropdown">
+      <button
+        type="button"
+        data-language-dropdown
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={dropdownLabel}
+        class="dropdown-trigger"
+        onclick={toggleOpen}
+        onkeydown={onTriggerKeydown}
+      >
+        {@render langIcon(activeEntry, 'h-[18px] w-[18px] flex-shrink-0')}
+        <span>{activeEntry.label}</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      {#if open}
+        <ul role="listbox" aria-label={dropdownLabel} class="dropdown-list" onkeydown={onListKeydown}>
+          {#each entries as language (language.key)}
+            <li>
+              <button
+                type="button"
+                role="option"
+                aria-selected={active === language.key}
+                data-language={language.key}
+                data-brand-color={language.brand}
+                class="dropdown-option"
+                onclick={() => select(language.key)}
+              >
+                {@render langIcon(language, 'h-[18px] w-[18px] flex-shrink-0')}
+                <span>{language.label}</span>
+              </button>
+            </li>
+          {/each}
+        </ul>
       {/if}
-    </section>
-  </div>
+    </div>
+  </header>
+
+  {#if activeEntry.snippet}
+    <div class="pane-body" data-example-lang={activeEntry.key}>
+      {@render activeEntry.snippet()}
+    </div>
+  {:else}
+    <div class="pane-body coming-pane" data-coming-soon={activeEntry.key}>
+      <div class="coming-soon-glow" style:--brand={activeEntry.brand}></div>
+      <div class="relative mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-700/70 bg-slate-900/80 shadow-xl">
+        {@render langIcon(activeEntry, 'h-7 w-7')}
+      </div>
+      <div class="relative font-mono text-[13px] font-bold uppercase tracking-[0.32em] text-slate-100">Coming soon</div>
+      <p class="relative mt-2 max-w-[34ch] text-[12px] leading-relaxed text-slate-400">
+        {comingSoonCopy.prefix} {activeEntry.label} {comingSoonCopy.suffix}
+      </p>
+    </div>
+  {/if}
 </div>
 
 <style>
-  .polyglot-compare {
+  .polyglot-single {
     min-width: 0;
     position: relative;
     overflow: hidden;
     border-radius: 0 0 0.75rem 0.75rem;
-  }
-
-  .compare-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: 1px;
-    background: rgb(30 41 59 / 0.55);
-  }
-
-  .pane {
-    min-width: 0;
     background: rgb(2 6 23 / 0.95);
   }
 
@@ -244,17 +217,6 @@
     gap: 0.5rem;
     border-bottom: 1px solid rgb(30 41 59 / 0.7);
     padding: 0.45rem 0.75rem;
-  }
-
-  .pane-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-family: ui-monospace, monospace;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: #e2e8f0;
   }
 
   .dropdown {
@@ -292,9 +254,9 @@
   .dropdown-list {
     position: absolute;
     top: calc(100% + 4px);
-    right: 0;
+    left: 0;
     z-index: 50;
-    min-width: 10.5rem;
+    min-width: 11rem;
     list-style: none;
     margin: 0;
     padding: 0.3rem;
@@ -359,7 +321,7 @@
     filter: blur(8px);
   }
 
-  /* word-wrap enforcement — the comparison shrinks instead of scrolling.
+  /* word-wrap enforcement — the preview shrinks instead of scrolling.
      Inline `white-space: pre` on the hand-highlighted lines loses against
      this author-level !important rule on purpose: the user ratified
      word-wrap as the adaptive behavior. */

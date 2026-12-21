@@ -202,10 +202,10 @@ const copy = COPY[lang] ?? COPY.en;
 <section data-zero-gen-proof class="px-6 py-24">
   <div class="mx-auto max-w-5xl">
     <h2 data-zero-gen-title class="text-2xl font-bold text-white sm:text-3xl">{copy.titlePre}<span data-title-accent style="background-image: linear-gradient(90deg, #34d399, #10b981); -webkit-background-clip: text; background-clip: text; color: transparent;">{copy.titleAccent}</span>{copy.titlePost}</h2>
-    <div class="mt-8 flex flex-col gap-8">
-      <div class="min-w-0">
-        <p class="text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<strong class="text-slate-200">{copy.mono}</strong>{' '}{copy.paraB}{' '}<strong class="text-slate-200">{copy.byConstr}</strong>{copy.paraC}</p>
-        <p class="text-sm leading-relaxed" style="margin-top: 1rem; color: #a5b4fc; font-style: italic; border-left: 3px solid #6366f1; padding-left: 0.9rem;">{copy.verse}</p>
+    <div class="proof-grid mt-8 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[11fr_9fr]">
+      <div class="min-w-0 pl-4">
+        <p class="max-w-xl text-sm leading-relaxed text-slate-400">{copy.paraA}{' '}<strong class="text-slate-200">{copy.mono}</strong>{' '}{copy.paraB}{' '}<strong class="text-slate-200">{copy.byConstr}</strong>{copy.paraC}</p>
+        <p class="max-w-xl text-sm leading-relaxed" style="margin-top: 1rem; color: #a5b4fc; font-style: italic; border-left: 3px solid #6366f1; padding-left: 0.9rem;">{copy.verse}</p>
         <dl style="margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem;">
           {copy.facts.map((fact) => (
             <div class="proof-fact" style="border-left: 2px solid rgba(56, 189, 248, 0.35); padding-left: 0.9rem;">
@@ -301,3 +301,14 @@ const copy = COPY[lang] ?? COPY.en;
     </div>
   </div>
 </section>
+
+<style>
+  .proof-grid {
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 1024px) {
+    .proof-grid {
+      grid-template-columns: 11fr 9fr;
+    }
+  }
+</style>
