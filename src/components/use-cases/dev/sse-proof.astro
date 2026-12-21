@@ -26,8 +26,6 @@ const enCopy = {
       paraC: '. And a client that cannot consume a stream is refused before any work starts — honesty, never guessing.',
       mono: 'contract',
       byConstr: 'by construction',
-      winNoteA: '// ← one word: streaming is the contract',
-      winNoteB: '// ← a stream writer, never a promise',
       facts: [
         { lead: 'streaming: "sse"', rest: ' — one word in the route declaration: streaming is part of the contract, never a runtime accident of the response.' },
         { lead: 'ctx.sse', rest: ' — the handler writes each token the moment it is born; it cannot return a buffered blob even by mistake.' },
@@ -56,8 +54,6 @@ const itCopy = {
       paraC: '. E un client che non sa consumare uno stream è rifiutato prima di qualsiasi lavoro — onestà, mai supposizioni.',
       mono: 'contratto',
       byConstr: 'per costruzione',
-      winNoteA: '// ← una parola: lo streaming è il contratto',
-      winNoteB: '// ← uno stream writer, mai una promise',
       facts: [
         { lead: 'streaming: "sse"', rest: ' — una parola nella dichiarazione della rotta: lo streaming è parte del contratto, mai un incidente a runtime della risposta.' },
         { lead: 'ctx.sse', rest: ' — l’handler scrive ogni token nel momento in cui nasce; non può restituire un blob bufferizzato nemmeno per sbaglio.' },
@@ -91,8 +87,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: ' unmöglich. Und ein Client, der keinen Stream konsumieren kann, wird abgelehnt, bevor irgendeine Arbeit beginnt — Ehrlichkeit, nie Raten.',
       mono: 'Vertrag',
       byConstr: 'by construction',
-      winNoteA: '// ← ein Wort: Streaming ist der Vertrag',
-      winNoteB: '// ← ein Stream-Writer, nie ein Promise',
       facts: [
         { lead: 'streaming: "sse"', rest: ' — ein Wort in der Routen-Deklaration: Streaming ist Teil des Vertrags, nie ein Laufzeit-Unfall der Antwort.' },
         { lead: 'ctx.sse', rest: ' — der Handler schreibt jedes Token in dem Moment, in dem es entsteht; er kann nicht einmal versehentlich einen gebufferten Blob zurückgeben.' },
@@ -120,8 +114,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: '. Y un cliente que no puede consumir un stream es rechazado antes de cualquier trabajo — honestidad, nunca suposiciones.',
       mono: 'contrato',
       byConstr: 'por construcción',
-      winNoteA: '// ← una palabra: el streaming es el contrato',
-      winNoteB: '// ← un stream writer, nunca una promesa',
       facts: [
         { lead: 'streaming: "sse"', rest: ' — una palabra en la declaración de la ruta: el streaming es parte del contrato, nunca un accidente en runtime de la respuesta.' },
         { lead: 'ctx.sse', rest: ' — el handler escribe cada token en el momento en que nace; no puede devolver un blob bufferizado ni por error.' },
@@ -149,8 +141,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: '. E um cliente que não sabe consumir um stream é recusado antes de qualquer trabalho — honestidade, nunca suposições.',
       mono: 'contrato',
       byConstr: 'por construção',
-      winNoteA: '// ← uma palavra: o streaming é o contrato',
-      winNoteB: '// ← um stream writer, nunca uma promise',
       facts: [
         { lead: 'streaming: "sse"', rest: ' — uma palavra na declaração da rota: o streaming é parte do contrato, nunca um acidente em runtime da resposta.' },
         { lead: 'ctx.sse', rest: ' — o handler escreve cada token no momento em que nasce; não pode devolver um blob bufferizado nem por engano.' },
@@ -178,8 +168,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: '. Et un client qui ne sait pas consommer un stream est refusé avant tout travail — honnêteté, jamais de suppositions.',
       mono: 'contrat',
       byConstr: 'by construction',
-      winNoteA: '// ← un mot : le streaming est le contrat',
-      winNoteB: '// ← un stream writer, jamais une promise',
       facts: [
         { lead: 'streaming: "sse"', rest: ' — un mot dans la déclaration de la route : le streaming fait partie du contrat, jamais un accident à runtime de la réponse.' },
         { lead: 'ctx.sse', rest: ' — le handler écrit chaque token au moment où il naît ; il ne peut pas renvoyer un blob bufferisé même par erreur.' },
@@ -201,9 +189,6 @@ const COPY: Record<string, CopyShape> = {
 };
 
 const copy = COPY[lang] ?? COPY.en;
-const pyComment = (text: string) => text.replace(/^\/\/\s*/, '# ');
-const pyWinNoteA = pyComment(copy.winNoteA);
-const pyWinNoteB = pyComment(copy.winNoteB);
 ---
 
 <section data-sse-proof class="px-6 py-24">
@@ -242,7 +227,7 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 </pre>
             <pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
 <div style="white-space: pre;"><span class="text-violet-400">async def</span> <span class="text-sky-300">ai_chat</span>(ctx):</div>
-<div style="white-space: pre;">    sse = ctx[<span class="text-emerald-400">"sse"</span>]  <span class="text-slate-500">&#32;{pyWinNoteB}</span></div>
+<div style="white-space: pre;">    sse = ctx[<span class="text-emerald-400">"sse"</span>]</div>
 <div style="white-space: pre;">    sse.<span class="text-sky-300">send</span>(&lbrace;<span class="text-emerald-400">"event"</span>: <span class="text-emerald-400">"text-delta"</span>, <span class="text-emerald-400">"data"</span>: &lbrace;<span class="text-emerald-400">"text"</span>: text&rbrace;&rbrace;)</div>
 <div style="white-space: pre;">    ...</div>
 <div style="white-space: pre;">    sse.<span class="text-sky-300">close</span>()</div>
@@ -250,7 +235,7 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">route = RpcRoute(</div>
 <div style="white-space: pre;">    method=<span class="text-emerald-400">"POST"</span>,</div>
 <div style="white-space: pre;">    path=<span class="text-emerald-400">"/api/v1/actions/ai-chat"</span>,</div>
-<div style="white-space: pre;">    streaming=<span class="text-emerald-400">"sse"</span>,  <span class="text-slate-500">&#32;{pyWinNoteA}</span></div>
+<div style="white-space: pre;">    streaming=<span class="text-emerald-400">"sse"</span>,</div>
 <div style="white-space: pre;">    handler=ai_chat,</div>
 <div style="white-space: pre;">)</div>
 </pre>

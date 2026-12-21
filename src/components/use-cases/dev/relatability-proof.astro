@@ -31,9 +31,6 @@ const itCopy = {
       paraB: 'voluta: @Ref dichiara la relazione logica — display, navigazione, drill-through; @ForeignKey dichiara la regola fisica — una constraint SQL vera, scelta deliberatamente. L’una non nasce mai dall’altro',
       paraC: '.',
       byConstr: 'per costruzione',
-      noteLazy: '// — la relazione logica: display, navigazione, zero fisica',
-      notePhys: '// — la regola fisica: una constraint vera, scelta deliberatamente',
-      noteSql: '-- emessa nella migration patch:',
       facts: [
         { lead: 'lazy è il default voluto', rest: ' — zero @ForeignKey in tutte le entity di produzione: gli orfani sono preferiti alle cascade-delete, sempre. La scelta logica non è una mancanza — è la dottrina.' },
         { lead: 'la constraint è business', rest: ' — quando la regola è business vero, @ForeignKey la dichiara esplicitamente e la migrazione emette la constraint SQL reale. Una regola che non hai scelto non può esistere.' },
@@ -58,9 +55,6 @@ const enCopy = {
       paraB: ': @Ref declares the logical relation — display, navigation, drill-through; @ForeignKey declares the physical rule — a real SQL constraint, chosen deliberately. One never springs from the other',
       paraC: '.',
       byConstr: 'by construction',
-      noteLazy: '// — the logical relation: display, navigation, zero physics',
-      notePhys: '// — the physical rule: a real constraint, chosen deliberately',
-      noteSql: '-- emitted in the migration patch:',
       facts: [
         { lead: 'lazy is the deliberate default', rest: ' — zero @ForeignKey across every production entity: orphans are preferred over cascade-deletes, always. The logical choice is not a lack — it is the doctrine.' },
         { lead: 'the constraint is business', rest: ' — when the rule is real business, @ForeignKey declares it explicitly and the migration emits the real SQL constraint. A rule you did not choose cannot exist.' },
@@ -90,9 +84,6 @@ const COPY: Record<string, CopyShape> = {
       paraB: ': @Ref deklariert die logische Relation — Display, Navigation, Drill-through; @ForeignKey deklariert die physische Regel — eine echte SQL-Constraint, bewusst gewählt. Die eine entsteht nie aus der anderen',
       paraC: '.',
       byConstr: 'by construction',
-      noteLazy: '// — die logische Relation: Display, Navigation, null Physik',
-      notePhys: '// — die physische Regel: eine echte Constraint, bewusst gewählt',
-      noteSql: '-- in der Migration-Patch emittiert:',
       facts: [
         { lead: 'lazy ist der bewusste Default', rest: ' — zero @ForeignKey über alle Produktions-Entities: Orphans werden Cascade-Deletes vorgezogen, immer. Die logische Wahl ist kein Mangel — sie ist die Doktrin.' },
         { lead: 'die Constraint ist Business', rest: ' — wenn die Regel echtes Business ist, deklariert @ForeignKey sie explizit und die Migration emittiert die echte SQL-Constraint. Eine Regel, die du nicht gewählt hast, kann nicht existieren.' },
@@ -116,9 +107,6 @@ const COPY: Record<string, CopyShape> = {
       paraB: ': @Ref declara la relación lógica — display, navegación, drill-through; @ForeignKey declara la regla física — una constraint SQL real, elegida deliberadamente. Una nunca nace de la otra',
       paraC: '.',
       byConstr: 'por construcción',
-      noteLazy: '// — la relación lógica: display, navegación, cero física',
-      notePhys: '// — la regla física: una constraint real, elegida deliberadamente',
-      noteSql: '-- emitido en el migration patch:',
       facts: [
         { lead: 'lazy es el default deliberado', rest: ' — cero @ForeignKey en todas las entities de producción: los huérfanos se prefieren a los cascade-deletes, siempre. La elección lógica no es una carencia — es la doctrina.' },
         { lead: 'la constraint es negocio', rest: ' — cuando la regla es negocio real, @ForeignKey la declara explícitamente y la migración emite la constraint SQL real. Una regla que no elegiste no puede existir.' },
@@ -142,9 +130,6 @@ const COPY: Record<string, CopyShape> = {
       paraB: ': @Ref declara a relação lógica — display, navegação, drill-through; @ForeignKey declara a regra física — uma constraint SQL real, escolhida deliberadamente. Uma nunca nasce da outra',
       paraC: '.',
       byConstr: 'por construção',
-      noteLazy: '// — a relação lógica: display, navegação, zero física',
-      notePhys: '// — a regra física: uma constraint real, escolhida deliberadamente',
-      noteSql: '-- emitido no migration patch:',
       facts: [
         { lead: 'lazy é o default deliberado', rest: ' — zero @ForeignKey em todas as entities de produção: os órfãos são preferidos aos cascade-deletes, sempre. A escolha lógica não é uma falta — é a doutrina.' },
         { lead: 'a constraint é negócio', rest: ' — quando a regra é negócio real, o @ForeignKey declara-a explicitamente e a migração emite a constraint SQL real. Uma regra que não escolheste não pode existir.' },
@@ -168,9 +153,6 @@ const COPY: Record<string, CopyShape> = {
       paraB: ' : @Ref déclare la relation logique — display, navigation, drill-through ; @ForeignKey déclare la règle physique — une vraie constraint SQL, choisie délibérément. L’une ne naît jamais de l’autre',
       paraC: '.',
       byConstr: 'by construction',
-      noteLazy: '// — la relation logique : display, navigation, zéro physique',
-      notePhys: '// — la règle physique : une vraie constraint, choisie délibérément',
-      noteSql: '-- émis dans le migration patch :',
       facts: [
         { lead: 'lazy est le défaut délibéré', rest: ' — zéro @ForeignKey sur toutes les entities de production : les orphelins sont préférés aux cascade-deletes, toujours. Le choix logique n’est pas un manque — c’est la doctrine.' },
         { lead: 'la constraint est métier', rest: ' — quand la règle est vraiment métier, @ForeignKey la déclare explicitement et la migration émet la vraie constraint SQL. Une règle que tu n’as pas choisie ne peut pas exister.' },
@@ -211,15 +193,12 @@ const copy = COPY[lang] ?? COPY.en;
           <DocChrome path="/dal/dev/entities" />
           <PolyglotCodeTabs client:load id="relatability" lang={lang}>
 <pre slot="ts" data-relatability-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-slate-500">{copy.noteLazy}</span></div>
 <div style="white-space: pre;"><span class="text-amber-300">@Ref</span>(<span class="text-emerald-400">"customer"</span>)</div>
 <div style="white-space: pre;"><span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span>, nullable: <span class="text-amber-400">false</span> &rbrace;)</div>
 <div style="white-space: pre;">customer_uuid!: string;</div>
-<div style="white-space: pre; margin-top: 8px;"><span class="text-slate-500">{copy.notePhys}</span></div>
 <div style="white-space: pre;"><span class="text-amber-300">@ForeignKey</span>(() =&gt; <span class="text-sky-300">CustomerEntity</span>)</div>
 <div style="white-space: pre;"><span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span>, nullable: <span class="text-amber-400">false</span> &rbrace;)</div>
 <div style="white-space: pre;">customer_uuid!: string;</div>
-<div style="white-space: pre; margin-top: 8px;"><span class="text-slate-500">{copy.noteSql}</span></div>
 <div style="white-space: pre;"><span class="text-teal-300">CONSTRAINT</span> <span class="text-emerald-400">"customer_links_customer_uuid_fk"</span></div>
 <div style="white-space: pre;">  <span class="text-teal-300">FOREIGN KEY</span> (<span class="text-emerald-400">"customer_uuid"</span>)</div>
 <div style="white-space: pre;">  <span class="text-teal-300">REFERENCES</span> <span class="text-emerald-400">"crm"</span>.<span class="text-emerald-400">"customers"</span> (<span class="text-emerald-400">"uuid"</span>) <span class="text-teal-300">ON DELETE</span> <span class="text-amber-400">RESTRICT</span></div>

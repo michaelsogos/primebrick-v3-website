@@ -31,9 +31,6 @@ const itCopy = {
       ],
       comeTitle: 'Da così …',
       effettoTitle: '… a così',
-      noteEmit: '// l’unico gesto che resta: emettere l’errore completo',
-      noteCode: '// ← internal_code: machine key',
-      noteRest: '// handling, trasporto e dialogo: tutto della piattaforma',
     };
 
 const enCopy = {
@@ -50,9 +47,6 @@ const enCopy = {
       ],
       comeTitle: 'From this …',
       effettoTitle: '… to this',
-      noteEmit: '// the only gesture left: emitting the complete error',
-      noteCode: '// ← internal_code: machine key',
-      noteRest: '// handling, transport and dialog: all platform-owned',
     };
 
 type CopyShape = typeof enCopy;
@@ -74,9 +68,6 @@ const COPY: Record<string, CopyShape> = {
       ],
       comeTitle: 'Von hier …',
       effettoTitle: '… bis hier',
-      noteEmit: '// die einzige verbleibende Geste: den kompletten Error emittieren',
-      noteCode: '// ← internal_code: machine key',
-      noteRest: '// handling, transport und dialog: alles plattformseitig',
     },
   es: {
       titlePre: 'Los ',
@@ -92,9 +83,6 @@ const COPY: Record<string, CopyShape> = {
       ],
       comeTitle: 'De esto …',
       effettoTitle: '… a esto',
-      noteEmit: '// el único gesto que queda: emitir el error completo',
-      noteCode: '// ← internal_code: machine key',
-      noteRest: '// handling, transporte y diálogo: todo de la plataforma',
     },
   pt: {
       titlePre: 'Os ',
@@ -110,9 +98,6 @@ const COPY: Record<string, CopyShape> = {
       ],
       comeTitle: 'Disto …',
       effettoTitle: '… para isto',
-      noteEmit: '// o único gesto que resta: emitir o erro completo',
-      noteCode: '// ← internal_code: machine key',
-      noteRest: '// handling, transporte e diálogo: tudo da plataforma',
     },
   fr: {
       titlePre: 'Les ',
@@ -128,17 +113,10 @@ const COPY: Record<string, CopyShape> = {
       ],
       comeTitle: 'De ceci …',
       effettoTitle: '… à cela',
-      noteEmit: '// le seul geste qui reste : émettre l’erreur complète',
-      noteCode: '// ← internal_code : machine key',
-      noteRest: '// handling, transport et dialogue : tout à la plateforme',
     },
 };
 
 const copy = COPY[lang] ?? COPY.en;
-const pyComment = (text: string) => text.replace(/^\/\/\s*/, '# ');
-const pyNoteEmit = pyComment(copy.noteEmit);
-const pyNoteCode = pyComment(copy.noteCode);
-const pyNoteRest = pyComment(copy.noteRest);
 ---
 
 <section data-errors-proof class="px-6 py-24">
@@ -162,27 +140,25 @@ const pyNoteRest = pyComment(copy.noteRest);
           <DocChrome path="/sdk/dev/api-reference" />
           <PolyglotCodeTabs client:load id="typed-errors" lang={lang}>
             <pre slot="ts" data-errors-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-slate-500">{copy.noteEmit}</span></div>
 <div style="white-space: pre;"><span class="text-violet-400">export async function</span> <span class="text-sky-300">recalculate_credit</span>(input) &lbrace;</div>
 <div style="white-space: pre;">  <span class="text-violet-400">if</span> (input.credit_limit &lt; <span class="text-amber-300">0</span>)</div>
 <div style="white-space: pre;">    <span class="text-violet-400">throw new</span> <span class="text-sky-300">ValidationError</span>(</div>
 <div style="white-space: pre;">      <span class="text-emerald-400">"credit_limit deve essere positivo"</span>,</div>
-<div style="white-space: pre;">      <span class="text-emerald-400">"CREDIT_LIMIT_NEGATIVE"</span>,   <span class="text-slate-500">{copy.noteCode}</span></div>
+<div style="white-space: pre;">      <span class="text-emerald-400">"CREDIT_LIMIT_NEGATIVE"</span>,</div>
 <div style="white-space: pre;">      &lbrace; issues: [&lbrace; path: <span class="text-emerald-400">"credit_limit"</span>, … &rbrace;] &rbrace;,</div>
 <div style="white-space: pre;">    );</div>
 <div style="white-space: pre;">  …</div>
-<div style="white-space: pre;">&rbrace;   <span class="text-slate-500">{copy.noteRest}</span></div>
+<div style="white-space: pre;">&rbrace;</div>
 </pre>
             <pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-slate-500">{pyNoteEmit}</span></div>
 <div style="white-space: pre;"><span class="text-violet-400">def</span> <span class="text-sky-300">recalculate_credit</span>(input):</div>
 <div style="white-space: pre;">    <span class="text-violet-400">if</span> input[<span class="text-emerald-400">"credit_limit"</span>] &lt; <span class="text-amber-300">0</span>:</div>
 <div style="white-space: pre;">        <span class="text-violet-400">raise</span> <span class="text-sky-300">ValidationError</span>(</div>
 <div style="white-space: pre;">            <span class="text-emerald-400">"credit_limit deve essere positivo"</span>,</div>
-<div style="white-space: pre;">            <span class="text-emerald-400">"CREDIT_LIMIT_NEGATIVE"</span>,   <span class="text-slate-500">{pyNoteCode}</span></div>
+<div style="white-space: pre;">            <span class="text-emerald-400">"CREDIT_LIMIT_NEGATIVE"</span>,</div>
 <div style="white-space: pre;">            &lbrace;<span class="text-emerald-400">"issues"</span>: [&lbrace;<span class="text-emerald-400">"path"</span>: <span class="text-emerald-400">"credit_limit"</span>, <span class="text-emerald-400">"code"</span>: <span class="text-emerald-400">"min"</span>&rbrace;]&rbrace;,</div>
 <div style="white-space: pre;">        )</div>
-<div style="white-space: pre;">    ...   <span class="text-slate-500">{pyNoteRest}</span></div>
+<div style="white-space: pre;">    ...</div>
 </pre>
           </PolyglotCodeTabs>
         </div>

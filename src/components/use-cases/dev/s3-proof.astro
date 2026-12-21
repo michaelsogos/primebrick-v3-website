@@ -31,8 +31,6 @@ const itCopy = {
       paraC: '. I metadata restano transazionali in PostgreSQL® — i bytes non lo toccano mai.',
       mono: 'AWS™ SDK',
       byConstr: 'per costruzione',
-      winNoteA: '// ← l’AWS SDK non modificato — niente di proprietario da imparare',
-      winNoteB: '// ← firmato, permission-checked, scan-gated',
       facts: [
         { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, la tua coppia di credenziali: PutObject, GetObject, multipart — il client non modificato funziona. Nessun SDK proprietario da imparare, nessuna trappola di migrazione.' },
         { lead: 'lo scan gate non si bypassa', rest: ' — nessuna riga object esiste prima che la write gated completi: anche l’assembly multipart server-side passa dalla stessa ingest pipeline. Enforcement, mai una checklist.' },
@@ -57,8 +55,6 @@ const enCopy = {
       paraC: '. Metadata stays transactional in PostgreSQL® — bytes never touch it.',
       mono: 'AWS™ SDK',
       byConstr: 'by construction',
-      winNoteA: '// ← the unmodified AWS SDK — nothing proprietary to learn',
-      winNoteB: '// ← signed, permission-checked, scan-gated',
       facts: [
         { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, your credential pair: PutObject, GetObject, multipart — the unmodified client works. No proprietary SDK to learn, no migration trap.' },
         { lead: 'the scan gate cannot be bypassed', rest: ' — no object row exists before the gated write completes: even server-side multipart assembly funnels through the same ingest pipeline. Enforcement, never a checklist.' },
@@ -88,8 +84,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: '. Metadaten bleiben transaktional in PostgreSQL® — Bytes berühren sie nie.',
       mono: 'AWS™ SDK',
       byConstr: 'by construction',
-      winNoteA: '// ← das unmodifizierte AWS SDK — nichts Proprietäres zu lernen',
-      winNoteB: '// ← signiert, permission-checked, scan-gated',
       facts: [
         { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, dein Credential-Paar: PutObject, GetObject, multipart — der unmodifizierte Client funktioniert. Kein proprietäres SDK zu lernen, keine Migrationsfalle.' },
         { lead: 'das Scan-Gate ist nicht umgehbar', rest: ' — keine Object-Row existiert bevor die gated write abschließt: selbst serverseitige Multipart-Assembly läuft durch dieselbe Ingest-Pipeline. Enforcement, nie eine Checkliste.' },
@@ -113,8 +107,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: '. Los metadata permanecen transaccionales en PostgreSQL® — los bytes nunca lo tocan.',
       mono: 'AWS™ SDK',
       byConstr: 'por construcción',
-      winNoteA: '// ← el AWS SDK no modificado — nada propietario que aprender',
-      winNoteB: '// ← firmado, permission-checked, scan-gated',
       facts: [
         { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, tu par de credenciales: PutObject, GetObject, multipart — el cliente no modificado funciona. Ningún SDK propietario que aprender, ninguna trampa de migración.' },
         { lead: 'el scan gate no se puede eludir', rest: ' — ninguna fila object existe antes de que la escritura gated complete: incluso el assembly multipart server-side pasa por la misma ingest pipeline. Enforcement, nunca una checklist.' },
@@ -138,8 +130,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: '. Os metadata permanecem transacionais em PostgreSQL® — os bytes nunca o tocam.',
       mono: 'AWS™ SDK',
       byConstr: 'por construção',
-      winNoteA: '// ← o AWS SDK não modificado — nada proprietário para aprender',
-      winNoteB: '// ← assinado, permission-checked, scan-gated',
       facts: [
         { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, o teu par de credenciais: PutObject, GetObject, multipart — o cliente não modificado funciona. Nenhum SDK proprietário para aprender, nenhuma armadilha de migração.' },
         { lead: 'o scan gate não se contorna', rest: ' — nenhuma linha object existe antes de a escrita gated completar: até o assembly multipart server-side passa pela mesma ingest pipeline. Enforcement, nunca uma checklist.' },
@@ -163,8 +153,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: '. Les metadata restent transactionnelles dans PostgreSQL® — les bytes ne la touchent jamais.',
       mono: 'AWS™ SDK',
       byConstr: 'by construction',
-      winNoteA: '// ← l’AWS SDK non modifié — rien de propriétaire à apprendre',
-      winNoteB: '// ← signé, permission-checked, scan-gated',
       facts: [
         { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, ta paire de credentials : PutObject, GetObject, multipart — le client non modifié fonctionne. Aucun SDK propriétaire à apprendre, aucun piège de migration.' },
         { lead: 'le scan gate ne se contourne pas', rest: ' — aucune ligne object n’existe avant que la write gated se termine : même l’assembly multipart côté serveur passe par la même ingest pipeline. Enforcement, jamais une checklist.' },
@@ -182,9 +170,6 @@ const COPY: Record<string, CopyShape> = {
 };
 
 const copy = COPY[lang] ?? COPY.en;
-const pyComment = (text: string) => text.replace(/^\/\/\s*/, '# ');
-const pyWinNoteA = pyComment(copy.winNoteA);
-const pyWinNoteB = pyComment(copy.winNoteB);
 ---
 
 <section data-s3-proof class="px-6 py-24">
@@ -224,7 +209,6 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">&rbrace;));</div>
 </pre>
             <pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-slate-500">{pyWinNoteA}</span></div>
 <div style="white-space: pre;"><span class="text-violet-400">import</span> boto3</div>
 <div style="white-space: pre;"><span class="text-violet-400">from</span> botocore.config <span class="text-violet-400">import</span> Config</div>
 <div style="white-space: pre;"> </div>
@@ -237,7 +221,6 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">    config=Config(s3=&lbrace;<span class="text-emerald-400">"addressing_style"</span>: <span class="text-emerald-400">"path"</span>&rbrace;),</div>
 <div style="white-space: pre;">)</div>
 <div style="white-space: pre;"> </div>
-<div style="white-space: pre;"><span class="text-slate-500">{pyWinNoteB}</span></div>
 <div style="white-space: pre;">s3.<span class="text-sky-300">put_object</span>(</div>
 <div style="white-space: pre;">    Bucket=<span class="text-emerald-400">"invoices"</span>,</div>
 <div style="white-space: pre;">    Key=<span class="text-emerald-400">"2026/january.pdf"</span>,</div>

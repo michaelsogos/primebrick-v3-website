@@ -51,8 +51,6 @@ const itCopy = {
       ],
       comeTitle: 'Da così …',
       effettoTitle: '… a così',
-      declNoteCrud: '// … CRUD derivato dalle entity decl',
-      declNoteRpc: '// … azioni custom, stesso contratto',
     };
 
 const enCopy = {
@@ -74,8 +72,6 @@ const enCopy = {
       ],
       comeTitle: 'From this …',
       effettoTitle: '… to this',
-      declNoteCrud: '// … CRUD derived from the entity decls',
-      declNoteRpc: '// … custom actions, same contract',
     };
 
 type CopyShape = typeof enCopy;
@@ -102,8 +98,6 @@ const COPY: Record<string, CopyShape> = {
       ],
       comeTitle: 'Von hier …',
       effettoTitle: '… bis hier',
-      declNoteCrud: '// … CRUD abgeleitet aus den Entity-Deklarationen',
-      declNoteRpc: '// … Custom-Actions, gleicher Contract',
     },
   es: {
       titlePre: 'La ',
@@ -124,8 +118,6 @@ const COPY: Record<string, CopyShape> = {
       ],
       comeTitle: 'De esto …',
       effettoTitle: '… a esto',
-      declNoteCrud: '// … CRUD derivado de las entity decls',
-      declNoteRpc: '// … acciones custom, mismo contrato',
     },
   pt: {
       titlePre: 'A ',
@@ -146,8 +138,6 @@ const COPY: Record<string, CopyShape> = {
       ],
       comeTitle: 'Disto …',
       effettoTitle: '… para isto',
-      declNoteCrud: '// … CRUD derivado das entity decls',
-      declNoteRpc: '// … ações custom, mesmo contrato',
     },
   fr: {
       titlePre: 'La ',
@@ -168,16 +158,10 @@ const COPY: Record<string, CopyShape> = {
       ],
       comeTitle: 'De ceci …',
       effettoTitle: '… à cela',
-      declNoteCrud: '// … CRUD dérivé des entity decls',
-      declNoteRpc: '// … actions custom, même contrat',
     },
 };
 
 const copy = iconifyAI(COPY[lang] ?? COPY.en);
-const pyComment = (text: string) => text.replace(/^\/\/\s*/, '# ');
-const pyDeclNoteCrud = pyComment(copy.declNoteCrud);
-const pyDeclNoteRpc = pyComment(copy.declNoteRpc);
-
 ---
 
 <section data-openapi-proof class="px-6 py-24">

@@ -445,3 +445,52 @@ describe('python panel formatting budget — user directive 2026-12-23', () => {
     });
   }
 });
+
+describe('zero comments inside code windows — absolute user directive 2026-12-23', () => {
+  // verbatim «HO DETTO NIENTE COMMENTI NEL CODICE» — no exceptions, no judgment calls
+  // on "substantive" comments. The ban covers every species: full-line and trailing,
+  // python `#` and c-style `//`, hardcoded text AND localized copy-key injection
+  // (the winNote/pyNote species under every key name). Detection is mechanical over
+  // the decoded rendered text of every language slot in every dev proof file.
+  const DEV_FILES = [
+    'zero-gen-proof.astro', 'entity-fe-proof.astro', 'relatability-proof.astro', 'ref-proof.astro',
+    'cascade-proof.astro', 'data-protection-proof.astro', 'iana-proof.astro', 'behaviors-proof.astro',
+    'caching-proof.astro', 'openapi-proof.astro', 'events-proof.astro', 'sse-proof.astro',
+    'errors-proof.astro', 'mfa-stepup-proof.astro', 'writemode-proof.astro', 's3-proof.astro',
+  ];
+  const PY_SLOTS = new Set(['py']);
+  const decode = (html: string) =>
+    html
+      .replace(/<[^>]+>/g, '')
+      .replace(/&lbrace;/g, '{').replace(/&rbrace;/g, '}')
+      .replace(/&quot;/g, '"').replace(/&#32;/g, ' ')
+      .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&')
+      .replace(/&#8594;/g, '→').replace(/&hellip;/g, '…').replace(/&nbsp;/g, ' ');
+
+  for (const file of DEV_FILES) {
+    test(`${file}: no comment shape survives in any language slot`, () => {
+      const src = readFileSync(new URL(`../src/components/use-cases/dev/${file}`, import.meta.url), 'utf-8');
+      const slots = [...src.matchAll(/<pre slot="(\w+)"[\s\S]*?<\/pre>/g)];
+      expect(slots.length, `${file} must carry language slots`).toBeGreaterThan(0);
+      for (const sm of slots) {
+        const slot = sm[1]!;
+        const body = sm[0];
+        // species 1 — copy-key injection of commentary, every key name, braced or bare.
+        const keyUse = body.match(/\{(?:copy\.)?\w*[Nn]ote\w*\}/);
+        expect(keyUse, `${file} slot ${slot}: commentary copy-key injected in the code window → ${keyUse?.[0]}`).toBeNull();
+        // species 2 — hardcoded comment shapes in the decoded line text.
+        const lines = [...body.matchAll(/<div[^>]*>([\s\S]*?)<\/div>/g)].map((m) => decode(m[1]!));
+        for (const line of lines) {
+          const t = line.trimEnd();
+          if (PY_SLOTS.has(slot)) {
+            expect(/^\s*#/.test(t), `${file} slot ${slot}: python comment line → ${t.trim().slice(0, 50)}`).toBe(false);
+            expect(/\s#\s/.test(t), `${file} slot ${slot}: python trailing comment → ${t.trim().slice(0, 50)}`).toBe(false);
+          } else {
+            expect(/^\s*\/\//.test(t), `${file} slot ${slot}: comment line → ${t.trim().slice(0, 50)}`).toBe(false);
+            expect(/\s\/\/\s/.test(t) && !t.includes('://'), `${file} slot ${slot}: trailing comment → ${t.trim().slice(0, 50)}`).toBe(false);
+          }
+        }
+      }
+    });
+  }
+});
