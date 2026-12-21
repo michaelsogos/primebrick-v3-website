@@ -332,6 +332,56 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">    &rbrace;,</div>
 <div style="white-space: pre;">)</div>
 </pre>
+            <pre slot="java" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteA}</span></div>
+<div style="white-space: pre;"><span class="text-violet-400">import</span> software.amazon.awssdk.auth.credentials.AwsBasicCredentials;</div>
+<div style="white-space: pre;"><span class="text-violet-400">import</span> software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;</div>
+<div style="white-space: pre;"><span class="text-violet-400">import</span> software.amazon.awssdk.core.sync.RequestBody;</div>
+<div style="white-space: pre;"><span class="text-violet-400">import</span> software.amazon.awssdk.regions.Region;</div>
+<div style="white-space: pre;"><span class="text-violet-400">import</span> software.amazon.awssdk.services.s3.S3Client;</div>
+<div style="white-space: pre;"><span class="text-violet-400">import</span> software.amazon.awssdk.services.s3.model.PutObjectRequest;</div>
+<div style="white-space: pre;"><span class="text-violet-400">import</span> java.net.URI;</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;"><span class="text-violet-400">var</span> s3 = S3Client.builder()</div>
+<div style="white-space: pre;">    .endpointOverride(URI.create(<span class="text-emerald-400">"https://your-host/svc/storage/s3"</span>))</div>
+<div style="white-space: pre;">    .forcePathStyle(<span class="text-amber-400">true</span>)</div>
+<div style="white-space: pre;">    .region(Region.US_EAST_1)</div>
+<div style="white-space: pre;">    .credentialsProvider(StaticCredentialsProvider.create(</div>
+<div style="white-space: pre;">        AwsBasicCredentials.create(accessKeyId, secretAccessKey)))</div>
+<div style="white-space: pre;">    .build();</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteB}</span></div>
+<div style="white-space: pre;">s3.<span class="text-sky-300">putObject</span>(</div>
+<div style="white-space: pre;">    PutObjectRequest.builder()</div>
+<div style="white-space: pre;">        .bucket(<span class="text-emerald-400">"invoices"</span>)</div>
+<div style="white-space: pre;">        .key(<span class="text-emerald-400">"2026/january.pdf"</span>)</div>
+<div style="white-space: pre;">        .build(),</div>
+<div style="white-space: pre;">    RequestBody.fromBytes(pdfBytes));</div>
+</pre>
+            <pre slot="kt" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteA}</span></div>
+<div style="white-space: pre;"><span class="text-violet-400">import</span> aws.sdk.kotlin.runtime.auth.credentials.StaticCredentialsProvider</div>
+<div style="white-space: pre;"><span class="text-violet-400">import</span> aws.sdk.kotlin.services.s3.S3Client</div>
+<div style="white-space: pre;"><span class="text-violet-400">import</span> aws.smithy.kotlin.runtime.content.ByteStream</div>
+<div style="white-space: pre;"><span class="text-violet-400">import</span> aws.smithy.kotlin.runtime.net.url.Url</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;"><span class="text-violet-400">val</span> s3 = <span class="text-sky-300">S3Client</span> &lbrace;</div>
+<div style="white-space: pre;">    region = <span class="text-emerald-400">"us-east-1"</span></div>
+<div style="white-space: pre;">    endpointUrl = Url.parse(<span class="text-emerald-400">"https://your-host/svc/storage/s3"</span>)</div>
+<div style="white-space: pre;">    forcePathStyle = <span class="text-amber-400">true</span></div>
+<div style="white-space: pre;">    credentialsProvider = <span class="text-sky-300">StaticCredentialsProvider</span> &lbrace;</div>
+<div style="white-space: pre;">        accessKeyId = accessKeyId</div>
+<div style="white-space: pre;">        secretAccessKey = secretAccessKey</div>
+<div style="white-space: pre;">    &rbrace;</div>
+<div style="white-space: pre;">&rbrace;</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteB}</span></div>
+<div style="white-space: pre;">s3.<span class="text-sky-300">putObject</span> &lbrace;</div>
+<div style="white-space: pre;">    bucket = <span class="text-emerald-400">"invoices"</span></div>
+<div style="white-space: pre;">    key = <span class="text-emerald-400">"2026/january.pdf"</span></div>
+<div style="white-space: pre;">    body = ByteStream.fromBytes(pdfBytes)</div>
+<div style="white-space: pre;">&rbrace;</div>
+</pre>
           </PolyglotCodeTabs>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>

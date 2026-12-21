@@ -108,6 +108,14 @@
       "go": {
         "status": "coming_soon",
         "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
+        "status": "coming_soon",
+        "symbols": []
       }
     }
   },
@@ -204,6 +212,14 @@
       "go": {
         "status": "coming_soon",
         "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
+        "status": "coming_soon",
+        "symbols": []
       }
     }
   },
@@ -263,6 +279,14 @@
       "go": {
         "status": "coming_soon",
         "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
+        "status": "coming_soon",
+        "symbols": []
       }
     }
   },
@@ -307,6 +331,14 @@
       "go": {
         "status": "coming_soon",
         "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
+        "status": "coming_soon",
+        "symbols": []
       }
     }
   },
@@ -349,6 +381,14 @@
         "symbols": []
       },
       "go": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
         "status": "coming_soon",
         "symbols": []
       }
@@ -396,6 +436,14 @@
       "go": {
         "status": "coming_soon",
         "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
+        "status": "coming_soon",
+        "symbols": []
       }
     }
   },
@@ -439,6 +487,14 @@
         "symbols": []
       },
       "go": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
         "status": "coming_soon",
         "symbols": []
       }
@@ -522,6 +578,14 @@
         "symbols": []
       },
       "go": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
         "status": "coming_soon",
         "symbols": []
       }
@@ -626,6 +690,14 @@
       "go": {
         "status": "coming_soon",
         "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
+        "status": "coming_soon",
+        "symbols": []
       }
     }
   },
@@ -668,6 +740,14 @@
         "symbols": []
       },
       "go": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
         "status": "coming_soon",
         "symbols": []
       }
@@ -770,6 +850,14 @@
       "go": {
         "status": "coming_soon",
         "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
+        "status": "coming_soon",
+        "symbols": []
       }
     }
   },
@@ -813,6 +901,14 @@
         "symbols": []
       },
       "go": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
         "status": "coming_soon",
         "symbols": []
       }
@@ -883,6 +979,14 @@
       "go": {
         "status": "coming_soon",
         "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
+        "status": "coming_soon",
+        "symbols": []
       }
     }
   },
@@ -937,6 +1041,14 @@
       "go": {
         "status": "coming_soon",
         "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
+        "status": "coming_soon",
+        "symbols": []
       }
     }
   },
@@ -982,6 +1094,14 @@
       "go": {
         "status": "coming_soon",
         "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
+        "status": "coming_soon",
+        "symbols": []
       }
     }
   },
@@ -1025,6 +1145,14 @@
         "symbols": []
       },
       "go": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "java": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "kt": {
         "status": "coming_soon",
         "symbols": []
       }
@@ -1160,6 +1288,61 @@
             "kind": "vendor-documentation",
             "label": "AWS SDK for Go v2 S3 examples — PutObjectInput Bucket/Key/Body",
             "url": "https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/go_s3_code_examples.html"
+          }
+        ],
+        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"
+      },
+      "java": {
+        "status": "real",
+        "symbols": [
+          "S3Client.builder",
+          "endpointOverride",
+          "forcePathStyle",
+          "StaticCredentialsProvider.create",
+          "AwsBasicCredentials.create",
+          "PutObjectRequest.builder",
+          "RequestBody.fromBytes"
+        ],
+        "external_refs": [
+          {
+            "kind": "vendor-documentation",
+            "label": "AWS SDK for Java 2.x developer guide - endpointOverride and forcePathStyle client configuration",
+            "url": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/endpoint-config.html"
+          },
+          {
+            "kind": "vendor-documentation",
+            "label": "AWS SDK for Java 2.x S3 examples - putObject with PutObjectRequest and RequestBody.fromBytes",
+            "url": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/examples-s3.html"
+          }
+        ],
+        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"
+      },
+      "kt": {
+        "status": "real",
+        "symbols": [
+          "S3Client",
+          "endpointUrl",
+          "Url.parse",
+          "forcePathStyle",
+          "StaticCredentialsProvider",
+          "putObject",
+          "ByteStream.fromBytes"
+        ],
+        "external_refs": [
+          {
+            "kind": "vendor-documentation",
+            "label": "AWS SDK for Kotlin GA announcement - production-supported, JVM and Android API 24+",
+            "url": "https://aws.amazon.com/blogs/developer/aws-sdk-for-kotlin-ga/"
+          },
+          {
+            "kind": "vendor-documentation",
+            "label": "AWS SDK for Kotlin API reference - S3Client forcePathStyle configuration",
+            "url": "https://sdk.amazonaws.com/kotlin/api/latest/s3/aws.sdk.kotlin.services.s3/-s3-client/-config/-builder/force-path-style.html"
+          },
+          {
+            "kind": "vendor-documentation",
+            "label": "AWS SDK for Kotlin API reference - S3 module ByteStream.fromBytes body shapes",
+            "url": "https://sdk.amazonaws.com/kotlin/api/latest/s3/aws.sdk.kotlin.services.s3/index.html"
           }
         ],
         "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"

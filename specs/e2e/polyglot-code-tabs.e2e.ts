@@ -1,24 +1,17 @@
 /**
- * Polyglot code tabs — five-language browser end-user contract.
+ * Polyglot comparison — seven-language browser contract on the real docker-dev stack.
  *
- * The static spec owns SSR/provenance. This file owns what only a browser can
- * prove: the controls are visually real tabs attached to the code panel, brand
- * icons are rendered, activation swaps truthful examples/placeholders, focus
- * and keyboard behavior work, and no horizontal overflow is introduced.
+ * The tab strip is dead. TypeScript is always visible as the canonical
+ * reference pane; the comparison language is chosen through a dropdown,
+ * default Python. Side-by-side only where the width allows it with real
+ * word-wrap; otherwise stacked. Java and Kotlin are real only for the S3
+ * vendor consumer against the Primebrick perimeter — everything else is the
+ * designed localized Coming soon state.
  */
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:4321';
 const PAGE = (lang: string) => `${BASE}/${lang}/use-cases/developer/`;
-
-const LABELS = ['TypeScript', 'Python', 'C#', 'Rust', 'Go'] as const;
-const BRANDS: Record<(typeof LABELS)[number], string> = {
-  TypeScript: '#3178c6',
-  Python: '#3776ab',
-  'C#': '#390091'.toLowerCase(),
-  Rust: '#dea584',
-  Go: '#00add8',
-};
 
 const ALL_SLUGS = [
   'hero-entity',
@@ -40,207 +33,172 @@ const ALL_SLUGS = [
   's3-client',
 ];
 
-function root(page: Page, slug: string) {
+const DROPDOWN: Array<{ key: string; label: string; brand: string }> = [
+  { key: 'py', label: 'Python', brand: '#3776AB' },
+  { key: 'cs', label: 'C#', brand: '#390091' },
+  { key: 'rs', label: 'Rust', brand: '#DEA584' },
+  { key: 'go', label: 'Go', brand: '#00ADD8' },
+  { key: 'java', label: 'Java', brand: '#ED8B00' },
+  { key: 'kt', label: 'Kotlin', brand: '#7F52FF' },
+];
+
+function root(page: Page, slug: string): Locator {
   return page.locator(`[data-polyglot-example="${slug}"]`);
 }
 
-function tab(page: Page, slug: string, label: string) {
-  return root(page, slug).getByRole('tab', { name: label, exact: true });
+function dropdownTrigger(page: Page, slug: string): Locator {
+  return root(page, slug).locator('[data-language-dropdown]').first();
 }
 
-async function expectMarkers(locator: ReturnType<typeof root>, markers: string[]) {
+async function selectLanguage(page: Page, slug: string, label: string) {
+  await dropdownTrigger(page, slug).click();
+  const listbox = root(page, slug).locator('[role="listbox"]');
+  await expect(listbox).toBeVisible();
+  await listbox.locator('[role="option"]', { hasText: label }).first().click();
+}
+
+async function expectMarkers(loc: Locator, markers: string[]) {
   for (const marker of markers) {
-    await expect(locator, `missing rendered marker ${marker}`).toContainText(marker);
+    await expect(loc, `panel must contain ${marker}`).toContainText(marker);
   }
 }
 
-test('every TypeScript preview exposes five branded full-label tabs attached to the code panel', async ({ page }) => {
+test('every TypeScript preview renders the comparison: canonical TypeScript pane and default Python pane simultaneously visible', async ({ page }) => {
   await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
 
   for (const slug of ALL_SLUGS) {
-    const exampleRoot = root(page, slug);
-    await expect(exampleRoot, `${slug} missing`).toBeVisible();
-    await expect(exampleRoot.getByRole('tablist')).toBeVisible();
-    await expect(exampleRoot.getByRole('tab')).toHaveCount(5);
-    await expect(exampleRoot.getByRole('tab')).toHaveText([...LABELS]);
-
-    for (const label of LABELS) {
-      const oneTab = tab(page, slug, label);
-      await expect(oneTab.locator('svg'), `${slug}/${label} must render a language icon`).toHaveCount(1);
-      await expect(oneTab, `${slug}/${label} carries its brand color`).toHaveAttribute('data-brand-color', new RegExp(BRANDS[label], 'i'));
-      const iconMarkup = await oneTab.locator('svg').evaluate((el) => el.outerHTML.toLowerCase());
-      expect(iconMarkup, `${slug}/${label} icon markup must use the brand color`).toContain(BRANDS[label]);
-    }
-
-    const ts = tab(page, slug, 'TypeScript');
-    await expect(ts).toHaveAttribute('aria-selected', 'true');
-    await expect(exampleRoot.locator('[data-example-lang="ts"]')).toHaveCount(1);
-    await expect(exampleRoot.locator('[data-example-lang="py"]')).toHaveCount(0);
-
-    const geometry = await exampleRoot.evaluate((el) => {
-      const active = el.querySelector('[role="tab"][aria-selected="true"]');
-      const panel = el.querySelector('[data-code-panel]');
-      const tablist = el.querySelector<HTMLElement>('[role="tablist"]');
-      if (!active || !panel || !tablist) return null;
-      const a = active.getBoundingClientRect();
-      const p = panel.getBoundingClientRect();
-      const overflowY = getComputedStyle(tablist).overflowY;
-      return {
-        tabBottom: a.bottom,
-        panelTop: p.top,
-        right: el.getBoundingClientRect().right,
-        viewport: window.innerWidth,
-        scrollWidth: el.scrollWidth,
-        clientWidth: el.clientWidth,
-        hasVerticalScrollbar: tablist.scrollHeight > tablist.clientHeight && (overflowY === 'auto' || overflowY === 'scroll'),
-      };
-    });
-    expect(geometry, `${slug} must expose the active tab and code panel geometry`).not.toBeNull();
-    expect(Math.abs(geometry!.tabBottom - geometry!.panelTop), `${slug} active tab must visually touch the code panel`).toBeLessThanOrEqual(1.5);
-    expect(geometry!.scrollWidth, `${slug} introduces horizontal overflow`).toBeLessThanOrEqual(geometry!.clientWidth + 1);
-    expect(geometry!.right, `${slug} escapes the viewport`).toBeLessThanOrEqual(geometry!.viewport + 1);
-    expect(geometry!.hasVerticalScrollbar, `${slug} tab strip must not grow a vertical scrollbar`).toBe(false);
+    const block = root(page, slug);
+    await expect(block, `${slug} comparison root must exist`).toBeAttached();
+    const tsPane = block.locator('[data-pane="ts"]');
+    const otherPane = block.locator('[data-pane="other"]');
+    await expect(tsPane, `${slug} TypeScript pane must be visible`).toBeVisible();
+    await expect(otherPane, `${slug} comparison pane must be visible`).toBeVisible();
+    await expect(tsPane.locator('[data-example-lang="ts"]'), `${slug} TypeScript pane must carry real code`).toBeVisible();
+    await expect(dropdownTrigger(page, slug), `${slug} dropdown trigger must exist`).toBeVisible();
+    await expect(dropdownTrigger(page, slug), `${slug} dropdown must default to Python`).toContainText('Python');
+    const badge = tsPane.locator('[data-pane-badge]');
+    await expect(badge, `${slug} TypeScript pane must be labeled`).toContainText('TypeScript');
   }
 });
 
-test('mobile width keeps every example inside the viewport while the five-tab strip scrolls internally', async ({ page }) => {
+test('the tab strip is dead: no tab or tablist role survives in the browser', async ({ page }) => {
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+  await expect(page.locator('[role="tablist"]')).toHaveCount(0);
+  await expect(page.locator('[role="tab"]')).toHaveCount(0);
+});
+
+test('the dropdown lists exactly six non-TypeScript languages in the ratified order with labels and brand colors', async ({ page }) => {
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+  await dropdownTrigger(page, 'hero-entity').click();
+  const listbox = root(page, 'hero-entity').locator('[role="listbox"]');
+  await expect(listbox).toBeVisible();
+  const options = listbox.locator('[role="option"]');
+  await expect(options).toHaveCount(6);
+  for (const [index, language] of DROPDOWN.entries()) {
+    const option = options.nth(index);
+    await expect(option).toContainText(language.label);
+    await expect(option).toHaveAttribute('data-language', language.key);
+    await expect(option).toHaveAttribute('data-brand-color', language.brand);
+  }
+});
+
+test('selecting a language swaps the comparison pane while TypeScript stays visible — the pedagogical contract', async ({ page }) => {
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+
+  await selectLanguage(page, 's3-client', 'Rust');
+  const block = root(page, 's3-client');
+  await expect(block.locator('[data-pane="ts"]'), 'TypeScript must stay visible beside the selection').toBeVisible();
+  await expectMarkers(block.locator('[data-pane="ts"]'), ['PutObjectCommand']);
+  await expectMarkers(block.locator('[data-pane="other"]'), ['aws_sdk_s3', 'force_path_style']);
+  await expect(dropdownTrigger(page, 's3-client')).toContainText('Rust');
+});
+
+test('Java and Kotlin S3 consumers activate with real vendor markers against the platform perimeter', async ({ page }) => {
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+
+  await selectLanguage(page, 's3-client', 'Java');
+  const javaPane = root(page, 's3-client').locator('[data-pane="other"]');
+  await expectMarkers(javaPane, ['endpointOverride', 'forcePathStyle', 'AwsBasicCredentials', '/svc/storage/s3']);
+
+  await selectLanguage(page, 's3-client', 'Kotlin');
+  const kotlinPane = root(page, 's3-client').locator('[data-pane="other"]');
+  await expectMarkers(kotlinPane, ['aws.sdk.kotlin', 'forcePathStyle', 'Url.parse', 'ByteStream.fromBytes', '/svc/storage/s3']);
+});
+
+test('missing language surfaces show the designed Coming soon state beside TypeScript instead of fabricated code', async ({ page }) => {
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+
+  for (const [slug, label] of [
+    ['hero-entity', 'Java'],
+    ['caching', 'Kotlin'],
+    ['behaviors', 'Go'],
+  ] as const) {
+    await selectLanguage(page, slug, label);
+    const pane = root(page, slug).locator('[data-pane="other"]');
+    await expect(pane.locator('[data-coming-soon]'), `${slug} ${label} must be the designed placeholder`).toBeVisible();
+    await expect(pane, `${slug} placeholder must name ${label}`).toContainText(label);
+    await expect(pane, `${slug} placeholder must say Coming soon`).toContainText('Coming soon');
+    await expect(pane, `${slug} placeholder must not fabricate entity code`).not.toContainText('@entity');
+    await expect(root(page, slug).locator('[data-pane="ts"]'), `${slug} TypeScript must stay visible`).toBeVisible();
+  }
+});
+
+test('dropdown keyboard contract: open, navigate, select, escape', async ({ page }) => {
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+  const trigger = dropdownTrigger(page, 'hero-entity');
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  const listbox = root(page, 'hero-entity').locator('[role="listbox"]');
+  await expect(listbox).toBeVisible();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(trigger).toContainText('C#');
+  await expect(listbox).toBeHidden();
+
+  await trigger.click();
+  await expect(root(page, 'hero-entity').locator('[role="listbox"]')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(root(page, 'hero-entity').locator('[role="listbox"]')).toBeHidden();
+});
+
+test('mobile width keeps every example inside the viewport with panes stacked and word-wrap instead of horizontal scroll', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
 
   for (const slug of ALL_SLUGS) {
     const metrics = await root(page, slug).evaluate((el) => {
-      const tablist = el.querySelector<HTMLElement>('[role="tablist"]');
-      if (!tablist) return null;
-      const overflowY = getComputedStyle(tablist).overflowY;
+      const tsPane = el.querySelector<HTMLElement>('[data-pane="ts"]');
+      const otherPane = el.querySelector<HTMLElement>('[data-pane="other"]');
+      if (!tsPane || !otherPane) return null;
+      const tsRect = tsPane.getBoundingClientRect();
+      const otherRect = otherPane.getBoundingClientRect();
+      let maxCodeOverflow = 0;
+      for (const pre of Array.from(el.querySelectorAll('pre'))) {
+        maxCodeOverflow = Math.max(maxCodeOverflow, pre.scrollWidth - pre.clientWidth);
+      }
       return {
         right: el.getBoundingClientRect().right,
         viewport: window.innerWidth,
         rootScrollWidth: el.scrollWidth,
         rootClientWidth: el.clientWidth,
-        tablistScrollWidth: tablist.scrollWidth,
-        tablistClientWidth: tablist.clientWidth,
-        horizontalScrollbarHeight: tablist.offsetHeight - tablist.clientHeight,
-        hasVerticalScrollbar: tablist.scrollHeight > tablist.clientHeight && (overflowY === 'auto' || overflowY === 'scroll'),
+        stacked: tsRect.bottom <= otherRect.top + 2,
+        maxCodeOverflow,
       };
     });
     expect(metrics, `${slug} mobile geometry must exist`).not.toBeNull();
     expect(metrics!.right, `${slug} must not escape the 390px viewport`).toBeLessThanOrEqual(metrics!.viewport + 1);
     expect(metrics!.rootScrollWidth, `${slug} must not overflow its own mobile box`).toBeLessThanOrEqual(metrics!.rootClientWidth + 1);
-    expect(metrics!.tablistScrollWidth, `${slug} five tabs must scroll inside the tab strip on mobile`).toBeGreaterThan(metrics!.tablistClientWidth);
-    expect(metrics!.horizontalScrollbarHeight, `${slug} mobile tab strip must never show the native 16px horizontal scrollbar chrome`).toBeLessThanOrEqual(6);
-    expect(metrics!.hasVerticalScrollbar, `${slug} mobile tab strip must not grow a vertical scrollbar`).toBe(false);
+    expect(metrics!.stacked, `${slug} panes must stack vertically at 390px — TypeScript above the comparison`).toBe(true);
+    expect(metrics!.maxCodeOverflow, `${slug} code must word-wrap instead of scrolling horizontally`).toBeLessThanOrEqual(1);
   }
 });
 
-test('real Python examples activate as decorated-class authoring where entity authoring is shown', async ({ page }) => {
-  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
-
-  for (const slug of ['hero-entity', 'zero-gen', 'openapi-source']) {
-    await tab(page, slug, 'Python').click();
-    const panel = root(page, slug).locator('[data-example-lang="py"]');
-    await expect(panel).toBeVisible();
-    await expectMarkers(root(page, slug), ['@entity', 'CustomerEntity']);
-    await expect(panel).not.toContainText('EntityDecl');
-  }
-
-  await tab(page, 'iana-write-once', 'Python').click();
-  await expectMarkers(root(page, 'iana-write-once'), ['js_type=', 'iana_of=', 'write_once=']);
-
-  await tab(page, 'behaviors', 'Python').click();
-  await expectMarkers(root(page, 'behaviors'), ['Auditable', 'Deletable', 'Clonable']);
-});
-
-test('real Python service examples and all five real S3 clients activate with truthful markers', async ({ page }) => {
-  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
-
-  await tab(page, 'sse-route', 'Python').click();
-  await expectMarkers(root(page, 'sse-route'), ['RpcRoute', 'ctx[', 'streaming=']);
-
-  await tab(page, 'typed-errors', 'Python').click();
-  await expectMarkers(root(page, 'typed-errors'), ['raise', 'ValidationError', 'def recalculate_credit']);
-
-  await tab(page, 's3-client', 'Python').click();
-  await expectMarkers(root(page, 's3-client'), ['boto3.client', 'put_object']);
-
-  await tab(page, 's3-client', 'C#').click();
-  await expectMarkers(root(page, 's3-client'), ['AmazonS3Client', 'ForcePathStyle', 'PutObjectAsync']);
-
-  await tab(page, 's3-client', 'Rust').click();
-  await expectMarkers(root(page, 's3-client'), ['aws_sdk_s3', 'force_path_style', 'put_object']);
-
-  await tab(page, 's3-client', 'Go').click();
-  await expectMarkers(root(page, 's3-client'), ['s3.NewFromConfig', 'UsePathStyle', 'PutObject']);
-});
-
-test('missing language surfaces show the designed Coming soon state instead of fabricated code', async ({ page }) => {
-  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
-
-  for (const label of ['Python', 'C#', 'Rust', 'Go']) {
-    await tab(page, 'caching', label).click();
-    const panel = root(page, 'caching').locator('[data-coming-soon]');
-    await expect(panel).toBeVisible();
-    await expect(panel).toContainText('Coming soon');
-    await expect(panel).toContainText(`Primebrick for ${label}`);
-    await expect(panel.locator('pre')).toHaveCount(0);
-  }
-
-  for (const label of ['C#', 'Rust', 'Go']) {
-    await tab(page, 'hero-entity', label).click();
-    const panel = root(page, 'hero-entity').locator('[data-coming-soon]');
-    await expect(panel).toBeVisible();
-    await expect(panel).toContainText('Coming soon');
-  }
-
-  await tab(page, 'entity-fe', 'Python').click();
-  await expect(root(page, 'entity-fe').locator('[data-coming-soon]')).toContainText('Coming soon');
-});
-
-test('ARIA keyboard tabs contract works across five languages', async ({ page }) => {
-  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
-  const ts = tab(page, 's3-client', 'TypeScript');
-  const py = tab(page, 's3-client', 'Python');
-  const cs = tab(page, 's3-client', 'C#');
-  const rs = tab(page, 's3-client', 'Rust');
-  const go = tab(page, 's3-client', 'Go');
-
-  await ts.focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(py).toBeFocused();
-  await expect(py).toHaveAttribute('aria-selected', 'true');
-
-  await page.keyboard.press('ArrowRight');
-  await expect(cs).toBeFocused();
-  await expect(cs).toHaveAttribute('aria-selected', 'true');
-
-  await page.keyboard.press('ArrowRight');
-  await expect(rs).toBeFocused();
-  await expect(rs).toHaveAttribute('aria-selected', 'true');
-
-  await page.keyboard.press('ArrowLeft');
-  await expect(cs).toBeFocused();
-  await expect(cs).toHaveAttribute('aria-selected', 'true');
-
-  await page.keyboard.press('End');
-  await expect(go).toBeFocused();
-  await expect(go).toHaveAttribute('aria-selected', 'true');
-
-  await page.keyboard.press('Home');
-  await expect(ts).toBeFocused();
-  await expect(ts).toHaveAttribute('aria-selected', 'true');
-});
-
-test('Italian page localizes the placeholder explanation and keeps Python comment syntax', async ({ page }) => {
+test('Italian page localizes the dropdown contract and keeps the Python default', async ({ page }) => {
   await page.goto(PAGE('it'), { waitUntil: 'networkidle' });
-
-  await tab(page, 'caching', 'Python').click();
-  const placeholder = root(page, 'caching').locator('[data-coming-soon]');
-  await expect(placeholder).toContainText('Coming soon');
-  await expect(placeholder).toContainText('Primebrick per Python');
-
-  await tab(page, 'openapi-source', 'Python').click();
-  const panel = root(page, 'openapi-source').locator('[data-example-lang="py"]');
-  await expect(panel).toContainText('@entity');
-  const text = await panel.innerText();
-  expect(text).toContain('#');
-  expect(text).not.toContain('//');
+  const trigger = dropdownTrigger(page, 'hero-entity');
+  await expect(trigger).toContainText('Python');
+  await selectLanguage(page, 'hero-entity', 'Rust');
+  const pane = root(page, 'hero-entity').locator('[data-pane="other"]');
+  await expect(pane).toContainText('Coming soon');
+  await expect(pane).toContainText('in arrivo');
 });

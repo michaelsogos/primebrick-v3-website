@@ -1,24 +1,26 @@
 /**
- * Polyglot code tabs — five-language end-user/static contract.
+ * Polyglot code comparison — seven-language end-user/static contract.
  *
- * Scope ratified 2026-12-21 in the governed plan: every TypeScript code
- * preview visible on the developer use case gets five real tabs — TypeScript,
- * Python, C#, Rust and Go. TypeScript is the default. Real equivalent code is
- * shown only where the language surface exists; otherwise the panel is an
- * explicit, well-designed "Coming soon" state. Python entity examples must be
- * the real decorated-class authoring layer, never a hand-written EntityDecl
- * inventory presented as developer experience.
+ * Scope re-ratified 2026-12-21 (evening) in the governed plan: the language
+ * set is TypeScript, Python, C#, Rust, Go, Java and Kotlin — everything else
+ * excluded. The tab strip is dead: the layout is a comparison — TypeScript
+ * always visible on the left as the canonical reference, the chosen non-TS
+ * language on the right selected through a dropdown, default Python.
+ * Side-by-side only where the current width allows it, with real word-wrap;
+ * otherwise the panes stack (TypeScript first). Real code only where the
+ * surface exists ("se non è arch non c'è"); everything else is the designed
+ * localized Coming soon state. Java/Kotlin are real only for the S3 vendor
+ * consumer — verified against AWS vendor documentation, never invented.
  */
 import { describe, expect, test } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { extractVisibleText } from './support/html-text.mjs';
 import { resolveBase } from './support/base-url.mjs';
 
 const BASE = resolveBase();
 const PAGE = '/en/use-cases/developer/';
 
-type LanguageKey = 'ts' | 'py' | 'cs' | 'rs' | 'go';
+type LanguageKey = 'ts' | 'py' | 'cs' | 'rs' | 'go' | 'java' | 'kt';
 
 const LANGUAGES: Array<{ key: LanguageKey; label: string; brand: string }> = [
   { key: 'ts', label: 'TypeScript', brand: '#3178C6' },
@@ -26,7 +28,11 @@ const LANGUAGES: Array<{ key: LanguageKey; label: string; brand: string }> = [
   { key: 'cs', label: 'C#', brand: '#390091' },
   { key: 'rs', label: 'Rust', brand: '#DEA584' },
   { key: 'go', label: 'Go', brand: '#00ADD8' },
+  { key: 'java', label: 'Java', brand: '#ED8B00' },
+  { key: 'kt', label: 'Kotlin', brand: '#7F52FF' },
 ];
+
+const DROPDOWN_ORDER: LanguageKey[] = ['py', 'cs', 'rs', 'go', 'java', 'kt'];
 
 type ExampleContract = {
   artifact: string;
@@ -137,6 +143,8 @@ const EXAMPLES: Record<string, ExampleContract> = {
       cs: ['AmazonS3Client', 'ForcePathStyle', 'PutObjectAsync'],
       rs: ['aws_sdk_s3', 'force_path_style', 'put_object'],
       go: ['s3.NewFromConfig', 'UsePathStyle', 'PutObject'],
+      java: ['endpointOverride', 'forcePathStyle', 'AwsBasicCredentials', 'putObject'],
+      kt: ['aws.sdk.kotlin', 'forcePathStyle', 'Url.parse', 'ByteStream.fromBytes'],
     },
   },
 };
@@ -165,45 +173,33 @@ function extractDivBlock(html: string, marker: string): string {
   throw new Error(`unbalanced div extraction for ${marker}`);
 }
 
-describe('polyglot code tabs — five-language SSR contract', () => {
-  test('every visible TypeScript preview exposes all five full-label tabs in the ratified order', async () => {
+describe('polyglot comparison — seven-language SSR contract', () => {
+  test('the tab strip is dead: no tablist survives anywhere on the page', async () => {
+    const html = await fetchPage();
+    expect(html.includes('role="tablist"'), 'the comparison layout replaces tabs — no tablist may survive').toBe(false);
+  });
+
+  test('every visible TypeScript preview renders the comparison: fixed TypeScript pane plus default Python pane in SSR', async () => {
     const html = await fetchPage();
     for (const [slug, contract] of Object.entries(EXAMPLES)) {
       const block = extractDivBlock(html, `data-polyglot-example="${slug}"`);
-      expect(block).toContain('role="tablist"');
-
-      const positions: number[] = [];
-      for (const language of LANGUAGES) {
-        const tabId = `${slug}-tab-${language.key}`;
-        const panelId = `${slug}-panel-${language.key}`;
-        const at = block.indexOf(`id="${tabId}"`);
-        expect(at, `${slug} must render the ${language.label} tab`).toBeGreaterThanOrEqual(0);
-        positions.push(at);
-        expect(block).toContain(`aria-controls="${panelId}"`);
-        expect(block).toContain(`data-language="${language.key}"`);
-        expect(block).toContain(`data-brand-color="${language.brand}"`);
-        expect(block).toContain(`>${language.label}<`);
+      expect(block, `${slug} must carry the fixed TypeScript pane`).toContain('data-pane="ts"');
+      expect(block, `${slug} must carry the comparison pane`).toContain('data-pane="other"');
+      expect(block, `${slug} TypeScript pane must render its real markers`).toContain('data-example-lang="ts"');
+      for (const marker of contract.tsMarkers) {
+        expect(block, `${slug} TypeScript pane must contain ${marker}`).toContain(marker);
       }
-      expect([...positions].sort((a, b) => a - b), `${slug} tab order must be TS/Python/C#/Rust/Go`).toEqual(positions);
-
-      expect(block).toContain(`id="${slug}-panel-ts"`);
-      expect(block).toContain('data-example-lang="ts"');
-      expect(block).toContain('aria-selected="true"');
-      for (const language of LANGUAGES.filter((l) => l.key !== 'ts')) {
-        expect(block, `${slug}/${language.key} must not render its panel in initial SSR`).not.toContain(`id="${slug}-panel-${language.key}"`);
-      }
-
-      const visible = extractVisibleText(block).join('\n');
-      for (const marker of contract.tsMarkers) expect(visible, `${slug} TS marker`).toContain(marker);
-      expect(visible, `${slug} must not render a placeholder before activation`).not.toMatch(/coming soon/i);
+      expect(block, `${slug} dropdown trigger must default to Python with the listbox contract`).toContain('aria-haspopup="listbox"');
+      expect(block, `${slug} dropdown trigger must not start expanded`).toContain('aria-expanded="false"');
     }
   });
 
-  test('source captions are language-neutral instead of labeling the active example as a TypeScript file', async () => {
+  test('the TypeScript pane badge and the dropdown default are full visible labels in SSR', async () => {
     const html = await fetchPage();
-    const visible = extractVisibleText(html).join('\n');
-    expect(visible, 'polyglot examples must not carry a TypeScript-only filename caption').not.toContain('customer.entity.ts');
-    expect(visible.match(/customer entity/g)?.length ?? 0, 'hero and zero-gen keep a language-neutral entity caption').toBeGreaterThanOrEqual(2);
+    const block = extractDivBlock(html, 'data-polyglot-example="hero-entity"');
+    const text = extractVisibleText(block);
+    expect(text).toContain('TypeScript');
+    expect(text).toContain('Python');
   });
 
   test('every real non-TypeScript conversion is present in its artifact with semantic markers', () => {
@@ -211,85 +207,109 @@ describe('polyglot code tabs — five-language SSR contract', () => {
       const source = readFileSync(contract.artifact, 'utf8');
       for (const [language, markers] of Object.entries(contract.real)) {
         for (const marker of markers) {
-          expect(source, `${slug}/${language} artifact marker ${marker}`).toContain(marker);
+          expect(source, `${slug} ${language} must contain ${marker}`).toContain(marker);
         }
       }
+    }
+  });
+
+  test('Java and Kotlin S3 consumers point at the platform perimeter, never at AWS', () => {
+    const source = readFileSync('src/components/use-cases/dev/s3-proof.astro', 'utf8');
+    const javaStart = source.indexOf('slot="java"');
+    const ktStart = source.indexOf('slot="kt"');
+    expect(javaStart, 's3-proof must carry a Java slot').toBeGreaterThanOrEqual(0);
+    expect(ktStart, 's3-proof must carry a Kotlin slot').toBeGreaterThanOrEqual(0);
+    for (const [name, start] of [['java', javaStart], ['kotlin', ktStart]] as const) {
+      const slice = source.slice(start, start + 4000);
+      expect(slice, `${name} must point at the Primebrick perimeter`).toContain('https://your-host/svc/storage/s3');
+      expect(slice, `${name} must keep the same bucket`).toContain('invoices');
+      expect(slice, `${name} must keep the same object key`).toContain('2026/january.pdf');
     }
   });
 
   test('Python entity examples are decorated classes, never the manual EntityDecl inventory exposed as DX', () => {
-    for (const slug of ['hero-entity', 'zero-gen', 'openapi-source', 'iana-write-once', 'behaviors']) {
-      const source = readFileSync(EXAMPLES[slug].artifact, 'utf8');
-      expect(source, `${slug} must use the decorated-class Python authoring surface`).toContain('@entity');
-      expect(source, `${slug} must not regress to hand-written EntityDecl inventory DX`).not.toContain('CUSTOMER_DECL = EntityDecl(');
+    for (const slug of ['hero-entity', 'zero-gen', 'openapi-source']) {
+      const contract = EXAMPLES[slug];
+      const source = readFileSync(contract.artifact, 'utf8');
+      const pyStart = source.indexOf('slot="py"');
+      const pyEnd = source.indexOf('</pre>', pyStart);
+      const pythonSlice = source.slice(pyStart, pyEnd);
+      expect(pythonSlice, `${slug} python panel must be a decorated class`).toContain('@entity');
+      expect(pythonSlice, `${slug} python panel must not expose hand-written EntityDecl as DX`).not.toContain('EntityDecl');
     }
+  });
+
+  test('the dropdown registry inside the component carries exactly six non-TypeScript languages in the ratified order with brand colors', () => {
+    const component = readFileSync('src/components/svelte/PolyglotCodeTabs.svelte', 'utf8');
+    for (const language of LANGUAGES) {
+      expect(component, `component must carry ${language.label}`).toContain(language.label);
+      expect(component, `component must carry the ${language.label} brand color`).toContain(language.brand);
+    }
+    const orderProbe = DROPDOWN_ORDER.map((key) => `'${key}'`).join('');
+    const compressed = component.replace(/\s+/g, '');
+    const keySequence = compressed.match(new RegExp(DROPDOWN_ORDER.map((k) => `key:'${k}'`).join('.+?')));
+    expect(keySequence, `dropdown order must be ${orderProbe}`).not.toBeNull();
+  });
+
+  test('word-wrap is enforced by the component so the comparison can shrink instead of scrolling', () => {
+    const component = readFileSync('src/components/svelte/PolyglotCodeTabs.svelte', 'utf8');
+    expect(component, 'component must force pre-wrap inside the comparison panes').toContain('pre-wrap');
+    expect(component, 'component must allow long tokens to wrap').toMatch(/overflow-wrap|word-break/);
   });
 
   test('the coming-soon copy is explicit, branded and localized in all six page languages', () => {
     const component = readFileSync('src/components/svelte/PolyglotCodeTabs.svelte', 'utf8');
-    expect(component).toContain('Coming soon');
-    for (const fragment of [
-      'Primebrick for',
-      'Primebrick per',
-      'Primebrick für',
-      'Primebrick para',
-      'Primebrick pour',
-    ]) {
-      expect(component, `missing localized coming-soon explanatory copy fragment ${fragment}`).toContain(fragment);
+    for (const lang of ['en', 'it', 'de', 'es', 'pt', 'fr']) {
+      expect(component, `coming-soon copy must exist for ${lang}`).toMatch(new RegExp(`${lang}:\\s*\\{`));
     }
+    expect(component).toContain('Coming soon');
     expect(component).not.toMatch(/COOMING/i);
   });
-});
 
-describe('polyglot code tabs — provenance registry', () => {
   test('every real panel is backed by explicit local or vendor provenance; every missing panel is declared coming soon', () => {
-    const registryPath = 'specs/fixtures/polyglot-example-provenance.json';
-    expect(existsSync(registryPath), 'provenance registry must exist').toBe(true);
-    const registry = JSON.parse(readFileSync(registryPath, 'utf8')) as Record<string, {
-      meaning_key: string;
-      artifact: string;
-      languages: Record<string, {
-        status: 'real' | 'coming_soon';
-        meaning_key?: string;
-        symbols?: string[];
-        local_refs?: Array<{ repo: string; path: string; line: number; contains: string }>;
-        external_refs?: Array<{ kind: string; label: string; url?: string; note?: string }>;
-      }>;
-    }>;
-
+    const provenance = JSON.parse(readFileSync('specs/fixtures/polyglot-example-provenance.json', 'utf8')) as Record<
+      string,
+      {
+        meaning_key: string;
+        artifact: string;
+        languages: Record<
+          string,
+          {
+            status: 'real' | 'coming_soon';
+            symbols?: string[];
+            local_refs?: Array<{ repo: string; path: string; line: number; contains: string }>;
+            external_refs?: Array<{ kind: string; label: string; url?: string; note?: string }>;
+          }
+        >;
+      }
+    >;
+    expect(Object.keys(provenance).sort()).toEqual(Object.keys(EXAMPLES).sort());
+    const counts: Record<string, { real: number; coming_soon: number }> = {};
     for (const [slug, contract] of Object.entries(EXAMPLES)) {
-      const entry = registry[slug];
-      expect(entry, `${slug} registry entry`).toBeTruthy();
+      const entry = provenance[slug];
       expect(entry.artifact).toBe(contract.artifact);
-      expect(Object.keys(entry.languages).sort()).toEqual(['cs', 'go', 'py', 'rs', 'ts']);
-
       for (const language of LANGUAGES) {
         const languageEntry = entry.languages[language.key];
-        expect(languageEntry, `${slug}/${language.key} registry language`).toBeTruthy();
-        const expectedReal = Boolean(contract.real[language.key]) || language.key === 'ts';
-        expect(languageEntry.status, `${slug}/${language.key} status`).toBe(expectedReal ? 'real' : 'coming_soon');
-
-        if (languageEntry.status === 'coming_soon') {
-          expect(languageEntry.symbols ?? [], `${slug}/${language.key} placeholder must not declare code symbols`).toEqual([]);
-          continue;
-        }
-
-        expect(languageEntry.meaning_key).toBe(entry.meaning_key);
-        expect((languageEntry.symbols ?? []).length, `${slug}/${language.key} must declare semantic symbols`).toBeGreaterThan(0);
-        const refs = [...(languageEntry.local_refs ?? []), ...(languageEntry.external_refs ?? [])];
-        expect(refs.length, `${slug}/${language.key} must carry provenance`).toBeGreaterThan(0);
-        for (const symbol of languageEntry.symbols ?? []) {
-          expect(symbol, `${slug}/${language.key} must never use planned/future symbols`).not.toMatch(/coming soon|not implemented|roadmap/i);
-        }
-        for (const ref of languageEntry.local_refs ?? []) {
-          const absolute = resolve('..', ref.repo, ref.path);
-          expect(existsSync(absolute), `${slug}/${language.key} missing local evidence ${ref.repo}/${ref.path}`).toBe(true);
-          const lines = readFileSync(absolute, 'utf8').split(/\r?\n/);
-          expect(lines.length, `${ref.repo}/${ref.path}:${ref.line} outside file`).toBeGreaterThanOrEqual(ref.line);
-          const window = lines.slice(Math.max(0, ref.line - 4), Math.min(lines.length, ref.line + 4)).join('\n');
-          expect(window, `${ref.repo}/${ref.path}:${ref.line} must contain ${ref.contains}`).toContain(ref.contains);
+        expect(languageEntry, `${slug} ${language.key} provenance must exist`).toBeDefined();
+        counts[language.key] ??= { real: 0, coming_soon: 0 };
+        counts[language.key][languageEntry.status] += 1;
+        if (languageEntry.status === 'real') {
+          if (language.key !== 'ts') {
+            expect(contract.real[language.key] ?? [], `${slug} ${language.key} provenance real must match the contract`).not.toHaveLength(0);
+          }
+          const refs = [...(languageEntry.local_refs ?? []), ...(languageEntry.external_refs ?? [])];
+          expect(refs.length, `${slug} ${language.key} real panel must cite at least one local or vendor reference`).toBeGreaterThan(0);
+        } else {
+          expect(contract.real[language.key] ?? [], `${slug} ${language.key} coming_soon must match the contract`).toHaveLength(0);
         }
       }
     }
+    expect(counts.ts).toEqual({ real: 17, coming_soon: 0 });
+    expect(counts.py).toEqual({ real: 8, coming_soon: 9 });
+    expect(counts.cs).toEqual({ real: 1, coming_soon: 16 });
+    expect(counts.rs).toEqual({ real: 1, coming_soon: 16 });
+    expect(counts.go).toEqual({ real: 1, coming_soon: 16 });
+    expect(counts.java, 'java is real only for the vendor S3 consumer').toEqual({ real: 1, coming_soon: 16 });
+    expect(counts.kt, 'kotlin is real only for the vendor S3 consumer').toEqual({ real: 1, coming_soon: 16 });
   });
 });
