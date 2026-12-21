@@ -1,5 +1,6 @@
 ---
 import DocChrome from './doc-chrome.astro';
+import PolyglotCodeTabs from '../../svelte/PolyglotCodeTabs.svelte';
 /**
  * Shared shell for the developer-persona preview variants (dev-a/dev-b/dev-c).
  * The variants differ ONLY in copy — same section structure, so the user
@@ -123,11 +124,13 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
 
       <section class="px-6 pb-16">
         <div class="mx-auto max-w-5xl">
-          <p data-entity-title class="mb-2 font-mono text-xs"><span class="text-sky-400">customer.entity.ts</span><span class="text-slate-500"> — {isEn ? 'the whole story' : 'tutta la storia'}</span></p>
+          <p data-entity-title class="mb-2 font-mono text-xs"><span class="text-sky-400">customer entity</span><span class="text-slate-500"> — {isEn ? 'the whole story' : 'tutta la storia'}</span></p>
           <div class="overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl backdrop-blur-sm">
             <DocChrome path="/dal/dev/entities" />
-            <pre class="p-4 text-xs font-mono leading-relaxed text-slate-300 overflow-x-auto"><span class="text-violet-400">import</span> &lbrace; Column, Entity, Key, Auditable, Deletable, EntityBase, <span class="text-violet-400">type</span> UUID &rbrace; <span class="text-violet-400">from</span> <span class="text-emerald-400">'@primebrick/dal-pg'</span>;
+            <PolyglotCodeTabs client:load id="hero-entity" lang={langCode}>
+<pre slot="ts" class="p-4 text-xs font-mono leading-relaxed text-slate-300 overflow-x-auto"><span class="text-violet-400">import</span> &lbrace; AuditTrail, Column, Entity, Key, Auditable, Deletable, EntityBase, <span class="text-violet-400">type</span> UUID &rbrace; <span class="text-violet-400">from</span> <span class="text-emerald-400">'@primebrick/dal-pg'</span>;
 
+<span class="text-violet-400">@AuditTrail</span>()
 <span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">'customers'</span>)
 <span class="text-violet-400">export class</span> <span class="text-sky-400">CustomerEntity</span> <span class="text-violet-400">extends</span> Deletable(Auditable(EntityBase)) &lbrace;
   <span class="text-violet-400">@Key</span>()
@@ -141,6 +144,16 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
   tax_code<span class="text-slate-500">?:</span> <span class="text-sky-400">string</span>;
 &rbrace;
 </pre>
+<pre slot="py" class="p-4 text-xs font-mono leading-relaxed text-slate-300 overflow-x-auto"><span class="text-violet-400">from</span> uuid <span class="text-violet-400">import</span> UUID
+<span class="text-violet-400">from</span> primebrick_dal.authoring <span class="text-violet-400">import</span> Auditable, Deletable, column, entity, key
+
+<span class="text-violet-400">@entity</span>(<span class="text-emerald-400">"customers"</span>, schema=<span class="text-emerald-400">"crm"</span>, audit_trail=<span class="text-amber-400">True</span>)
+<span class="text-violet-400">class</span> <span class="text-sky-400">CustomerEntity</span>(Auditable, Deletable):
+    uuid<span class="text-slate-500">:</span> UUID = key(pg_type=<span class="text-emerald-400">"uuid"</span>)
+    display_name<span class="text-slate-500">:</span> <span class="text-sky-400">str</span> = column(length=<span class="text-amber-400">200</span>, nullable=<span class="text-amber-400">False</span>)
+    tax_code<span class="text-slate-500">:</span> <span class="text-sky-400">str</span> | <span class="text-amber-400">None</span> = column(length=<span class="text-amber-400">100</span>, nullable=<span class="text-amber-400">True</span>)
+</pre>
+          </PolyglotCodeTabs>
           </div>
           <p data-entity-caption class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">{isEn
             ? 'No generation step. Start the service — the CRUD API, the OpenAPI spec, the admin UI and the audit trail now exist. You never wrote them.'

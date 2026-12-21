@@ -24,6 +24,7 @@
  * (true amber #fbbf24 already taken by caching/events/writemode/s3).
  */
 import DocChrome from './doc-chrome.astro';
+import PolyglotCodeTabs from '../../svelte/PolyglotCodeTabs.svelte';
 
 interface Props { lang: string }
 const { lang } = Astro.props;
@@ -227,7 +228,8 @@ const copy = COPY[lang] ?? COPY.en;
         <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.06); padding: 0.3rem 0.8rem; font-family: ui-monospace, monospace; font-size: 11px; color: #7dd3fc;">&lt;/&gt; {copy.comeTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
           <DocChrome path="/crm/domain/entities/customer_entity" />
-          <pre data-iana-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+          <PolyglotCodeTabs client:load id="iana-write-once" lang={lang}>
+<pre slot="ts" data-iana-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
 <div style="white-space: pre;"><span class="text-slate-500">/* onboarding instant, stored as timestamptz (UTC).</span></div>
 <div style="white-space: pre;"><span class="text-slate-500">   pair with onboarding_time_zone — the UI formats</span></div>
 <div style="white-space: pre;"><span class="text-slate-500">   in the creator IANA zone (incl. DST) */</span></div>
@@ -239,6 +241,20 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;"><span class="text-amber-300">@Column</span>(&lbrace; length: <span class="text-emerald-400">100</span>, nullable: <span class="text-violet-400">true</span>, writeMode: <span class="text-emerald-400">"once"</span> &rbrace;)</div>
 <div style="white-space: pre;">onboarding_time_zone?: <span class="text-sky-300">string</span>;</div>
 </pre>
+<pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">@entity</span>(<span class="text-emerald-400">"customer"</span>, schema=<span class="text-emerald-400">"crm"</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">class</span> <span class="text-sky-300">CustomerEntity</span>(Auditable):</div>
+<div style="white-space: pre;">    uuid: UUID = key(pg_type=<span class="text-emerald-400">"uuid"</span>)</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;">    <span class="text-slate-500"># onboarding instant, stored as timestamptz (UTC).</span></div>
+<div style="white-space: pre;">    <span class="text-slate-500"># pair with onboarding_time_zone — the UI formats</span></div>
+<div style="white-space: pre;">    <span class="text-slate-500"># in the creator IANA zone (incl. DST)</span></div>
+<div style="white-space: pre;">    onboarding_at: datetime | None = column(nullable=<span class="text-amber-400">True</span>, js_type=<span class="text-emerald-400">"instant"</span>, write_once=<span class="text-amber-400">True</span>)</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;">    <span class="text-slate-500"># IANA zone id captured when onboarding was recorded</span></div>
+<div style="white-space: pre;">    onboarding_time_zone: str | None = column(length=<span class="text-amber-400">100</span>, nullable=<span class="text-amber-400">True</span>, iana_of=<span class="text-emerald-400">"onboarding_at"</span>, write_once=<span class="text-amber-400">True</span>)</div>
+</pre>
+          </PolyglotCodeTabs>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.06); padding: 0.3rem 0.8rem; font-family: ui-monospace, monospace; font-size: 11px; color: #6ee7b7;">✓ {copy.effettoTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 shadow-2xl" data-iana-preview style="position: relative; height: 198px; background: #f1f5f9;">

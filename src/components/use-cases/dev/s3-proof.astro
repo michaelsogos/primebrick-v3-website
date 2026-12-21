@@ -209,7 +209,8 @@ const pyWinNoteB = pyComment(copy.winNoteB);
           <DocChrome path="/your-app/storage-client" />
           <PolyglotCodeTabs client:load id="s3-client" lang={lang}>
             <pre slot="ts" data-s3-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-violet-400">import</span> &lbrace; S3Client, PutObjectCommand &rbrace; <span class="text-violet-400">from</span> <span class="text-emerald-400">"@aws-sdk/client-s3"</span>;  <span class="text-slate-500">&#32;{copy.winNoteA}</span></div>
+<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteA}</span></div>
+<div style="white-space: pre;"><span class="text-violet-400">import</span> &lbrace; S3Client, PutObjectCommand &rbrace; <span class="text-violet-400">from</span> <span class="text-emerald-400">"@aws-sdk/client-s3"</span>;</div>
 <div style="white-space: pre;"> </div>
 <div style="white-space: pre;"><span class="text-violet-400">const</span> s3 = <span class="text-violet-400">new</span> <span class="text-sky-300">S3Client</span>(&lbrace;</div>
 <div style="white-space: pre;">  endpoint: <span class="text-emerald-400">"https://your-host/svc/storage/s3"</span>,</div>
@@ -218,14 +219,16 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">  credentials: &lbrace; accessKeyId, secretAccessKey &rbrace;,</div>
 <div style="white-space: pre;">&rbrace;);</div>
 <div style="white-space: pre;"> </div>
+<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteB}</span></div>
 <div style="white-space: pre;"><span class="text-violet-400">await</span> s3.send(<span class="text-violet-400">new</span> <span class="text-sky-300">PutObjectCommand</span>(&lbrace;</div>
 <div style="white-space: pre;">  Bucket: <span class="text-emerald-400">"invoices"</span>,</div>
 <div style="white-space: pre;">  Key: <span class="text-emerald-400">"2026/january.pdf"</span>,</div>
 <div style="white-space: pre;">  Body: bytes,</div>
-<div style="white-space: pre;">&rbrace;));  <span class="text-slate-500">&#32;{copy.winNoteB}</span></div>
+<div style="white-space: pre;">&rbrace;));</div>
 </pre>
             <pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-violet-400">import</span> boto3  <span class="text-slate-500">&#32;{pyWinNoteA}</span></div>
+<div style="white-space: pre;"><span class="text-slate-500">{pyWinNoteA}</span></div>
+<div style="white-space: pre;"><span class="text-violet-400">import</span> boto3</div>
 <div style="white-space: pre;"><span class="text-violet-400">from</span> botocore.config <span class="text-violet-400">import</span> Config</div>
 <div style="white-space: pre;"> </div>
 <div style="white-space: pre;">s3 = boto3.<span class="text-sky-300">client</span>(</div>
@@ -237,14 +240,19 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">    config=Config(s3=&lbrace;<span class="text-emerald-400">"addressing_style"</span>: <span class="text-emerald-400">"path"</span>&rbrace;),</div>
 <div style="white-space: pre;">)</div>
 <div style="white-space: pre;"> </div>
+<div style="white-space: pre;"><span class="text-slate-500">{pyWinNoteB}</span></div>
 <div style="white-space: pre;">s3.<span class="text-sky-300">put_object</span>(</div>
 <div style="white-space: pre;">    Bucket=<span class="text-emerald-400">"invoices"</span>,</div>
 <div style="white-space: pre;">    Key=<span class="text-emerald-400">"2026/january.pdf"</span>,</div>
 <div style="white-space: pre;">    Body=pdf_bytes,</div>
-<div style="white-space: pre;">)  <span class="text-slate-500">&#32;{pyWinNoteB}</span></div>
+<div style="white-space: pre;">)</div>
 </pre>
             <pre slot="cs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-violet-400">var</span> config = <span class="text-violet-400">new</span> <span class="text-sky-300">AmazonS3Config</span> &lbrace;  <span class="text-slate-500">&#32;{copy.winNoteA}</span></div>
+<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteA}</span></div>
+<div style="white-space: pre;"><span class="text-violet-400">using</span> Amazon.S3;</div>
+<div style="white-space: pre;"><span class="text-violet-400">using</span> Amazon.S3.Model;</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;"><span class="text-violet-400">var</span> config = <span class="text-violet-400">new</span> <span class="text-sky-300">AmazonS3Config</span> &lbrace;</div>
 <div style="white-space: pre;">    ServiceURL = <span class="text-emerald-400">"https://your-host/svc/storage/s3"</span>,</div>
 <div style="white-space: pre;">    ForcePathStyle = <span class="text-amber-400">true</span>,</div>
 <div style="white-space: pre;">    AuthenticationRegion = <span class="text-emerald-400">"us-east-1"</span>,</div>
@@ -252,11 +260,77 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;"> </div>
 <div style="white-space: pre;"><span class="text-violet-400">var</span> s3 = <span class="text-violet-400">new</span> <span class="text-sky-300">AmazonS3Client</span>(accessKeyId, secretAccessKey, config);</div>
 <div style="white-space: pre;"> </div>
+<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteB}</span></div>
 <div style="white-space: pre;"><span class="text-violet-400">await</span> s3.<span class="text-sky-300">PutObjectAsync</span>(<span class="text-violet-400">new</span> <span class="text-sky-300">PutObjectRequest</span> &lbrace;</div>
 <div style="white-space: pre;">    BucketName = <span class="text-emerald-400">"invoices"</span>,</div>
 <div style="white-space: pre;">    Key = <span class="text-emerald-400">"2026/january.pdf"</span>,</div>
 <div style="white-space: pre;">    InputStream = pdfStream,</div>
-<div style="white-space: pre;">&rbrace;);  <span class="text-slate-500">&#32;{copy.winNoteB}</span></div>
+<div style="white-space: pre;">&rbrace;);</div>
+</pre>
+            <pre slot="rs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteA}</span></div>
+<div style="white-space: pre;"><span class="text-violet-400">use</span> aws_sdk_s3::config::&lbrace;BehaviorVersion, Region&rbrace;;</div>
+<div style="white-space: pre;"><span class="text-violet-400">use</span> aws_sdk_s3::config::Credentials;</div>
+<div style="white-space: pre;"><span class="text-violet-400">use</span> aws_sdk_s3::&lbrace;Client, Config&rbrace;;</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;"><span class="text-violet-400">let</span> config = Config::builder()</div>
+<div style="white-space: pre;">    .endpoint_url(<span class="text-emerald-400">"https://your-host/svc/storage/s3"</span>)</div>
+<div style="white-space: pre;">    .force_path_style(<span class="text-amber-400">true</span>)</div>
+<div style="white-space: pre;">    .region(Region::new(<span class="text-emerald-400">"us-east-1"</span>))</div>
+<div style="white-space: pre;">    .credentials_provider(Credentials::new(</div>
+<div style="white-space: pre;">        access_key_id,</div>
+<div style="white-space: pre;">        secret_access_key,</div>
+<div style="white-space: pre;">        None,</div>
+<div style="white-space: pre;">        None,</div>
+<div style="white-space: pre;">        <span class="text-emerald-400">"primebrick"</span>,</div>
+<div style="white-space: pre;">    ))</div>
+<div style="white-space: pre;">    .behavior_version(BehaviorVersion::latest())</div>
+<div style="white-space: pre;">    .build();</div>
+<div style="white-space: pre;"><span class="text-violet-400">let</span> s3 = Client::from_conf(config);</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteB}</span></div>
+<div style="white-space: pre;">s3.<span class="text-sky-300">put_object</span>()</div>
+<div style="white-space: pre;">    .bucket(<span class="text-emerald-400">"invoices"</span>)</div>
+<div style="white-space: pre;">    .key(<span class="text-emerald-400">"2026/january.pdf"</span>)</div>
+<div style="white-space: pre;">    .body(pdf_bytes.into())</div>
+<div style="white-space: pre;">    .send()</div>
+<div style="white-space: pre;">    .<span class="text-violet-400">await</span>?;</div>
+</pre>
+            <pre slot="go" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteA}</span></div>
+<div style="white-space: pre;"><span class="text-violet-400">import</span> (</div>
+<div style="white-space: pre;">    <span class="text-emerald-400">"bytes"</span></div>
+<div style="white-space: pre;">    <span class="text-emerald-400">"context"</span></div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;">    <span class="text-emerald-400">"github.com/aws/aws-sdk-go-v2/aws"</span></div>
+<div style="white-space: pre;">    <span class="text-emerald-400">"github.com/aws/aws-sdk-go-v2/credentials"</span></div>
+<div style="white-space: pre;">    <span class="text-emerald-400">"github.com/aws/aws-sdk-go-v2/service/s3"</span></div>
+<div style="white-space: pre;">)</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;">cfg := aws.Config&lbrace;</div>
+<div style="white-space: pre;">    Region: <span class="text-emerald-400">"us-east-1"</span>,</div>
+<div style="white-space: pre;">    Credentials: credentials.NewStaticCredentialsProvider(</div>
+<div style="white-space: pre;">        accessKeyID,</div>
+<div style="white-space: pre;">        secretAccessKey,</div>
+<div style="white-space: pre;">        <span class="text-emerald-400">""</span>,</div>
+<div style="white-space: pre;">    ),</div>
+<div style="white-space: pre;">&rbrace;</div>
+<div style="white-space: pre;">s3Client := <span class="text-sky-300">s3.NewFromConfig</span>(cfg, <span class="text-violet-400">func</span>(options *s3.Options) &lbrace;</div>
+<div style="white-space: pre;">    options.BaseEndpoint = aws.String(</div>
+<div style="white-space: pre;">        <span class="text-emerald-400">"https://your-host/svc/storage/s3"</span>,</div>
+<div style="white-space: pre;">    )</div>
+<div style="white-space: pre;">    options.UsePathStyle = <span class="text-amber-400">true</span></div>
+<div style="white-space: pre;">&rbrace;)</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteB}</span></div>
+<div style="white-space: pre;">_, err := s3Client.<span class="text-sky-300">PutObject</span>(</div>
+<div style="white-space: pre;">    context.TODO(),</div>
+<div style="white-space: pre;">    &amp;s3.PutObjectInput&lbrace;</div>
+<div style="white-space: pre;">        Bucket: aws.String(<span class="text-emerald-400">"invoices"</span>),</div>
+<div style="white-space: pre;">        Key:    aws.String(<span class="text-emerald-400">"2026/january.pdf"</span>),</div>
+<div style="white-space: pre;">        Body:   bytes.NewReader(pdfBytes),</div>
+<div style="white-space: pre;">    &rbrace;,</div>
+<div style="white-space: pre;">)</div>
 </pre>
           </PolyglotCodeTabs>
         </div>

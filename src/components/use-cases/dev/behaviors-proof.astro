@@ -11,6 +11,7 @@
  * narrative sequel. Same ratified twin layout/grammar.
  */
 import DocChrome from './doc-chrome.astro';
+import PolyglotCodeTabs from '../../svelte/PolyglotCodeTabs.svelte';
 
 interface Props { lang: string }
 const { lang } = Astro.props;
@@ -220,7 +221,8 @@ const copy = COPY[lang] ?? COPY.en;
         <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #7dd3fc;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
           <DocChrome path="/dal/dev/entities" />
-          <pre data-behaviors-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+          <PolyglotCodeTabs client:load id="behaviors" lang={lang}>
+<pre slot="ts" data-behaviors-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
 <div style="white-space: pre;"><span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">"customer"</span>)</div>
 <div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">CustomerEntity</span> <span class="text-violet-400">extends</span></div>
 <div style="white-space: pre;">  <span class="text-amber-300">Deletable</span>(  <span class="text-slate-500">&#32;{copy.winNoteA}</span></div>
@@ -233,6 +235,18 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">ReportTemplateEntity</span> <span class="text-violet-400">extends</span></div>
 <div style="white-space: pre;">  <span class="text-amber-300">Clonable</span>(<span class="text-amber-300">Auditable</span>(EntityBase)) &lbrace;  <span class="text-slate-500">&#32;{copy.winNoteC}</span></div>
 </pre>
+<pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">@entity</span>(<span class="text-emerald-400">"customer"</span>, schema=<span class="text-emerald-400">"crm"</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">class</span> <span class="text-sky-300">CustomerEntity</span>(Auditable,  <span class="text-slate-500">&#32;{copy.winNoteB.replace('//', '#')}</span></div>
+<div style="white-space: pre;">                    Deletable):  <span class="text-slate-500">&#32;{copy.winNoteA.replace('//', '#')}</span></div>
+<div style="white-space: pre;">    uuid: UUID = key(pg_type=<span class="text-emerald-400">"uuid"</span>)</div>
+<div style="white-space: pre;">    display_name: str = column(length=<span class="text-amber-400">200</span>)</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre; margin-top: 8px;"><span class="text-violet-400">@entity</span>(<span class="text-emerald-400">"report_template"</span>, schema=<span class="text-emerald-400">"crm"</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">class</span> <span class="text-sky-300">ReportTemplateEntity</span>(Auditable, Clonable):  <span class="text-slate-500">&#32;{copy.winNoteC.replace('//', '#')}</span></div>
+<div style="white-space: pre;">    uuid: UUID = key(pg_type=<span class="text-emerald-400">"uuid"</span>)</div>
+</pre>
+          </PolyglotCodeTabs>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
         <div class="mt-3" data-behaviors-flow style="position: relative; padding: 4px 0 96px;">

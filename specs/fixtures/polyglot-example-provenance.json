@@ -1,24 +1,820 @@
 {
+  "hero-entity": {
+    "meaning_key": "one_audited_entity_class_declares_the_customer_shape",
+    "artifact": "src/components/use-cases/dev/dev-variant-shell.astro",
+    "languages": {
+      "ts": {
+        "status": "real",
+        "symbols": [
+          "@AuditTrail",
+          "@Entity",
+          "@Key",
+          "@Column",
+          "Deletable",
+          "Auditable"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 585,
+            "contains": "export function Entity"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 642,
+            "contains": "export function Column"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 800,
+            "contains": "export function Key"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 1092,
+            "contains": "export function AuditTrail"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/entities/entity-base.ts",
+            "line": 43,
+            "contains": "export function Auditable"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/entities/entity-base.ts",
+            "line": 66,
+            "contains": "export function Deletable"
+          }
+        ],
+        "meaning_key": "one_audited_entity_class_declares_the_customer_shape"
+      },
+      "py": {
+        "status": "real",
+        "symbols": [
+          "@entity",
+          "audit_trail",
+          "key",
+          "column",
+          "Auditable",
+          "Deletable"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 461,
+            "contains": "def entity"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 188,
+            "contains": "def column"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 194,
+            "contains": "def key"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 239,
+            "contains": "class Auditable"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 249,
+            "contains": "class Deletable"
+          }
+        ],
+        "meaning_key": "one_audited_entity_class_declares_the_customer_shape"
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
+      }
+    }
+  },
+  "zero-gen": {
+    "meaning_key": "one_entity_and_route_declaration_derives_crud_openapi_meta_and_audit",
+    "artifact": "src/components/use-cases/dev/zero-gen-proof.astro",
+    "languages": {
+      "ts": {
+        "status": "real",
+        "symbols": [
+          "@AuditTrail",
+          "@Entity",
+          "EntityRouteDecl",
+          "makeServiceRoutes"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 585,
+            "contains": "export function Entity"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 642,
+            "contains": "export function Column"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 800,
+            "contains": "export function Key"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 1092,
+            "contains": "export function AuditTrail"
+          },
+          {
+            "repo": "primebrick-v3-sdk",
+            "path": "src/http/service-routes.ts",
+            "line": 132,
+            "contains": "export function makeServiceRoutes"
+          }
+        ],
+        "meaning_key": "one_entity_and_route_declaration_derives_crud_openapi_meta_and_audit"
+      },
+      "py": {
+        "status": "real",
+        "symbols": [
+          "@entity",
+          "audit_trail",
+          "customer_entity_decls",
+          "make_service_routes"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 461,
+            "contains": "def entity"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 188,
+            "contains": "def column"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 194,
+            "contains": "def key"
+          },
+          {
+            "repo": "primebrick-v3-sdk-py",
+            "path": "src/primebrick_sdk/service_routes.py",
+            "line": 91,
+            "contains": "def make_service_routes"
+          }
+        ],
+        "meaning_key": "one_entity_and_route_declaration_derives_crud_openapi_meta_and_audit"
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
+      }
+    }
+  },
+  "entity-fe": {
+    "meaning_key": "a_full_featured_entity_declaration_drives_the_generated_admin_experience",
+    "artifact": "src/components/use-cases/dev/entity-fe-proof.astro",
+    "languages": {
+      "ts": {
+        "status": "real",
+        "symbols": [
+          "@Cached",
+          "@CacheKey",
+          "@SequenceField",
+          "@IanaOf",
+          "writeMode"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-sdk",
+            "path": "src/cache/cache-decorators.ts",
+            "line": 53,
+            "contains": "export function Cached"
+          },
+          {
+            "repo": "primebrick-v3-sdk",
+            "path": "src/cache/cache-decorators.ts",
+            "line": 71,
+            "contains": "export function CacheKey"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 931,
+            "contains": "export function SequenceField"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 977,
+            "contains": "export function IanaOf"
+          }
+        ],
+        "meaning_key": "a_full_featured_entity_declaration_drives_the_generated_admin_experience"
+      },
+      "py": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
+      }
+    }
+  },
+  "relatability": {
+    "meaning_key": "foreign_keys_and_refs_make_entity_boundaries_explicit",
+    "artifact": "src/components/use-cases/dev/relatability-proof.astro",
+    "languages": {
+      "ts": {
+        "status": "real",
+        "symbols": [
+          "@ForeignKey",
+          "@Ref"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 1226,
+            "contains": "export function ForeignKey"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 877,
+            "contains": "export function Ref"
+          }
+        ],
+        "meaning_key": "foreign_keys_and_refs_make_entity_boundaries_explicit"
+      },
+      "py": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
+      }
+    }
+  },
+  "ref-display": {
+    "meaning_key": "relation_and_reference_facets_turn_uuids_into_navigable_business_objects",
+    "artifact": "src/components/use-cases/dev/ref-proof.astro",
+    "languages": {
+      "ts": {
+        "status": "real",
+        "symbols": [
+          "@Relation",
+          "@Ref"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 1299,
+            "contains": "export function Relation"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 877,
+            "contains": "export function Ref"
+          }
+        ],
+        "meaning_key": "relation_and_reference_facets_turn_uuids_into_navigable_business_objects"
+      },
+      "py": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
+      }
+    }
+  },
+  "cascade": {
+    "meaning_key": "a_depends_on_edge_filters_child_options_through_the_parent_selection",
+    "artifact": "src/components/use-cases/dev/cascade-proof.astro",
+    "languages": {
+      "ts": {
+        "status": "real",
+        "symbols": [
+          "depends_on",
+          "field",
+          "filter_field"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/column-constraints.ts",
+            "line": 519,
+            "contains": "depends_on"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/column-constraints.ts",
+            "line": 538,
+            "contains": "depends_on.field"
+          }
+        ],
+        "meaning_key": "a_depends_on_edge_filters_child_options_through_the_parent_selection"
+      },
+      "py": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
+      }
+    }
+  },
+  "data-protection": {
+    "meaning_key": "field_secured_columns_leave_the_base_table_and_follow_the_encryption_perimeter",
+    "artifact": "src/components/use-cases/dev/data-protection-proof.astro",
+    "languages": {
+      "ts": {
+        "status": "real",
+        "symbols": [
+          "@FieldSecured",
+          "hot",
+          "personal_data"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 1069,
+            "contains": "export function FieldSecured"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/entity/entity-service.ts",
+            "line": 711,
+            "contains": "@FieldSecured"
+          }
+        ],
+        "meaning_key": "field_secured_columns_leave_the_base_table_and_follow_the_encryption_perimeter"
+      },
+      "py": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
+      }
+    }
+  },
+  "iana-write-once": {
+    "meaning_key": "instant_and_iana_zone_form_an_atomic_write_once_business_fact",
+    "artifact": "src/components/use-cases/dev/iana-proof.astro",
+    "languages": {
+      "ts": {
+        "status": "real",
+        "symbols": [
+          "@IanaOf",
+          "jsType",
+          "writeMode"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-us-v3",
+            "path": "crm/src/domain/entities/customer_entity.ts",
+            "line": 87,
+            "contains": "writeMode: \"once\""
+          },
+          {
+            "repo": "primebrick-us-v3",
+            "path": "crm/src/domain/entities/customer_entity.ts",
+            "line": 91,
+            "contains": "@IanaOf"
+          }
+        ],
+        "meaning_key": "instant_and_iana_zone_form_an_atomic_write_once_business_fact"
+      },
+      "py": {
+        "status": "real",
+        "symbols": [
+          "@entity",
+          "js_type",
+          "iana_of",
+          "write_once"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 461,
+            "contains": "def entity"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 188,
+            "contains": "def column"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 194,
+            "contains": "def key"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 156,
+            "contains": "iana_of"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "tests/test_entity_authoring_dx.py",
+            "line": 184,
+            "contains": "iana_of"
+          }
+        ],
+        "meaning_key": "instant_and_iana_zone_form_an_atomic_write_once_business_fact"
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
+      }
+    }
+  },
+  "behaviors": {
+    "meaning_key": "capability_mixins_compose_soft_delete_audit_and_clone_provenance",
+    "artifact": "src/components/use-cases/dev/behaviors-proof.astro",
+    "languages": {
+      "ts": {
+        "status": "real",
+        "symbols": [
+          "@Entity",
+          "Deletable",
+          "Auditable",
+          "Clonable"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 585,
+            "contains": "export function Entity"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/entities/entity-base.ts",
+            "line": 43,
+            "contains": "export function Auditable"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/entities/entity-base.ts",
+            "line": 66,
+            "contains": "export function Deletable"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/entities/entity-base.ts",
+            "line": 82,
+            "contains": "export function Clonable"
+          }
+        ],
+        "meaning_key": "capability_mixins_compose_soft_delete_audit_and_clone_provenance"
+      },
+      "py": {
+        "status": "real",
+        "symbols": [
+          "@entity",
+          "Auditable",
+          "Deletable",
+          "Clonable"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 461,
+            "contains": "def entity"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 188,
+            "contains": "def column"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 194,
+            "contains": "def key"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 239,
+            "contains": "class Auditable"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 249,
+            "contains": "class Deletable"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 292,
+            "contains": "class Clonable"
+          }
+        ],
+        "meaning_key": "capability_mixins_compose_soft_delete_audit_and_clone_provenance"
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
+      }
+    }
+  },
+  "caching": {
+    "meaning_key": "entity_cache_declaration_reuses_hot_reads_without_a_hand_written_cache_layer",
+    "artifact": "src/components/use-cases/dev/caching-proof.astro",
+    "languages": {
+      "ts": {
+        "status": "real",
+        "symbols": [
+          "@Cached",
+          "@CacheKey"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-sdk",
+            "path": "src/cache/cache-decorators.ts",
+            "line": 53,
+            "contains": "export function Cached"
+          },
+          {
+            "repo": "primebrick-v3-sdk",
+            "path": "src/cache/cache-decorators.ts",
+            "line": 71,
+            "contains": "export function CacheKey"
+          }
+        ],
+        "meaning_key": "entity_cache_declaration_reuses_hot_reads_without_a_hand_written_cache_layer"
+      },
+      "py": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
+      }
+    }
+  },
   "openapi-source": {
     "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi",
     "artifact": "src/components/use-cases/dev/openapi-proof.astro",
     "languages": {
       "ts": {
-        "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi",
-        "symbols": ["@Entity", "Deletable", "Auditable", "@Key", "@Unique", "@Column", "makeServiceRoutes"],
+        "status": "real",
+        "symbols": [
+          "@Entity",
+          "@Unique",
+          "makeServiceRoutes"
+        ],
         "local_refs": [
-          { "repo": "primebrick-dal-v3", "path": "src/meta/entity-decorators.ts", "line": 585, "contains": "export function Entity" },
-          { "repo": "primebrick-v3-sdk", "path": "src/http/service-routes.ts", "line": 132, "contains": "export function makeServiceRoutes" }
-        ]
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 585,
+            "contains": "export function Entity"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 642,
+            "contains": "export function Column"
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 800,
+            "contains": "export function Key"
+          },
+          {
+            "repo": "primebrick-v3-sdk",
+            "path": "src/http/service-routes.ts",
+            "line": 132,
+            "contains": "export function makeServiceRoutes"
+          }
+        ],
+        "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi"
       },
       "py": {
-        "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi",
-        "symbols": ["Column", "EntityDecl", "AUDIT_CREATED_AT", "DELETABLE_DELETED_AT", "make_service_routes"],
+        "status": "real",
+        "symbols": [
+          "@entity",
+          "unique",
+          "make_service_routes"
+        ],
         "local_refs": [
-          { "repo": "primebrick-v3-dal-py", "path": "src/primebrick_dal/entity.py", "line": 37, "contains": "class Column" },
-          { "repo": "primebrick-v3-dal-py", "path": "src/primebrick_dal/entity.py", "line": 103, "contains": "class EntityDecl" },
-          { "repo": "primebrick-v3-sdk-py", "path": "src/primebrick_sdk/service_routes.py", "line": 91, "contains": "def make_service_routes" }
-        ]
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 461,
+            "contains": "def entity"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 188,
+            "contains": "def column"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 194,
+            "contains": "def key"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 239,
+            "contains": "class Auditable"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 249,
+            "contains": "class Deletable"
+          },
+          {
+            "repo": "primebrick-v3-sdk-py",
+            "path": "src/primebrick_sdk/service_routes.py",
+            "line": 91,
+            "contains": "def make_service_routes"
+          }
+        ],
+        "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi"
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
+      }
+    }
+  },
+  "events-config": {
+    "meaning_key": "entity_events_are_declared_in_entity_options_and_validated_as_service_surface",
+    "artifact": "src/components/use-cases/dev/events-proof.astro",
+    "languages": {
+      "ts": {
+        "status": "real",
+        "symbols": [
+          "events",
+          "except",
+          "validateEventsDeclaration"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/meta/entity-decorators.ts",
+            "line": 580,
+            "contains": "events?"
+          },
+          {
+            "repo": "primebrick-v3-sdk",
+            "path": "src/service/events-declaration.ts",
+            "line": 76,
+            "contains": "export function validateEventsDeclaration"
+          }
+        ],
+        "meaning_key": "entity_events_are_declared_in_entity_options_and_validated_as_service_surface"
+      },
+      "py": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
       }
     }
   },
@@ -27,20 +823,66 @@
     "artifact": "src/components/use-cases/dev/sse-proof.astro",
     "languages": {
       "ts": {
-        "meaning_key": "declared_sse_route_receives_a_stream_writer",
-        "symbols": ["streaming", "sse", "ctx.sse", "send", "close"],
+        "status": "real",
+        "symbols": [
+          "streaming",
+          "sse",
+          "ctx.sse",
+          "send",
+          "close"
+        ],
         "local_refs": [
-          { "repo": "primebrick-us-v3", "path": "nimue/src/controllers/http/composite-route.ts", "line": 84, "contains": "streaming: \"sse\"" },
-          { "repo": "primebrick-v3-sdk", "path": "src/http/rpc-router.ts", "line": 147, "contains": "sse?: SseWriter" }
-        ]
+          {
+            "repo": "primebrick-us-v3",
+            "path": "nimue/src/controllers/http/composite-route.ts",
+            "line": 84,
+            "contains": "streaming: \"sse\""
+          },
+          {
+            "repo": "primebrick-v3-sdk",
+            "path": "src/http/rpc-router.ts",
+            "line": 147,
+            "contains": "sse?: SseWriter"
+          }
+        ],
+        "meaning_key": "declared_sse_route_receives_a_stream_writer"
       },
       "py": {
-        "meaning_key": "declared_sse_route_receives_a_stream_writer",
-        "symbols": ["RpcRoute", "streaming", "ctx[\"sse\"]", "send", "close"],
+        "status": "real",
+        "symbols": [
+          "RpcRoute",
+          "streaming",
+          "ctx[\"sse\"]",
+          "send",
+          "close"
+        ],
         "local_refs": [
-          { "repo": "primebrick-v3-sdk-py", "path": "src/primebrick_sdk/rpc_router.py", "line": 173, "contains": "streaming: str" },
-          { "repo": "primebrick-v3-sdk-py", "path": "src/primebrick_sdk/rpc_router.py", "line": 452, "contains": "if route.streaming == \"sse\"" }
-        ]
+          {
+            "repo": "primebrick-v3-sdk-py",
+            "path": "src/primebrick_sdk/rpc_router.py",
+            "line": 173,
+            "contains": "streaming: str"
+          },
+          {
+            "repo": "primebrick-v3-sdk-py",
+            "path": "src/primebrick_sdk/rpc_router.py",
+            "line": 452,
+            "contains": "if route.streaming == \"sse\""
+          }
+        ],
+        "meaning_key": "declared_sse_route_receives_a_stream_writer"
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
       }
     }
   },
@@ -49,18 +891,142 @@
     "artifact": "src/components/use-cases/dev/errors-proof.astro",
     "languages": {
       "ts": {
-        "meaning_key": "business_logic_raises_a_complete_machine_readable_validation_error",
-        "symbols": ["ValidationError", "internal_code", "extra", "issues"],
+        "status": "real",
+        "symbols": [
+          "ValidationError",
+          "internal_code",
+          "extra",
+          "issues"
+        ],
         "local_refs": [
-          { "repo": "primebrick-v3-sdk", "path": "src/http/rpc-router.ts", "line": 407, "contains": "export class ValidationError" }
-        ]
+          {
+            "repo": "primebrick-v3-sdk",
+            "path": "src/http/rpc-router.ts",
+            "line": 407,
+            "contains": "export class ValidationError"
+          }
+        ],
+        "meaning_key": "business_logic_raises_a_complete_machine_readable_validation_error"
       },
       "py": {
-        "meaning_key": "business_logic_raises_a_complete_machine_readable_validation_error",
-        "symbols": ["ValidationError", "internal_code", "extra", "issues"],
+        "status": "real",
+        "symbols": [
+          "ValidationError",
+          "internal_code",
+          "extra",
+          "issues"
+        ],
         "local_refs": [
-          { "repo": "primebrick-v3-sdk-py", "path": "src/primebrick_sdk/rpc_router.py", "line": 49, "contains": "class ValidationError" }
-        ]
+          {
+            "repo": "primebrick-v3-sdk-py",
+            "path": "src/primebrick_sdk/rpc_router.py",
+            "line": 49,
+            "contains": "class ValidationError"
+          }
+        ],
+        "meaning_key": "business_logic_raises_a_complete_machine_readable_validation_error"
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
+      }
+    }
+  },
+  "mfa-delete-hook": {
+    "meaning_key": "an_entity_delete_action_can_require_a_step_up_token_before_execution",
+    "artifact": "src/components/use-cases/dev/mfa-stepup-proof.astro",
+    "languages": {
+      "ts": {
+        "status": "real",
+        "symbols": [
+          "requireMfaStepUp",
+          "actionMiddlewares",
+          "delete"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-be-v3",
+            "path": "src/modules/auth/mfa-step-up.middleware.ts",
+            "line": 40,
+            "contains": "export function requireMfaStepUp"
+          },
+          {
+            "repo": "primebrick-be-v3",
+            "path": "src/http/entity-router.ts",
+            "line": 149,
+            "contains": "actionMiddlewares"
+          }
+        ],
+        "meaning_key": "an_entity_delete_action_can_require_a_step_up_token_before_execution"
+      },
+      "py": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
+      }
+    }
+  },
+  "writemode": {
+    "meaning_key": "write_mode_controls_whether_a_column_can_be_written_once_or_never_READ_BACK",
+    "artifact": "src/components/use-cases/dev/writemode-proof.astro",
+    "languages": {
+      "ts": {
+        "status": "real",
+        "symbols": [
+          "writeMode",
+          "once",
+          "only"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-us-v3",
+            "path": "crm/src/domain/entities/customer_entity.ts",
+            "line": 87,
+            "contains": "writeMode: \"once\""
+          },
+          {
+            "repo": "primebrick-dal-v3",
+            "path": "src/entity/entity-service.ts",
+            "line": 714,
+            "contains": "writeMode:\"only\""
+          }
+        ],
+        "meaning_key": "write_mode_controls_whether_a_column_can_be_written_once_or_never_READ_BACK"
+      },
+      "py": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "cs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "rs": {
+        "status": "coming_soon",
+        "symbols": []
+      },
+      "go": {
+        "status": "coming_soon",
+        "symbols": []
       }
     }
   },
@@ -69,16 +1035,44 @@
     "artifact": "src/components/use-cases/dev/s3-proof.astro",
     "languages": {
       "ts": {
-        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint",
-        "symbols": ["S3Client", "PutObjectCommand", "endpoint", "forcePathStyle", "Bucket", "Key", "Body"],
+        "status": "real",
+        "symbols": [
+          "S3Client",
+          "PutObjectCommand",
+          "endpoint",
+          "forcePathStyle",
+          "Bucket",
+          "Key",
+          "Body"
+        ],
         "local_refs": [
-          { "repo": "primebrick-workspace", "path": "scripts/object-storage-s4-4.test.mjs", "line": 88, "contains": "new S3Client" },
-          { "repo": "primebrick-workspace", "path": "scripts/object-storage-s4-4.test.mjs", "line": 98, "contains": "new PutObjectCommand" }
-        ]
+          {
+            "repo": "primebrick-workspace",
+            "path": "scripts/object-storage-s4-4.test.mjs",
+            "line": 88,
+            "contains": "new S3Client"
+          },
+          {
+            "repo": "primebrick-workspace",
+            "path": "scripts/object-storage-s4-4.test.mjs",
+            "line": 98,
+            "contains": "new PutObjectCommand"
+          }
+        ],
+        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"
       },
       "py": {
-        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint",
-        "symbols": ["boto3.client", "endpoint_url", "Config", "addressing_style", "put_object", "Bucket", "Key", "Body"],
+        "status": "real",
+        "symbols": [
+          "boto3.client",
+          "endpoint_url",
+          "Config",
+          "addressing_style",
+          "put_object",
+          "Bucket",
+          "Key",
+          "Body"
+        ],
         "external_refs": [
           {
             "kind": "package-probe",
@@ -90,11 +1084,21 @@
             "label": "boto3 S3 put_object reference",
             "url": "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/client/put_object.html"
           }
-        ]
+        ],
+        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"
       },
       "cs": {
-        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint",
-        "symbols": ["AmazonS3Config", "ServiceURL", "ForcePathStyle", "AuthenticationRegion", "AmazonS3Client", "PutObjectRequest", "PutObjectAsync", "InputStream"],
+        "status": "real",
+        "symbols": [
+          "AmazonS3Config",
+          "ServiceURL",
+          "ForcePathStyle",
+          "AuthenticationRegion",
+          "AmazonS3Client",
+          "PutObjectRequest",
+          "PutObjectAsync",
+          "InputStream"
+        ],
         "external_refs": [
           {
             "kind": "package-probe",
@@ -106,7 +1110,59 @@
             "label": "AWS SDK for .NET S3 documentation",
             "url": "https://docs.aws.amazon.com/sdkfornet/v3/apidocs/items/S3/NS3.html"
           }
-        ]
+        ],
+        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"
+      },
+      "rs": {
+        "status": "real",
+        "symbols": [
+          "aws_sdk_s3",
+          "Config::builder",
+          "endpoint_url",
+          "force_path_style",
+          "Credentials::new",
+          "Client::from_conf",
+          "put_object"
+        ],
+        "external_refs": [
+          {
+            "kind": "vendor-documentation",
+            "label": "AWS SDK for Rust S3 config Builder — endpoint_url and force_path_style",
+            "url": "https://docs.rs/aws-sdk-s3/latest/aws_sdk_s3/config/struct.Builder.html"
+          },
+          {
+            "kind": "vendor-documentation",
+            "label": "AWS SDK for Rust S3 examples — put_object bucket/key/body send",
+            "url": "https://docs.aws.amazon.com/sdk-for-rust/latest/dg/rust_s3_code_examples.html"
+          }
+        ],
+        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"
+      },
+      "go": {
+        "status": "real",
+        "symbols": [
+          "s3.NewFromConfig",
+          "BaseEndpoint",
+          "UsePathStyle",
+          "PutObject",
+          "PutObjectInput",
+          "Bucket",
+          "Key",
+          "Body"
+        ],
+        "external_refs": [
+          {
+            "kind": "vendor-documentation",
+            "label": "AWS SDK for Go v2 endpoint configuration — BaseEndpoint",
+            "url": "https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/configure-endpoints.html"
+          },
+          {
+            "kind": "vendor-documentation",
+            "label": "AWS SDK for Go v2 S3 examples — PutObjectInput Bucket/Key/Body",
+            "url": "https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/go_s3_code_examples.html"
+          }
+        ],
+        "meaning_key": "standard_aws_s3_client_puts_an_object_through_the_platform_endpoint"
       }
     }
   }
