@@ -246,6 +246,7 @@ test('language icons are well-made — real multicolor brand artwork with intern
         label: option.textContent?.trim() ?? '',
         fills,
         layers: svg.querySelectorAll('path').length + gradients,
+        pathData: Array.from(svg.querySelectorAll('path')).map((el) => (el.getAttribute('d') ?? '').length),
       };
     }),
   );
@@ -265,8 +266,17 @@ test('language icons are well-made — real multicolor brand artwork with intern
   expect((py?.layers ?? 0) >= 2, 'Python must be the real two-snake artwork, not a one-path glyph').toBe(true);
   expect(byLabel.get('Java')?.fills ?? [], 'Java must carry the red cup layer').toContain('#ea2d2e');
   // every icon is genuine artwork, never a single flat glyph silhouette:
-  // multi-layer or gradient-shaded construction across the board.
+  // multi-layer or gradient-shaded construction across the board. Rust is the
+  // honest exception-by-construction: the brand IS a single monochrome gear —
+  // one path — so its quality proxy is the detail complexity of the official
+  // artwork (thousands of path-data chars, never a crude-char glyph) plus
+  // the light brand tone that keeps it visible on the dark surface.
   for (const a of artwork) {
+    if (a.label === 'Rust') {
+      expect(Math.max(...(a.pathData ?? [0])), 'Rust must be the detailed official gear artwork').toBeGreaterThan(2000);
+      expect(a.fills, 'Rust must never render black-on-dark').not.toContain('#000');
+      continue;
+    }
     expect(a.layers, `${a.label} must be multi-layer brand artwork`).toBeGreaterThanOrEqual(2);
   }
 });
