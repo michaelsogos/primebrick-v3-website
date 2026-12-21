@@ -230,10 +230,10 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">&lbrace;</div>
 <div style="white-space: pre;">  method: <span class="text-emerald-400">"POST"</span>,</div>
 <div style="white-space: pre;">  path: <span class="text-emerald-400">"/api/v1/actions/ai-chat"</span>,</div>
-<div style="white-space: pre;">  <span class="text-amber-300">streaming</span>: <span class="text-emerald-400">"sse"</span>,  <span class="text-slate-500">&#32;{copy.winNoteA}</span></div>
+<div style="white-space: pre;">  <span class="text-amber-300">streaming</span>: <span class="text-emerald-400">"sse"</span>,</div>
 <div style="white-space: pre;">  …</div>
 <div style="white-space: pre;">  handler: <span class="text-violet-400">async</span> (ctx) =&gt; &lbrace;</div>
-<div style="white-space: pre;">    <span class="text-violet-400">const</span> &lbrace; sse &rbrace; = ctx;  <span class="text-slate-500">&#32;{copy.winNoteB}</span></div>
+<div style="white-space: pre;">    <span class="text-violet-400">const</span> &lbrace; sse &rbrace; = ctx;</div>
 <div style="white-space: pre;">    sse.<span class="text-sky-300">send</span>(&lbrace; event: <span class="text-emerald-400">"text-delta"</span>, data: &lbrace; text &rbrace; &rbrace;);</div>
 <div style="white-space: pre;">    …</div>
 <div style="white-space: pre;">    sse.<span class="text-sky-300">close</span>();</div>

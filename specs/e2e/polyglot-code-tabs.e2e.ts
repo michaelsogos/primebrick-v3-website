@@ -53,7 +53,7 @@ function dropdownTrigger(page: Page, slug: string): Locator {
 
 async function selectLanguage(page: Page, slug: string, label: string) {
   await dropdownTrigger(page, slug).click();
-  const listbox = root(page, slug).locator('[role="listbox"]');
+  const listbox = page.locator('[role="listbox"]');
   await expect(listbox).toBeVisible();
   await listbox.locator('[role="option"]', { hasText: label }).first().click();
 }
@@ -88,7 +88,7 @@ test('the tab strip is dead: no tab or tablist role survives in the browser', as
 test('the dropdown lists all seven languages with TypeScript first, in the ratified order with labels and brand colors', async ({ page }) => {
   await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
   await dropdownTrigger(page, 'hero-entity').click();
-  const listbox = root(page, 'hero-entity').locator('[role="listbox"]');
+  const listbox = page.locator('[role="listbox"]');
   await expect(listbox).toBeVisible();
   const options = listbox.locator('[role="option"]');
   await expect(options).toHaveCount(7);
@@ -167,7 +167,7 @@ test('dropdown keyboard contract: open, navigate, select, escape', async ({ page
   const trigger = dropdownTrigger(page, 'hero-entity');
   await trigger.focus();
   await page.keyboard.press('Enter');
-  const listbox = root(page, 'hero-entity').locator('[role="listbox"]');
+  const listbox = page.locator('[role="listbox"]');
   await expect(listbox).toBeVisible();
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
@@ -175,9 +175,40 @@ test('dropdown keyboard contract: open, navigate, select, escape', async ({ page
   await expect(listbox).toBeHidden();
 
   await trigger.click();
-  await expect(root(page, 'hero-entity').locator('[role="listbox"]')).toBeVisible();
+  await expect(page.locator('[role="listbox"]')).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(root(page, 'hero-entity').locator('[role="listbox"]')).toBeHidden();
+  await expect(page.locator('[role="listbox"]')).toHaveCount(0);
+});
+
+test('every dropdown option is fully visible and clickable — the listbox escapes the code-frame clipping (portal contract)', async ({ page }) => {
+  // User report 2026-12-22: options were clipped by the overflow-hidden code
+  // frame — events-config lost 5 of 7 languages. End-user measure: hit-test at
+  // the option's center must land on the option itself, in EVERY block.
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+
+  for (const slug of ALL_SLUGS) {
+    const block = root(page, slug);
+    await block.scrollIntoViewIfNeeded();
+    await dropdownTrigger(page, slug).click();
+    const listbox = page.locator('[role="listbox"]:visible').first();
+    await expect(listbox, `${slug} listbox must open`).toBeVisible();
+    const report = await page.evaluate((s) => {
+      const lb = document.querySelector('[data-polyglot-example="' + s + '"] [role="listbox"]')
+        ?? [...document.querySelectorAll('[role="listbox"]')].find((el) => el.checkVisibility());
+      if (!lb) return { error: 'no listbox' };
+      const failures: string[] = [];
+      for (const opt of Array.from(lb.querySelectorAll<HTMLElement>('[role="option"]'))) {
+        const r = opt.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.left + Math.min(r.width / 2, 40), r.top + r.height / 2);
+        if (!(hit === opt || opt.contains(hit as Node))) failures.push(opt.dataset.language ?? '?');
+      }
+      return { failures, count: lb.querySelectorAll('[role="option"]').length };
+    }, slug);
+    expect((report as { count: number }).count, `${slug} must list all seven languages`).toBe(7);
+    expect((report as { failures: string[] }).failures, `${slug} options clipped/invisible — hit-test failed`).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(listbox).toBeHidden();
+  }
 });
 
 test('mobile width keeps every example inside the viewport with word-wrap instead of horizontal scroll', async ({ page }) => {
@@ -225,7 +256,7 @@ test('no brand underline survives anywhere — trigger and dropdown options are 
   expect(triggerShadow, 'the dropdown trigger must not carry the brand underline').toBe('none');
 
   await dropdownTrigger(page, 'hero-entity').click();
-  const optionShadows = await root(page, 'hero-entity').locator('[role="option"]').evaluateAll((options) =>
+  const optionShadows = await page.locator('[role="option"]').evaluateAll((options) =>
     options.map((option) => getComputedStyle(option).boxShadow),
   );
   for (const shadow of optionShadows) {
@@ -240,7 +271,7 @@ test('language icons are visibly large — trigger and every dropdown option ren
   expect(triggerBox?.width ?? 0, 'dropdown trigger icon must be visibly large').toBeGreaterThanOrEqual(20);
 
   await dropdownTrigger(page, 'hero-entity').click();
-  const optionIcons = root(page, 'hero-entity').locator('[role="option"] svg');
+  const optionIcons = page.locator('[role="option"] svg');
   const count = await optionIcons.count();
   expect(count, 'every option carries an icon').toBeGreaterThanOrEqual(7);
   for (let i = 0; i < count; i += 1) {
@@ -256,7 +287,7 @@ test('language icons are well-made — real multicolor brand artwork with intern
   // end-user result — internal contrast means the artwork reads at small size.
   await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
   await dropdownTrigger(page, 'hero-entity').click();
-  const artwork = await root(page, 'hero-entity').locator('[role="option"]').evaluateAll((options) =>
+  const artwork = await page.locator('[role="option"]').evaluateAll((options) =>
     options.map((option) => {
       const svg = option.querySelector('svg');
       if (!svg) return { fills: [] as string[], layers: 0, label: option.textContent?.trim() ?? '' };

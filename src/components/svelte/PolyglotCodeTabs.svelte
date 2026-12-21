@@ -55,6 +55,36 @@
   let active = $state<LanguageKey>('ts');
   let open = $state(false);
   let rootEl = $state<HTMLElement | null>(null);
+  let triggerEl = $state<HTMLElement | null>(null);
+  let listEl = $state<HTMLElement | null>(null);
+  let menuPos = $state<{ top: number; left: number; minWidth: number; dropUp: boolean }>({ top: 0, left: 0, minWidth: 176, dropUp: false });
+
+  /** The listbox MUST escape the overflow-hidden code frame — absolute positioning
+   *  inside the frame is geometrically clipped no matter the z-index (user report
+   *  2026-12-22). Portaled to body, fixed-positioned from the trigger rect. */
+  function portal(node: HTMLElement) {
+    document.body.appendChild(node);
+    return {
+      destroy() {
+        node.remove();
+      },
+    };
+  }
+
+  const MENU_HEIGHT_ESTIMATE = 252;
+
+  function updateMenuPos() {
+    if (!triggerEl) return;
+    const rect = triggerEl.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const dropUp = spaceBelow < MENU_HEIGHT_ESTIMATE && rect.top > spaceBelow;
+    menuPos = {
+      top: dropUp ? rect.top - 4 : rect.bottom + 4,
+      left: rect.left,
+      minWidth: Math.max(rect.width, 176),
+      dropUp,
+    };
+  }
 
   const activeEntry = $derived(entries.find((entry) => entry.key === active) ?? entries[0]);
   const dropdownLabel = $derived(DROPDOWN_LABELS[lang] ?? DROPDOWN_LABELS.en);
@@ -70,19 +100,23 @@
 
   function focusOption(key: LanguageKey) {
     tick().then(() => {
-      rootEl?.querySelector<HTMLElement>(`[role="option"][data-language="${key}"]`)?.focus();
+      listEl?.querySelector<HTMLElement>(`[role="option"][data-language="${key}"]`)?.focus();
     });
   }
 
   function toggleOpen() {
     open = !open;
-    if (open) focusOption(active);
+    if (open) {
+      updateMenuPos();
+      focusOption(active);
+    }
   }
 
   function onTriggerKeydown(event: KeyboardEvent) {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       open = true;
+      updateMenuPos();
       focusOption(active);
     }
   }
@@ -108,8 +142,23 @@
 
   function onWindowClick(event: MouseEvent) {
     if (!open || !rootEl) return;
-    if (event.target instanceof Node && !rootEl.contains(event.target)) open = false;
+    if (!(event.target instanceof Node)) return;
+    if (rootEl.contains(event.target) || listEl?.contains(event.target)) return;
+    open = false;
   }
+
+  /** While open, the fixed menu tracks the trigger through scrolls and resizes —
+   *  capture-phase scroll catches nested scrollers too. */
+  $effect(() => {
+    if (!open) return;
+    const reposition = () => updateMenuPos();
+    window.addEventListener('scroll', reposition, true);
+    window.addEventListener('resize', reposition);
+    return () => {
+      window.removeEventListener('scroll', reposition, true);
+      window.removeEventListener('resize', reposition);
+    };
+  });
 </script>
 
 <svelte:window onclick={onWindowClick} />
@@ -164,6 +213,7 @@
         aria-expanded={open}
         aria-label={dropdownLabel}
         class="dropdown-trigger"
+        bind:this={triggerEl}
         onclick={toggleOpen}
         onkeydown={onTriggerKeydown}
       >
@@ -172,7 +222,15 @@
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
       {#if open}
-        <ul role="listbox" aria-label={dropdownLabel} class="dropdown-list" onkeydown={onListKeydown}>
+        <ul
+          role="listbox"
+          aria-label={dropdownLabel}
+          class="dropdown-list"
+          use:portal
+          bind:this={listEl}
+          style="top: {menuPos.top}px; left: {menuPos.left}px; min-width: {menuPos.minWidth}px; transform: {menuPos.dropUp ? 'translateY(-100%)' : 'none'};"
+          onkeydown={onListKeydown}
+        >
           {#each entries as language (language.key)}
             <li>
               <button
@@ -262,10 +320,8 @@
   }
 
   .dropdown-list {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
-    z-index: 50;
+    position: fixed;
+    z-index: 1000;
     min-width: 11rem;
     list-style: none;
     margin: 0;

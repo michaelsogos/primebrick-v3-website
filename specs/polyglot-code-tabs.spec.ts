@@ -286,6 +286,63 @@ describe('polyglot comparison — seven-language SSR contract', () => {
     expect(component, 'component must allow long tokens to wrap').toMatch(/overflow-wrap|word-break/);
   });
 
+  test('every documentation chrome in the dev proof windows references a real verified docs page — never an invented 404', () => {
+    // Live-verified 2026-12-22 against docs.primebrick.dev: 12 of the 15 original
+    // chrome paths were invented (404). The fixture carries the real verified paths;
+    // topics with zero documentation coverage (writeMode, FieldSecured, entity events,
+    // S3 storage) carry NO chrome at all — where no real reference exists, the bar does not exist.
+    const fixture = JSON.parse(readFileSync('specs/fixtures/docs-chrome-verified-paths.json', 'utf8')) as { real_paths: string[] };
+    const EXPECTED: Record<string, Array<string | null>> = {
+      'src/components/use-cases/dev/dev-variant-shell.astro': ['/dal/dev/entities'],
+      'src/components/use-cases/dev/behaviors-proof.astro': ['/dal/dev/entities'],
+      'src/components/use-cases/dev/caching-proof.astro': ['/sdk/dev/cache-layer'],
+      'src/components/use-cases/dev/cascade-proof.astro': ['/dal/dev/api-reference'],
+      'src/components/use-cases/dev/data-protection-proof.astro': [],
+      'src/components/use-cases/dev/entity-fe-proof.astro': ['/frontend/dev/entity-metadata'],
+      'src/components/use-cases/dev/errors-proof.astro': ['/sdk/dev/api-reference'],
+      'src/components/use-cases/dev/events-proof.astro': [],
+      'src/components/use-cases/dev/iana-proof.astro': ['/frontend/dev/entity-metadata'],
+      'src/components/use-cases/dev/mfa-stepup-proof.astro': ['/backend/guide/security-and-mfa'],
+      'src/components/use-cases/dev/openapi-proof.astro': ['/sdk/dev/openapi-generation'],
+      'src/components/use-cases/dev/ref-proof.astro': ['/dal/dev/entities'],
+      'src/components/use-cases/dev/relatability-proof.astro': ['/dal/dev/entities'],
+      'src/components/use-cases/dev/s3-proof.astro': [],
+      'src/components/use-cases/dev/sse-proof.astro': ['/sdk/dev/sse-standard'],
+      'src/components/use-cases/dev/writemode-proof.astro': [],
+      'src/components/use-cases/dev/zero-gen-proof.astro': ['/sdk/dev/api-reference'],
+    };
+    for (const [artifact, expectedChromes] of Object.entries(EXPECTED)) {
+      const source = readFileSync(artifact, 'utf8');
+      const usages = [...source.matchAll(/<DocChrome\b[^>]*>/g)].map((m) => m[0]);
+      expect(usages.length, `${artifact} must use exactly ${expectedChromes.length} DocChrome`).toBe(expectedChromes.length);
+      usages.forEach((usage, index) => {
+        const expected = expectedChromes[index];
+        const pathMatch = usage.match(/path="([^"]*)"/);
+        if (expected === null) {
+          expect(pathMatch, `${artifact} chrome ${index} covers an undocumented topic — it must be unlinked`).toBeNull();
+        } else {
+          expect(pathMatch, `${artifact} chrome ${index} must carry path ${expected}`).not.toBeNull();
+          expect(pathMatch![1], `${artifact} chrome ${index} path`).toBe(expected);
+          expect(fixture.real_paths, `${expected} must be a live-verified real docs page`).toContain(expected);
+        }
+      });
+    }
+  });
+
+  test('code windows show code, never injected meta-commentary — winNote/declNote noise is banned inside pre slots', () => {
+    // User directive 2026-12-22: «niente commenti stupidi "// rotte, nav e pagine
+    // derivano da questa classe"» — the code speaks; the effect diagram carries the story.
+    for (const contract of Object.values(EXAMPLES)) {
+      const source = readFileSync(contract.artifact, 'utf8');
+      const preRegions = [...source.matchAll(/<pre\b[\s\S]*?<\/pre>/g)].map((m) => m[0]);
+      expect(preRegions.length, `${contract.artifact} must have code panels`).toBeGreaterThan(0);
+      for (const region of preRegions) {
+        expect(region, `${contract.artifact} code panel must not inject winNote commentary`).not.toContain('winNote');
+        expect(region, `${contract.artifact} code panel must not inject declNote commentary`).not.toMatch(/[Dd]eclNote/);
+      }
+    }
+  });
+
   test('the coming-soon copy is explicit, branded and localized in all six page languages', () => {
     const component = readFileSync('src/components/svelte/PolyglotCodeTabs.svelte', 'utf8');
     for (const lang of ['en', 'it', 'de', 'es', 'pt', 'fr']) {

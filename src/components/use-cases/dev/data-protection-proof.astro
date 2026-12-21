@@ -21,7 +21,6 @@
  * (user rebuke 2026-12-17: never accent rhetorical intensifiers).
  * Accent: purple #c084fc->#a855f7 (delegated, visual validation open).
  */
-import DocChrome from './doc-chrome.astro';
 import PolyglotCodeTabs from '../../svelte/PolyglotCodeTabs.svelte';
 
 interface Props { lang: string }
@@ -213,7 +212,7 @@ const copy = COPY[lang] ?? COPY.en;
       <div class="min-w-0">
         <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.06); padding: 0.3rem 0.8rem; font-family: ui-monospace, monospace; font-size: 11px; color: #7dd3fc;">&lt;/&gt; {copy.comeTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
-          <DocChrome path="/crm/domain/entities/customer_entity" />
+          
           <PolyglotCodeTabs client:load id="data-protection" lang={lang}>
 <pre slot="ts" data-data-protection-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
 <div style="white-space: pre;"><span class="text-slate-500">/* the value NEVER lives in the base table; sealed</span></div>

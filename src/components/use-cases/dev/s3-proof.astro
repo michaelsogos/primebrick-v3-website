@@ -16,7 +16,6 @@
  * design binding (namespace = disk, tree + ELT view). Accent: lime
  * #a3e635→#65a30d (agent choice by delegation — maximal hue distance).
  */
-import DocChrome from './doc-chrome.astro';
 import PolyglotCodeTabs from '../../svelte/PolyglotCodeTabs.svelte';
 
 interface Props { lang: string }
@@ -206,10 +205,9 @@ const pyWinNoteB = pyComment(copy.winNoteB);
       <div class="min-w-0">
         <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #7dd3fc;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
-          <DocChrome path="/your-app/storage-client" />
+          
           <PolyglotCodeTabs client:load id="s3-client" lang={lang}>
             <pre slot="ts" data-s3-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteA}</span></div>
 <div style="white-space: pre;"><span class="text-violet-400">import</span> &lbrace; S3Client, PutObjectCommand &rbrace; <span class="text-violet-400">from</span> <span class="text-emerald-400">"@aws-sdk/client-s3"</span>;</div>
 <div style="white-space: pre;"> </div>
 <div style="white-space: pre;"><span class="text-violet-400">const</span> s3 = <span class="text-violet-400">new</span> <span class="text-sky-300">S3Client</span>(&lbrace;</div>
@@ -219,7 +217,6 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">  credentials: &lbrace; accessKeyId, secretAccessKey &rbrace;,</div>
 <div style="white-space: pre;">&rbrace;);</div>
 <div style="white-space: pre;"> </div>
-<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteB}</span></div>
 <div style="white-space: pre;"><span class="text-violet-400">await</span> s3.send(<span class="text-violet-400">new</span> <span class="text-sky-300">PutObjectCommand</span>(&lbrace;</div>
 <div style="white-space: pre;">  Bucket: <span class="text-emerald-400">"invoices"</span>,</div>
 <div style="white-space: pre;">  Key: <span class="text-emerald-400">"2026/january.pdf"</span>,</div>
@@ -248,7 +245,6 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">)</div>
 </pre>
             <pre slot="cs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteA}</span></div>
 <div style="white-space: pre;"><span class="text-violet-400">using</span> Amazon.S3;</div>
 <div style="white-space: pre;"><span class="text-violet-400">using</span> Amazon.S3.Model;</div>
 <div style="white-space: pre;"> </div>
@@ -260,7 +256,6 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;"> </div>
 <div style="white-space: pre;"><span class="text-violet-400">var</span> s3 = <span class="text-violet-400">new</span> <span class="text-sky-300">AmazonS3Client</span>(accessKeyId, secretAccessKey, config);</div>
 <div style="white-space: pre;"> </div>
-<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteB}</span></div>
 <div style="white-space: pre;"><span class="text-violet-400">await</span> s3.<span class="text-sky-300">PutObjectAsync</span>(<span class="text-violet-400">new</span> <span class="text-sky-300">PutObjectRequest</span> &lbrace;</div>
 <div style="white-space: pre;">    BucketName = <span class="text-emerald-400">"invoices"</span>,</div>
 <div style="white-space: pre;">    Key = <span class="text-emerald-400">"2026/january.pdf"</span>,</div>
@@ -268,7 +263,6 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">&rbrace;);</div>
 </pre>
             <pre slot="rs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteA}</span></div>
 <div style="white-space: pre;"><span class="text-violet-400">use</span> aws_sdk_s3::config::&lbrace;BehaviorVersion, Region&rbrace;;</div>
 <div style="white-space: pre;"><span class="text-violet-400">use</span> aws_sdk_s3::config::Credentials;</div>
 <div style="white-space: pre;"><span class="text-violet-400">use</span> aws_sdk_s3::&lbrace;Client, Config&rbrace;;</div>
@@ -288,7 +282,6 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">    .build();</div>
 <div style="white-space: pre;"><span class="text-violet-400">let</span> s3 = Client::from_conf(config);</div>
 <div style="white-space: pre;"> </div>
-<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteB}</span></div>
 <div style="white-space: pre;">s3.<span class="text-sky-300">put_object</span>()</div>
 <div style="white-space: pre;">    .bucket(<span class="text-emerald-400">"invoices"</span>)</div>
 <div style="white-space: pre;">    .key(<span class="text-emerald-400">"2026/january.pdf"</span>)</div>
@@ -297,7 +290,6 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">    .<span class="text-violet-400">await</span>?;</div>
 </pre>
             <pre slot="go" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteA}</span></div>
 <div style="white-space: pre;"><span class="text-violet-400">import</span> (</div>
 <div style="white-space: pre;">    <span class="text-emerald-400">"bytes"</span></div>
 <div style="white-space: pre;">    <span class="text-emerald-400">"context"</span></div>
@@ -322,7 +314,6 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">    options.UsePathStyle = <span class="text-amber-400">true</span></div>
 <div style="white-space: pre;">&rbrace;)</div>
 <div style="white-space: pre;"> </div>
-<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteB}</span></div>
 <div style="white-space: pre;">_, err := s3Client.<span class="text-sky-300">PutObject</span>(</div>
 <div style="white-space: pre;">    context.TODO(),</div>
 <div style="white-space: pre;">    &amp;s3.PutObjectInput&lbrace;</div>
@@ -333,7 +324,6 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">)</div>
 </pre>
             <pre slot="java" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteA}</span></div>
 <div style="white-space: pre;"><span class="text-violet-400">import</span> software.amazon.awssdk.auth.credentials.AwsBasicCredentials;</div>
 <div style="white-space: pre;"><span class="text-violet-400">import</span> software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;</div>
 <div style="white-space: pre;"><span class="text-violet-400">import</span> software.amazon.awssdk.core.sync.RequestBody;</div>
@@ -350,7 +340,6 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">        AwsBasicCredentials.create(accessKeyId, secretAccessKey)))</div>
 <div style="white-space: pre;">    .build();</div>
 <div style="white-space: pre;"> </div>
-<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteB}</span></div>
 <div style="white-space: pre;">s3.<span class="text-sky-300">putObject</span>(</div>
 <div style="white-space: pre;">    PutObjectRequest.builder()</div>
 <div style="white-space: pre;">        .bucket(<span class="text-emerald-400">"invoices"</span>)</div>
@@ -359,7 +348,6 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">    RequestBody.fromBytes(pdfBytes));</div>
 </pre>
             <pre slot="kt" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteA}</span></div>
 <div style="white-space: pre;"><span class="text-violet-400">import</span> aws.sdk.kotlin.runtime.auth.credentials.StaticCredentialsProvider</div>
 <div style="white-space: pre;"><span class="text-violet-400">import</span> aws.sdk.kotlin.services.s3.S3Client</div>
 <div style="white-space: pre;"><span class="text-violet-400">import</span> aws.smithy.kotlin.runtime.content.ByteStream</div>
@@ -375,7 +363,6 @@ const pyWinNoteB = pyComment(copy.winNoteB);
 <div style="white-space: pre;">    &rbrace;</div>
 <div style="white-space: pre;">&rbrace;</div>
 <div style="white-space: pre;"> </div>
-<div style="white-space: pre;"><span class="text-slate-500">{copy.winNoteB}</span></div>
 <div style="white-space: pre;">s3.<span class="text-sky-300">putObject</span> &lbrace;</div>
 <div style="white-space: pre;">    bucket = <span class="text-emerald-400">"invoices"</span></div>
 <div style="white-space: pre;">    key = <span class="text-emerald-400">"2026/january.pdf"</span></div>
