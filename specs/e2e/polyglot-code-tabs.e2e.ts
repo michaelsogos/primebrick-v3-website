@@ -202,3 +202,72 @@ test('Italian page localizes the dropdown contract and keeps the Python default'
   await expect(pane).toContainText('Coming soon');
   await expect(pane).toContainText('in arrivo');
 });
+
+test('zero-gen trial: the section is full-width — copy above, the comparison below spanning the section, the effect below that', async ({ page }) => {
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+  const geometry = await page.locator('[data-zero-gen-proof]').evaluate((section) => {
+    const facts = section.querySelector('dl');
+    const codeWindow = section.querySelector('[data-polyglot-example="zero-gen"]')?.closest('.overflow-hidden');
+    const comeChip = section.querySelector('.come-chip');
+    const effettoChip = section.querySelector('.effetto-chip');
+    const flow = section.querySelector('[data-zero-gen-flow]');
+    if (!facts || !codeWindow || !comeChip || !effettoChip || !flow) return null;
+    const sectionRect = section.querySelector('.mx-auto')!.getBoundingClientRect();
+    return {
+      sectionWidth: sectionRect.width,
+      factsWidth: facts.getBoundingClientRect().width,
+      factsBottom: facts.getBoundingClientRect().bottom,
+      codeWidth: codeWindow.getBoundingClientRect().width,
+      codeTop: codeWindow.getBoundingClientRect().top,
+      flowWidth: flow.getBoundingClientRect().width,
+      flowTop: flow.getBoundingClientRect().top,
+      codeBottom: codeWindow.getBoundingClientRect().bottom,
+    };
+  });
+  expect(geometry, 'zero-gen trial geometry must exist').not.toBeNull();
+  expect(geometry!.factsWidth / geometry!.sectionWidth, 'copy must span the full section width').toBeGreaterThan(0.85);
+  expect(geometry!.codeWidth / geometry!.sectionWidth, 'the comparison window must span the full section width').toBeGreaterThan(0.9);
+  expect(geometry!.codeTop, 'the comparison must sit below the copy, never beside it').toBeGreaterThanOrEqual(geometry!.factsBottom - 2);
+  expect(geometry!.flowWidth / geometry!.sectionWidth, 'the effect zone must span the full width too').toBeGreaterThan(0.85);
+  expect(geometry!.flowTop, 'the effect zone must sit below the comparison').toBeGreaterThanOrEqual(geometry!.codeBottom - 2);
+});
+
+test('zero-gen trial: desktop always shows the comparison side by side 50/50 — never stacked', async ({ page }) => {
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+  const metrics = await root(page, 'zero-gen').evaluate((el) => {
+    const tsPane = el.querySelector<HTMLElement>('[data-pane="ts"]')!;
+    const otherPane = el.querySelector<HTMLElement>('[data-pane="other"]')!;
+    const ts = tsPane.getBoundingClientRect();
+    const other = otherPane.getBoundingClientRect();
+    const window = el.getBoundingClientRect();
+    return { tsLeft: ts.left, tsRight: ts.right, tsTop: ts.top, otherLeft: other.left, otherTop: other.top, windowWidth: window.width, tsWidth: ts.width, otherWidth: other.width };
+  });
+  const sameRow = Math.abs(metrics.tsTop - metrics.otherTop) < 4;
+  expect(sameRow, 'TypeScript and the comparison language must share the same row on desktop — SX/DX sempre').toBe(true);
+  expect(metrics.tsRight, 'TypeScript must be the left pane').toBeLessThanOrEqual(metrics.otherLeft + 2);
+  expect(metrics.tsWidth / metrics.windowWidth, 'TypeScript pane must be half the window').toBeGreaterThan(0.44);
+  expect(metrics.otherWidth / metrics.windowWidth, 'comparison pane must be half the window').toBeGreaterThan(0.44);
+});
+
+test('no brand underline survives anywhere — badge, trigger and dropdown options are icon plus label only', async ({ page }) => {
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+  const shadows = await page.evaluate(() => {
+    const root = document.querySelector('[data-polyglot-example="hero-entity"]')!;
+    const badge = root.querySelector('[data-pane-badge]')!;
+    const trigger = root.querySelector('[data-language-dropdown]')!;
+    return {
+      badge: getComputedStyle(badge).boxShadow,
+      trigger: getComputedStyle(trigger).boxShadow,
+    };
+  });
+  expect(shadows.badge, 'the TypeScript badge must not carry the brand underline').toBe('none');
+  expect(shadows.trigger, 'the dropdown trigger must not carry the brand underline').toBe('none');
+
+  await dropdownTrigger(page, 'hero-entity').click();
+  const optionShadows = await root(page, 'hero-entity').locator('[role="option"]').evaluateAll((options) =>
+    options.map((option) => getComputedStyle(option).boxShadow),
+  );
+  for (const shadow of optionShadows) {
+    expect(shadow, 'dropdown options must not carry the brand side-bar').toBe('none');
+  }
+});

@@ -149,7 +149,7 @@
   <div class="compare-grid">
     <section data-pane="ts" class="pane">
       <header class="pane-header">
-        <span data-pane-badge class="pane-badge" style:--brand={tsEntry.brand}>
+        <span data-pane-badge class="pane-badge">
           {@render langIcon(tsEntry, 'h-3.5 w-3.5 flex-shrink-0')}
           <span>{tsEntry.label}</span>
         </span>
@@ -169,7 +169,6 @@
             aria-expanded={open}
             aria-label={dropdownLabel}
             class="dropdown-trigger"
-            style:--brand={activeEntry.brand}
             onclick={toggleOpen}
             onkeydown={onTriggerKeydown}
           >
@@ -188,7 +187,6 @@
                     data-language={language.key}
                     data-brand-color={language.brand}
                     class="dropdown-option"
-                    style:--brand={language.brand}
                     onclick={() => select(language.key)}
                   >
                     {@render langIcon(language, 'h-3.5 w-3.5 flex-shrink-0')}
@@ -257,8 +255,6 @@
     font-weight: 600;
     letter-spacing: 0.02em;
     color: #e2e8f0;
-    box-shadow: inset 0 -2px 0 var(--brand);
-    padding-bottom: 2px;
   }
 
   .dropdown {
@@ -279,7 +275,6 @@
     letter-spacing: 0.02em;
     color: #e2e8f0;
     cursor: pointer;
-    box-shadow: inset 0 -2px 0 var(--brand);
     transition: background 120ms ease, border-color 120ms ease;
   }
 
@@ -324,7 +319,6 @@
     letter-spacing: 0.02em;
     color: #cbd5e1;
     cursor: pointer;
-    box-shadow: inset 2px 0 0 var(--brand);
     transition: background 100ms ease, color 100ms ease;
   }
 
