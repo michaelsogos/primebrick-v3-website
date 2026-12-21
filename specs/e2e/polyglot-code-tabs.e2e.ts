@@ -271,3 +271,28 @@ test('no brand underline survives anywhere — badge, trigger and dropdown optio
     expect(shadow, 'dropdown options must not carry the brand side-bar').toBe('none');
   }
 });
+
+test('language icons are visibly large — badge, trigger and every dropdown option render them at least 17px', async ({ page }) => {
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+  const measure = async (scope: ReturnType<typeof root>) => {
+    const badgeIcon = scope.locator('[data-pane-badge] svg').first();
+    const triggerIcon = scope.locator('[data-language-dropdown] svg').first();
+    const badgeBox = await badgeIcon.boundingBox();
+    const triggerBox = await triggerIcon.boundingBox();
+    return { badgeBox, triggerBox };
+  };
+  const { badgeBox, triggerBox } = await measure(root(page, 'hero-entity'));
+  expect(badgeBox?.width ?? 0, 'TypeScript badge icon must be visibly large').toBeGreaterThanOrEqual(17);
+  expect(badgeBox?.height ?? 0, 'TypeScript badge icon must be visibly large').toBeGreaterThanOrEqual(17);
+  expect(triggerBox?.width ?? 0, 'dropdown trigger icon must be visibly large').toBeGreaterThanOrEqual(17);
+
+  await dropdownTrigger(page, 'hero-entity').click();
+  const optionIcons = root(page, 'hero-entity').locator('[role="option"] svg');
+  const count = await optionIcons.count();
+  expect(count, 'every option carries an icon').toBeGreaterThanOrEqual(6);
+  for (let i = 0; i < count; i += 1) {
+    const box = await optionIcons.nth(i).boundingBox();
+    expect(box?.width ?? 0, `option icon ${i} must be visibly large`).toBeGreaterThanOrEqual(17);
+    expect(box?.height ?? 0, `option icon ${i} must be visibly large`).toBeGreaterThanOrEqual(17);
+  }
+});

@@ -150,7 +150,7 @@
     <section data-pane="ts" class="pane">
       <header class="pane-header">
         <span data-pane-badge class="pane-badge">
-          {@render langIcon(tsEntry, 'h-3.5 w-3.5 flex-shrink-0')}
+          {@render langIcon(tsEntry, 'h-[18px] w-[18px] flex-shrink-0')}
           <span>{tsEntry.label}</span>
         </span>
       </header>
@@ -172,7 +172,7 @@
             onclick={toggleOpen}
             onkeydown={onTriggerKeydown}
           >
-            {@render langIcon(activeEntry, 'h-3.5 w-3.5 flex-shrink-0')}
+            {@render langIcon(activeEntry, 'h-[18px] w-[18px] flex-shrink-0')}
             <span>{activeEntry.label}</span>
             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </button>
@@ -189,7 +189,7 @@
                     class="dropdown-option"
                     onclick={() => select(language.key)}
                   >
-                    {@render langIcon(language, 'h-3.5 w-3.5 flex-shrink-0')}
+                    {@render langIcon(language, 'h-[18px] w-[18px] flex-shrink-0')}
                     <span>{language.label}</span>
                   </button>
                 </li>
