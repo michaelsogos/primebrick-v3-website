@@ -494,3 +494,30 @@ describe('zero comments inside code windows — absolute user directive 2026-12-
     });
   }
 });
+
+describe('constructor calls carry syntax color — species contract 2026-12-24', () => {
+  // canonical treatment evidenced in zero-gen TS extends line and typed-composition py
+  // panels: constructor/mixin CALLS are amber-300. Class-base references (python
+  // `class X(Auditable, …)`, no trailing paren) stay plain by design — the contract
+  // only matches Name immediately followed by `(`.
+  const DEV_FILES = [
+    'zero-gen-proof.astro', 'entity-fe-proof.astro', 'relatability-proof.astro', 'ref-proof.astro',
+    'cascade-proof.astro', 'data-protection-proof.astro', 'iana-proof.astro', 'behaviors-proof.astro',
+    'caching-proof.astro', 'openapi-proof.astro', 'events-proof.astro', 'sse-proof.astro',
+    'errors-proof.astro', 'mfa-stepup-proof.astro', 'writemode-proof.astro', 's3-proof.astro',
+  ];
+  const CTORS = ['RpcRoute', 'CustomersService', 'Config', 'Clonable', 'Deletable', 'Auditable'];
+  for (const file of DEV_FILES) {
+    test(`${file} — constructor/mixin calls wrapped in amber-300`, () => {
+      const src = readFileSync(new URL(`../src/components/use-cases/dev/${file}`, import.meta.url), 'utf-8');
+      const offenders: string[] = [];
+      for (const m of src.matchAll(/<div style="white-space: pre;">([\s\S]*?)<\/div>/g)) {
+        const stripped = m[1]!.replace(/<span[^>]*>[\s\S]*?<\/span>/g, '');
+        for (const name of CTORS) {
+          if (stripped.includes(name + '(')) offenders.push(`${name}( uncolored in: ${stripped.trim().slice(0, 50)}`);
+        }
+      }
+      expect(offenders, offenders.join(' | ')).toHaveLength(0);
+    });
+  }
+});

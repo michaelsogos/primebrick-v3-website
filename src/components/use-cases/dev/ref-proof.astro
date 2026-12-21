@@ -33,7 +33,6 @@ const itCopy = {
       paraB: 'e le due entità sono collegate: ogni lettura riporta il display name del target, ogni cella è una porta verso il target. La relazione si mantiene da sé',
       paraC: '.',
       byConstr: 'per costruzione',
-      winNote: '// tre ref, zero join — i nomi arrivano da soli',
       facts: [
         { lead: 'la join che nessuno scrive', rest: ' — ogni colonna con @Ref fa LEFT JOIN sul target nella query di lista da sola e proietta il display name accanto alla chiave, renderizzato dal display template del target. Non c’è un posto dove scrivere la join: la relazione è la dichiarazione.' },
         { lead: 'derivato, mai dichiarato', rest: ' — il served meta porta type:"ref" perché la classe lo dice — mai un’annotazione scritta a mano che può disallinearsi. Le chiavi del template si validano a costruzione del servizio: una chiave ignota è un ValidationError di boot, mai un 42703 a runtime.' },
@@ -57,7 +56,6 @@ const enCopy = {
       paraB: 'and the two entities are connected: every read carries the target’s display name, every cell is a doorway into the target. The relation maintains itself',
       paraC: '.',
       byConstr: 'by construction',
-      winNote: '// three refs, zero joins — the names arrive on their own',
       facts: [
         { lead: 'the join nobody writes', rest: ' — every column carrying @Ref LEFT JOINs its target in the list query on its own and projects the display name next to the key, rendered from the target’s display template. There is nowhere to write the join: the relation is the declaration.' },
         { lead: 'derived, never declared', rest: ' — the served meta carries type:"ref" because the class says so — never a hand-written annotation that can drift. Template keys validate at service construction: an unknown key is a boot-time ValidationError, never a runtime 42703.' },
@@ -86,7 +84,6 @@ const COPY: Record<string, CopyShape> = {
       paraB: 'und die beiden Entities sind verbunden: jeder Read bringt den Display-Namen des Targets mit, jede Zelle ist eine Tür zum Target. Die Relation pflegt sich selbst',
       paraC: '.',
       byConstr: 'by construction',
-      winNote: '// drei Refs, zero Joins — die Namen kommen von selbst',
       facts: [
         { lead: 'der Join, den niemand schreibt', rest: ' — jede Spalte mit @Ref macht von selbst LEFT JOIN aufs Target in der List-Query und projiziert den Display-Namen neben den Key, gerendert aus dem Display-Template des Targets. Es gibt keinen Ort, den Join zu schreiben: die Relation ist die Deklaration.' },
         { lead: 'abgeleitet, nie deklariert', rest: ' — das servierte Meta trägt type:"ref", weil die Klasse es sagt — nie eine handgeschriebene Annotation, die driften kann. Template-Keys validieren bei Service-Konstruktion: ein unbekannter Key ist ein Boot-ValidationError, nie ein 42703 zur Laufzeit.' },
@@ -109,7 +106,6 @@ const COPY: Record<string, CopyShape> = {
       paraB: 'y las dos entidades están conectadas: cada lectura trae el display name del target, cada celda es una puerta hacia el target. La relación se mantiene sola',
       paraC: '.',
       byConstr: 'por construcción',
-      winNote: '// tres refs, cero joins — los nombres llegan solos',
       facts: [
         { lead: 'el join que nadie escribe', rest: ' — cada columna con @Ref hace LEFT JOIN a su target en la query de lista por sí sola y proyecta el display name junto a la clave, renderizado del display template del target. No hay dónde escribir el join: la relación es la declaración.' },
         { lead: 'derivado, nunca declarado', rest: ' — el meta servido lleva type:"ref" porque la clase lo dice — nunca una anotación escrita a mano que pueda driftar. Las claves del template se validan en la construcción del servicio: una clave desconocida es un ValidationError de boot, nunca un 42703 en runtime.' },
@@ -132,7 +128,6 @@ const COPY: Record<string, CopyShape> = {
       paraB: 'e as duas entidades ficam ligadas: cada leitura traz o display name do target, cada célula é uma porta para o target. A relação mantém-se sozinha',
       paraC: '.',
       byConstr: 'por construção',
-      winNote: '// três refs, zero joins — os nomes chegam sozinhos',
       facts: [
         { lead: 'o join que ninguém escreve', rest: ' — cada coluna com @Ref faz LEFT JOIN ao seu target na query de lista sozinha e projeta o display name ao lado da chave, renderizado do display template do target. Não há onde escrever o join: a relação é a declaração.' },
         { lead: 'derivado, nunca declarado', rest: ' — o meta servido carrega type:"ref" porque a classe o diz — nunca uma anotação escrita à mão que possa driftar. As chaves do template validam na construção do serviço: uma chave desconhecida é um ValidationError de boot, nunca um 42703 em runtime.' },
@@ -155,7 +150,6 @@ const COPY: Record<string, CopyShape> = {
       paraB: 'et les deux entités sont connectées : chaque lecture porte le display name de la cible, chaque cellule est une porte vers la cible. La relation se maintient toute seule',
       paraC: '.',
       byConstr: 'by construction',
-      winNote: '// trois refs, zéro join — les noms arrivent tout seuls',
       facts: [
         { lead: 'le join que personne n’écrit', rest: ' — chaque colonne portant @Ref fait LEFT JOIN sur sa cible dans la query de liste toute seule et projette le display name à côté de la clé, rendu depuis le display template de la cible. Il n’y a nulle part où écrire le join : la relation est la déclaration.' },
         { lead: 'dérivé, jamais déclaré', rest: ' — le meta servi porte type:"ref" parce que la classe le dit — jamais une annotation écrite à la main qui peut drifter. Les clés du template se valident à la construction du service : une clé inconnue est un ValidationError de boot, jamais un 42703 au runtime.' },
@@ -204,7 +198,7 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">  type_field: <span class="text-emerald-400">"type_uuid"</span>,</div>
 <div style="white-space: pre;">&rbrace;)</div>
 <div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">CustomerLinkEntity</span></div>
-<div style="white-space: pre;">  <span class="text-violet-400">extends</span> Deletable(Auditable(EntityBase)) &lbrace;</div>
+<div style="white-space: pre;">  <span class="text-violet-400">extends</span> <span class="text-amber-300">Deletable</span>(<span class="text-amber-300">Auditable</span>(EntityBase)) &lbrace;</div>
 <div style="white-space: pre;">  <span class="text-amber-300">@Ref</span>(<span class="text-emerald-400">"customer"</span>)</div>
 <div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span>, nullable: <span class="text-amber-400">false</span> &rbrace;)</div>
 <div style="white-space: pre;">  parent_customer_uuid!: string;</div>

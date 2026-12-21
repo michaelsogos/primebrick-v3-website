@@ -25,7 +25,6 @@ const enCopy = {
   paraC: ': the spec is a projection of the routes, not a file you maintain.',
   mono: 'metadata',
   byConstr: 'by construction',
-  winNote: '// ← one line: CRUD + OpenAPI + meta',
   facts: [
     { lead: 'makeServiceRoutes', rest: ' — one declaration produces both the routers and openapi.json: an undocumented route (or vice versa) is impossible by construction.' },
     { lead: 'Deletable(Auditable(EntityBase))', rest: ' — soft-delete, audit and timestamps compose in the class signature: one line to read, zero boilerplate.' },
@@ -59,7 +58,6 @@ const COPY: Record<string, CopyShape> = {
     paraC: ': la spec è una proiezione delle route, non un file che mantieni.',
     mono: 'metadata',
     byConstr: 'per costruzione',
-    winNote: '// ← una riga: CRUD + OpenAPI + meta',
     facts: [
       { lead: 'makeServiceRoutes', rest: ' — una dichiarazione produce sia le route sia openapi.json: una route non documentata (o viceversa) è impossibile per costruzione.' },
       { lead: 'Deletable(Auditable(EntityBase))', rest: ' — soft-delete, audit e timestamp compongono nella firma della classe: una riga da leggere, zero boilerplate.' },
@@ -88,7 +86,6 @@ const COPY: Record<string, CopyShape> = {
     paraC: ': die Spec ist eine Projektion der Routen, keine Datei, die du pflegst.',
     mono: 'metadata',
     byConstr: 'by construction',
-    winNote: '// ← eine Zeile: CRUD + OpenAPI + meta',
     facts: [
       { lead: 'makeServiceRoutes', rest: ' — eine Deklaration produziert sowohl die Router als auch openapi.json: eine undokumentierte Route (oder umgekehrt) ist by construction unmöglich.' },
       { lead: 'Deletable(Auditable(EntityBase))', rest: ' — Soft-Delete, Audit und Timestamps komponieren in der Klassen-Signatur: eine Zeile zu lesen, null Boilerplate.' },
@@ -117,7 +114,6 @@ const COPY: Record<string, CopyShape> = {
     paraC: ': la spec es una proyección de las rutas, no un archivo que mantienes.',
     mono: 'metadata',
     byConstr: 'por construcción',
-    winNote: '// ← una línea: CRUD + OpenAPI + meta',
     facts: [
       { lead: 'makeServiceRoutes', rest: ' — una declaración produce tanto los routers como openapi.json: una ruta sin documentar (o viceversa) es imposible por construcción.' },
       { lead: 'Deletable(Auditable(EntityBase))', rest: ' — soft-delete, audit y timestamps componen en la firma de la clase: una línea que leer, cero boilerplate.' },
@@ -146,7 +142,6 @@ const COPY: Record<string, CopyShape> = {
     paraC: ': a spec é uma projeção das rotas, não um ficheiro que manténs.',
     mono: 'metadata',
     byConstr: 'por construção',
-    winNote: '// ← uma linha: CRUD + OpenAPI + meta',
     facts: [
       { lead: 'makeServiceRoutes', rest: ' — uma declaração produz tanto os routers como o openapi.json: uma rota sem documentar (ou vice-versa) é impossível por construção.' },
       { lead: 'Deletable(Auditable(EntityBase))', rest: ' — soft-delete, audit e timestamps compõem na assinatura da classe: uma linha para ler, zero boilerplate.' },
@@ -175,7 +170,6 @@ const COPY: Record<string, CopyShape> = {
     paraC: ' : la spec est une projection des routes, pas un fichier que tu maintiens.',
     mono: 'metadata',
     byConstr: 'by construction',
-    winNote: '// ← une ligne : CRUD + OpenAPI + meta',
     facts: [
       { lead: 'makeServiceRoutes', rest: ' — une déclaration produit à la fois les routers et openapi.json : une route non documentée (ou inversement) est impossible by construction.' },
       { lead: 'Deletable(Auditable(EntityBase))', rest: ' — soft-delete, audit et timestamps composent dans la signature de la classe : une ligne à lire, zéro boilerplate.' },
@@ -245,7 +239,7 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre; margin-top: 8px;">customer_entity_decls = [</div>
 <div style="white-space: pre;">    <span class="text-amber-300">EntityRouteDecl(</span></div>
 <div style="white-space: pre;">        entity_name=<span class="text-emerald-400">"customer"</span>,</div>
-<div style="white-space: pre;">        service=CustomersService(),</div>
+<div style="white-space: pre;">        service=<span class="text-amber-300">CustomersService</span>(),</div>
 <div style="white-space: pre;">        meta=customer_meta,</div>
 <div style="white-space: pre;">        permissions=<span class="text-amber-300">EntityPermissions(</span></div>
 <div style="white-space: pre;">            create=write_perms, update=write_perms, …</div>

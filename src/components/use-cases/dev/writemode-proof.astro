@@ -31,8 +31,6 @@ const itCopy = {
       paraC: '. Non un permesso che hai dimenticato di negare — uno stato che non può esistere.',
       mono: '@Column',
       byConstr: 'per nessuno',
-      winNoteA: '// ← mai leggibile: escluso dalla proiezione SQL stessa',
-      winNoteB: '// ← scritto una volta, congelato per sempre',
       facts: [
         { lead: 'full · once · only', rest: ' — un enum, mai due booleani indipendenti: le combinazioni contraddittorie sono irrappresentabili per costruzione — lo stato illegale non compila.' },
         { lead: 'illeggibile significa mai', rest: ' — un valore "only" è escluso dalla proiezione SQL stessa: list, detail, echo di scrittura, export — nessun grant può esistere, nemmeno per un admin. Chi deve leggerlo usa una porta esplicita code-authored, greppabile e auditabile.' },
@@ -59,8 +57,6 @@ const enCopy = {
       paraC: '. Not a permission you forgot to deny — a state that cannot exist.',
       mono: '@Column',
       byConstr: 'for anyone',
-      winNoteA: '// ← never readable: excluded from the SQL projection itself',
-      winNoteB: '// ← set once, frozen forever',
       facts: [
         { lead: 'full · once · only', rest: ' — one enum, never two independent booleans: the contradictory combinations are unrepresentable by construction — the illegal state does not compile.' },
         { lead: 'never readable means never', rest: ' — an "only" value is excluded from the SQL projection itself: list, detail, write echoes, exports — no grant can exist, not even for an admin. Whatever must read it uses an explicit code-authored door, greppable and auditable.' },
@@ -92,8 +88,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: '. Keine Permission, die du zu verweigern vergessen hast — ein Zustand, der nicht existieren kann.',
       mono: '@Column',
       byConstr: 'für niemanden',
-      winNoteA: '// ← nie lesbar: aus der SQL-Projektion selbst ausgeschlossen',
-      winNoteB: '// ← einmal gesetzt, für immer eingefroren',
       facts: [
         { lead: 'full · once · only', rest: ' — ein Enum, nie zwei unabhängige Booleans: die widersprüchlichen Kombinationen sind by construction nicht repräsentierbar — der illegale Zustand kompiliert nicht.' },
         { lead: 'unlesbar heißt nie', rest: ' — ein "only"-Wert ist aus der SQL-Projektion selbst ausgeschlossen: list, detail, Write-Echos, Exports — kein Grant kann existieren, nicht mal für einen Admin. Wer ihn lesen muss, nutzt eine explizite code-authored Tür, greppbar und auditierbar.' },
@@ -119,8 +113,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: '. No un permiso que olvidaste denegar — un estado que no puede existir.',
       mono: '@Column',
       byConstr: 'para nadie',
-      winNoteA: '// ← nunca legible: excluido de la proyección SQL misma',
-      winNoteB: '// ← escrito una vez, congelado para siempre',
       facts: [
         { lead: 'full · once · only', rest: ' — un enum, nunca dos booleanos independientes: las combinaciones contradictorias son irrepresentables por construcción — el estado ilegal no compila.' },
         { lead: 'ilegible significa nunca', rest: ' — un valor "only" está excluido de la proyección SQL misma: list, detail, ecos de escritura, exports — ningún grant puede existir, ni siquiera para un admin. Quien deba leerlo usa una puerta explícita code-authored, greppable y auditable.' },
@@ -146,8 +138,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: '. Não uma permissão que te esqueceste de negar — um estado que não pode existir.',
       mono: '@Column',
       byConstr: 'para ninguém',
-      winNoteA: '// ← nunca legível: excluído da projeção SQL mesma',
-      winNoteB: '// ← escrito uma vez, congelado para sempre',
       facts: [
         { lead: 'full · once · only', rest: ' — um enum, nunca dois booleanos independentes: as combinações contraditórias são irrepresentáveis por construção — o estado ilegal não compila.' },
         { lead: 'ilegível significa nunca', rest: ' — um valor "only" está excluído da projeção SQL mesma: list, detail, ecos de escrita, exports — nenhum grant pode existir, nem sequer para um admin. Quem tiver de o ler usa uma porta explícita code-authored, greppable e auditável.' },
@@ -173,8 +163,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: '. Pas une permission que tu as oublié de refuser — un état qui ne peut pas exister.',
       mono: '@Column',
       byConstr: 'pour personne',
-      winNoteA: '// ← jamais lisible : exclu de la projection SQL elle-même',
-      winNoteB: '// ← écrit une fois, gelé pour toujours',
       facts: [
         { lead: 'full · once · only', rest: ' — un enum, jamais deux booléens indépendants : les combinaisons contradictoires sont irreprésentables by construction — l’état illégal ne compile pas.' },
         { lead: 'illisible veut dire jamais', rest: ' — une valeur "only" est exclue de la projection SQL elle-même : list, detail, échos d’écriture, exports — aucun grant ne peut exister, même pas pour un admin. Qui doit la lire utilise une porte explicite code-authored, greppable et auditable.' },

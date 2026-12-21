@@ -33,7 +33,6 @@ const itCopy = {
       paraB: 'una volta sola nel microservizio: rotte API, voci di navigazione e le pagine list, detail, create e dict esistono già — renderizzate dall’host dalla stessa meta. La prima riga di frontend che scrivi è quella che volevi davvero custom',
       paraC: '.',
       byConstr: 'per costruzione',
-      winNote: '// rotte, nav e pagine derivano da questa classe',
       facts: [
         { lead: 'mai invisibile', rest: ' — la nav deriva dalla stessa dichiarazione che costruisce le rotte, totale e incondizionata: una entity non può più essere served-but-invisible. Una leaf scritta a mano porta solo cosmetica — icona, ordine — mai soppressione.' },
         { lead: 'path computati', rest: ' — list/detail/create/page/dict è un closed set e entityPaths() è l’unico costruttore: i moduli computano, non scrivono letterali. Una dichiarazione malformed viene rifiutata a enrollment — prima di avvelenare il census.' },
@@ -65,7 +64,6 @@ const enCopy = {
       paraB: 'once in the microservice: API routes, navigation leaves and the list, detail, create and dict pages already exist — rendered by the host from the same meta. The first line of frontend you write is the one you actually wanted custom',
       paraC: '.',
       byConstr: 'by construction',
-      winNote: '// routes, nav and pages derive from this class',
       facts: [
         { lead: 'never invisible', rest: ' — the nav derives from the same declaration that builds the routes, total and unconditional: an entity can never be served-but-invisible again. A hand-authored leaf only carries cosmetics — icon, order — never suppression.' },
         { lead: 'computed paths', rest: ' — list/detail/create/page/dict is a closed set and entityPaths() is the only constructor: modules compute, they never write literals. A malformed declaration is rejected at enrollment — before it can poison the census.' },
@@ -102,7 +100,6 @@ const COPY: Record<string, CopyShape> = {
       paraB: 'einmal im Microservice: API-Routen, Navigations-Leaves und die List-, Detail-, Create- und Dict-Seiten existieren bereits — vom Host aus derselben Meta gerendert. Die erste Zeile Frontend, die du schreibst, ist die, die du wirklich custom wolltest',
       paraC: '.',
       byConstr: 'by construction',
-      winNote: '// Routen, Nav und Seiten derivieren aus dieser Klasse',
       facts: [
         { lead: 'nie unsichtbar', rest: ' — die Nav deriviert aus derselben Deklaration, die die Routen baut, total und unbedingt: eine Entity kann nie wieder served-but-invisible sein. Ein handgeschriebenes Leaf trägt nur Kosmetik — Icon, Reihenfolge — nie Suppression.' },
         { lead: 'computierte Pfade', rest: ' — list/detail/create/page/dict ist ein Closed Set und entityPaths() der einzige Konstruktor: Module computieren, sie schreiben keine Literale. Eine malformed Deklaration wird beim Enrollment abgelehnt — bevor sie den Census vergiften kann.' },
@@ -133,7 +130,6 @@ const COPY: Record<string, CopyShape> = {
       paraB: 'una vez en el microservicio: rutas API, hojas de navegación y las páginas list, detail, create y dict ya existen — renderizadas por el host desde la misma meta. La primera línea de frontend que escribes es la que realmente querías custom',
       paraC: '.',
       byConstr: 'por construcción',
-      winNote: '// rutas, nav y páginas derivan de esta clase',
       facts: [
         { lead: 'nunca invisible', rest: ' — la nav deriva de la misma declaración que construye las rutas, total e incondicional: una entity nunca más puede ser served-but-invisible. Una hoja escrita a mano solo lleva cosmética — icono, orden — nunca supresión.' },
         { lead: 'paths computados', rest: ' — list/detail/create/page/dict es un closed set y entityPaths() el único constructor: los módulos computan, nunca escriben literales. Una declaración malformed se rechaza en el enrollment — antes de envenenar el census.' },
@@ -164,7 +160,6 @@ const COPY: Record<string, CopyShape> = {
       paraB: 'uma vez no microserviço: rotas API, folhas de navegação e as páginas list, detail, create e dict já existem — renderizadas pelo host a partir da mesma meta. A primeira linha de frontend que escreves é aquela que realmente querias custom',
       paraC: '.',
       byConstr: 'por construção',
-      winNote: '// rotas, nav e páginas derivam desta classe',
       facts: [
         { lead: 'nunca invisível', rest: ' — a nav deriva da mesma declaração que constrói as rotas, total e incondicional: uma entity nunca mais pode ser served-but-invisible. Uma folha escrita à mão só carrega cosmética — ícone, ordem — nunca supressão.' },
         { lead: 'paths computados', rest: ' — list/detail/create/page/dict é um closed set e entityPaths() o único construtor: os módulos computam, nunca escrevem literais. Uma declaração malformed é rejeitada no enrollment — antes de envenenar o census.' },
@@ -195,7 +190,6 @@ const COPY: Record<string, CopyShape> = {
       paraB: 'une fois dans le microservice : routes API, feuilles de navigation et les pages list, detail, create et dict existent déjà — rendues par l’host depuis la même meta. La première ligne de frontend que tu écris est celle que tu voulais vraiment custom',
       paraC: '.',
       byConstr: 'by construction',
-      winNote: '// routes, nav et pages dérivent de cette classe',
       facts: [
         { lead: 'jamais invisible', rest: ' — la nav dérive de la même déclaration qui construit les routes, totale et inconditionnelle : une entity ne peut plus jamais être served-but-invisible. Une feuille écrite à la main ne porte que de la cosmétique — icône, ordre — jamais de suppression.' },
         { lead: 'paths computés', rest: ' — list/detail/create/page/dict est un closed set et entityPaths() le seul constructeur : les modules computent, jamais ils n’écrivent de littéraux. Une déclaration malformed est rejetée à l’enrollment — avant d’empoisonner le census.' },
@@ -247,7 +241,7 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;"><span class="text-violet-400">@AuditTrail</span>()</div>
 <div style="white-space: pre;"><span class="text-violet-400">@Cached</span>(<span class="text-amber-400">300_000</span>)</div>
 <div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">CustomerEntity</span></div>
-<div style="white-space: pre;">  <span class="text-violet-400">extends</span> Clonable(Deletable(Auditable(EntityBase))) &lbrace;</div>
+<div style="white-space: pre;">  <span class="text-violet-400">extends</span> <span class="text-amber-300">Clonable</span>(<span class="text-amber-300">Deletable</span>(<span class="text-amber-300">Auditable</span>(EntityBase))) &lbrace;</div>
 <div style="white-space: pre;">  <span class="text-amber-300">@Key</span>()</div>
 <div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span> &rbrace;)</div>
 <div style="white-space: pre;">  uuid: UUID;</div>
