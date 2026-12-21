@@ -399,3 +399,49 @@ describe('polyglot comparison — seven-language SSR contract', () => {
     expect(counts.kt, 'kotlin is real only for the vendor S3 consumer').toEqual({ real: 1, coming_soon: 16 });
   });
 });
+
+describe('python panel formatting budget — user directive 2026-12-23', () => {
+  // verbatim «righe vuote, mal formattate» — the static enforcement of the two
+  // pythonic contracts: class bodies are contiguous (no blank lines between
+  // field declarations, mirroring both python idiom and the TS panel) and no
+  // authored line exceeds the panel budget once the line-number gutter eats
+  // 34px of the 68-char free width — 64 decoded chars is the hard ceiling.
+  const PY_PANEL_FILES = ['entity-fe-proof.astro', 'iana-proof.astro', 'zero-gen-proof.astro', 'openapi-proof.astro'];
+
+  const decodeLine = (html: string) =>
+    html
+      .replace(/<[^>]+>/g, '')
+      .replace(/&lbrace;/g, '{')
+      .replace(/&rbrace;/g, '}')
+      .replace(/&quot;/g, '"')
+      .replace(/&#32;/g, ' ')
+      .replace(/&gt;/g, '>')
+      .replace(/&lt;/g, '<')
+      .replace(/&amp;/g, '&')
+      .replace(/&hellip;/g, '…');
+
+  for (const file of PY_PANEL_FILES) {
+    test(`${file} python class bodies are contiguous and lines fit the gutter budget`, () => {
+      const src = readFileSync(new URL(`../src/components/use-cases/dev/${file}`, import.meta.url), 'utf-8');
+      const pyPre = src.match(/<pre slot="py"[\s\S]*?<\/pre>/);
+      expect(pyPre, `${file} must carry a python slot`).toBeTruthy();
+      const divs = [...pyPre![0].matchAll(/<div style="white-space: pre[^"]*">([\s\S]*?)<\/div>/g)].map((m) => decodeLine(m[1]!));
+      for (let di = 0; di < divs.length; di += 1) {
+        const line = divs[di]!;
+        // look-ahead: a blank line violates only when the NEXT non-blank line is
+        // still indented — a blank after the last field before the module-level
+        // dedent is legitimate separation, never a violation.
+        if (line.trim() === '') {
+          const next = divs.slice(di + 1).find((d) => d.trim() !== '');
+          if (next && /^\s+\S/.test(next)) {
+            expect.unreachable(`${file}: blank line inside the python class body — fields are contiguous`);
+          }
+        }
+        expect(
+          line.replace(/\s+$/, '').length,
+          `${file}: python line beyond the 64-char gutter budget → ${line.trim().slice(0, 50)}`,
+        ).toBeLessThanOrEqual(64);
+      }
+    });
+  }
+});

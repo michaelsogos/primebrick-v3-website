@@ -399,3 +399,91 @@ test('code lines are condensed — no spurious blank line between consecutive li
   expect(blanked, 'the authored blank after the imports must survive as exactly one blank line').toBeGreaterThan(hero.lineHeight * 1.6);
   expect(blanked, 'the authored blank after the imports must survive as exactly one blank line').toBeLessThan(hero.lineHeight * 2.6);
 });
+
+test('every code line carries a visible sequential line number — user directive 2026-12-23', async ({ page }) => {
+  // verbatim «puoi rimettere i numeri di riga ??» — the gutter is a CSS counter on
+  // each pre, rendered by ::before on every line div. The contract pins: numbers
+  // exist and are sequential, they sit in a reserved gutter (never overlapping the
+  // code), they are not selectable (copy-paste stays clean), and the mfa verbatim
+  // panel keeps its REAL file numbers without a doubled gutter.
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+
+  // 1. sequential numbers in a hand-highlighted panel — zero-gen ts default.
+  const gutter = await root(page, 'zero-gen').locator('pre').first().evaluate((pre) => {
+    const divs = [...pre.querySelectorAll(':scope > div')].slice(0, 4);
+    return divs.map((d) => {
+      const before = getComputedStyle(d, '::before');
+      return {
+        content: before.content,
+        userSelect: before.userSelect,
+        paddingLeft: getComputedStyle(d).paddingLeft,
+      };
+    });
+  });
+  // CSS counters evaluate at paint time, never in computed style — getComputedStyle
+  // returns the unevaluated counter() form per spec. The enforceable contract is
+  // therefore the wired mechanism (counter content + increment + reset + reserved
+  // gutter geometry); the rendered digits are covered by the visual proof.
+  expect(gutter[0]!.content, 'the gutter must be the plline counter').toContain('counter(');
+  expect(gutter[1]!.content, 'every line carries the counter').toContain('counter(');
+  expect(gutter[2]!.content, 'every line carries the counter').toContain('counter(');
+  expect(gutter[0]!.userSelect, 'the gutter must never be selectable — copy stays clean').toBe('none');
+  expect(parseFloat(gutter[0]!.paddingLeft), 'a gutter width must be reserved on the line box').toBeGreaterThanOrEqual(28);
+
+  // 2. every proof panel is numbered — sample one pre per block.
+  for (const slug of ALL_SLUGS.filter((s) => s !== 'mfa-delete-hook')) {
+    const first = await root(page, slug).locator('pre').first().evaluate((pre) => {
+      const d = pre.querySelector(':scope > div');
+      return d ? getComputedStyle(d, '::before').content : 'NO-DIV';
+    });
+    if (first === 'NO-DIV') continue; // plain-text pres (hero-style) carry no divs — no numbers by design
+    expect(first, `${slug}: the first line must carry the counter gutter`).toContain('counter(');
+  }
+
+  // 3. the mfa verbatim panel is NOT double-numbered — its real file numbers are the gutter.
+  const mfa = await root(page, 'mfa-delete-hook').locator('pre').first().evaluate((pre) => {
+    const numbered = pre.querySelector(':scope > [data-ln]');
+    if (!numbered) return { hasVerbatim: false, beforeContent: 'MISSING' };
+    return {
+      hasVerbatim: true,
+      beforeContent: getComputedStyle(numbered, '::before').content,
+    };
+  });
+  expect(mfa.hasVerbatim, 'mfa must keep its verbatim file-line gutter').toBe(true);
+  expect(mfa.beforeContent, 'mfa verbatim lines must not carry a second counter number').toBe('none');
+});
+
+test('python panels are formatted like real python — contiguous class body, no ragged wraps (user directive 2026-12-23)', async ({ page }) => {
+  // verbatim «guarda la formattazione di questo snippet, righe vuote, mal formattate !»:
+  // the python mirror panels carried blank lines BETWEEN class fields (never pythonic
+  // — fields are contiguous in the TS reference and in python idiom alike) and lines
+  // far beyond the panel budget, wrapping mid-token at column zero.
+  await page.goto(PAGE('en'), { waitUntil: 'networkidle' });
+
+  for (const slug of ['entity-fe', 'iana-write-once', 'zero-gen', 'openapi-source']) {
+    const block = root(page, slug);
+    await selectLanguage(page, slug, 'Python');
+    const report = await block.locator('pre').first().evaluate((pre) => {
+      const divs = [...pre.querySelectorAll(':scope > div')];
+      const lineHeight = parseFloat(getComputedStyle(divs[0]!).lineHeight) || 17;
+      let blanksInsideClass = 0;
+      const wrapped: string[] = [];
+      for (let di = 0; di < divs.length; di += 1) {
+        const d = divs[di]!;
+        const text = (d.textContent ?? '').replace(/ /g, ' ');
+        // look-ahead: a blank violates only when the next non-blank line is still
+        // indented — after the last field it is legitimate module-level separation.
+        if (text.trim() === '') {
+          const nextDiv = divs.slice(di + 1).find((x) => (x.textContent ?? '').trim() !== '');
+          if (nextDiv && /^\s/.test(nextDiv.textContent ?? '')) blanksInsideClass += 1;
+        }
+        const height = d.getBoundingClientRect().height;
+        if (height > lineHeight * 1.5 && text.trim() !== '') wrapped.push(text.trim().slice(0, 50));
+      }
+      return { blanksInsideClass, wrapped, lines: divs.length };
+    });
+    expect(report.lines, `${slug} python panel must render`).toBeGreaterThan(3);
+    expect(report.blanksInsideClass, `${slug} python class body must be contiguous — no blank lines between fields`).toBe(0);
+    expect(report.wrapped, `${slug} python lines must fit the panel — nothing wraps mid-token: ${report.wrapped.join(' | ')}`).toEqual([]);
+  }
+});

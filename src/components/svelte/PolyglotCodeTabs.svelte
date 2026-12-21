@@ -410,4 +410,36 @@
   :global([data-polyglot-example] pre:has(> div)) {
     white-space: normal !important;
   }
+
+  /* line-number gutter (user directive 2026-12-23 «puoi rimettere i numeri di
+     riga ??») — a CSS counter on every pre that carries per-line divs, rendered
+     by ::before on each line. No flex, no markup transformation: the div gets
+     position:relative + padding-left reserving the gutter, the counter sits
+     absolutely in that reserved strip. The padding itself doubles as the
+     hanging indent — a wrapped line continues at the code edge, never at
+     column zero (the ragged wrap the user flagged). user-select:none keeps
+     copy-paste clean. Verbatim panels whose lines carry REAL file numbers
+     (mfa data-ln) are excluded per-pre: their gutter is evidence, not decoration.
+     Plain-text pres (the hero) have no div children — never numbered. */
+  :global([data-polyglot-example] pre:has(> div):not(:has(> [data-ln]))) {
+    counter-reset: plline;
+  }
+  :global([data-polyglot-example] pre:has(> div):not(:has(> [data-ln])) > div) {
+    counter-increment: plline;
+    position: relative;
+    padding-left: 34px !important;
+  }
+  :global([data-polyglot-example] pre:has(> div):not(:has(> [data-ln])) > div)::before {
+    content: counter(plline);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 24px;
+    text-align: right;
+    color: #475569;
+    user-select: none;
+    font-size: 10px;
+    line-height: inherit;
+    padding-top: 1px;
+  }
 </style>
