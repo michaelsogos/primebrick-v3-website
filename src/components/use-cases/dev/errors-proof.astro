@@ -12,6 +12,7 @@
  * type = https://primebrick.io/errors/{internal_code} — never invented.
  */
 import DocChrome from './doc-chrome.astro';
+import PolyglotCodeTabs from '../../svelte/PolyglotCodeTabs.svelte';
 
 interface Props { lang: string }
 const { lang } = Astro.props;
@@ -30,9 +31,6 @@ const itCopy = {
       ],
       comeTitle: 'Da così …',
       effettoTitle: '… a così',
-      noteEmit: '// l’unico gesto che resta: emettere l’errore completo',
-      noteCode: '// ← internal_code: machine key',
-      noteRest: '// handling, trasporto e dialogo: tutto della piattaforma',
     };
 
 const enCopy = {
@@ -49,9 +47,6 @@ const enCopy = {
       ],
       comeTitle: 'From this …',
       effettoTitle: '… to this',
-      noteEmit: '// the only gesture left: emitting the complete error',
-      noteCode: '// ← internal_code: machine key',
-      noteRest: '// handling, transport and dialog: all platform-owned',
     };
 
 type CopyShape = typeof enCopy;
@@ -73,9 +68,6 @@ const COPY: Record<string, CopyShape> = {
       ],
       comeTitle: 'Von hier …',
       effettoTitle: '… bis hier',
-      noteEmit: '// die einzige verbleibende Geste: den kompletten Error emittieren',
-      noteCode: '// ← internal_code: machine key',
-      noteRest: '// handling, transport und dialog: alles plattformseitig',
     },
   es: {
       titlePre: 'Los ',
@@ -91,9 +83,6 @@ const COPY: Record<string, CopyShape> = {
       ],
       comeTitle: 'De esto …',
       effettoTitle: '… a esto',
-      noteEmit: '// el único gesto que queda: emitir el error completo',
-      noteCode: '// ← internal_code: machine key',
-      noteRest: '// handling, transporte y diálogo: todo de la plataforma',
     },
   pt: {
       titlePre: 'Os ',
@@ -109,9 +98,6 @@ const COPY: Record<string, CopyShape> = {
       ],
       comeTitle: 'Disto …',
       effettoTitle: '… para isto',
-      noteEmit: '// o único gesto que resta: emitir o erro completo',
-      noteCode: '// ← internal_code: machine key',
-      noteRest: '// handling, transporte e diálogo: tudo da plataforma',
     },
   fr: {
       titlePre: 'Les ',
@@ -127,9 +113,6 @@ const COPY: Record<string, CopyShape> = {
       ],
       comeTitle: 'De ceci …',
       effettoTitle: '… à cela',
-      noteEmit: '// le seul geste qui reste : émettre l’erreur complète',
-      noteCode: '// ← internal_code : machine key',
-      noteRest: '// handling, transport et dialogue : tout à la plateforme',
     },
 };
 
@@ -154,19 +137,30 @@ const copy = COPY[lang] ?? COPY.en;
       <div class="min-w-0">
         <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #7dd3fc;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
-          <DocChrome path="/sdk/dev/error-contract" />
-          <pre data-errors-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-slate-500">{copy.noteEmit}</span></div>
+          <DocChrome path="/sdk/dev/api-reference" />
+          <PolyglotCodeTabs client:load id="typed-errors" lang={lang}>
+            <pre slot="ts" data-errors-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
 <div style="white-space: pre;"><span class="text-violet-400">export async function</span> <span class="text-sky-300">recalculate_credit</span>(input) &lbrace;</div>
 <div style="white-space: pre;">  <span class="text-violet-400">if</span> (input.credit_limit &lt; <span class="text-amber-300">0</span>)</div>
 <div style="white-space: pre;">    <span class="text-violet-400">throw new</span> <span class="text-sky-300">ValidationError</span>(</div>
 <div style="white-space: pre;">      <span class="text-emerald-400">"credit_limit deve essere positivo"</span>,</div>
-<div style="white-space: pre;">      <span class="text-emerald-400">"CREDIT_LIMIT_NEGATIVE"</span>,   <span class="text-slate-500">{copy.noteCode}</span></div>
+<div style="white-space: pre;">      <span class="text-emerald-400">"CREDIT_LIMIT_NEGATIVE"</span>,</div>
 <div style="white-space: pre;">      &lbrace; issues: [&lbrace; path: <span class="text-emerald-400">"credit_limit"</span>, … &rbrace;] &rbrace;,</div>
 <div style="white-space: pre;">    );</div>
 <div style="white-space: pre;">  …</div>
-<div style="white-space: pre;">&rbrace;   <span class="text-slate-500">{copy.noteRest}</span></div>
+<div style="white-space: pre;">&rbrace;</div>
 </pre>
+            <pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">def</span> <span class="text-sky-300">recalculate_credit</span>(input):</div>
+<div style="white-space: pre;">    <span class="text-violet-400">if</span> input[<span class="text-emerald-400">"credit_limit"</span>] &lt; <span class="text-amber-300">0</span>:</div>
+<div style="white-space: pre;">        <span class="text-violet-400">raise</span> <span class="text-sky-300">ValidationError</span>(</div>
+<div style="white-space: pre;">            <span class="text-emerald-400">"credit_limit deve essere positivo"</span>,</div>
+<div style="white-space: pre;">            <span class="text-emerald-400">"CREDIT_LIMIT_NEGATIVE"</span>,</div>
+<div style="white-space: pre;">            &lbrace;<span class="text-emerald-400">"issues"</span>: [&lbrace;<span class="text-emerald-400">"path"</span>: <span class="text-emerald-400">"credit_limit"</span>, <span class="text-emerald-400">"code"</span>: <span class="text-emerald-400">"min"</span>&rbrace;]&rbrace;,</div>
+<div style="white-space: pre;">        )</div>
+<div style="white-space: pre;">    ...</div>
+</pre>
+          </PolyglotCodeTabs>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 shadow-2xl" data-errors-app-skeleton style="position: relative; height: 320px; background: #f1f5f9;">

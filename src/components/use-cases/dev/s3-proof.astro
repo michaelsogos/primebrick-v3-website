@@ -16,62 +16,57 @@
  * design binding (namespace = disk, tree + ELT view). Accent: lime
  * #a3e635→#65a30d (agent choice by delegation — maximal hue distance).
  */
-import DocChrome from './doc-chrome.astro';
+import PolyglotCodeTabs from '../../svelte/PolyglotCodeTabs.svelte';
 
 interface Props { lang: string }
 const { lang } = Astro.props;
-const it = lang === 'it';
 
 const itCopy = {
       titlePre: '',
       titleAccent: 'S3™ object storage',
-      titlePost: ' — l’API che conosci già. Il perimetro che i tuoi byte non aggirano mai.',
-      paraA: 'Punta l’',
-      paraB: 'al tuo Primebrick e le richieste firmate funzionano — stesso client, stessi comandi, zero proprietary. Ma ogni byte viaggia attraverso il perimetro della piattaforma: firma verificata, permesso controllato per operazione, scan gate attraversato prima che l’oggetto esista,',
+      titlePost: ' — dentro la piattaforma. Il perimetro che i tuoi byte non aggirano mai.',
+      paraA: 'Niente servizio esterno da integrare: lo storage a oggetti vive ',
+      paraB: ' — oggi lo governi dall’explorer incluso; il consumo dal tuo codice via SDK Primebrick non è ancora disponibile. E ogni byte che entra attraversa il perimetro: firma verificata, permesso controllato per operazione, scan gate prima che l’oggetto esista, ',
       paraC: '. I metadata restano transazionali in PostgreSQL® — i bytes non lo toccano mai.',
-      mono: 'AWS™ SDK',
+      mono: 'dentro la piattaforma',
       byConstr: 'per costruzione',
-      winNoteA: '// ← l’AWS SDK non modificato — niente di proprietario da imparare',
-      winNoteB: '// ← firmato, permission-checked, scan-gated',
       facts: [
-        { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, la tua coppia di credenziali: PutObject, GetObject, multipart — il client non modificato funziona. Nessun SDK proprietario da imparare, nessuna trappola di migrazione.' },
+        { lead: 'explorer incluso', rest: ' — i file si sfogliano, caricano e scaricano dall’interfaccia della piattaforma: namespace come dischi, albero lazy, zero da installare.' },
         { lead: 'lo scan gate non si bypassa', rest: ' — nessuna riga object esiste prima che la write gated completi: anche l’assembly multipart server-side passa dalla stessa ingest pipeline. Enforcement, mai una checklist.' },
         { lead: 'bytes mai in PostgreSQL', rest: ' — metadata, versioni e ownership restano transazionali in PG; i bytes vivono nell’object store cluster-grade (SeaweedFS, Apache-2.0). Il WAL dei tuoi backup non trasporta mai i tuoi file.' },
-        { lead: 'mostrata una volta, poi mai', rest: ' — le credenziali sono colonne write-only: mostrate alla creazione, mai più leggibili — permessi per-operazione scoped sui namespace. La rotazione è una riscrittura, mai una lettura.' },
-        { lead: 'multipart semantica reale', rest: ' — parti in parallelo, il minimo 5 MiB, assembly server-side verificato byte-exact: la semantica che i client S3 implementano davvero, non un’approssimazione.' },
+        { lead: 'i namespace sono la boundary', rest: ' — ogni namespace è un disco logico con la sua governance: credenziali write-only mostrate una volta alla creazione, mai più leggibili — permessi per-operazione scoped. La rotazione è una riscrittura, mai una lettura.' },
         { lead: 'privato by design', rest: ' — un S3 privato esposto su internet qui è illegale: il perimetro è la tua rete, SigV4 è defense-in-depth al suo interno — mai l’unico muro sull’internet aperto.' },
       ],
-      comeTitle: 'Da così …',
-      effettoTitle: '… a così',
+      comeTitle: 'il consumo via SDK — in arrivo',
+      effettoTitle: 'l’explorer è già incluso',
       nsCaption: 'i namespace sono dischi — governance boundary',
       explorerCaption: 'l’explorer è della piattaforma, incluso',
       newNs: 'new namespace',
+
     };
 
 const enCopy = {
       titlePre: '',
       titleAccent: 'S3™ object storage',
-      titlePost: ' — the API you already know. The perimeter your bytes never bypass.',
-      paraA: 'Point the',
-      paraB: 'at your Primebrick and signed requests just work — same client, same commands, zero proprietary anything. But every byte travels through the platform perimeter: signature verified, permission checked per operation, scan gate crossed before the object exists,',
+      titlePost: ' — inside the platform. The perimeter your bytes never bypass.',
+      paraA: 'No external service to integrate: object storage lives ',
+      paraB: ' — today you govern it from the included explorer; consumption from your code via the Primebrick SDK is not available yet. And every byte entering crosses the perimeter: signature verified, permission checked per operation, scan gate before the object exists, ',
       paraC: '. Metadata stays transactional in PostgreSQL® — bytes never touch it.',
-      mono: 'AWS™ SDK',
+      mono: 'inside the platform',
       byConstr: 'by construction',
-      winNoteA: '// ← the unmodified AWS SDK — nothing proprietary to learn',
-      winNoteB: '// ← signed, permission-checked, scan-gated',
       facts: [
-        { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, your credential pair: PutObject, GetObject, multipart — the unmodified client works. No proprietary SDK to learn, no migration trap.' },
+        { lead: 'included explorer', rest: ' — files are browsed, uploaded and downloaded from the platform interface: namespaces as disks, lazy tree, zero to install.' },
         { lead: 'the scan gate cannot be bypassed', rest: ' — no object row exists before the gated write completes: even server-side multipart assembly funnels through the same ingest pipeline. Enforcement, never a checklist.' },
         { lead: 'bytes never in PostgreSQL', rest: ' — metadata, versions and ownership stay transactional in PG; bytes live in the cluster-grade object store (SeaweedFS, Apache-2.0). Your backup WAL never carries your files.' },
-        { lead: 'shown once, then never', rest: ' — credentials are write-only columns: displayed at creation, never readable again — per-operation permissions scoped to namespaces. Rotation is a rewrite, never a read-back.' },
-        { lead: 'real multipart semantics', rest: ' — parallel parts, the 5 MiB minimum, server-side assembly verified byte-exact: the semantics S3 clients actually implement, not an approximation.' },
+        { lead: 'namespaces are the boundary', rest: ' — every namespace is a logical disk with its own governance: write-only credentials shown once at creation, never readable again — per-operation scoped permissions. Rotation is a rewrite, never a read-back.' },
         { lead: 'private by design', rest: ' — an internet-facing private S3 is illegal here: the perimeter is your network, SigV4 is defense-in-depth inside it — never the only wall on the open internet.' },
       ],
-      comeTitle: 'From this …',
-      effettoTitle: '… to this',
+      comeTitle: 'the SDK consumption — coming',
+      effettoTitle: 'the explorer is already included',
       nsCaption: 'namespaces are disks — governance boundaries',
       explorerCaption: 'the explorer is the platform’s, included',
       newNs: 'new namespace',
+
     };
 
 type CopyShape = typeof enCopy;
@@ -82,102 +77,94 @@ const COPY: Record<string, CopyShape> = {
   de: {
       titlePre: '',
       titleAccent: 'S3™ object storage',
-      titlePost: ' — die API, die du schon kennst. Der Perimeter, den deine Bytes nie umgehen.',
-      paraA: 'Richte das',
-      paraB: 'auf dein Primebrick und signierte Requests funktionieren einfach — gleicher Client, gleiche Kommandos, null Proprietäres. Aber jedes Byte reist durch den Plattform-Perimeter: Signatur verifiziert, Permission pro Operation geprüft, Scan-Gate durchquert bevor das Objekt existiert,',
+      titlePost: ' — innerhalb der Plattform. Der Perimeter, den deine Bytes nie umgehen.',
+      paraA: 'Kein externer Service zu integrieren: Object-Storage lebt ',
+      paraB: ' — heute verwaltest du ihn über den inkludierten Explorer; der Konsum aus deinem Code via Primebrick SDK ist noch nicht verfügbar. Und jedes eintretende Byte durchquert den Perimeter: Signatur verifiziert, Permission pro Operation geprüft, Scan-Gate bevor das Objekt existiert, ',
       paraC: '. Metadaten bleiben transaktional in PostgreSQL® — Bytes berühren sie nie.',
-      mono: 'AWS™ SDK',
+      mono: 'innerhalb der Plattform',
       byConstr: 'by construction',
-      winNoteA: '// ← das unmodifizierte AWS SDK — nichts Proprietäres zu lernen',
-      winNoteB: '// ← signiert, permission-checked, scan-gated',
       facts: [
-        { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, dein Credential-Paar: PutObject, GetObject, multipart — der unmodifizierte Client funktioniert. Kein proprietäres SDK zu lernen, keine Migrationsfalle.' },
+        { lead: 'inkludierter Explorer', rest: ' — Dateien werden in der Plattform-Oberfläche durchsucht, hochgeladen und heruntergeladen: Namespaces als Disks, Lazy-Tree, null zu installieren.' },
         { lead: 'das Scan-Gate ist nicht umgehbar', rest: ' — keine Object-Row existiert bevor die gated write abschließt: selbst serverseitige Multipart-Assembly läuft durch dieselbe Ingest-Pipeline. Enforcement, nie eine Checkliste.' },
         { lead: 'Bytes nie in PostgreSQL', rest: ' — Metadaten, Versionen und Ownership bleiben transaktional in PG; Bytes leben im cluster-grade Object-Store (SeaweedFS, Apache-2.0). Das WAL deiner Backups trägt nie deine Dateien.' },
-        { lead: 'einmal gezeigt, dann nie', rest: ' — Credentials sind Write-Only-Spalten: bei der Erstellung angezeigt, nie wieder lesbar — Per-Operation-Permissions auf Namespaces gescoped. Rotation ist ein Rewrite, nie ein Read-back.' },
-        { lead: 'echte Multipart-Semantik', rest: ' — parallele Parts, das 5-MiB-Minimum, serverseitige Assembly byte-exact verifiziert: die Semantik, die S3-Clients wirklich implementieren, keine Annäherung.' },
+        { lead: 'Namespaces sind die Boundary', rest: ' — jeder Namespace ist eine logische Disk mit eigener Governance: Write-Only-Credentials einmal bei der Erstellung gezeigt, nie wieder lesbar — Per-Operation-Permissions gescoped. Rotation ist ein Rewrite, nie ein Read-back.' },
         { lead: 'privat by design', rest: ' — ein internet-facing privates S3 ist hier illegal: der Perimeter ist dein Netzwerk, SigV4 ist Defense-in-Depth darin — nie die einzige Mauer am offenen Internet.' },
       ],
-      comeTitle: 'Von hier …',
-      effettoTitle: '… bis hier',
+      comeTitle: 'der SDK-Konsum — unterwegs',
+      effettoTitle: 'der Explorer ist bereits inklusive',
       nsCaption: 'Namespaces sind Disks — Governance-Boundary',
       explorerCaption: 'der Explorer gehört der Plattform, inklusive',
       newNs: 'neuer Namespace',
+
     },
   es: {
       titlePre: '',
       titleAccent: 'S3™ object storage',
-      titlePost: ' — la API que ya conoces. El perímetro que tus bytes nunca eluden.',
-      paraA: 'Apunta el',
-      paraB: 'a tu Primebrick y los requests firmados funcionan — mismo cliente, mismos comandos, cero propietario. Pero cada byte viaja a través del perímetro de la plataforma: firma verificada, permiso controlado por operación, scan gate atravesado antes de que el objeto exista,',
+      titlePost: ' — dentro de la plataforma. El perímetro que tus bytes nunca eluden.',
+      paraA: 'Ningún servicio externo que integrar: el object storage vive ',
+      paraB: ' — hoy lo gobiernas desde el explorer incluido; el consumo desde tu código via SDK Primebrick aún no está disponible. Y cada byte que entra atraviesa el perímetro: firma verificada, permiso controlado por operación, scan gate antes de que el objeto exista, ',
       paraC: '. Los metadata permanecen transaccionales en PostgreSQL® — los bytes nunca lo tocan.',
-      mono: 'AWS™ SDK',
+      mono: 'dentro de la plataforma',
       byConstr: 'por construcción',
-      winNoteA: '// ← el AWS SDK no modificado — nada propietario que aprender',
-      winNoteB: '// ← firmado, permission-checked, scan-gated',
       facts: [
-        { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, tu par de credenciales: PutObject, GetObject, multipart — el cliente no modificado funciona. Ningún SDK propietario que aprender, ninguna trampa de migración.' },
+        { lead: 'explorer incluido', rest: ' — los archivos se navegan, suben y descargan desde la interfaz de la plataforma: namespaces como discos, árbol lazy, cero que instalar.' },
         { lead: 'el scan gate no se puede eludir', rest: ' — ninguna fila object existe antes de que la escritura gated complete: incluso el assembly multipart server-side pasa por la misma ingest pipeline. Enforcement, nunca una checklist.' },
         { lead: 'bytes nunca en PostgreSQL', rest: ' — metadata, versiones y ownership permanecen transaccionales en PG; los bytes viven en el object store cluster-grade (SeaweedFS, Apache-2.0). El WAL de tus backups nunca transporta tus archivos.' },
-        { lead: 'mostradas una vez, luego nunca', rest: ' — las credenciales son columnas write-only: mostradas en la creación, nunca legibles de nuevo — permisos por-operación scoped en namespaces. La rotación es una reescritura, nunca una lectura.' },
-        { lead: 'semántica multipart real', rest: ' — partes en paralelo, el mínimo 5 MiB, assembly server-side verificado byte-exact: la semántica que los clientes S3 implementan de verdad, no una aproximación.' },
+        { lead: 'los namespaces son la boundary', rest: ' — cada namespace es un disco lógico con su gobernanza: credenciales write-only mostradas una vez en la creación, nunca legibles de nuevo — permisos por-operación scoped. La rotación es una reescritura, nunca una lectura.' },
         { lead: 'privado por diseño', rest: ' — un S3 privado expuesto en internet aquí es ilegal: el perímetro es tu red, SigV4 es defense-in-depth dentro de ella — nunca el único muro en el internet abierto.' },
       ],
-      comeTitle: 'De esto …',
-      effettoTitle: '… a esto',
+      comeTitle: 'el consumo via SDK — en camino',
+      effettoTitle: 'el explorer ya está incluido',
       nsCaption: 'los namespaces son discos — governance boundary',
       explorerCaption: 'el explorer es de la plataforma, incluido',
       newNs: 'nuevo namespace',
+
     },
   pt: {
       titlePre: '',
       titleAccent: 'S3™ object storage',
-      titlePost: ' — a API que já conheces. O perímetro que os teus bytes nunca contornam.',
-      paraA: 'Aponta o',
-      paraB: 'ao teu Primebrick e os requests assinados funcionam — mesmo cliente, mesmos comandos, zero proprietário. Mas cada byte viaja através do perímetro da plataforma: assinatura verificada, permissão controlada por operação, scan gate atravessado antes de o objeto existir,',
+      titlePost: ' — dentro da plataforma. O perímetro que os teus bytes nunca contornam.',
+      paraA: 'Nenhum serviço externo para integrar: o object storage vive ',
+      paraB: ' — hoje governa-lo a partir do explorer incluído; o consumo a partir do teu código via SDK Primebrick ainda não está disponível. E cada byte que entra atravessa o perímetro: assinatura verificada, permissão controlada por operação, scan gate antes de o objeto existir, ',
       paraC: '. Os metadata permanecem transacionais em PostgreSQL® — os bytes nunca o tocam.',
-      mono: 'AWS™ SDK',
+      mono: 'dentro da plataforma',
       byConstr: 'por construção',
-      winNoteA: '// ← o AWS SDK não modificado — nada proprietário para aprender',
-      winNoteB: '// ← assinado, permission-checked, scan-gated',
       facts: [
-        { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, o teu par de credenciais: PutObject, GetObject, multipart — o cliente não modificado funciona. Nenhum SDK proprietário para aprender, nenhuma armadilha de migração.' },
+        { lead: 'explorer incluído', rest: ' — os ficheiros navegam-se, carregam-se e descarregam-se a partir da interface da plataforma: namespaces como discos, árvore lazy, zero a instalar.' },
         { lead: 'o scan gate não se contorna', rest: ' — nenhuma linha object existe antes de a escrita gated completar: até o assembly multipart server-side passa pela mesma ingest pipeline. Enforcement, nunca uma checklist.' },
         { lead: 'bytes nunca em PostgreSQL', rest: ' — metadata, versões e ownership permanecem transacionais em PG; os bytes vivem no object store cluster-grade (SeaweedFS, Apache-2.0). O WAL dos teus backups nunca transporta os teus ficheiros.' },
-        { lead: 'mostradas uma vez, depois nunca', rest: ' — as credenciais são colunas write-only: mostradas na criação, nunca legíveis de novo — permissões por-operação scoped em namespaces. A rotação é uma reescrita, nunca uma leitura.' },
-        { lead: 'semântica multipart real', rest: ' — partes em paralelo, o mínimo 5 MiB, assembly server-side verificado byte-exact: a semântica que os clientes S3 implementam de verdade, não uma aproximação.' },
+        { lead: 'os namespaces são a boundary', rest: ' — cada namespace é um disco lógico com a sua governação: credenciais write-only mostradas uma vez na criação, nunca legíveis de novo — permissões por-operação scoped. A rotação é uma reescrita, nunca uma leitura.' },
         { lead: 'privado por design', rest: ' — um S3 privado exposto na internet aqui é ilegal: o perímetro é a tua rede, SigV4 é defense-in-depth dentro dela — nunca o único muro na internet aberta.' },
       ],
-      comeTitle: 'Disto …',
-      effettoTitle: '… para isto',
+      comeTitle: 'o consumo via SDK — a chegar',
+      effettoTitle: 'o explorer já está incluído',
       nsCaption: 'os namespaces são discos — governance boundary',
       explorerCaption: 'o explorer é da plataforma, incluído',
       newNs: 'novo namespace',
+
     },
   fr: {
       titlePre: '',
       titleAccent: 'S3™ object storage',
-      titlePost: ' — l’API que tu connais déjà. Le périmètre que tes bytes ne contournent jamais.',
-      paraA: 'Pointe',
-      paraB: 'vers ton Primebrick et les requêtes signées fonctionnent — même client, mêmes commandes, zéro propriétaire. Mais chaque byte voyage à travers le périmètre de la plateforme : signature vérifiée, permission contrôlée par opération, scan gate traversé avant que l’objet existe,',
+      titlePost: ' — dans la plateforme. Le périmètre que tes bytes ne contournent jamais.',
+      paraA: 'Aucun service externe à intégrer : l’object storage vit ',
+      paraB: ' — aujourd’hui tu le gouvernes depuis l’explorer inclus ; la consommation depuis ton code via le SDK Primebrick n’est pas encore disponible. Et chaque byte qui entre traverse le périmètre : signature vérifiée, permission contrôlée par opération, scan gate avant que l’objet existe, ',
       paraC: '. Les metadata restent transactionnelles dans PostgreSQL® — les bytes ne la touchent jamais.',
-      mono: 'AWS™ SDK',
+      mono: 'dans la plateforme',
       byConstr: 'by construction',
-      winNoteA: '// ← l’AWS SDK non modifié — rien de propriétaire à apprendre',
-      winNoteB: '// ← signé, permission-checked, scan-gated',
       facts: [
-        { lead: 'standard AWS SDK', rest: ' — endpoint, forcePathStyle, ta paire de credentials : PutObject, GetObject, multipart — le client non modifié fonctionne. Aucun SDK propriétaire à apprendre, aucun piège de migration.' },
+        { lead: 'explorer inclus', rest: ' — les fichiers se parcourent, s’uploadent et se téléchargent depuis l’interface de la plateforme : namespaces comme disques, arbre lazy, zéro à installer.' },
         { lead: 'le scan gate ne se contourne pas', rest: ' — aucune ligne object n’existe avant que la write gated se termine : même l’assembly multipart côté serveur passe par la même ingest pipeline. Enforcement, jamais une checklist.' },
         { lead: 'bytes jamais dans PostgreSQL', rest: ' — metadata, versions et ownership restent transactionnelles dans PG ; les bytes vivent dans l’object store cluster-grade (SeaweedFS, Apache-2.0). Le WAL de tes backups ne transporte jamais tes fichiers.' },
-        { lead: 'montrées une fois, puis jamais', rest: ' — les credentials sont des colonnes write-only : affichées à la création, jamais relisibles — permissions par-opération scopées sur les namespaces. La rotation est une réécriture, jamais une relecture.' },
-        { lead: 'sémantique multipart réelle', rest: ' — parts en parallèle, le minimum 5 MiB, assembly côté serveur vérifié byte-exact : la sémantique que les clients S3 implémentent vraiment, pas une approximation.' },
+        { lead: 'les namespaces sont la boundary', rest: ' — chaque namespace est un disque logique avec sa gouvernance : credentials write-only affichées une fois à la création, jamais relisibles — permissions par-opération scopées. La rotation est une réécriture, jamais une relecture.' },
         { lead: 'privé by design', rest: ' — un S3 privé exposé sur internet est illégal ici : le périmètre est ton réseau, SigV4 est du defense-in-depth à l’intérieur — jamais le seul mur sur l’internet ouvert.' },
       ],
-      comeTitle: 'De ceci …',
-      effettoTitle: '… à cela',
+      comeTitle: 'la consommation via SDK — en route',
+      effettoTitle: 'l’explorer est déjà inclus',
       nsCaption: 'les namespaces sont des disques — governance boundary',
       explorerCaption: 'l’explorer est à la plateforme, inclus',
       newNs: 'nouveau namespace',
+
     },
 };
 
@@ -202,23 +189,9 @@ const copy = COPY[lang] ?? COPY.en;
       <div class="min-w-0">
         <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #7dd3fc;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
-          <DocChrome path="/your-app/storage-client" />
-          <pre data-s3-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-violet-400">import</span> &lbrace; S3Client, PutObjectCommand &rbrace; <span class="text-violet-400">from</span> <span class="text-emerald-400">"@aws-sdk/client-s3"</span>;  <span class="text-slate-500">&#32;{copy.winNoteA}</span></div>
-<div style="white-space: pre;"> </div>
-<div style="white-space: pre;"><span class="text-violet-400">const</span> s3 = <span class="text-violet-400">new</span> <span class="text-sky-300">S3Client</span>(&lbrace;</div>
-<div style="white-space: pre;">  endpoint: <span class="text-emerald-400">"https://your-host/svc/storage/s3"</span>,</div>
-<div style="white-space: pre;">  forcePathStyle: <span class="text-amber-400">true</span>,</div>
-<div style="white-space: pre;">  region: <span class="text-emerald-400">"us-east-1"</span>,</div>
-<div style="white-space: pre;">  credentials: &lbrace; accessKeyId, secretAccessKey &rbrace;,</div>
-<div style="white-space: pre;">&rbrace;);</div>
-<div style="white-space: pre;"> </div>
-<div style="white-space: pre;"><span class="text-violet-400">await</span> s3.send(<span class="text-violet-400">new</span> <span class="text-sky-300">PutObjectCommand</span>(&lbrace;</div>
-<div style="white-space: pre;">  Bucket: <span class="text-emerald-400">"invoices"</span>,</div>
-<div style="white-space: pre;">  Key: <span class="text-emerald-400">"2026/january.pdf"</span>,</div>
-<div style="white-space: pre;">  Body: bytes,</div>
-<div style="white-space: pre;">&rbrace;));  <span class="text-slate-500">&#32;{copy.winNoteB}</span></div>
-</pre>
+          
+          <PolyglotCodeTabs client:load id="s3-client" lang={lang}>
+          </PolyglotCodeTabs>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 shadow-2xl" data-s3-explorer style="position: relative; height: 300px; background: #f1f5f9;">

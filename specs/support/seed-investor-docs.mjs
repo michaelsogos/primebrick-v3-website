@@ -16,7 +16,7 @@
  * `persistPath` exists for the spec's isolated behavioral proof; the harness
  * calls without it — the default `.wrangler/state` the dev server shares.
  */
-import { INVESTOR_CATALOG, BUNDLE_KEY } from '../../src/lib/investors/catalog';
+import { INVESTOR_CATALOG, BUNDLE_KEY } from '../../src/lib/investors/catalog.ts';
 
 function buildPdf(title) {
   const objects = {};

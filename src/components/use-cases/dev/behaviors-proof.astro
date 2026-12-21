@@ -11,6 +11,7 @@
  * narrative sequel. Same ratified twin layout/grammar.
  */
 import DocChrome from './doc-chrome.astro';
+import PolyglotCodeTabs from '../../svelte/PolyglotCodeTabs.svelte';
 
 interface Props { lang: string }
 const { lang } = Astro.props;
@@ -24,9 +25,6 @@ const itCopy = {
       paraC: ': rimuovi un mixin e il comportamento sparisce ovunque, insieme. Negli altri framework lo stesso comportamento è boilerplate sparso in ogni repository.',
       mono: 'firma',
       byConstr: 'per costruzione',
-      winNoteA: '// ← soft-delete + restore',
-      winNoteB: '// ← stamps + version su ogni write',
-      winNoteC: '// ← composizione diversa: + provenance del clone, mai editabile',
       facts: [
         { lead: '@AuditableField', rest: ' — i decorator marcano le colonne: la metadata deriva e il DAL applica gli stamp alla write path per costruzione — attore incluso.' },
         { lead: 'version', rest: ' — optimistic lock: due edit concorrenti confliggono invece di corrompere. Nessun check scritto a mano.' },
@@ -54,9 +52,6 @@ const enCopy = {
       paraC: ': remove a mixin and the behavior disappears everywhere, together. In other frameworks the same behavior is boilerplate scattered across every repository.',
       mono: 'signature',
       byConstr: 'by construction',
-      winNoteA: '// ← soft-delete + restore',
-      winNoteB: '// ← stamps + version on every write',
-      winNoteC: '// ← a different composition: + clone provenance, never editable',
       facts: [
         { lead: '@AuditableField', rest: ' — the decorators mark the columns: the metadata derives and the DAL applies the stamps at the write path by construction — actor included.' },
         { lead: 'version', rest: ' — optimistic lock: two concurrent edits conflict instead of corrupting. No hand-written check.' },
@@ -89,9 +84,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: ': entferne einen Mixin und das Behavior verschwindet überall, zusammen. In anderen Frameworks ist dasselbe Behavior Boilerplate, verstreut über jedes Repository.',
       mono: 'Signatur',
       byConstr: 'by construction',
-      winNoteA: '// ← soft-delete + restore',
-      winNoteB: '// ← stamps + version bei jedem Write',
-      winNoteC: '// ← eine andere Komposition: + Klon-Provenance, nie editierbar',
       facts: [
         { lead: '@AuditableField', rest: ' — die Decorators markieren die Spalten: die Metadata deriviert und der DAL appliziert die Stamps am Write-Path by construction — Aktor inklusive.' },
         { lead: 'version', rest: ' — Optimistic Lock: zwei konkurrierende Edits konfliktieren, statt zu korrumpieren. Kein handgeschriebener Check.' },
@@ -118,9 +110,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: ': quita un mixin y el comportamiento desaparece en todas partes, junto. En otros frameworks el mismo comportamiento es boilerplate disperso en cada repositorio.',
       mono: 'firma',
       byConstr: 'por construcción',
-      winNoteA: '// ← soft-delete + restore',
-      winNoteB: '// ← stamps + version en cada escritura',
-      winNoteC: '// ← una composición distinta: + provenance del clon, nunca editable',
       facts: [
         { lead: '@AuditableField', rest: ' — los decoradores marcan las columnas: la metadata deriva y el DAL aplica los stamps en el write path por construcción — actor incluido.' },
         { lead: 'version', rest: ' — optimistic lock: dos ediciones concurrentes conflicta en lugar de corromper. Ningún check escrito a mano.' },
@@ -147,9 +136,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: ': remove um mixin e o comportamento desaparece em todo o lado, junto. Noutros frameworks o mesmo comportamento é boilerplate disperso por cada repositório.',
       mono: 'assinatura',
       byConstr: 'por construção',
-      winNoteA: '// ← soft-delete + restore',
-      winNoteB: '// ← stamps + version em cada escrita',
-      winNoteC: '// ← uma composição diferente: + provenance do clone, nunca editável',
       facts: [
         { lead: '@AuditableField', rest: ' — os decorators marcam as colunas: a metadata deriva e o DAL aplica os stamps no write path por construção — ator incluído.' },
         { lead: 'version', rest: ' — optimistic lock: duas edições concorrentes conflituam em vez de corromper. Nenhum check escrito à mão.' },
@@ -176,9 +162,6 @@ const COPY: Record<string, CopyShape> = {
       paraC: ' : retire un mixin et le comportement disparaît partout, ensemble. Dans les autres frameworks le même comportement est du boilerplate dispersé dans chaque repository.',
       mono: 'signature',
       byConstr: 'by construction',
-      winNoteA: '// ← soft-delete + restore',
-      winNoteB: '// ← stamps + version à chaque écriture',
-      winNoteC: '// ← une composition différente : + provenance du clone, jamais éditable',
       facts: [
         { lead: '@AuditableField', rest: ' — les décorateurs marquent les colonnes : la metadata dérive et le DAL applique les stamps au write path by construction — acteur inclus.' },
         { lead: 'version', rest: ' — optimistic lock : deux éditions concurrentes conflictent au lieu de corrompre. Aucun check écrit à la main.' },
@@ -220,19 +203,32 @@ const copy = COPY[lang] ?? COPY.en;
         <div class="come-chip" style="display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(56,189,248,0.3); background: rgba(56,189,248,0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #7dd3fc;"><span style="font-weight: 700;">&lt;&gt;</span>{copy.comeTitle}</div>
         <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800/50 bg-slate-950/80 shadow-2xl">
           <DocChrome path="/dal/dev/entities" />
-          <pre data-behaviors-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+          <PolyglotCodeTabs client:load id="behaviors" lang={lang}>
+<pre slot="ts" data-behaviors-pre class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
 <div style="white-space: pre;"><span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">"customer"</span>)</div>
 <div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">CustomerEntity</span> <span class="text-violet-400">extends</span></div>
-<div style="white-space: pre;">  <span class="text-amber-300">Deletable</span>(  <span class="text-slate-500">&#32;{copy.winNoteA}</span></div>
-<div style="white-space: pre;">    <span class="text-amber-300">Auditable</span>(  <span class="text-slate-500">&#32;{copy.winNoteB}</span></div>
+<div style="white-space: pre;">  <span class="text-amber-300">Deletable</span>(</div>
+<div style="white-space: pre;">    <span class="text-amber-300">Auditable</span>(</div>
 <div style="white-space: pre;">      EntityBase)) &lbrace;</div>
 <div style="white-space: pre;">  <span class="text-violet-400">@Key</span>() <span class="text-violet-400">@Column</span>(&lbrace; pgType: <span class="text-emerald-400">"uuid"</span> &rbrace;) uuid!: UUID;</div>
 <div style="white-space: pre;">  <span class="text-violet-400">@Column</span>(&lbrace; length: <span class="text-amber-400">200</span> &rbrace;) display_name!: string;</div>
 <div style="white-space: pre;">&rbrace;</div>
 <div style="white-space: pre; margin-top: 8px;"><span class="text-violet-400">@Entity</span>(<span class="text-emerald-400">"report_template"</span>)</div>
 <div style="white-space: pre;"><span class="text-violet-400">export class</span> <span class="text-sky-300">ReportTemplateEntity</span> <span class="text-violet-400">extends</span></div>
-<div style="white-space: pre;">  <span class="text-amber-300">Clonable</span>(<span class="text-amber-300">Auditable</span>(EntityBase)) &lbrace;  <span class="text-slate-500">&#32;{copy.winNoteC}</span></div>
+<div style="white-space: pre;">  <span class="text-amber-300">Clonable</span>(<span class="text-amber-300">Auditable</span>(EntityBase)) &lbrace;</div>
 </pre>
+<pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">@entity</span>(<span class="text-emerald-400">"customer"</span>, schema=<span class="text-emerald-400">"crm"</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">class</span> <span class="text-sky-300">CustomerEntity</span>(Auditable,</div>
+<div style="white-space: pre;">                    Deletable):</div>
+<div style="white-space: pre;">    uuid: UUID = key(pg_type=<span class="text-emerald-400">"uuid"</span>)</div>
+<div style="white-space: pre;">    display_name: str = column(length=<span class="text-amber-400">200</span>)</div>
+<div style="white-space: pre;"> </div>
+<div style="white-space: pre; margin-top: 8px;"><span class="text-violet-400">@entity</span>(<span class="text-emerald-400">"report_template"</span>, schema=<span class="text-emerald-400">"crm"</span>)</div>
+<div style="white-space: pre;"><span class="text-violet-400">class</span> <span class="text-sky-300">ReportTemplateEntity</span>(Auditable, Clonable):</div>
+<div style="white-space: pre;">    uuid: UUID = key(pg_type=<span class="text-emerald-400">"uuid"</span>)</div>
+</pre>
+          </PolyglotCodeTabs>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>
         <div class="mt-3" data-behaviors-flow style="position: relative; padding: 4px 0 96px;">

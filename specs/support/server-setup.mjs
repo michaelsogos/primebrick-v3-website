@@ -16,9 +16,10 @@
  * without disturbing their dev server.
  */
 
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:net';
 import { writeFileSync, rmSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { endpointFilePath } from './base-url.mjs';
 import { seedInvestorDocs } from './seed-investor-docs.mjs';
 
@@ -70,6 +71,35 @@ async function waitForServer(url, timeoutMs) {
   return false;
 }
 
+function virtiofsRoot(hostPath) {
+  const posix = hostPath.replace(/\\/g, '/');
+  const match = posix.match(/^([A-Za-z]):(.*)/);
+  return match ? `/mnt/host/${match[1].toLowerCase()}${match[2]}` : posix;
+}
+
+function websiteDevContainerRunning() {
+  const result = spawnSync('docker', ['ps', '--filter', 'name=primebrick-website-dev', '--format', '{{.Names}}'], {
+    encoding: 'utf8',
+    timeout: 5000,
+  });
+  return result.status === 0 && result.stdout.split(/\r?\n/).includes('primebrick-website-dev');
+}
+
+function seedInvestorDocsInWebsiteContainer() {
+  const workspaceRoot = resolve(process.cwd(), '..');
+  const repoInContainer = `${virtiofsRoot(workspaceRoot)}/primebrick-v3-website`;
+  const expression = 'import("./specs/support/seed-investor-docs.mjs").then(async (m) => { const r = await m.seedInvestorDocs(); console.log(JSON.stringify({ seeded: r.seeded.length, present: r.present.length })); }).catch((error) => { console.error(error); process.exit(1); });';
+  const result = spawnSync('docker', [
+    'exec', '-w', repoInContainer, 'primebrick-website-dev',
+    'node', '--experimental-strip-types', '-e', expression,
+  ], { encoding: 'utf8', timeout: 30000 });
+  if (result.error || result.status !== 0) {
+    throw new Error(`investor-docs seeding inside primebrick-website-dev failed: ${result.error?.message ?? ''}${result.stderr ?? result.stdout ?? ''}`);
+  }
+  const lastLine = result.stdout.trim().split(/\r?\n/).filter(Boolean).at(-1) ?? '{}';
+  return JSON.parse(lastLine);
+}
+
 /**
  * The canonical surface the suite can hit: every sitemap URL — self-maintaining
  * by construction (the preview variants died at dev-c canonization 2026-12-17;
@@ -96,6 +126,25 @@ export default async function setup() {
     return () => {};
   }
 
+  // Path 2 — reuse a live dev server, never disturb it.
+  const forceEphemeral = process.env.SPECS_FORCE_EPHEMERAL === '1';
+  if (!forceEphemeral && (await serves(`${DEV_DEFAULT}/en/`, 8000))) {
+    if (websiteDevContainerRunning()) {
+      const containerSeeded = seedInvestorDocsInWebsiteContainer();
+      if (containerSeeded.seeded > 0) {
+        console.log(`[server-harness] investor docs seeded inside primebrick-website-dev (${containerSeeded.seeded} objects absent, format-valid placeholders)`);
+      }
+    } else {
+      const seeded = await seedInvestorDocs();
+      if (seeded.seeded.length > 0) {
+        console.log(`[server-harness] investor docs seeded into the emulated bucket (${seeded.seeded.length} objects absent, format-valid placeholders)`);
+      }
+    }
+    suppressStaleEndpointFile();
+    console.log('[server-harness] dev server already listening on 4321 → reusing, nothing booted');
+    return () => {};
+  }
+
   // Hermeticity seeding — the investor-docs R2 objects are confidential and
   // never committed: a fresh machine (CI, a new developer) emulates an empty
   // bucket. Seeding fills ABSENCE ONLY with format-valid placeholders —
@@ -105,14 +154,6 @@ export default async function setup() {
   const seeded = await seedInvestorDocs();
   if (seeded.seeded.length > 0) {
     console.log(`[server-harness] investor docs seeded into the emulated bucket (${seeded.seeded.length} objects absent, format-valid placeholders)`);
-  }
-
-  // Path 2 — reuse a live dev server, never disturb it.
-  const forceEphemeral = process.env.SPECS_FORCE_EPHEMERAL === '1';
-  if (!forceEphemeral && (await serves(`${DEV_DEFAULT}/en/`))) {
-    suppressStaleEndpointFile();
-    console.log('[server-harness] dev server already listening on 4321 → reusing, nothing booted');
-    return () => {};
   }
 
   // Path 3 — ephemeral boot: the hermetic path (CI, fresh machine).
