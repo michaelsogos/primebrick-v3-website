@@ -46,31 +46,45 @@ const EXAMPLES: Record<string, ExampleContract> = {
     tsMarkers: ['@AuditTrail', '@Entity', 'CustomerEntity'],
     real: {
       py: ['@entity', 'audit_trail=', 'class', 'CustomerEntity', 'column('],
+      cs: ['[Entity(', '[AuditTrail]', 'CustomerEntity', '[Column('],
+      rs: ['#[entity', 'audit_trail', 'CustomerEntity', '#[column'],
     },
   },
   'zero-gen': {
     artifact: 'src/components/use-cases/dev/zero-gen-proof.astro',
     tsMarkers: ['@AuditTrail', '@Entity', 'makeServiceRoutes'],
     real: {
-      py: ['@entity', 'audit_trail=', 'class', 'CustomerEntity', 'make_service_routes', 'EntityRouteDecl(', 'EntityPermissions(', 'ServiceRoutesInput('],
+      py: ['@entity', 'audit_trail=', 'class', 'CustomerEntity', 'make_service_routes', 'EntityRouteDecl(', 'EntityPermissions(', 'ServiceRoutesInput(', 'ServiceInfo'],
+      cs: ['[Entity(', '[AuditTrail]', 'CustomerEntity'],
+      rs: ['#[entity', 'audit_trail', 'CustomerEntity'],
     },
   },
   'entity-fe': {
     artifact: 'src/components/use-cases/dev/entity-fe-proof.astro',
     tsMarkers: ['@Cached', '@SequenceField', '@IanaOf', 'writeMode'],
     real: {
-      py: ['@entity', 'Clonable', 'sequence=', 'js_type=', 'write_once=', 'iana_of='],
+      py: ['@entity', 'Clonable', 'sequence=', '"step"', 'js_type=', 'write_once=', 'iana_of='],
+      cs: ['[SequenceField(', '[IanaOf(', 'WriteMode'],
+      rs: ['sequence_field', 'iana_of', 'write_mode'],
     },
   },
   relatability: {
     artifact: 'src/components/use-cases/dev/relatability-proof.astro',
     tsMarkers: ['@ForeignKey', '@Ref'],
-    real: {},
+    real: {
+      py: ['ref_entity='],
+      cs: ['[Ref(', '[ForeignKey('],
+      rs: ['ref_entity'],
+    },
   },
   'ref-display': {
     artifact: 'src/components/use-cases/dev/ref-proof.astro',
     tsMarkers: ['@Relation', '@Ref'],
-    real: {},
+    real: {
+      py: ['ref_entity=', 'CustomerLinkEntity'],
+      cs: ['[Ref(', 'CustomerLinkEntity'],
+      rs: ['ref_entity', 'CustomerLinkEntity'],
+    },
   },
   cascade: {
     artifact: 'src/components/use-cases/dev/cascade-proof.astro',
@@ -80,13 +94,19 @@ const EXAMPLES: Record<string, ExampleContract> = {
   'data-protection': {
     artifact: 'src/components/use-cases/dev/data-protection-proof.astro',
     tsMarkers: ['@FieldSecured', 'personal_data', 'hot'],
-    real: {},
+    real: {
+      py: ['field_secured=', 'secured_hot=', 'personal_data='],
+      cs: ['[FieldSecured(', 'PersonalData'],
+      rs: ['field_secured', 'personal_data'],
+    },
   },
   'iana-write-once': {
     artifact: 'src/components/use-cases/dev/iana-proof.astro',
     tsMarkers: ['@IanaOf', 'writeMode', 'jsType'],
     real: {
       py: ['@entity', 'js_type=', 'iana_of=', 'write_once='],
+      cs: ['[IanaOf(', 'WriteMode'],
+      rs: ['iana_of', 'write_mode'],
     },
   },
   behaviors: {
@@ -94,6 +114,8 @@ const EXAMPLES: Record<string, ExampleContract> = {
     tsMarkers: ['Deletable', 'Auditable', 'Clonable'],
     real: {
       py: ['@entity', 'Auditable', 'Deletable', 'Clonable'],
+      cs: ['[AuditableField(', '[DeletableField', '[CloneField'],
+      rs: ['auditable', 'deletable', 'clone_field'],
     },
   },
   caching: {
@@ -111,13 +133,18 @@ const EXAMPLES: Record<string, ExampleContract> = {
   'events-config': {
     artifact: 'src/components/use-cases/dev/events-proof.astro',
     tsMarkers: ['events', 'except'],
-    real: {},
+    real: {
+      py: ['wire_entity_events('],
+      cs: ['EventsDisabled', 'EventsExcept'],
+      rs: ['make_nats_entity_event_port('],
+    },
   },
   'sse-route': {
     artifact: 'src/components/use-cases/dev/sse-proof.astro',
     tsMarkers: ['streaming', 'sse'],
     real: {
       py: ['RpcRoute', 'ctx[', 'streaming=', 'close'],
+      rs: ['RpcRoute::new', 'streaming('],
     },
   },
   'typed-errors': {
@@ -125,17 +152,25 @@ const EXAMPLES: Record<string, ExampleContract> = {
     tsMarkers: ['throw new', 'ValidationError'],
     real: {
       py: ['raise', 'ValidationError', 'recalculate_credit'],
+      rs: ['ValidationError', 'internal_code'],
     },
   },
   'mfa-delete-hook': {
     artifact: 'src/components/use-cases/dev/mfa-stepup-proof.astro',
     tsMarkers: ['requireMfaStepUp', 'delete'],
-    real: {},
+    real: {
+      py: ['RpcRoute', 'mfa=', 'target_resource'],
+      rs: ['RpcRoute::new', '.mfa('],
+    },
   },
   writemode: {
     artifact: 'src/components/use-cases/dev/writemode-proof.astro',
     tsMarkers: ['writeMode', 'only', 'once'],
-    real: {},
+    real: {
+      py: ['write_once='],
+      cs: ['WriteMode', 'only', 'once'],
+      rs: ['write_mode', 'only', 'once'],
+    },
   },
   's3-client': {
     artifact: 'src/components/use-cases/dev/s3-proof.astro',
@@ -402,9 +437,9 @@ describe('polyglot comparison — seven-language SSR contract', () => {
       }
     }
     expect(counts.ts, 'ts loses its perfect score — the s3 vendor panel died').toEqual({ real: 16, coming_soon: 1 });
-    expect(counts.py).toEqual({ real: 8, coming_soon: 9 });
-    expect(counts.cs, 'no real csharp panel exists after the vendor death').toEqual({ real: 0, coming_soon: 17 });
-    expect(counts.rs).toEqual({ real: 0, coming_soon: 17 });
+    expect(counts.py).toEqual({ real: 14, coming_soon: 3 });
+    expect(counts.cs, 'csharp declaration panels are real where attributes exist').toEqual({ real: 10, coming_soon: 7 });
+    expect(counts.rs).toEqual({ real: 13, coming_soon: 4 });
     expect(counts.go).toEqual({ real: 0, coming_soon: 17 });
     expect(counts.java).toEqual({ real: 0, coming_soon: 17 });
     expect(counts.kt).toEqual({ real: 0, coming_soon: 17 });

@@ -262,7 +262,8 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">    uuid: UUID = key(pg_type=<span class="text-emerald-400">"uuid"</span>)</div>
 <div style="white-space: pre;">    code: str = column(</div>
 <div style="white-space: pre;">        length=<span class="text-amber-400">20</span>, nullable=<span class="text-amber-400">False</span>, unique=<span class="text-amber-400">True</span>,</div>
-<div style="white-space: pre;">        sequence=&lbrace;<span class="text-emerald-400">"pattern"</span>: <span class="text-emerald-400">"CUST-&lbrace;seq:5&rbrace;"</span>&rbrace;,</div>
+<div style="white-space: pre;">        sequence=&lbrace;<span class="text-emerald-400">"pattern"</span>: <span class="text-emerald-400">"CUST-&lbrace;seq:5&rbrace;"</span>,</div>
+<div style="white-space: pre;">            <span class="text-emerald-400">"step"</span>: <span class="text-amber-400">1</span>, <span class="text-emerald-400">"start"</span>: <span class="text-amber-400">1</span>&rbrace;,</div>
 <div style="white-space: pre;">    )</div>
 <div style="white-space: pre;">    onboarding_at: datetime | None = column(</div>
 <div style="white-space: pre;">        nullable=<span class="text-amber-400">True</span>, js_type=<span class="text-emerald-400">"instant"</span>, write_once=<span class="text-amber-400">True</span></div>
@@ -271,6 +272,49 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">        length=<span class="text-amber-400">100</span>, nullable=<span class="text-amber-400">True</span>,</div>
 <div style="white-space: pre;">        write_once=<span class="text-amber-400">True</span>, iana_of=<span class="text-emerald-400">"onboarding_at"</span>,</div>
 <div style="white-space: pre;">    )</div>
+</pre>
+          <pre slot="cs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;">[AuditTrail]</div>
+<div style="white-space: pre;">[Entity(<span class="text-emerald-400">"customers"</span>, Schema = <span class="text-emerald-400">"crm"</span>)]</div>
+<div style="white-space: pre;">public sealed class CustomerEntity</div>
+<div style="white-space: pre;">&lbrace;</div>
+<div style="white-space: pre;">  [Key]</div>
+<div style="white-space: pre;">  [Column(PgType = <span class="text-emerald-400">"uuid"</span>, Nullable = false)]</div>
+<div style="white-space: pre;">  public string uuid &lbrace; get; set; &rbrace; = <span class="text-emerald-400">""</span>;</div>
+<div style="white-space: pre;">  [Unique]</div>
+<div style="white-space: pre;">  [SequenceField(<span class="text-emerald-400">"CUST-&lbrace;seq:5&rbrace;"</span>,</div>
+<div style="white-space: pre;">      Step = <span class="text-emerald-400">"1"</span>, Start = <span class="text-emerald-400">"1"</span>)]</div>
+<div style="white-space: pre;">  [Column(Length = 20, Nullable = false)]</div>
+<div style="white-space: pre;">  public string code &lbrace; get; set; &rbrace; = <span class="text-emerald-400">""</span>;</div>
+<div style="white-space: pre;">  [Column(Nullable = true, JsType = <span class="text-emerald-400">"instant"</span>,</div>
+<div style="white-space: pre;">      WriteMode = <span class="text-emerald-400">"once"</span>)]</div>
+<div style="white-space: pre;">  public DateTime? onboarding_at &lbrace; get; set; &rbrace;</div>
+<div style="white-space: pre;">  [IanaOf(<span class="text-emerald-400">"onboarding_at"</span>)]</div>
+<div style="white-space: pre;">  [Column(Length = 100, Nullable = true,</div>
+<div style="white-space: pre;">      WriteMode = <span class="text-emerald-400">"once"</span>)]</div>
+<div style="white-space: pre;">  public string? onboarding_time_zone &lbrace; get; set; &rbrace;</div>
+<div style="white-space: pre;">&rbrace;</div>
+</pre>
+          <pre slot="rs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">#[entity</span>(table = <span class="text-emerald-400">"customers"</span>, schema = <span class="text-emerald-400">"crm"</span>,</div>
+<div style="white-space: pre;">         auditable, deletable, audit_trail)]</div>
+<div style="white-space: pre;">pub struct CustomerEntity &lbrace;</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[key</span>]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[column</span>(pg_type = <span class="text-emerald-400">"uuid"</span>)]</div>
+<div style="white-space: pre;">  pub uuid: String,</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[unique</span>]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[sequence_field</span>(pattern = <span class="text-emerald-400">"CUST-&lbrace;seq:5&rbrace;"</span>,</div>
+<div style="white-space: pre;">                   step = 1, start = 1)]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[column</span>(length = 20, nullable = false)]</div>
+<div style="white-space: pre;">  pub code: String,</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[column</span>(pg_type = <span class="text-emerald-400">"timestamptz"</span>,</div>
+<div style="white-space: pre;">           nullable = true, write_mode = <span class="text-emerald-400">"once"</span>)]</div>
+<div style="white-space: pre;">  pub onboarding_at: Option&lt;String&gt;,</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[iana_of</span>(<span class="text-emerald-400">"onboarding_at"</span>)]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[column</span>(length = 100, nullable = true,</div>
+<div style="white-space: pre;">           write_mode = <span class="text-emerald-400">"once"</span>)]</div>
+<div style="white-space: pre;">  pub onboarding_time_zone: Option&lt;String&gt;,</div>
+<div style="white-space: pre;">&rbrace;</div>
 </pre>
           </PolyglotCodeTabs>
         </div>

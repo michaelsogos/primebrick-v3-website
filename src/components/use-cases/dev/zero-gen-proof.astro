@@ -248,9 +248,37 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">]</div>
 <div style="white-space: pre; margin-top: 8px;">route_handler = <span class="text-amber-300">make_service_routes</span>(</div>
 <div style="white-space: pre;">    <span class="text-amber-300">ServiceRoutesInput(</span></div>
-<div style="white-space: pre;">        entities=customer_entity_decls, …</div>
+<div style="white-space: pre;">        info=<span class="text-amber-300">ServiceInfo</span>(title=<span class="text-emerald-400">"crm"</span>,</div>
+<div style="white-space: pre;">            version=<span class="text-emerald-400">"1"</span>),</div>
+<div style="white-space: pre;">        schemas=[<span class="text-emerald-400">"crm"</span>],</div>
+<div style="white-space: pre;">        entities=customer_entity_decls,</div>
 <div style="white-space: pre;">    )</div>
 <div style="white-space: pre;">)</div>
+</pre>
+          <pre slot="cs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;">using PrimeBrick.Dal.Pg;</div>
+<div style="white-space: pre;">[AuditTrail]</div>
+<div style="white-space: pre;">[Entity(<span class="text-emerald-400">"customer"</span>, Schema = <span class="text-emerald-400">"crm"</span>)]</div>
+<div style="white-space: pre;">public sealed class CustomerEntity</div>
+<div style="white-space: pre;">&lbrace;</div>
+<div style="white-space: pre;">  [Key]</div>
+<div style="white-space: pre;">  [Column(PgType = <span class="text-emerald-400">"uuid"</span>, Nullable = false)]</div>
+<div style="white-space: pre;">  public string uuid &lbrace; get; set; &rbrace; = <span class="text-emerald-400">""</span>;</div>
+<div style="white-space: pre;">  [Column(Length = 200, Nullable = false)]</div>
+<div style="white-space: pre;">  public string display_name &lbrace; get; set; &rbrace; = <span class="text-emerald-400">""</span>;</div>
+<div style="white-space: pre;">&rbrace;</div>
+</pre>
+          <pre slot="rs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;">use primebrick_dal_pg::entity;</div>
+<div style="white-space: pre;"><span class="text-violet-400">#[entity</span>(table = <span class="text-emerald-400">"customer"</span>, schema = <span class="text-emerald-400">"crm"</span>,</div>
+<div style="white-space: pre;">         auditable, deletable, audit_trail)]</div>
+<div style="white-space: pre;">pub struct CustomerEntity &lbrace;</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[key</span>]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[column</span>(pg_type = <span class="text-emerald-400">"uuid"</span>)]</div>
+<div style="white-space: pre;">  pub uuid: String,</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[column</span>(length = 200, nullable = false)]</div>
+<div style="white-space: pre;">  pub display_name: String,</div>
+<div style="white-space: pre;">&rbrace;</div>
 </pre>
           </PolyglotCodeTabs>
         </div>

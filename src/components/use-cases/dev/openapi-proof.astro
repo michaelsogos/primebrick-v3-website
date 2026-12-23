@@ -208,9 +208,11 @@ const copy = iconifyAI(COPY[lang] ?? COPY.en);
 <div style="white-space: pre;">    notes: str | None = column(nullable=<span class="text-amber-400">True</span>)</div>
 <div style="white-space: pre; margin-top: 8px;">make_service_routes(</div>
 <div style="white-space: pre;">    <span class="text-amber-300">ServiceRoutesInput(</span></div>
+<div style="white-space: pre;">        info=<span class="text-amber-300">ServiceInfo</span>(title=<span class="text-emerald-400">"crm"</span>,</div>
+<div style="white-space: pre;">            version=<span class="text-emerald-400">"1"</span>),</div>
+<div style="white-space: pre;">        schemas=[<span class="text-emerald-400">"crm"</span>],</div>
 <div style="white-space: pre;">        entities=customer_entity_decls,</div>
 <div style="white-space: pre;">        rpc=customer_rpc_routes,</div>
-<div style="white-space: pre;">        …</div>
 <div style="white-space: pre;">    )</div>
 <div style="white-space: pre;">)</div>
 </pre>
