@@ -120,7 +120,7 @@ const acts = [
       <p class="team-link"><a href={`/${langCode}/team-bricks/`}>{h2.squadKicker} →</a></p>
 
       <section class="chapter" style="--brick:#f59e0b">
-        <div class="scenario" aria-hidden="true"><img src="/scenarios/city.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">01</p>
+        <div class="scenario" aria-hidden="true"><img src="/scenarios/story1.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">01</p>
         <p class="act-kicker">{t.aloneware.badge}</p>
         <WordReveal client:visible text={t.aloneware.title} />
         <p class="chapter-text">{t.aloneware.text}</p>
@@ -137,7 +137,7 @@ const acts = [
       </section>
 
       <section class="chapter chapter-flip" style="--brick:#38bdf8">
-        <div class="scenario" aria-hidden="true"><img src="/scenarios/neural.webp" alt="" width="512" height="591" loading="lazy" /></div>
+        <div class="scenario" aria-hidden="true"><img src="/scenarios/story2.webp" alt="" width="512" height="591" loading="lazy" /></div>
         <p class="chapter-num">02</p>
         <p class="act-kicker">{t.aiNative.badge}</p>
         <h2 class="chapter-title">{t.aiNative.title}</h2>
@@ -150,7 +150,7 @@ const acts = [
       </section>
 
       <section class="chapter" style="--brick:#2563eb">
-        <div class="scenario" aria-hidden="true"><img src="/scenarios/city.webp" alt="" width="512" height="591" loading="lazy" /></div>
+        <div class="scenario" aria-hidden="true"><img src="/scenarios/story3.webp" alt="" width="512" height="591" loading="lazy" /></div>
         <p class="chapter-num">03</p>
         <p class="act-kicker">{h2.playgroundKicker}</p>
         <h2 class="chapter-title">{h2.playgroundTitle}</h2>
@@ -168,7 +168,7 @@ const acts = [
       </section>
 
       <section class="chapter" style="--brick:#10b981">
-        <div class="scenario" aria-hidden="true"><img src="/scenarios/fortress.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">04</p>
+        <div class="scenario" aria-hidden="true"><img src="/scenarios/story4.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">04</p>
         <p class="act-kicker">{h2.evidenceTitle}</p>
         <h2 class="chapter-title">{t.securityCompliance.title}</h2>
         <p class="chapter-text">{h2.evidenceText}</p>
@@ -181,7 +181,7 @@ const acts = [
       </section>
 
       <section class="chapter chapter-flip" style="--brick:#14b8a6">
-        <div class="scenario" aria-hidden="true"><img src="/scenarios/island.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">05</p>
+        <div class="scenario" aria-hidden="true"><img src="/scenarios/story4.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">05</p>
         <p class="act-kicker">{t.multicloud.badge}</p>
         <h2 class="chapter-title">{t.multicloud.title}</h2>
         <p class="chapter-text">{t.multicloud.text}</p>
@@ -248,6 +248,17 @@ const acts = [
       }
       .chapter-flip .chapter-num { right: auto; left: 3vw; }
       .chapter > * { position: relative; z-index: 1; }
+      .chapter::before {
+        content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: min(58rem, 72%);
+        background: rgba(255,255,255,0.94);
+        clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+      }
+      .chapter-flip::before { left: auto; right: 0; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
+      .chapter .chapter-title, .chapter .punchline, .chapter .evidence-row h3, .chapter .evidence-big { color: #0b1226; }
+      .chapter .chapter-text, .chapter .evidence-row p { color: #334155; }
+      .chapter .evidence-row a { color: #64748b; }
+      .chapter { color: #0b1226; }
+      @media (max-width: 760px) { .chapter::before { width: 100%; clip-path: none; background: rgba(255,255,255,0.9); } }
       .scenario { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
       .scenario::before {
         content: ""; position: absolute; inset: -20%;
@@ -257,7 +268,7 @@ const acts = [
       }
       .scenario img {
         position: absolute; inset: -12% 0; width: 100%; height: 124%;
-        object-fit: cover; opacity: 0.85;
+        object-fit: cover; opacity: 1;
       }
       .scenario::after {
         content: ""; position: absolute; inset: 0;
