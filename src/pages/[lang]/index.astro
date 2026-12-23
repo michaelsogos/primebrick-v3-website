@@ -32,24 +32,30 @@ const investorsHref = `/${langCode}/investors/`;
 // 2026-12-23). Copy is reused from the ratified classic-home sections so
 // every locale stays complete; presentation is new.
 const BRICK_META = [
-  { name: 'Identity', color: '#38bdf8', paths: ['M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z', 'm9 12 2 2 4-4'] },
-  { name: 'Backoffice', color: '#818cf8', paths: ['M3 3h7v7H3z', 'M14 3h7v7h-7z', 'M14 14h7v7h-7z', 'M3 14h7v7H3z'] },
-  { name: 'AI', color: '#c084fc', paths: ['M12 3l1.9 5.8L19.7 10l-5.8 1.9L12 17.7l-1.9-5.8L4.3 10l5.8-1.2z', 'M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z'] },
-  { name: 'Audit', color: '#fbbf24', paths: ['M8 21h8', 'M12 17v4', 'M7 4h10v6a5 5 0 0 1-10 0z', 'M7 6H4a2 2 0 0 0 2 4h1', 'M17 6h3a2 2 0 0 1-2 4h-1'] },
-  { name: 'Data', color: '#34d399', paths: ['M12 8c4.97 0 9-1.34 9-3s-4.03-3-9-3-9 1.34-9 3 4.03 3 9 3z', 'M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5', 'M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3'] },
-  { name: 'Storage', color: '#2dd4bf', paths: ['M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z', 'm3.3 7 8.7 5 8.7-5', 'M12 22V12'] },
-  { name: 'Security', color: '#fb7185', paths: ['m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4'] },
+  { name: 'Camelot', color: '#3b82f6', img: '/bricks/camelot.webp' },
+  { name: 'Lancelot', color: '#a855f7', img: '/bricks/lancelot.webp' },
+  { name: 'Avalon', color: '#14b8a6', img: '/bricks/avalon.webp' },
+  { name: 'Nimue', color: '#6366f1', img: '/bricks/nimue.webp' },
+  { name: 'Chancellor', color: '#38bdf8', img: '/bricks/chancellor.webp' },
+  { name: 'Herald', color: '#f59e0b', img: '/bricks/herald.webp' },
+  { name: 'Kay', color: '#ef4444', img: '/bricks/kay.webp' },
+  { name: 'Galahad', color: '#eab308', img: '/bricks/galahad.webp' },
+  { name: 'Bedivere', color: '#10b981', img: '/bricks/bedivere.webp' },
+  { name: 'Blaise', color: '#d97706', img: '/bricks/blaise.webp' },
 ];
 const bricks = BRICK_META.map((b, i) => ({ ...b, role: h2.brickRole[i] }));
 
 const acts = [
-  { ...bricks[0], title: t.bricks.cards[0].title, text: t.security.text, points: t.security.cards.map((c) => c.title) },
-  { ...bricks[1], title: t.story.frames[1].title, text: t.story.frames[1].text, points: [t.bricks.cards[2].text, t.vp.cards[2].title, t.vp.cards[1].title] },
-  { ...bricks[2], title: t.aiNative.title, text: t.aiNative.text, points: t.aiNative.cards.map((c) => c.title) },
-  { ...bricks[3], title: t.story.frames[3].title, text: t.gdpr.text, points: t.gdpr.cards.map((c) => c.title) },
-  { ...bricks[4], title: t.postgres.title, text: t.postgres.text, points: [t.bricks.cards[1].text, t.multicloud.title, t.stats.lockin] },
-  { ...bricks[5], title: t.s3.title, text: t.s3.text, points: t.s3.cards.slice(0, 4).map((c) => c.title) },
-  { ...bricks[6], title: t.fle.title, text: t.kms.text, points: [t.fle.cards[1].title, t.kms.cards[2].title, t.securityPosture.title] },
+  { ...bricks[0], title: t.story.frames[0].title, text: t.story.frames[0].text, points: [t.bricks.cards[2].title, t.bricks.cards[4].title, t.multicloud.title] },
+  { ...bricks[1], title: t.bricks.cards[0].title, text: t.security.text, points: t.security.cards.map((c) => c.title) },
+  { ...bricks[2], title: t.postgres.title, text: t.s3.text, points: [t.bricks.cards[1].text, t.s3.cards[0].title, t.stats.lockin] },
+  { ...bricks[3], title: t.aiNative.title, text: t.aiNative.text, points: t.aiNative.cards.map((c) => c.title) },
+  { ...bricks[4], title: t.story.frames[3].title, text: t.gdpr.text, points: t.gdpr.cards.map((c) => c.title) },
+  { ...bricks[5], title: t.collaboration.title, text: t.collaboration.text, points: t.collaboration.cards.slice(0, 4).map((c) => c.title) },
+  { ...bricks[6], title: t.modularity.title, text: t.modularity.text, points: [t.vp.cards[2].title, t.vp.cards[3].title, t.bricks.cards[5].title] },
+  { ...bricks[7], title: t.fle.title, text: t.kms.text, points: [t.fle.cards[1].title, t.kms.cards[2].title, t.securityPosture.title] },
+  { ...bricks[8], title: h2.bedivereTitle, text: h2.bedivereText, points: [t.securityCompliance.title, t.accessibility.title, t.gdpr.title] },
+  { ...bricks[9], title: h2.blaiseTitle, text: h2.blaiseText, points: ['CSV · XLSX · DOCX', 'PPTX · PDF · MJML', 'OpenDocument · OpenXML'] },
 ];
 ---
 
@@ -115,11 +121,8 @@ const acts = [
         <div class="mx-auto max-w-5xl">
           {acts.map((act, i) => (
             <article class="act" style={`--brick: ${act.color}; top: ${84 + i * 10}px; z-index: ${i + 1};`}>
-              <div class="act-hex" aria-hidden="true">
-                <svg viewBox="0 0 100 100"><polygon points="50,3 91,26.5 91,73.5 50,97 9,73.5 9,26.5" /></svg>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="act-glyph">
-                  {act.paths.map((d) => <path d={d} />)}
-                </svg>
+              <div class="act-hex">
+                <img src={act.img} alt={act.name} width="512" height="512" loading="lazy" />
               </div>
               <div>
                 <p class="act-kicker">{act.name} · {act.role}</p>
@@ -235,16 +238,8 @@ const acts = [
           #0a1120;
         box-shadow: 0 -18px 50px rgba(2, 6, 17, 0.75);
       }
-      .act-hex { position: relative; width: 104px; height: 104px; color: var(--brick); flex-shrink: 0; }
-      .act-hex > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
-      .act-hex polygon {
-        fill: color-mix(in srgb, var(--brick) 13%, #0b1220);
-        stroke: var(--brick); stroke-width: 1.6;
-      }
-      .act-glyph {
-        position: absolute; left: 50%; top: 50%; width: 40px; height: 40px;
-        transform: translate(-50%, -50%);
-      }
+      .act-hex { position: relative; width: 168px; height: 168px; flex-shrink: 0; }
+      .act-hex img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block; }
       .act-kicker {
         text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.72rem;
         font-weight: 700; color: var(--brick, #38bdf8); margin-bottom: 0.8rem;
@@ -275,7 +270,7 @@ const acts = [
       .door-arrow { color: #38bdf8; font-size: 1.3rem; margin-top: auto; }
       @media (max-width: 640px) {
         .act { grid-template-columns: 1fr; min-height: 0; }
-        .act-hex { width: 76px; height: 76px; }
+        .act-hex { width: 128px; height: 128px; }
       }
       @media (prefers-reduced-motion: reduce) {
         .act { position: static; min-height: 0; margin-bottom: 1.5rem; }
