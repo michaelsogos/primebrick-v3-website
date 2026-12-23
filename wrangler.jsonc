@@ -14,5 +14,18 @@
   ],
   "observability": {
     "enabled": true
+  },
+  // Worker Previews (branch previews, e.g. develop): isolated settings.
+  // Previews do NOT inherit production bindings/secrets — INVESTOR_DOCS
+  // and the API secrets stay production-only, so investor/contact APIs
+  // fail closed on Preview URLs by design. Assets stay top-level:
+  // `wrangler preview` uploads the branch's own dist/client.
+  "previews": {
+    "vars": {
+      "ENVIRONMENT": "preview"
+    },
+    "observability": {
+      "enabled": true
+    }
   }
 }

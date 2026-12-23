@@ -17,7 +17,8 @@
     "test:static": "vitest run",
     "test:e2e": "playwright test",
     "build:full": "pnpm install && pnpm run build",
-    "deploy": "pnpm run build && wrangler deploy"
+    "deploy": "pnpm run build && wrangler deploy",
+    "deploy:preview": "pnpm run build && wrangler preview"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.9",
@@ -33,7 +34,7 @@
     "thesvg": "3.2.5",
     "typescript": "6.0.3",
     "vitest": "5.1.2",
-    "wrangler": "4.110.0"
+    "wrangler": "4.177.0"
   },
   "dependencies": {
     "@visulima/disposable-email-domains": "2.0.42",
