@@ -12,7 +12,7 @@ describe('hex-squad home — squad, parallax acts, playground', () => {
     const src = read('src/pages/[lang]/index.astro');
     expect(src).toContain('HexSquad');
     expect(src).toContain('SchemaPlayground');
-    expect(src).toContain("class=\"act\"");
+    expect(src).toContain("act-ghost"); expect(src).toContain("clip-path: polygon");
     expect(src).toContain('position: sticky');
     expect(src).toContain('prefers-reduced-motion');
   });
