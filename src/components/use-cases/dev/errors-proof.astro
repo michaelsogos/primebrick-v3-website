@@ -151,9 +151,9 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">&rbrace;</div>
 </pre>
             <pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-violet-400">def</span> <span class="text-sky-300">recalculate_credit</span>(input):</div>
-<div style="white-space: pre;">    <span class="text-violet-400">if</span> input[<span class="text-emerald-400">"credit_limit"</span>] &lt; <span class="text-amber-300">0</span>:</div>
-<div style="white-space: pre;">        <span class="text-violet-400">raise</span> <span class="text-sky-300">ValidationError</span>(</div>
+<div style="white-space: pre;"><span class="text-violet-400">def</span> recalculate_credit(input):</div>
+<div style="white-space: pre;">    if input[<span class="text-emerald-400">"credit_limit"</span>] &lt; <span class="text-amber-400">0</span>:</div>
+<div style="white-space: pre;">        <span class="text-violet-400">raise</span> <span class="text-amber-300">ValidationError</span>(</div>
 <div style="white-space: pre;">            <span class="text-emerald-400">"credit_limit deve essere positivo"</span>,</div>
 <div style="white-space: pre;">            <span class="text-emerald-400">"CREDIT_LIMIT_NEGATIVE"</span>,</div>
 <div style="white-space: pre;">            &lbrace;<span class="text-emerald-400">"issues"</span>: [&lbrace;<span class="text-emerald-400">"path"</span>: <span class="text-emerald-400">"credit_limit"</span>, <span class="text-emerald-400">"code"</span>: <span class="text-emerald-400">"min"</span>&rbrace;]&rbrace;,</div>
@@ -161,13 +161,13 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">    ...</div>
 </pre>
           <pre slot="rs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;">return Err(RouterError::Validation(</div>
+<div style="white-space: pre;"><span class="text-violet-400">return</span> <span class="text-amber-300">Err</span>(<span class="text-amber-300">RouterError</span>::<span class="text-amber-300">Validation</span>(</div>
 <div style="white-space: pre;">  ValidationError &lbrace;</div>
 <div style="white-space: pre;">    message: <span class="text-emerald-400">"credit_limit deve essere positivo"</span></div>
 <div style="white-space: pre;">      .to_string(),</div>
 <div style="white-space: pre;">    internal_code:</div>
 <div style="white-space: pre;">      <span class="text-emerald-400">"CREDIT_LIMIT_NEGATIVE"</span>.to_string(),</div>
-<div style="white-space: pre;">    extra: None,</div>
+<div style="white-space: pre;">    extra: <span class="text-amber-400">None</span>,</div>
 <div style="white-space: pre;">  &rbrace;,</div>
 <div style="white-space: pre;">));</div>
 </pre>
