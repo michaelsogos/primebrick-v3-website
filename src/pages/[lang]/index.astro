@@ -33,15 +33,15 @@ const investorsHref = `/${langCode}/investors/`;
 // 2026-12-23). Copy is reused from the ratified classic-home sections so
 // every locale stays complete; presentation is new.
 const BRICK_META = [
-  { name: 'Camelot', color: '#3b82f6', img: '/bricks/camelot.webp' },
+  { name: 'Camelot', color: '#3b82f6', img: '/scenarios/city.webp' },
   { name: 'Lancelot', color: '#a855f7', img: '/bricks/lancelot.webp' },
-  { name: 'Avalon', color: '#14b8a6', img: '/bricks/avalon.webp' },
-  { name: 'Nimue', color: '#6366f1', img: '/bricks/nimue.webp' },
-  { name: 'Chancellor', color: '#38bdf8', img: '/bricks/chancellor.webp' },
+  { name: 'Avalon', color: '#14b8a6', img: '/scenarios/island.webp' },
+  { name: 'Nimue', color: '#6366f1', img: '/scenarios/neural.webp' },
+  { name: 'Chancellor', color: '#38bdf8', img: '/scenarios/city.webp' },
   { name: 'Herald', color: '#f59e0b', img: '/bricks/herald.webp' },
   { name: 'Kay', color: '#ef4444', img: '/bricks/kay.webp' },
   { name: 'Galahad', color: '#eab308', img: '/bricks/galahad.webp' },
-  { name: 'Bedivere', color: '#10b981', img: '/bricks/bedivere.webp' },
+  { name: 'Bedivere', color: '#10b981', img: '/scenarios/fortress.webp' },
   { name: 'Blaise', color: '#d97706', img: '/bricks/blaise.webp' },
 ];
 const bricks = BRICK_META.map((b, i) => ({ ...b, role: h2.brickRole[i] }));
@@ -120,7 +120,7 @@ const acts = [
       <p class="team-link"><a href={`/${langCode}/team-bricks/`}>{h2.squadKicker} →</a></p>
 
       <section class="chapter" style="--brick:#f59e0b">
-        <div class="scenario" aria-hidden="true"><img src="/bricks/chancellor.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">01</p>
+        <div class="scenario" aria-hidden="true"><img src="/scenarios/city.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">01</p>
         <p class="act-kicker">{t.aloneware.badge}</p>
         <WordReveal client:visible text={t.aloneware.title} />
         <p class="chapter-text">{t.aloneware.text}</p>
@@ -137,7 +137,7 @@ const acts = [
       </section>
 
       <section class="chapter chapter-flip" style="--brick:#38bdf8">
-        <div class="scenario" aria-hidden="true"><img src="/bricks/nimue.webp" alt="" width="512" height="591" loading="lazy" /></div>
+        <div class="scenario" aria-hidden="true"><img src="/scenarios/neural.webp" alt="" width="512" height="591" loading="lazy" /></div>
         <p class="chapter-num">02</p>
         <p class="act-kicker">{t.aiNative.badge}</p>
         <h2 class="chapter-title">{t.aiNative.title}</h2>
@@ -150,7 +150,7 @@ const acts = [
       </section>
 
       <section class="chapter" style="--brick:#2563eb">
-        <div class="scenario" aria-hidden="true"><img src="/bricks/camelot.webp" alt="" width="512" height="591" loading="lazy" /></div>
+        <div class="scenario" aria-hidden="true"><img src="/scenarios/city.webp" alt="" width="512" height="591" loading="lazy" /></div>
         <p class="chapter-num">03</p>
         <p class="act-kicker">{h2.playgroundKicker}</p>
         <h2 class="chapter-title">{h2.playgroundTitle}</h2>
@@ -168,7 +168,7 @@ const acts = [
       </section>
 
       <section class="chapter" style="--brick:#10b981">
-        <div class="scenario" aria-hidden="true"><img src="/bricks/bedivere.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">04</p>
+        <div class="scenario" aria-hidden="true"><img src="/scenarios/fortress.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">04</p>
         <p class="act-kicker">{h2.evidenceTitle}</p>
         <h2 class="chapter-title">{t.securityCompliance.title}</h2>
         <p class="chapter-text">{h2.evidenceText}</p>
@@ -181,7 +181,7 @@ const acts = [
       </section>
 
       <section class="chapter chapter-flip" style="--brick:#14b8a6">
-        <div class="scenario" aria-hidden="true"><img src="/bricks/avalon.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">05</p>
+        <div class="scenario" aria-hidden="true"><img src="/scenarios/island.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">05</p>
         <p class="act-kicker">{t.multicloud.badge}</p>
         <h2 class="chapter-title">{t.multicloud.title}</h2>
         <p class="chapter-text">{t.multicloud.text}</p>
@@ -256,11 +256,18 @@ const acts = [
         mask-image: radial-gradient(70% 70% at 78% 30%, #000, transparent);
       }
       .scenario img {
-        position: absolute; right: -6vw; top: 50%; translate: 0 -50%;
-        width: min(58vw, 760px); height: auto; opacity: 0.34;
-        filter: drop-shadow(0 0 90px color-mix(in srgb, var(--brick) 55%, transparent));
+        position: absolute; inset: -12% 0; width: 100%; height: 124%;
+        object-fit: cover; opacity: 0.62;
       }
-      .chapter-flip .scenario img { right: auto; left: -6vw; }
+      .scenario::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(100deg, rgba(5,9,20,0.92) 8%, rgba(5,9,20,0.55) 46%, rgba(5,9,20,0.18) 78%),
+                    linear-gradient(180deg, rgba(5,9,20,0.55), transparent 30%, transparent 68%, rgba(5,9,20,0.8));
+      }
+      .chapter-flip .scenario::after {
+        background: linear-gradient(260deg, rgba(5,9,20,0.92) 8%, rgba(5,9,20,0.55) 46%, rgba(5,9,20,0.18) 78%),
+                    linear-gradient(180deg, rgba(5,9,20,0.55), transparent 30%, transparent 68%, rgba(5,9,20,0.8));
+      }
       .chapter-flip .scenario::before { mask-image: radial-gradient(70% 70% at 22% 30%, #000, transparent); }
       .skeleton {
         margin-top: 3.4rem; max-width: 66rem; display: grid; grid-template-columns: 150px 1fr 170px;
