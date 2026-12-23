@@ -7,6 +7,7 @@ import GitHubCTAButton from '../../components/svelte/GitHubCTAButton.svelte';
 import HexSquad from '../../components/svelte/HexSquad.svelte';
 import SchemaPlayground from '../../components/svelte/SchemaPlayground.svelte';
 import Nav from '../../components/astro/Nav.astro';
+import TopBanner from '../../components/astro/TopBanner.astro';
 import Footer from '../../components/astro/Footer.astro';
 import pkg from '../../../package.json';
 import '../../styles/global.css';
@@ -25,6 +26,7 @@ const t = translations[langCode] ?? translations.en;
 const h2 = home2[langCode] ?? home2.en;
 const docsPath = 'https://docs.primebrick.dev';
 const tourHref = `/${langCode}/demo/`;
+const investorsHref = `/${langCode}/investors/`;
 
 // The squad — hexagonal bricks, each with one honest job (user mandate
 // 2026-12-23). Copy is reused from the ratified classic-home sections so
@@ -67,6 +69,7 @@ const acts = [
       <div class="absolute bottom-0 -left-40 h-[400px] w-[400px] rounded-full bg-indigo-500/10 blur-[100px]"></div>
     </div>
 
+    <TopBanner text={t.banner.text} href={investorsHref} />
     <Nav currentLang={langCode} activePage="home" />
 
     <main class="relative z-10">

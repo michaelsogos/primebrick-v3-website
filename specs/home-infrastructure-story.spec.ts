@@ -21,7 +21,7 @@ type Copy = Record<string, any>;
 type RenderedPage = { status: number; html: string; fragments: string[]; visible: string };
 
 async function pageOf(lang: string): Promise<RenderedPage> {
-  const res = await fetch(`${BASE}/${lang}/`);
+  const res = await fetch(`${BASE}/${lang}/home-classic/`); // classic-home contract (2026-12-23)
   const html = await res.text();
   const fragments = extractVisibleText(html);
   return { status: res.status, html, fragments, visible: fragments.join(' ') };

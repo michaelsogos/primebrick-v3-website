@@ -17,7 +17,9 @@ import { resolveBase } from './support/base-url.mjs';
 const BASE = resolveBase();
 
 async function fragmentsOf(path: string): Promise<{ status: number; html: string; fragments: string[] }> {
-  const res = await fetch(`${BASE}${path}`);
+  // Classic-home contract: the ratified narrative now lives at /home-classic/
+  // (user mandate 2026-12-23: new hex-squad home, classic preserved visible).
+  const res = await fetch(`${BASE}${path.replace(/^\/([a-z]{2})\/$/, '/$1/home-classic/')}`);
   const html = await res.text();
   return { status: res.status, html, fragments: extractVisibleText(html) };
 }

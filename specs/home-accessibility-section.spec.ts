@@ -20,7 +20,9 @@ import { extractVisibleText } from './support/html-text.mjs';
 const BASE = resolveBase();
 
 async function html(path: string): Promise<string> {
-  const res = await fetch(`${BASE}${path}`);
+  // Classic-home contract: the ratified narrative now lives at /home-classic/
+  // (user mandate 2026-12-23: new hex-squad home, classic preserved visible).
+  const res = await fetch(`${BASE}${path.replace(/^\/([a-z]{2})\/$/, '/$1/home-classic/')}`);
   return res.status === 200 ? await res.text() : '';
 }
 

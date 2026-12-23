@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
  *   H4  replaceability honesty lines (Key Vault / ElastiCache / Entra / BYO)
  *       and the open-source heart link to the thank-you page
  */
-const astro = readFileSync('src/pages/[lang]/index.astro', 'utf-8');
+const astro = readFileSync('src/pages/[lang]/home-classic.astro', 'utf-8');
 const translations = readFileSync('src/i18n/translations.ts', 'utf-8');
 
 const LANGS = ['en', 'it', 'de', 'es', 'pt', 'fr'];

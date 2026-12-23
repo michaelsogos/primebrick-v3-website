@@ -849,7 +849,8 @@ describe('T6/T8 coherence — the GDPR narrative is ONE story across the page an
   // is curated here — it did not exist before this sweep.
 
   async function rawHtml(path: string): Promise<{ status: number; html: string }> {
-    const res = await fetch(`${BASE}${path}`);
+    // GDPR narrative contract lives on the preserved classic home (2026-12-23)
+    const res = await fetch(`${BASE}${path.replace(/^\/([a-z]{2})\/$/, '/$1/home-classic/')}`);
     return { status: res.status, html: res.status === 200 ? await res.text() : '' };
   }
 
