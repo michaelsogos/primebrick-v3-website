@@ -1,0 +1,21 @@
+# PrimeBrick
+
+> PrimeBrick is an open-source, self-hosted backoffice framework for building business applications. Declare an entity once and the CRUD API, OpenAPI spec, admin UI and audit trail derive from it. Built with TypeScript, Express, SvelteKit and PostgreSQL. MIT licensed, deployable on any cloud or on-premises, no vendor lock-in.
+
+## Main pages
+- [Home (English)](https://primebrick.dev/en/): product overview
+- [Home (Italiano)](https://primebrick.dev/it/): panoramica del prodotto
+- [Use cases](https://primebrick.dev/en/use-cases/): developer, CTO, tech leader, solution architect, SOC team, entrepreneur
+- [Compliance](https://primebrick.dev/en/compliance/): GDPR, security, privacy, AI governance, accessibility
+- [Demo](https://primebrick.dev/en/demo/): live product tour
+- [Contact](https://primebrick.dev/en/contact/): get in touch
+
+## Documentation
+- [Documentation](https://docs.primebrick.dev/): architecture, quick start, DAL, SDK, frontend and backend guides
+- [Quick start](https://docs.primebrick.dev/getting-started/quick-start): clone the repositories and run locally with Docker
+
+## Source code
+- [Backend](https://github.com/michaelsogos/primebrick-v3-backend)
+- [Frontend](https://github.com/michaelsogos/primebrick-v3-frontend)
+- [Microservices](https://github.com/michaelsogos/primebrick-v3-microservices)
+- [Website](https://github.com/michaelsogos/primebrick-v3-website)
