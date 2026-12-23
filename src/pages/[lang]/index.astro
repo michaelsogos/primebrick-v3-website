@@ -249,11 +249,10 @@ const acts = [
       .chapter-flip .chapter-num { right: auto; left: 3vw; }
       .chapter > * { position: relative; z-index: 1; }
       .chapter::before {
-        content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: min(58rem, 72%);
+        content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: min(64rem, 78%);
         background: rgba(255,255,255,0.94);
         clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
       }
-      .chapter-flip::before { left: auto; right: 0; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
       .chapter .chapter-title, .chapter .punchline, .chapter .evidence-row h3, .chapter .evidence-big { color: #0b1226; }
       .chapter .chapter-text, .chapter .evidence-row p { color: #334155; }
       .chapter .evidence-row a { color: #64748b; }
@@ -270,18 +269,9 @@ const acts = [
         position: absolute; inset: -12% 0; width: 100%; height: 124%;
         object-fit: cover; opacity: 1;
       }
-      .scenario::after {
-        content: ""; position: absolute; inset: 0;
-        background: linear-gradient(100deg, rgba(5,9,20,0.88) 4%, rgba(5,9,20,0.38) 42%, rgba(5,9,20,0.05) 75%),
-                    linear-gradient(180deg, rgba(5,9,20,0.55), transparent 30%, transparent 68%, rgba(5,9,20,0.8));
-      }
-      .chapter-flip .scenario::after {
-        background: linear-gradient(260deg, rgba(5,9,20,0.88) 4%, rgba(5,9,20,0.38) 42%, rgba(5,9,20,0.05) 75%),
-                    linear-gradient(180deg, rgba(5,9,20,0.55), transparent 30%, transparent 68%, rgba(5,9,20,0.8));
-      }
       .chapter-flip .scenario::before { mask-image: radial-gradient(70% 70% at 22% 30%, #000, transparent); }
       .skeleton {
-        margin-top: 3.4rem; max-width: 66rem; display: grid; grid-template-columns: 150px 1fr 170px;
+        margin-top: 3.4rem; max-width: 52rem; display: grid; grid-template-columns: 150px 1fr 170px;
         border: 1px solid color-mix(in srgb, var(--brick) 45%, transparent); border-radius: 22px;
         background: linear-gradient(165deg, rgba(15,23,42,0.92), rgba(2,6,23,0.96));
         box-shadow: 0 60px 120px -40px rgba(0,0,0,0.85), 0 0 90px -30px var(--brick);
@@ -314,7 +304,7 @@ const acts = [
         color: #fff; letter-spacing: -0.028em; max-width: 15ch;
       }
       .chapter-text { margin-top: 1.8rem; color: #dbe4f0; font-size: clamp(1.08rem, 1.6vw, 1.35rem); line-height: 1.75; max-width: 42rem; }
-      .evidence-rows { margin-top: 3.4rem; max-width: 64rem; }
+      .evidence-rows { margin-top: 3.4rem; max-width: 52rem; }
       .evidence-row {
         display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 1rem 3rem;
         border-top: 1px solid color-mix(in srgb, var(--brick) 40%, transparent);
@@ -326,7 +316,7 @@ const acts = [
       .evidence-row a:hover { color: #7dd3fc; }
       .evidence-big { font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 850; color: #fff; letter-spacing: -0.02em; }
       .punchline { margin-top: 3.4rem; font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 750; line-height: 1.35; color: #fff; max-width: 34ch; }
-      .playground-wrap { margin-top: 3rem; max-width: 64rem; }
+      .playground-wrap { margin-top: 3rem; max-width: 52rem; }
       .doors { padding: clamp(6rem, 14vh, 10rem) clamp(1.5rem, 8vw, 9rem); }
       .doors-grid { margin-top: 3.4rem; display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
       .door { display: flex; flex-direction: column; gap: 0.7rem; padding-top: 1.6rem; border-top: 2px solid #1e293b; transition: border-color 0.25s ease; }
