@@ -119,8 +119,8 @@ const acts = [
       <HexSquad client:visible bricks={bricks} kicker={h2.squadKicker} title={h2.squadTitle} text={h2.squadText} scrollHint={h2.scrollHint} />
       <p class="team-link"><a href={`/${langCode}/team-bricks/`}>{h2.squadKicker} →</a></p>
 
-      <section class="chapter" style="--brick:#f59e0b">
-        <div class="scenario" aria-hidden="true"><img src="/scenarios/story1.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">01</p>
+      <section class="chapter" style="--brick:#f59e0b; --scene:url(/scenarios/story1.webp)">
+        <p class="chapter-num">01</p>
         <p class="act-kicker">{t.aloneware.badge}</p>
         <WordReveal client:visible text={t.aloneware.title} />
         <p class="chapter-text">{t.aloneware.text}</p>
@@ -136,8 +136,8 @@ const acts = [
         <p class="punchline">{t.aloneware.punchline}</p>
       </section>
 
-      <section class="chapter chapter-flip" style="--brick:#38bdf8">
-        <div class="scenario" aria-hidden="true"><img src="/scenarios/story2.webp" alt="" width="512" height="591" loading="lazy" /></div>
+      <section class="chapter chapter-flip" style="--brick:#38bdf8; --scene:url(/scenarios/story2.webp)">
+        
         <p class="chapter-num">02</p>
         <p class="act-kicker">{t.aiNative.badge}</p>
         <h2 class="chapter-title">{t.aiNative.title}</h2>
@@ -149,8 +149,8 @@ const acts = [
         </div>
       </section>
 
-      <section class="chapter" style="--brick:#2563eb">
-        <div class="scenario" aria-hidden="true"><img src="/scenarios/story3.webp" alt="" width="512" height="591" loading="lazy" /></div>
+      <section class="chapter" style="--brick:#2563eb; --scene:url(/scenarios/story3.webp)">
+        
         <p class="chapter-num">03</p>
         <p class="act-kicker">{h2.playgroundKicker}</p>
         <h2 class="chapter-title">{h2.playgroundTitle}</h2>
@@ -167,8 +167,8 @@ const acts = [
         </div>
       </section>
 
-      <section class="chapter" style="--brick:#10b981">
-        <div class="scenario" aria-hidden="true"><img src="/scenarios/story4.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">04</p>
+      <section class="chapter" style="--brick:#10b981; --scene:url(/scenarios/story4.webp)">
+        <p class="chapter-num">04</p>
         <p class="act-kicker">{h2.evidenceTitle}</p>
         <h2 class="chapter-title">{t.securityCompliance.title}</h2>
         <p class="chapter-text">{h2.evidenceText}</p>
@@ -180,8 +180,8 @@ const acts = [
         </div>
       </section>
 
-      <section class="chapter chapter-flip" style="--brick:#14b8a6">
-        <div class="scenario" aria-hidden="true"><img src="/scenarios/story4.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">05</p>
+      <section class="chapter chapter-flip" style="--brick:#14b8a6; --scene:url(/scenarios/story4.webp)">
+        <p class="chapter-num">05</p>
         <p class="act-kicker">{t.multicloud.badge}</p>
         <h2 class="chapter-title">{t.multicloud.title}</h2>
         <p class="chapter-text">{t.multicloud.text}</p>
@@ -230,16 +230,11 @@ const acts = [
         position: relative; overflow: hidden;
         padding: clamp(7rem, 16vh, 11rem) clamp(1.5rem, 8vw, 9rem);
         clip-path: polygon(0 4.5vw, 100% 0, 100% calc(100% - 4.5vw), 0 100%);
-        background:
-          radial-gradient(90vw 60vh at 88% -10%, color-mix(in srgb, var(--brick) 30%, transparent), transparent 62%),
-          linear-gradient(160deg, color-mix(in srgb, var(--brick) 14%, #050914), #050914 74%);
+        background-image: var(--scene);
+        background-size: cover;
+        background-position: center;
       }
-      .chapter-flip {
-        clip-path: polygon(0 0, 100% 4.5vw, 100% 100%, 0 calc(100% - 4.5vw));
-        background:
-          radial-gradient(90vw 60vh at 10% -10%, color-mix(in srgb, var(--brick) 30%, transparent), transparent 62%),
-          linear-gradient(200deg, color-mix(in srgb, var(--brick) 14%, #050914), #050914 74%);
-      }
+      .chapter-flip { clip-path: polygon(0 0, 100% 4.5vw, 100% 100%, 0 calc(100% - 4.5vw)); }
       .chapter-num {
         position: absolute; top: 2vh; right: 3vw; z-index: 0;
         font-size: clamp(7rem, 20vw, 20rem); font-weight: 900; line-height: 0.85;
@@ -249,7 +244,7 @@ const acts = [
       .chapter-flip .chapter-num { right: auto; left: 3vw; }
       .chapter > * { position: relative; z-index: 1; }
       .chapter::before {
-        content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: min(64rem, 78%);
+        content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: min(60rem, 68%);
         background: rgba(255,255,255,0.94);
         clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
       }
@@ -303,8 +298,8 @@ const acts = [
         font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 850; line-height: 1.0;
         color: #fff; letter-spacing: -0.028em; max-width: 15ch;
       }
-      .chapter-text { margin-top: 1.8rem; color: #dbe4f0; font-size: clamp(1.08rem, 1.6vw, 1.35rem); line-height: 1.75; max-width: 42rem; }
-      .evidence-rows { margin-top: 3.4rem; max-width: 52rem; }
+      .chapter-text { margin-top: 1.8rem; color: #334155; max-width: 40rem; font-size: clamp(1.08rem, 1.6vw, 1.35rem); line-height: 1.75; }
+      .evidence-rows { margin-top: 3.4rem; max-width: 46rem; }
       .evidence-row {
         display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 1rem 3rem;
         border-top: 1px solid color-mix(in srgb, var(--brick) 40%, transparent);
