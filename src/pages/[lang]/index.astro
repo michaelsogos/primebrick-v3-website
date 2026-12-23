@@ -33,15 +33,15 @@ const investorsHref = `/${langCode}/investors/`;
 // 2026-12-23). Copy is reused from the ratified classic-home sections so
 // every locale stays complete; presentation is new.
 const BRICK_META = [
-  { name: 'Camelot', color: '#3b82f6', img: '/scenarios/city.webp' },
+  { name: 'Camelot', color: '#3b82f6', img: '/bricks/camelot.webp' },
   { name: 'Lancelot', color: '#a855f7', img: '/bricks/lancelot.webp' },
-  { name: 'Avalon', color: '#14b8a6', img: '/scenarios/island.webp' },
-  { name: 'Nimue', color: '#6366f1', img: '/scenarios/neural.webp' },
-  { name: 'Chancellor', color: '#38bdf8', img: '/scenarios/city.webp' },
+  { name: 'Avalon', color: '#14b8a6', img: '/bricks/avalon.webp' },
+  { name: 'Nimue', color: '#6366f1', img: '/bricks/nimue.webp' },
+  { name: 'Chancellor', color: '#38bdf8', img: '/bricks/chancellor.webp' },
   { name: 'Herald', color: '#f59e0b', img: '/bricks/herald.webp' },
   { name: 'Kay', color: '#ef4444', img: '/bricks/kay.webp' },
   { name: 'Galahad', color: '#eab308', img: '/bricks/galahad.webp' },
-  { name: 'Bedivere', color: '#10b981', img: '/scenarios/fortress.webp' },
+  { name: 'Bedivere', color: '#10b981', img: '/bricks/bedivere.webp' },
   { name: 'Blaise', color: '#d97706', img: '/bricks/blaise.webp' },
 ];
 const bricks = BRICK_META.map((b, i) => ({ ...b, role: h2.brickRole[i] }));
@@ -257,15 +257,15 @@ const acts = [
       }
       .scenario img {
         position: absolute; inset: -12% 0; width: 100%; height: 124%;
-        object-fit: cover; opacity: 0.62;
+        object-fit: cover; opacity: 0.85;
       }
       .scenario::after {
         content: ""; position: absolute; inset: 0;
-        background: linear-gradient(100deg, rgba(5,9,20,0.92) 8%, rgba(5,9,20,0.55) 46%, rgba(5,9,20,0.18) 78%),
+        background: linear-gradient(100deg, rgba(5,9,20,0.88) 4%, rgba(5,9,20,0.38) 42%, rgba(5,9,20,0.05) 75%),
                     linear-gradient(180deg, rgba(5,9,20,0.55), transparent 30%, transparent 68%, rgba(5,9,20,0.8));
       }
       .chapter-flip .scenario::after {
-        background: linear-gradient(260deg, rgba(5,9,20,0.92) 8%, rgba(5,9,20,0.55) 46%, rgba(5,9,20,0.18) 78%),
+        background: linear-gradient(260deg, rgba(5,9,20,0.88) 4%, rgba(5,9,20,0.38) 42%, rgba(5,9,20,0.05) 75%),
                     linear-gradient(180deg, rgba(5,9,20,0.55), transparent 30%, transparent 68%, rgba(5,9,20,0.8));
       }
       .chapter-flip .scenario::before { mask-image: radial-gradient(70% 70% at 22% 30%, #000, transparent); }
