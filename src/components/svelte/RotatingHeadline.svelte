@@ -2,8 +2,13 @@
   type HeadlineSegment = { text?: string; accentText?: string };
   let { segments, phrases }: { segments: readonly HeadlineSegment[]; phrases: readonly string[] } = $props();
 
-  let currentIndex = $state(0);
-  let visible = $state(true);
+  // Typewriter pacing (ms per grapheme). The phrases are full sentences, so
+  // this runs faster than a short-word typewriter: the longest phrase types
+  // in ~3s, holds, then deletes in ~1.5s.
+  const TYPE_SPEED = 30;
+  const DELETE_SPEED = 15;
+  const PAUSE = 2000;
+  const START_DELAY = 400;
 
   const gradientPalettes = [
     { from: '#fbbf24', to: '#fb7185' },  // amber-400 → rose-400
@@ -13,34 +18,113 @@
     { from: '#fb923c', to: '#f87171' },  // orange-400 → red-400
   ];
 
+  let currentIndex = $state(0);
+  let shown = $state('');
+  // The caret stays solid while typing/deleting and only blinks at rest,
+  // the way a real text cursor behaves.
+  let atRest = $state(true);
+
   let currentGradient = $derived(
     gradientPalettes[currentIndex % gradientPalettes.length]
   );
 
+  /** Splits into user-perceived characters so accents are never cut in half. */
+  function graphemes(value: string): string[] {
+    if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
+      const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+      return Array.from(segmenter.segment(value), (s) => s.segment);
+    }
+    return Array.from(value);
+  }
+
+  function sleep(ms: number, signal: AbortSignal): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(resolve, ms);
+      signal.addEventListener(
+        'abort',
+        () => {
+          clearTimeout(timer);
+          reject(signal.reason);
+        },
+        { once: true }
+      );
+    });
+  }
+
+  // Vary each keystroke a little so it reads as typed rather than printed.
+  const jitter = (ms: number) => ms * (0.6 + Math.random() * 0.8);
+
+  async function run(list: readonly string[], signal: AbortSignal) {
+    await sleep(START_DELAY, signal);
+    let index = 0;
+    while (true) {
+      currentIndex = index;
+      const chars = graphemes(list[index]);
+
+      atRest = false;
+      for (let i = 1; i <= chars.length; i++) {
+        shown = chars.slice(0, i).join('');
+        await sleep(jitter(TYPE_SPEED), signal);
+      }
+
+      atRest = true;
+      await sleep(PAUSE, signal);
+
+      atRest = false;
+      for (let i = chars.length - 1; i >= 0; i--) {
+        shown = chars.slice(0, i).join('');
+        await sleep(DELETE_SPEED, signal);
+      }
+
+      atRest = true;
+      await sleep(START_DELAY, signal);
+      index = (index + 1) % list.length;
+    }
+  }
+
   $effect(() => {
-    const interval = setInterval(() => {
-      visible = false;
-      setTimeout(() => {
-        currentIndex = (currentIndex + 1) % phrases.length;
-        visible = true;
-      }, 400);
-    }, 3000);
-    return () => clearInterval(interval);
+    const list = phrases;
+    if (list.length === 0) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      shown = list[0];
+      atRest = true;
+      return;
+    }
+
+    shown = '';
+    const controller = new AbortController();
+    run(list, controller.signal).catch(() => {
+      // Aborted by unmount — nothing to clean up beyond the timers.
+    });
+    return () => controller.abort();
   });
 </script>
 
 <span class="rotating-headline">
   <span class="prefix">{#each segments as seg}{#if seg.text}{seg.text}{/if}{#if seg.accentText}<span class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">{seg.accentText}</span>{/if}{/each}</span>
-  <span
-    class="phrase"
-    class:visible
-    style="background-image: linear-gradient(to right, {currentGradient.from}, {currentGradient.to});"
-  >{phrases[currentIndex]}</span>
+  <!-- Screen readers get the first phrase once, not every keystroke. -->
+  <span class="sr-only">{phrases[0]}</span>
+  <span class="phrase-grid" aria-hidden="true">
+    <!-- Invisible copy of the current phrase reserves its exact height, so
+         the subheadline and CTAs below never shift while it types. -->
+    <span class="phrase-reserve">{phrases[currentIndex]}<span class="caret"></span></span>
+    <span
+      class="phrase"
+      style="background-image: linear-gradient(to right, {currentGradient.from}, {currentGradient.to});"
+    >{shown}<span
+        class="caret"
+        class:blink={atRest}
+        style="background-color: {currentGradient.to};"
+      ></span></span>
+  </span>
 </span>
 
 <noscript>
-  <span class="prefix">{#each segments as seg}{#if seg.text}{seg.text}{/if}{#if seg.accentText}{seg.accentText}{/if}{/each}</span>
-  <span class="phrase">{phrases[0]}</span>
+  <span
+    class="phrase-static"
+    style="background-image: linear-gradient(to right, {gradientPalettes[0].from}, {gradientPalettes[0].to});"
+  >{phrases[0]}</span>
 </noscript>
 
 <style>
@@ -54,15 +138,67 @@
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .phrase-grid {
+    display: grid;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: left;
+  }
+  .phrase-reserve,
   .phrase {
+    grid-area: 1 / 1;
     display: block;
+    white-space: pre-wrap;
+  }
+  .phrase-reserve {
+    visibility: hidden;
+  }
+  .phrase,
+  .phrase-static {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    opacity: 0;
-    transition: opacity 0.4s ease-in-out, background-image 0.6s ease-in-out;
   }
-  .phrase.visible {
-    opacity: 1;
+  .phrase-static {
+    display: block;
+  }
+  .caret {
+    display: inline-block;
+    width: 0.05em;
+    min-width: 3px;
+    height: 0.92em;
+    margin-left: 0.06em;
+    border-radius: 9999px;
+    vertical-align: -0.08em;
+  }
+  .caret.blink {
+    animation: caret-blink 1.05s step-end infinite;
+  }
+  @keyframes caret-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caret.blink {
+      animation: none;
+    }
+  }
+  @media (scripting: none) {
+    .phrase-grid {
+      display: none;
+    }
   }
 </style>
