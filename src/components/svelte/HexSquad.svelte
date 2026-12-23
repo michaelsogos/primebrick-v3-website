@@ -58,10 +58,10 @@
     [-0.5, 0.866], // Nimue — SW face
     [1, 0],        // Chancellor — E face
     [-1, 0],       // Herald — W face
-    [-1.5, 0.866], // Kay — attached to Herald + Nimue
+    [1.5, -0.866], // Kay — between Lancelot and Chancellor
     [-0.5, -0.866],// Galahad — NW face
-    [0, -1.732],   // Bedivere — attached to Lancelot + Galahad
-    [1.5, 0.866],  // Blaise — attached to Chancellor + Avalon
+    [1.5, 0.866],  // Bedivere — constable on the evidence side
+    [1, 1.732],    // Blaise — between Avalon and Bedivere
   ];
   function hexStyle(i: number): string {
     const p = ease(progress);
@@ -117,7 +117,7 @@
   .squad-text { margin-top: 1.1rem; color: #94a3b8; font-size: 1.05rem; line-height: 1.65; }
   .squad-field { --hex: 148px; position: relative; width: min(96vw, 660px); height: 620px; margin-top: 1.5rem; flex-shrink: 0; }
   .hex {
-    position: absolute; left: 50%; top: calc(50% + var(--hex) * 0.43); width: var(--hex);
+    position: absolute; left: calc(50% - var(--hex) * 0.25); top: calc(50% - var(--hex) * 0.43); width: var(--hex);
     will-change: transform, opacity; text-align: center;
   }
   .hex img { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.45)); }
