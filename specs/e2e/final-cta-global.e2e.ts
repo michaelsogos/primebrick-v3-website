@@ -173,7 +173,7 @@ test('investors library is the single intentional exclusion while keeping the fo
   await expect(page.locator('footer'), 'footer itself remains').toHaveCount(1);
 });
 
-test('docs CTA is a literal greyscale gradient with book-open icon, contact ghost gains mail icon', async ({ page }) => {
+test('docs CTA is a literal greyscale gradient with book-open-text icon, contact ghost gains mail icon', async ({ page }) => {
   const cta = await expectGlobalShell(page, '/en/');
 
   // end-user visual hierarchy: github colored gradient → docs silver gradient → contact ghost
@@ -182,13 +182,13 @@ test('docs CTA is a literal greyscale gradient with book-open icon, contact ghos
 
   // icons are visible, exactly one per action, and carry the lucide signatures
   const docsSvgs = docs.locator('svg');
-  await expect(docsSvgs, 'docs CTA carries its book-open icon').toHaveCount(1);
+  await expect(docsSvgs, 'docs CTA carries its book-open-text icon').toHaveCount(1);
   await expect(docsSvgs.first()).toBeVisible();
   const docsPaths = await docsSvgs.first().locator('path').all();
   const docsD = await Promise.all(docsPaths.map((p) => p.getAttribute('d')));
-  expect(docsD, 'docs icon is the same lucide book-open used on docs.primebrick.dev').toContain(
-    'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z',
-  );
+  expect(docsD, 'docs icon is lucide book-open-text, never plain book-open').toContain('M12 7v14');
+  expect(docsD, 'docs icon is lucide book-open-text, never plain book-open').toContain('M16 12h2');
+  expect(docsD).not.toContain('M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z');
 
   const contactSvgs = contact.locator('svg');
   await expect(contactSvgs, 'contact CTA carries its mail icon').toHaveCount(1);
