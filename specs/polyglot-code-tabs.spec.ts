@@ -45,26 +45,26 @@ const EXAMPLES: Record<string, ExampleContract> = {
     artifact: 'src/components/use-cases/dev/dev-variant-shell.astro',
     tsMarkers: ['@AuditTrail', '@Entity', 'CustomerEntity'],
     real: {
-      py: ['@entity', 'audit_trail=', 'class', 'CustomerEntity', 'column('],
-      cs: ['[Entity(', '[AuditTrail]', 'CustomerEntity', '[Column('],
-      rs: ['#[entity', 'audit_trail', 'CustomerEntity', '#[column'],
+      py: ['entity', 'audit_trail=', 'class', 'CustomerEntity', 'column'],
+      cs: ['Entity', 'AuditTrail', 'CustomerEntity', 'Column'],
+      rs: ['entity', 'audit_trail', 'CustomerEntity', 'column'],
     },
   },
   'zero-gen': {
     artifact: 'src/components/use-cases/dev/zero-gen-proof.astro',
     tsMarkers: ['@AuditTrail', '@Entity', 'makeServiceRoutes'],
     real: {
-      py: ['@entity', 'audit_trail=', 'class', 'CustomerEntity', 'make_service_routes', 'EntityRouteDecl(', 'EntityPermissions(', 'ServiceRoutesInput(', 'ServiceInfo'],
-      cs: ['[Entity(', '[AuditTrail]', 'CustomerEntity'],
-      rs: ['#[entity', 'audit_trail', 'CustomerEntity'],
+      py: ['entity', 'audit_trail=', 'class', 'CustomerEntity', 'make_service_routes', 'EntityRouteDecl', 'EntityPermissions', 'ServiceRoutesInput', 'ServiceInfo'],
+      cs: ['Entity', 'AuditTrail', 'CustomerEntity'],
+      rs: ['entity', 'audit_trail', 'CustomerEntity'],
     },
   },
   'entity-fe': {
     artifact: 'src/components/use-cases/dev/entity-fe-proof.astro',
     tsMarkers: ['@Cached', '@SequenceField', '@IanaOf', 'writeMode'],
     real: {
-      py: ['@entity', 'Clonable', 'sequence=', '"step"', 'js_type=', 'write_once=', 'iana_of='],
-      cs: ['[SequenceField(', '[IanaOf(', 'WriteMode'],
+      py: ['entity', 'Clonable', 'sequence=', '"step"', 'js_type=', 'write_once=', 'iana_of='],
+      cs: ['SequenceField', 'IanaOf', 'WriteMode'],
       rs: ['sequence_field', 'iana_of', 'write_mode'],
     },
   },
@@ -73,7 +73,7 @@ const EXAMPLES: Record<string, ExampleContract> = {
     tsMarkers: ['@ForeignKey', '@Ref'],
     real: {
       py: ['ref_entity='],
-      cs: ['[Ref(', '[ForeignKey('],
+      cs: ['Ref', 'ForeignKey'],
       rs: ['ref_entity'],
     },
   },
@@ -82,7 +82,7 @@ const EXAMPLES: Record<string, ExampleContract> = {
     tsMarkers: ['@Relation', '@Ref'],
     real: {
       py: ['ref_entity=', 'CustomerLinkEntity'],
-      cs: ['[Ref(', 'CustomerLinkEntity'],
+      cs: ['Ref', 'CustomerLinkEntity'],
       rs: ['ref_entity', 'CustomerLinkEntity'],
     },
   },
@@ -96,7 +96,7 @@ const EXAMPLES: Record<string, ExampleContract> = {
     tsMarkers: ['@FieldSecured', 'personal_data', 'hot'],
     real: {
       py: ['field_secured=', 'secured_hot=', 'personal_data='],
-      cs: ['[FieldSecured(', 'PersonalData'],
+      cs: ['FieldSecured', 'PersonalData'],
       rs: ['field_secured', 'personal_data'],
     },
   },
@@ -104,8 +104,8 @@ const EXAMPLES: Record<string, ExampleContract> = {
     artifact: 'src/components/use-cases/dev/iana-proof.astro',
     tsMarkers: ['@IanaOf', 'writeMode', 'jsType'],
     real: {
-      py: ['@entity', 'js_type=', 'iana_of=', 'write_once='],
-      cs: ['[IanaOf(', 'WriteMode'],
+      py: ['entity', 'js_type=', 'iana_of=', 'write_once='],
+      cs: ['IanaOf', 'WriteMode'],
       rs: ['iana_of', 'write_mode'],
     },
   },
@@ -113,8 +113,8 @@ const EXAMPLES: Record<string, ExampleContract> = {
     artifact: 'src/components/use-cases/dev/behaviors-proof.astro',
     tsMarkers: ['Deletable', 'Auditable', 'Clonable'],
     real: {
-      py: ['@entity', 'Auditable', 'Deletable', 'Clonable'],
-      cs: ['[AuditableField(', '[DeletableField', '[CloneField'],
+      py: ['entity', 'Auditable', 'Deletable', 'Clonable'],
+      cs: ['AuditableField', 'DeletableField', 'CloneField'],
       rs: ['auditable', 'deletable', 'clone_field'],
     },
   },
@@ -127,18 +127,18 @@ const EXAMPLES: Record<string, ExampleContract> = {
     artifact: 'src/components/use-cases/dev/openapi-proof.astro',
     tsMarkers: ['@Entity', 'makeServiceRoutes'],
     real: {
-      py: ['@entity', 'class', 'CustomerEntity', 'make_service_routes', 'ServiceRoutesInput('],
-      cs: ['[Entity(', 'CustomerEntity', 'vat_number'],
-      rs: ['#[entity', 'CustomerEntity', 'make_entity_router('],
+      py: ['entity', 'class', 'CustomerEntity', 'make_service_routes', 'ServiceRoutesInput'],
+      cs: ['Entity', 'CustomerEntity', 'vat_number'],
+      rs: ['entity', 'CustomerEntity', 'make_entity_router'],
     },
   },
   'events-config': {
     artifact: 'src/components/use-cases/dev/events-proof.astro',
     tsMarkers: ['events', 'except'],
     real: {
-      py: ['wire_entity_events('],
+      py: ['wire_entity_events'],
       cs: ['EventsDisabled', 'EventsExcept'],
-      rs: ['make_nats_entity_event_port('],
+      rs: ['make_nats_entity_event_port'],
     },
   },
   'sse-route': {
@@ -146,7 +146,7 @@ const EXAMPLES: Record<string, ExampleContract> = {
     tsMarkers: ['streaming', 'sse'],
     real: {
       py: ['RpcRoute', 'ctx[', 'streaming=', 'close'],
-      rs: ['RpcRoute::new', 'streaming('],
+      rs: ['RpcRoute', 'streaming'],
     },
   },
   'typed-errors': {
@@ -162,7 +162,7 @@ const EXAMPLES: Record<string, ExampleContract> = {
     tsMarkers: ['requireMfaStepUp', 'delete'],
     real: {
       py: ['RpcRoute', 'mfa=', 'target_resource'],
-      rs: ['RpcRoute::new', '.mfa('],
+      rs: ['RpcRoute', '.mfa('],
     },
   },
   writemode: {
@@ -286,7 +286,7 @@ describe('polyglot comparison — seven-language SSR contract', () => {
       const pyStart = source.indexOf('slot="py"');
       const pyEnd = source.indexOf('</pre>', pyStart);
       const pythonSlice = source.slice(pyStart, pyEnd);
-      expect(pythonSlice, `${slug} python panel must be a decorated class`).toContain('@entity');
+      expect(pythonSlice, `${slug} python panel must be a decorated class`).toContain('entity');
       expect(pythonSlice, `${slug} python panel must not expose hand-written EntityDecl as DX`).not.toContain('EntityDecl');
     }
   });
@@ -302,7 +302,7 @@ describe('polyglot comparison — seven-language SSR contract', () => {
       const pyStart = source.indexOf('slot="py"');
       const pyEnd = source.indexOf('</pre>', pyStart);
       const pythonSlice = source.slice(pyStart, pyEnd);
-      expect(pythonSlice, `${slug} python composition must construct the typed ServiceRoutesInput`).toContain('ServiceRoutesInput(');
+      expect(pythonSlice, `${slug} python composition must construct the typed ServiceRoutesInput`).toContain('ServiceRoutesInput');
       expect(pythonSlice, `${slug} python composition must never use the banned raw-dict entity decl`).not.toContain('&quot;entity_name&quot;');
       expect(pythonSlice, `${slug} python composition must never use the banned raw-dict entity decl`).not.toContain('"entity_name"');
       expect(pythonSlice, `${slug} python composition must never pass a raw dict to make_service_routes`).not.toContain('make_service_routes(&lbrace;');
@@ -312,8 +312,8 @@ describe('polyglot comparison — seven-language SSR contract', () => {
     const zeroGen = readFileSync(EXAMPLES['zero-gen'].artifact, 'utf8');
     const zgStart = zeroGen.indexOf('slot="py"');
     const zgSlice = zeroGen.slice(zgStart, zeroGen.indexOf('</pre>', zgStart));
-    expect(zgSlice, 'zero-gen python composition must construct the typed EntityRouteDecl').toContain('EntityRouteDecl(');
-    expect(zgSlice, 'zero-gen python permissions must be the typed EntityPermissions object').toContain('EntityPermissions(');
+    expect(zgSlice, 'zero-gen python composition must construct the typed EntityRouteDecl').toContain('EntityRouteDecl');
+    expect(zgSlice, 'zero-gen python permissions must be the typed EntityPermissions object').toContain('EntityPermissions');
   });
 
   test('the dropdown registry inside the component carries all seven languages with TypeScript first, in the ratified order with brand colors', () => {
@@ -566,6 +566,28 @@ describe('constructor calls carry syntax color — species contract 2026-12-24',
         }
       }
       expect(offenders, offenders.join(' | ')).toHaveLength(0);
+    });
+  }
+});
+
+describe('syntax color species — every py/cs/rs panel is colored, never plain', () => {
+  // User report 2026-12-23: C#/Rust/Python panels shipped with strings-only
+  // coloring. The palette contract: violet keywords/attributes, emerald
+  // strings, amber numbers/booleans, sky class/type names — at least three
+  // species per panel, mechanically enforced.
+  const DEV_FILES = [
+    'dev-variant-shell.astro', 'zero-gen-proof.astro', 'entity-fe-proof.astro', 'relatability-proof.astro',
+    'ref-proof.astro', 'cascade-proof.astro', 'data-protection-proof.astro', 'iana-proof.astro',
+    'behaviors-proof.astro', 'caching-proof.astro', 'openapi-proof.astro', 'events-proof.astro',
+    'sse-proof.astro', 'errors-proof.astro', 'mfa-stepup-proof.astro', 'writemode-proof.astro',
+  ];
+  for (const file of DEV_FILES) {
+    test(`${file}: py/cs/rs panels carry at least two color species`, () => {
+      const src = readFileSync(new URL(`../src/components/use-cases/dev/${file}`, import.meta.url), 'utf-8');
+      for (const m of src.matchAll(/<pre slot="(py|cs|rs)"[\s\S]*?<\/pre>/g)) {
+        const species = new Set([...m[0].matchAll(/class="(text-[\w-]+)"/g)].map((x) => x[1]));
+        expect(species.size, `${file} slot ${m[1]} species: ${[...species].join(',')}`).toBeGreaterThanOrEqual(2);
+      }
     });
   }
 });

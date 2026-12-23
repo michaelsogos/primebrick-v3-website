@@ -226,11 +226,11 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">&rbrace;</div>
 </pre>
             <pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-violet-400">async def</span> <span class="text-sky-300">ai_chat</span>(ctx):</div>
+<div style="white-space: pre;"><span class="text-violet-400">async</span> <span class="text-violet-400">def</span> ai_chat(ctx):</div>
 <div style="white-space: pre;">    sse = ctx[<span class="text-emerald-400">"sse"</span>]</div>
-<div style="white-space: pre;">    sse.<span class="text-sky-300">send</span>(&lbrace;<span class="text-emerald-400">"event"</span>: <span class="text-emerald-400">"text-delta"</span>, <span class="text-emerald-400">"data"</span>: &lbrace;<span class="text-emerald-400">"text"</span>: text&rbrace;&rbrace;)</div>
+<div style="white-space: pre;">    sse.send(&lbrace;<span class="text-emerald-400">"event"</span>: <span class="text-emerald-400">"text-delta"</span>, <span class="text-emerald-400">"data"</span>: &lbrace;<span class="text-emerald-400">"text"</span>: text&rbrace;&rbrace;)</div>
 <div style="white-space: pre;">    ...</div>
-<div style="white-space: pre;">    sse.<span class="text-sky-300">close</span>()</div>
+<div style="white-space: pre;">    sse.close()</div>
 <div style="white-space: pre;"> </div>
 <div style="white-space: pre;">route = <span class="text-amber-300">RpcRoute</span>(</div>
 <div style="white-space: pre;">    method=<span class="text-emerald-400">"POST"</span>,</div>
@@ -240,7 +240,7 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">)</div>
 </pre>
           <pre slot="rs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;">let route = RpcRoute::new(</div>
+<div style="white-space: pre;"><span class="text-violet-400">let</span> route = <span class="text-amber-300">RpcRoute</span>::new(</div>
 <div style="white-space: pre;">    <span class="text-emerald-400">"POST"</span>, <span class="text-emerald-400">"/api/v1/actions/ai-chat"</span>, handler,</div>
 <div style="white-space: pre;">)?</div>
 <div style="white-space: pre;">.streaming(<span class="text-emerald-400">"sse"</span>)?;</div>
