@@ -1,0 +1,297 @@
+---
+import { translations, LANGUAGES, type LangCode } from '../../i18n/translations';
+import { home2 } from '../../i18n/home2';
+import Head from '../../components/astro/Head.astro';
+import RotatingHeadline from '../../components/svelte/RotatingHeadline.svelte';
+import GitHubCTAButton from '../../components/svelte/GitHubCTAButton.svelte';
+import HexSquad from '../../components/svelte/HexSquad.svelte';
+import SchemaPlayground from '../../components/svelte/SchemaPlayground.svelte';
+import Nav from '../../components/astro/Nav.astro';
+import TopBanner from '../../components/astro/TopBanner.astro';
+import Footer from '../../components/astro/Footer.astro';
+import pkg from '../../../package.json';
+import '../../styles/global.css';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return LANGUAGES.map((lang) => ({
+    params: { lang: lang.code === 'en' ? 'en' : lang.code },
+  }));
+}
+
+const { lang } = Astro.params;
+const langCode = (lang ?? 'en') as LangCode;
+const t = translations[langCode] ?? translations.en;
+const h2 = home2[langCode] ?? home2.en;
+const docsPath = 'https://docs.primebrick.dev';
+const tourHref = `/${langCode}/demo/`;
+const investorsHref = `/${langCode}/investors/`;
+
+// The squad — hexagonal bricks, each with one honest job (user mandate
+// 2026-12-23). Copy is reused from the ratified classic-home sections so
+// every locale stays complete; presentation is new.
+const BRICK_META = [
+  { name: 'Camelot', color: '#3b82f6', img: '/bricks/camelot.webp' },
+  { name: 'Lancelot', color: '#a855f7', img: '/bricks/lancelot.webp' },
+  { name: 'Avalon', color: '#14b8a6', img: '/bricks/avalon.webp' },
+  { name: 'Nimue', color: '#6366f1', img: '/bricks/nimue.webp' },
+  { name: 'Chancellor', color: '#38bdf8', img: '/bricks/chancellor.webp' },
+  { name: 'Herald', color: '#f59e0b', img: '/bricks/herald.webp' },
+  { name: 'Kay', color: '#ef4444', img: '/bricks/kay.webp' },
+  { name: 'Galahad', color: '#eab308', img: '/bricks/galahad.webp' },
+  { name: 'Bedivere', color: '#10b981', img: '/bricks/bedivere.webp' },
+  { name: 'Blaise', color: '#d97706', img: '/bricks/blaise.webp' },
+];
+const bricks = BRICK_META.map((b, i) => ({ ...b, role: h2.brickRole[i] }));
+
+const acts = [
+  { ...bricks[0], title: t.story.frames[0].title, text: t.story.frames[0].text, points: [t.bricks.cards[2].title, t.bricks.cards[4].title, t.multicloud.title] },
+  { ...bricks[1], title: t.bricks.cards[0].title, text: t.security.text, points: t.security.cards.map((c) => c.title) },
+  { ...bricks[2], title: t.postgres.title, text: t.s3.text, points: [t.bricks.cards[1].text, t.s3.cards[0].title, t.stats.lockin] },
+  { ...bricks[3], title: t.aiNative.title, text: t.aiNative.text, points: t.aiNative.cards.map((c) => c.title) },
+  { ...bricks[4], title: t.story.frames[3].title, text: t.gdpr.text, points: t.gdpr.cards.map((c) => c.title) },
+  { ...bricks[5], title: t.collaboration.title, text: t.collaboration.text, points: t.collaboration.cards.slice(0, 4).map((c) => c.title) },
+  { ...bricks[6], title: t.modularity.title, text: t.modularity.text, points: [t.vp.cards[2].title, t.vp.cards[3].title, t.bricks.cards[5].title] },
+  { ...bricks[7], title: t.fle.title, text: t.kms.text, points: [t.fle.cards[1].title, t.kms.cards[2].title, t.securityPosture.title] },
+  { ...bricks[8], title: h2.bedivereTitle, text: h2.bedivereText, points: [t.securityCompliance.title, t.accessibility.title, t.gdpr.title] },
+  { ...bricks[9], title: h2.blaiseTitle, text: h2.blaiseText, points: ['CSV · XLSX · DOCX', 'PPTX · PDF · MJML', 'OpenDocument · OpenXML'] },
+];
+---
+
+<!doctype html>
+<html lang={langCode}>
+  <head>
+    <Head
+      lang={langCode}
+      title={`PrimeBrick — ${h2.squadKicker}`}
+      description={t.hero.subheadline.slice(0, 160)}
+      pagePath="team-bricks"
+    />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-sky-500/10 blur-[120px]"></div>
+      <div class="absolute bottom-0 -left-40 h-[400px] w-[400px] rounded-full bg-indigo-500/10 blur-[100px]"></div>
+    </div>
+
+    <TopBanner text={t.banner.text} href={investorsHref} />
+    <Nav currentLang={langCode} activePage="home" />
+
+    <main class="relative z-10">
+      <section class="px-6 pt-20 pb-10">
+        <div class="mx-auto max-w-4xl text-center">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-700/50 bg-slate-900/50 px-4 py-1.5 text-xs font-medium text-slate-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+            {t.hero.badge}
+          </div>
+          <h1 class="text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <span class="bg-gradient-to-b from-white to-slate-400 bg-clip-text text-transparent">
+              <RotatingHeadline client:load segments={t.hero.headlineSegments} phrases={t.hero.rotatingPhrases} />
+            </span>
+          </h1>
+          <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-300 sm:text-xl">{t.hero.subheadline}</p>
+          <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <GitHubCTAButton client:load />
+            <a href={tourHref} class="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-500/40 bg-sky-500/10 px-7 py-3.5 text-sm font-semibold text-sky-300 transition-all hover:bg-sky-500/20 hover:scale-105">
+              {t.nav.virtualTour} <span aria-hidden="true">→</span>
+            </a>
+            <a href={docsPath} class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neutral-100 to-neutral-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:from-white hover:to-neutral-300 hover:scale-105" target="_blank" rel="noopener">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 7v14" />
+                <path d="M16 12h2" />
+                <path d="M16 8h2" />
+                <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+                <path d="M6 12h2" />
+                <path d="M6 8h2" />
+              </svg>
+              {t.finalCta.ctaDocs}
+            </a>
+          </div>
+          <p class="mt-14 text-3xl font-bold leading-snug sm:text-4xl">
+            {t.thesis.line1}<br />
+            <span class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">{t.thesis.line2}</span>
+          </p>
+        </div>
+      </section>
+
+      <HexSquad client:visible bricks={bricks} kicker={h2.squadKicker} title={h2.squadTitle} text={h2.squadText} scrollHint={h2.scrollHint} />
+
+      <section aria-label={h2.squadKicker}>
+        <div>
+          {acts.map((act, i) => (
+            <article class={`act ${i % 2 ? 'act-flip' : ''}`} style={`--brick: ${act.color}; z-index: ${i + 1};`}>
+              <span class="act-ghost" aria-hidden="true">{act.name}</span>
+              <div class="act-hex">
+                <img src={act.img} alt={act.name} width="512" height="591" loading="lazy" />
+              </div>
+              <div>
+                <p class="act-kicker">{act.name} · {act.role}</p>
+                <h2>{act.title}</h2>
+                <p class="act-text">{act.text}</p>
+                <ul class="act-points">
+                  {act.points.map((p) => <li>{p}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="px-6 py-24">
+        <div class="mx-auto max-w-5xl">
+          <p class="act-kicker" style="--brick:#38bdf8">{h2.playgroundKicker}</p>
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">{h2.playgroundTitle}</h2>
+          <p class="mt-3 max-w-2xl text-slate-300">{h2.playgroundText}</p>
+          <div class="mt-8">
+            <SchemaPlayground client:visible entityLabel={h2.entityLabel} fieldsLabel={h2.fieldsLabel} generatedLabel={h2.generatedLabel} />
+          </div>
+        </div>
+      </section>
+
+      <section class="px-6 py-10">
+        <div class="mx-auto max-w-5xl">
+          <p class="act-kicker" style="--brick:#f59e0b">{t.aloneware.badge}</p>
+          <h2 class="max-w-3xl text-3xl font-bold text-white sm:text-4xl">{t.aloneware.title}</h2>
+          <p class="mt-4 max-w-3xl text-slate-300">{t.aloneware.text}</p>
+          <div class="mt-8 grid gap-5 sm:grid-cols-3">
+            {t.aloneware.cards.map((c) => (
+              <div class="border-t border-amber-500/30 pt-6">
+                <h3 class="font-bold text-amber-200">{c.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">{c.text}</p>
+                {c.cite && c.href && (
+                  <a href={c.href} target="_blank" rel="noopener" class="mt-3 inline-block text-xs text-slate-400 underline decoration-slate-600 underline-offset-4 hover:text-sky-300">{c.cite}</a>
+                )}
+              </div>
+            ))}
+          </div>
+          <p class="mt-8 text-xl font-semibold text-white">{t.aloneware.punchline}</p>
+        </div>
+      </section>
+
+      <section class="px-6 py-24">
+        <div class="mx-auto max-w-5xl">
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">{h2.evidenceTitle}</h2>
+          <p class="mt-3 max-w-3xl text-slate-300">{h2.evidenceText}</p>
+          <div class="mt-8 grid gap-5 sm:grid-cols-3">
+            <div class="evidence-card">
+              <span class="evidence-big">v{pkg.version}</span>
+              <span>{t.openSource.title}</span>
+            </div>
+            <div class="evidence-card">
+              <span class="evidence-big">ISO · NIS2</span>
+              <span>{t.securityCompliance.title}</span>
+            </div>
+            <div class="evidence-card">
+              <span class="evidence-big">VPAT 2.5</span>
+              <span>{t.accessibility.title}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-6 pb-24">
+        <div class="mx-auto max-w-5xl">
+          <h2 class="text-center text-3xl font-bold text-white sm:text-4xl">{h2.doorsTitle}</h2>
+          <div class="mt-10 grid gap-5 sm:grid-cols-3">
+            <a class="door" href={`/${langCode}/use-cases/developer/`}>
+              <span class="door-title">{h2.doorDev}</span>
+              <span class="door-text">{t.forDevs.title}</span>
+              <span class="door-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="door" href={`/${langCode}/use-cases/cto/`}>
+              <span class="door-title">{h2.doorCto}</span>
+              <span class="door-text">{t.forCtos.title}</span>
+              <span class="door-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="door" href={`/${langCode}/compliance/`}>
+              <span class="door-title">{h2.doorCompliance}</span>
+              <span class="door-text">{t.securityCompliance.title}</span>
+              <span class="door-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <p class="mt-12 text-center text-slate-400">
+            {t.openSource.text}
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <Footer currentLang={langCode} />
+
+    <style>
+      /* Oblique acts: full-bleed diagonal fields in each brick's colour,
+         sticky-stacked so the next act slides over and hides the previous.
+         No boxes, no chips — type and icon breathe. Pure CSS, content in
+         DOM; static stack under reduced motion. */
+      .act {
+        position: sticky; top: 0;
+        display: grid; grid-template-columns: minmax(240px, 34vw) 1fr;
+        gap: clamp(2rem, 6vw, 6rem); align-items: center;
+        min-height: 96vh; overflow: hidden;
+        padding: clamp(6rem, 14vh, 10rem) clamp(1.5rem, 8vw, 9rem);
+        clip-path: polygon(0 4.5vw, 100% 0, 100% calc(100% - 4.5vw), 0 100%);
+        background:
+          radial-gradient(90vw 60vh at 85% -10%, color-mix(in srgb, var(--brick) 34%, transparent), transparent 62%),
+          radial-gradient(60vw 50vh at -10% 110%, color-mix(in srgb, var(--brick) 20%, transparent), transparent 60%),
+          linear-gradient(160deg, color-mix(in srgb, var(--brick) 16%, #050914), #050914 72%);
+      }
+      .act-flip {
+        grid-template-columns: 1fr minmax(240px, 34vw);
+        clip-path: polygon(0 0, 100% 4.5vw, 100% 100%, 0 calc(100% - 4.5vw));
+        background:
+          radial-gradient(90vw 60vh at 12% -10%, color-mix(in srgb, var(--brick) 34%, transparent), transparent 62%),
+          radial-gradient(60vw 50vh at 110% 110%, color-mix(in srgb, var(--brick) 20%, transparent), transparent 60%),
+          linear-gradient(200deg, color-mix(in srgb, var(--brick) 16%, #050914), #050914 72%);
+      }
+      .act-flip .act-hex { order: 2; }
+      .act-ghost {
+        position: absolute; inset: auto -2vw 2vh auto; z-index: 0;
+        font-size: clamp(6rem, 19vw, 19rem); font-weight: 900; line-height: 0.85;
+        letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap;
+        color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--brick) 30%, transparent);
+        opacity: 0.5; pointer-events: none; user-select: none;
+      }
+      .act-flip .act-ghost { inset: auto auto 2vh -2vw; }
+      .act > div { position: relative; z-index: 1; }
+      .act-hex img {
+        width: min(34vw, 430px); height: auto; display: block; margin-inline: auto;
+        filter: drop-shadow(0 34px 70px rgb(0 0 0 / 0.6)) drop-shadow(0 0 90px color-mix(in srgb, var(--brick) 45%, transparent));
+      }
+      .act-kicker {
+        text-transform: uppercase; letter-spacing: 0.34em; font-size: 0.78rem;
+        font-weight: 700; color: var(--brick, #38bdf8); margin-bottom: 1.2rem;
+      }
+      .act h2 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); font-weight: 850; line-height: 1.02; color: #fff; letter-spacing: -0.025em; max-width: 13ch; }
+      .act-text { margin-top: 1.6rem; color: #dbe4f0; font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.75; max-width: 38rem; }
+      .act-points { margin-top: 2.6rem; list-style: none; padding: 0; max-width: 38rem; }
+      .act-points li {
+        border-top: 1px solid color-mix(in srgb, var(--brick) 38%, transparent);
+        padding: 0.85rem 0; color: #f1f5f9; font-size: 1.02rem; font-weight: 550;
+      }
+      .evidence-card {
+        display: flex; flex-direction: column; gap: 0.6rem;
+        border-top: 2px solid #38bdf8; padding-top: 1.4rem; color: #cbd5e1; font-size: 0.98rem;
+      }
+      .evidence-big { font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 850; color: #fff; letter-spacing: -0.02em; }
+      .door {
+        display: flex; flex-direction: column; gap: 0.7rem; padding-top: 1.6rem;
+        border-top: 2px solid #1e293b; transition: border-color 0.25s ease;
+      }
+      .door:hover { border-color: #38bdf8; }
+      .door:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
+      .door-title { font-size: 1.7rem; font-weight: 850; color: #fff; letter-spacing: -0.015em; }
+      .door-text { color: #94a3b8; font-size: 1rem; line-height: 1.6; }
+      .door-arrow { color: #38bdf8; font-size: 1.6rem; margin-top: 0.6rem; }
+      @media (max-width: 760px) {
+        .act, .act-flip { grid-template-columns: 1fr; min-height: 0; padding-block: 7rem; }
+        .act-flip .act-hex { order: 0; }
+        .act-hex img { width: min(68vw, 320px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .act { position: static; }
+        .door { transition: none; }
+      }
+    </style>
+  </body>
+</html>
