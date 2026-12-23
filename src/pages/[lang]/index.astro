@@ -120,7 +120,7 @@ const acts = [
       <p class="team-link"><a href={`/${langCode}/team-bricks/`}>{h2.squadKicker} →</a></p>
 
       <section class="chapter" style="--brick:#f59e0b">
-        <p class="chapter-num">01</p>
+        <div class="scenario" aria-hidden="true"><img src="/bricks/chancellor.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">01</p>
         <p class="act-kicker">{t.aloneware.badge}</p>
         <WordReveal client:visible text={t.aloneware.title} />
         <p class="chapter-text">{t.aloneware.text}</p>
@@ -137,17 +137,38 @@ const acts = [
       </section>
 
       <section class="chapter chapter-flip" style="--brick:#38bdf8">
+        <div class="scenario" aria-hidden="true"><img src="/bricks/nimue.webp" alt="" width="512" height="591" loading="lazy" /></div>
         <p class="chapter-num">02</p>
+        <p class="act-kicker">{t.aiNative.badge}</p>
+        <h2 class="chapter-title">{t.aiNative.title}</h2>
+        <p class="chapter-text">{t.aiNative.text}</p>
+        <div class="evidence-rows">
+          {t.aiNative.cards.map((c) => (
+            <div class="evidence-row"><h3>{c.title}</h3><p>{c.text}</p></div>
+          ))}
+        </div>
+      </section>
+
+      <section class="chapter" style="--brick:#2563eb">
+        <div class="scenario" aria-hidden="true"><img src="/bricks/camelot.webp" alt="" width="512" height="591" loading="lazy" /></div>
+        <p class="chapter-num">03</p>
         <p class="act-kicker">{h2.playgroundKicker}</p>
         <h2 class="chapter-title">{h2.playgroundTitle}</h2>
         <p class="chapter-text">{h2.playgroundText}</p>
-        <div class="playground-wrap">
-          <SchemaPlayground client:visible entityLabel={h2.entityLabel} fieldsLabel={h2.fieldsLabel} generatedLabel={h2.generatedLabel} />
+        <div class="skeleton" aria-hidden="true">
+          <div class="sk-side"><span class="sk-logo"></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="sk-main">
+            <div class="sk-top"><span class="sk-search"></span><span class="sk-avatar"></span></div>
+            <div class="sk-cards"><span></span><span></span><span></span><span></span></div>
+            <div class="sk-chart"><i style="--h:38%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:58%"></i><i style="--h:92%"></i><i style="--h:70%"></i></div>
+            <div class="sk-rows"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="sk-ai"><span class="sk-ai-dot"></span><span></span><span></span></div>
         </div>
       </section>
 
       <section class="chapter" style="--brick:#10b981">
-        <p class="chapter-num">03</p>
+        <div class="scenario" aria-hidden="true"><img src="/bricks/bedivere.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">04</p>
         <p class="act-kicker">{h2.evidenceTitle}</p>
         <h2 class="chapter-title">{t.securityCompliance.title}</h2>
         <p class="chapter-text">{h2.evidenceText}</p>
@@ -160,7 +181,7 @@ const acts = [
       </section>
 
       <section class="chapter chapter-flip" style="--brick:#14b8a6">
-        <p class="chapter-num">04</p>
+        <div class="scenario" aria-hidden="true"><img src="/bricks/avalon.webp" alt="" width="512" height="591" loading="lazy" /></div><p class="chapter-num">05</p>
         <p class="act-kicker">{t.multicloud.badge}</p>
         <h2 class="chapter-title">{t.multicloud.title}</h2>
         <p class="chapter-text">{t.multicloud.text}</p>
@@ -227,6 +248,45 @@ const acts = [
       }
       .chapter-flip .chapter-num { right: auto; left: 3vw; }
       .chapter > * { position: relative; z-index: 1; }
+      .scenario { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+      .scenario::before {
+        content: ""; position: absolute; inset: -20%;
+        background-image: radial-gradient(color-mix(in srgb, var(--brick) 26%, transparent) 1.5px, transparent 1.6px);
+        background-size: 46px 46px; opacity: 0.5;
+        mask-image: radial-gradient(70% 70% at 78% 30%, #000, transparent);
+      }
+      .scenario img {
+        position: absolute; right: -6vw; top: 50%; translate: 0 -50%;
+        width: min(58vw, 760px); height: auto; opacity: 0.34;
+        filter: drop-shadow(0 0 90px color-mix(in srgb, var(--brick) 55%, transparent));
+      }
+      .chapter-flip .scenario img { right: auto; left: -6vw; }
+      .chapter-flip .scenario::before { mask-image: radial-gradient(70% 70% at 22% 30%, #000, transparent); }
+      .skeleton {
+        margin-top: 3.4rem; max-width: 66rem; display: grid; grid-template-columns: 150px 1fr 170px;
+        border: 1px solid color-mix(in srgb, var(--brick) 45%, transparent); border-radius: 22px;
+        background: linear-gradient(165deg, rgba(15,23,42,0.92), rgba(2,6,23,0.96));
+        box-shadow: 0 60px 120px -40px rgba(0,0,0,0.85), 0 0 90px -30px var(--brick);
+        overflow: hidden; min-height: 340px;
+      }
+      .sk-side { padding: 1.4rem 1.1rem; display: flex; flex-direction: column; gap: 0.95rem; border-right: 1px solid #1e293b; }
+      .sk-side span { height: 12px; border-radius: 6px; background: #1e293b; width: 82%; }
+      .sk-side .sk-logo { height: 30px; width: 30px; border-radius: 9px; background: var(--brick); margin-bottom: 0.6rem; }
+      .sk-main { padding: 1.4rem; display: flex; flex-direction: column; gap: 1.2rem; }
+      .sk-top { display: flex; justify-content: space-between; align-items: center; }
+      .sk-search { height: 30px; width: 46%; border-radius: 15px; background: #16213a; }
+      .sk-avatar { height: 30px; width: 30px; border-radius: 50%; background: var(--brick); opacity: 0.85; }
+      .sk-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
+      .sk-cards span { height: 64px; border-radius: 14px; background: linear-gradient(160deg, #16213a, #0b1226); border: 1px solid #1e293b; }
+      .sk-chart { display: flex; align-items: flex-end; gap: 0.7rem; height: 110px; padding: 0 0.2rem; }
+      .sk-chart i { flex: 1; height: var(--h); border-radius: 7px 7px 3px 3px; background: linear-gradient(180deg, var(--brick), color-mix(in srgb, var(--brick) 25%, transparent)); }
+      .sk-rows { display: flex; flex-direction: column; gap: 0.65rem; }
+      .sk-rows span { height: 14px; border-radius: 7px; background: #131e36; }
+      .sk-rows span:nth-child(2) { width: 88%; } .sk-rows span:nth-child(3) { width: 94%; } .sk-rows span:nth-child(4) { width: 76%; }
+      .sk-ai { padding: 1.4rem 1.1rem; border-left: 1px solid #1e293b; display: flex; flex-direction: column; gap: 0.9rem; }
+      .sk-ai span { height: 12px; border-radius: 6px; background: #13273f; }
+      .sk-ai .sk-ai-dot { height: 26px; width: 26px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 26px #38bdf8; }
+      @media (max-width: 760px) { .skeleton { grid-template-columns: 64px 1fr; } .sk-ai { display: none; } .sk-cards { grid-template-columns: repeat(2, 1fr); } }
       .act-kicker {
         text-transform: uppercase; letter-spacing: 0.34em; font-size: 0.78rem;
         font-weight: 700; color: var(--brick, #38bdf8); margin-bottom: 1.4rem;
@@ -260,6 +320,8 @@ const acts = [
       @supports (animation-timeline: view()) {
         @media (prefers-reduced-motion: no-preference) {
           .chapter-num { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+          .scenario img { animation: scenario-drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+          @keyframes scenario-drift { from { transform: translateY(10vh) scale(1.04); } to { transform: translateY(-10vh) scale(0.98); } }
           @keyframes drift { from { transform: translateY(9vh); } to { transform: translateY(-9vh); } }
         }
       }
