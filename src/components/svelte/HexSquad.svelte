@@ -48,16 +48,31 @@
   });
 
   const ease = (p: number) => p * p * (3 - 2 * p);
+  // Pixel-perfect honeycomb around Camelot (index 0): six bricks on the six
+  // faces, the rest attached to their logically nearest neighbours.
+  // Units are hex widths; pointy-top tiling offsets.
+  const POS: [number, number][] = [
+    [0, 0],        // Camelot — centre
+    [0.5, -0.866], // Lancelot — NE face
+    [0.5, 0.866],  // Avalon — SE face
+    [-0.5, 0.866], // Nimue — SW face
+    [1, 0],        // Chancellor — E face
+    [-1, 0],       // Herald — W face
+    [-1.5, 0.866], // Kay — attached to Herald + Nimue
+    [-0.5, -0.866],// Galahad — NW face
+    [0, -1.732],   // Bedivere — attached to Lancelot + Galahad
+    [1.5, 0.866],  // Blaise — attached to Chancellor + Avalon
+  ];
   function hexStyle(i: number): string {
-    const angle = ((i - 1) / 9) * Math.PI * 2 - Math.PI / 2;
-    const [ox, oy] = i === 0 ? [0, 0] : [Math.cos(angle) * 1.22, Math.sin(angle) * 1.22];
     const p = ease(progress);
-    const drift = i === 0 ? p * 0.35 : p;
-    const x = ox * 122 + ox * drift * 360;
-    const y = oy * 122 + oy * drift * 360 - (i === 0 ? p * 60 : 0);
-    const scale = 1 - drift * 0.45;
-    const opacity = i === 0 ? 1 - p * 0.85 : 1 - p;
-    return `transform: translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${scale}); opacity: ${opacity};`;
+    const [ox, oy] = POS[i % POS.length];
+    const drift = Math.max(0, (p - 0.15) / 0.85);
+    const len = Math.hypot(ox, oy) || 1;
+    const dx = i === 0 ? 0 : (ox / len) * drift * 420;
+    const dy = i === 0 ? -p * 70 : (oy / len) * drift * 420;
+    const scale = 1 - drift * 0.25;
+    const opacity = 1 - Math.max(0, (p - 0.55) / 0.45);
+    return `transform: translate(calc(-50% + ${ox} * var(--hex) + ${dx}px), calc(-50% + ${oy} * var(--hex) + ${dy}px)) scale(${scale}); opacity: ${opacity};`;
   }
 </script>
 
@@ -71,7 +86,7 @@
     <div class="squad-field" aria-hidden="true">
       {#each bricks as brick, i (brick.name)}
         <div class="hex" style={`${hexStyle(i)} --brick: ${brick.color};`}>
-          <img src={brick.img} alt="" width="512" height="512" loading={i === 0 ? 'eager' : 'lazy'} />
+          <img src={brick.img} alt="" width="512" height="591" loading={i === 0 ? 'eager' : 'lazy'} />
           <span class="hex-name">{brick.name}</span>
         </div>
       {/each}
@@ -100,25 +115,25 @@
     letter-spacing: -0.02em; color: #fff; margin: 0;
   }
   .squad-text { margin-top: 1.1rem; color: #94a3b8; font-size: 1.05rem; line-height: 1.65; }
-  .squad-field { position: relative; width: min(94vw, 620px); height: 440px; margin-top: 1.5rem; flex-shrink: 0; }
+  .squad-field { --hex: 148px; position: relative; width: min(96vw, 660px); height: 620px; margin-top: 1.5rem; flex-shrink: 0; }
   .hex {
-    position: absolute; left: 50%; top: 50%; width: 132px; height: 132px;
+    position: absolute; left: 50%; top: calc(50% + var(--hex) * 0.43); width: var(--hex);
     will-change: transform, opacity; text-align: center;
   }
-  .hex img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block; }
+  .hex img { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.45)); }
   .hex-shape { position: absolute; inset: 0; width: 100%; height: 100%; }
   .hex-shape polygon {
     fill: color-mix(in srgb, var(--brick) 13%, #0b1220);
     stroke: var(--brick); stroke-width: 1.6;
   }
-  .hex-name { display: block; margin-top: 0.3rem; color: #f1f5f9; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .hex-name { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); color: #f8fafc; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; text-shadow: 0 1px 8px rgb(0 0 0 / 0.9); pointer-events: none; white-space: nowrap; }
   .squad-hint { margin-top: 1rem; color: #64748b; font-size: 0.8rem; letter-spacing: 0.08em; }
   .sr-only {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip: rect(0 0 0 0); white-space: nowrap;
   }
   @media (max-width: 640px) {
-    .squad-field { transform: scale(0.72); height: 300px; margin-top: 0; }
+    .squad-field { --hex: 92px; height: 400px; }
     .squad-sticky { min-height: 560px; }
   }
   @media (prefers-reduced-motion: reduce) {
