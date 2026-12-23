@@ -5,7 +5,9 @@
 //    and stands still under prefers-reduced-motion
 // 2. brand assets are byte-identical to the product canon (fe-v3/static) —
 //    logos and favicons must BE the same files, no drifted copies
-// 3. gradient identity is the product canon sky/indigo (0ea5e9/2485e8/3966e7/
+// 3. the docs icon is lucide book-open-TEXT everywhere (user directive,
+//    reaffirmed 2026-12-23) — never plain book-open
+// 4. gradient identity is the product canon sky/indigo (0ea5e9/2485e8/3966e7/
 //    4f46e5 family) — the cyan/violet drift (22d3ee/a78bfa) is gone from the
 //    surfaces the user sees: logo, headline, menus, homepage hero
 
@@ -32,6 +34,23 @@ describe('W11 — rotating headline typewriter', () => {
     expect(src).toContain('prefers-reduced-motion');
     expect(src).not.toContain('setInterval');
     expect(src).not.toContain('}, 3000)');
+  });
+});
+
+describe('docs icon — book-open-text everywhere', () => {
+  it('nav, footer, hero, final CTA and doc-chrome carry book-open-text, never plain book-open', () => {
+    for (const f of [
+      'src/components/astro/Nav.astro',
+      'src/components/astro/Footer.astro',
+      'src/components/astro/final-cta.astro',
+      'src/pages/[lang]/index.astro',
+      'src/components/use-cases/dev/doc-chrome.astro',
+    ]) {
+      const src = read(f);
+      expect(src, `${f} missing book-open-text spine`).toContain('M12 7v14');
+      expect(src, `${f} missing book-open-text lines`).toContain('M16 12h2');
+      expect(src, `${f} still carries plain book-open`).not.toContain('M2 3h6a4');
+    }
   });
 });
 
