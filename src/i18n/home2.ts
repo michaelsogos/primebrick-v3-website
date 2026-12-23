@@ -23,6 +23,10 @@ export interface Home2Copy {
   evidenceTitle: string;
   evidenceText: string;
   brickRole: string[];
+  bedivereTitle: string;
+  bedivereText: string;
+  blaiseTitle: string;
+  blaiseText: string;
 }
 
 export const home2: Record<LangCode, Home2Copy> = {
@@ -44,7 +48,11 @@ export const home2: Record<LangCode, Home2Copy> = {
     doorCompliance: 'I answer to auditors',
     evidenceTitle: 'Evidence, not adjectives.',
     evidenceText: 'Compliance scanned from source on every build. Accessibility measured on rendered routes, VPAT generated from scan data. Versioned, dated, public — including the violations.',
-    brickRole: ['Who you are, what you may do', 'Tables, forms, filters — generated', 'Agents that ask before they act', 'Every action leaves evidence', 'Your data, your PostgreSQL', 'Files behind the perimeter', 'Keys, encryption, erasure'],
+    brickRole: ['Server gate — the shell','Routing — every request governed','Data storage — your PostgreSQL','Neural network — governed AI','Event log — every action evidence','Broadcast — realtime collaboration','Webhook relay — integrations','Secure vault — keys and encryption', 'Constable — watches, verifies, reports','Scribe — documents from templates'],
+    bedivereTitle: 'The constable of the court.',
+    bedivereText: 'Bedivere watches inside the walls: states, anomalies, evidence — GDPR and VPAT exposed, never self-reported. He verifies and reports; he does not judge.',
+    blaiseTitle: 'The scribe of the court.',
+    blaiseText: 'Blaise turns data and events into official documents — CSV, XLSX, DOCX, PPTX, PDF, MJML, OpenDocument — from templates, delivered through Chancellor and kept by Avalon.',
   },
   it: {
     classicLabel: 'Home classica',
@@ -64,7 +72,11 @@ export const home2: Record<LangCode, Home2Copy> = {
     doorCompliance: 'Rispondo agli auditor',
     evidenceTitle: 'Evidenze, non aggettivi.',
     evidenceText: 'Compliance scansionata dal sorgente a ogni build. Accessibilità misurata sulle route renderizzate, VPAT generato dai dati di scan. Versionato, datato, pubblico — violazioni incluse.',
-    brickRole: ['Chi sei, cosa puoi fare', 'Tabelle, form, filtri — generati', 'Agenti che chiedono prima di agire', 'Ogni azione lascia evidenza', 'I tuoi dati, il tuo PostgreSQL', 'File dietro il perimetro', 'Chiavi, cifratura, cancellazione'],
+    brickRole: ['Server gate — la shell','Routing — ogni richiesta governata','Data storage — il tuo PostgreSQL','Rete neurale — AI governata','Event log — ogni azione è evidenza','Broadcast — collaborazione realtime','Webhook relay — integrazioni','Secure vault — chiavi e cifratura', 'Constable — sorveglia, verifica, riferisce','Scriba — documenti da template'],
+    bedivereTitle: 'Il constable della corte.',
+    bedivereText: 'Bedivere sorveglia dentro le mura: stati, anomalie, evidenze — GDPR e VPAT esposti, mai autodichiarati. Verifica e riferisce; non giudica.',
+    blaiseTitle: 'Lo scriba della corte.',
+    blaiseText: 'Blaise trasforma dati ed eventi in documenti ufficiali — CSV, XLSX, DOCX, PPTX, PDF, MJML, OpenDocument — da template, consegnati tramite Chancellor e custoditi da Avalon.',
   },
   de: {
     classicLabel: 'Klassische Startseite',
@@ -84,7 +96,11 @@ export const home2: Record<LangCode, Home2Copy> = {
     doorCompliance: 'Ich antworte Auditoren',
     evidenceTitle: 'Belege, keine Adjektive.',
     evidenceText: 'Compliance bei jedem Build aus dem Quellcode gescannt. Barrierefreiheit auf gerenderten Routen gemessen, VPAT aus Scan-Daten generiert. Versioniert, datiert, öffentlich — inklusive Verstößen.',
-    brickRole: ['Wer Sie sind, was Sie dürfen', 'Tabellen, Formulare, Filter — generiert', 'Agenten, die vor dem Handeln fragen', 'Jede Aktion hinterlässt Belege', 'Ihre Daten, Ihr PostgreSQL', 'Dateien hinter dem Perimeter', 'Schlüssel, Verschlüsselung, Löschung'],
+    brickRole: ['Server Gate — die Shell','Routing — jede Anfrage regiert','Datenspeicher — Ihr PostgreSQL','Neuronales Netz — regierte KI','Event Log — jede Aktion ein Beleg','Broadcast — Echtzeit-Kollaboration','Webhook Relay — Integrationen','Secure Vault — Schlüssel und Verschlüsselung', 'Constable — wacht, prüft, berichtet','Schreiber — Dokumente aus Vorlagen'],
+    bedivereTitle: 'Der Constable des Hofes.',
+    bedivereText: 'Bedivere wacht innerhalb der Mauern: Zustände, Anomalien, Belege — GDPR und VPAT offengelegt, nie selbst berichtet. Er prüft und berichtet; er urteilt nicht.',
+    blaiseTitle: 'Der Schreiber des Hofes.',
+    blaiseText: 'Blaise macht aus Daten und Ereignissen offizielle Dokumente — CSV, XLSX, DOCX, PPTX, PDF, MJML, OpenDocument — aus Vorlagen, über Chancellor geliefert und von Avalon verwahrt.',
   },
   es: {
     classicLabel: 'Inicio clásico',
@@ -104,7 +120,11 @@ export const home2: Record<LangCode, Home2Copy> = {
     doorCompliance: 'Respondo a auditores',
     evidenceTitle: 'Evidencia, no adjetivos.',
     evidenceText: 'Cumplimiento escaneado desde el código en cada build. Accesibilidad medida en rutas renderizadas, VPAT generado desde los datos. Versionado, fechado, público — violaciones incluidas.',
-    brickRole: ['Quién eres, qué puedes hacer', 'Tablas, formularios, filtros — generados', 'Agentes que preguntan antes de actuar', 'Cada acción deja evidencia', 'Tus datos, tu PostgreSQL', 'Archivos tras el perímetro', 'Claves, cifrado, borrado'],
+    brickRole: ['Server gate — la shell','Routing — cada petición gobernada','Almacenamiento — tu PostgreSQL','Red neuronal — IA gobernada','Event log — cada acción es evidencia','Broadcast — colaboración en tiempo real','Webhook relay — integraciones','Secure vault — claves y cifrado', 'Constable — vigila, verifica, informa','Escriba — documentos desde plantillas'],
+    bedivereTitle: 'El constable de la corte.',
+    bedivereText: 'Bedivere vigila dentro de los muros: estados, anomalías, evidencias — GDPR y VPAT expuestos, nunca autodeclarados. Verifica e informa; no juzga.',
+    blaiseTitle: 'El escriba de la corte.',
+    blaiseText: 'Blaise convierte datos y eventos en documentos oficiales — CSV, XLSX, DOCX, PPTX, PDF, MJML, OpenDocument — desde plantillas, entregados vía Chancellor y custodiados por Avalon.',
   },
   pt: {
     classicLabel: 'Página clássica',
@@ -124,7 +144,11 @@ export const home2: Record<LangCode, Home2Copy> = {
     doorCompliance: 'Respondo a auditores',
     evidenceTitle: 'Evidências, não adjetivos.',
     evidenceText: 'Conformidade digitalizada do código em cada build. Acessibilidade medida em rotas renderizadas, VPAT gerado dos dados. Versionado, datado, público — violações incluídas.',
-    brickRole: ['Quem é, o que pode fazer', 'Tabelas, formulários, filtros — gerados', 'Agentes que perguntam antes de agir', 'Cada ação deixa evidência', 'Os seus dados, o seu PostgreSQL', 'Ficheiros atrás do perímetro', 'Chaves, cifragem, apagamento'],
+    brickRole: ['Server gate — a shell','Routing — cada pedido governado','Armazenamento — o seu PostgreSQL','Rede neural — IA governada','Event log — cada ação é evidência','Broadcast — colaboração em tempo real','Webhook relay — integrações','Secure vault — chaves e cifragem', 'Constable — vigia, verifica, relata','Escriba — documentos a partir de modelos'],
+    bedivereTitle: 'O constable da corte.',
+    bedivereText: 'Bedivere vigia dentro das muralhas: estados, anomalias, evidências — GDPR e VPAT expostos, nunca autodeclarados. Verifica e relata; não julga.',
+    blaiseTitle: 'O escriba da corte.',
+    blaiseText: 'Blaise transforma dados e eventos em documentos oficiais — CSV, XLSX, DOCX, PPTX, PDF, MJML, OpenDocument — a partir de modelos, entregues via Chancellor e guardados por Avalon.',
   },
   fr: {
     classicLabel: 'Accueil classique',
@@ -144,6 +168,10 @@ export const home2: Record<LangCode, Home2Copy> = {
     doorCompliance: 'Je réponds aux auditeurs',
     evidenceTitle: 'Des preuves, pas des adjectifs.',
     evidenceText: 'Conformité scannée depuis le code à chaque build. Accessibilité mesurée sur les routes rendues, VPAT généré depuis les données. Versionné, daté, public — violations incluses.',
-    brickRole: ['Qui vous êtes, ce que vous pouvez faire', 'Tableaux, formulaires, filtres — générés', 'Des agents qui demandent avant d’agir', 'Chaque action laisse une preuve', 'Vos données, votre PostgreSQL', 'Fichiers derrière le périmètre', 'Clés, chiffrement, effacement'],
+    brickRole: ['Server gate — la shell','Routing — chaque requête gouvernée','Stockage — votre PostgreSQL','Réseau neuronal — IA gouvernée','Event log — chaque action est une preuve','Broadcast — collaboration temps réel','Webhook relay — intégrations','Secure vault — clés et chiffrement', 'Constable — surveille, vérifie, rapporte','Scribe — documents depuis des modèles'],
+    bedivereTitle: 'Le constable de la cour.',
+    bedivereText: 'Bedivere surveille à l\'intérieur des murs : états, anomalies, preuves — GDPR et VPAT exposés, jamais autodéclarés. Il vérifie et rapporte ; il ne juge pas.',
+    blaiseTitle: 'Le scribe de la cour.',
+    blaiseText: 'Blaise transforme données et événements en documents officiels — CSV, XLSX, DOCX, PPTX, PDF, MJML, OpenDocument — depuis des modèles, livrés via Chancellor et conservés par Avalon.',
   },
 };

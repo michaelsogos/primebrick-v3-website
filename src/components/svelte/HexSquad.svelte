@@ -8,7 +8,7 @@
     name: string;
     role: string;
     color: string;
-    paths: string[];
+    img: string;
   }
   let { bricks, kicker, title, text, scrollHint }: {
     bricks: Brick[];
@@ -18,10 +18,7 @@
     scrollHint: string;
   } = $props();
 
-  // Honeycomb offsets (unit = hex radius step), centre brick first.
-  const OFFSETS = [
-    [0, 0], [1, -0.58], [1, 0.58], [0, 1.16], [-1, 0.58], [-1, -0.58], [0, -1.16],
-  ];
+  // Centre brick + ring of seven, computed from the index in hexStyle.
 
   let stage: HTMLElement | undefined = $state();
   let progress = $state(0);
@@ -52,11 +49,12 @@
 
   const ease = (p: number) => p * p * (3 - 2 * p);
   function hexStyle(i: number): string {
-    const [ox, oy] = OFFSETS[i % OFFSETS.length];
+    const angle = ((i - 1) / 9) * Math.PI * 2 - Math.PI / 2;
+    const [ox, oy] = i === 0 ? [0, 0] : [Math.cos(angle) * 1.22, Math.sin(angle) * 1.22];
     const p = ease(progress);
     const drift = i === 0 ? p * 0.35 : p;
-    const x = ox * 118 + ox * drift * 340;
-    const y = oy * 118 + oy * drift * 340 - (i === 0 ? p * 60 : 0);
+    const x = ox * 122 + ox * drift * 360;
+    const y = oy * 122 + oy * drift * 360 - (i === 0 ? p * 60 : 0);
     const scale = 1 - drift * 0.45;
     const opacity = i === 0 ? 1 - p * 0.85 : 1 - p;
     return `transform: translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${scale}); opacity: ${opacity};`;
@@ -73,16 +71,8 @@
     <div class="squad-field" aria-hidden="true">
       {#each bricks as brick, i (brick.name)}
         <div class="hex" style={`${hexStyle(i)} --brick: ${brick.color};`}>
-          <svg viewBox="0 0 100 100" class="hex-shape">
-            <polygon points="50,3 91,26.5 91,73.5 50,97 9,73.5 9,26.5" />
-          </svg>
-          <div class="hex-inner">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="hex-glyph">
-              {#each brick.paths as d (d)}<path {d} />{/each}
-            </svg>
-            <span class="hex-name">{brick.name}</span>
-            <span class="hex-role">{brick.role}</span>
-          </div>
+          <img src={brick.img} alt="" width="512" height="512" loading={i === 0 ? 'eager' : 'lazy'} />
+          <span class="hex-name">{brick.name}</span>
         </div>
       {/each}
     </div>
@@ -110,24 +100,18 @@
     letter-spacing: -0.02em; color: #fff; margin: 0;
   }
   .squad-text { margin-top: 1.1rem; color: #94a3b8; font-size: 1.05rem; line-height: 1.65; }
-  .squad-field { position: relative; width: min(92vw, 560px); height: 380px; margin-top: 1.5rem; flex-shrink: 0; }
+  .squad-field { position: relative; width: min(94vw, 620px); height: 440px; margin-top: 1.5rem; flex-shrink: 0; }
   .hex {
     position: absolute; left: 50%; top: 50%; width: 132px; height: 132px;
-    will-change: transform, opacity;
+    will-change: transform, opacity; text-align: center;
   }
+  .hex img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block; }
   .hex-shape { position: absolute; inset: 0; width: 100%; height: 100%; }
   .hex-shape polygon {
     fill: color-mix(in srgb, var(--brick) 13%, #0b1220);
     stroke: var(--brick); stroke-width: 1.6;
   }
-  .hex-inner {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 0.18rem;
-    padding: 0 1.35rem; text-align: center; color: var(--brick);
-  }
-  .hex-glyph { width: 26px; height: 26px; }
-  .hex-name { color: #f1f5f9; font-weight: 700; font-size: 0.8rem; line-height: 1.15; }
-  .hex-role { color: #94a3b8; font-size: 0.62rem; line-height: 1.25; }
+  .hex-name { display: block; margin-top: 0.3rem; color: #f1f5f9; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
   .squad-hint { margin-top: 1rem; color: #64748b; font-size: 0.8rem; letter-spacing: 0.08em; }
   .sr-only {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
