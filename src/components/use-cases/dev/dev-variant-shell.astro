@@ -149,9 +149,38 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
 
 <span class="text-violet-400">@entity</span>(<span class="text-emerald-400">"customers"</span>, schema=<span class="text-emerald-400">"crm"</span>, audit_trail=<span class="text-amber-400">True</span>)
 <span class="text-violet-400">class</span> <span class="text-sky-400">CustomerEntity</span>(Auditable, Deletable):
-    uuid<span class="text-slate-500">:</span> UUID = key(pg_type=<span class="text-emerald-400">"uuid"</span>)
-    display_name<span class="text-slate-500">:</span> <span class="text-sky-400">str</span> = column(length=<span class="text-amber-400">200</span>, nullable=<span class="text-amber-400">False</span>)
-    tax_code<span class="text-slate-500">:</span> <span class="text-sky-400">str</span> | <span class="text-amber-400">None</span> = column(length=<span class="text-amber-400">100</span>, nullable=<span class="text-amber-400">True</span>)
+    uuid<span class="text-slate-500">:</span> UUID = <span class="text-amber-300">key</span>(pg_type=<span class="text-emerald-400">"uuid"</span>)
+    display_name<span class="text-slate-500">:</span> <span class="text-sky-400">str</span> = <span class="text-amber-300">column</span>(length=<span class="text-amber-400">200</span>, nullable=<span class="text-amber-400">False</span>)
+    tax_code<span class="text-slate-500">:</span> <span class="text-sky-400">str</span> | <span class="text-amber-400">None</span> = <span class="text-amber-300">column</span>(length=<span class="text-amber-400">100</span>, nullable=<span class="text-amber-400">True</span>)
+</pre>
+          <pre slot="cs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">using</span> PrimeBrick.Dal.Pg;</div>
+<div style="white-space: pre;">[<span class="text-violet-400">AuditTrail</span>]</div>
+<div style="white-space: pre;">[<span class="text-violet-400">Entity</span>(<span class="text-emerald-400">"customers"</span>, Schema = <span class="text-emerald-400">"crm"</span>)]</div>
+<div style="white-space: pre;"><span class="text-violet-400">public</span> <span class="text-violet-400">sealed</span> <span class="text-violet-400">class</span> <span class="text-sky-300">CustomerEntity</span></div>
+<div style="white-space: pre;">&lbrace;</div>
+<div style="white-space: pre;">  [<span class="text-violet-400">Key</span>]</div>
+<div style="white-space: pre;">  [<span class="text-violet-400">Column</span>(PgType = <span class="text-emerald-400">"uuid"</span>, Nullable = <span class="text-amber-400">false</span>)]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">public</span> <span class="text-sky-300">string</span> uuid &lbrace; <span class="text-violet-400">get</span>; <span class="text-violet-400">set</span>; &rbrace; = <span class="text-emerald-400">""</span>;</div>
+<div style="white-space: pre;">  [<span class="text-violet-400">Column</span>(Length = <span class="text-amber-400">200</span>, Nullable = <span class="text-amber-400">false</span>)]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">public</span> <span class="text-sky-300">string</span> display_name &lbrace; <span class="text-violet-400">get</span>; <span class="text-violet-400">set</span>; &rbrace; = <span class="text-emerald-400">""</span>;</div>
+<div style="white-space: pre;">  [<span class="text-violet-400">Column</span>(Length = <span class="text-amber-400">100</span>, Nullable = <span class="text-amber-400">true</span>)]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">public</span> <span class="text-sky-300">string</span>? tax_code &lbrace; <span class="text-violet-400">get</span>; <span class="text-violet-400">set</span>; &rbrace;</div>
+<div style="white-space: pre;">&rbrace;</div>
+</pre>
+          <pre slot="rs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">use</span> primebrick_dal_pg::entity;</div>
+<div style="white-space: pre;">#[<span class="text-violet-400">entity</span>(table = <span class="text-emerald-400">"customers"</span>, schema = <span class="text-emerald-400">"crm"</span>,</div>
+<div style="white-space: pre;">         auditable, deletable, audit_trail)]</div>
+<div style="white-space: pre;"><span class="text-violet-400">pub</span> <span class="text-violet-400">struct</span> <span class="text-sky-300">CustomerEntity</span> &lbrace;</div>
+<div style="white-space: pre;">  #[<span class="text-violet-400">key</span>]</div>
+<div style="white-space: pre;">  #[<span class="text-violet-400">column</span>(pg_type = <span class="text-emerald-400">"uuid"</span>)]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">pub</span> uuid: <span class="text-sky-300">String</span>,</div>
+<div style="white-space: pre;">  #[<span class="text-violet-400">column</span>(length = <span class="text-amber-400">200</span>, nullable = <span class="text-amber-400">false</span>)]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">pub</span> display_name: <span class="text-sky-300">String</span>,</div>
+<div style="white-space: pre;">  #[<span class="text-violet-400">column</span>(length = <span class="text-amber-400">100</span>, nullable = <span class="text-amber-400">true</span>)]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">pub</span> tax_code: <span class="text-sky-300">Option</span>&lt;<span class="text-sky-300">String</span>&gt;,</div>
+<div style="white-space: pre;">&rbrace;</div>
 </pre>
           </PolyglotCodeTabs>
           </div>

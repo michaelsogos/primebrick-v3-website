@@ -228,6 +228,36 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;"><span class="text-amber-300">@Column</span>(&lbrace; length: <span class="text-emerald-400">64</span>, nullable: <span class="text-violet-400">true</span> &rbrace;)</div>
 <div style="white-space: pre;">tax_code?: <span class="text-sky-300">string</span>;</div>
 </pre>
+          <pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;">email: <span class="text-sky-300">str</span> | <span class="text-amber-400">None</span> = <span class="text-amber-300">column</span>(</div>
+<div style="white-space: pre;">    length=<span class="text-amber-400">320</span>, nullable=<span class="text-amber-400">True</span>,</div>
+<div style="white-space: pre;">    field_secured=<span class="text-amber-400">True</span>, secured_hot=<span class="text-amber-400">True</span>,</div>
+<div style="white-space: pre;">    personal_data=<span class="text-amber-400">True</span>,</div>
+<div style="white-space: pre;">)</div>
+<div style="white-space: pre;">tax_code: <span class="text-sky-300">str</span> | <span class="text-amber-400">None</span> = <span class="text-amber-300">column</span>(</div>
+<div style="white-space: pre;">    length=<span class="text-amber-400">64</span>, nullable=<span class="text-amber-400">True</span>, unique=<span class="text-amber-400">True</span>,</div>
+<div style="white-space: pre;">    field_secured=<span class="text-amber-400">True</span>, secured_hot=<span class="text-amber-400">True</span>,</div>
+<div style="white-space: pre;">    personal_data=<span class="text-amber-400">True</span>,</div>
+<div style="white-space: pre;">)</div>
+</pre>
+          <pre slot="cs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;">[<span class="text-violet-400">FieldSecured</span>(Hot = <span class="text-amber-400">true</span>, PersonalData = <span class="text-amber-400">true</span>)]</div>
+<div style="white-space: pre;">[<span class="text-violet-400">Column</span>(Length = <span class="text-amber-400">320</span>, Nullable = <span class="text-amber-400">true</span>)]</div>
+<div style="white-space: pre;"><span class="text-violet-400">public</span> <span class="text-sky-300">string</span>? email &lbrace; <span class="text-violet-400">get</span>; <span class="text-violet-400">set</span>; &rbrace;</div>
+<div style="white-space: pre;">[<span class="text-violet-400">Unique</span>]</div>
+<div style="white-space: pre;">[<span class="text-violet-400">FieldSecured</span>(Hot = <span class="text-amber-400">true</span>, PersonalData = <span class="text-amber-400">true</span>)]</div>
+<div style="white-space: pre;">[<span class="text-violet-400">Column</span>(Length = <span class="text-amber-400">64</span>, Nullable = <span class="text-amber-400">true</span>)]</div>
+<div style="white-space: pre;"><span class="text-violet-400">public</span> <span class="text-sky-300">string</span>? tax_code &lbrace; <span class="text-violet-400">get</span>; <span class="text-violet-400">set</span>; &rbrace;</div>
+</pre>
+          <pre slot="rs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;">#[<span class="text-violet-400">field_secured</span>(hot, personal_data)]</div>
+<div style="white-space: pre;">#[<span class="text-violet-400">column</span>(length = <span class="text-amber-400">320</span>, nullable = <span class="text-amber-400">true</span>)]</div>
+<div style="white-space: pre;"><span class="text-violet-400">pub</span> email: <span class="text-sky-300">Option</span>&lt;<span class="text-sky-300">String</span>&gt;,</div>
+<div style="white-space: pre;">#[<span class="text-violet-400">unique</span>]</div>
+<div style="white-space: pre;">#[<span class="text-violet-400">field_secured</span>(hot, personal_data)]</div>
+<div style="white-space: pre;">#[<span class="text-violet-400">column</span>(length = <span class="text-amber-400">64</span>, nullable = <span class="text-amber-400">true</span>)]</div>
+<div style="white-space: pre;"><span class="text-violet-400">pub</span> tax_code: <span class="text-sky-300">Option</span>&lt;<span class="text-sky-300">String</span>&gt;,</div>
+</pre>
           </PolyglotCodeTabs>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.06); padding: 0.3rem 0.8rem; font-family: ui-monospace, monospace; font-size: 11px; color: #6ee7b7;">✓ {copy.effettoTitle}</div>

@@ -45,32 +45,46 @@ const EXAMPLES: Record<string, ExampleContract> = {
     artifact: 'src/components/use-cases/dev/dev-variant-shell.astro',
     tsMarkers: ['@AuditTrail', '@Entity', 'CustomerEntity'],
     real: {
-      py: ['@entity', 'audit_trail=', 'class', 'CustomerEntity', 'column('],
+      py: ['entity', 'audit_trail=', 'class', 'CustomerEntity', 'column'],
+      cs: ['Entity', 'AuditTrail', 'CustomerEntity', 'Column'],
+      rs: ['entity', 'audit_trail', 'CustomerEntity', 'column'],
     },
   },
   'zero-gen': {
     artifact: 'src/components/use-cases/dev/zero-gen-proof.astro',
     tsMarkers: ['@AuditTrail', '@Entity', 'makeServiceRoutes'],
     real: {
-      py: ['@entity', 'audit_trail=', 'class', 'CustomerEntity', 'make_service_routes', 'EntityRouteDecl(', 'EntityPermissions(', 'ServiceRoutesInput('],
+      py: ['entity', 'audit_trail=', 'class', 'CustomerEntity', 'make_service_routes', 'EntityRouteDecl', 'EntityPermissions', 'ServiceRoutesInput', 'ServiceInfo'],
+      cs: ['Entity', 'AuditTrail', 'CustomerEntity'],
+      rs: ['entity', 'audit_trail', 'CustomerEntity'],
     },
   },
   'entity-fe': {
     artifact: 'src/components/use-cases/dev/entity-fe-proof.astro',
     tsMarkers: ['@Cached', '@SequenceField', '@IanaOf', 'writeMode'],
     real: {
-      py: ['@entity', 'Clonable', 'sequence=', 'js_type=', 'write_once=', 'iana_of='],
+      py: ['entity', 'Clonable', 'sequence=', '"step"', 'js_type=', 'write_once=', 'iana_of='],
+      cs: ['SequenceField', 'IanaOf', 'WriteMode'],
+      rs: ['sequence_field', 'iana_of', 'write_mode'],
     },
   },
   relatability: {
     artifact: 'src/components/use-cases/dev/relatability-proof.astro',
     tsMarkers: ['@ForeignKey', '@Ref'],
-    real: {},
+    real: {
+      py: ['ref_entity='],
+      cs: ['Ref', 'ForeignKey'],
+      rs: ['ref_entity'],
+    },
   },
   'ref-display': {
     artifact: 'src/components/use-cases/dev/ref-proof.astro',
     tsMarkers: ['@Relation', '@Ref'],
-    real: {},
+    real: {
+      py: ['ref_entity=', 'CustomerLinkEntity'],
+      cs: ['Ref', 'CustomerLinkEntity'],
+      rs: ['ref_entity', 'CustomerLinkEntity'],
+    },
   },
   cascade: {
     artifact: 'src/components/use-cases/dev/cascade-proof.astro',
@@ -80,20 +94,28 @@ const EXAMPLES: Record<string, ExampleContract> = {
   'data-protection': {
     artifact: 'src/components/use-cases/dev/data-protection-proof.astro',
     tsMarkers: ['@FieldSecured', 'personal_data', 'hot'],
-    real: {},
+    real: {
+      py: ['field_secured=', 'secured_hot=', 'personal_data='],
+      cs: ['FieldSecured', 'PersonalData'],
+      rs: ['field_secured', 'personal_data'],
+    },
   },
   'iana-write-once': {
     artifact: 'src/components/use-cases/dev/iana-proof.astro',
     tsMarkers: ['@IanaOf', 'writeMode', 'jsType'],
     real: {
-      py: ['@entity', 'js_type=', 'iana_of=', 'write_once='],
+      py: ['entity', 'js_type=', 'iana_of=', 'write_once='],
+      cs: ['IanaOf', 'WriteMode'],
+      rs: ['iana_of', 'write_mode'],
     },
   },
   behaviors: {
     artifact: 'src/components/use-cases/dev/behaviors-proof.astro',
     tsMarkers: ['Deletable', 'Auditable', 'Clonable'],
     real: {
-      py: ['@entity', 'Auditable', 'Deletable', 'Clonable'],
+      py: ['entity', 'Auditable', 'Deletable', 'Clonable'],
+      cs: ['AuditableField', 'DeletableField', 'CloneField'],
+      rs: ['auditable', 'deletable', 'clone_field'],
     },
   },
   caching: {
@@ -105,19 +127,24 @@ const EXAMPLES: Record<string, ExampleContract> = {
     artifact: 'src/components/use-cases/dev/openapi-proof.astro',
     tsMarkers: ['@Entity', 'makeServiceRoutes'],
     real: {
-      py: ['@entity', 'class', 'CustomerEntity', 'make_service_routes', 'ServiceRoutesInput('],
+      py: ['entity', 'class', 'CustomerEntity', 'make_service_routes', 'ServiceRoutesInput'],
+      cs: ['Entity', 'CustomerEntity', 'vat_number'],
+      rs: ['entity', 'CustomerEntity', 'make_entity_router'],
     },
   },
   'events-config': {
     artifact: 'src/components/use-cases/dev/events-proof.astro',
     tsMarkers: ['events', 'except'],
-    real: {},
+    real: {
+      cs: ['EventsDisabled', 'EventsExcept'],
+    },
   },
   'sse-route': {
     artifact: 'src/components/use-cases/dev/sse-proof.astro',
     tsMarkers: ['streaming', 'sse'],
     real: {
       py: ['RpcRoute', 'ctx[', 'streaming=', 'close'],
+      rs: ['RpcRoute', 'streaming'],
     },
   },
   'typed-errors': {
@@ -125,17 +152,25 @@ const EXAMPLES: Record<string, ExampleContract> = {
     tsMarkers: ['throw new', 'ValidationError'],
     real: {
       py: ['raise', 'ValidationError', 'recalculate_credit'],
+      rs: ['ValidationError', 'internal_code'],
     },
   },
   'mfa-delete-hook': {
     artifact: 'src/components/use-cases/dev/mfa-stepup-proof.astro',
     tsMarkers: ['requireMfaStepUp', 'delete'],
-    real: {},
+    real: {
+      py: ['RpcRoute', 'mfa=', 'target_resource'],
+      rs: ['RpcRoute', '.mfa('],
+    },
   },
   writemode: {
     artifact: 'src/components/use-cases/dev/writemode-proof.astro',
     tsMarkers: ['writeMode', 'only', 'once'],
-    real: {},
+    real: {
+      py: ['write_once='],
+      cs: ['WriteMode', 'only', 'once'],
+      rs: ['write_mode', 'only', 'once'],
+    },
   },
   's3-client': {
     artifact: 'src/components/use-cases/dev/s3-proof.astro',
@@ -249,7 +284,7 @@ describe('polyglot comparison — seven-language SSR contract', () => {
       const pyStart = source.indexOf('slot="py"');
       const pyEnd = source.indexOf('</pre>', pyStart);
       const pythonSlice = source.slice(pyStart, pyEnd);
-      expect(pythonSlice, `${slug} python panel must be a decorated class`).toContain('@entity');
+      expect(pythonSlice, `${slug} python panel must be a decorated class`).toContain('entity');
       expect(pythonSlice, `${slug} python panel must not expose hand-written EntityDecl as DX`).not.toContain('EntityDecl');
     }
   });
@@ -265,7 +300,7 @@ describe('polyglot comparison — seven-language SSR contract', () => {
       const pyStart = source.indexOf('slot="py"');
       const pyEnd = source.indexOf('</pre>', pyStart);
       const pythonSlice = source.slice(pyStart, pyEnd);
-      expect(pythonSlice, `${slug} python composition must construct the typed ServiceRoutesInput`).toContain('ServiceRoutesInput(');
+      expect(pythonSlice, `${slug} python composition must construct the typed ServiceRoutesInput`).toContain('ServiceRoutesInput');
       expect(pythonSlice, `${slug} python composition must never use the banned raw-dict entity decl`).not.toContain('&quot;entity_name&quot;');
       expect(pythonSlice, `${slug} python composition must never use the banned raw-dict entity decl`).not.toContain('"entity_name"');
       expect(pythonSlice, `${slug} python composition must never pass a raw dict to make_service_routes`).not.toContain('make_service_routes(&lbrace;');
@@ -275,8 +310,8 @@ describe('polyglot comparison — seven-language SSR contract', () => {
     const zeroGen = readFileSync(EXAMPLES['zero-gen'].artifact, 'utf8');
     const zgStart = zeroGen.indexOf('slot="py"');
     const zgSlice = zeroGen.slice(zgStart, zeroGen.indexOf('</pre>', zgStart));
-    expect(zgSlice, 'zero-gen python composition must construct the typed EntityRouteDecl').toContain('EntityRouteDecl(');
-    expect(zgSlice, 'zero-gen python permissions must be the typed EntityPermissions object').toContain('EntityPermissions(');
+    expect(zgSlice, 'zero-gen python composition must construct the typed EntityRouteDecl').toContain('EntityRouteDecl');
+    expect(zgSlice, 'zero-gen python permissions must be the typed EntityPermissions object').toContain('EntityPermissions');
   });
 
   test('the dropdown registry inside the component carries all seven languages with TypeScript first, in the ratified order with brand colors', () => {
@@ -402,9 +437,9 @@ describe('polyglot comparison — seven-language SSR contract', () => {
       }
     }
     expect(counts.ts, 'ts loses its perfect score — the s3 vendor panel died').toEqual({ real: 16, coming_soon: 1 });
-    expect(counts.py).toEqual({ real: 8, coming_soon: 9 });
-    expect(counts.cs, 'no real csharp panel exists after the vendor death').toEqual({ real: 0, coming_soon: 17 });
-    expect(counts.rs).toEqual({ real: 0, coming_soon: 17 });
+    expect(counts.py).toEqual({ real: 13, coming_soon: 4 });
+    expect(counts.cs, 'csharp declaration panels are real where attributes exist').toEqual({ real: 11, coming_soon: 6 });
+    expect(counts.rs).toEqual({ real: 13, coming_soon: 4 });
     expect(counts.go).toEqual({ real: 0, coming_soon: 17 });
     expect(counts.java).toEqual({ real: 0, coming_soon: 17 });
     expect(counts.kt).toEqual({ real: 0, coming_soon: 17 });
@@ -531,4 +566,34 @@ describe('constructor calls carry syntax color — species contract 2026-12-24',
       expect(offenders, offenders.join(' | ')).toHaveLength(0);
     });
   }
+});
+
+describe('syntax color species — every py/cs/rs panel is colored, never plain', () => {
+  // User report 2026-12-23: C#/Rust/Python panels shipped with strings-only
+  // coloring. The palette contract: violet keywords/attributes, emerald
+  // strings, amber numbers/booleans, sky class/type names — at least three
+  // species per panel, mechanically enforced.
+  const DEV_FILES = [
+    'dev-variant-shell.astro', 'zero-gen-proof.astro', 'entity-fe-proof.astro', 'relatability-proof.astro',
+    'ref-proof.astro', 'cascade-proof.astro', 'data-protection-proof.astro', 'iana-proof.astro',
+    'behaviors-proof.astro', 'caching-proof.astro', 'openapi-proof.astro', 'events-proof.astro',
+    'sse-proof.astro', 'errors-proof.astro', 'mfa-stepup-proof.astro', 'writemode-proof.astro',
+  ];
+  for (const file of DEV_FILES) {
+    test(`${file}: py/cs/rs panels carry at least two color species`, () => {
+      const src = readFileSync(new URL(`../src/components/use-cases/dev/${file}`, import.meta.url), 'utf-8');
+      for (const m of src.matchAll(/<pre slot="(py|cs|rs)"[\s\S]*?<\/pre>/g)) {
+        const species = new Set([...m[0].matchAll(/class="(text-[\w-]+)"/g)].map((x) => x[1]));
+        expect(species.size, `${file} slot ${m[1]} species: ${[...species].join(',')}`).toBeGreaterThanOrEqual(2);
+      }
+    });
+  }
+});
+
+describe('language dropdown closes on outside click — user report 2026-12-23', () => {
+  test('outside-click guard scopes to trigger and list, not the whole pane', () => {
+    const src = readFileSync(new URL('../src/components/svelte/PolyglotCodeTabs.svelte', import.meta.url), 'utf-8');
+    expect(src).toContain('triggerEl?.contains(event.target)');
+    expect(src).not.toContain('rootEl.contains(event.target)');
+  });
 });

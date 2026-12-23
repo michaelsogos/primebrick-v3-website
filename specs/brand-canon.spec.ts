@@ -1,5 +1,8 @@
 // W11+W12 spec — end-user contract:
-// 1. the hero rotating headline cycles every 3000ms (was 7000→5000→3000 — user directives)
+// 1. the hero rotating headline is a typewriter (user directive 2026-12-23,
+//    replacing the 3000ms fade cycle): types at 30ms/grapheme with human
+//    jitter, holds 2000ms with a blinking caret, deletes at 15ms/grapheme,
+//    and stands still under prefers-reduced-motion
 // 2. brand assets are byte-identical to the product canon (fe-v3/static) —
 //    logos and favicons must BE the same files, no drifted copies
 // 3. gradient identity is the product canon sky/indigo (0ea5e9/2485e8/3966e7/
@@ -18,11 +21,17 @@ const FE = '../primebrick-fe-v3/static';
 const PUB = 'public';
 const workspacePresent = existsSync(FE);
 
-describe('W11 — rotating headline cadence', () => {
-  it('cycles every 3000ms', () => {
-    expect(read('src/components/svelte/RotatingHeadline.svelte')).toContain('}, 3000)');
-    expect(read('src/components/svelte/RotatingHeadline.svelte')).not.toContain('}, 7000)');
-    expect(read('src/components/svelte/RotatingHeadline.svelte')).not.toContain('}, 5000)');
+describe('W11 — rotating headline typewriter', () => {
+  it('types, holds with a blinking caret, deletes — never fades on an interval', () => {
+    const src = read('src/components/svelte/RotatingHeadline.svelte');
+    expect(src).toContain('const TYPE_SPEED = 30;');
+    expect(src).toContain('const DELETE_SPEED = 15;');
+    expect(src).toContain('const PAUSE = 2000;');
+    expect(src).toContain('caret-blink');
+    expect(src).toContain('text-align: center;');
+    expect(src).toContain('prefers-reduced-motion');
+    expect(src).not.toContain('setInterval');
+    expect(src).not.toContain('}, 3000)');
   });
 });
 

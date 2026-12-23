@@ -199,20 +199,55 @@ const copy = iconifyAI(COPY[lang] ?? COPY.en);
 <div style="white-space: pre;">&rbrace;)</div>
 </pre>
             <pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-violet-400">@entity</span>(<span class="text-emerald-400">"customer"</span>, schema=<span class="text-emerald-400">"crm"</span>)</div>
+<div style="white-space: pre;">@<span class="text-violet-400">entity</span>(<span class="text-emerald-400">"customer"</span>, schema=<span class="text-emerald-400">"crm"</span>)</div>
 <div style="white-space: pre;"><span class="text-violet-400">class</span> <span class="text-sky-300">CustomerEntity</span>(Auditable, Deletable):</div>
-<div style="white-space: pre;">    uuid: UUID = key(pg_type=<span class="text-emerald-400">"uuid"</span>)</div>
-<div style="white-space: pre;">    vat_number: str = column(</div>
+<div style="white-space: pre;">    uuid: <span class="text-sky-300">UUID</span> = <span class="text-amber-300">key</span>(pg_type=<span class="text-emerald-400">"uuid"</span>)</div>
+<div style="white-space: pre;">    vat_number: <span class="text-sky-300">str</span> = <span class="text-amber-300">column</span>(</div>
 <div style="white-space: pre;">        length=<span class="text-amber-400">100</span>, nullable=<span class="text-amber-400">False</span>, unique=<span class="text-amber-400">True</span></div>
 <div style="white-space: pre;">    )</div>
-<div style="white-space: pre;">    notes: str | None = column(nullable=<span class="text-amber-400">True</span>)</div>
+<div style="white-space: pre;">    notes: <span class="text-sky-300">str</span> | <span class="text-amber-400">None</span> = <span class="text-amber-300">column</span>(nullable=<span class="text-amber-400">True</span>)</div>
 <div style="white-space: pre; margin-top: 8px;">make_service_routes(</div>
-<div style="white-space: pre;">    <span class="text-amber-300">ServiceRoutesInput(</span></div>
+<div style="white-space: pre;">    <span class="text-amber-300">ServiceRoutesInput</span>(</div>
+<div style="white-space: pre;">        info=<span class="text-amber-300">ServiceInfo</span>(title=<span class="text-emerald-400">"crm"</span>,</div>
+<div style="white-space: pre;">            version=<span class="text-emerald-400">"1"</span>),</div>
+<div style="white-space: pre;">        schemas=[<span class="text-emerald-400">"crm"</span>],</div>
 <div style="white-space: pre;">        entities=customer_entity_decls,</div>
 <div style="white-space: pre;">        rpc=customer_rpc_routes,</div>
-<div style="white-space: pre;">        …</div>
 <div style="white-space: pre;">    )</div>
 <div style="white-space: pre;">)</div>
+</pre>
+          <pre slot="cs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;">[<span class="text-violet-400">Entity</span>(<span class="text-emerald-400">"customer"</span>, Schema = <span class="text-emerald-400">"crm"</span>)]</div>
+<div style="white-space: pre;"><span class="text-violet-400">public</span> <span class="text-violet-400">sealed</span> <span class="text-violet-400">class</span> <span class="text-sky-300">CustomerEntity</span></div>
+<div style="white-space: pre;">&lbrace;</div>
+<div style="white-space: pre;">  [<span class="text-violet-400">Key</span>]</div>
+<div style="white-space: pre;">  [<span class="text-violet-400">Column</span>(PgType = <span class="text-emerald-400">"uuid"</span>, Nullable = <span class="text-amber-400">false</span>)]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">public</span> <span class="text-sky-300">string</span> uuid &lbrace; <span class="text-violet-400">get</span>; <span class="text-violet-400">set</span>; &rbrace; = <span class="text-emerald-400">""</span>;</div>
+<div style="white-space: pre;">  [<span class="text-violet-400">Unique</span>]</div>
+<div style="white-space: pre;">  [<span class="text-violet-400">Column</span>(Length = <span class="text-amber-400">100</span>, Nullable = <span class="text-amber-400">false</span>)]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">public</span> <span class="text-sky-300">string</span> vat_number &lbrace; <span class="text-violet-400">get</span>; <span class="text-violet-400">set</span>; &rbrace; = <span class="text-emerald-400">""</span>;</div>
+<div style="white-space: pre;">  [<span class="text-violet-400">Column</span>(Nullable = <span class="text-amber-400">true</span>)]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">public</span> <span class="text-sky-300">string</span>? notes &lbrace; <span class="text-violet-400">get</span>; <span class="text-violet-400">set</span>; &rbrace;</div>
+<div style="white-space: pre;">&rbrace;</div>
+</pre>
+<pre slot="rs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;">#[<span class="text-violet-400">entity</span>(table = <span class="text-emerald-400">"customer"</span>, schema = <span class="text-emerald-400">"crm"</span>,</div>
+<div style="white-space: pre;">         auditable, deletable)]</div>
+<div style="white-space: pre;"><span class="text-violet-400">pub</span> <span class="text-violet-400">struct</span> <span class="text-sky-300">CustomerEntity</span> &lbrace;</div>
+<div style="white-space: pre;">  #[<span class="text-violet-400">key</span>]</div>
+<div style="white-space: pre;">  #[<span class="text-violet-400">column</span>(pg_type = <span class="text-emerald-400">"uuid"</span>)]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">pub</span> uuid: <span class="text-sky-300">String</span>,</div>
+<div style="white-space: pre;">  #[<span class="text-violet-400">unique</span>]</div>
+<div style="white-space: pre;">  #[<span class="text-violet-400">column</span>(length = <span class="text-amber-400">100</span>, nullable = <span class="text-amber-400">false</span>)]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">pub</span> vat_number: <span class="text-sky-300">String</span>,</div>
+<div style="white-space: pre;">  #[<span class="text-violet-400">column</span>(nullable = <span class="text-amber-400">true</span>)]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">pub</span> notes: <span class="text-sky-300">Option</span>&lt;<span class="text-sky-300">String</span>&gt;,</div>
+<div style="white-space: pre;">&rbrace;</div>
+<div style="white-space: pre;"><span class="text-violet-400">let</span> routes = <span class="text-amber-300">make_entity_router</span>(</div>
+<div style="white-space: pre;">    &amp;customer_router_config,</div>
+<div style="white-space: pre;">    customer_service,</div>
+<div style="white-space: pre;">    <span class="text-amber-300">EntitySchemas</span>::default(),</div>
+<div style="white-space: pre;">)?;</div>
 </pre>
           </PolyglotCodeTabs>
         </div>
