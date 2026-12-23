@@ -46,7 +46,7 @@
     font-weight: 800;
     line-height: 1.18;
     letter-spacing: -0.02em;
-    color: #fff;
+    color: inherit;
     max-width: 22ch;
   }
   .word-reveal span { transition: opacity 0.15s linear; }
