@@ -3,3 +3,10 @@
 /thank-you /en/thank-you/ 301
 /demo/ /en/demo/ 301
 /demo/shell /en/demo/shell/ 301
+/use-cases /en/use-cases/ 301
+/use-cases/* /en/use-cases/:splat 301
+/compliance /en/compliance/ 301
+/compliance/* /en/compliance/:splat 301
+/investors /en/investors/ 301
+/investors/* /en/investors/:splat 301
+/demo/* /en/demo/:splat 301
