@@ -18,12 +18,12 @@ const langs = LANGUAGES.map((l) => l.code);
 // note: \b is ASCII-only in JS — accented initials (équipes…) need
 // unicode-aware boundaries instead.
 const PERSONA_ANCHORS: Record<string, RegExp> = {
-  en: /(?<![\p{L}\p{N}])(builders?|architects?|ctos?|entrepreneurs?|tech leaders?|developers?|engineers?|founders?|soc teams?|solution architects?)(?![\p{L}\p{N}])/iu,
-  it: /(?<![\p{L}\p{N}])(builder|architett[oi]|cto|imprenditor[ie]|tech leader|sviluppator[ie]|ingegner[ie]|founder|fondator[ie]|team soc|solution architect)(?![\p{L}\p{N}])/iu,
-  de: /(?<![\p{L}\p{N}])(builder|architekten?|ctos?|unternehmer|tech-leader|entwickler|ingenieure?|gründer|soc-teams?|solution architects?)(?![\p{L}\p{N}])/iu,
-  es: /(?<![\p{L}\p{N}])(builders?|arquitectos?|ctos?|emprendedor(es)?|tech leaders?|desarrollador(es)?|ingenieros?|fundador(es)?|equipos? soc|solution architects?)(?![\p{L}\p{N}])/iu,
-  pt: /(?<![\p{L}\p{N}])(builders?|arquitetos?|ctos?|empreendedor(es)?|tech leaders?|desenvolvedor(es)?|engenheiros?|fundador(es)?|equipes? soc|solution architects?)(?![\p{L}\p{N}])/iu,
-  fr: /(?<![\p{L}\p{N}])(builders?|architectes?|cto|entrepreneurs?|tech leaders?|développeurs?|ingénieurs?|fondateurs?|équipes? soc|solution architects?)(?![\p{L}\p{N}])/iu,
+  en: /(?<![\p{L}\p{N}])(builders?|architects?|ctos?|entrepreneurs?|tech leaders?|developers?|engineers?|founders?|soc teams?|solution architects?|tech factories)(?![\p{L}\p{N}])/iu,
+  it: /(?<![\p{L}\p{N}])(builder|architett[oi]|cto|imprenditor[ie]|tech leader|sviluppator[ie]|ingegner[ie]|founder|fondator[ie]|team soc|solution architect|fabbriche tech)(?![\p{L}\p{N}])/iu,
+  de: /(?<![\p{L}\p{N}])(builder|architekten?|ctos?|unternehmer|tech-leader|entwickler|ingenieure?|gründer|soc-teams?|solution architects?|tech-fabriken)(?![\p{L}\p{N}])/iu,
+  es: /(?<![\p{L}\p{N}])(builders?|arquitectos?|ctos?|emprendedor(es)?|tech leaders?|desarrollador(es)?|ingenieros?|fundador(es)?|equipos? soc|solution architects?|fábricas tech)(?![\p{L}\p{N}])/iu,
+  pt: /(?<![\p{L}\p{N}])(builders?|arquitetos?|ctos?|empreendedor(es)?|tech leaders?|desenvolvedor(es)?|engenheiros?|fundador(es)?|equipes? soc|solution architects?|fábricas tech)(?![\p{L}\p{N}])/iu,
+  fr: /(?<![\p{L}\p{N}])(builders?|architectes?|cto|entrepreneurs?|tech leaders?|développeurs?|ingénieurs?|fondateurs?|équipes? soc|solution architects?|usines tech)(?![\p{L}\p{N}])/iu,
 };
 
 // broken elliptical openers — a rotation starting like this cannot compose
@@ -33,8 +33,8 @@ const BROKEN_OPENERS = /^(who|that|tired of|che |chi |stanchi|die |das |que |can
 describe('rotating claims — persona-anchored grammar (no generic teams)', () => {
   for (const lang of langs) {
     const t = translations[lang as keyof typeof translations];
-    it(`${lang}: all 12 phrases survive`, () => {
-      expect(t.hero.rotatingPhrases).toHaveLength(12);
+    it(`${lang}: all 13 phrases survive`, () => {
+      expect(t.hero.rotatingPhrases).toHaveLength(13);
     });
     it(`${lang}: every phrase carries a persona anchor and no broken opener`, () => {
       for (const phrase of t.hero.rotatingPhrases) {
@@ -63,12 +63,25 @@ describe('rotating palette census — brand family reserved', () => {
   const BRAND_FAMILY = ['#38bdf8', '#818cf8', '#22d3ee', '#a78bfa']; // sky/indigo/cyan/violet-400
   it('no rotating gradient endpoint belongs to the sky/indigo/cyan/violet family', () => {
     const src = readFileSync(join(__dirname, '../src/components/svelte/RotatingHeadline.svelte'), 'utf8');
-    const paletteBlock = src.match(/gradientPalettes\s*=\s*\[([\s\S]*?)\]/);
-    expect(paletteBlock).toBeTruthy();
-    const hexes = [...paletteBlock![1].matchAll(/#[0-9a-fA-F]{6}/g)].map((m) => m[0].toLowerCase());
+    const hexes = [...src.matchAll(/\{ from: '(#[0-9a-f]{6})', to: '(#[0-9a-f]{6})' \}/gi)]
+      .flatMap((m) => [m[1].toLowerCase(), m[2].toLowerCase()]);
     expect(hexes.length).toBeGreaterThan(0);
     for (const hex of hexes) {
       expect(BRAND_FAMILY, `brand-family hex ${hex} leaked into rotating palettes`).not.toContain(hex);
+    }
+  });
+  it('the last phrase carries a gradient no other slogan uses (user 2026-12-23)', () => {
+    const src = readFileSync(join(__dirname, '../src/components/svelte/RotatingHeadline.svelte'), 'utf8');
+    const unique = src.match(/uniqueGradient\s*=\s*\{ from: '(#[0-9a-f]{6})', to: '(#[0-9a-f]{6})' \}/i);
+    expect(unique, 'uniqueGradient missing').toBeTruthy();
+    const paletteBlock = src.match(/gradientPalettes\s*=\s*\[([\s\S]*?)\]/);
+    const shared = [...paletteBlock![1].matchAll(/#[0-9a-fA-F]{6}/g)].map((m) => m[0].toLowerCase());
+    expect(shared).not.toContain(unique![1].toLowerCase());
+    expect(shared).not.toContain(unique![2].toLowerCase());
+    for (const lang of langs) {
+      const phrases = translations[lang as keyof typeof translations].hero.rotatingPhrases;
+      expect(phrases[phrases.length - 1], `${lang}: last phrase is the SaaS/PaaS one`).toMatch(/SaaS/);
+      expect(phrases[phrases.length - 1], `${lang}: last phrase is the SaaS/PaaS one`).toMatch(/PaaS/);
     }
   });
   it('every palette entry is a real gradient (from ≠ to), not a flat duplicate', () => {
