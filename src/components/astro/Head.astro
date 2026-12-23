@@ -31,6 +31,16 @@ const breadcrumb =
       }
     : null;
 
+const OG_LOCALES: Record<LangCode, string> = {
+  en: 'en_US',
+  it: 'it_IT',
+  de: 'de_DE',
+  es: 'es_ES',
+  pt: 'pt_PT',
+  fr: 'fr_FR',
+};
+const ogImage = 'https://primebrick.dev/favicon-512.png';
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -38,7 +48,12 @@ const jsonLd = [
     name: 'PrimeBrick',
     url: 'https://primebrick.dev',
     logo: 'https://primebrick.dev/favicon-512.png',
-    sameAs: ['https://github.com/michaelsogos'],
+    sameAs: [
+      'https://github.com/michaelsogos',
+      'https://github.com/michaelsogos/primebrick-v3-website',
+      'https://github.com/michaelsogos/primebrick-v3-backend',
+      'https://github.com/michaelsogos/primebrick-v3-frontend',
+    ],
   },
   {
     '@context': 'https://schema.org',
@@ -46,6 +61,18 @@ const jsonLd = [
     name: 'PrimeBrick',
     url: 'https://primebrick.dev',
     inLanguage: LANGUAGES.map((l) => l.hreflang),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'PrimeBrick',
+    url: 'https://primebrick.dev',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Docker, Kubernetes, Linux',
+    description:
+      'Open-source, self-hosted backoffice framework for building business applications with TypeScript, SvelteKit and PostgreSQL. MIT licensed, no vendor lock-in.',
+    license: 'https://opensource.org/license/mit',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   },
   ...(breadcrumb ? [breadcrumb] : []),
 ];
@@ -55,6 +82,17 @@ const jsonLd = [
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content={description} />
 {noindex && <meta name="robots" content="noindex" />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PrimeBrick" />
+<meta property="og:locale" content={OG_LOCALES[lang]} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
