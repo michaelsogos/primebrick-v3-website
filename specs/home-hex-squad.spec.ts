@@ -9,7 +9,9 @@ const read = (p: string) => readFileSync(p, 'utf8');
 
 describe('hex-squad home — squad, parallax acts, playground', () => {
   it('home renders the squad, seven acts and the playground', () => {
-    const src = read('src/pages/[lang]/index.astro');
+    const src = read('src/pages/[lang]/team-bricks.astro');
+    const home = read('src/pages/[lang]/index.astro');
+    expect(home).toContain('chapter-num'); expect(home).toContain('team-bricks');
     expect(src).toContain('HexSquad');
     expect(src).toContain('SchemaPlayground');
     expect(src).toContain("act-ghost"); expect(src).toContain("clip-path: polygon");
