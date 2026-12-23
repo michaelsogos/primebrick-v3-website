@@ -228,6 +228,51 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;"><span class="text-violet-400">class</span> <span class="text-sky-300">ReportTemplateEntity</span>(Auditable, Clonable):</div>
 <div style="white-space: pre;">    uuid: UUID = key(pg_type=<span class="text-emerald-400">"uuid"</span>)</div>
 </pre>
+          <pre slot="cs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;">[Entity(<span class="text-emerald-400">"customer"</span>, Schema = <span class="text-emerald-400">"crm"</span>)]</div>
+<div style="white-space: pre;">public sealed class CustomerEntity</div>
+<div style="white-space: pre;">&lbrace;</div>
+<div style="white-space: pre;">  [Key]</div>
+<div style="white-space: pre;">  [Column(PgType = <span class="text-emerald-400">"uuid"</span>, Nullable = false)]</div>
+<div style="white-space: pre;">  public string uuid &lbrace; get; set; &rbrace; = <span class="text-emerald-400">""</span>;</div>
+<div style="white-space: pre;">  [AuditableField(<span class="text-emerald-400">"created_at"</span>)]</div>
+<div style="white-space: pre;">  public DateTime? created_at &lbrace; get; set; &rbrace;</div>
+<div style="white-space: pre;">  [AuditableField(<span class="text-emerald-400">"updated_at"</span>)]</div>
+<div style="white-space: pre;">  public DateTime? updated_at &lbrace; get; set; &rbrace;</div>
+<div style="white-space: pre;">  [DeletableField]</div>
+<div style="white-space: pre;">  public DateTime? deleted_at &lbrace; get; set; &rbrace;</div>
+<div style="white-space: pre;">&rbrace;</div>
+<div style="white-space: pre;">[Entity(<span class="text-emerald-400">"report_template"</span>, Schema = <span class="text-emerald-400">"crm"</span>)]</div>
+<div style="white-space: pre;">public sealed class ReportTemplateEntity</div>
+<div style="white-space: pre;">&lbrace;</div>
+<div style="white-space: pre;">  [Key]</div>
+<div style="white-space: pre;">  [Column(PgType = <span class="text-emerald-400">"uuid"</span>, Nullable = false)]</div>
+<div style="white-space: pre;">  public string uuid &lbrace; get; set; &rbrace; = <span class="text-emerald-400">""</span>;</div>
+<div style="white-space: pre;">  [CloneField]</div>
+<div style="white-space: pre;">  public string? cloned_from &lbrace; get; set; &rbrace;</div>
+<div style="white-space: pre;">&rbrace;</div>
+</pre>
+          <pre slot="rs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">#[entity</span>(table = <span class="text-emerald-400">"customer"</span>, schema = <span class="text-emerald-400">"crm"</span>,</div>
+<div style="white-space: pre;">         auditable, deletable)]</div>
+<div style="white-space: pre;">pub struct CustomerEntity &lbrace;</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[key</span>]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[column</span>(pg_type = <span class="text-emerald-400">"uuid"</span>)]</div>
+<div style="white-space: pre;">  pub uuid: String,</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[column</span>(length = 200, nullable = false)]</div>
+<div style="white-space: pre;">  pub display_name: String,</div>
+<div style="white-space: pre;">&rbrace;</div>
+<div style="white-space: pre;"><span class="text-violet-400">#[entity</span>(table = <span class="text-emerald-400">"report_template"</span>,</div>
+<div style="white-space: pre;">         schema = <span class="text-emerald-400">"crm"</span>, auditable)]</div>
+<div style="white-space: pre;">pub struct ReportTemplateEntity &lbrace;</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[key</span>]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[column</span>(pg_type = <span class="text-emerald-400">"uuid"</span>)]</div>
+<div style="white-space: pre;">  pub uuid: String,</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[clone_field</span>]</div>
+<div style="white-space: pre;">  <span class="text-violet-400">#[column</span>(pg_type = <span class="text-emerald-400">"uuid"</span>, nullable = true)]</div>
+<div style="white-space: pre;">  pub cloned_from: Option&lt;String&gt;,</div>
+<div style="white-space: pre;">&rbrace;</div>
+</pre>
           </PolyglotCodeTabs>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>

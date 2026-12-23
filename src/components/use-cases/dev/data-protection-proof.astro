@@ -228,6 +228,36 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;"><span class="text-amber-300">@Column</span>(&lbrace; length: <span class="text-emerald-400">64</span>, nullable: <span class="text-violet-400">true</span> &rbrace;)</div>
 <div style="white-space: pre;">tax_code?: <span class="text-sky-300">string</span>;</div>
 </pre>
+          <pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;">email: str | None = column(</div>
+<div style="white-space: pre;">    length=320, nullable=True,</div>
+<div style="white-space: pre;">    field_secured=True, secured_hot=True,</div>
+<div style="white-space: pre;">    personal_data=True,</div>
+<div style="white-space: pre;">)</div>
+<div style="white-space: pre;">tax_code: str | None = column(</div>
+<div style="white-space: pre;">    length=64, nullable=True, unique=True,</div>
+<div style="white-space: pre;">    field_secured=True, secured_hot=True,</div>
+<div style="white-space: pre;">    personal_data=True,</div>
+<div style="white-space: pre;">)</div>
+</pre>
+          <pre slot="cs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;">[FieldSecured(Hot = true, PersonalData = true)]</div>
+<div style="white-space: pre;">[Column(Length = 320, Nullable = true)]</div>
+<div style="white-space: pre;">public string? email &lbrace; get; set; &rbrace;</div>
+<div style="white-space: pre;">[Unique]</div>
+<div style="white-space: pre;">[FieldSecured(Hot = true, PersonalData = true)]</div>
+<div style="white-space: pre;">[Column(Length = 64, Nullable = true)]</div>
+<div style="white-space: pre;">public string? tax_code &lbrace; get; set; &rbrace;</div>
+</pre>
+          <pre slot="rs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">#[field_secured</span>(hot, personal_data)]</div>
+<div style="white-space: pre;"><span class="text-violet-400">#[column</span>(length = 320, nullable = true)]</div>
+<div style="white-space: pre;">pub email: Option&lt;String&gt;,</div>
+<div style="white-space: pre;"><span class="text-violet-400">#[unique</span>]</div>
+<div style="white-space: pre;"><span class="text-violet-400">#[field_secured</span>(hot, personal_data)]</div>
+<div style="white-space: pre;"><span class="text-violet-400">#[column</span>(length = 64, nullable = true)]</div>
+<div style="white-space: pre;">pub tax_code: Option&lt;String&gt;,</div>
+</pre>
           </PolyglotCodeTabs>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.06); padding: 0.3rem 0.8rem; font-family: ui-monospace, monospace; font-size: 11px; color: #6ee7b7;">✓ {copy.effettoTitle}</div>

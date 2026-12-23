@@ -160,6 +160,17 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">        )</div>
 <div style="white-space: pre;">    ...</div>
 </pre>
+          <pre slot="rs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;">return Err(RouterError::Validation(</div>
+<div style="white-space: pre;">  ValidationError &lbrace;</div>
+<div style="white-space: pre;">    message: <span class="text-emerald-400">"credit_limit deve essere positivo"</span></div>
+<div style="white-space: pre;">      .to_string(),</div>
+<div style="white-space: pre;">    internal_code:</div>
+<div style="white-space: pre;">      <span class="text-emerald-400">"CREDIT_LIMIT_NEGATIVE"</span>.to_string(),</div>
+<div style="white-space: pre;">    extra: None,</div>
+<div style="white-space: pre;">  &rbrace;,</div>
+<div style="white-space: pre;">));</div>
+</pre>
           </PolyglotCodeTabs>
         </div>
         <div class="effetto-chip" style="margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); padding: 0.3rem 0.85rem; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: #6ee7b7;"><span style="color: #34d399; font-weight: 700;">✓</span>{copy.effettoTitle}</div>

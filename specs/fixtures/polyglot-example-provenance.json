@@ -98,12 +98,43 @@
         "meaning_key": "one_audited_entity_class_declares_the_customer_shape"
       },
       "cs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "[Entity",
+          "[AuditTrail]",
+          "[Column"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 30,
+            "contains": "class EntityAttribute"
+          },
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 489,
+            "contains": "class AuditTrailAttribute"
+          }
+        ],
+        "meaning_key": "one_audited_entity_class_declares_the_customer_shape"
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "#[entity",
+          "audit_trail"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-rs",
+            "path": "crates/primebrick-dal-macros/src/lib.rs",
+            "line": 243,
+            "contains": "pub fn entity"
+          }
+        ],
+        "meaning_key": "one_audited_entity_class_declares_the_customer_shape"
       },
       "go": {
         "status": "coming_soon",
@@ -216,12 +247,43 @@
         "meaning_key": "one_entity_and_route_declaration_derives_crud_openapi_meta_and_audit"
       },
       "cs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "[Entity",
+          "[AuditTrail]",
+          "[Column"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 30,
+            "contains": "class EntityAttribute"
+          },
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 489,
+            "contains": "class AuditTrailAttribute"
+          }
+        ],
+        "meaning_key": "one_entity_and_route_declaration_derives_crud_openapi_meta_and_audit"
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "#[entity",
+          "audit_trail"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-rs",
+            "path": "crates/primebrick-dal-macros/src/lib.rs",
+            "line": 243,
+            "contains": "pub fn entity"
+          }
+        ],
+        "meaning_key": "one_entity_and_route_declaration_derives_crud_openapi_meta_and_audit"
       },
       "go": {
         "status": "coming_soon",
@@ -319,12 +381,44 @@
         "meaning_key": "a_full_featured_entity_declaration_drives_the_generated_admin_experience"
       },
       "cs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "[SequenceField",
+          "[IanaOf",
+          "WriteMode"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 503,
+            "contains": "class SequenceFieldAttribute"
+          },
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 217,
+            "contains": "class IanaOfAttribute"
+          }
+        ],
+        "meaning_key": "a_full_featured_entity_declaration_drives_the_generated_admin_experience"
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "sequence_field",
+          "iana_of",
+          "write_mode"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-rs",
+            "path": "crates/primebrick-dal-macros/src/lib.rs",
+            "line": 243,
+            "contains": "pub fn entity"
+          }
+        ],
+        "meaning_key": "a_full_featured_entity_declaration_drives_the_generated_admin_experience"
       },
       "go": {
         "status": "coming_soon",
@@ -367,16 +461,56 @@
         "meaning_key": "foreign_keys_and_refs_make_entity_boundaries_explicit"
       },
       "py": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "ref_entity"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 193,
+            "contains": "def column"
+          }
+        ],
+        "meaning_key": "foreign_keys_and_refs_make_entity_boundaries_explicit"
       },
       "cs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "[Ref",
+          "[ForeignKey"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 231,
+            "contains": "class RefAttribute"
+          },
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 537,
+            "contains": "class ForeignKeyAttribute"
+          }
+        ],
+        "meaning_key": "foreign_keys_and_refs_make_entity_boundaries_explicit"
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "ref_entity"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-rs",
+            "path": "crates/primebrick-dal-macros/src/lib.rs",
+            "line": 243,
+            "contains": "pub fn entity"
+          }
+        ],
+        "meaning_key": "foreign_keys_and_refs_make_entity_boundaries_explicit"
       },
       "go": {
         "status": "coming_soon",
@@ -419,16 +553,49 @@
         "meaning_key": "relation_and_reference_facets_turn_uuids_into_navigable_business_objects"
       },
       "py": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "ref_entity"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 193,
+            "contains": "def column"
+          }
+        ],
+        "meaning_key": "relation_and_reference_facets_turn_uuids_into_navigable_business_objects"
       },
       "cs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "[Ref"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 231,
+            "contains": "class RefAttribute"
+          }
+        ],
+        "meaning_key": "relation_and_reference_facets_turn_uuids_into_navigable_business_objects"
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "ref_entity"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-rs",
+            "path": "crates/primebrick-dal-macros/src/lib.rs",
+            "line": 243,
+            "contains": "pub fn entity"
+          }
+        ],
+        "meaning_key": "relation_and_reference_facets_turn_uuids_into_navigable_business_objects"
       },
       "go": {
         "status": "coming_soon",
@@ -525,16 +692,50 @@
         "meaning_key": "field_secured_columns_leave_the_base_table_and_follow_the_encryption_perimeter"
       },
       "py": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "field_secured",
+          "personal_data"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 193,
+            "contains": "def column"
+          }
+        ],
+        "meaning_key": "field_secured_columns_leave_the_base_table_and_follow_the_encryption_perimeter"
       },
       "cs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "[FieldSecured"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 306,
+            "contains": "class FieldSecuredAttribute"
+          }
+        ],
+        "meaning_key": "field_secured_columns_leave_the_base_table_and_follow_the_encryption_perimeter"
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "field_secured"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-rs",
+            "path": "crates/primebrick-dal-macros/src/lib.rs",
+            "line": 243,
+            "contains": "pub fn entity"
+          }
+        ],
+        "meaning_key": "field_secured_columns_leave_the_base_table_and_follow_the_encryption_perimeter"
       },
       "go": {
         "status": "coming_soon",
@@ -620,12 +821,34 @@
         "meaning_key": "instant_and_iana_zone_form_an_atomic_write_once_business_fact"
       },
       "cs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "[IanaOf"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 217,
+            "contains": "class IanaOfAttribute"
+          }
+        ],
+        "meaning_key": "instant_and_iana_zone_form_an_atomic_write_once_business_fact"
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "iana_of"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-rs",
+            "path": "crates/primebrick-dal-macros/src/lib.rs",
+            "line": 243,
+            "contains": "pub fn entity"
+          }
+        ],
+        "meaning_key": "instant_and_iana_zone_form_an_atomic_write_once_business_fact"
       },
       "go": {
         "status": "coming_soon",
@@ -730,12 +953,50 @@
         "meaning_key": "capability_mixins_compose_soft_delete_audit_and_clone_provenance"
       },
       "cs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "[AuditableField",
+          "[DeletableField",
+          "[CloneField"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 326,
+            "contains": "class AuditableFieldAttribute"
+          },
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 283,
+            "contains": "class DeletableFieldAttribute"
+          },
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 261,
+            "contains": "class CloneFieldAttribute"
+          }
+        ],
+        "meaning_key": "capability_mixins_compose_soft_delete_audit_and_clone_provenance"
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "auditable",
+          "deletable",
+          "clone_field"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-rs",
+            "path": "crates/primebrick-dal-macros/src/lib.rs",
+            "line": 243,
+            "contains": "pub fn entity"
+          }
+        ],
+        "meaning_key": "capability_mixins_compose_soft_delete_audit_and_clone_provenance"
       },
       "go": {
         "status": "coming_soon",
@@ -879,12 +1140,42 @@
         "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi"
       },
       "cs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "[Entity",
+          "[Column"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 30,
+            "contains": "class EntityAttribute"
+          }
+        ],
+        "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi"
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "#[entity",
+          "make_entity_router"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-rs",
+            "path": "crates/primebrick-dal-macros/src/lib.rs",
+            "line": 243,
+            "contains": "pub fn entity"
+          },
+          {
+            "repo": "primebrick-v3-sdk-rs",
+            "path": "src/entity_router.rs",
+            "line": 1107,
+            "contains": "pub fn make_entity_router"
+          }
+        ],
+        "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi"
       },
       "go": {
         "status": "coming_soon",
@@ -928,16 +1219,50 @@
         "meaning_key": "entity_events_are_declared_in_entity_options_and_validated_as_service_surface"
       },
       "py": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "wire_entity_events"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-sdk-py",
+            "path": "src/primebrick_sdk/nats_events.py",
+            "line": 233,
+            "contains": "async def wire_entity_events"
+          }
+        ],
+        "meaning_key": "entity_events_are_declared_in_entity_options_and_validated_as_service_surface"
       },
       "cs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "EventsDisabled",
+          "EventsExcept"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 30,
+            "contains": "class EntityAttribute"
+          }
+        ],
+        "meaning_key": "entity_events_are_declared_in_entity_options_and_validated_as_service_surface"
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "make_nats_entity_event_port"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-sdk-rs",
+            "path": "src/nats_events.rs",
+            "line": 202,
+            "contains": "make_nats_entity_event_port"
+          }
+        ],
+        "meaning_key": "entity_events_are_declared_in_entity_options_and_validated_as_service_surface"
       },
       "go": {
         "status": "coming_soon",
@@ -1012,8 +1337,20 @@
         "symbols": []
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "RpcRoute::new",
+          "streaming"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-sdk-rs",
+            "path": "src/rpc_router.rs",
+            "line": 356,
+            "contains": "pub fn streaming"
+          }
+        ],
+        "meaning_key": "declared_sse_route_receives_a_stream_writer"
       },
       "go": {
         "status": "coming_soon",
@@ -1074,8 +1411,19 @@
         "symbols": []
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "ValidationError"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-sdk-rs",
+            "path": "src/rpc_router.rs",
+            "line": 52,
+            "contains": "pub struct ValidationError"
+          }
+        ],
+        "meaning_key": "business_logic_raises_a_complete_machine_readable_validation_error"
       },
       "go": {
         "status": "coming_soon",
@@ -1119,16 +1467,40 @@
         "meaning_key": "an_entity_delete_action_can_require_a_step_up_token_before_execution"
       },
       "py": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "RpcRoute",
+          "mfa"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-sdk-py",
+            "path": "src/primebrick_sdk/rpc_router.py",
+            "line": 174,
+            "contains": "class RpcRoute"
+          }
+        ],
+        "meaning_key": "an_entity_delete_action_can_require_a_step_up_token_before_execution"
       },
       "cs": {
         "status": "coming_soon",
         "symbols": []
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "RpcRoute::new",
+          ".mfa"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-sdk-rs",
+            "path": "src/rpc_router.rs",
+            "line": 351,
+            "contains": "pub fn mfa"
+          }
+        ],
+        "meaning_key": "an_entity_delete_action_can_require_a_step_up_token_before_execution"
       },
       "go": {
         "status": "coming_soon",
@@ -1172,16 +1544,49 @@
         "meaning_key": "write_mode_controls_whether_a_column_can_be_written_once_or_never_READ_BACK"
       },
       "py": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "write_once"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 193,
+            "contains": "def column"
+          }
+        ],
+        "meaning_key": "write_mode_controls_whether_a_column_can_be_written_once_or_never_READ_BACK"
       },
       "cs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "WriteMode"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 83,
+            "contains": "class ColumnAttribute"
+          }
+        ],
+        "meaning_key": "write_mode_controls_whether_a_column_can_be_written_once_or_never_READ_BACK"
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "write_mode"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-rs",
+            "path": "crates/primebrick-dal-macros/src/lib.rs",
+            "line": 243,
+            "contains": "pub fn entity"
+          }
+        ],
+        "meaning_key": "write_mode_controls_whether_a_column_can_be_written_once_or_never_READ_BACK"
       },
       "go": {
         "status": "coming_soon",
