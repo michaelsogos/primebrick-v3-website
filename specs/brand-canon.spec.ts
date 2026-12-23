@@ -28,6 +28,7 @@ describe('W11 — rotating headline typewriter', () => {
     expect(src).toContain('const DELETE_SPEED = 15;');
     expect(src).toContain('const PAUSE = 2000;');
     expect(src).toContain('caret-blink');
+    expect(src).toContain('text-align: center;');
     expect(src).toContain('prefers-reduced-motion');
     expect(src).not.toContain('setInterval');
     expect(src).not.toContain('}, 3000)');

@@ -154,7 +154,7 @@
     width: fit-content;
     max-width: 100%;
     margin-inline: auto;
-    text-align: left;
+    text-align: center;
   }
   .phrase-reserve,
   .phrase {
