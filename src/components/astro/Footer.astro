@@ -6,6 +6,7 @@ import { SECTOR_ORDER, SECTOR_SLUG } from '../../i18n/compliance/sectors';
 import GitHubIcon from '../GitHubIcon.astro';
 import FinalCta from './final-cta.astro';
 import pkg from '../../../package.json';
+import { home2 } from '../../i18n/home2';
 
 interface Props {
   currentLang: LangCode;
@@ -27,6 +28,8 @@ const contactHref = isEn ? '/en/contact/' : `/${langCode}/contact/`;
 const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
 const thankyouHref = isEn ? '/en/thank-you/' : `/${langCode}/thank-you/`;
 const docsPath = 'https://docs.primebrick.dev';
+const classicHomeHref = isEn ? '/en/home-classic/' : `/${langCode}/home-classic/`;
+const h2 = home2[langCode] ?? home2.en;
 
 // Internal-link surface — keeps every indexable page reachable from every
 // page's footer (SEO: sitemap URLs must also be crawlable via links).
@@ -141,6 +144,11 @@ const sectorLinks = SECTOR_ORDER.map((sector) => ({
                 <path d="M6 8h2" />
               </svg>
               {t.nav.docs}
+            </a>
+          </li>
+          <li>
+            <a href={classicHomeHref} class="inline-flex items-center gap-1.5 transition-colors hover:text-sky-400">
+              {h2.classicLabel}
             </a>
           </li>
           <li>
