@@ -24,6 +24,15 @@
     "vars": {
       "ENVIRONMENT": "preview"
     },
+    // The Astro Cloudflare adapter injects a SESSION KV binding; previews
+    // need an explicit namespace (production auto-provisions its own).
+    // Dedicated preview-only namespace, shared by branch previews.
+    "kv_namespaces": [
+      {
+        "binding": "SESSION",
+        "id": "0898a3a3cce94135986741a66a66d5fb"
+      }
+    ],
     "observability": {
       "enabled": true
     }
