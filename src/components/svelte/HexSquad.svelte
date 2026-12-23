@@ -87,7 +87,6 @@
       {#each bricks as brick, i (brick.name)}
         <div class="hex" style={`${hexStyle(i)} --brick: ${brick.color};`}>
           <img src={brick.img} alt="" width="512" height="591" loading={i === 0 ? 'eager' : 'lazy'} />
-          <span class="hex-name">{brick.name}</span>
         </div>
       {/each}
     </div>
@@ -126,7 +125,6 @@
     fill: color-mix(in srgb, var(--brick) 13%, #0b1220);
     stroke: var(--brick); stroke-width: 1.6;
   }
-  .hex-name { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); color: #f8fafc; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; text-shadow: 0 1px 8px rgb(0 0 0 / 0.9); pointer-events: none; white-space: nowrap; }
   .squad-hint { margin-top: 1rem; color: #64748b; font-size: 0.8rem; letter-spacing: 0.08em; }
   .sr-only {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
