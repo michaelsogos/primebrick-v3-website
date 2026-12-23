@@ -128,6 +128,8 @@ const EXAMPLES: Record<string, ExampleContract> = {
     tsMarkers: ['@Entity', 'makeServiceRoutes'],
     real: {
       py: ['@entity', 'class', 'CustomerEntity', 'make_service_routes', 'ServiceRoutesInput('],
+      cs: ['[Entity(', 'CustomerEntity', 'vat_number'],
+      rs: ['#[entity', 'CustomerEntity', 'make_entity_router('],
     },
   },
   'events-config': {
@@ -438,8 +440,8 @@ describe('polyglot comparison — seven-language SSR contract', () => {
     }
     expect(counts.ts, 'ts loses its perfect score — the s3 vendor panel died').toEqual({ real: 16, coming_soon: 1 });
     expect(counts.py).toEqual({ real: 14, coming_soon: 3 });
-    expect(counts.cs, 'csharp declaration panels are real where attributes exist').toEqual({ real: 10, coming_soon: 7 });
-    expect(counts.rs).toEqual({ real: 13, coming_soon: 4 });
+    expect(counts.cs, 'csharp declaration panels are real where attributes exist').toEqual({ real: 11, coming_soon: 6 });
+    expect(counts.rs).toEqual({ real: 14, coming_soon: 3 });
     expect(counts.go).toEqual({ real: 0, coming_soon: 17 });
     expect(counts.java).toEqual({ real: 0, coming_soon: 17 });
     expect(counts.kt).toEqual({ real: 0, coming_soon: 17 });

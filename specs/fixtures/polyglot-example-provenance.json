@@ -1140,12 +1140,42 @@
         "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi"
       },
       "cs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "[Entity",
+          "[Column"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-cs",
+            "path": "src/PrimeBrick.Dal.Pg/Meta/EntityAttributes.cs",
+            "line": 30,
+            "contains": "class EntityAttribute"
+          }
+        ],
+        "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi"
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "#[entity",
+          "make_entity_router"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-dal-rs",
+            "path": "crates/primebrick-dal-macros/src/lib.rs",
+            "line": 243,
+            "contains": "pub fn entity"
+          },
+          {
+            "repo": "primebrick-v3-sdk-rs",
+            "path": "src/entity_router.rs",
+            "line": 1107,
+            "contains": "pub fn make_entity_router"
+          }
+        ],
+        "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi"
       },
       "go": {
         "status": "coming_soon",
