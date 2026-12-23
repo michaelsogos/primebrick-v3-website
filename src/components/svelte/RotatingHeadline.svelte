@@ -24,8 +24,14 @@
   // the way a real text cursor behaves.
   let atRest = $state(true);
 
+  // The last phrase (tech factories / SaaS / lock-free PaaS, user directive
+  // 2026-12-23) carries its own gradient, used by no other slogan.
+  const uniqueGradient = { from: '#facc15', to: '#4ade80' };  // yellow-400 → green-400
+
   let currentGradient = $derived(
-    gradientPalettes[currentIndex % gradientPalettes.length]
+    currentIndex === phrases.length - 1
+      ? uniqueGradient
+      : gradientPalettes[currentIndex % gradientPalettes.length]
   );
 
   /** Splits into user-perceived characters so accents are never cut in half. */
