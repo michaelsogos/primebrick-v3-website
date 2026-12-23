@@ -36,7 +36,7 @@
 
 <p bind:this={el} class="word-reveal">
   {#each words as word, i (i)}
-    <span style={`opacity: ${0.14 + 0.86 * Math.min(1, Math.max(0, progress * words.length - i))}`}>{word}</span>{' '}
+    <span style={`opacity: ${0.55 + 0.45 * Math.min(1, Math.max(0, progress * words.length - i))}`}>{word}</span>{' '}
   {/each}
 </p>
 
