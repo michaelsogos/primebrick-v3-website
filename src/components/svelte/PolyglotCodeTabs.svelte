@@ -143,7 +143,7 @@
   function onWindowClick(event: MouseEvent) {
     if (!open || !rootEl) return;
     if (!(event.target instanceof Node)) return;
-    if (rootEl.contains(event.target) || listEl?.contains(event.target)) return;
+    if (triggerEl?.contains(event.target) || listEl?.contains(event.target)) return;
     open = false;
   }
 

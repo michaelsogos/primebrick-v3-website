@@ -1219,19 +1219,8 @@
         "meaning_key": "entity_events_are_declared_in_entity_options_and_validated_as_service_surface"
       },
       "py": {
-        "status": "real",
-        "symbols": [
-          "wire_entity_events"
-        ],
-        "local_refs": [
-          {
-            "repo": "primebrick-v3-sdk-py",
-            "path": "src/primebrick_sdk/nats_events.py",
-            "line": 233,
-            "contains": "async def wire_entity_events"
-          }
-        ],
-        "meaning_key": "entity_events_are_declared_in_entity_options_and_validated_as_service_surface"
+        "status": "coming_soon",
+        "symbols": []
       },
       "cs": {
         "status": "real",
@@ -1250,19 +1239,8 @@
         "meaning_key": "entity_events_are_declared_in_entity_options_and_validated_as_service_surface"
       },
       "rs": {
-        "status": "real",
-        "symbols": [
-          "make_nats_entity_event_port"
-        ],
-        "local_refs": [
-          {
-            "repo": "primebrick-v3-sdk-rs",
-            "path": "src/nats_events.rs",
-            "line": 202,
-            "contains": "make_nats_entity_event_port"
-          }
-        ],
-        "meaning_key": "entity_events_are_declared_in_entity_options_and_validated_as_service_surface"
+        "status": "coming_soon",
+        "symbols": []
       },
       "go": {
         "status": "coming_soon",

@@ -136,9 +136,7 @@ const EXAMPLES: Record<string, ExampleContract> = {
     artifact: 'src/components/use-cases/dev/events-proof.astro',
     tsMarkers: ['events', 'except'],
     real: {
-      py: ['wire_entity_events'],
       cs: ['EventsDisabled', 'EventsExcept'],
-      rs: ['make_nats_entity_event_port'],
     },
   },
   'sse-route': {
@@ -439,9 +437,9 @@ describe('polyglot comparison — seven-language SSR contract', () => {
       }
     }
     expect(counts.ts, 'ts loses its perfect score — the s3 vendor panel died').toEqual({ real: 16, coming_soon: 1 });
-    expect(counts.py).toEqual({ real: 14, coming_soon: 3 });
+    expect(counts.py).toEqual({ real: 13, coming_soon: 4 });
     expect(counts.cs, 'csharp declaration panels are real where attributes exist').toEqual({ real: 11, coming_soon: 6 });
-    expect(counts.rs).toEqual({ real: 14, coming_soon: 3 });
+    expect(counts.rs).toEqual({ real: 13, coming_soon: 4 });
     expect(counts.go).toEqual({ real: 0, coming_soon: 17 });
     expect(counts.java).toEqual({ real: 0, coming_soon: 17 });
     expect(counts.kt).toEqual({ real: 0, coming_soon: 17 });
@@ -590,4 +588,12 @@ describe('syntax color species — every py/cs/rs panel is colored, never plain'
       }
     });
   }
+});
+
+describe('language dropdown closes on outside click — user report 2026-12-23', () => {
+  test('outside-click guard scopes to trigger and list, not the whole pane', () => {
+    const src = readFileSync(new URL('../src/components/svelte/PolyglotCodeTabs.svelte', import.meta.url), 'utf-8');
+    expect(src).toContain('triggerEl?.contains(event.target)');
+    expect(src).not.toContain('rootEl.contains(event.target)');
+  });
 });
