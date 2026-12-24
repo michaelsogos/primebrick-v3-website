@@ -122,7 +122,7 @@ const acts = [
       <section class="chapter" style="--brick:#f59e0b; --scene:url(/scenarios/story1.webp)">
         <p class="chapter-num">01</p>
         <p class="act-kicker">{t.aloneware.badge}</p>
-        <WordReveal client:visible text={t.aloneware.title} />
+        <h2 class="chapter-title">{t.aloneware.title}</h2>
         <p class="chapter-text">{t.aloneware.text}</p>
         <div class="evidence-rows">
           {t.aloneware.cards.map((c) => (
