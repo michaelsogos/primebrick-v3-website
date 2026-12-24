@@ -21,6 +21,15 @@ const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
 
 // Every original home section, in order, in the Ploy-inspired layout.
 const S = (x: any, dark = false) => ({ ...x, dark, cards: x.cards ?? x.features ?? x.labels ?? [] });
+
+const ICONS = [
+ '<path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z"/><path d="M12 11L4 6.5M12 11l8-4.5M12 11v9"/>',
+ '<path d="M13 2L4.5 12.5H11L9.5 22 19 10h-6.5z"/>',
+ '<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+ '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+ '<path d="M4 17l6-6-6-6M12 19h8"/>',
+ '<path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"/>',
+];
 const sections = [
   S(t.vp), S(t.aloneware), S(t.aiNative, true), S(t.concept), S(t.bricks),
   S(t.modularity), S(t.frontend), S(t.collaboration), S(t.ai, true), S(t.agentic),
@@ -34,44 +43,46 @@ const sections = [
   <head>
     <Head lang={langCode} title={`PrimeBrick — ${t.hero.headline}`} description={t.hero.subheadline.slice(0, 160)} pagePath="" />
   </head>
-  <body class="min-h-screen bg-[#f7f7f2] text-slate-900 antialiased">
+  <body class="min-h-screen bg-[#050b1a] text-slate-100 antialiased">
     <TopBanner text={t.banner.text} href={investorsHref} />
     <Nav currentLang={langCode} activePage="home" />
 
     <section class="px-6 pt-20 pb-16">
       <div class="mx-auto max-w-4xl text-center">
-        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700">
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-4 py-1.5 text-xs font-semibold text-sky-200">
           <span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span>{t.hero.badge}
         </div>
-        <h1 class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+        <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
           <RotatingHeadline client:load segments={t.hero.headlineSegments} phrases={t.hero.rotatingPhrases} />
         </h1>
-        <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-600">{t.hero.subheadline}</p>
+        <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-300">{t.hero.subheadline}</p>
         <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
           <GitHubCTAButton client:load />
-          <a href={docsPath} target="_blank" rel="noopener" class="inline-flex items-center rounded-full border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 hover:border-sky-500"><svg class="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /><path d="M16 12h2" /><path d="M16 8h2" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /><path d="M6 12h2" /><path d="M6 8h2" /></svg>{t.finalCta.ctaDocs}</a>
+          <a href={docsPath} target="_blank" rel="noopener" class="inline-flex items-center rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white hover:border-sky-400"><svg class="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /><path d="M16 12h2" /><path d="M16 8h2" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /><path d="M6 12h2" /><path d="M6 8h2" /></svg>{t.finalCta.ctaDocs}</a>
         </div>
       </div>
       <div class="relative mx-auto mt-16 max-w-6xl">
         <div class="absolute -inset-8 rounded-[2.5rem] bg-gradient-to-r from-sky-300/50 via-cyan-200/40 to-emerald-200/40 blur-2xl"></div>
-        <div class="relative overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-2xl">
-          <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-3">
+        <div class="absolute -left-6 top-24 z-10 hidden rounded-2xl border border-white/15 bg-[#0d1f42]/95 px-4 py-3 shadow-2xl lg:block"><p class="text-sm font-bold text-white">✓ Audit trail frozen</p><p class="text-xs text-slate-400">Every action leaves evidence</p></div>
+        <div class="absolute -right-6 bottom-16 z-10 hidden rounded-2xl border border-white/15 bg-[#0d1f42]/95 px-4 py-3 shadow-2xl lg:block"><p class="text-sm font-bold text-white">AI plan approved</p><p class="text-xs text-emerald-300">Governed · audited · permissioned</p></div>
+        <div class="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-[#0a1730] shadow-[0_40px_120px_rgba(14,116,233,0.35)]">
+          <div class="flex items-center gap-2 border-b border-white/10 px-5 py-3">
             <span class="h-3 w-3 rounded-full bg-rose-400"></span><span class="h-3 w-3 rounded-full bg-amber-400"></span><span class="h-3 w-3 rounded-full bg-emerald-400"></span>
-            <span class="ml-4 rounded-full bg-slate-100 px-4 py-1 text-xs text-slate-500">primebrick — backoffice</span>
+            <span class="ml-4 rounded-full bg-white/10 px-4 py-1 text-xs text-slate-300">primebrick — backoffice</span>
           </div>
           <div class="grid grid-cols-[180px_1fr] max-sm:grid-cols-1">
-            <div class="space-y-3 border-r border-slate-100 p-5 max-sm:hidden">
-              {['Dashboard','Entities','Users','Audit','AI Chat','Settings'].map((x,i)=>(<div class={`rounded-xl px-3 py-2 text-sm font-medium ${i===0?'bg-sky-600 text-white':'text-slate-600'}`}>{x}</div>))}
+            <div class="space-y-3 border-r border-white/10 p-5 max-sm:hidden">
+              {['Dashboard','Entities','Users','Audit','AI Chat','Settings'].map((x,i)=>(<div class={`rounded-xl px-3 py-2 text-sm font-medium ${i===0?'bg-sky-600 text-white':'text-slate-300'}`}>{x}</div>))}
             </div>
             <div class="space-y-5 p-6">
               <div class="grid grid-cols-3 gap-4">
-                {[t.stats.license,t.stats.deploy,t.stats.lockin].map((x)=>(<div class="rounded-2xl border border-slate-200 bg-[#fbfbf8] p-4"><div class="text-lg font-bold text-sky-700">{x}</div></div>))}
+                {[t.stats.license,t.stats.deploy,t.stats.lockin].map((x)=>(<div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4"><div class="text-lg font-bold text-sky-300">{x}</div></div>))}
               </div>
-              <div class="rounded-2xl border border-slate-200 p-4">
-                <div class="mb-3 h-3 w-40 rounded bg-slate-200"></div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div class="mb-3 h-3 w-40 rounded bg-white/20"></div>
                 <div class="flex h-28 items-end gap-2">{[40,65,50,80,58,90,72,100].map((h)=>(<div class="flex-1 rounded-t-lg bg-gradient-to-t from-sky-600 to-cyan-400" style={`height:${h}%`}></div>))}</div>
               </div>
-              <div class="space-y-2">{[1,2,3].map(()=>(<div class="flex items-center gap-3 rounded-xl border border-slate-100 px-4 py-3"><span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span><div class="h-3 flex-1 rounded bg-slate-200"></div><div class="h-3 w-16 rounded bg-slate-100"></div></div>))}</div>
+              <div class="space-y-2">{[1,2,3].map(()=>(<div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3"><span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span><div class="h-3 flex-1 rounded bg-white/20"></div><div class="h-3 w-16 rounded bg-white/10"></div></div>))}</div>
             </div>
           </div>
         </div>
@@ -83,10 +94,10 @@ const sections = [
         <h2 class="mx-auto max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-4xl">{t.thesis.line1}<br />{t.thesis.line2}</h2>
         <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {t.story.frames.map((f) => (
-            <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
-              <p class="text-xs font-bold uppercase tracking-widest text-sky-700">{f.kicker}</p>
+            <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-7 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur">
+              <p class="text-xs font-bold uppercase tracking-widest text-sky-300">{f.kicker}</p>
               <h3 class="mt-3 text-xl font-bold">{f.title}</h3>
-              <p class="mt-2 leading-relaxed text-slate-600">{f.text}</p>
+              <p class="mt-2 leading-relaxed text-slate-300">{f.text}</p>
             </article>
           ))}
           <article class="rounded-3xl bg-slate-900 p-7 text-white shadow-sm">
@@ -99,25 +110,26 @@ const sections = [
 
     {sections.map((s) => (
       <section class="px-6 py-10">
-        <div class={`mx-auto max-w-6xl rounded-[2rem] px-6 py-14 sm:px-12 ${s.dark ? 'bg-slate-900 text-white' : 'border border-slate-200 bg-white shadow-sm'}`}>
-          {s.badge && <p class={`inline-flex rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest ${s.dark ? 'bg-sky-500/20 text-sky-300' : 'bg-sky-50 text-sky-700'}`}>{s.badge}</p>}
+        <div class={`mx-auto max-w-6xl rounded-[2rem] px-6 py-14 sm:px-12 ${s.dark ? 'bg-gradient-to-br from-sky-700 via-blue-800 to-[#071633] text-white shadow-[0_30px_80px_rgba(2,80,200,0.35)]' : 'border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/[0.02] shadow-[0_30px_80px_rgba(0,0,0,0.5)]'}`}>
+          {s.badge && <p class={`inline-flex rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest ${'bg-sky-400/15 text-sky-200 ring-1 ring-sky-300/30'}`}>{s.badge}</p>}
           <h2 class="mt-5 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">{s.title}</h2>
-          {s.text && <p class={`mt-4 max-w-3xl text-lg leading-relaxed ${s.dark ? 'text-slate-300' : 'text-slate-600'}`}>{s.text}</p>}
+          {s.text && <p class={`mt-4 max-w-3xl text-lg leading-relaxed ${'text-slate-300'}`}>{s.text}</p>}
           {s.cards.length > 0 && (
             <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {s.cards.map((c: any) => (
-                <article class={`rounded-3xl p-6 ${s.dark ? 'border border-white/10 bg-white/5' : 'border border-slate-200 bg-[#fbfbf8]'}`}>
+                <article class={`rounded-3xl p-6 ${'border border-white/10 bg-[#0a1730]/80 shadow-inner'}`}>
+                  <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/30 to-blue-600/30 ring-1 ring-sky-300/40"><svg class="h-6 w-6 text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[(c.title.length) % ICONS.length]} /></div>
                   <h3 class="text-lg font-bold">{c.title}</h3>
-                  {c.cite && <p class={`mt-1 text-xs font-semibold uppercase tracking-wide ${s.dark ? 'text-sky-300' : 'text-sky-700'}`}>{c.cite}</p>}
-                  <p class={`mt-2 leading-relaxed ${s.dark ? 'text-slate-300' : 'text-slate-600'}`}>{c.text}</p>
-                  {c.href && <a href={c.href} target="_blank" rel="noopener" class={`mt-3 inline-block text-sm font-semibold ${s.dark ? 'text-sky-300' : 'text-sky-700'}`}>{c.cite ?? c.href}</a>}
+                  {c.cite && <p class={`mt-1 text-xs font-semibold uppercase tracking-wide ${'text-sky-300'}`}>{c.cite}</p>}
+                  <p class={`mt-2 leading-relaxed ${'text-slate-300'}`}>{c.text}</p>
+                  {c.href && <a href={c.href} target="_blank" rel="noopener" class={`mt-3 inline-block text-sm font-semibold ${'text-sky-300'}`}>{c.cite ?? c.href}</a>}
                 </article>
               ))}
             </div>
           )}
-          {s.punchline && <p class={`mt-10 max-w-3xl text-xl font-semibold leading-relaxed ${s.dark ? 'text-white' : 'text-slate-900'}`}>{s.punchline}</p>}
-          {s.cta && typeof s.cta === 'string' && <p class="mt-8 font-semibold text-sky-700">{s.cta}</p>}
-          {s.cta?.label && <p class="mt-8 font-semibold text-sky-700">{s.cta.label}</p>}
+          {s.punchline && <p class={`mt-10 max-w-3xl text-xl font-semibold leading-relaxed ${'text-white'}`}>{s.punchline}</p>}
+          {s.cta && typeof s.cta === 'string' && <p class="mt-8 font-semibold text-sky-300">{s.cta}</p>}
+          {s.cta?.label && <p class="mt-8 font-semibold text-sky-300">{s.cta.label}</p>}
         </div>
       </section>
     ))}
@@ -150,7 +162,7 @@ const sections = [
 
     <Footer currentLang={langCode} />
     <style is:global>
-      .prefix{background-image:linear-gradient(to bottom,#0f172a,#475569)!important;-webkit-background-clip:text;background-clip:text;color:transparent}
+      .prefix{background-image:linear-gradient(to bottom,#ffffff,#94a3b8)!important;-webkit-background-clip:text;background-clip:text;color:transparent}
     </style>
   </body>
 </html>
