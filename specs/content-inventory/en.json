@@ -4,7 +4,7 @@
   "routes": {
     "/en/": {
       "status": 200,
-      "fragment_count": 203,
+      "fragment_count": 192,
       "fragments": [
         "PrimeBrick — The definitive backoffice platform",
         "We're raising our seed round — investors, talk to us",
@@ -100,18 +100,7 @@
         "Meet the squad →",
         "01",
         "The aloneware crisis",
-        "Building",
-        "from",
-        "scratch",
-        "with",
-        "AI",
-        "is",
-        "not",
-        "faster.",
-        "It",
-        "just",
-        "looks",
-        "faster.",
+        "Building from scratch with AI is not faster. It just looks faster.",
         "AI writes code at multiplied volume — and outside a governed platform the debt accrues faster than the value. The software arrives later, costs more after launch, and when it breaks nobody owns it. The measurements are public:",
         "The debt multiplies — measured",
         "Duplicated code blocks up ~10× in two years. Refactoring -70%. Legacy maintenance -74%.",
