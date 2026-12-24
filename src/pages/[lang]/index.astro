@@ -1,17 +1,16 @@
 ---
 import { translations, LANGUAGES, type LangCode } from '../../i18n/translations';
-import { home2 } from '../../i18n/home2';
 import Head from '../../components/astro/Head.astro';
+import CloudLogos from '../../components/CloudLogos.astro';
+import GitHubIcon from '../../components/GitHubIcon.astro';
 import RotatingHeadline from '../../components/svelte/RotatingHeadline.svelte';
 import GitHubCTAButton from '../../components/svelte/GitHubCTAButton.svelte';
-import HexSquad from '../../components/svelte/HexSquad.svelte';
-import SchemaPlayground from '../../components/svelte/SchemaPlayground.svelte';
-import WordReveal from '../../components/svelte/WordReveal.svelte';
-import Nav from '../../components/astro/Nav.astro';
 import TopBanner from '../../components/astro/TopBanner.astro';
+import Nav from '../../components/astro/Nav.astro';
 import Footer from '../../components/astro/Footer.astro';
 import pkg from '../../../package.json';
 import '../../styles/global.css';
+
 
 export const prerender = true;
 
@@ -24,40 +23,34 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const langCode = (lang ?? 'en') as LangCode;
 const t = translations[langCode] ?? translations.en;
-const h2 = home2[langCode] ?? home2.en;
+const isEn = langCode === 'en';
 const docsPath = 'https://docs.primebrick.dev';
-const tourHref = `/${langCode}/demo/`;
-const investorsHref = `/${langCode}/investors/`;
-
-// The squad — hexagonal bricks, each with one honest job (user mandate
-// 2026-12-23). Copy is reused from the ratified classic-home sections so
-// every locale stays complete; presentation is new.
-const BRICK_META = [
-  { name: 'Camelot', color: '#3b82f6', img: '/bricks/camelot.webp' },
-  { name: 'Lancelot', color: '#a855f7', img: '/bricks/lancelot.webp' },
-  { name: 'Avalon', color: '#14b8a6', img: '/bricks/avalon.webp' },
-  { name: 'Nimue', color: '#6366f1', img: '/bricks/nimue.webp' },
-  { name: 'Chancellor', color: '#38bdf8', img: '/bricks/chancellor.webp' },
-  { name: 'Herald', color: '#f59e0b', img: '/bricks/herald.webp' },
-  { name: 'Kay', color: '#ef4444', img: '/bricks/kay.webp' },
-  { name: 'Galahad', color: '#eab308', img: '/bricks/galahad.webp' },
-  { name: 'Bedivere', color: '#10b981', img: '/bricks/bedivere.webp' },
-  { name: 'Blaise', color: '#d97706', img: '/bricks/blaise.webp' },
+const investorsHref = isEn ? '/en/investors/' : `/${langCode}/investors/`;
+// ── variant-E promotion (user mandate 2026-12-15) — presentation constants are
+// not copy: chips/frame accents/link targets live here, copy lives in translations ×6
+const FRAME_META = [
+  { theme: 'shell', chip: 'border-sky-500/40 bg-sky-500/10 text-sky-400', frame: 'border-sky-500/30 shadow-sky-500/10', href: '/demo/shell/' },
+  { theme: 'table', chip: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-400', frame: 'border-cyan-500/30 shadow-cyan-500/10', href: '/demo/entity-list-table/' },
+  { theme: 'ai', chip: 'border-violet-500/40 bg-violet-500/10 text-violet-400', frame: 'border-violet-500/30 shadow-violet-500/10', href: '/demo/' },
+  { theme: 'versions', chip: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400', frame: 'border-emerald-500/30 shadow-emerald-500/10', href: '/demo/versions/' },
+  { theme: 'exports', chip: 'border-amber-500/40 bg-amber-500/10 text-amber-400', frame: 'border-amber-500/30 shadow-amber-500/10', href: '/demo/exports/' },
 ];
-const bricks = BRICK_META.map((b, i) => ({ ...b, role: h2.brickRole[i] }));
-
-const acts = [
-  { ...bricks[0], title: t.story.frames[0].title, text: t.story.frames[0].text, points: [t.bricks.cards[2].title, t.bricks.cards[4].title, t.multicloud.title] },
-  { ...bricks[1], title: t.bricks.cards[0].title, text: t.security.text, points: t.security.cards.map((c) => c.title) },
-  { ...bricks[2], title: t.postgres.title, text: t.s3.text, points: [t.bricks.cards[1].text, t.s3.cards[0].title, t.stats.lockin] },
-  { ...bricks[3], title: t.aiNative.title, text: t.aiNative.text, points: t.aiNative.cards.map((c) => c.title) },
-  { ...bricks[4], title: t.story.frames[3].title, text: t.gdpr.text, points: t.gdpr.cards.map((c) => c.title) },
-  { ...bricks[5], title: t.collaboration.title, text: t.collaboration.text, points: t.collaboration.cards.slice(0, 4).map((c) => c.title) },
-  { ...bricks[6], title: t.modularity.title, text: t.modularity.text, points: [t.vp.cards[2].title, t.vp.cards[3].title, t.bricks.cards[5].title] },
-  { ...bricks[7], title: t.fle.title, text: t.kms.text, points: [t.fle.cards[1].title, t.kms.cards[2].title, t.securityPosture.title] },
-  { ...bricks[8], title: h2.bedivereTitle, text: h2.bedivereText, points: [t.securityCompliance.title, t.accessibility.title, t.gdpr.title] },
-  { ...bricks[9], title: h2.blaiseTitle, text: h2.blaiseText, points: ['CSV · XLSX · DOCX', 'PPTX · PDF · MJML', 'OpenDocument · OpenXML'] },
+const VP_CHIPS = ['border-sky-500/40', 'border-cyan-500/40', 'border-violet-500/40', 'border-amber-500/40', 'border-emerald-500/40', 'border-rose-500/40'];
+const AINATIVE_CHIPS = ['bg-violet-500/10', 'bg-fuchsia-500/10', 'bg-purple-500/10'];
+const SEC_ICONS = [
+  '<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>',
+  '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" />',
+  '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/>',
 ];
+const frames = t.story.frames.map((f, i) => ({ ...f, ...FRAME_META[i] }));
+const vpCards = t.vp.cards.map((c, i) => ({ ...c, chip: VP_CHIPS[i] }));
+const aiCards = t.aiNative.cards.map((c, i) => ({ ...c, chip: AINATIVE_CHIPS[i] }));
+const gdprCards = t.gdpr.cards;
+const fleCards = t.fle.cards;
+const kmsCards = t.kms.cards;
+const s3Cards = t.s3.cards;
+
 ---
 
 <!doctype html>
@@ -70,268 +63,701 @@ const acts = [
       pagePath=""
     />
   </head>
-  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
-    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+  <body class="min-h-screen bg-[#f7f7f2] text-slate-900 antialiased">
+    <!-- Ambient gradient background -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
       <div class="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-sky-500/10 blur-[120px]"></div>
-      <div class="absolute bottom-0 -left-40 h-[400px] w-[400px] rounded-full bg-indigo-500/10 blur-[100px]"></div>
+      <div class="absolute top-1/3 -right-40 h-[400px] w-[400px] rounded-full bg-indigo-500/10 blur-[100px]"></div>
+      <div class="absolute bottom-0 -left-40 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[100px]"></div>
     </div>
 
+    <!-- Top banner (sticky, non-dismissible) -->
     <TopBanner text={t.banner.text} href={investorsHref} />
+
     <Nav currentLang={langCode} activePage="home" />
 
-    <main class="relative z-10">
-      <section class="px-6 pt-20 pb-10">
-        <div class="mx-auto max-w-4xl text-center">
-          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-700/50 bg-slate-900/50 px-4 py-1.5 text-xs font-medium text-slate-300">
-            <span class="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse"></span>
-            {t.hero.badge}
-          </div>
-          <h1 class="text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
-            <span class="bg-gradient-to-b from-white to-slate-400 bg-clip-text text-transparent">
-              <RotatingHeadline client:load segments={t.hero.headlineSegments} phrases={t.hero.rotatingPhrases} />
-            </span>
-          </h1>
-          <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-300 sm:text-xl">{t.hero.subheadline}</p>
-          <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <GitHubCTAButton client:load />
-            <a href={tourHref} class="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-500/40 bg-sky-500/10 px-7 py-3.5 text-sm font-semibold text-sky-300 transition-all hover:bg-sky-500/20 hover:scale-105">
-              {t.nav.virtualTour} <span aria-hidden="true">→</span>
-            </a>
-            <a href={docsPath} class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neutral-100 to-neutral-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:from-white hover:to-neutral-300 hover:scale-105" target="_blank" rel="noopener">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 7v14" />
-                <path d="M16 12h2" />
-                <path d="M16 8h2" />
-                <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
-                <path d="M6 12h2" />
-                <path d="M6 8h2" />
-              </svg>
-              {t.finalCta.ctaDocs}
-            </a>
-          </div>
-          <p class="mt-14 text-3xl font-bold leading-snug sm:text-4xl">
-            {t.thesis.line1}<br />
-            <span class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">{t.thesis.line2}</span>
-          </p>
+    <!-- Hero -->
+    <section class="relative z-10 px-6 pt-24 pb-20">
+      <div class="mx-auto max-w-4xl text-center">
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-medium text-slate-600 backdrop-blur-sm">
+          <span class="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+          {t.hero.badge}
         </div>
-      </section>
+        <h1 class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+          <span class="bg-gradient-to-b from-slate-900 to-slate-600 bg-clip-text text-transparent">
+            <RotatingHeadline client:load segments={t.hero.headlineSegments} phrases={t.hero.rotatingPhrases} />
+          </span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-600 sm:text-xl">
+          {t.hero.subheadline}
+        </p>
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <GitHubCTAButton client:load />
+          <a
+            href={docsPath}
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neutral-100 to-neutral-400 px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:from-white hover:to-neutral-300 hover:scale-105"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 7v14" />
+              <path d="M16 12h2" />
+              <path d="M16 8h2" />
+              <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+              <path d="M6 12h2" />
+              <path d="M6 8h2" />
+            </svg>
+            {t.finalCta.ctaDocs}
+          </a>
+        </div>
+      </div>
+    </section>
 
-      <HexSquad client:visible bricks={bricks} kicker={h2.squadKicker} title={h2.squadTitle} text={h2.squadText} scrollHint={h2.scrollHint} />
-      <p class="team-link"><a href={`/${langCode}/team-bricks/`}>{h2.squadKicker} →</a></p>
+    
 
-      <section class="chapter" style="--brick:#f59e0b; --scene:url(/scenarios/story1.webp)">
-        <p class="chapter-num">01</p>
-        <p class="act-kicker">{t.aloneware.badge}</p>
-        <h2 class="chapter-title">{t.aloneware.title}</h2>
-        <p class="chapter-text">{t.aloneware.text}</p>
-        <div class="evidence-rows">
-          {t.aloneware.cards.map((c) => (
-            <div class="evidence-row">
-              <h3>{c.title}</h3>
-              <p>{c.text}</p>
-              {c.cite && c.href && <a href={c.href} target="_blank" rel="noopener">{c.cite}</a>}
+    <!-- KPI Stats -->
+    <section class="relative z-10 px-6 py-8">
+      <div class="mx-auto max-w-4xl grid grid-cols-3 gap-6 text-center">
+        <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:border-sky-500/30 hover:bg-white">
+          <svg class="mx-auto mb-3 h-8 w-8 text-sky-400 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="9" /><path d="M7 8c2 2 8 2 10 0M7 16c2-2 8-2 10 0" /></svg>
+          <div class="text-2xl font-bold bg-gradient-to-r from-sky-400 to-cyan-400 bg-clip-text text-transparent sm:text-3xl">{t.stats.license}</div>
+        </div>
+        <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:border-indigo-500/30 hover:bg-white">
+          <svg class="mx-auto mb-3 h-8 w-8 text-indigo-400 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" /><path d="M12 12v4M10 14h4" /></svg>
+          <div class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent sm:text-3xl">{t.stats.deploy}</div>
+        </div>
+        <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:border-cyan-500/30 hover:bg-white">
+          <svg class="mx-auto mb-3 h-8 w-8 text-cyan-400 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+          <div class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-sky-400 bg-clip-text text-transparent sm:text-3xl">{t.stats.lockin}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative z-10 px-6 py-16" data-story>
+  <div class="mx-auto max-w-5xl">
+    <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+      <p class="text-3xl font-bold leading-snug sm:text-4xl md:text-5xl" style="background-image:linear-gradient(to right,#7dd3fc,#f0abfc 50%,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent">{t.thesis.line1}<br />{t.thesis.line2}</p>
+    </div>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {frames.map((f) => (
+      <div data-story-frame={f.theme} class={'rounded-2xl border p-6 backdrop-blur-sm transition hover:bg-white/5 ' + f.frame}>
+        <div class={'inline-block rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider ' + f.chip}>{f.kicker}</div>
+        <h3 class="mt-3 text-xl font-bold text-slate-900">{f.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">{f.text}</p>
+        <a href={'/' + langCode + f.href} class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-sky-400 hover:text-sky-300">
+          {t.story.tourLink} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    ))}
+    </div>
+  </div>
+</section>
+
+    
+
+    <!-- For Devs + For CTOs -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto grid max-w-5xl gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-8 backdrop-blur-sm">
+          <h2 class="text-2xl font-bold bg-gradient-to-r from-sky-400 to-cyan-400 bg-clip-text text-transparent">{t.forDevs.title}</h2>
+          <p class="mt-4 text-slate-600">{t.forDevs.text}</p>
+          <ul class="mt-6 space-y-3 text-slate-700">
+            {t.forDevs.bullets.map((bullet) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-500/20 text-xs text-sky-400">&#10003;</span>
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-8 backdrop-blur-sm">
+          <h2 class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">{t.forCtos.title}</h2>
+          <p class="mt-4 text-slate-600">{t.forCtos.text}</p>
+          <ul class="mt-6 space-y-3 text-slate-700">
+            {t.forCtos.bullets.map((bullet) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 text-xs text-indigo-400">&#10003;</span>
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1.5 text-xs font-medium text-sky-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+            {t.vp.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-sky-400 via-fuchsia-400 to-sky-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.vp.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">{t.vp.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-3">
+          {vpCards.map((card) => (
+            <div class={'group rounded-2xl border bg-white p-6 backdrop-blur-sm transition-all hover:bg-white/60 ' + card.chip}>
+              <h3 class="text-lg font-semibold text-slate-900">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{card.text}</p>
             </div>
           ))}
         </div>
-        <p class="punchline">{t.aloneware.punchline}</p>
-      </section>
+      </div>
+    </section>
 
-      <section class="chapter chapter-flip" style="--brick:#38bdf8; --scene:url(/scenarios/story2.webp)">
-        
-        <p class="chapter-num">02</p>
-        <p class="act-kicker">{t.aiNative.badge}</p>
-        <h2 class="chapter-title">{t.aiNative.title}</h2>
-        <p class="chapter-text">{t.aiNative.text}</p>
-        <div class="evidence-rows">
-          {t.aiNative.cards.map((c) => (
-            <div class="evidence-row"><h3>{c.title}</h3><p>{c.text}</p></div>
+    <!-- Aloneware: the AI-debt evidence chapter — problem before the AI-native answer (user directive 2026-12-20) -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-medium text-amber-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" />
+            </svg>
+            {t.aloneware.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-amber-400 via-rose-400 to-amber-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.aloneware.title}</h2>
+          <p class="mx-auto mt-4 max-w-3xl text-lg text-slate-600">{t.aloneware.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-3">
+          {t.aloneware.cards.map((card) => (
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:border-amber-500/30 hover:bg-white/60">
+              <h3 class="text-lg font-semibold text-slate-900">{card.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">{card.text}</p>
+              <a href={card.href} target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-amber-400/90 underline decoration-slate-600 underline-offset-2 hover:text-amber-300">
+                {card.cite}
+              </a>
+            </div>
           ))}
         </div>
-      </section>
+        <p class="mx-auto mt-12 max-w-3xl text-center text-lg font-medium leading-relaxed text-slate-200">{t.aloneware.punchline}</p>
+      </div>
+    </section>
 
-      <section class="chapter" style="--brick:#2563eb; --scene:url(/scenarios/story3.webp)">
-        
-        <p class="chapter-num">03</p>
-        <p class="act-kicker">{h2.playgroundKicker}</p>
-        <h2 class="chapter-title">{h2.playgroundTitle}</h2>
-        <p class="chapter-text">{h2.playgroundText}</p>
-        <div class="skeleton" aria-hidden="true">
-          <div class="sk-side"><span class="sk-logo"></span><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="sk-main">
-            <div class="sk-top"><span class="sk-search"></span><span class="sk-avatar"></span></div>
-            <div class="sk-cards"><span></span><span></span><span></span><span></span></div>
-            <div class="sk-chart"><i style="--h:38%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:58%"></i><i style="--h:92%"></i><i style="--h:70%"></i></div>
-            <div class="sk-rows"><span></span><span></span><span></span><span></span></div>
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-4 py-1.5 text-xs font-medium text-violet-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1m0-12.8l-2.1 2.1M7.7 16.3l-2.1 2.1" /><circle cx="12" cy="12" r="3.5" />
+            </svg>
+            {t.aiNative.badge}
           </div>
-          <div class="sk-ai"><span class="sk-ai-dot"></span><span></span><span></span></div>
+          <h2 class="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-violet-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.aiNative.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">{t.aiNative.text}</p>
         </div>
-      </section>
-
-      <section class="chapter" style="--brick:#10b981; --scene:url(/scenarios/story4.webp)">
-        <p class="chapter-num">04</p>
-        <p class="act-kicker">{h2.evidenceTitle}</p>
-        <h2 class="chapter-title">{t.securityCompliance.title}</h2>
-        <p class="chapter-text">{h2.evidenceText}</p>
-        <div class="evidence-rows">
-          <div class="evidence-row"><span class="evidence-big">ISO · NIS2</span><p>{t.securityPosture.title}</p></div>
-          <div class="evidence-row"><span class="evidence-big">VPAT 2.5</span><p>{t.accessibility.title}</p></div>
-          <div class="evidence-row"><span class="evidence-big">GDPR</span><p>{t.gdpr.title}</p></div>
-          <div class="evidence-row"><span class="evidence-big">FLE · KMS</span><p>{t.fle.title}</p></div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-3">
+          {aiCards.map((card) => (
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:bg-white/60">
+              <div class={'mb-3 inline-flex h-1.5 w-10 rounded-full ' + card.chip}></div>
+              <h3 class="text-lg font-semibold text-slate-900">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{card.text}</p>
+            </div>
+          ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="chapter chapter-flip" style="--brick:#14b8a6; --scene:url(/scenarios/story4.webp)">
-        <p class="chapter-num">05</p>
-        <p class="act-kicker">{t.multicloud.badge}</p>
-        <h2 class="chapter-title">{t.multicloud.title}</h2>
-        <p class="chapter-text">{t.multicloud.text}</p>
-        <div class="evidence-rows">
-          <div class="evidence-row"><span class="evidence-big">{t.stats.license}</span><p>{t.openSource.title}</p></div>
-          <div class="evidence-row"><span class="evidence-big">{t.stats.deploy}</span><p>{t.multicloud.labels.map((l) => l.title).join(' · ')}</p></div>
-          <div class="evidence-row"><span class="evidence-big">{t.stats.lockin}</span><p>{t.postgres.title}</p></div>
+    <section class="relative z-10 px-6 py-16">
+      <div class="mx-auto max-w-5xl text-center">
+        <div class="sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-medium text-cyan-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" /><path d="M12 12v4M10 14h4" />
+            </svg>
+            {t.multicloud.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-cyan-400 via-teal-400 to-cyan-400 bg-clip-text text-2xl font-bold text-transparent sm:text-3xl">{t.multicloud.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-slate-600">{t.multicloud.text}</p>
         </div>
-        <p class="punchline">{t.openSource.text}</p>
-      </section>
+        <div class="mt-10">
+          <CloudLogos />
+        </div>
+        <div class="mt-8 grid gap-4 sm:grid-cols-3 max-w-3xl mx-auto">
+          {t.multicloud.labels.map((label) => (
+            <div class="rounded-xl border border-slate-200 bg-white p-4 backdrop-blur-sm">
+              <div class="text-sm font-semibold text-sky-400">{label.title}</div>
+              <div class="mt-1 text-xs text-slate-600">{label.text}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
 
-      <section class="doors">
-        <h2 class="chapter-title">{h2.doorsTitle}</h2>
-        <div class="doors-grid">
-          <a class="door" href={`/${langCode}/use-cases/developer/`}>
-            <span class="door-title">{h2.doorDev}</span>
-            <span class="door-text">{t.forDevs.title}</span>
-            <span class="door-arrow" aria-hidden="true">→</span>
+    
+
+    <!-- Bricks (Bento grid) -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <h2 class="bg-gradient-to-r from-amber-400 via-orange-500 to-amber-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.bricks.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">{t.bricks.text}</p>
+        </div>
+        <div class="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          {t.bricks.cards.map((brick) => (
+            <div class="group relative rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:border-sky-500/30 hover:bg-white hover:scale-[1.02]">
+              <code class="text-xs font-mono text-sky-400/70">{brick.label}</code>
+              <h3 class="mt-2 text-lg font-semibold text-slate-900">{brick.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{brick.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Modularity Section -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10 px-4 py-1.5 text-xs font-medium text-fuchsia-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            {t.modularity.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-fuchsia-400 via-pink-400 to-fuchsia-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.modularity.title}</h2>
+          <p class="mx-auto mt-4 max-w-3xl text-lg text-slate-600">{t.modularity.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {t.modularity.pillars.map((pillar, i) => (
+            <div class="group relative rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:border-sky-500/30 hover:bg-white">
+              <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/20 to-cyan-500/20 text-sky-400">
+                {i === 0 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                )}
+                {i === 1 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" /><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" /></svg>
+                )}
+                {i === 2 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>
+                )}
+                {i === 3 && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" /></svg>
+                )}
+              </div>
+              <h3 class="text-base font-semibold text-slate-900">{pillar.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{pillar.text}</p>
+            </div>
+          ))}
+        </div>
+        <div class="mt-10 text-center">
+          <a
+            href={`${docsPath}/getting-started/config-modules`}
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-200 backdrop-blur-sm transition-all hover:border-sky-500 hover:text-sky-400 hover:scale-105"
+            target="_blank"
+            rel="noopener"
+          >
+            {t.modularity.cta}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
           </a>
-          <a class="door" href={`/${langCode}/use-cases/cto/`}>
-            <span class="door-title">{h2.doorCto}</span>
-            <span class="door-text">{t.forCtos.title}</span>
-            <span class="door-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="door" href={`/${langCode}/compliance/`}>
-            <span class="door-title">{h2.doorCompliance}</span>
-            <span class="door-text">{t.securityCompliance.title}</span>
-            <span class="door-arrow" aria-hidden="true">→</span>
+        </div>
+      </div>
+    </section>
+
+    
+
+    {/* ─── Collaboration: real-time co-editing with field-level merge ─── */}
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-lime-500/30 bg-lime-500/10 px-4 py-1.5 text-xs font-medium text-lime-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            {t.collaboration.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-lime-400 via-emerald-400 to-lime-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.collaboration.title}</h2>
+          <p class="mx-auto mt-4 max-w-3xl text-lg text-slate-600">{t.collaboration.text}</p>
+        </div>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {t.collaboration.cards.map((card, i) => (
+            <div class="group relative rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:border-violet-500/30 hover:bg-white">
+              <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/20 to-indigo-500/20 text-violet-400">
+                {i === 0 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>}
+                {i === 1 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M21 8V5a2 2 0 0 0-2-2h-3" /><path d="M3 16v3a2 2 0 0 0 2 2h3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" /><path d="M12 8v8" /><path d="M8 12h8" /></svg>}
+                {i === 2 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>}
+                {i === 3 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>}
+                {i === 4 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>}
+                {i === 5 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4L12 14.01l-3-3" /></svg>}
+              </div>
+              <h3 class="text-base font-semibold text-slate-900">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{card.text}</p>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </section>
+
+    
+
+    <!-- Enforced Security Section -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-medium text-red-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            {t.security.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-red-400 via-rose-400 to-red-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.security.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">{t.security.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          {t.security.cards.map((card, i) => (
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:border-amber-500/30 hover:bg-white">
+              <svg class="mb-3 h-6 w-6 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" set:html={SEC_ICONS[i % SEC_ICONS.length]} />
+              <h3 class="text-lg font-semibold text-slate-900">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{card.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Security Posture Section -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-yellow-500/30 bg-yellow-500/10 px-4 py-1.5 text-xs font-medium text-yellow-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            {t.securityPosture.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.securityPosture.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">{t.securityPosture.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          {t.securityPosture.cards.map((card, i) => (
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:border-red-500/30 hover:bg-white">
+              <svg class="mb-3 h-6 w-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" set:html={SEC_ICONS[i % SEC_ICONS.length]} />
+              <h3 class="text-lg font-semibold text-slate-900">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{card.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Security Compliance Section (ISO 27001 / NIS2) -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-medium text-red-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 12l2 2 4-4" /><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z" />
+            </svg>
+            {t.securityCompliance.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-red-500 via-rose-500 to-red-500 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.securityCompliance.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">{t.securityCompliance.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          {t.securityCompliance.cards.map((card, i) => (
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:border-sky-500/30 hover:bg-white">
+              <svg class="mb-3 h-6 w-6 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" set:html={SEC_ICONS[i % SEC_ICONS.length]} />
+              <h3 class="text-lg font-semibold text-slate-900">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{card.text}</p>
+            </div>
+          ))}
+        </div>
+        <div class="mt-10 text-center">
+          <a
+            href={t.securityCompliance.cta.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-6 py-3 text-sm font-semibold text-sky-300 transition-all hover:border-sky-400/50 hover:bg-sky-500/20"
+          >
+            {t.securityCompliance.cta.label}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 17L17 7M17 7H7M17 7V17" />
+            </svg>
           </a>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
 
+    <section class="relative z-10 px-6 py-24" data-accessibility-section>
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-medium text-cyan-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="5" r="2" /><path d="M12 7v6m0 0l-3 7m3-7l3 7M5 10h14" />
+            </svg>
+            {t.accessibility.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-cyan-400 via-sky-400 to-cyan-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.accessibility.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">{t.accessibility.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          {t.accessibility.cards.map((card, i) => (
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:border-cyan-500/30 hover:bg-white">
+              <svg class="mb-3 h-6 w-6 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" set:html={SEC_ICONS[i % SEC_ICONS.length]} />
+              <h3 class="text-lg font-semibold text-slate-900">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{card.text}</p>
+            </div>
+          ))}
+        </div>
+        <div class="mt-10 text-center">
+          <a
+            href={'/' + langCode + '/compliance/accessibility/'}
+            class="inline-flex items-center gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-6 py-3 text-sm font-semibold text-cyan-300 transition-all hover:border-cyan-400/50 hover:bg-cyan-500/20"
+          >
+            {t.accessibility.cta.label}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 17L17 7M17 7H7M17 7V17" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            {t.gdpr.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-emerald-400 via-cyan-400 to-emerald-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.gdpr.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">{t.gdpr.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          {gdprCards.map((card) => (
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:bg-white/60">
+              <p class="card-cite mb-2 font-mono text-[11px] tracking-wide text-slate-500">{card.cite}</p>
+              <h3 class="text-lg font-semibold text-slate-900">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{card.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    
+
+
+    <!-- Field-Level Encryption — the engineering proof of the erasure promise -->
+    <section class="relative z-10 px-6 py-24" id="fle" data-fle-section>
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-medium text-rose-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            {t.fle.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-rose-400 via-orange-400 to-rose-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.fle.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">{t.fle.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          {fleCards.map((card) => (
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:bg-white/60">
+              <p class="card-cite mb-2 font-mono text-[11px] tracking-wide text-slate-500">{card.cite}</p>
+              <h3 class="text-lg font-semibold text-slate-900">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{card.text}</p>
+            </div>
+          ))}
+        </div>
+        <div class="mt-10 text-center" data-fle-soc-link>
+          <a href={'/' + langCode + '/use-cases/soc-team/'} class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-400 transition-colors hover:text-sky-300">
+            {t.fle.socLink}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Management Service — custody that costs nothing in steady state -->
+    <section class="relative z-10 px-6 py-24" data-kms-section>
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-medium text-blue-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="7.5" cy="15.5" r="4.5" />
+              <path d="m11 12 9-9" />
+              <path d="m15 8 3 3" />
+            </svg>
+            {t.kms.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-blue-400 via-indigo-400 to-blue-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.kms.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">{t.kms.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          {kmsCards.map((card) => (
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:bg-white/60">
+              <p class="card-cite mb-2 font-mono text-[11px] tracking-wide text-slate-500">{card.cite}</p>
+              <h3 class="text-lg font-semibold text-slate-900">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{card.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Integrated Object Storage — S3-compatible, inside the platform -->
+    <section class="relative z-10 px-6 py-24" data-s3-section>
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-4 py-1.5 text-xs font-medium text-teal-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+              <path d="m3.3 7 8.7 5 8.7-5" />
+              <path d="M12 22V12" />
+            </svg>
+            {t.s3.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.s3.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">{t.s3.text}</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          {s3Cards.map((card) => (
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:bg-white/60">
+              <p class="card-cite mb-2 font-mono text-[11px] tracking-wide text-slate-500">{card.cite}</p>
+              <h3 class="text-lg font-semibold text-slate-900">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{card.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- PostgreSQL — database and vector server, replaceable by design -->
+    <section class="relative z-10 px-6 py-24" data-postgres-section>
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" />
+            </svg>
+            {t.postgres.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-emerald-400 via-green-400 to-emerald-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.postgres.title}</h2>
+          <p class="mx-auto mt-4 max-w-3xl text-lg text-slate-600">{t.postgres.text}</p>
+          <p class="mt-3 text-sm font-medium text-emerald-300">{t.postgres.moreDbs}</p>
+        </div>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-pg-grid>
+          {t.postgres.features.map((feature, i) => (
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:border-emerald-500/30 hover:bg-white">
+              <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500/20 to-green-500/20 text-emerald-400">
+                {i === 0 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" /></svg>}
+                {i === 1 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3m9-9h-3M6 12H3m13.5-6.5l-2 2m-5 5l-2 2m11 2l-2-2m-5-5l-2-2" /><circle cx="12" cy="12" r="3" /></svg>}
+                {i === 2 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1" /><path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1" /></svg>}
+                {i === 3 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></svg>}
+                {i === 4 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2" /><path d="M12 3v18" /><path d="M9 21h6" /></svg>}
+              </div>
+              <h3 class="text-base font-semibold text-slate-900">{feature.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{feature.text}</p>
+            </div>
+          ))}
+          <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 backdrop-blur-sm" data-byo-postgres>
+            <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></svg>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900">{t.postgres.byoLabel}</h3>
+            <p class="mt-2 text-sm text-slate-700">{t.postgres.byoText}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enterprise scale-out — Redis-powered cache and multi-instance sync -->
+    <section class="relative z-10 px-6 py-24" data-enterprise-section>
+      <div class="mx-auto max-w-5xl">
+        <div class="text-center sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1.5 text-xs font-medium text-sky-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="8" rx="2" /><rect x="2" y="14" width="20" height="8" rx="2" /><path d="M6 6h.01M6 18h.01" />
+            </svg>
+            {t.enterprise.badge}
+          </div>
+          <h2 class="bg-gradient-to-r from-sky-400 via-cyan-400 to-sky-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.enterprise.title}</h2>
+          <p class="mx-auto mt-4 max-w-3xl text-lg text-slate-600">{t.enterprise.text}</p>
+        </div>
+
+        <div class="mx-auto mt-10 max-w-3xl rounded-2xl border border-sky-500/30 bg-sky-500/10 p-6 backdrop-blur-sm" data-byo-enterprise>
+          <div class="flex items-start gap-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/20 text-sky-300">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-slate-900">{t.enterprise.byoLabel}</h3>
+              <p class="mt-2 text-sm text-slate-700">{t.enterprise.byoText}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {t.enterprise.cards.map((card, i) => (
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 backdrop-blur-sm transition-all hover:border-sky-500/30 hover:bg-white">
+              <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/20 to-cyan-500/20 text-sky-400">
+                {i === 0 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>}
+                {i === 1 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg>}
+                {i === 2 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" /><rect x="2" y="14" width="20" height="8" rx="2" /><path d="M6 6h.01M6 18h.01" /></svg>}
+                {i === 3 && <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>}
+              </div>
+              <h3 class="text-base font-semibold text-slate-900">{card.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{card.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Source -->
+    <section class="relative z-10 px-6 py-24">
+      <div class="mx-auto max-w-3xl text-center">
+        <div class="sticky top-24 z-20 bg-[#f7f7f2]/90 backdrop-blur-sm py-4 -mx-6 px-6">
+          <h2 class="bg-gradient-to-r from-green-400 via-teal-400 to-green-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">{t.openSource.title}</h2>
+          <p class="mt-4 text-lg text-slate-600">{t.openSource.text}</p>
+        </div>
+        <div class="mt-8 flex items-center justify-center gap-4 text-sm">
+          <a
+            href="https://github.com/michaelsogos/primebrick-v3-website"
+            class="inline-flex items-center gap-1.5 text-sky-400 hover:text-sky-300 transition-colors"
+            target="_blank"
+            rel="noopener"
+          >
+            <GitHubIcon class="h-4 w-4" />
+            {t.openSource.githubLink} &rarr;
+          </a>
+          <span class="text-slate-600">|</span>
+          <a
+            href="https://opensource.org/license/MIT"
+            class="text-sky-400 hover:text-sky-300 transition-colors"
+            target="_blank"
+            rel="noopener"
+          >
+            {t.openSource.licenseLink} &rarr;
+          </a>
+          <span class="text-slate-600">|</span>
+          <a
+            href={`/${langCode}/thank-you/`}
+            class="inline-flex items-center gap-1.5 text-rose-400 hover:text-rose-300 transition-colors"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            {t.openSource.heartLink} &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
     <Footer currentLang={langCode} />
-
-    <style>
-      /* WOW home: numbered chapters on oblique fields, differential
-         parallax (background glow slow, content fast), no boxes.
-         Content always in DOM; static under reduced motion. */
-      .team-link { text-align: center; padding: 0 1.5rem 6rem; }
-      .team-link a {
-        color: #7dd3fc; font-weight: 700; letter-spacing: 0.14em;
-        text-transform: uppercase; font-size: 0.85rem;
-      }
-      .chapter {
-        position: relative; overflow: hidden;
-        padding: clamp(7rem, 16vh, 11rem) clamp(1.5rem, 8vw, 9rem) clamp(7rem, 16vh, 11rem) clamp(1.5rem, 5vw, 5rem);
-        clip-path: polygon(0 4.5vw, 100% 0, 100% calc(100% - 4.5vw), 0 100%);
-        background-image: var(--scene);
-        background-size: cover;
-        background-position: center;
-      }
-      .chapter-flip { clip-path: polygon(0 0, 100% 4.5vw, 100% 100%, 0 calc(100% - 4.5vw)); }
-      .chapter-num {
-        position: absolute; top: 2vh; right: 3vw; z-index: 0;
-        font-size: clamp(7rem, 20vw, 20rem); font-weight: 900; line-height: 0.85;
-        color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--brick) 34%, transparent);
-        opacity: 0.55; pointer-events: none; user-select: none;
-      }
-      .chapter-flip .chapter-num { right: auto; left: 3vw; }
-      .chapter > * { position: relative; z-index: 1; }
-      .chapter::before {
-        content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: min(60rem, 68%);
-        background: rgba(255,255,255,0.94);
-        clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
-      }
-      .chapter .chapter-title, .chapter .punchline, .chapter .evidence-row h3, .chapter .evidence-big { color: #0b1226; }
-      .chapter .chapter-text, .chapter .evidence-row p { color: #334155; }
-      .chapter .evidence-row a { color: #64748b; }
-      .chapter { color: #0b1226; }
-      @media (max-width: 760px) { .chapter::before { width: 100%; clip-path: none; background: rgba(255,255,255,0.9); } }
-      .scenario { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-      .scenario::before {
-        content: ""; position: absolute; inset: -20%;
-        background-image: radial-gradient(color-mix(in srgb, var(--brick) 26%, transparent) 1.5px, transparent 1.6px);
-        background-size: 46px 46px; opacity: 0.5;
-        mask-image: radial-gradient(70% 70% at 78% 30%, #000, transparent);
-      }
-      .scenario img {
-        position: absolute; inset: -12% 0; width: 100%; height: 124%;
-        object-fit: cover; opacity: 1;
-      }
-      .chapter-flip .scenario::before { mask-image: radial-gradient(70% 70% at 22% 30%, #000, transparent); }
-      .skeleton {
-        margin-top: 3.4rem; max-width: 40rem; display: grid; grid-template-columns: 150px 1fr 170px;
-        border: 1px solid color-mix(in srgb, var(--brick) 45%, transparent); border-radius: 22px;
-        background: linear-gradient(165deg, rgba(15,23,42,0.92), rgba(2,6,23,0.96));
-        box-shadow: 0 60px 120px -40px rgba(0,0,0,0.85), 0 0 90px -30px var(--brick);
-        overflow: hidden; min-height: 340px;
-      }
-      .sk-side { padding: 1.4rem 1.1rem; display: flex; flex-direction: column; gap: 0.95rem; border-right: 1px solid #1e293b; }
-      .sk-side span { height: 12px; border-radius: 6px; background: #1e293b; width: 82%; }
-      .sk-side .sk-logo { height: 30px; width: 30px; border-radius: 9px; background: var(--brick); margin-bottom: 0.6rem; }
-      .sk-main { padding: 1.4rem; display: flex; flex-direction: column; gap: 1.2rem; }
-      .sk-top { display: flex; justify-content: space-between; align-items: center; }
-      .sk-search { height: 30px; width: 46%; border-radius: 15px; background: #16213a; }
-      .sk-avatar { height: 30px; width: 30px; border-radius: 50%; background: var(--brick); opacity: 0.85; }
-      .sk-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
-      .sk-cards span { height: 64px; border-radius: 14px; background: linear-gradient(160deg, #16213a, #0b1226); border: 1px solid #1e293b; }
-      .sk-chart { display: flex; align-items: flex-end; gap: 0.7rem; height: 110px; padding: 0 0.2rem; }
-      .sk-chart i { flex: 1; height: var(--h); border-radius: 7px 7px 3px 3px; background: linear-gradient(180deg, var(--brick), color-mix(in srgb, var(--brick) 25%, transparent)); }
-      .sk-rows { display: flex; flex-direction: column; gap: 0.65rem; }
-      .sk-rows span { height: 14px; border-radius: 7px; background: #131e36; }
-      .sk-rows span:nth-child(2) { width: 88%; } .sk-rows span:nth-child(3) { width: 94%; } .sk-rows span:nth-child(4) { width: 76%; }
-      .sk-ai { padding: 1.4rem 1.1rem; border-left: 1px solid #1e293b; display: flex; flex-direction: column; gap: 0.9rem; }
-      .sk-ai span { height: 12px; border-radius: 6px; background: #13273f; }
-      .sk-ai .sk-ai-dot { height: 26px; width: 26px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 26px #38bdf8; }
-      @media (max-width: 760px) { .skeleton { grid-template-columns: 64px 1fr; } .sk-ai { display: none; } .sk-cards { grid-template-columns: repeat(2, 1fr); } }
-      .act-kicker {
-        text-transform: uppercase; letter-spacing: 0.34em; font-size: 0.78rem;
-        font-weight: 700; color: var(--brick, #38bdf8); margin-bottom: 1.4rem;
-      }
-      .chapter-title {
-        font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 850; line-height: 1.0;
-        color: #fff; letter-spacing: -0.028em; max-width: 15ch;
-      }
-      .chapter-text { margin-top: 1.8rem; color: #334155; max-width: 40rem; font-size: clamp(1.08rem, 1.6vw, 1.35rem); line-height: 1.75; }
-      .evidence-rows { margin-top: 3.4rem; max-width: 34rem; }
-      .evidence-row {
-        display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 1rem 3rem;
-        border-top: 1px solid color-mix(in srgb, var(--brick) 40%, transparent);
-        padding: 1.5rem 0; align-items: baseline;
-      }
-      .evidence-row h3 { font-size: 1.3rem; font-weight: 800; color: #fff; }
-      .evidence-row p { color: #cbd5e1; line-height: 1.65; }
-      .evidence-row a { grid-column: 2; color: #94a3b8; font-size: 0.82rem; text-decoration: underline; text-underline-offset: 4px; }
-      .evidence-row a:hover { color: #7dd3fc; }
-      .evidence-big { font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 850; color: #fff; letter-spacing: -0.02em; }
-      .punchline { margin-top: 3.4rem; font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 750; line-height: 1.35; color: #fff; max-width: 34ch; }
-      .playground-wrap { margin-top: 3rem; max-width: 40rem; }
-      .doors { padding: clamp(6rem, 14vh, 10rem) clamp(1.5rem, 8vw, 9rem); }
-      .doors-grid { margin-top: 3.4rem; display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-      .door { display: flex; flex-direction: column; gap: 0.7rem; padding-top: 1.6rem; border-top: 2px solid #1e293b; transition: border-color 0.25s ease; }
-      .door:hover { border-color: #38bdf8; }
-      .door:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
-      .door-title { font-size: 1.9rem; font-weight: 850; color: #fff; letter-spacing: -0.015em; }
-      .door-text { color: #94a3b8; font-size: 1rem; line-height: 1.6; }
-      .door-arrow { color: #38bdf8; font-size: 1.7rem; margin-top: 0.6rem; }
-      @supports (animation-timeline: view()) {
-        @media (prefers-reduced-motion: no-preference) {
-          .chapter-num { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
-          .scenario img { animation: scenario-drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
-          @keyframes scenario-drift { from { transform: translateY(10vh) scale(1.04); } to { transform: translateY(-10vh) scale(0.98); } }
-          @keyframes drift { from { transform: translateY(9vh); } to { transform: translateY(-9vh); } }
-        }
-      }
-      @media (max-width: 700px) {
-        .evidence-row { grid-template-columns: 1fr; }
-        .evidence-row a { grid-column: 1; }
-      }
-    </style>
   </body>
 </html>
