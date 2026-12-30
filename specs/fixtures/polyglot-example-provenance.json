@@ -273,7 +273,8 @@
         "status": "real",
         "symbols": [
           "#[entity",
-          "audit_trail"
+          "audit_trail",
+          "make_service_routes"
         ],
         "local_refs": [
           {
@@ -281,6 +282,12 @@
             "path": "crates/primebrick-dal-macros/src/lib.rs",
             "line": 243,
             "contains": "pub fn entity"
+          },
+          {
+            "repo": "primebrick-v3-sdk-rs",
+            "path": "src/service_routes.rs",
+            "line": 375,
+            "contains": "pub fn make_service_routes"
           }
         ],
         "meaning_key": "one_entity_and_route_declaration_derives_crud_openapi_meta_and_audit"
@@ -1039,16 +1046,58 @@
         "meaning_key": "entity_cache_declaration_reuses_hot_reads_without_a_hand_written_cache_layer"
       },
       "py": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "@cached",
+          "@cache_key"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-sdk-py",
+            "path": "src/primebrick_sdk/cache/decorators.py",
+            "line": 19,
+            "contains": "def cached"
+          },
+          {
+            "repo": "primebrick-v3-sdk-py",
+            "path": "src/primebrick_sdk/cache/decorators.py",
+            "line": 32,
+            "contains": "def cache_key"
+          },
+          {
+            "repo": "primebrick-v3-sdk-py",
+            "path": "src/primebrick_sdk/cache/cached_repository.py",
+            "line": 45,
+            "contains": "def with_cache"
+          }
+        ],
+        "meaning_key": "entity_cache_declaration_reuses_hot_reads_without_a_hand_written_cache_layer"
       },
       "cs": {
         "status": "coming_soon",
         "symbols": []
       },
       "rs": {
-        "status": "coming_soon",
-        "symbols": []
+        "status": "real",
+        "symbols": [
+          "CachePlane",
+          "CacheEntityFacts"
+        ],
+        "local_refs": [
+          {
+            "repo": "primebrick-v3-sdk-rs",
+            "path": "src/cache/plane.rs",
+            "line": 34,
+            "contains": "pub struct CachePlane"
+          },
+          {
+            "repo": "primebrick-v3-sdk-rs",
+            "path": "src/cache/port.rs",
+            "line": 52,
+            "contains": "pub struct CacheEntityFacts"
+          }
+        ],
+        "meaning_key": "entity_cache_declaration_reuses_hot_reads_without_a_hand_written_cache_layer"
       },
       "go": {
         "status": "coming_soon",
@@ -1159,7 +1208,7 @@
         "status": "real",
         "symbols": [
           "#[entity",
-          "make_entity_router"
+          "make_service_routes"
         ],
         "local_refs": [
           {
@@ -1173,6 +1222,12 @@
             "path": "src/entity_router.rs",
             "line": 1107,
             "contains": "pub fn make_entity_router"
+          },
+          {
+            "repo": "primebrick-v3-sdk-rs",
+            "path": "src/service_routes.rs",
+            "line": 375,
+            "contains": "pub fn make_service_routes"
           }
         ],
         "meaning_key": "one_entity_and_route_declaration_derives_crud_router_and_openapi"
@@ -1524,7 +1579,8 @@
       "py": {
         "status": "real",
         "symbols": [
-          "write_once"
+          "write_once",
+          "write_mode"
         ],
         "local_refs": [
           {
@@ -1532,6 +1588,12 @@
             "path": "src/primebrick_dal/authoring.py",
             "line": 193,
             "contains": "def column"
+          },
+          {
+            "repo": "primebrick-v3-dal-py",
+            "path": "src/primebrick_dal/authoring.py",
+            "line": 202,
+            "contains": "write_mode not in"
           }
         ],
         "meaning_key": "write_mode_controls_whether_a_column_can_be_written_once_or_never_READ_BACK"

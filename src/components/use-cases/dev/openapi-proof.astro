@@ -7,6 +7,9 @@
  * /api/v1/openapi.json from ONE declaration), openapi.ts:48
  * (operationId auto-derived from method+path), api-path-conventions
  * rule (hand-composing the spec is FORBIDDEN — second source of truth).
+ * Rs receipt (2026-12-30): sdk-rs service_routes.rs
+ * make_service_routes — same one-declaration surface as ts/py
+ * (replaces the older make_entity_router snippet).
  * Window: entity class with FRESH decorators (@Unique, nullable
  * typing — never used in other examples) + ellipsed route decl showing
  * CRUD + RPC. Right side: the DERIVED yaml spec — never a node flow.
@@ -243,11 +246,13 @@ const copy = iconifyAI(COPY[lang] ?? COPY.en);
 <div style="white-space: pre;">  #[<span class="text-violet-400">column</span>(nullable = <span class="text-amber-400">true</span>)]</div>
 <div style="white-space: pre;">  <span class="text-violet-400">pub</span> notes: <span class="text-sky-300">Option</span>&lt;<span class="text-sky-300">String</span>&gt;,</div>
 <div style="white-space: pre;">&rbrace;</div>
-<div style="white-space: pre;"><span class="text-violet-400">let</span> routes = <span class="text-amber-300">make_entity_router</span>(</div>
-<div style="white-space: pre;">    &amp;customer_router_config,</div>
-<div style="white-space: pre;">    customer_service,</div>
-<div style="white-space: pre;">    <span class="text-amber-300">EntitySchemas</span>::default(),</div>
-<div style="white-space: pre;">)?;</div>
+<div style="white-space: pre; margin-top: 8px;"><span class="text-violet-400">let</span> composed = <span class="text-amber-300">make_service_routes</span>(<span class="text-sky-300">ServiceRoutesInput</span> &lbrace;</div>
+<div style="white-space: pre;">  title: <span class="text-emerald-400">"crm"</span>.to_string(), version: <span class="text-emerald-400">"1"</span>.to_string(),</div>
+<div style="white-space: pre;">  description: <span class="text-sky-300">None</span>, schemas: vec![<span class="text-emerald-400">"crm"</span>.to_string()],</div>
+<div style="white-space: pre;">  server_url: <span class="text-sky-300">None</span>, tags: vec![],</div>
+<div style="white-space: pre;">  entities: customer_entity_decls,</div>
+<div style="white-space: pre;">  rpc: vec![customer_rpc_routes],</div>
+<div style="white-space: pre;">&rbrace;)?;</div>
 </pre>
           </PolyglotCodeTabs>
         </div>

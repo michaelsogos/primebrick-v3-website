@@ -56,7 +56,7 @@ const EXAMPLES: Record<string, ExampleContract> = {
     real: {
       py: ['entity', 'audit_trail=', 'class', 'CustomerEntity', 'make_service_routes', 'EntityRouteDecl', 'EntityPermissions', 'ServiceRoutesInput', 'ServiceInfo'],
       cs: ['Entity', 'AuditTrail', 'CustomerEntity'],
-      rs: ['entity', 'audit_trail', 'CustomerEntity'],
+      rs: ['entity', 'audit_trail', 'CustomerEntity', 'make_service_routes', 'ServiceRoutesInput', 'EntityRouteDecl'],
     },
   },
   'entity-fe': {
@@ -121,7 +121,10 @@ const EXAMPLES: Record<string, ExampleContract> = {
   caching: {
     artifact: 'src/components/use-cases/dev/caching-proof.astro',
     tsMarkers: ['@Cached', '@CacheKey'],
-    real: {},
+    real: {
+      py: ['cached', 'cache_key', 'CustomerEntity', 'IdpCodeMapEntity'],
+      rs: ['CachePlane', 'CacheEntityFacts', 'ttl_ms', 'cache_key_property'],
+    },
   },
   'openapi-source': {
     artifact: 'src/components/use-cases/dev/openapi-proof.astro',
@@ -129,7 +132,7 @@ const EXAMPLES: Record<string, ExampleContract> = {
     real: {
       py: ['entity', 'class', 'CustomerEntity', 'make_service_routes', 'ServiceRoutesInput'],
       cs: ['Entity', 'CustomerEntity', 'vat_number'],
-      rs: ['entity', 'CustomerEntity', 'make_entity_router'],
+      rs: ['entity', 'CustomerEntity', 'make_service_routes', 'ServiceRoutesInput'],
     },
   },
   'events-config': {
@@ -167,7 +170,7 @@ const EXAMPLES: Record<string, ExampleContract> = {
     artifact: 'src/components/use-cases/dev/writemode-proof.astro',
     tsMarkers: ['writeMode', 'only', 'once'],
     real: {
-      py: ['write_once='],
+      py: ['write_once=', 'write_mode=', 'only', 'S3CredentialEntity'],
       cs: ['WriteMode', 'only', 'once'],
       rs: ['write_mode', 'only', 'once'],
     },
@@ -437,9 +440,9 @@ describe('polyglot comparison — seven-language SSR contract', () => {
       }
     }
     expect(counts.ts, 'ts loses its perfect score — the s3 vendor panel died').toEqual({ real: 16, coming_soon: 1 });
-    expect(counts.py).toEqual({ real: 13, coming_soon: 4 });
+    expect(counts.py).toEqual({ real: 14, coming_soon: 3 });
     expect(counts.cs, 'csharp declaration panels are real where attributes exist').toEqual({ real: 11, coming_soon: 6 });
-    expect(counts.rs).toEqual({ real: 13, coming_soon: 4 });
+    expect(counts.rs).toEqual({ real: 14, coming_soon: 3 });
     expect(counts.go).toEqual({ real: 0, coming_soon: 17 });
     expect(counts.java).toEqual({ real: 0, coming_soon: 17 });
     expect(counts.kt).toEqual({ real: 0, coming_soon: 17 });
