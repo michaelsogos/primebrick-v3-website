@@ -4,11 +4,11 @@
  * D2-doc-website, user ratification 2026-12-18: "sse deve essere in doc e
  * astro dev pages"). Every claim verified against the shipping implementation
  * before the copy was written — never invented:
- *   streaming: "sse" verbatim   primebrick-us-v3/ai/src/controllers/http/composite-route.ts:96
- *   ctx.sse stream writer       composite-route.ts:122 + primebrick-v3-sdk/src/sse/types.ts
- *   406 accept guard            primebrick-v3-sdk/src/http/rpc-router.ts:763-765
- *   OpenAPI text/event-stream   primebrick-v3-sdk/src/http/openapi.ts:130
- *   proxy chunk-per-chunk       primebrick-be-v3/src/modules/proxy/proxy-service.ts
+ *   streaming: "sse" verbatim   microservices nimue/src/controllers/http/composite-route.ts:84
+ *   ctx.sse stream writer       composite-route.ts:110,174 + primebrick-v3-sdk/src/sse/types.ts
+ *   406 accept guard            primebrick-v3-sdk/src/http/rpc-router.ts:832-841
+ *   OpenAPI text/event-stream   primebrick-v3-sdk/src/http/openapi.ts:129-130
+ *   proxy chunk-per-chunk       microservices lancelot/src/modules/proxy/proxy-service.ts:364-375
  * Same ratified layout as the caching proof section.
  */
 import DocChrome from './doc-chrome.astro';
