@@ -6,7 +6,10 @@
  * exists anywhere (grep-verified 2026-12-15: zero codegen tooling in any
  * package.json). The window shows what the dev actually writes — the entity
  * declaration and the route facade declaration (verbatim pattern from
- * boilerplate/src/service-routes.ts + domain/entities/). The flow fans out:
+ * boilerplate/src/service-routes.ts + domain/entities/). Rs receipt
+ * (2026-12-30): sdk-rs service_routes.rs make_service_routes +
+ * ServiceRoutesInput/EntityRouteDecl (composition measured 6/6).
+ * The flow fans out:
  * one class → runtime derivation → four derived surfaces. First proof
  * section of the page (before MFA) — same ratified twin layout.
  */
@@ -279,6 +282,19 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">  #[<span class="text-violet-400">column</span>(length = <span class="text-amber-400">200</span>, nullable = <span class="text-amber-400">false</span>)]</div>
 <div style="white-space: pre;">  <span class="text-violet-400">pub</span> display_name: <span class="text-sky-300">String</span>,</div>
 <div style="white-space: pre;">&rbrace;</div>
+<div style="white-space: pre; margin-top: 8px;"><span class="text-violet-400">let</span> composed = <span class="text-amber-300">make_service_routes</span>(<span class="text-sky-300">ServiceRoutesInput</span> &lbrace;</div>
+<div style="white-space: pre;">  title: <span class="text-emerald-400">"crm"</span>.to_string(), version: <span class="text-emerald-400">"1"</span>.to_string(),</div>
+<div style="white-space: pre;">  description: <span class="text-sky-300">None</span>, schemas: vec![<span class="text-emerald-400">"crm"</span>.to_string()],</div>
+<div style="white-space: pre;">  server_url: <span class="text-sky-300">None</span>, tags: vec![],</div>
+<div style="white-space: pre;">  entities: vec![<span class="text-sky-300">EntityRouteDecl</span> &lbrace;</div>
+<div style="white-space: pre;">    entity_name: <span class="text-emerald-400">"customer"</span>.to_string(),</div>
+<div style="white-space: pre;">    service: customer_service,</div>
+<div style="white-space: pre;">    permissions: customer_permissions,</div>
+<div style="white-space: pre;">    duplicate_disabled: <span class="text-amber-400">false</span>,</div>
+<div style="white-space: pre;">    meta: <span class="text-sky-300">Some</span>(customer_meta), spec: <span class="text-sky-300">None</span>,</div>
+<div style="white-space: pre;">  &rbrace;],</div>
+<div style="white-space: pre;">  rpc: vec![],</div>
+<div style="white-space: pre;">&rbrace;)?;</div>
 </pre>
           </PolyglotCodeTabs>
         </div>
