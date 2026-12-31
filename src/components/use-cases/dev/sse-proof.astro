@@ -240,6 +240,23 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">)</div>
 </pre>
           <pre slot="rs" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
+<div style="white-space: pre;"><span class="text-violet-400">let</span> handler: <span class="text-amber-300">RpcHandlerFn</span> =</div>
+<div style="white-space: pre;">    <span class="text-amber-300">Arc</span>::new(|ctx| &lbrace;</div>
+<div style="white-space: pre;">        <span class="text-amber-300">Box</span>::pin(<span class="text-violet-400">async move</span> &lbrace;</div>
+<div style="white-space: pre;">            <span class="text-violet-400">let</span> sse = ctx.sse.<span class="text-sky-300">expect</span>(<span class="text-emerald-400">"sse route"</span>);</div>
+<div style="white-space: pre;">            <span class="text-violet-400">let mut</span> data = <span class="text-amber-300">OrderedObject</span>::new();</div>
+<div style="white-space: pre;">            data.<span class="text-sky-300">insert</span>(<span class="text-emerald-400">"text"</span>, <span class="text-amber-300">Value</span>::string(text));</div>
+<div style="white-space: pre;">            <span class="text-violet-400">let mut</span> event = <span class="text-amber-300">OrderedObject</span>::new();</div>
+<div style="white-space: pre;">            event.<span class="text-sky-300">insert</span>(<span class="text-emerald-400">"event"</span>,</div>
+<div style="white-space: pre;">                <span class="text-amber-300">Value</span>::string(<span class="text-emerald-400">"text-delta"</span>));</div>
+<div style="white-space: pre;">            event.<span class="text-sky-300">insert</span>(<span class="text-emerald-400">"data"</span>, <span class="text-amber-300">Value</span>::Object(data));</div>
+<div style="white-space: pre;">            sse.<span class="text-sky-300">send</span>(&amp;<span class="text-amber-300">Value</span>::Object(event));</div>
+<div style="white-space: pre;">            <span style="color: #475569;">…</span></div>
+<div style="white-space: pre;">            sse.<span class="text-sky-300">close</span>();</div>
+<div style="white-space: pre;">            <span class="text-amber-300">Ok</span>(<span class="text-amber-300">Value</span>::Null)</div>
+<div style="white-space: pre;">        &rbrace;)</div>
+<div style="white-space: pre;">    &rbrace;);</div>
+<div style="white-space: pre;"> </div>
 <div style="white-space: pre;"><span class="text-violet-400">let</span> route = <span class="text-amber-300">RpcRoute</span>::new(</div>
 <div style="white-space: pre;">    <span class="text-emerald-400">"POST"</span>, <span class="text-emerald-400">"/api/v1/actions/ai-chat"</span>, handler,</div>
 <div style="white-space: pre;">)?</div>
