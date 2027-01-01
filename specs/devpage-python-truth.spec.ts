@@ -67,18 +67,38 @@ describe('devpage python snippets — library truth', () => {
     expect(py).toContain('ref_entity=');
   });
 
-  it('ref: relation class-level honestly marked as not-yet-ported — never a silent omission', () => {
+  it('ref: python shows the real ref_entity vocabulary — pure code, zero commentary', () => {
     const py = extractSlot('ref', 'py') ?? '';
     expect(py).toContain('ref_entity=');
-    // authoring.py carries zero relation support — the snippet must SAY it, not hide it
-    expect(py).toMatch(/relation/i);
-    expect(py).toMatch(/not yet|coming soon|non ancora/i);
+    // the class-level relation declaration is absent from the python authoring —
+    // the honest form is its absence from the code, never a comment confessing it
+    // (user verbatim 2026-12-23: «HO DETTO NIENTE COMMENTI NEL CODICE»)
+    expect(py).not.toMatch(/^\s*#/m);
   });
 
-  it('cascade: python honestly coming-soon — depends_on is absent from the library vocabulary', () => {
-    const py = extractSlot('cascade', 'py') ?? '';
-    expect(py).toMatch(/coming soon/i);
-    expect(py).not.toContain('def ');
+  it('cascade/events: no python slot, or real code only — absence IS the honest form', () => {
+    // depends_on is absent from the python library vocabulary and event emission
+    // needs zero per-entity code: the honest slot is no slot at all (or real code
+    // once the authoring port lands). A comment-only slot is doubly illegal:
+    // it violates the zero-comments directive and renders a single color species.
+    for (const file of ['cascade', 'events'] as const) {
+      const py = extractSlot(file, 'py');
+      if (py !== null) {
+        expect(py.trim().length, `${file}: a present python slot must carry real code`).toBeGreaterThan(0);
+        expect(py, `${file}: comments are banned in code windows`).not.toMatch(/^\s*#/m);
+        expect(py, `${file}: no fantasy coming-soon prose in the code window`).not.toMatch(/coming soon/i);
+      }
+    }
+  });
+
+  it('zero commentary in every python slot — the 2026-12-23 law holds on the python surface', () => {
+    const files = readdirSync(DEV_DIR).filter((f) => f.endsWith('-proof.astro'));
+    for (const f of files) {
+      const py = extractSlot(f.replace('-proof.astro', ''), 'py');
+      if (py === null) continue;
+      expect(py, `${f}: python full-line comment`).not.toMatch(/^\s*#/m);
+      expect(py, `${f}: python trailing comment`).not.toMatch(/\s#\s/);
+    }
   });
 
   it('data-protection: personal_data is REAL (authoring.py:165) — field_secured pair present', () => {
@@ -92,13 +112,6 @@ describe('devpage python snippets — library truth', () => {
     expect(py).toContain('@cached(300_000)');
     expect(py).toContain('@cache_key(');
     expect(py).not.toMatch(/coming soon/i);
-  });
-
-  it('events: python honestly states automatic emission + opt-out not yet ported', () => {
-    const py = extractSlot('events', 'py') ?? '';
-    // the emission needs zero code — the snippet teaches that truth
-    expect(py).toMatch(/automatic|per construction|costruzioni?e?|nothing to write|zero code/i);
-    expect(py).toMatch(/not yet|coming soon|non ancora/i);
   });
 
   it('openapi/sse/errors: regression guards on already-truthful snippets', () => {
