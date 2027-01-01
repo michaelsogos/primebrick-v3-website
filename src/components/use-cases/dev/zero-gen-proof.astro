@@ -242,10 +242,16 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre; margin-top: 8px;">customer_entity_decls = [</div>
 <div style="white-space: pre;">    <span class="text-amber-300">EntityRouteDecl</span>(</div>
 <div style="white-space: pre;">        entity_name=<span class="text-emerald-400">"customer"</span>,</div>
-<div style="white-space: pre;">        service=<span class="text-amber-300">CustomersService</span>(),</div>
+<div style="white-space: pre;">        spec=<span class="text-amber-300">EntitySpec</span>(tag=<span class="text-emerald-400">"customers"</span>, label=<span class="text-emerald-400">"customer"</span>),</div>
+<div style="white-space: pre;">        service=<span class="text-amber-300">make_customers_service</span>(),</div>
 <div style="white-space: pre;">        meta=customer_meta,</div>
+<div style="white-space: pre;">        schemas=<span class="text-amber-300">EntitySchemas</span>(</div>
+<div style="white-space: pre;">            create_body=entity_body, update_body=entity_body</div>
+<div style="white-space: pre;">        ),</div>
 <div style="white-space: pre;">        permissions=<span class="text-amber-300">EntityPermissions</span>(</div>
-<div style="white-space: pre;">            create=write_perms, update=write_perms, …</div>
+<div style="white-space: pre;">            meta=read_perms, list=read_perms, get=read_perms,</div>
+<div style="white-space: pre;">            create=write_perms, update=write_perms, delete=write_perms,</div>
+<div style="white-space: pre;">            restore=write_perms, audit=write_perms,</div>
 <div style="white-space: pre;">        ),</div>
 <div style="white-space: pre;">    )</div>
 <div style="white-space: pre;">]</div>
