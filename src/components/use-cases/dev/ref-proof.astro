@@ -211,8 +211,6 @@ const copy = COPY[lang] ?? COPY.en;
 <div style="white-space: pre;">&rbrace;</div>
 </pre>
           <pre slot="py" class="overflow-x-hidden px-3 py-4 font-mono leading-relaxed text-slate-300" style="font-size: 11px; white-space: normal;">
-<div style="white-space: pre;"><span class="text-slate-500"># ref_entity is real — the class-level relation declaration</span></div>
-<div style="white-space: pre;"><span class="text-slate-500"># (parent/child/type) is not yet in the python vocabulary: coming soon</span></div>
 <div style="white-space: pre;">@<span class="text-violet-400">entity</span>(<span class="text-emerald-400">"customer_links"</span>, audit_trail=<span class="text-amber-400">True</span>)</div>
 <div style="white-space: pre;"><span class="text-violet-400">class</span> <span class="text-sky-300">CustomerLinkEntity</span>(Auditable, Deletable):</div>
 <div style="white-space: pre;">    uuid: <span class="text-sky-300">UUID</span> = <span class="text-amber-300">key</span>(pg_type=<span class="text-emerald-400">"uuid"</span>)</div>
